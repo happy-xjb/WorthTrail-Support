@@ -1,0 +1,24 @@
+name: IndexNow Submit
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "docs/**/*.html"
+      - "docs/sitemap.xml"
+      - "docs/614c7fe7d459ffb6788820195c33ad5a.txt"
+  workflow_dispatch:
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Wait for Cloudflare deployment
+        run: sleep 45
+
+      - name: Submit sitemap URLs to IndexNow
+        run: python3 scripts/submit_indexnow.py --wait 120

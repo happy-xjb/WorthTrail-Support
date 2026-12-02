@@ -122,7 +122,17 @@ Do not hand-edit generated HTML files under `docs/`. Instead:
 python3 scripts/build_site.py
 ```
 
-This regenerates all 84 HTML pages, `docs/robots.txt`, and `docs/sitemap.xml` with full `hreflang` alternates.
+This regenerates all 92 HTML pages (84 core + 8 long-tail), `docs/robots.txt`, and `docs/sitemap.xml` with full `hreflang` alternates.
+
+### IndexNow Auto-Submission
+
+- Key file: `docs/614c7fe7d459ffb6788820195c33ad5a.txt`
+- GitHub Action: `.github/workflows/indexnow.yml` automatically submits `docs/sitemap.xml` URLs to `https://api.indexnow.org/indexnow` after pushes to `main`.
+- Manual run:
+
+```sh
+python3 scripts/submit_indexnow.py
+```
 
 ### Deployment (Cloudflare Workers Static Assets)
 
