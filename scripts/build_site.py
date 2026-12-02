@@ -16,6 +16,7 @@ from datetime import date
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CONTENT_DIR = ROOT / "content"
+LONGTAIL_FILE = CONTENT_DIR / "longtail.json"
 DOCS_DIR = ROOT / "docs"
 SITE_ORIGIN = "https://worthtrail.app"
 APP_STORE_URL = "https://apps.apple.com/app/id6777620163"
@@ -499,15 +500,26 @@ def render_vs(lang_cfg: dict, data: dict) -> str:
 {render_table(v['eu_table_headers'], v['eu_table_rows'])}
     </section>"""
 
+    vs_deep_links = {
+        "kubera": ("/vs/kubera/", "Read full WorthTrail vs Kubera comparison &rarr;"),
+        "monarch": ("/vs/monarch-money/", "Read full WorthTrail vs Monarch Money comparison &rarr;"),
+        "parqet-getquin": ("/vs/parqet/", "Read full WorthTrail vs Parqet &amp; getquin comparison &rarr;"),
+        "portfolio-performance": ("/vs/portfolio-performance/", "Read full WorthTrail vs Portfolio Performance comparison &rarr;"),
+    }
+
     sections_html = []
     for sec in v["sections"]:
         bullets = "\n        ".join(f"<li>{b}</li>" for b in sec["bullets_html"])
+        deep_link_html = ""
+        if lang_cfg["id"] == "en" and sec["id"] in vs_deep_links:
+            href, label = vs_deep_links[sec["id"]]
+            deep_link_html = f'\n      <p><a href="{href}">{label}</a></p>'
         sections_html.append(
             f"""    <section id="{e(sec['id'])}">
       <h2>{e(sec['h2'])}</h2>
       <ul>
         {bullets}
-      </ul>
+      </ul>{deep_link_html}
     </section>"""
         )
 
@@ -574,6 +586,26 @@ def render_mcp(lang_cfg: dict, data: dict) -> str:
     write_items = "\n            ".join(f"<li>{item}</li>" for item in m["write_items_html"])
     examples = "\n        ".join(f"<li><em>{e(q)}</em></li>" for q in m["example_questions"])
     security = "\n        ".join(f"<li>{item}</li>" for item in m["security_items_html"])
+
+    guide_callout = ""
+    if lang_cfg["id"] == "en":
+        guide_callout = """
+    <section>
+      <h2>Related Guides</h2>
+      <ul>
+        <li><a href="/guides/claude-mcp-net-worth-tracker/">How to Query Your Net Worth Locally with Claude Code, Claude Desktop &amp; Mac MCP</a></li>
+        <li><a href="/guides/no-bank-login-net-worth-tracker/">Private Net Worth Tracker Without Bank Login (iOS &amp; Mac Guide)</a></li>
+      </ul>
+    </section>"""
+    elif lang_cfg["id"] == "zh-Hans":
+        guide_callout = """
+    <section>
+      <h2>延伸阅读</h2>
+      <ul>
+        <li><a href="/zh/guides/claude-mcp-net-worth-tracker/">用 Claude Code 与 Mac 本地 MCP 盘点全资产与 FIRE 进度</a></li>
+        <li><a href="/zh/guides/no-bank-login-net-worth-tracker/">不绑银行卡的个人资产管理与净值追踪指南（iOS &amp; Mac）</a></li>
+      </ul>
+    </section>"""
 
     head = render_head(lang_cfg, "mcp", m["title"], m["meta_description"], json_ld=json_ld)
     return f"""{head}
@@ -674,7 +706,7 @@ http_headers = {{ "Authorization" = "Bearer YOUR_TOKEN" }}</code></pre>
       <ul>
         {security}
       </ul>
-    </section>
+    </section>{guide_callout}
   </main>
 
 {render_footer(lang_cfg, data, 'mcp')}
@@ -860,6 +892,218 @@ def render_privacy(lang_cfg: dict, data: dict) -> str:
 """
 
 
+def longtail_url(item: dict) -> str:
+    return f"{SITE_ORIGIN}/{item['slug'].strip('/')}/"
+
+
+def render_longtail(
+    item: dict,
+    lang_cfg: dict,
+    data: dict,
+    alt_groups: dict[str, list[dict]],
+) -> str:
+    canonical = longtail_url(item)
+    is_zh = lang_cfg["id"] == "zh-Hans"
+    faq_heading = "常见问题" if is_zh else "Frequently Asked Questions"
+    related_heading = "延伸阅读" if is_zh else "Explore Related Pages"
+    cta_primary = data["nav"]["download_cta"]
+    cta_secondary = data["nav"]["compare"] if item["nav_active"] != "vs" else data["nav"]["faq"]
+    cta_secondary_href = page_path(lang_cfg, "vs" if item["nav_active"] != "vs" else "faq")
+
+    # hreflang links (only for paired languages if alt_group exists, else self)
+    hreflang_lines = []
+    group = alt_groups.get(item.get("alt_group", ""), [])
+    if len(group) > 1:
+        en_item = next((g for g in group if g["lang"] == "en"), group[0])
+        for g in group:
+            g_cfg = next(c for c in LANGUAGES if c["id"] == g["lang"])
+            hreflang_lines.append(
+                f'  <link rel="alternate" hreflang="{g_cfg["hreflang"]}" href="{longtail_url(g)}">'
+            )
+        hreflang_lines.append(
+            f'  <link rel="alternate" hreflang="x-default" href="{longtail_url(en_item)}">'
+        )
+    else:
+        hreflang_lines.append(
+            f'  <link rel="alternate" hreflang="{lang_cfg["hreflang"]}" href="{canonical}">'
+        )
+    hreflang_block = "\n".join(hreflang_lines)
+
+    # Structured data: BreadcrumbList + WebPage/TechArticle + FAQPage
+    breadcrumb_ld = {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": idx,
+                "name": crumb["name"],
+                "item": f"{SITE_ORIGIN}{crumb['path']}",
+            }
+            for idx, crumb in enumerate(item["breadcrumb"], start=1)
+        ],
+    }
+    article_ld = {
+        "@type": item.get("schema_type", "WebPage"),
+        "inLanguage": lang_cfg["html_lang"],
+        "url": canonical,
+        "name": item["title"],
+        "headline": item["title"],
+        "description": item["meta_description"],
+        "dateModified": LASTMOD,
+        "author": {"@type": "Organization", "name": "WorthTrail", "url": f"{SITE_ORIGIN}/"},
+        "about": {
+            "@type": "SoftwareApplication",
+            "name": "WorthTrail",
+            "operatingSystem": "iOS, iPadOS, macOS",
+            "url": f"{SITE_ORIGIN}/",
+        },
+    }
+    faq_ld = {
+        "@type": "FAQPage",
+        "inLanguage": lang_cfg["html_lang"],
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": f["q"],
+                "acceptedAnswer": {"@type": "Answer", "text": f["a_plain"]},
+            }
+            for f in item["faq"]
+        ],
+    }
+    ld_json = json.dumps(
+        {"@context": "https://schema.org", "@graph": [breadcrumb_ld, article_ld, faq_ld]},
+        ensure_ascii=False,
+        indent=2,
+    )
+    indented_ld = "\n".join("  " + line for line in ld_json.splitlines())
+
+    wt_items = "\n            ".join(f"<li>{li}</li>" for li in item["choose_wt_items"])
+    other_items = "\n            ".join(f"<li>{li}</li>" for li in item["choose_other_items"])
+
+    headers = "".join(f"<th>{e(col)}</th>" for col in item["table_headers"])
+    rows_html = []
+    for row in item["table_rows"]:
+        cells = [f"<td><strong>{row[0]}</strong></td>"] + [f"<td>{c}</td>" for c in row[1:]]
+        rows_html.append(f"            <tr>\n              {''.join(cells)}\n            </tr>")
+
+    extra_sections = []
+    for sec in item.get("sections", []):
+        paras = "\n      ".join(
+            p if p.lstrip().startswith("<ul") else f"<p>{p}</p>"
+            for p in sec["paragraphs_html"]
+        )
+        extra_sections.append(
+            f"""    <section>
+      <h2>{e(sec['h2'])}</h2>
+      {paras}
+    </section>"""
+        )
+
+    faq_html = "\n\n      ".join(
+        f"""<div class="faq-item">
+        <h3>{e(f['q'])}</h3>
+        <p>{e(f['a_plain'])}</p>
+      </div>"""
+        for f in item["faq"]
+    )
+    related_html = "\n        ".join(
+        f'<li><a href="{e(r["path"])}">{e(r["title"])}</a></li>' for r in item["related"]
+    )
+    og_img = f"{SITE_ORIGIN}/assets/screens/{lang_cfg['screen']}-overview.webp"
+
+    return f"""<!DOCTYPE html>
+<html lang="{lang_cfg['html_lang']}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{e(item['title'])}</title>
+  <meta name="description" content="{e(item['meta_description'])}">
+  <link rel="canonical" href="{canonical}">
+{hreflang_block}
+  <link rel="icon" type="image/png" href="/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:title" content="{e(item['title'])}">
+  <meta property="og:description" content="{e(item['meta_description'])}">
+  <meta property="og:url" content="{canonical}">
+  <meta property="og:image" content="{og_img}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">
+{indented_ld}
+  </script>
+</head>
+<body>
+{render_header(lang_cfg, data, item['nav_active'])}
+
+  <div class="hero">
+    <div class="hero-compact">
+      <p class="eyebrow">{e(item['eyebrow'])}</p>
+      <h1>{item['h1']}</h1>
+      <p class="lead">{item['lead_html']}</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="{APP_STORE_URL}" rel="noopener">{e(cta_primary)}</a>
+        <a class="btn btn-secondary" href="{cta_secondary_href}">{e(cta_secondary)}</a>
+      </div>
+    </div>
+  </div>
+
+  <main class="container-narrow">
+    <section class="section-compact">
+      <h2>{e(item['verdict_h2'])}</h2>
+      <div class="grid-2">
+        <div class="fact-block">
+          <h3>{e(item['choose_wt_title'])}</h3>
+          <ul>
+            {wt_items}
+          </ul>
+        </div>
+        <div class="fact-block">
+          <h3>{e(item['choose_other_title'])}</h3>
+          <ul>
+            {other_items}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>{e(item['table_h2'])}</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>{headers}</tr>
+          </thead>
+          <tbody>
+{chr(10).join(rows_html)}
+          </tbody>
+        </table>
+      </div>
+      <p><em>{e(item['table_note'])}</em></p>
+    </section>
+
+{chr(10).join(extra_sections)}
+
+    <section>
+      <h2>{e(faq_heading)}</h2>
+      {faq_html}
+    </section>
+
+    <section>
+      <h2>{e(related_heading)}</h2>
+      <ul>
+        {related_html}
+      </ul>
+    </section>
+  </main>
+
+{render_footer(lang_cfg, data, item['nav_active'])}
+</body>
+</html>
+"""
+
+
 def render_robots() -> str:
     bots = [
         "*",
@@ -877,7 +1121,7 @@ def render_robots() -> str:
     return "\n\n".join(blocks) + f"\n\nSitemap: {SITE_ORIGIN}/sitemap.xml\n"
 
 
-def render_sitemap() -> str:
+def render_sitemap(longtail_items: list[dict], alt_groups: dict[str, list[dict]]) -> str:
     entries = []
     for page in PAGES:
         alternates = [
@@ -896,6 +1140,29 @@ def render_sitemap() -> str:
 {alt_block}
   </url>"""
             )
+    for item in longtail_items:
+        loc = longtail_url(item)
+        group = alt_groups.get(item.get("alt_group", ""), [])
+        if len(group) > 1:
+            en_item = next((g for g in group if g["lang"] == "en"), group[0])
+            alts = []
+            for g in group:
+                g_cfg = next(c for c in LANGUAGES if c["id"] == g["lang"])
+                alts.append(
+                    f'    <xhtml:link rel="alternate" hreflang="{g_cfg["hreflang"]}" href="{longtail_url(g)}" />'
+                )
+            alts.append(
+                f'    <xhtml:link rel="alternate" hreflang="x-default" href="{longtail_url(en_item)}" />'
+            )
+            alt_block = "\n" + "\n".join(alts)
+        else:
+            alt_block = ""
+        entries.append(
+            f"""  <url>
+    <loc>{loc}</loc>
+    <lastmod>{LASTMOD}</lastmod>{alt_block}
+  </url>"""
+        )
     return (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n'
@@ -917,6 +1184,7 @@ RENDERERS = {
 
 def build() -> int:
     loaded = {}
+    lang_map = {cfg["id"]: cfg for cfg in LANGUAGES}
     for cfg in LANGUAGES:
         path = CONTENT_DIR / f"{cfg['id']}.json"
         if not path.exists():
@@ -934,9 +1202,27 @@ def build() -> int:
             out.write_text(rendered, encoding="utf-8")
             count += 1
 
+    longtail_items: list[dict] = []
+    alt_groups: dict[str, list[dict]] = {}
+    if LONGTAIL_FILE.exists():
+        longtail_items = json.loads(LONGTAIL_FILE.read_text(encoding="utf-8"))
+        for item in longtail_items:
+            group_key = item.get("alt_group")
+            if group_key:
+                alt_groups.setdefault(group_key, []).append(item)
+        for item in longtail_items:
+            cfg = lang_map[item["lang"]]
+            out = DOCS_DIR / item["slug"].strip("/") / "index.html"
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(render_longtail(item, cfg, loaded[cfg["id"]], alt_groups), encoding="utf-8")
+            count += 1
+
     (DOCS_DIR / "robots.txt").write_text(render_robots(), encoding="utf-8")
-    (DOCS_DIR / "sitemap.xml").write_text(render_sitemap(), encoding="utf-8")
-    print(f"Generated {count} HTML pages across {len(LANGUAGES)} languages + docs/robots.txt + docs/sitemap.xml")
+    (DOCS_DIR / "sitemap.xml").write_text(render_sitemap(longtail_items, alt_groups), encoding="utf-8")
+    print(
+        f"Generated {count} HTML pages ({len(LANGUAGES)} languages × {len(PAGES)} core + {len(longtail_items)} long-tail) "
+        "+ docs/robots.txt + docs/sitemap.xml"
+    )
     return 0
 
 

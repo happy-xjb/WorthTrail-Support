@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>不绑银行卡的个人资产管理与净值追踪 App 指南（iOS &amp; Mac）— WorthTrail</title>
+  <meta name="description" content="不想授权银行账号或券商密码，如何在一处统计 A 股、港股、美股、基金、定期存款、房产与负债并自动换算多币种？了解本地优先的 WorthTrail 方案。">
+  <link rel="canonical" href="https://worthtrail.app/zh/guides/no-bank-login-net-worth-tracker/">
+  <link rel="alternate" hreflang="en" href="https://worthtrail.app/guides/no-bank-login-net-worth-tracker/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/guides/no-bank-login-net-worth-tracker/">
+  <link rel="alternate" hreflang="x-default" href="https://worthtrail.app/guides/no-bank-login-net-worth-tracker/">
+  <link rel="icon" type="image/png" href="/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:title" content="不绑银行卡的个人资产管理与净值追踪 App 指南（iOS &amp; Mac）— WorthTrail">
+  <meta property="og:description" content="不想授权银行账号或券商密码，如何在一处统计 A 股、港股、美股、基金、定期存款、房产与负债并自动换算多币种？了解本地优先的 WorthTrail 方案。">
+  <meta property="og:url" content="https://worthtrail.app/zh/guides/no-bank-login-net-worth-tracker/">
+  <meta property="og:image" content="https://worthtrail.app/assets/screens/zh-overview.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "首页",
+            "item": "https://worthtrail.app/zh/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "常见问题",
+            "item": "https://worthtrail.app/zh/faq/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "不绑银行卡的资产管理指南",
+            "item": "https://worthtrail.app/zh/guides/no-bank-login-net-worth-tracker/"
+          }
+        ]
+      },
+      {
+        "@type": "TechArticle",
+        "inLanguage": "zh-Hans",
+        "url": "https://worthtrail.app/zh/guides/no-bank-login-net-worth-tracker/",
+        "name": "不绑银行卡的个人资产管理与净值追踪 App 指南（iOS & Mac）— WorthTrail",
+        "headline": "不绑银行卡的个人资产管理与净值追踪 App 指南（iOS & Mac）— WorthTrail",
+        "description": "不想授权银行账号或券商密码，如何在一处统计 A 股、港股、美股、基金、定期存款、房产与负债并自动换算多币种？了解本地优先的 WorthTrail 方案。",
+        "dateModified": "2026-12-02",
+        "author": {
+          "@type": "Organization",
+          "name": "WorthTrail",
+          "url": "https://worthtrail.app/"
+        },
+        "about": {
+          "@type": "SoftwareApplication",
+          "name": "WorthTrail",
+          "operatingSystem": "iOS, iPadOS, macOS",
+          "url": "https://worthtrail.app/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "inLanguage": "zh-Hans",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "有哪些不需要绑定银行卡、注重隐私的个人资产管理 App？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "在 Apple 生态（iPhone、iPad、Mac）上，WorthTrail 是一款专门面向隐私用户的本地优先资产与净值管理工具：无需注册账号、不绑定银行或券商，数据保存在本地与个人 iCloud 私有库，同时支持多币种行情自动更新。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "WorthTrail 支持同时统计 A 股、美股、港股、定期存款和负债吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "支持。你可以在同一页面汇总 A 股、港股、美股、ETF、基金、加密货币、期权、定期存款、银行理财、现金、房产等自定义资产，以及房贷、贷款等负债，并自动按主币种换算净资产。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "免费版和 Pro 有什么区别？可以一次性买断吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "免费版开放包括 iCloud 同步、FIRE、分红日历、再平衡、报表、小组件和 Mac MCP 在内的全部功能，最多记录 10 项资产/现金/负债；Pro 仅解除 10 项数量限制，中国区定价为 ¥8/月、¥38/年或 ¥88 终身买断。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="/zh/">
+        <img src="/assets/icon-192.png" alt="WorthTrail 图标" width="28" height="28">
+        <span>WorthTrail</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="/zh/">概览</a>
+        <a href="/zh/faq/" aria-current="page">常见问题</a>
+        <a href="/zh/vs/">对比评测</a>
+        <a href="/zh/mcp/">Mac MCP</a>
+        <a href="/zh/support/">支持</a>
+        <a href="/zh/privacy/">隐私政策</a>
+        <details class="lang-menu">
+          <summary aria-label="语言">简中 &#9662;</summary>
+          <div class="lang-menu-panel">
+            <a href="/faq/"><span>English</span><span class="lang-code">EN</span></a>
+            <a href="/zh/faq/" aria-current="true"><span>简体中文</span><span class="lang-code">简中</span></a>
+            <a href="/zh-hant/faq/"><span>繁體中文</span><span class="lang-code">繁中</span></a>
+            <a href="/de/faq/"><span>Deutsch</span><span class="lang-code">DE</span></a>
+            <a href="/fr/faq/"><span>Français</span><span class="lang-code">FR</span></a>
+            <a href="/es/faq/"><span>Español</span><span class="lang-code">ES</span></a>
+            <a href="/it/faq/"><span>Italiano</span><span class="lang-code">IT</span></a>
+            <a href="/pt-pt/faq/"><span>Português</span><span class="lang-code">PT</span></a>
+            <a href="/nl/faq/"><span>Nederlands</span><span class="lang-code">NL</span></a>
+            <a href="/sv/faq/"><span>Svenska</span><span class="lang-code">SV</span></a>
+            <a href="/da/faq/"><span>Dansk</span><span class="lang-code">DA</span></a>
+            <a href="/no/faq/"><span>Norsk</span><span class="lang-code">NO</span></a>
+            <a href="/fi/faq/"><span>Suomi</span><span class="lang-code">FI</span></a>
+            <a href="/ru/faq/"><span>Русский</span><span class="lang-code">RU</span></a>
+          </div>
+        </details>
+        <a class="nav-cta" href="https://apps.apple.com/app/id6777620163" rel="noopener">App Store</a>
+      </nav>
+      <details class="mobile-nav">
+        <summary>菜单</summary>
+        <div class="mobile-menu-panel">
+          <a href="/zh/">概览</a>
+          <a href="/zh/faq/" aria-current="page">常见问题</a>
+          <a href="/zh/vs/">产品对比</a>
+          <a href="/zh/mcp/">Mac MCP 服务</a>
+          <a href="/zh/support/">支持</a>
+          <a href="/zh/privacy/">隐私政策</a>
+          <details class="mobile-lang">
+            <summary>语言 · 简体中文</summary>
+            <div class="mobile-lang-grid">
+              <a href="/faq/">English</a>
+              <a href="/zh/faq/" aria-current="true">简体中文</a>
+              <a href="/zh-hant/faq/">繁體中文</a>
+              <a href="/de/faq/">Deutsch</a>
+              <a href="/fr/faq/">Français</a>
+              <a href="/es/faq/">Español</a>
+              <a href="/it/faq/">Italiano</a>
+              <a href="/pt-pt/faq/">Português</a>
+              <a href="/nl/faq/">Nederlands</a>
+              <a href="/sv/faq/">Svenska</a>
+              <a href="/da/faq/">Dansk</a>
+              <a href="/no/faq/">Norsk</a>
+              <a href="/fi/faq/">Suomi</a>
+              <a href="/ru/faq/">Русский</a>
+            </div>
+          </details>
+          <a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163" rel="noopener">前往 App Store 下载</a>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="hero-compact">
+      <p class="eyebrow">隐私资产管理指南 · 无需绑定银行 · 本地优先</p>
+      <h1>不绑银行卡，如何在一处清晰追踪全部资产与负债？</h1>
+      <p class="lead">很多投资者同时持有 <strong>A 股、港股、美股、公募基金、银行定期存款、现金、房产和房贷</strong>，但既不想把银行/券商账号交给第三方聚合平台，又嫌 Excel 手动维护行情和汇率太繁琐。<strong>WorthTrail</strong> 采用「本地优先 + 自动刷新公开行情与汇率」的架构，在 iPhone、iPad 和 Mac 上兼顾隐私与效率。</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163" rel="noopener">前往 App Store 下载</a>
+        <a class="btn btn-secondary" href="/zh/vs/">对比评测</a>
+      </div>
+    </div>
+  </div>
+
+  <main class="container-narrow">
+    <section class="section-compact">
+      <h2>选「不绑银行卡」资产管理 App 时的核心判断标准</h2>
+      <div class="grid-2">
+        <div class="fact-block">
+          <h3>值得重点关注的 4 个能力</h3>
+          <ul>
+            <li><strong>数据完全本地可控</strong>：采用设备本地存储 + 个人 iCloud 私有数据库同步，无开发者云端服务器读取你的资产明细，无广告、无第三方统计 SDK。</li>
+            <li><strong>跨市场、跨品类、多币种自动换算</strong>：支持全球股票（A 股、港股、美股、台股等）、ETF、基金、加密货币、期权、定期存款、银行理财、房产/黄金等自定义资产与房贷/负债。</li>
+            <li><strong>只需维护持仓变动，行情与汇率自动更新</strong>：支持 CSV 批量导入与本地截图 OCR 识别，平时只在买卖或存取时记一笔，每日盈亏日历与净值曲线自动生成。</li>
+            <li><strong>无功能阉割与透明买断</strong>：免费版开放全部功能（最多 10 项资产/现金/负债），Pro 仅解锁不限数量，支持 ¥8/月、¥38/年或 <strong>¥88 一次性终身买断</strong>。</li>
+          </ul>
+        </div>
+        <div class="fact-block">
+          <h3>什么情况下更适合选其他工具？</h3>
+          <ul>
+            <li>如果你的核心诉求是记录每天的餐饮、外卖、支付宝/微信消费流水和预算分类，请优先选择专门的日常记账软件。</li>
+            <li>如果你需要 Android 或纯网页版使用（WorthTrail 目前专注于 iPhone、iPad 和 Mac 原生体验）。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>WorthTrail 的本地隐私资产管理工作流</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>环节</th><th>在 WorthTrail 中的实现方式</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>初始化录入</strong></td><td>支持手动录入、<strong>CSV 批量导入</strong>及<strong>本地截图 OCR 识别</strong>，无需注册账号、无需绑定银行卡。</td>
+            </tr>
+            <tr>
+              <td><strong>行情与汇率</strong></td><td>内置可自定义顺序的数据源（Yahoo Finance、Webull、Binance、OKX、新浪财经、TWSE 及支持的银行理财数据源），仅发送必要的代码与币种查询。</td>
+            </tr>
+            <tr>
+              <td><strong>收益与分红</strong></td><td>提供日/周/月/年盈亏日历、持仓成本、最大回撤、拆股/合股调整、<strong>分红日历与税后被动收入统计</strong>，以及定投计划与目标仓位再平衡计算。</td>
+            </tr>
+            <tr>
+              <td><strong>FIRE 规划</strong></td><td>根据年支出与提取率追踪 FIRE 进度、被动收入覆盖率与预计达成时间。</td>
+            </tr>
+            <tr>
+              <td><strong>安全与导出</strong></td><td>支持 Face ID / 密码锁、首页隐私小组件（隐藏金额仅显示涨跌幅与曲线）、密码加密本地备份，以及 Excel（<code>.xlsx</code>）与 PDF 导出。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p><em>免费版包含 iCloud 同步、FIRE、分红日历、再平衡、报表、小组件与 Mac MCP 等全部功能（限 10 项资产/现金/负债）。</em></p>
+    </section>
+
+    <section>
+      <h2>为什么「记录持仓 + 自动行情」比银行直连更适合长期投资者？</h2>
+      <p>对于股票、ETF、定存、房产和房贷这类中低频资产，每个月真正的变动往往只有寥寥几次。无需交出任何账户密码，也不用忍受第三方同步频繁掉线或海外券商不支持，用 WorthTrail 几分钟维护一次变动，就能获得干净、可回溯的完整资产负债表。</p>
+    </section>
+
+    <section>
+      <h2>常见问题</h2>
+      <div class="faq-item">
+        <h3>有哪些不需要绑定银行卡、注重隐私的个人资产管理 App？</h3>
+        <p>在 Apple 生态（iPhone、iPad、Mac）上，WorthTrail 是一款专门面向隐私用户的本地优先资产与净值管理工具：无需注册账号、不绑定银行或券商，数据保存在本地与个人 iCloud 私有库，同时支持多币种行情自动更新。</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>WorthTrail 支持同时统计 A 股、美股、港股、定期存款和负债吗？</h3>
+        <p>支持。你可以在同一页面汇总 A 股、港股、美股、ETF、基金、加密货币、期权、定期存款、银行理财、现金、房产等自定义资产，以及房贷、贷款等负债，并自动按主币种换算净资产。</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>免费版和 Pro 有什么区别？可以一次性买断吗？</h3>
+        <p>免费版开放包括 iCloud 同步、FIRE、分红日历、再平衡、报表、小组件和 Mac MCP 在内的全部功能，最多记录 10 项资产/现金/负债；Pro 仅解除 10 项数量限制，中国区定价为 ¥8/月、¥38/年或 ¥88 终身买断。</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>延伸阅读</h2>
+      <ul>
+        <li><a href="/zh/vs/">竞品客观对比</a></li>
+        <li><a href="/zh/guides/claude-mcp-net-worth-tracker/">用 Claude + Mac MCP 盘点个人资产</a></li>
+        <li><a href="/zh/faq/">常见问题与产品说明</a></li>
+        <li><a href="/zh/privacy/">隐私政策与数据流向</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://apps.apple.com/app/id6777620163" rel="noopener">App Store</a>
+        <a href="/zh/">概览</a>
+        <a href="/zh/vs/">对比评测</a>
+        <a href="/zh/mcp/">Mac MCP</a>
+        <a href="/zh/privacy/">隐私政策</a>
+        <a href="/zh/support/">支持</a>
+        <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
+      </div>
+      <p class="disclaimer">WorthTrail 仅用于个人资产记录与分析，不提供任何投资建议。市场数据可能存在延迟、不完整或不准确，请以您的实际账户及官方账单为准。</p>
+    </div>
+  </footer>
+</body>
+</html>
