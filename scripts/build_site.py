@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Static site generator for worthtrail.app (13 languages × 6 pages = 78 pages).
+"""Static site generator for worthtrail.app (14 languages × 6 pages = 84 pages).
 
 Zero external dependencies. Reads content/<lang>.json and writes static HTML
-pages plus sitemap.xml into docs/.
+pages, robots.txt, and sitemap.xml into docs/.
 """
 
 from __future__ import annotations
@@ -20,7 +20,8 @@ DOCS_DIR = ROOT / "docs"
 SITE_ORIGIN = "https://worthtrail.app"
 APP_STORE_URL = "https://apps.apple.com/app/id6777620163"
 SUPPORT_EMAIL = "support@worthtrail.app"
-LASTMOD = "2026-11-27"
+GITHUB_REPO_URL = "https://github.com/happy-xjb/WorthTrail-Support"
+LASTMOD = "2026-12-02"
 
 LANGUAGES = [
     {"id": "en", "prefix": "", "hreflang": "en", "html_lang": "en", "name": "English", "short": "EN", "screen": "en"},
@@ -208,6 +209,12 @@ def render_home(lang_cfg: dict, data: dict) -> str:
     sc = lang_cfg["screen"]
     overview_img = f"{SITE_ORIGIN}/assets/screens/{sc}-overview.webp"
 
+    feature_list = [
+        f"{item['title']}: {item['desc']}" for item in h["pillars"]
+    ] + [
+        f"{item['title']}: {item['desc']}" for item in h["screens"]
+    ]
+
     json_ld = {
         "@context": "https://schema.org",
         "@graph": [
@@ -220,6 +227,11 @@ def render_home(lang_cfg: dict, data: dict) -> str:
                 "url": page_url(lang_cfg, "home"),
                 "downloadUrl": APP_STORE_URL,
                 "installUrl": APP_STORE_URL,
+                "softwareHelp": {
+                    "@type": "CreativeWork",
+                    "url": page_url(lang_cfg, "support"),
+                },
+                "sameAs": [APP_STORE_URL, GITHUB_REPO_URL],
                 "image": overview_img,
                 "screenshot": [
                     f"{SITE_ORIGIN}/assets/screens/{sc}-overview.webp",
@@ -229,6 +241,7 @@ def render_home(lang_cfg: dict, data: dict) -> str:
                     f"{SITE_ORIGIN}/assets/screens/{sc}-ai.webp",
                 ],
                 "description": h["meta_description"],
+                "featureList": feature_list,
                 "offers": [
                     {"@type": "Offer", "name": h["offers"][0], "price": "0", "priceCurrency": h["offer_currency"]},
                     {"@type": "Offer", "name": h["offers"][1], "price": h["offer_prices"][0], "priceCurrency": h["offer_currency"]},
@@ -242,7 +255,7 @@ def render_home(lang_cfg: dict, data: dict) -> str:
                 "url": f"{SITE_ORIGIN}/",
                 "logo": f"{SITE_ORIGIN}/assets/icon-192.png",
                 "email": SUPPORT_EMAIL,
-                "sameAs": [APP_STORE_URL, "https://github.com/happy-xjb/WorthTrail-Support"],
+                "sameAs": [APP_STORE_URL, GITHUB_REPO_URL],
             },
         ],
     }
@@ -847,6 +860,23 @@ def render_privacy(lang_cfg: dict, data: dict) -> str:
 """
 
 
+def render_robots() -> str:
+    bots = [
+        "*",
+        "GPTBot",
+        "OAI-SearchBot",
+        "ChatGPT-User",
+        "ClaudeBot",
+        "Claude-SearchBot",
+        "PerplexityBot",
+        "Google-Extended",
+        "Applebot-Extended",
+        "Bingbot",
+    ]
+    blocks = [f"User-agent: {bot}\nAllow: /" for bot in bots]
+    return "\n\n".join(blocks) + f"\n\nSitemap: {SITE_ORIGIN}/sitemap.xml\n"
+
+
 def render_sitemap() -> str:
     entries = []
     for page in PAGES:
@@ -904,8 +934,9 @@ def build() -> int:
             out.write_text(rendered, encoding="utf-8")
             count += 1
 
+    (DOCS_DIR / "robots.txt").write_text(render_robots(), encoding="utf-8")
     (DOCS_DIR / "sitemap.xml").write_text(render_sitemap(), encoding="utf-8")
-    print(f"Generated {count} HTML pages across {len(LANGUAGES)} languages + docs/sitemap.xml")
+    print(f"Generated {count} HTML pages across {len(LANGUAGES)} languages + docs/robots.txt + docs/sitemap.xml")
     return 0
 
 
