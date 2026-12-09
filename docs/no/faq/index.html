@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>WorthTrail FAQ — Nettoformue uten bankinnlogging</title>
-  <meta name="description" content="Svar på vanlige spørsmål om WorthTrail: personvern uten bankinnlogging, flere valutaer, engangskjøp, utbytte, FIRE, datakilder og Mac MCP.">
+  <meta name="description" content="Svar på vanlige spørsmål om WorthTrail: personvern uten bankinnlogging, flere valutaer, engangskjøp, utbytte, FIRE, datakilder og lokal MCP.">
   <link rel="canonical" href="https://worthtrail.app/no/faq/">
   <link rel="alternate" hreflang="en" href="https://worthtrail.app/faq/">
   <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/faq/">
@@ -80,10 +80,10 @@
       },
       {
         "@type": "Question",
-        "name": "Hvordan fungerer den lokale Mac MCP-serveren?",
+        "name": "Hvordan fungerer den lokale MCP-serveren på Mac, iPhone og iPad?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "På Mac har WorthTrail en valgfri lokal Streamable HTTP MCP-server på http://127.0.0.1:47821/mcp sikret med Bearer-token i Nøkkelring for Claude Code, Claude Desktop og Codex. Skriving er av som standard og krever totrinnsbekreftelse."
+          "text": "WorthTrail har på Mac, iPhone og iPad en valgfri lokal Streamable HTTP MCP-server beskyttet med Bearer-token i Apple Nøkkelring for Claude Code, Claude Desktop og Codex. På Mac lytter den på http://127.0.0.1:47821/mcp; på iPhone og iPad kjører den som en forgrunnsøkt på privat Wi-Fi eller delt internett (http://<lokal-ip>:47821/mcp) for Windows- og Mac-datamaskiner på samme nettverk. Skriving er slått av som standard og krever totrinnsbekreftelse."
         }
       },
       {
@@ -117,7 +117,7 @@
         <a href="/no/">Oversikt</a>
         <a href="/no/faq/" aria-current="page">FAQ</a>
         <a href="/no/vs/">Sammenlign</a>
-        <a href="/no/mcp/">Mac MCP</a>
+        <a href="/no/mcp/">Lokal MCP</a>
         <a href="/no/support/">Støtte</a>
         <a href="/no/privacy/">Personvern</a>
         <details class="lang-menu">
@@ -147,7 +147,7 @@
           <a href="/no/">Oversikt</a>
           <a href="/no/faq/" aria-current="page">Ofte stilte spørsmål</a>
           <a href="/no/vs/">Sammenlign alternativer</a>
-          <a href="/no/mcp/">Mac MCP-server</a>
+          <a href="/no/mcp/">Lokal MCP-server</a>
           <a href="/no/support/">Støtte</a>
           <a href="/no/privacy/">Personvernerklæring</a>
           <details class="mobile-lang">
@@ -179,7 +179,7 @@
     <div class="hero-compact">
       <p class="eyebrow">Fakta &amp; svar</p>
       <h1>Ofte stilte spørsmål</h1>
-      <p class="lead">Rette svar om personvern, eiendelstyper, priser og den lokale Mac MCP-serveren.</p>
+      <p class="lead">Rette svar om personvern, eiendelstyper, priser og den lokale lokal MCP-serveren.</p>
     </div>
   </div>
 
@@ -216,8 +216,8 @@
       </div>
 
       <div class="faq-item">
-        <h3>Hvordan fungerer den lokale Mac MCP-serveren?</h3>
-        <p>På Mac tilbyr WorthTrail en valgfri lokal Streamable HTTP MCP-server (<code>http://127.0.0.1:47821/mcp</code>) med Bearer-token i macOS Nøkkelring. Koble til Claude Code, Claude Desktop eller Codex for å spørre om nettoformue, beholdninger, ytelse, utbytte og FIRE. Skriving er av som standard og krever alltid forhåndsvisning og bekreftelseskode. Se <a href="/no/mcp/">Mac MCP-guiden</a>.</p>
+        <h3>Hvordan fungerer den lokale MCP-serveren på Mac, iPhone og iPad?</h3>
+        <p>WorthTrail har på <strong>Mac, iPhone og iPad</strong> en valgfri lokal Streamable HTTP MCP-server beskyttet med Bearer-token i Apple Nøkkelring for Claude Code, Claude Desktop eller Codex. På <strong>Mac</strong> lytter den på <code>http://127.0.0.1:47821/mcp</code>; på <strong>iPhone og iPad</strong> kjører den som en forgrunnsøkt på privat Wi-Fi eller delt internett (<code>http://&lt;lokal-ip&gt;:47821/mcp</code>) slik at en Windows- eller Mac-datamaskin i nærheten kan koble til direkte. Skriving er slått av som standard og krever forhåndsvisning og bekreftelseskode. Se <a href="/no/mcp/">guiden for lokal MCP</a>.</p>
       </div>
 
       <div class="faq-item">
@@ -238,7 +238,7 @@
         <a href="https://apps.apple.com/app/id6777620163" rel="noopener">App Store</a>
         <a href="/no/">Oversikt</a>
         <a href="/no/vs/">Sammenlign</a>
-        <a href="/no/mcp/">Mac MCP</a>
+        <a href="/no/mcp/">Lokal MCP</a>
         <a href="/no/privacy/">Personvernerklæring</a>
         <a href="/no/support/">Støtte</a>
         <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>

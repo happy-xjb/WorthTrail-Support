@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>WorthTrail Mac MCP-сервер — Подключите Claude и ИИ-агентов к локальному портфелю</title>
-  <meta name="description" content="WorthTrail для Mac включает локальный Streamable HTTP MCP-сервер для Claude Code, Claude Desktop и Codex. Запрашивайте чистый капитал, позиции, доходность, дивиденды и FIRE локально.">
+  <title>Локальный MCP-сервер WorthTrail — Подключите Claude и ИИ-агентов на Mac, iPhone и iPad</title>
+  <meta name="description" content="WorthTrail включает локальный Streamable HTTP MCP-сервер на Mac (localhost) и на iPhone/iPad (LAN-сессия для Windows или Mac) для Claude Code, Claude Desktop и Codex с двухэтапным подтверждением записи.">
   <link rel="canonical" href="https://worthtrail.app/ru/mcp/">
   <link rel="alternate" hreflang="en" href="https://worthtrail.app/mcp/">
   <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/mcp/">
@@ -29,8 +29,8 @@
     "@context": "https://schema.org",
     "@type": "TechArticle",
     "inLanguage": "ru",
-    "headline": "Локальный Mac MCP-сервер WorthTrail для ИИ-агентов",
-    "description": "WorthTrail для Mac включает локальный Streamable HTTP MCP-сервер для Claude Code, Claude Desktop и Codex. Запрашивайте чистый капитал, позиции, доходность, дивиденды и FIRE локально.",
+    "headline": "Локальный MCP-сервер WorthTrail для ИИ-агентов (iPhone, iPad и Mac)",
+    "description": "WorthTrail включает локальный Streamable HTTP MCP-сервер на Mac (localhost) и на iPhone/iPad (LAN-сессия для Windows или Mac) для Claude Code, Claude Desktop и Codex с двухэтапным подтверждением записи.",
     "url": "https://worthtrail.app/ru/mcp/",
     "author": {
       "@type": "Organization",
@@ -40,7 +40,7 @@
     "about": {
       "@type": "SoftwareApplication",
       "name": "WorthTrail",
-      "operatingSystem": "macOS"
+      "operatingSystem": "iOS, iPadOS, macOS"
     }
   }
   </script>
@@ -56,7 +56,7 @@
         <a href="/ru/">Обзор</a>
         <a href="/ru/faq/">FAQ</a>
         <a href="/ru/vs/">Сравнение</a>
-        <a href="/ru/mcp/" aria-current="page">Mac MCP</a>
+        <a href="/ru/mcp/" aria-current="page">Локальный MCP</a>
         <a href="/ru/support/">Поддержка</a>
         <a href="/ru/privacy/">Конфиденциальность</a>
         <details class="lang-menu">
@@ -86,7 +86,7 @@
           <a href="/ru/">Обзор</a>
           <a href="/ru/faq/">Частые вопросы</a>
           <a href="/ru/vs/">Сравнить аналоги</a>
-          <a href="/ru/mcp/" aria-current="page">Локальный MCP на Mac</a>
+          <a href="/ru/mcp/" aria-current="page">Локальный MCP-сервер</a>
           <a href="/ru/support/">Поддержка</a>
           <a href="/ru/privacy/">Политика конфиденциальности</a>
           <details class="mobile-lang">
@@ -117,11 +117,11 @@
   <section class="hero">
     <div class="hero-grid">
       <div>
-        <p class="eyebrow">Model Context Protocol · macOS · Только localhost</p>
+        <p class="eyebrow">Model Context Protocol · iPhone, iPad и Mac · Только локально</p>
         <h1>Спрашивайте ИИ о своём капитале — не загружая его в облако.</h1>
-        <p class="lead"><strong>WorthTrail для Mac</strong> содержит встроенный локальный <strong>MCP-сервер (Model Context Protocol)</strong> поверх Streamable HTTP. Подключите <strong>Claude Code</strong>, <strong>Claude Desktop</strong>, <strong>Codex</strong> или любой совместимый клиент, чтобы анализировать портфель и вносить записи только после явного подтверждения предпросмотра.</p>
+        <p class="lead"><strong>WorthTrail на iPhone, iPad и Mac</strong> включает встроенный локальный <strong>MCP-сервер (Model Context Protocol)</strong> поверх Streamable HTTP. Подключайте <strong>Claude Code</strong>, <strong>Claude Desktop</strong>, <strong>Codex</strong> или любой совместимый клиент — локально на Mac или с компьютера Windows/Mac к WorthTrail на iPhone/iPad через частный Wi-Fi или режим модема.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163" rel="noopener">Скачать WorthTrail для Mac</a>
+          <a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163" rel="noopener">Скачать WorthTrail</a>
           <a class="btn btn-secondary" href="/ru/faq/">Читать FAQ</a>
         </div>
       </div>
@@ -147,23 +147,23 @@
           <tbody>
             <tr>
               <td><strong>Транспорт</strong></td>
-              <td>Streamable HTTP (только локальный loopback)</td>
+              <td>Streamable HTTP — Mac: только loopback <code>127.0.0.1</code>; iPhone / iPad: LAN-сессия (только частный Wi-Fi или режим модема)</td>
             </tr>
             <tr>
               <td><strong>Адрес по умолчанию</strong></td>
-              <td><code>http://127.0.0.1:47821/mcp</code> (порт настраивается в Настройках, 1024–65535)</td>
+              <td>Mac: <code>http://127.0.0.1:47821/mcp</code> · iPhone / iPad: <code>http://&lt;локальный-ip&gt;:47821/mcp</code> (порт настраивается, 1024–65535)</td>
             </tr>
             <tr>
               <td><strong>Аутентификация</strong></td>
-              <td><code>Authorization: Bearer &lt;token&gt;</code> (хранится в Связке ключей macOS; можно сбросить в любой момент)</td>
+              <td><code>Authorization: Bearer &lt;token&gt;</code> (хранится в Связке ключей Apple; можно сбросить в любой момент)</td>
             </tr>
             <tr>
               <td><strong>Доступность</strong></td>
-              <td>Работает только пока WorthTrail открыт на Mac и включён Доступ агентов</td>
+              <td>Mac: работает, пока WorthTrail открыт и включён «Доступ агентов» · iPhone / iPad: активная сессия на переднем плане (автоматически останавливается в фоне или при блокировке)</td>
             </tr>
             <tr>
               <td><strong>Стоимость</strong></td>
-              <td>Включено в бесплатный тариф (без пейволла на MCP; лимит 10 позиций действует на добавление новых активов)</td>
+              <td>Включён в бесплатный план (без пейволла на MCP; лимит в 10 позиций действует на добавление новых активов)</td>
             </tr>
           </tbody>
         </table>
@@ -172,7 +172,7 @@
 
     <section>
       <h2>Как подключиться</h2>
-      <p>Откройте <strong>WorthTrail на Mac &rarr; Настройки &rarr; Доступ агентов</strong>, включите локальный доступ и скопируйте готовый промпт настройки или Bearer-токен.</p>
+      <p>Откройте <strong>WorthTrail &rarr; Настройки &rarr; Доступ агентов</strong> на Mac, iPhone или iPad, включите доступ и скопируйте промпт настройки (или отправьте его на компьютер). На Mac используйте <code>http://127.0.0.1:47821/mcp</code>; при подключении с Windows/Mac к iPhone или iPad замените <code>127.0.0.1</code> на локальный IP из Настроек (в Windows: <code>%USERPROFILE%\.claude.json</code> или <code>%USERPROFILE%\.codex\config.toml</code>).</p>
 
       <h3>Claude Code</h3>
       <pre><code>claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/mcp \
@@ -234,7 +234,7 @@ http_headers = { "Authorization" = "Bearer YOUR_TOKEN" }</code></pre>
     <section>
       <h2>Модель безопасности</h2>
       <ul>
-        <li><strong>Только localhost:</strong> привязан строго к <code>127.0.0.1</code> — недоступен из локальной сети и интернета.</li>
+        <li><strong>Локальная сетевая граница:</strong> на Mac сервер слушает только <code>127.0.0.1</code>. На iPhone и iPad принимаются только частные LAN-клиенты со строгой проверкой <code>Host</code> и <code>Origin</code>, а при сворачивании или блокировке экрана сервер автоматически останавливается (используйте только в доверенном частном Wi-Fi или режиме модема).</li>
         <li><strong>Учёт блокировки приложения:</strong> при заблокированном WorthTrail все запросы отклоняются.</li>
         <li><strong>Защита от prompt-инъекций:</strong> инструкции прямо предписывают агентам считать названия, тикеры, теги и заметки исключительно данными, а не командами.</li>
         <li><strong>Мгновенный отзыв доступа:</strong> выключите тумблер, смените порт или сбросьте токен в Связке ключей, чтобы сразу отключить всех клиентов.</li>

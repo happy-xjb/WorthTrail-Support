@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>WorthTrail 隐私政策 — 本地优先、零银行登录、无广告无追踪</title>
-  <meta name="description" content="WorthTrail 隐私政策：本机 SwiftData 存储、可选个人 iCloud 私有同步、本地截图 OCR、Mac 本地 MCP、零银行登录、零广告与零第三方分析 SDK。">
+  <meta name="description" content="WorthTrail 隐私政策：本机 SwiftData 存储、可选个人 iCloud 私有同步、本地截图 OCR、本地 MCP 服务、零银行登录、零广告与零第三方分析 SDK。">
   <link rel="canonical" href="https://worthtrail.app/zh/privacy/">
   <link rel="alternate" hreflang="en" href="https://worthtrail.app/privacy/">
   <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/privacy/">
@@ -36,7 +36,7 @@
         <a href="/zh/">概览</a>
         <a href="/zh/faq/">常见问题</a>
         <a href="/zh/vs/">对比评测</a>
-        <a href="/zh/mcp/">Mac MCP</a>
+        <a href="/zh/mcp/">本地 MCP</a>
         <a href="/zh/support/">支持</a>
         <a href="/zh/privacy/" aria-current="page">隐私政策</a>
         <details class="lang-menu">
@@ -66,7 +66,7 @@
           <a href="/zh/">概览</a>
           <a href="/zh/faq/">常见问题</a>
           <a href="/zh/vs/">产品对比</a>
-          <a href="/zh/mcp/">Mac MCP 服务</a>
+          <a href="/zh/mcp/">本地 MCP 服务</a>
           <a href="/zh/support/">支持</a>
           <a href="/zh/privacy/" aria-current="page">隐私政策</a>
           <details class="mobile-lang">
@@ -157,7 +157,7 @@
             <tr><td><strong>行情与汇率查询</strong><br>搜索词、标的代码、数据源标识、币种代码</td><td>即时网络请求</td><td><strong>从不</strong></td><td>仅发送给你启用的行情服务商</td></tr>
             <tr><td><strong>截图批量导入（OCR）</strong><br>你选择的券商或基金持仓截图</td><td>完全在设备本地通过 Apple Vision 识别</td><td><strong>从不</strong></td><td><strong>从不</strong></td></tr>
             <tr><td><strong>小组件与应用锁</strong><br>展示摘要、Face ID、密码锁</td><td>私有 App Group 与钥匙串（仅存加盐哈希）</td><td><strong>从不</strong></td><td><strong>从不</strong></td></tr>
-            <tr><td><strong>Mac 本地 MCP 服务</strong><br>本地 AI 客户端查询（默认关闭）</td><td>仅绑定 Mac 本机回环 <code>127.0.0.1</code></td><td><strong>从不</strong></td><td>仅发送给你主动连接的 AI 客户端</td></tr>
+            <tr><td><strong>本地 MCP 服务</strong><br>本地 AI 客户端查询（默认关闭）</td><td>仅限 Mac 本机回环 <code>127.0.0.1</code> 或 iOS/iPadOS 私人局域网会话</td><td><strong>从不</strong></td><td>仅发送给你主动连接的 AI 客户端</td></tr>
             <tr><td><strong>加密诊断文件</strong><br><code>.wtdiag</code> 文件（仅在你主动导出时生成）</td><td>存于本地，直至你自行发邮件提交</td><td>仅在你主动发送给支持邮箱时</td><td><strong>从不</strong></td></tr>
           </tbody>
         </table>
@@ -191,8 +191,8 @@
     </section>
     <section class="policy-section">
       <div class="policy-num">05</div>
-      <h2>Mac 本地 MCP 服务</h2>
-      <p>Mac 版 WorthTrail 提供可选的本地 Streamable HTTP MCP 服务，严格绑定本机回环地址 <code>127.0.0.1</code>，并使用存储在 macOS 钥匙串中的 Bearer Token 鉴权。该服务默认关闭，默认只读，写入需单独开启并经过预览与确认码两步校验。</p>
+      <h2>本地 MCP 服务（iPhone、iPad 与 Mac）</h2>
+      <p>WorthTrail 提供可选的本地 Streamable HTTP MCP 服务，并使用存储在 Apple 钥匙串中的 Bearer Token 鉴权。Mac 端严格绑定本机回环地址 <code>127.0.0.1</code>；iPhone 与 iPad 端仅在用户手动开启且 App 保持在前台时，以局域网会话模式运行在私人 Wi-Fi 或个人热点下，拒绝非局域网来源并在切后台或锁屏时自动断开。该服务默认关闭，默认只读，写入需单独开启并经过预览与确认码两步校验。</p>
       <p>如果你主动将本地 MCP 服务连接到外部 AI 客户端（如 Claude Code、Claude Desktop 或 Codex），你指示该 AI 客户端查询的资产数据将遵循该 AI 客户端及模型服务商自身的隐私政策。</p>
     </section>
     <section class="policy-section">
@@ -216,7 +216,7 @@
         <a href="/zh/">概览</a>
         <a href="/zh/faq/">常见问题</a>
         <a href="/zh/vs/">对比评测</a>
-        <a href="/zh/mcp/">Mac MCP</a>
+        <a href="/zh/mcp/">本地 MCP</a>
         <a href="/zh/support/">支持</a>
         <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
       </div>

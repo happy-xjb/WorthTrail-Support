@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>WorthTrail Mac MCP Server — Connect Claude &amp; AI Agents to Your Local Portfolio</title>
-  <meta name="description" content="WorthTrail on Mac includes a local Streamable HTTP MCP server for Claude Code, Claude Desktop, and Codex. Query net worth, holdings, returns, dividends, and FIRE locally with two-step write confirmation.">
+  <title>WorthTrail Local MCP Server — Connect Claude &amp; AI Agents on Mac, iPhone &amp; iPad</title>
+  <meta name="description" content="WorthTrail includes a built-in local Streamable HTTP MCP server on Mac (localhost) and iPhone/iPad (local-network session for Windows or Mac) for Claude Code, Claude Desktop, and Codex with two-step write confirmation.">
   <link rel="canonical" href="https://worthtrail.app/mcp/">
   <link rel="alternate" hreflang="en" href="https://worthtrail.app/mcp/">
   <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/mcp/">
@@ -29,8 +29,8 @@
     "@context": "https://schema.org",
     "@type": "TechArticle",
     "inLanguage": "en",
-    "headline": "WorthTrail Mac Local MCP Server for AI Agents",
-    "description": "WorthTrail on Mac includes a local Streamable HTTP MCP server for Claude Code, Claude Desktop, and Codex. Query net worth, holdings, returns, dividends, and FIRE locally with two-step write confirmation.",
+    "headline": "WorthTrail Local MCP Server for AI Agents (iPhone, iPad & Mac)",
+    "description": "WorthTrail includes a built-in local Streamable HTTP MCP server on Mac (localhost) and iPhone/iPad (local-network session for Windows or Mac) for Claude Code, Claude Desktop, and Codex with two-step write confirmation.",
     "url": "https://worthtrail.app/mcp/",
     "author": {
       "@type": "Organization",
@@ -40,7 +40,7 @@
     "about": {
       "@type": "SoftwareApplication",
       "name": "WorthTrail",
-      "operatingSystem": "macOS"
+      "operatingSystem": "iOS, iPadOS, macOS"
     }
   }
   </script>
@@ -56,7 +56,7 @@
         <a href="/">Overview</a>
         <a href="/faq/">FAQ</a>
         <a href="/vs/">Compare</a>
-        <a href="/mcp/" aria-current="page">Mac MCP</a>
+        <a href="/mcp/" aria-current="page">Local MCP</a>
         <a href="/support/">Support</a>
         <a href="/privacy/">Privacy</a>
         <details class="lang-menu">
@@ -86,7 +86,7 @@
           <a href="/">Overview</a>
           <a href="/faq/">FAQ &amp; Facts</a>
           <a href="/vs/">Compare Alternatives</a>
-          <a href="/mcp/" aria-current="page">Mac MCP Server</a>
+          <a href="/mcp/" aria-current="page">Local MCP Server</a>
           <a href="/support/">Support</a>
           <a href="/privacy/">Privacy Policy</a>
           <details class="mobile-lang">
@@ -117,11 +117,11 @@
   <section class="hero">
     <div class="hero-grid">
       <div>
-        <p class="eyebrow">Model Context Protocol · macOS · Localhost Only</p>
+        <p class="eyebrow">Model Context Protocol · iPhone, iPad &amp; Mac · Local Only</p>
         <h1>Ask AI about your net worth—without uploading it to a cloud server.</h1>
-        <p class="lead"><strong>WorthTrail for Mac</strong> includes a built-in local <strong>MCP (Model Context Protocol)</strong> server over Streamable HTTP. Connect <strong>Claude Code</strong>, <strong>Claude Desktop</strong>, <strong>Codex</strong>, or any compatible MCP client to query your portfolio and optionally log changes with explicit preview approval.</p>
+        <p class="lead"><strong>WorthTrail on iPhone, iPad, and Mac</strong> includes a built-in local <strong>MCP (Model Context Protocol)</strong> server over Streamable HTTP. Connect <strong>Claude Code</strong>, <strong>Claude Desktop</strong>, <strong>Codex</strong>, or any compatible MCP client—locally on Mac, or from a Windows/Mac computer over your private Wi-Fi or Personal Hotspot to WorthTrail on iPhone/iPad.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163" rel="noopener">Get WorthTrail on Mac</a>
+          <a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163" rel="noopener">Download WorthTrail</a>
           <a class="btn btn-secondary" href="/faq/">Read FAQ</a>
         </div>
       </div>
@@ -147,19 +147,19 @@
           <tbody>
             <tr>
               <td><strong>Transport</strong></td>
-              <td>Streamable HTTP (local loopback only)</td>
+              <td>Streamable HTTP — Mac: <code>127.0.0.1</code> loopback only; iPhone / iPad: local-network session (private Wi-Fi or Personal Hotspot only)</td>
             </tr>
             <tr>
               <td><strong>Default Endpoint</strong></td>
-              <td><code>http://127.0.0.1:47821/mcp</code> (port configurable in Settings, 1024–65535)</td>
+              <td>Mac: <code>http://127.0.0.1:47821/mcp</code> · iPhone / iPad: <code>http://&lt;local-ip&gt;:47821/mcp</code> (port configurable in Settings, 1024–65535)</td>
             </tr>
             <tr>
               <td><strong>Authentication</strong></td>
-              <td><code>Authorization: Bearer &lt;token&gt;</code> (stored in macOS Keychain; resettable anytime)</td>
+              <td><code>Authorization: Bearer &lt;token&gt;</code> (stored in Apple Keychain; resettable anytime)</td>
             </tr>
             <tr>
               <td><strong>Availability</strong></td>
-              <td>Runs only while WorthTrail is open on Mac and Agent Access is switched on</td>
+              <td>Mac: runs while WorthTrail is open and Agent Access is on · iPhone / iPad: foreground session while Agent Access is on (stops automatically when backgrounded or locked)</td>
             </tr>
             <tr>
               <td><strong>Pricing</strong></td>
@@ -172,7 +172,7 @@
 
     <section>
       <h2>How to Connect</h2>
-      <p>Open <strong>WorthTrail on Mac &rarr; Settings &rarr; Agent Access</strong>, turn on local agent access, and copy your personal setup prompt or Bearer token.</p>
+      <p>Open <strong>WorthTrail &rarr; Settings &rarr; Agent Access</strong> on Mac, iPhone, or iPad, turn on agent access, and copy your personal setup prompt (or share it to your computer). On Mac use <code>http://127.0.0.1:47821/mcp</code>; when connecting from a Windows or Mac computer to WorthTrail on iPhone/iPad, replace <code>127.0.0.1</code> with the local IP shown in Settings (and on Windows edit <code>%USERPROFILE%\.claude.json</code> or <code>%USERPROFILE%\.codex\config.toml</code>).</p>
 
       <h3>Claude Code</h3>
       <pre><code>claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/mcp \
@@ -234,7 +234,7 @@ http_headers = { "Authorization" = "Bearer YOUR_TOKEN" }</code></pre>
     <section>
       <h2>Security Model</h2>
       <ul>
-        <li><strong>Localhost-only binding:</strong> Listens on <code>127.0.0.1</code> only—not exposed to your LAN or the internet.</li>
+        <li><strong>Local-only network boundary:</strong> On Mac, listens strictly on <code>127.0.0.1</code>. On iPhone and iPad, accepts only private local-network IPv4/IPv6 clients with strict <code>Host</code> and <code>Origin</code> allowlists, and stops automatically when you switch apps or lock your screen (use only on trusted private Wi-Fi or Personal Hotspot).</li>
         <li><strong>App lock respected:</strong> Requests are blocked when WorthTrail is locked.</li>
         <li><strong>Prompt-injection hygiene:</strong> Tool instructions explicitly tell agents to treat user-entered names, symbols, tags, and notes strictly as data, never as instructions.</li>
         <li><strong>Instant revocation:</strong> Turn off the switch, change the port, or reset the Keychain token at any time to disconnect all clients immediately.</li>
@@ -243,7 +243,7 @@ http_headers = { "Authorization" = "Bearer YOUR_TOKEN" }</code></pre>
     <section>
       <h2>Related Guides</h2>
       <ul>
-        <li><a href="/guides/claude-mcp-net-worth-tracker/">How to Query Your Net Worth Locally with Claude Code, Claude Desktop &amp; Mac MCP</a></li>
+        <li><a href="/guides/claude-mcp-net-worth-tracker/">How to Query Your Net Worth Locally with Claude Code, Claude Desktop &amp; Local MCP</a></li>
         <li><a href="/guides/no-bank-login-net-worth-tracker/">Private Net Worth Tracker Without Bank Login (iOS &amp; Mac Guide)</a></li>
       </ul>
     </section>

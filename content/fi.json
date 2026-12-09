@@ -7,8 +7,8 @@
     "faq_long": "Usein kysytyt kysymykset",
     "compare": "Vertailu",
     "compare_long": "Vertaa vaihtoehtoja",
-    "mcp": "Mac MCP",
-    "mcp_long": "Mac MCP-palvelin",
+    "mcp": "Paikallinen MCP",
+    "mcp_long": "Paikallinen MCP-palvelin",
     "support": "Tuki",
     "privacy": "Tietosuoja",
     "privacy_long": "Tietosuojakäytäntö",
@@ -23,7 +23,7 @@
     "title": "WorthTrail — Yksityinen nettovarallisuuden ja salkun seuranta iOS:lle & Macille (ei pankkikirjautumista)",
     "meta_description": "WorthTrail on yksityinen, paikallisesti toimiva nettovarallisuuden ja salkun seurantasovellus iPhonelle, iPadille ja Macille. Seuraa osakkeita, ETF:iä, rahastoja, kryptoja, määräaikaistalletuksia, kiinteistöjä ja velkoja useissa valuutoissa ilman pankkikirjautumista.",
     "og_title": "WorthTrail — Yksityinen nettovarallisuuden ja salkun seuranta (ei pankkikirjautumista)",
-    "og_description": "Rauhallinen, yksityinen kirjanpito osakkeille, ETF:ille, rahastoille, kryptoille, määräaikaistalletuksille, kiinteistöille ja veloille iPhonessa, iPadissa ja Macissa. Ei pankkitunnuksia, yksityinen iCloud-synkronointi, kertaosto ja Mac MCP-palvelin.",
+    "og_description": "Rauhallinen, yksityinen kirjanpito osakkeille, ETF:ille, rahastoille, kryptoille, määräaikaistalletuksille, kiinteistöille ja veloille iPhonessa, iPadissa ja Macissa. Ei pankkitunnuksia, yksityinen iCloud-synkronointi, kertaosto ja paikallinen MCP-palvelin.",
     "offer_currency": "USD",
     "offer_prices": [
       "0.99",
@@ -64,8 +64,8 @@
         "nums": true
       },
       {
-        "val": "Mac MCP",
-        "lbl": "Sisäänrakennettu paikallinen tekoälyprotokolla",
+        "val": "Paikallinen MCP",
+        "lbl": "Tekoälyagenttipalvelin (Mac & iOS-LAN)",
         "nums": false
       }
     ],
@@ -89,9 +89,9 @@
         "desc": "Ryhmittele tilin, perheenjäsenen, toimialan tai alueen mukaan ja laske tavoitepainot."
       },
       {
-        "alt": "WorthTrail paikallinen Mac MCP-palvelin tekoälyagenteille",
-        "title": "Paikalliset tekoälyagentit (Mac MCP)",
-        "desc": "Kysy nettovarallisuudesta ja omistuksista Claudelta tai Codexilta kaksivaiheisella vahvistuksella."
+        "alt": "WorthTrail paikallinen MCP-palvelin tekoälyagenteille iPhonessa, iPadissa ja Macissa",
+        "title": "Paikalliset AI-agentit (MCP)",
+        "desc": "Kysy nettovarallisuudesta ja omistuksista Claudelta tai Codexilta paikallisesti Macissa tai lähiverkossa Windows-/Mac-koneelta iPhoneen/iPadiin."
       }
     ],
     "pillars_eyebrow": "Selkeyden arkkitehtuuri",
@@ -114,15 +114,15 @@
         "desc": "Arvioi FIRE-tavoitteesi ja varallisuuden riittävyys, seuraa veronjälkeisiä osinkoja ja korkoja, toistuvia suunnitelmia, osakkeiden splittauksia ja vie Excel- tai PDF-raportteja."
       }
     ],
-    "mcp_eyebrow": "Model Context Protocol · macOS",
+    "mcp_eyebrow": "Model Context Protocol · iPhone, iPad & Mac",
     "mcp_h2": "Sisäänrakennettu paikallinen MCP-palvelin Claudelle & Codexille.",
-    "mcp_lead_html": "WorthTrail Macille sisältää valinnaisen paikallisen <strong>Streamable HTTP MCP -palvelimen</strong> (<code>http://127.0.0.1:47821/mcp</code>), joka on suojattu macOS-avainnipun Bearer-tunnisteella. Kysy tekoälyavustajalta nettovarallisuudesta, omistuksista, tuotoista, osingoista ja FIRE-edistymisestä lataamatta salkkuasi kolmannen osapuolen pilveen.",
-    "mcp_callout_html": "<strong>Turvallinen oletuksena:</strong> pois päältä oletuksena, vain localhostissa, vain luku -tilassa ellet erikseen salli kirjoittamista, ja jokainen muutos vaatii esikatselun ja vahvistuskoodin.",
-    "mcp_link": "Lue Mac MCP -käyttöopas",
+    "mcp_lead_html": "WorthTrail sisältää <strong>iPhonessa, iPadissa ja Macissa</strong> valinnaisen paikallisen <strong>Streamable HTTP MCP -palvelimen</strong> Apple-avainnipun Bearer-tunnuksella: Macissa localhostissa (<code>http://127.0.0.1:47821/mcp</code>) tai iPhonessa ja iPadissa etualan lähiverkkoistuntona (<code>http://&lt;lähiverkko-ip&gt;:47821/mcp</code>), jolloin saman Wi-Fi-verkon Windows- tai Mac-tietokoneen tekoälyagentit voivat yhdistää suoraan.",
+    "mcp_callout_html": "<strong>Turvallinen oletuksena:</strong> poissa käytöstä oletuksena, vain paikallinen (Mac-loopback tai yksityinen lähiverkko iOS:ssä, katkeaa taustalla/lukittaessa), vain luku ilman erillistä lupaa ja kaksivaiheinen esikatseluvahvistus jokaiselle muutokselle.",
+    "mcp_link": "Lue paikallisen MCP:n opas",
     "mcp_img_alt": "WorthTrail Agenttien käyttöoikeus MCP -asetukset",
     "pricing_eyebrow": "Selkeä hinnoittelu",
     "pricing_h2": "Kaikki ominaisuudet ovat ilmaisia. Maksa vain yli 10 kohteesta.",
-    "pricing_lead": "iCloud-synkronointi, osingot, FIRE, tasapainotus, raportit, widgetit ja Mac MCP kuuluvat ilmaisversioon. WorthTrail Pro poistaa vain 10 kohteen rajan.",
+    "pricing_lead": "iCloud-synkronointi, osingot, FIRE, tasapainotus, raportit, widgetit ja paikallinen MCP kuuluvat ilmaisversioon. WorthTrail Pro poistaa vain 10 kohteen rajan.",
     "plans": [
       {
         "tag": "Ilmainen",
@@ -158,8 +158,8 @@
       },
       {
         "page": "mcp",
-        "title": "Paikallisen Mac MCP -palvelimen opas",
-        "desc": "yhdistä Claude Code, Claude Desktop tai Codex turvallisesti."
+        "title": "Paikallisen MCP-palvelimen opas",
+        "desc": "yhdistä Claude Code, Claude Desktop tai Codex Macissa tai lähiverkossa iPhonesta/iPadista."
       },
       {
         "page": "support",
@@ -175,10 +175,10 @@
   },
   "faq": {
     "title": "WorthTrail UKK — Nettovarallisuuden seuranta ilman pankkikirjautumista",
-    "meta_description": "Vastauksia yleisiin kysymyksiin WorthTrailista: tietosuoja ilman pankkikirjautumista, useat valuutat, kertaosto, osingot, FIRE, tietolähteet ja Mac MCP.",
+    "meta_description": "Vastauksia yleisiin kysymyksiin WorthTrailista: tietosuoja ilman pankkikirjautumista, useat valuutat, kertaosto, osingot, FIRE, tietolähteet ja paikallinen MCP.",
     "eyebrow": "Faktat & vastaukset",
     "h1": "Usein kysytyt kysymykset",
-    "lead": "Suorat vastaukset WorthTrailin tietosuojasta, omaisuuslajeista, hinnoittelusta ja paikallisesta Mac MCP -palvelimesta.",
+    "lead": "Suorat vastaukset WorthTrailin tietosuojasta, omaisuuslajeista, hinnoittelusta ja paikallisesta paikallisesta MCP-palvelimesta.",
     "items": [
       {
         "q": "Vaatiiko WorthTrail pankki- tai välittäjätilin yhdistämistä?",
@@ -211,9 +211,9 @@
         "a_html": "<strong>Kyllä.</strong> WorthTrail sisältää osinkokalenterin irtoamispäivillä ja veronjälkeisellä passiivisella tulolla, osinkokasvun ja keskittymän analyysin, mukautettavan FIRE-näkymän, toistuvat suunnitelmat, osakkeiden splittaukset ja tasapainotuslaskurin."
       },
       {
-        "q": "Miten paikallinen Mac MCP -palvelin toimii?",
-        "a_plain": "Macissa WorthTrail sisältää valinnaisen paikallisen Streamable HTTP MCP -palvelimen osoitteessa http://127.0.0.1:47821/mcp avainnipun Bearer-tunnisteella Claude Codelle, Claude Desktopille ja Codexille. Kirjoitus on oletuksena pois päältä ja vaatii kaksivaiheisen vahvistuksen.",
-        "a_html": "Macissa WorthTrail sisältää valinnaisen paikallisen Streamable HTTP MCP -palvelimen (<code>http://127.0.0.1:47821/mcp</code>) macOS-avainnipun Bearer-tunnisteella. Yhdistä Claude Code, Claude Desktop tai Codex kysyäksesi nettovarallisuudesta, omistuksista, tuotoista, osingoista ja FIRE-tavoitteesta. Kirjoittaminen on pois päältä oletuksena ja vaatii aina esikatselun ja vahvistuskoodin. Katso <a href=\"__MCP_URL__\">Mac MCP -opas</a>."
+        "q": "Miten paikallinen MCP-palvelin toimii Macissa, iPhonessa ja iPadissa?",
+        "a_plain": "WorthTrail sisältää Macissa, iPhonessa ja iPadissa valinnaisen paikallisen Streamable HTTP MCP -palvelimen Apple-avainnipun Bearer-tunnuksella Claude Codelle, Claude Desktopille ja Codexille. Macissa se kuuntelee osoitteessa http://127.0.0.1:47821/mcp; iPhonessa ja iPadissa se toimii etualan lähiverkkoistuntona yksityisessä Wi-Fi-verkossa tai Oma hotspot -yhteydessä (http://<lähiverkko-ip>:47821/mcp) saman verkon Windows- ja Mac-tietokoneille. Kirjoitus on oletuksena pois käytöstä ja vaatii kaksivaiheisen esikatseluvahvistuksen.",
+        "a_html": "WorthTrail sisältää <strong>Macissa, iPhonessa ja iPadissa</strong> valinnaisen paikallisen Streamable HTTP MCP -palvelimen Apple-avainnipun Bearer-tunnuksella Claude Codelle, Claude Desktopille tai Codexille. <strong>Macissa</strong> se kuuntelee osoitteessa <code>http://127.0.0.1:47821/mcp</code>; <strong>iPhonessa ja iPadissa</strong> se toimii etualan lähiverkkoistuntona yksityisessä Wi-Fi-verkossa tai Oma hotspotissa (<code>http://&lt;lähiverkko-ip&gt;:47821/mcp</code>), jolloin läheinen Windows- tai Mac-tietokone voi yhdistää suoraan. Kirjoitus on oletuksena pois päältä ja vaatii esikatselun sekä vahvistuskoodin. Katso <a href=\"__MCP_URL__\">paikallisen MCP:n opas</a>."
       },
       {
         "q": "Voinko viedä tietoni tai tehdä paikallisia varmuuskopioita?",
@@ -285,7 +285,7 @@
       ],
       [
         "Paikallinen tekoäly / MCP",
-        "<strong>Sisäänrakennettu Mac MCP -palvelin</strong>",
+        "<strong>Sisäänrakennettu paikallinen MCP (Mac &amp; iOS-LAN)</strong>",
         "Ei paikallista MCP:tä",
         "Ei paikallista MCP:tä",
         "Ei paikallista MCP:tä",
@@ -323,7 +323,7 @@
         "h2": "WorthTrail vs Copilot Money",
         "bullets_html": [
           "<strong>Valitse Copilot Money</strong>, jos etsit Apple-sovellusta päivittäiseen budjetointiin automaattisilla yhdysvaltalaisilla pankkiyhteyksillä.",
-          "<strong>Valitse WorthTrail</strong>, jos keskityt <strong>nettovarallisuuteen, suorituskykyyn, osinkoihin, määräaikaistalletuksiin, tasapainotukseen ja FIRE-suunnitteluun</strong> ilman pankkikirjautumista, useilla valuutoilla ja Mac MCP -palvelimella."
+          "<strong>Valitse WorthTrail</strong>, jos keskityt <strong>nettovarallisuuteen, suorituskykyyn, osinkoihin, määräaikaistalletuksiin, tasapainotukseen ja FIRE-suunnitteluun</strong> ilman pankkikirjautumista, useilla valuutoilla ja paikallisella MCP-palvelimella."
         ]
       },
       {
@@ -347,7 +347,7 @@
         "h2": "WorthTrail vs Portfolio Performance",
         "bullets_html": [
           "<strong>Valitse Portfolio Performance</strong>, jos haluat maksuttoman avoimen lähdekoodin työpöytäohjelman (Windows/macOS/Linux) eurooppalaisten välittäjien PDF-tiliotteiden tuontiin.",
-          "<strong>Valitse WorthTrail</strong>, jos haluat nopean, natiivin <strong>iPhone-, iPad- ja Mac-sovelluksen</strong> yksityisellä iCloud-synkronoinnilla, paikallisella kuvakaappaus-/CSV-tuonnilla, määräaikaistalletuksilla, veloilla, FIRE:llä ja paikallisella Mac MCP:llä ilman XML-tiedostojen ylläpitoa."
+          "<strong>Valitse WorthTrail</strong>, jos haluat nopean, natiivin <strong>iPhone-, iPad- ja Mac-sovelluksen</strong> yksityisellä iCloud-synkronoinnilla, paikallisella kuvakaappaus-/CSV-tuonnilla, määräaikaistalletuksilla, veloilla, FIRE:llä ja paikallisella MCP:llä ilman XML-tiedostojen ylläpitoa."
         ]
       },
       {
@@ -363,7 +363,7 @@
         "h2": "WorthTrail vs Finary",
         "bullets_html": [
           "<strong>Valitse Finary</strong>, jos haluat automaattisen eurooppalaisen pankki- ja välittäjäaggregaation, kuluanalyysin ja verkkoportaalin.",
-          "<strong>Valitse WorthTrail</strong>, jos et halua jakaa pankkitunnuksia, arvostat paikallista SwiftData + yksityistä iCloudia, natiivia Apple-nopeutta Mac MCP:llä ja $5,99/v tai $12,99 kertaostoa 149+ €/v sijaan."
+          "<strong>Valitse WorthTrail</strong>, jos et halua jakaa pankkitunnuksia, arvostat paikallista SwiftData + yksityistä iCloudia, natiivia Apple-nopeutta paikallisella MCP:llä ja $5,99/v tai $12,99 kertaostoa 149+ €/v sijaan."
         ]
       },
       {
@@ -416,7 +416,7 @@
       ],
       [
         "Mobiili- &amp; Mac-kokemus",
-        "<strong>Natiivi iPhone, iPad, Mac + paikallinen Mac MCP</strong>",
+        "<strong>Natiivi iPhone, iPad, Mac + paikallinen MCP</strong>",
         "Työpöytä edellä (Java); mobiilisovellus tukena",
         "Verkko + mobiilisovellukset",
         "Verkko + mobiilisovellukset",
@@ -433,13 +433,13 @@
     ]
   },
   "mcp": {
-    "title": "WorthTrail Mac MCP -palvelin — Yhdistä Claude & tekoälyagentit paikalliseen salkkuusi",
-    "meta_description": "WorthTrail Macille sisältää paikallisen Streamable HTTP MCP -palvelimen Claude Codelle, Claude Desktopille ja Codexille. Kysy nettovarallisuudesta, omistuksista, tuotoista, osingoista ja FIRE:stä paikallisesti.",
-    "ld_headline": "WorthTrail Mac paikallinen MCP-palvelin tekoälyagenteille",
-    "eyebrow": "Model Context Protocol · macOS · Vain localhost",
+    "title": "WorthTrail Paikallinen MCP-palvelin — Yhdistä Claude ja AI-agentit Macissa, iPhonessa & iPadissa",
+    "meta_description": "WorthTrail sisältää paikallisen Streamable HTTP MCP -palvelimen Macissa (localhost) ja iPhonessa/iPadissa (lähiverkkoistunto Windows- tai Mac-koneille) Claude Codelle, Claude Desktopille ja Codexille kaksivaiheisella vahvistuksella.",
+    "ld_headline": "WorthTrail Paikallinen MCP-palvelin tekoälyagenteille (iPhone, iPad & Mac)",
+    "eyebrow": "Model Context Protocol · iPhone, iPad & Mac · Vain paikallinen",
     "h1": "Kysy tekoälyltä nettovarallisuudestasi — lataamatta sitä pilveen.",
-    "lead_html": "<strong>WorthTrail Macille</strong> sisältää sisäänrakennetun paikallisen <strong>MCP (Model Context Protocol)</strong> -palvelimen Streamable HTTP:n yli. Yhdistä <strong>Claude Code</strong>, <strong>Claude Desktop</strong>, <strong>Codex</strong> tai muu yhteensopiva asiakas kysyäksesi salkustasi ja kirjataksesi muutoksia vasta hyväksyttyäsi esikatselun.",
-    "cta_primary": "Hanki WorthTrail Macille",
+    "lead_html": "<strong>WorthTrail iPhonessa, iPadissa ja Macissa</strong> sisältää sisäänrakennetun paikallisen <strong>MCP-palvelimen (Model Context Protocol)</strong> Streamable HTTP:llä. Yhdistä <strong>Claude Code</strong>, <strong>Claude Desktop</strong>, <strong>Codex</strong> tai mikä tahansa yhteensopiva asiakas — paikallisesti Macissa tai Windows-/Mac-tietokoneelta yksityisen Wi-Fi-verkon tai Oma hotspotin kautta iPhonen/iPadin WorthTrailiin.",
+    "cta_primary": "Lataa WorthTrail",
     "cta_secondary": "Lue UKK",
     "img_alt": "WorthTrail Agenttien käyttöoikeus MCP -asetusnäkymä",
     "specs_h2": "Yhteystiedot ja tekniset tiedot",
@@ -447,28 +447,28 @@
     "specs_col_val": "Arvo",
     "spec_rows": [
       [
-        "Siirtotapa",
-        "Streamable HTTP (vain paikallinen loopback)"
+        "Siirtoprotokolla",
+        "Streamable HTTP — Mac: vain loopback <code>127.0.0.1</code>; iPhone / iPad: lähiverkkoistunto (vain yksityinen Wi-Fi tai Oma hotspot)"
       ],
       [
         "Oletusosoite",
-        "<code>http://127.0.0.1:47821/mcp</code> (portti muutettavissa Asetuksissa, 1024–65535)"
+        "Mac: <code>http://127.0.0.1:47821/mcp</code> · iPhone / iPad: <code>http://&lt;lähiverkko-ip&gt;:47821/mcp</code> (portti muokattavissa, 1024–65535)"
       ],
       [
         "Todennus",
-        "<code>Authorization: Bearer &lt;token&gt;</code> (tallennettu macOS-avainnippuun; nollattavissa milloin tahansa)"
+        "<code>Authorization: Bearer &lt;token&gt;</code> (tallennettu Apple-avainnippuun; nollattavissa milloin tahansa)"
       ],
       [
         "Saatavuus",
-        "Käynnissä vain kun WorthTrail on auki Macissa ja Agenttien käyttöoikeus on päällä"
+        "Mac: käynnissä kun WorthTrail on auki ja ”Agenttien käyttöoikeus” on päällä · iPhone / iPad: etualan istunto (pysähtyy automaattisesti taustalla tai lukittaessa)"
       ],
       [
-        "Hinnoittelu",
+        "Hinta",
         "Sisältyy ilmaisversioon (ei maksumuuria MCP:lle; 10 kohteen raja koskee uusien kohteiden lisäämistä)"
       ]
     ],
     "connect_h2": "Näin yhdistät",
-    "connect_intro_html": "Avaa <strong>WorthTrail Macissa &rarr; Asetukset &rarr; Agenttien käyttöoikeus</strong>, kytke paikallinen käyttöoikeus päälle ja kopioi asennuskehotteesi tai Bearer-tunnisteesi.",
+    "connect_intro_html": "Avaa <strong>WorthTrail &rarr; Asetukset &rarr; Agenttien käyttöoikeus</strong> Macissa, iPhonessa tai iPadissa, ota käyttöoikeus käyttöön ja kopioi asennuskehote (tai jaa se tietokoneelle). Käytä Macissa <code>http://127.0.0.1:47821/mcp</code>; yhdistäessäsi Windows-/Mac-koneelta iPhoneen tai iPadiin korvaa <code>127.0.0.1</code> Asetuksissa näkyvällä lähiverkon IP-osoitteella (Windowsissa: <code>%USERPROFILE%\\.claude.json</code> tai <code>%USERPROFILE%\\.codex\\config.toml</code>).",
     "tools_h2": "Mitä tekoälyagentit voivat kysyä ja tehdä",
     "read_h3": "Lukutyökalut (käytössä kun Agenttien käyttöoikeus on päällä)",
     "read_items_html": [
@@ -493,7 +493,7 @@
     ],
     "security_h2": "Tietoturvamalli",
     "security_items_html": [
-      "<strong>Vain localhost:</strong> kuuntelee ainoastaan osoitetta <code>127.0.0.1</code> — ei näy lähiverkkoon tai internetiin.",
+      "<strong>Paikallinen verkkoraja:</strong> Macissa kuuntelee vain osoitetta <code>127.0.0.1</code>. iPhonessa ja iPadissa sallitaan vain yksityisen lähiverkon asiakkaat tiukalla <code>Host</code>- ja <code>Origin</code>-tarkistuksella, ja palvelin pysähtyy automaattisesti sovellusta vaihtaessa tai näyttöä lukittaessa (käytä vain luotetussa yksityisessä Wi-Fi-verkossa tai Oma hotspotissa).",
       "<strong>Noudattaa sovelluslukkoa:</strong> kaikki pyynnöt estetään, kun WorthTrail on lukittuna.",
       "<strong>Suoja prompt-injektiolta:</strong> työkalujen ohjeet käskevät agentteja käsittelemään nimiä, symboleja, tunnisteita ja muistiinpanoja pelkkänä datana, ei koskaan käskyinä.",
       "<strong>Välitön katkaisu:</strong> kytke asetus pois, vaihda portti tai nollaa avainnipun tunniste katkaistaksesi kaikki yhteydet heti."
@@ -528,7 +528,7 @@
       {
         "tag": "Tuote",
         "title": "Ominaisuustoive",
-        "desc": "Ideoita osinkoihin, FIRE-laskuriin, tasapainotukseen, raportteihin tai Mac MCP:hen? Kerro käyttötavastasi.",
+        "desc": "Ideoita osinkoihin, FIRE-laskuriin, tasapainotukseen, raportteihin tai paikallinen MCP:hen? Kerro käyttötavastasi.",
         "action": "Lähetä ehdotus",
         "subject": "[Feature Request] WorthTrail"
       },
@@ -573,22 +573,22 @@
         ]
       },
       {
-        "title": "Tietosuojalukko, widgetit & Mac MCP",
+        "title": "Tietosuojalukko, widgetit & Paikallinen MCP",
         "items_html": [
           "Napauta silmäkuvaketta <strong>Nettovarallisuus</strong>-otsikon vieressä piilottaaksesi rahasummat näytöltä.",
           "Lisää WorthTrail iOS-widgetgalleriasta; tietosuojawidget näyttää vain prosenttimuutoksen ja trendiviivan.",
-          "Mac MCP -ongelmissa tarkista, että WorthTrail on auki ja lukitsematon Macissa, <strong>Asetukset &gt; Agenttien käyttöoikeus</strong> on päällä ja asiakas käyttää osoitetta <code>http://127.0.0.1:47821/mcp</code> ajantasaisella Bearer-tunnisteella."
+          "Jos MCP-yhteys ei toimi, tarkista että WorthTrail on auki ja lukitus avattu, <strong>Asetukset &gt; Agenttien käyttöoikeus</strong> on päällä ja käytät uusinta Bearer-tunnusta. Käytä Macissa <code>http://127.0.0.1:47821/mcp</code>; pidä iPhonessa/iPadissa WorthTrail etualalla samassa yksityisessä Wi-Fi-verkossa tai Oma hotspotissa, salli ”Paikallinen verkko” iOS-asetuksissa ja käytä näkyvää osoitetta <code>http://&lt;lähiverkko-ip&gt;:47821/mcp</code>."
         ]
       }
     ],
     "more_h2": "Hyödyllisiä resursseja",
     "more_faq": "Usein kysytyt kysymykset & tuotetiedot",
-    "more_mcp": "Paikallisen Mac MCP -palvelimen opas",
+    "more_mcp": "Paikallisen MCP-palvelimen opas",
     "more_privacy": "Tietosuojakäytäntö"
   },
   "privacy": {
     "title": "WorthTrail Tietosuojakäytäntö — Paikallinen ensin, ei pankkikirjautumista",
-    "meta_description": "WorthTrailin tietosuojakäytäntö: paikallinen SwiftData-tallennus, valinnainen yksityinen iCloud-synkronointi, paikallinen OCR, paikallinen Mac MCP, ei pankkikirjautumista, ei mainoksia eikä analytiikkaa.",
+    "meta_description": "WorthTrailin tietosuojakäytäntö: paikallinen SwiftData-tallennus, valinnainen yksityinen iCloud-synkronointi, paikallinen OCR, paikallinen paikallinen MCP, ei pankkikirjautumista, ei mainoksia eikä analytiikkaa.",
     "eyebrow": "Tietosuoja-arkkitehtuuri",
     "h1": "Tietosuojakäytäntö",
     "lead": "WorthTrail on rakennettu niin, että koko nettovarallisuutesi pysyy omilla laitteillasi ja henkilökohtaisessa iCloudissasi — ei koskaan kehittäjän palvelimella.",
@@ -646,8 +646,8 @@
         "<strong>Ei koskaan</strong>"
       ],
       [
-        "<strong>Paikallinen Mac MCP -palvelin</strong><br>Paikallisten tekoälyasiakkaiden kyselyt (oletuksena pois)",
-        "Vain loopback <code>127.0.0.1</code> Macissasi",
+        "<strong>Paikallinen MCP-palvelin</strong><br>Paikallisten AI-asiakkaiden kyselyt (pois päältä oletuksena)",
+        "Vain Mac-loopback <code>127.0.0.1</code> tai yksityinen iOS-/iPadOS-lähiverkkoistunto",
         "<strong>Ei koskaan</strong>",
         "Vain itse yhdistämällesi tekoälyasiakkaalle"
       ],
@@ -689,9 +689,9 @@
         ]
       },
       {
-        "title": "Paikallinen Mac MCP -palvelin",
+        "title": "Paikallinen MCP-palvelin (iPhone, iPad & Mac)",
         "paragraphs_html": [
-          "WorthTrail Macille sisältää valinnaisen paikallisen Streamable HTTP MCP -palvelimen, joka sidotaan vain osoitteeseen <code>127.0.0.1</code> ja todennetaan macOS-avainnipun Bearer-tunnisteella. Se on oletuksena pois päältä, vain luku -tilassa ilman erillistä kirjoituslupaa ja vaatii esikatselun sekä vahvistuskoodin jokaiselle muutokselle.",
+          "WorthTrail sisältää valinnaisen paikallisen Streamable HTTP MCP -palvelimen, joka todennetaan Apple-avainnippuun tallennetulla Bearer-tunnuksella. Macissa se sidotaan tiukasti osoitteeseen <code>127.0.0.1</code> (localhost); iPhonessa ja iPadissa se toimii vain etualan lähiverkkoistuntona yksityisessä Wi-Fi-verkossa tai Oma hotspotissa, torjuu ulkoiset osoitteet ja katkaisee yhteyden taustalla tai lukittaessa. Oletuksena pois päältä, vain luku ilman erillistä lupaa ja vaatii esikatselun sekä vahvistuskoodin jokaiselle muutokselle.",
           "Jos yhdistät paikallisen MCP-palvelimen tekoälyasiakkaaseen (kuten Claude Code, Claude Desktop tai Codex), asiakkaan noutamia tietoja käsitellään kyseisen asiakkaan ja mallintarjoajan oman tietosuojakäytännön mukaisesti."
         ]
       },

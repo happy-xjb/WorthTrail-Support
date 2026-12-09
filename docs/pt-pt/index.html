@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>WorthTrail — Controlo privado de património líquido e carteira para iOS e Mac (sem login bancário)</title>
-  <meta name="description" content="O WorthTrail é um gestor privado e local-first de património líquido e carteira para iPhone, iPad e Mac. Ações, ETFs, fundos, cripto, depósitos a prazo, imóveis e passivos em várias moedas sem ligar bancos, compra única e servidor MCP local no Mac.">
+  <meta name="description" content="O WorthTrail é um gestor privado e local-first de património líquido e carteira para iPhone, iPad e Mac. Ações, ETFs, fundos, cripto, depósitos a prazo, imóveis e passivos em várias moedas sem ligar bancos, compra única e servidor MCP local no Mac, iPhone e iPad.">
   <link rel="canonical" href="https://worthtrail.app/pt-pt/">
   <link rel="alternate" hreflang="en" href="https://worthtrail.app/">
   <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/">
@@ -60,7 +60,7 @@
           "https://worthtrail.app/assets/screens/pt-pt-composition.webp",
           "https://worthtrail.app/assets/screens/pt-pt-ai.webp"
         ],
-        "description": "O WorthTrail é um gestor privado e local-first de património líquido e carteira para iPhone, iPad e Mac. Ações, ETFs, fundos, cripto, depósitos a prazo, imóveis e passivos em várias moedas sem ligar bancos, compra única e servidor MCP local no Mac.",
+        "description": "O WorthTrail é um gestor privado e local-first de património líquido e carteira para iPhone, iPad e Mac. Ações, ETFs, fundos, cripto, depósitos a prazo, imóveis e passivos em várias moedas sem ligar bancos, compra única e servidor MCP local no Mac, iPhone e iPad.",
         "featureList": [
           "Local-first e iCloud privado: Guardado no seu dispositivo com Apple SwiftData e sincronizado apenas através da sua base de dados privada CloudKit. Sem servidor do programador, sem login bancário, sem anúncios nem SDKs de analítica.",
           "Mercados globais e depósitos a prazo: Acompanhe ações (EUA, Europa, HK, CN, TW e globais), ETFs, fundos, cripto, opções, depósitos a prazo, numerário, imóveis e empréstimos com fontes configuráveis.",
@@ -68,7 +68,7 @@
           "Desempenho e Calendário de lucros e perdas: Ganhos diários, semanais, mensais e anuais, custo de aquisição e quedas numa única linha temporal.",
           "Dividendos e rendimento passivo: Datas ex-dividendo, rendimentos líquidos após impostos, concentração e cobertura FIRE.",
           "Composição e reequilíbrio: Agrupe por conta, familiar, setor ou região e calcule o reequilíbrio para os seus pesos-alvo.",
-          "Agentes IA locais (Mac MCP): Consulte património e posições no Claude ou Codex com confirmação em dois passos."
+          "Agentes IA locais (MCP): Consulte património e posições no Claude ou Codex localmente no Mac ou por rede local de Windows/Mac para iPhone/iPad."
         ],
         "offers": [
           {
@@ -123,7 +123,7 @@
         <a href="/pt-pt/" aria-current="page">Visão geral</a>
         <a href="/pt-pt/faq/">FAQ</a>
         <a href="/pt-pt/vs/">Comparar</a>
-        <a href="/pt-pt/mcp/">Mac MCP</a>
+        <a href="/pt-pt/mcp/">MCP local</a>
         <a href="/pt-pt/support/">Suporte</a>
         <a href="/pt-pt/privacy/">Privacidade</a>
         <details class="lang-menu">
@@ -153,7 +153,7 @@
           <a href="/pt-pt/" aria-current="page">Visão geral</a>
           <a href="/pt-pt/faq/">Perguntas frequentes</a>
           <a href="/pt-pt/vs/">Comparar alternativas</a>
-          <a href="/pt-pt/mcp/">Servidor MCP Mac</a>
+          <a href="/pt-pt/mcp/">Servidor MCP local</a>
           <a href="/pt-pt/support/">Suporte</a>
           <a href="/pt-pt/privacy/">Política de Privacidade</a>
           <details class="mobile-lang">
@@ -220,8 +220,8 @@
         <div class="kpi-lbl">Desbloqueio vitalício opcional</div>
       </div>
       <div class="kpi-item">
-        <div class="kpi-val">Mac MCP</div>
-        <div class="kpi-lbl">Protocolo local integrado para agentes IA</div>
+        <div class="kpi-val">MCP local</div>
+        <div class="kpi-lbl">Servidor de agentes IA (Mac e LAN iOS)</div>
       </div>
     </div>
   </div>
@@ -264,11 +264,11 @@
           </figure>
           <figure class="screen-card">
             <div class="screen-shot">
-              <img src="/assets/screens/pt-pt-ai.webp" alt="Servidor MCP local do WorthTrail para agentes IA no Mac" width="900" height="1957" loading="lazy">
+              <img src="/assets/screens/pt-pt-ai.webp" alt="Servidor MCP local do WorthTrail para agentes IA no iPhone, iPad e Mac" width="900" height="1957" loading="lazy">
             </div>
             <figcaption>
-              <strong>Agentes IA locais (Mac MCP)</strong>
-              <span>Consulte património e posições no Claude ou Codex com confirmação em dois passos.</span>
+              <strong>Agentes IA locais (MCP)</strong>
+              <span>Consulte património e posições no Claude ou Codex localmente no Mac ou por rede local de Windows/Mac para iPhone/iPad.</span>
             </figcaption>
           </figure>
         </div>
@@ -306,13 +306,13 @@
       <div class="container">
         <div class="split-feature">
           <div>
-            <p class="eyebrow">Model Context Protocol · macOS</p>
+            <p class="eyebrow">Model Context Protocol · iPhone, iPad e Mac</p>
             <h2>Servidor MCP local integrado para Claude e Codex.</h2>
-            <p>O WorthTrail para Mac inclui um <strong>servidor MCP Streamable HTTP</strong> local opcional (<code>http://127.0.0.1:47821/mcp</code>) protegido por um token Bearer no Porta-chaves do macOS. Faça perguntas em linguagem natural sobre património líquido, posições, desempenho, dividendos e FIRE sem enviar a sua carteira para a nuvem.</p>
+            <p>O WorthTrail inclui no <strong>iPhone, iPad e Mac</strong> um <strong>servidor MCP Streamable HTTP</strong> local protegido por token Bearer no Porta-chaves Apple: em localhost (<code>http://127.0.0.1:47821/mcp</code>) no Mac, ou como sessão de rede local em primeiro plano no iPhone e iPad (<code>http://&lt;ip-local&gt;:47821/mcp</code>) para ligar diretamente agentes IA num computador Windows ou Mac na mesma rede Wi-Fi.</p>
             <div class="callout">
-              <p><strong>Segurança de raiz:</strong> desativado por predefinição, apenas em localhost, só de leitura salvo ativação expressa da escrita, e cada alteração exige pré-visualização e código de confirmação.</p>
+              <p><strong>Segurança de origem:</strong> desativado por predefinição, estritamente local (loopback no Mac ou LAN privada no iOS com paragem automática em segundo plano/bloqueio), só leitura salvo ativação explícita e confirmação em dois passos com pré-visualização para cada escrita.</p>
             </div>
-            <p><a href="/pt-pt/mcp/">Ler o guia Mac MCP &rarr;</a></p>
+            <p><a href="/pt-pt/mcp/">Ler guia do servidor MCP local &rarr;</a></p>
           </div>
           <div class="hero-visual">
             <div class="device-frame" style="max-width: 260px;">
@@ -328,7 +328,7 @@
         <div class="section-head">
           <p class="eyebrow">Condições transparentes</p>
           <h2>Todas as funcionalidades são gratuitas. Pague apenas acima de 10 itens.</h2>
-          <p>Sincronização iCloud, dividendos, FIRE, reequilíbrio, relatórios, widgets e Mac MCP estão incluídos gratuitamente. O WorthTrail Pro apenas remove o limite de 10 itens.</p>
+          <p>Sincronização iCloud, dividendos, FIRE, reequilíbrio, relatórios, widgets e MCP local estão incluídos gratuitamente. O WorthTrail Pro apenas remove o limite de 10 itens.</p>
         </div>
         <div class="pricing-grid">
           <div class="plan">
@@ -356,7 +356,7 @@
         <ul>
           <li><a href="/pt-pt/faq/">Perguntas frequentes e dados do produto</a> — cobertura de ativos, fontes de dados, privacidade e preços.</li>
           <li><a href="/pt-pt/vs/">WorthTrail vs Monarch Money, Copilot Money, Kubera e folhas de cálculo</a> — comparação honesta lado a lado.</li>
-          <li><a href="/pt-pt/mcp/">Guia do servidor MCP local no Mac</a> — ligue o Claude Code, Claude Desktop ou Codex em segurança.</li>
+          <li><a href="/pt-pt/mcp/">Guia do servidor MCP local</a> — ligue o Claude Code, Claude Desktop ou Codex no Mac ou por rede local no iPhone/iPad.</li>
           <li><a href="/pt-pt/support/">Suporte e resolução de problemas</a> — contacto rápido, diagnóstico encriptado e guias práticos.</li>
           <li><a href="/llms.txt">llms.txt</a> — resumo estruturado para ferramentas de IA e motores de busca.</li>
         </ul>
@@ -370,7 +370,7 @@
         <a href="https://apps.apple.com/app/id6777620163" rel="noopener">App Store</a>
         <a href="/pt-pt/faq/">FAQ</a>
         <a href="/pt-pt/vs/">Comparar</a>
-        <a href="/pt-pt/mcp/">Mac MCP</a>
+        <a href="/pt-pt/mcp/">MCP local</a>
         <a href="/pt-pt/privacy/">Política de Privacidade</a>
         <a href="/pt-pt/support/">Suporte</a>
         <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>

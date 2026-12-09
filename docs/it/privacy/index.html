@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Informativa sulla privacy WorthTrail — Local-first, senza login bancario</title>
-  <meta name="description" content="Informativa sulla privacy di WorthTrail: archiviazione locale SwiftData, sincronizzazione iCloud privata opzionale, OCR locale, Mac MCP locale, zero login bancari, zero pubblicità e zero SDK di analisi.">
+  <meta name="description" content="Informativa sulla privacy di WorthTrail: archiviazione locale SwiftData, sincronizzazione iCloud privata opzionale, OCR locale, MCP locale locale, zero login bancari, zero pubblicità e zero SDK di analisi.">
   <link rel="canonical" href="https://worthtrail.app/it/privacy/">
   <link rel="alternate" hreflang="en" href="https://worthtrail.app/privacy/">
   <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/privacy/">
@@ -36,7 +36,7 @@
         <a href="/it/">Panoramica</a>
         <a href="/it/faq/">FAQ</a>
         <a href="/it/vs/">Confronto</a>
-        <a href="/it/mcp/">Mac MCP</a>
+        <a href="/it/mcp/">MCP locale</a>
         <a href="/it/support/">Supporto</a>
         <a href="/it/privacy/" aria-current="page">Privacy</a>
         <details class="lang-menu">
@@ -66,7 +66,7 @@
           <a href="/it/">Panoramica</a>
           <a href="/it/faq/">FAQ e informazioni</a>
           <a href="/it/vs/">Confronta alternative</a>
-          <a href="/it/mcp/">Server MCP Mac</a>
+          <a href="/it/mcp/">Server MCP locale</a>
           <a href="/it/support/">Supporto</a>
           <a href="/it/privacy/" aria-current="page">Informativa sulla privacy</a>
           <details class="mobile-lang">
@@ -157,7 +157,7 @@
             <tr><td><strong>Quotazioni e cambi</strong><br>Termini di ricerca, simboli, ID fonte, valute</td><td>Richiesta di rete temporanea</td><td><strong>Mai</strong></td><td>Solo ai provider di mercato che abiliti</td></tr>
             <tr><td><strong>Importazione screenshot (OCR)</strong><br>Screenshot broker/fondi scelti da te</td><td>Elaborati localmente tramite Apple Vision</td><td><strong>Mai</strong></td><td><strong>Mai</strong></td></tr>
             <tr><td><strong>Widget e blocco app</strong><br>Riepilogo visivo, Face ID, password</td><td>App Group privato e Portachiavi (solo hash con salt)</td><td><strong>Mai</strong></td><td><strong>Mai</strong></td></tr>
-            <tr><td><strong>Server MCP locale Mac</strong><br>Query da client IA locali (spento di default)</td><td>Solo loopback <code>127.0.0.1</code> sul tuo Mac</td><td><strong>Mai</strong></td><td>Solo al client IA che colleghi esplicitamente</td></tr>
+            <tr><td><strong>Server MCP locale</strong><br>Query da client IA locali (disattivato per default)</td><td>Solo loopback Mac <code>127.0.0.1</code> o sessione LAN privata iOS/iPadOS</td><td><strong>Mai</strong></td><td>Solo al client IA che colleghi esplicitamente</td></tr>
             <tr><td><strong>Diagnostica crittografata</strong><br>File <code>.wtdiag</code> (solo se scegli di esportarlo)</td><td>Salvato localmente finché non lo invii tu</td><td>Solo se lo invii al supporto</td><td><strong>Mai</strong></td></tr>
           </tbody>
         </table>
@@ -191,8 +191,8 @@
     </section>
     <section class="policy-section">
       <div class="policy-num">05</div>
-      <h2>Server MCP locale su Mac</h2>
-      <p>WorthTrail per Mac include un server MCP Streamable HTTP locale vincolato a <code>127.0.0.1</code> e autenticato con un token Bearer nel Portachiavi macOS. È disattivato di default, in sola lettura finché non abiliti la scrittura, e richiede anteprima e codice di conferma per ogni modifica.</p>
+      <h2>Server MCP locale (iPhone, iPad e Mac)</h2>
+      <p>WorthTrail include un server MCP Streamable HTTP locale opzionale autenticato con un token Bearer salvato nel Portachiavi Apple. Su Mac si vincola rigorosamente a <code>127.0.0.1</code> (localhost); su iPhone e iPad gira solo come sessione di rete locale in primo piano su Wi-Fi privato o hotspot personale, rifiuta origini esterne e si disconnette in background o al blocco del dispositivo. È disattivato per default, in sola lettura salvo consenso separato e richiede anteprima e codice di conferma per ogni scrittura.</p>
       <p>Se colleghi il server MCP locale a un client IA (come Claude Code, Claude Desktop o Codex), i dati che chiedi a tale client di consultare saranno trattati secondo l’informativa sulla privacy di quel client e del fornitore del modello.</p>
     </section>
     <section class="policy-section">
@@ -216,7 +216,7 @@
         <a href="/it/">Panoramica</a>
         <a href="/it/faq/">FAQ</a>
         <a href="/it/vs/">Confronto</a>
-        <a href="/it/mcp/">Mac MCP</a>
+        <a href="/it/mcp/">MCP locale</a>
         <a href="/it/support/">Supporto</a>
         <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
       </div>

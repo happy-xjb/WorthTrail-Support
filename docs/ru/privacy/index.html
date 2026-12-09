@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Политика конфиденциальности WorthTrail — Локальное хранение, без входа в банк</title>
-  <meta name="description" content="Политика конфиденциальности WorthTrail: локальное хранение SwiftData, опциональный личный iCloud, локальное OCR, локальный Mac MCP, без входа в банк, рекламы и аналитики.">
+  <meta name="description" content="Политика конфиденциальности WorthTrail: локальное хранение SwiftData, опциональный личный iCloud, локальное OCR, локальный локальный MCP, без входа в банк, рекламы и аналитики.">
   <link rel="canonical" href="https://worthtrail.app/ru/privacy/">
   <link rel="alternate" hreflang="en" href="https://worthtrail.app/privacy/">
   <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/privacy/">
@@ -36,7 +36,7 @@
         <a href="/ru/">Обзор</a>
         <a href="/ru/faq/">FAQ</a>
         <a href="/ru/vs/">Сравнение</a>
-        <a href="/ru/mcp/">Mac MCP</a>
+        <a href="/ru/mcp/">Локальный MCP</a>
         <a href="/ru/support/">Поддержка</a>
         <a href="/ru/privacy/" aria-current="page">Конфиденциальность</a>
         <details class="lang-menu">
@@ -66,7 +66,7 @@
           <a href="/ru/">Обзор</a>
           <a href="/ru/faq/">Частые вопросы</a>
           <a href="/ru/vs/">Сравнить аналоги</a>
-          <a href="/ru/mcp/">Локальный MCP на Mac</a>
+          <a href="/ru/mcp/">Локальный MCP-сервер</a>
           <a href="/ru/support/">Поддержка</a>
           <a href="/ru/privacy/" aria-current="page">Политика конфиденциальности</a>
           <details class="mobile-lang">
@@ -157,7 +157,7 @@
             <tr><td><strong>Котировки и курсы валют</strong><br>Поисковые запросы, тикеры, ID источников, коды валют</td><td>Временный сетевой запрос</td><td><strong>Никогда</strong></td><td>Только выбранным вами поставщикам котировок</td></tr>
             <tr><td><strong>Импорт по скриншотам (OCR)</strong><br>Выбранные вами скриншоты брокера/фонда</td><td>Обрабатывается локально через Apple Vision</td><td><strong>Никогда</strong></td><td><strong>Никогда</strong></td></tr>
             <tr><td><strong>Виджеты и блокировка</strong><br>Сводка для экрана, Face ID, пароль</td><td>Приватный App Group и Связка ключей (только солёный хеш)</td><td><strong>Никогда</strong></td><td><strong>Никогда</strong></td></tr>
-            <tr><td><strong>Локальный Mac MCP-сервер</strong><br>Запросы локальных ИИ-клиентов (выключен по умолчанию)</td><td>Только loopback <code>127.0.0.1</code> на вашем Mac</td><td><strong>Никогда</strong></td><td>Только ИИ-клиенту, который вы сами подключили</td></tr>
+            <tr><td><strong>Локальный MCP-сервер</strong><br>Запросы от локальных ИИ-клиентов (выключен по умолчанию)</td><td>Только loopback Mac <code>127.0.0.1</code> или частная LAN-сессия iOS/iPadOS</td><td><strong>Никогда</strong></td><td>Только ИИ-клиенту, который вы сами подключили</td></tr>
             <tr><td><strong>Зашифрованная диагностика</strong><br>Файл <code>.wtdiag</code> (только при вашем экспорте)</td><td>Локально, пока вы сами не отправите письмо</td><td>Только если вы отправите его в поддержку</td><td><strong>Никогда</strong></td></tr>
           </tbody>
         </table>
@@ -191,8 +191,8 @@
     </section>
     <section class="policy-section">
       <div class="policy-num">05</div>
-      <h2>Локальный Mac MCP-сервер</h2>
-      <p>WorthTrail для Mac включает опциональный локальный Streamable HTTP MCP-сервер, привязанный строго к <code>127.0.0.1</code> и защищённый Bearer-токеном в Связке ключей macOS. Он выключен по умолчанию, работает в режиме чтения без отдельного разрешения на запись и требует предпросмотра и кода подтверждения для каждого изменения.</p>
+      <h2>Локальный MCP-сервер (iPhone, iPad и Mac)</h2>
+      <p>WorthTrail включает опциональный локальный Streamable HTTP MCP-сервер с аутентификацией по Bearer-токену из Связки ключей Apple. На Mac он привязан строго к <code>127.0.0.1</code> (localhost); на iPhone и iPad работает только как активная LAN-сессия в частной сети Wi-Fi или режиме модема, отклоняет внешние адреса и автоматически отключается в фоне или при блокировке. Отключён по умолчанию, работает в режиме только чтения без отдельного разрешения и требует предпросмотра и кода подтверждения для каждой записи.</p>
       <p>Если вы подключаете локальный MCP-сервер к ИИ-клиенту (например, Claude Code, Claude Desktop или Codex), данные, которые вы поручаете этому клиенту запросить, обрабатываются в соответствии с политикой конфиденциальности самого ИИ-клиента и поставщика модели.</p>
     </section>
     <section class="policy-section">
@@ -216,7 +216,7 @@
         <a href="/ru/">Обзор</a>
         <a href="/ru/faq/">FAQ</a>
         <a href="/ru/vs/">Сравнение</a>
-        <a href="/ru/mcp/">Mac MCP</a>
+        <a href="/ru/mcp/">Локальный MCP</a>
         <a href="/ru/support/">Поддержка</a>
         <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
       </div>

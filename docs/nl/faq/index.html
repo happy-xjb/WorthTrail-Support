@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>WorthTrail FAQ — Nettovermogen bijhouden zonder bankkoppeling</title>
-  <meta name="description" content="Antwoorden op veelgestelde vragen over WorthTrail: privacy zonder banklogin, meerdere valuta&#x27;s, eenmalige aankoop, dividenden, FIRE, gegevensbronnen en Mac MCP.">
+  <meta name="description" content="Antwoorden op veelgestelde vragen over WorthTrail: privacy zonder banklogin, meerdere valuta&#x27;s, eenmalige aankoop, dividenden, FIRE, gegevensbronnen en lokale MCP.">
   <link rel="canonical" href="https://worthtrail.app/nl/faq/">
   <link rel="alternate" hreflang="en" href="https://worthtrail.app/faq/">
   <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/faq/">
@@ -80,10 +80,10 @@
       },
       {
         "@type": "Question",
-        "name": "Hoe werkt de lokale Mac MCP-server?",
+        "name": "Hoe werkt de lokale MCP-server op Mac, iPhone en iPad?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Op de Mac bevat WorthTrail een optionele lokale Streamable HTTP MCP-server op http://127.0.0.1:47821/mcp met een Bearer-token in de sleutelhanger voor Claude Code, Claude Desktop en Codex. Schrijven staat standaard uit en vereist tweestapsbevestiging."
+          "text": "WorthTrail bevat op Mac, iPhone en iPad een optionele lokale Streamable HTTP MCP-server met Apple Sleutelhanger Bearer-token voor Claude Code, Claude Desktop en Codex. Op Mac luistert hij op http://127.0.0.1:47821/mcp; op iPhone en iPad draait hij als voorgrond-LAN-sessie op privé-wifi of persoonlijke hotspot (http://<lokaal-ip>:47821/mcp) voor Windows- en Mac-computers op hetzelfde netwerk. Schrijven staat standaard uit en vereist een tweestapsbevestiging met voorbeeld."
         }
       },
       {
@@ -117,7 +117,7 @@
         <a href="/nl/">Overzicht</a>
         <a href="/nl/faq/" aria-current="page">FAQ</a>
         <a href="/nl/vs/">Vergelijk</a>
-        <a href="/nl/mcp/">Mac MCP</a>
+        <a href="/nl/mcp/">Lokale MCP</a>
         <a href="/nl/support/">Ondersteuning</a>
         <a href="/nl/privacy/">Privacy</a>
         <details class="lang-menu">
@@ -147,7 +147,7 @@
           <a href="/nl/">Overzicht</a>
           <a href="/nl/faq/" aria-current="page">Veelgestelde vragen</a>
           <a href="/nl/vs/">Alternatieven vergelijken</a>
-          <a href="/nl/mcp/">Mac MCP-server</a>
+          <a href="/nl/mcp/">Lokale MCP-server</a>
           <a href="/nl/support/">Ondersteuning</a>
           <a href="/nl/privacy/">Privacybeleid</a>
           <details class="mobile-lang">
@@ -179,7 +179,7 @@
     <div class="hero-compact">
       <p class="eyebrow">Feiten &amp; antwoorden</p>
       <h1>Veelgestelde vragen</h1>
-      <p class="lead">Heldere antwoorden over privacy, ondersteunde bezittingen, prijzen en de lokale Mac MCP-server.</p>
+      <p class="lead">Heldere antwoorden over privacy, ondersteunde bezittingen, prijzen en de lokale lokale MCP-server.</p>
     </div>
   </div>
 
@@ -216,8 +216,8 @@
       </div>
 
       <div class="faq-item">
-        <h3>Hoe werkt de lokale Mac MCP-server?</h3>
-        <p>Op de Mac bevat WorthTrail een optionele lokale Streamable HTTP MCP-server (<code>http://127.0.0.1:47821/mcp</code>) met een Bearer-token in de macOS-sleutelhanger. Koppel Claude Code, Claude Desktop of Codex om nettovermogen, posities, prestaties, dividenden en FIRE op te vragen. Schrijfacties staan standaard uit en vereisen altijd een voorbeeld en bevestigingscode. Zie de <a href="/nl/mcp/">Mac MCP-handleiding</a>.</p>
+        <h3>Hoe werkt de lokale MCP-server op Mac, iPhone en iPad?</h3>
+        <p>WorthTrail bevat op <strong>Mac, iPhone en iPad</strong> een optionele lokale Streamable HTTP MCP-server met Apple Sleutelhanger Bearer-token voor Claude Code, Claude Desktop of Codex. Op <strong>Mac</strong> luistert hij op <code>http://127.0.0.1:47821/mcp</code>; op <strong>iPhone en iPad</strong> draait hij als voorgrond-LAN-sessie op privé-wifi of persoonlijke hotspot (<code>http://&lt;lokaal-ip&gt;:47821/mcp</code>), zodat AI-agenten op een nabije Windows- of Mac-computer direct kunnen verbinden. Schrijven staat standaard uit en vereist altijd een voorbeeld en bevestigingscode. Zie de <a href="/nl/mcp/">lokale MCP-handleiding</a>.</p>
       </div>
 
       <div class="faq-item">
@@ -238,7 +238,7 @@
         <a href="https://apps.apple.com/app/id6777620163" rel="noopener">App Store</a>
         <a href="/nl/">Overzicht</a>
         <a href="/nl/vs/">Vergelijk</a>
-        <a href="/nl/mcp/">Mac MCP</a>
+        <a href="/nl/mcp/">Lokale MCP</a>
         <a href="/nl/privacy/">Privacybeleid</a>
         <a href="/nl/support/">Ondersteuning</a>
         <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>

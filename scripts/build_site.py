@@ -22,7 +22,7 @@ SITE_ORIGIN = "https://worthtrail.app"
 APP_STORE_URL = "https://apps.apple.com/app/id6777620163"
 SUPPORT_EMAIL = "support@worthtrail.app"
 GITHUB_REPO_URL = "https://github.com/happy-xjb/WorthTrail-Support"
-LASTMOD = "2026-12-02"
+LASTMOD = "2026-12-09"
 
 LANGUAGES = [
     {"id": "en", "prefix": "", "hreflang": "en", "html_lang": "en", "name": "English", "short": "EN", "screen": "en"},
@@ -573,7 +573,7 @@ def render_mcp(lang_cfg: dict, data: dict) -> str:
         "description": m["meta_description"],
         "url": page_url(lang_cfg, "mcp"),
         "author": {"@type": "Organization", "name": "WorthTrail", "url": f"{SITE_ORIGIN}/"},
-        "about": {"@type": "SoftwareApplication", "name": "WorthTrail", "operatingSystem": "macOS"},
+        "about": {"@type": "SoftwareApplication", "name": "WorthTrail", "operatingSystem": "iOS, iPadOS, macOS"},
     }
     spec_rows = "\n".join(
         f"""            <tr>
@@ -593,7 +593,7 @@ def render_mcp(lang_cfg: dict, data: dict) -> str:
     <section>
       <h2>Related Guides</h2>
       <ul>
-        <li><a href="/guides/claude-mcp-net-worth-tracker/">How to Query Your Net Worth Locally with Claude Code, Claude Desktop &amp; Mac MCP</a></li>
+        <li><a href="/guides/claude-mcp-net-worth-tracker/">How to Query Your Net Worth Locally with Claude Code, Claude Desktop &amp; Local MCP</a></li>
         <li><a href="/guides/no-bank-login-net-worth-tracker/">Private Net Worth Tracker Without Bank Login (iOS &amp; Mac Guide)</a></li>
       </ul>
     </section>"""
@@ -602,7 +602,7 @@ def render_mcp(lang_cfg: dict, data: dict) -> str:
     <section>
       <h2>延伸阅读</h2>
       <ul>
-        <li><a href="/zh/guides/claude-mcp-net-worth-tracker/">用 Claude Code 与 Mac 本地 MCP 盘点全资产与 FIRE 进度</a></li>
+        <li><a href="/zh/guides/claude-mcp-net-worth-tracker/">用 Claude Code 与本地 MCP 盘点全资产与 FIRE 进度</a></li>
         <li><a href="/zh/guides/no-bank-login-net-worth-tracker/">不绑银行卡的个人资产管理与净值追踪指南（iOS &amp; Mac）</a></li>
       </ul>
     </section>"""

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>WorthTrail 常見問題與產品資訊 — 無需連結銀行的淨資產工具</title>
-  <meta name="description" content="關於 WorthTrail 的常見問題：無需連結銀行的隱私架構、多幣別資產、買斷定價、股利、FIRE、資料來源與 Mac MCP 服務。">
+  <meta name="description" content="關於 WorthTrail 的常見問題：無需連結銀行的隱私架構、多幣別資產、買斷定價、股利、FIRE、資料來源與 本機 MCP 服務。">
   <link rel="canonical" href="https://worthtrail.app/zh-hant/faq/">
   <link rel="alternate" hreflang="en" href="https://worthtrail.app/faq/">
   <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/faq/">
@@ -80,10 +80,10 @@
       },
       {
         "@type": "Question",
-        "name": "Mac 本機 MCP 服務如何運作？",
+        "name": "本機 MCP 服務在 Mac、iPhone 與 iPad 上如何運作？",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Mac 版內建可選的本機 Streamable HTTP MCP 服務（http://127.0.0.1:47821/mcp），以鑰匙圈 Bearer Token 保護，可串接 Claude Code、Claude Desktop 與 Codex。寫入預設關閉且須經兩步驟預覽確認。"
+          "text": "WorthTrail 在 Mac、iPhone 與 iPad 上皆內建本機 Streamable HTTP MCP 服務，使用 Apple 鑰匙圈 Bearer Token 驗證，支援 Claude Code、Claude Desktop 與 Codex。Mac 端監聽本機 127.0.0.1；iPhone / iPad 端以區域網路前景工作階段運行於私人 Wi-Fi 或個人熱點下，讓同一區網的 Windows 或 Mac 電腦直接連線，切背景或鎖定自動停止。寫入預設停用，且每次寫入皆須經兩步驟預覽確認。"
         }
       },
       {
@@ -117,7 +117,7 @@
         <a href="/zh-hant/">概覽</a>
         <a href="/zh-hant/faq/" aria-current="page">常見問題</a>
         <a href="/zh-hant/vs/">產品比較</a>
-        <a href="/zh-hant/mcp/">Mac MCP</a>
+        <a href="/zh-hant/mcp/">本機 MCP</a>
         <a href="/zh-hant/support/">支援</a>
         <a href="/zh-hant/privacy/">隱私權</a>
         <details class="lang-menu">
@@ -147,7 +147,7 @@
           <a href="/zh-hant/">概覽</a>
           <a href="/zh-hant/faq/" aria-current="page">常見問題</a>
           <a href="/zh-hant/vs/">比較替代方案</a>
-          <a href="/zh-hant/mcp/">Mac MCP 服務</a>
+          <a href="/zh-hant/mcp/">本機 MCP 服務</a>
           <a href="/zh-hant/support/">支援</a>
           <a href="/zh-hant/privacy/">隱私權政策</a>
           <details class="mobile-lang">
@@ -179,7 +179,7 @@
     <div class="hero-compact">
       <p class="eyebrow">事實與解答</p>
       <h1>常見問題（FAQ）</h1>
-      <p class="lead">關於隱私架構、支援的資產類別、收費方式與 Mac 本機 MCP 服務的直接解答。</p>
+      <p class="lead">關於隱私架構、支援的資產類別、收費方式與本機 MCP 服務的直接解答。</p>
     </div>
   </div>
 
@@ -216,8 +216,8 @@
       </div>
 
       <div class="faq-item">
-        <h3>Mac 本機 MCP 服務如何運作？</h3>
-        <p>Mac 版內建可選的本機 Streamable HTTP MCP 服務（<code>http://127.0.0.1:47821/mcp</code>），以 macOS 鑰匙圈中的 Bearer Token 保護。可串接 Claude Code、Claude Desktop 或 Codex 查詢淨資產、持倉、損益、股利與 FIRE 指標。寫入預設關閉且每次皆須預覽與確認碼。詳見 <a href="/zh-hant/mcp/">Mac MCP 指南</a>。</p>
+        <h3>本機 MCP 服務在 Mac、iPhone 與 iPad 上如何運作？</h3>
+        <p>WorthTrail 在 <strong>Mac、iPhone 與 iPad</strong> 皆內建本機 Streamable HTTP MCP 服務，使用 Apple 鑰匙圈儲存的 Bearer Token 驗證，可連線 Claude Code、Claude Desktop 或 Codex 查詢淨資產、持倉、報酬、股利與 FIRE 指標。<strong>Mac 端</strong>監聽本機回環（<code>http://127.0.0.1:47821/mcp</code>）；<strong>iPhone / iPad 端</strong>以區域網路前景工作階段運行（<code>http://&lt;區網IP&gt;:47821/mcp</code>），讓同一私人 Wi-Fi 或個人熱點下的 Windows / Mac 電腦免安裝直連，切背景或鎖定自動中斷。寫入預設停用並強制兩步驟預覽與確認碼。詳情見 <a href="/zh-hant/mcp/">本機 MCP 指南</a>。</p>
       </div>
 
       <div class="faq-item">
@@ -238,7 +238,7 @@
         <a href="https://apps.apple.com/app/id6777620163" rel="noopener">App Store</a>
         <a href="/zh-hant/">概覽</a>
         <a href="/zh-hant/vs/">產品比較</a>
-        <a href="/zh-hant/mcp/">Mac MCP</a>
+        <a href="/zh-hant/mcp/">本機 MCP</a>
         <a href="/zh-hant/privacy/">隱私權政策</a>
         <a href="/zh-hant/support/">支援</a>
         <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>

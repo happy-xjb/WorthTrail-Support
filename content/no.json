@@ -7,8 +7,8 @@
     "faq_long": "Ofte stilte spørsmål",
     "compare": "Sammenlign",
     "compare_long": "Sammenlign alternativer",
-    "mcp": "Mac MCP",
-    "mcp_long": "Mac MCP-server",
+    "mcp": "Lokal MCP",
+    "mcp_long": "Lokal MCP-server",
     "support": "Støtte",
     "privacy": "Personvern",
     "privacy_long": "Personvernerklæring",
@@ -21,9 +21,9 @@
   },
   "home": {
     "title": "WorthTrail — Privat nettoformue- og porteføljesporing for iOS & Mac (uten bankinnlogging)",
-    "meta_description": "WorthTrail er en privat, lokal-først nettoformue- og porteføljesporing for iPhone, iPad og Mac. Følg aksjer, ETF-er, fond, krypto, tidsinnskudd, eiendom og gjeld i flere valutaer uten bankinnlogging, med engangskjøp og lokal Mac MCP-server.",
+    "meta_description": "WorthTrail er en privat, lokal-først nettoformue- og porteføljesporing for iPhone, iPad og Mac. Følg aksjer, ETF-er, fond, krypto, tidsinnskudd, eiendom og gjeld i flere valutaer uten bankinnlogging, med engangskjøp og lokal MCP-server (Mac & iOS-LAN).",
     "og_title": "WorthTrail — Privat nettoformue- og porteføljesporing (uten bankinnlogging)",
-    "og_description": "En rolig, privat oversikt for aksjer, ETF-er, fond, krypto, tidsinnskudd, eiendom og forpliktelser på iPhone, iPad og Mac. Ingen bankinnlogging, privat iCloud-synk, engangskjøp og Mac MCP-server.",
+    "og_description": "En rolig, privat oversikt for aksjer, ETF-er, fond, krypto, tidsinnskudd, eiendom og forpliktelser på iPhone, iPad og Mac. Ingen bankinnlogging, privat iCloud-synk, engangskjøp og lokal MCP-server (Mac & iOS-LAN).",
     "offer_currency": "USD",
     "offer_prices": [
       "0.99",
@@ -64,8 +64,8 @@
         "nums": true
       },
       {
-        "val": "Mac MCP",
-        "lbl": "Innebygd lokal AI-agentprotokoll",
+        "val": "Lokal MCP",
+        "lbl": "AI-agentserver (Mac & iOS-LAN)",
         "nums": false
       }
     ],
@@ -89,9 +89,9 @@
         "desc": "Grupper etter konto, familiemedlem, sektor eller region og beregn målvekter."
       },
       {
-        "alt": "WorthTrail lokal Mac MCP-server for AI-agenter",
-        "title": "Lokale AI-agenter (Mac MCP)",
-        "desc": "Spør om nettoformue og beholdninger fra Claude eller Codex med totrinnsbekreftelse."
+        "alt": "WorthTrail lokal MCP-server for AI-agenter på iPhone, iPad og Mac",
+        "title": "Lokale AI-agenter (MCP)",
+        "desc": "Spør om nettoformue og beholdninger fra Claude eller Codex lokalt på Mac eller over lokalt nettverk fra Windows/Mac til iPhone/iPad."
       }
     ],
     "pillars_eyebrow": "Arkitektur for klarhet",
@@ -114,15 +114,15 @@
         "desc": "Beregn FIRE-dato og hvor lenge kapitalen varer, følg utbytte og renter etter skatt, gjentakende planer, aksjesplitt og eksporter Excel- eller PDF-rapporter."
       }
     ],
-    "mcp_eyebrow": "Model Context Protocol · macOS",
+    "mcp_eyebrow": "Model Context Protocol · iPhone, iPad & Mac",
     "mcp_h2": "Innebygd lokal MCP-server for Claude & Codex.",
-    "mcp_lead_html": "WorthTrail for Mac har en valgfri lokal <strong>Streamable HTTP MCP-server</strong> (<code>http://127.0.0.1:47821/mcp</code>) sikret med Bearer-token i macOS Nøkkelring. Still AI-assistenter spørsmål om nettoformue, beholdninger, ytelse, utbytte og FIRE uten å laste opp porteføljen til en tredjepartssky.",
-    "mcp_callout_html": "<strong>Sikker fra start:</strong> avslått som standard, kun localhost, skrivebeskyttet med mindre du slår på skriving, og hver endring krever forhåndsvisning og bekreftelseskode.",
-    "mcp_link": "Les Mac MCP-guiden",
+    "mcp_lead_html": "WorthTrail har på <strong>iPhone, iPad og Mac</strong> en valgfri lokal <strong>Streamable HTTP MCP-server</strong> med Bearer-token i Apple Nøkkelring: på Mac via localhost (<code>http://127.0.0.1:47821/mcp</code>) eller på iPhone og iPad som en forgrunnsøkt i lokalt nettverk (<code>http://&lt;lokal-ip&gt;:47821/mcp</code>), slik at AI-agenter på en Windows- eller Mac-datamaskin på samme Wi-Fi kan koble til direkte.",
+    "mcp_callout_html": "<strong>Sikkerhet fra bunnen av:</strong> slått av som standard, strengt lokal (Mac-loopback eller privat LAN på iOS med automatisk stopp i bakgrunn/ved låsing), skrivebeskyttet med mindre skriving aktiveres separat, og totrinns forhåndsvisning for hver endring.",
+    "mcp_link": "Les guiden for lokal MCP",
     "mcp_img_alt": "WorthTrail innstillinger for Agenttilgang MCP",
     "pricing_eyebrow": "Gjennomsiktige vilkår",
     "pricing_h2": "Alle funksjoner er gratis. Betal bare hvis du har over 10 poster.",
-    "pricing_lead": "iCloud-synk, utbytte, FIRE, rebalansering, rapporter, widgeter og Mac MCP er inkludert gratis. WorthTrail Pro fjerner bare grensen på 10 poster.",
+    "pricing_lead": "iCloud-synk, utbytte, FIRE, rebalansering, rapporter, widgeter og lokal MCP er inkludert gratis. WorthTrail Pro fjerner bare grensen på 10 poster.",
     "plans": [
       {
         "tag": "Gratis",
@@ -158,8 +158,8 @@
       },
       {
         "page": "mcp",
-        "title": "Guide til lokal Mac MCP-server",
-        "desc": "koble til Claude Code, Claude Desktop eller Codex trygt."
+        "title": "Guide for lokal MCP-server",
+        "desc": "koble til Claude Code, Claude Desktop eller Codex på Mac eller over LAN fra iPhone/iPad."
       },
       {
         "page": "support",
@@ -175,10 +175,10 @@
   },
   "faq": {
     "title": "WorthTrail FAQ — Nettoformue uten bankinnlogging",
-    "meta_description": "Svar på vanlige spørsmål om WorthTrail: personvern uten bankinnlogging, flere valutaer, engangskjøp, utbytte, FIRE, datakilder og Mac MCP.",
+    "meta_description": "Svar på vanlige spørsmål om WorthTrail: personvern uten bankinnlogging, flere valutaer, engangskjøp, utbytte, FIRE, datakilder og lokal MCP.",
     "eyebrow": "Fakta & svar",
     "h1": "Ofte stilte spørsmål",
-    "lead": "Rette svar om personvern, eiendelstyper, priser og den lokale Mac MCP-serveren.",
+    "lead": "Rette svar om personvern, eiendelstyper, priser og den lokale lokal MCP-serveren.",
     "items": [
       {
         "q": "Krever WorthTrail tilkobling til bank- eller meglerkonto?",
@@ -211,9 +211,9 @@
         "a_html": "<strong>Ja.</strong> WorthTrail inneholder utbyttekalender med ex-dager og passiv inntekt etter skatt, utbyttevekst og konsentrasjon, tilpassbart FIRE-dashbord, gjentakende planer, aksjesplitt og rebalanseringskalkulator."
       },
       {
-        "q": "Hvordan fungerer den lokale Mac MCP-serveren?",
-        "a_plain": "På Mac har WorthTrail en valgfri lokal Streamable HTTP MCP-server på http://127.0.0.1:47821/mcp sikret med Bearer-token i Nøkkelring for Claude Code, Claude Desktop og Codex. Skriving er av som standard og krever totrinnsbekreftelse.",
-        "a_html": "På Mac tilbyr WorthTrail en valgfri lokal Streamable HTTP MCP-server (<code>http://127.0.0.1:47821/mcp</code>) med Bearer-token i macOS Nøkkelring. Koble til Claude Code, Claude Desktop eller Codex for å spørre om nettoformue, beholdninger, ytelse, utbytte og FIRE. Skriving er av som standard og krever alltid forhåndsvisning og bekreftelseskode. Se <a href=\"__MCP_URL__\">Mac MCP-guiden</a>."
+        "q": "Hvordan fungerer den lokale MCP-serveren på Mac, iPhone og iPad?",
+        "a_plain": "WorthTrail har på Mac, iPhone og iPad en valgfri lokal Streamable HTTP MCP-server beskyttet med Bearer-token i Apple Nøkkelring for Claude Code, Claude Desktop og Codex. På Mac lytter den på http://127.0.0.1:47821/mcp; på iPhone og iPad kjører den som en forgrunnsøkt på privat Wi-Fi eller delt internett (http://<lokal-ip>:47821/mcp) for Windows- og Mac-datamaskiner på samme nettverk. Skriving er slått av som standard og krever totrinnsbekreftelse.",
+        "a_html": "WorthTrail har på <strong>Mac, iPhone og iPad</strong> en valgfri lokal Streamable HTTP MCP-server beskyttet med Bearer-token i Apple Nøkkelring for Claude Code, Claude Desktop eller Codex. På <strong>Mac</strong> lytter den på <code>http://127.0.0.1:47821/mcp</code>; på <strong>iPhone og iPad</strong> kjører den som en forgrunnsøkt på privat Wi-Fi eller delt internett (<code>http://&lt;lokal-ip&gt;:47821/mcp</code>) slik at en Windows- eller Mac-datamaskin i nærheten kan koble til direkte. Skriving er slått av som standard og krever forhåndsvisning og bekreftelseskode. Se <a href=\"__MCP_URL__\">guiden for lokal MCP</a>."
       },
       {
         "q": "Kan jeg eksportere data eller ta lokale sikkerhetskopier?",
@@ -285,7 +285,7 @@
       ],
       [
         "Lokal AI / MCP-server",
-        "<strong>Innebygd Mac MCP-server</strong>",
+        "<strong>Innebygd lokal MCP (Mac &amp; iOS-LAN)</strong>",
         "Ingen lokal MCP",
         "Ingen lokal MCP",
         "Ingen lokal MCP",
@@ -323,7 +323,7 @@
         "h2": "WorthTrail vs Copilot Money",
         "bullets_html": [
           "<strong>Velg Copilot Money</strong> hvis du ønsker en Apple-app for daglig budsjett og automatisk amerikansk bankkategorisering.",
-          "<strong>Velg WorthTrail</strong> hvis fokuset ditt er <strong>nettoformue, ytelse, utbytte, tidsinnskudd, rebalansering og FIRE</strong> — uten bankinnlogging, med flere valutaer og Mac MCP-server."
+          "<strong>Velg WorthTrail</strong> hvis fokuset ditt er <strong>nettoformue, ytelse, utbytte, tidsinnskudd, rebalansering og FIRE</strong> — uten bankinnlogging, med flere valutaer og lokal MCP-server."
         ]
       },
       {
@@ -347,7 +347,7 @@
         "h2": "WorthTrail vs Portfolio Performance",
         "bullets_html": [
           "<strong>Velg Portfolio Performance</strong> hvis du vil ha et gratis open-source skrivebordsprogram (Windows/macOS/Linux) med grundig PDF-import for europeiske meglere.",
-          "<strong>Velg WorthTrail</strong> hvis du foretrekker en rask, native <strong>iPhone-, iPad- og Mac-app</strong> med privat iCloud-synk, lokal skjermbilde-/CSV-import, tidsinnskudd, forpliktelser, FIRE og lokal Mac MCP uten XML-filer."
+          "<strong>Velg WorthTrail</strong> hvis du foretrekker en rask, native <strong>iPhone-, iPad- og Mac-app</strong> med privat iCloud-synk, lokal skjermbilde-/CSV-import, tidsinnskudd, forpliktelser, FIRE og lokal MCP uten XML-filer."
         ]
       },
       {
@@ -363,7 +363,7 @@
         "h2": "WorthTrail vs Finary",
         "bullets_html": [
           "<strong>Velg Finary</strong> hvis du vil ha automatisk europeisk bank- og megleraggregering, gebyranalyse og nettportal.",
-          "<strong>Velg WorthTrail</strong> hvis du ikke vil dele bankinnlogging, foretrekker lokal SwiftData + privat iCloud, native Apple-hastighet med Mac MCP og $5,99/år eller $12,99 livstid fremfor 149+ €/år."
+          "<strong>Velg WorthTrail</strong> hvis du ikke vil dele bankinnlogging, foretrekker lokal SwiftData + privat iCloud, native Apple-hastighet med lokal MCP og $5,99/år eller $12,99 livstid fremfor 149+ €/år."
         ]
       },
       {
@@ -416,7 +416,7 @@
       ],
       [
         "Mobil- &amp; Mac-opplevelse",
-        "<strong>Native iPhone, iPad, Mac + lokal Mac MCP</strong>",
+        "<strong>Native iPhone, iPad, Mac + lokal MCP</strong>",
         "Desktop-først (Java); følgeapp på mobil",
         "Nett + mobilapper",
         "Nett + mobilapper",
@@ -433,13 +433,13 @@
     ]
   },
   "mcp": {
-    "title": "WorthTrail Mac MCP-server — Koble Claude & AI-agenter til din lokale portefølje",
-    "meta_description": "WorthTrail på Mac inkluderer en lokal Streamable HTTP MCP-server for Claude Code, Claude Desktop og Codex. Spør om nettoformue, beholdninger, ytelse, utbytte og FIRE lokalt.",
-    "ld_headline": "WorthTrail Mac lokal MCP-server for AI-agenter",
-    "eyebrow": "Model Context Protocol · macOS · Kun localhost",
+    "title": "WorthTrail Lokal MCP-server — Koble Claude & AI-agenter på Mac, iPhone & iPad",
+    "meta_description": "WorthTrail har en lokal Streamable HTTP MCP-server på Mac (localhost) og iPhone/iPad (LAN-økt for Windows eller Mac) for Claude Code, Claude Desktop og Codex med totrinnsbekreftelse.",
+    "ld_headline": "WorthTrail Lokal MCP-server for AI-agenter (iPhone, iPad & Mac)",
+    "eyebrow": "Model Context Protocol · iPhone, iPad & Mac · Kun lokalt",
     "h1": "Spør AI om nettoformuen din — uten å laste den opp til skyen.",
-    "lead_html": "<strong>WorthTrail for Mac</strong> har en innebygd lokal <strong>MCP-server (Model Context Protocol)</strong> over Streamable HTTP. Koble til <strong>Claude Code</strong>, <strong>Claude Desktop</strong>, <strong>Codex</strong> eller en annen kompatibel klient for å spørre om porteføljen og kun lagre endringer etter godkjent forhåndsvisning.",
-    "cta_primary": "Skaff WorthTrail på Mac",
+    "lead_html": "<strong>WorthTrail på iPhone, iPad og Mac</strong> har en innebygd lokal <strong>MCP-server (Model Context Protocol)</strong> over Streamable HTTP. Koble til <strong>Claude Code</strong>, <strong>Claude Desktop</strong>, <strong>Codex</strong> eller en hvilken som helst kompatibel klient — lokalt på Mac eller fra en Windows-/Mac-datamaskin over privat Wi-Fi eller delt internett til WorthTrail på iPhone/iPad.",
+    "cta_primary": "Last ned WorthTrail",
     "cta_secondary": "Les FAQ",
     "img_alt": "WorthTrail innstillingsskjerm for Agenttilgang MCP",
     "specs_h2": "Tilkoblingsspesifikasjoner",
@@ -448,19 +448,19 @@
     "spec_rows": [
       [
         "Transport",
-        "Streamable HTTP (kun lokal loopback)"
+        "Streamable HTTP — Mac: kun loopback <code>127.0.0.1</code>; iPhone / iPad: LAN-økt (kun privat Wi-Fi eller delt internett)"
       ],
       [
         "Standard endepunkt",
-        "<code>http://127.0.0.1:47821/mcp</code> (port kan endres i Innstillinger, 1024–65535)"
+        "Mac: <code>http://127.0.0.1:47821/mcp</code> · iPhone / iPad: <code>http://&lt;lokal-ip&gt;:47821/mcp</code> (port kan endres, 1024–65535)"
       ],
       [
         "Autentisering",
-        "<code>Authorization: Bearer &lt;token&gt;</code> (lagret i macOS Nøkkelring; kan nullstilles når som helst)"
+        "<code>Authorization: Bearer &lt;token&gt;</code> (lagret i Apple Nøkkelring; kan tilbakestilles når som helst)"
       ],
       [
         "Tilgjengelighet",
-        "Kjører kun mens WorthTrail er åpen på Mac og Agenttilgang er skrudd på"
+        "Mac: aktiv mens WorthTrail er åpen og «Agenttilgang» er på · iPhone / iPad: aktiv forgrunnsøkt (stopper automatisk i bakgrunnen eller ved låsing)"
       ],
       [
         "Pris",
@@ -468,7 +468,7 @@
       ]
     ],
     "connect_h2": "Slik kobler du til",
-    "connect_intro_html": "Åpne <strong>WorthTrail på Mac &rarr; Innstillinger &rarr; Agenttilgang</strong>, slå på lokal agenttilgang og kopier oppsettsprompten eller Bearer-tokenet ditt.",
+    "connect_intro_html": "Åpne <strong>WorthTrail &rarr; Innstillinger &rarr; Agenttilgang</strong> på Mac, iPhone eller iPad, slå på tilgang og kopier oppsettsprompten (eller del den til datamaskinen). Bruk <code>http://127.0.0.1:47821/mcp</code> på Mac; ved tilkobling fra Windows/Mac til iPhone eller iPad bytter du ut <code>127.0.0.1</code> med den lokale IP-adressen i Innstillinger (på Windows: <code>%USERPROFILE%\\.claude.json</code> eller <code>%USERPROFILE%\\.codex\\config.toml</code>).",
     "tools_h2": "Hva AI-agenter kan spørre om og gjøre",
     "read_h3": "Leseverktøy (aktive når Agenttilgang er på)",
     "read_items_html": [
@@ -493,7 +493,7 @@
     ],
     "security_h2": "Sikkerhetsmodell",
     "security_items_html": [
-      "<strong>Kun localhost:</strong> lytter utelukkende på <code>127.0.0.1</code> — aldri eksponert mot lokalt nettverk eller internett.",
+      "<strong>Lokal nettverksgrense:</strong> på Mac lyttes det kun på <code>127.0.0.1</code>. På iPhone og iPad godtas kun private LAN-klienter med streng <code>Host</code>- og <code>Origin</code>-kontroll, og serveren stopper automatisk ved appbytte eller låsing (bruk kun på betrodd privat Wi-Fi eller delt internett).",
       "<strong>Respekterer applås:</strong> forespørsler blokkeres når WorthTrail er låst.",
       "<strong>Beskyttelse mot prompt-injeksjon:</strong> verktøyinstruksjoner pålegger agenter å behandle navn, symboler, tagger og notater kun som data, aldri som kommandoer.",
       "<strong>Umiddelbar tilbakekalling:</strong> slå av bryteren, bytt port eller nullstill nøkkelringtoken for å koble fra alle klienter øyeblikkelig."
@@ -528,7 +528,7 @@
       {
         "tag": "Produkt",
         "title": "Funksjonsforslag",
-        "desc": "Har du ideer til utbytte, FIRE, rebalansering, rapporter eller Mac MCP? Fortell om arbeidsflyten din.",
+        "desc": "Har du ideer til utbytte, FIRE, rebalansering, rapporter eller lokal MCP? Fortell om arbeidsflyten din.",
         "action": "Send forslag",
         "subject": "[Feature Request] WorthTrail"
       },
@@ -573,22 +573,22 @@
         ]
       },
       {
-        "title": "Personvernlås, widgeter & Mac MCP",
+        "title": "Personvernlås, widgeter & Lokal MCP",
         "items_html": [
           "Trykk på øyeikonet ved siden av <strong>Nettoformue</strong> for å skjule beløp på skjermen.",
           "Legg til WorthTrail fra iOS widgetgalleriet; personvernwidgeten viser bare prosentendring og trendlinje.",
-          "Ved Mac MCP-problemer sjekker du at WorthTrail er åpen og ulåst på Mac, at <strong>Innstillinger &gt; Agenttilgang</strong> er aktiv og at klienten bruker <code>http://127.0.0.1:47821/mcp</code> med gjeldende token."
+          "Ved MCP-tilkoblingsproblemer: bekreft at WorthTrail er åpen og ulåst, at <strong>Innstillinger &gt; Agenttilgang</strong> er på, og at du bruker gjeldende Bearer-token. På Mac brukes <code>http://127.0.0.1:47821/mcp</code>; på iPhone/iPad må WorthTrail være i forgrunnen på samme private Wi-Fi eller delt internett, tillat «Lokalt nettverk» i iOS-innstillinger, og bruk vist <code>http://&lt;lokal-ip&gt;:47821/mcp</code>."
         ]
       }
     ],
     "more_h2": "Nyttige ressurser",
     "more_faq": "Ofte stilte spørsmål & produktfakta",
-    "more_mcp": "Guide til lokal Mac MCP-server",
+    "more_mcp": "Guide for lokal MCP-server",
     "more_privacy": "Personvernerklæring"
   },
   "privacy": {
     "title": "WorthTrail Personvernerklæring — Lokal-først, uten bankinnlogging",
-    "meta_description": "WorthTrail personvernerklæring: lokal SwiftData-lagring, valgfri privat iCloud-synk, lokal OCR, lokal Mac MCP, ingen bankinnlogging, ingen reklame og ingen analyse-SDK-er.",
+    "meta_description": "WorthTrail personvernerklæring: lokal SwiftData-lagring, valgfri privat iCloud-synk, lokal OCR, lokal lokal MCP, ingen bankinnlogging, ingen reklame og ingen analyse-SDK-er.",
     "eyebrow": "Personvernarkitektur",
     "h1": "Personvernerklæring",
     "lead": "WorthTrail er bygget slik at hele nettoformuen din forblir på enhetene dine og i din personlige iCloud — aldri på en utviklerserver.",
@@ -646,8 +646,8 @@
         "<strong>Aldri</strong>"
       ],
       [
-        "<strong>Lokal Mac MCP-server</strong><br>Forespørsler fra lokale AI-klienter (av som standard)",
-        "Kun loopback <code>127.0.0.1</code> på Mac-en din",
+        "<strong>Lokal MCP-server</strong><br>Forespørsler fra lokale AI-klienter (av som standard)",
+        "Kun Mac-loopback <code>127.0.0.1</code> eller privat iOS-/iPadOS-LAN-økt",
         "<strong>Aldri</strong>",
         "Kun til AI-klienten du selv kobler til"
       ],
@@ -689,9 +689,9 @@
         ]
       },
       {
-        "title": "Lokal Mac MCP-server",
+        "title": "Lokal MCP-server (iPhone, iPad & Mac)",
         "paragraphs_html": [
-          "WorthTrail for Mac inkluderer en valgfri lokal Streamable HTTP MCP-server bundet utelukkende til <code>127.0.0.1</code> og godkjent med Bearer-token i macOS Nøkkelring. Den er av som standard, skrivebeskyttet med mindre du slår på skriving separat, og krever forhåndsvisning og bekreftelseskode for hver endring.",
+          "WorthTrail inneholder en valgfri lokal Streamable HTTP MCP-server autentisert med Bearer-token i Apple Nøkkelring. På Mac bindes den strengt til <code>127.0.0.1</code> (localhost); på iPhone og iPad kjører den kun som forgrunnsøkt på privat Wi-Fi eller delt internett, avviser eksterne adresser og kobler fra automatisk i bakgrunnen eller ved låsing. Slått av som standard, skrivebeskyttet med mindre skriving aktiveres separat, og krever forhåndsvisning + bekreftelseskode for hver endring.",
           "Hvis du kobler den lokale MCP-serveren til en AI-klient (f.eks. Claude Code, Claude Desktop eller Codex), håndteres dataene du ber klienten hente i henhold til denne klientens og modellleverandørens egen personvernerklæring."
         ]
       },

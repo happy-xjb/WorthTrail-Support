@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>WorthTrail Mac 本地 MCP 服务 — 让 Claude 与 AI 助手安全读取本地资产</title>
-  <meta name="description" content="Mac 版 WorthTrail 内置本地 Streamable HTTP MCP 服务，支持 Claude Code、Claude Desktop 与 Codex 本地查询净资产、持仓、收益、分红与 FIRE，写入需预览确认。">
+  <title>WorthTrail 本地 MCP 服务 — 在 Mac、iPhone 与 iPad 上让 Claude 与 AI 助手安全读取资产</title>
+  <meta name="description" content="WorthTrail 在 Mac（本机回环）与 iPhone/iPad（局域网会话，支持 Windows/Mac 电脑直连）均内置本地 Streamable HTTP MCP 服务，支持 Claude Code、Claude Desktop 与 Codex 查询净资产、持仓、收益、分红与 FIRE，写入需预览确认。">
   <link rel="canonical" href="https://worthtrail.app/zh/mcp/">
   <link rel="alternate" hreflang="en" href="https://worthtrail.app/mcp/">
   <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/mcp/">
@@ -29,8 +29,8 @@
     "@context": "https://schema.org",
     "@type": "TechArticle",
     "inLanguage": "zh-Hans",
-    "headline": "WorthTrail Mac 本地 MCP 服务接入指南",
-    "description": "Mac 版 WorthTrail 内置本地 Streamable HTTP MCP 服务，支持 Claude Code、Claude Desktop 与 Codex 本地查询净资产、持仓、收益、分红与 FIRE，写入需预览确认。",
+    "headline": "WorthTrail 本地 MCP 服务接入指南（iPhone、iPad 与 Mac）",
+    "description": "WorthTrail 在 Mac（本机回环）与 iPhone/iPad（局域网会话，支持 Windows/Mac 电脑直连）均内置本地 Streamable HTTP MCP 服务，支持 Claude Code、Claude Desktop 与 Codex 查询净资产、持仓、收益、分红与 FIRE，写入需预览确认。",
     "url": "https://worthtrail.app/zh/mcp/",
     "author": {
       "@type": "Organization",
@@ -40,7 +40,7 @@
     "about": {
       "@type": "SoftwareApplication",
       "name": "WorthTrail",
-      "operatingSystem": "macOS"
+      "operatingSystem": "iOS, iPadOS, macOS"
     }
   }
   </script>
@@ -56,7 +56,7 @@
         <a href="/zh/">概览</a>
         <a href="/zh/faq/">常见问题</a>
         <a href="/zh/vs/">对比评测</a>
-        <a href="/zh/mcp/" aria-current="page">Mac MCP</a>
+        <a href="/zh/mcp/" aria-current="page">本地 MCP</a>
         <a href="/zh/support/">支持</a>
         <a href="/zh/privacy/">隐私政策</a>
         <details class="lang-menu">
@@ -86,7 +86,7 @@
           <a href="/zh/">概览</a>
           <a href="/zh/faq/">常见问题</a>
           <a href="/zh/vs/">产品对比</a>
-          <a href="/zh/mcp/" aria-current="page">Mac MCP 服务</a>
+          <a href="/zh/mcp/" aria-current="page">本地 MCP 服务</a>
           <a href="/zh/support/">支持</a>
           <a href="/zh/privacy/">隐私政策</a>
           <details class="mobile-lang">
@@ -117,17 +117,17 @@
   <section class="hero">
     <div class="hero-grid">
       <div>
-        <p class="eyebrow">Model Context Protocol · macOS · 仅限本机回环</p>
+        <p class="eyebrow">Model Context Protocol · iPhone、iPad 与 Mac · 本地直连</p>
         <h1>让 AI 回答你的净资产问题，而无需把账本上传到云端。</h1>
-        <p class="lead"><strong>Mac 版 WorthTrail</strong> 内置基于 Streamable HTTP 的本地 <strong>MCP（Model Context Protocol）</strong> 服务。连接 <strong>Claude Code</strong>、<strong>Claude Desktop</strong>、<strong>Codex</strong> 或其他兼容客户端，即可自然语言查询资产，并可在明确预览确认后记录变更。</p>
+        <p class="lead"><strong>WorthTrail（iPhone、iPad 与 Mac 版）</strong>内置基于 Streamable HTTP 的本地 <strong>MCP（Model Context Protocol）</strong> 服务。无论是 Mac 本机，还是通过同一私人 Wi-Fi / 个人热点从 <strong>Windows 或 Mac 电脑</strong>连接 iPhone / iPad 上的 WorthTrail，均可安全接入 <strong>Claude Code</strong>、<strong>Claude Desktop</strong>、<strong>Codex</strong> 或其他兼容客户端。</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163" rel="noopener">获取 Mac 版 WorthTrail</a>
+          <a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163" rel="noopener">下载 WorthTrail</a>
           <a class="btn btn-secondary" href="/zh/faq/">查看常见问题</a>
         </div>
       </div>
       <div class="hero-visual">
         <div class="device-frame" style="max-width: 268px;">
-          <img src="/assets/screens/zh-ai.webp" alt="WorthTrail Mac 本地 Agent 访问设置界面" width="900" height="1957" loading="eager">
+          <img src="/assets/screens/zh-ai.webp" alt="WorthTrail 本地 Agent 访问（MCP）设置界面" width="900" height="1957" loading="eager">
         </div>
       </div>
     </div>
@@ -147,22 +147,22 @@
           <tbody>
             <tr>
               <td><strong>传输协议</strong></td>
-              <td>Streamable HTTP（仅监听本机回环地址）</td>
+              <td>Streamable HTTP — Mac：仅本机回环 <code>127.0.0.1</code>；iPhone / iPad：局域网会话（仅限私人 Wi-Fi 或个人热点）</td>
             </tr>
             <tr>
               <td><strong>默认地址</strong></td>
-              <td><code>http://127.0.0.1:47821/mcp</code>（可在设置中修改端口，1024–65535）</td>
+              <td>Mac：<code>http://127.0.0.1:47821/mcp</code> · iPhone / iPad：<code>http://&lt;局域网IP&gt;:47821/mcp</code>（可在设置中修改端口，1024–65535）</td>
             </tr>
             <tr>
               <td><strong>鉴权方式</strong></td>
-              <td><code>Authorization: Bearer &lt;token&gt;</code>（存于 macOS 钥匙串，随时可重置）</td>
+              <td><code>Authorization: Bearer &lt;token&gt;</code>（存储在 Apple 钥匙串，随时可重置）</td>
             </tr>
             <tr>
               <td><strong>运行条件</strong></td>
-              <td>仅在 Mac 版 WorthTrail 处于打开状态且开启「Agent 访问」时运行</td>
+              <td>Mac：打开 WorthTrail 且开启「Agent 访问」时运行 · iPhone / iPad：手动开启且 App 保持在前台时运行（切后台或锁屏自动停止）</td>
             </tr>
             <tr>
-              <td><strong>收费说明</strong></td>
+              <td><strong>费用说明</strong></td>
               <td>免费版即完整包含（MCP 无付费墙；新增资产仍沿用免费版 10 项上限）</td>
             </tr>
           </tbody>
@@ -172,7 +172,7 @@
 
     <section>
       <h2>如何连接</h2>
-      <p>打开 <strong>Mac 版 WorthTrail &rarr; 设置 &rarr; Agent 访问</strong>，开启本地 Agent 访问，然后复制专属配置提示词或 Bearer Token。</p>
+      <p>在 Mac、iPhone 或 iPad 上打开 <strong>WorthTrail &rarr; 设置 &rarr; Agent 访问</strong>，开启开关并复制专属配置提示词（iOS 端也可一键「发送到电脑」）。Mac 本机直接使用 <code>http://127.0.0.1:47821/mcp</code>；若从 Windows 或 Mac 电脑连接 iPhone / iPad，请将下方地址中的 <code>127.0.0.1</code> 替换为设置页显示的局域网 IP（Windows 端配置文件路径分别为 <code>%USERPROFILE%\.claude.json</code> 与 <code>%USERPROFILE%\.codex\config.toml</code>）。</p>
 
       <h3>Claude Code</h3>
       <pre><code>claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/mcp \
@@ -234,7 +234,7 @@ http_headers = { "Authorization" = "Bearer YOUR_TOKEN" }</code></pre>
     <section>
       <h2>安全模型</h2>
       <ul>
-        <li><strong>仅绑定本机回环：</strong>仅监听 <code>127.0.0.1</code>，不向局域网或公网暴露。</li>
+        <li><strong>本地网络边界隔离：</strong>Mac 端仅监听 <code>127.0.0.1</code> 本机回环；iPhone / iPad 端仅放行同一私网/局域网 IP 来源并强校验 <code>Host</code> 与 <code>Origin</code> 白名单，切到后台或锁屏即自动停止监听（请仅在可信的私人 Wi-Fi 或个人热点下使用）。</li>
         <li><strong>遵循应用锁状态：</strong>当 WorthTrail 处于锁屏状态时，所有请求都会被拒绝。</li>
         <li><strong>提示词注入防护：</strong>工具说明会明确要求 AI 将用户录入的名称、代码、标签和备注严格视为纯数据，绝不当作指令执行。</li>
         <li><strong>随时一键撤销：</strong>关闭开关、修改端口或重置钥匙串 Token，即可立即断开全部客户端连接。</li>
@@ -243,7 +243,7 @@ http_headers = { "Authorization" = "Bearer YOUR_TOKEN" }</code></pre>
     <section>
       <h2>延伸阅读</h2>
       <ul>
-        <li><a href="/zh/guides/claude-mcp-net-worth-tracker/">用 Claude Code 与 Mac 本地 MCP 盘点全资产与 FIRE 进度</a></li>
+        <li><a href="/zh/guides/claude-mcp-net-worth-tracker/">用 Claude Code 与本地 MCP 盘点全资产与 FIRE 进度</a></li>
         <li><a href="/zh/guides/no-bank-login-net-worth-tracker/">不绑银行卡的个人资产管理与净值追踪指南（iOS &amp; Mac）</a></li>
       </ul>
     </section>

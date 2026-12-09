@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>WorthTrail Mac MCP-server — Koppla Claude &amp; AI-agenter till din lokala portfölj</title>
-  <meta name="description" content="WorthTrail på Mac inkluderar en lokal Streamable HTTP MCP-server för Claude Code, Claude Desktop och Codex. Fråga om nettoförmögenhet, innehav, prestanda, utdelningar och FIRE lokalt.">
+  <title>WorthTrail Lokal MCP-server — Anslut Claude &amp; AI-agenter på Mac, iPhone &amp; iPad</title>
+  <meta name="description" content="WorthTrail har en lokal Streamable HTTP MCP-server på Mac (localhost) och iPhone/iPad (LAN-session för Windows eller Mac) för Claude Code, Claude Desktop och Codex med tvåstegsbekräftelse.">
   <link rel="canonical" href="https://worthtrail.app/sv/mcp/">
   <link rel="alternate" hreflang="en" href="https://worthtrail.app/mcp/">
   <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/mcp/">
@@ -29,8 +29,8 @@
     "@context": "https://schema.org",
     "@type": "TechArticle",
     "inLanguage": "sv",
-    "headline": "WorthTrail Mac lokal MCP-server för AI-agenter",
-    "description": "WorthTrail på Mac inkluderar en lokal Streamable HTTP MCP-server för Claude Code, Claude Desktop och Codex. Fråga om nettoförmögenhet, innehav, prestanda, utdelningar och FIRE lokalt.",
+    "headline": "WorthTrail Lokal MCP-server för AI-agenter (iPhone, iPad & Mac)",
+    "description": "WorthTrail har en lokal Streamable HTTP MCP-server på Mac (localhost) och iPhone/iPad (LAN-session för Windows eller Mac) för Claude Code, Claude Desktop och Codex med tvåstegsbekräftelse.",
     "url": "https://worthtrail.app/sv/mcp/",
     "author": {
       "@type": "Organization",
@@ -40,7 +40,7 @@
     "about": {
       "@type": "SoftwareApplication",
       "name": "WorthTrail",
-      "operatingSystem": "macOS"
+      "operatingSystem": "iOS, iPadOS, macOS"
     }
   }
   </script>
@@ -56,7 +56,7 @@
         <a href="/sv/">Översikt</a>
         <a href="/sv/faq/">FAQ</a>
         <a href="/sv/vs/">Jämför</a>
-        <a href="/sv/mcp/" aria-current="page">Mac MCP</a>
+        <a href="/sv/mcp/" aria-current="page">Lokal MCP</a>
         <a href="/sv/support/">Support</a>
         <a href="/sv/privacy/">Integritet</a>
         <details class="lang-menu">
@@ -86,7 +86,7 @@
           <a href="/sv/">Översikt</a>
           <a href="/sv/faq/">Vanliga frågor</a>
           <a href="/sv/vs/">Jämför alternativ</a>
-          <a href="/sv/mcp/" aria-current="page">Mac MCP-server</a>
+          <a href="/sv/mcp/" aria-current="page">Lokal MCP-server</a>
           <a href="/sv/support/">Support</a>
           <a href="/sv/privacy/">Integritetspolicy</a>
           <details class="mobile-lang">
@@ -117,11 +117,11 @@
   <section class="hero">
     <div class="hero-grid">
       <div>
-        <p class="eyebrow">Model Context Protocol · macOS · Endast localhost</p>
+        <p class="eyebrow">Model Context Protocol · iPhone, iPad &amp; Mac · Endast lokalt</p>
         <h1>Fråga AI om din nettoförmögenhet — utan att ladda upp den till molnet.</h1>
-        <p class="lead"><strong>WorthTrail för Mac</strong> innehåller en inbyggd lokal <strong>MCP-server (Model Context Protocol)</strong> över Streamable HTTP. Anslut <strong>Claude Code</strong>, <strong>Claude Desktop</strong>, <strong>Codex</strong> eller annan kompatibel klient för att fråga om portföljen och logga ändringar först efter godkänd förhandsgranskning.</p>
+        <p class="lead"><strong>WorthTrail på iPhone, iPad och Mac</strong> har en inbyggd lokal <strong>MCP-server (Model Context Protocol)</strong> via Streamable HTTP. Anslut <strong>Claude Code</strong>, <strong>Claude Desktop</strong>, <strong>Codex</strong> eller valfri kompatibel klient — lokalt på Mac eller från en Windows-/Mac-dator över privat Wi-Fi eller internetdelning till WorthTrail på iPhone/iPad.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163" rel="noopener">Hämta WorthTrail för Mac</a>
+          <a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163" rel="noopener">Ladda ner WorthTrail</a>
           <a class="btn btn-secondary" href="/sv/faq/">Läs FAQ</a>
         </div>
       </div>
@@ -147,23 +147,23 @@
           <tbody>
             <tr>
               <td><strong>Transport</strong></td>
-              <td>Streamable HTTP (endast lokal loopback)</td>
+              <td>Streamable HTTP — Mac: endast loopback <code>127.0.0.1</code>; iPhone / iPad: LAN-session (endast privat Wi-Fi eller internetdelning)</td>
             </tr>
             <tr>
-              <td><strong>Standardadress</strong></td>
-              <td><code>http://127.0.0.1:47821/mcp</code> (port kan ändras i Inställningar, 1024–65535)</td>
+              <td><strong>Standardslutpunkt</strong></td>
+              <td>Mac: <code>http://127.0.0.1:47821/mcp</code> · iPhone / iPad: <code>http://&lt;lokal-ip&gt;:47821/mcp</code> (port valbar, 1024–65535)</td>
             </tr>
             <tr>
               <td><strong>Autentisering</strong></td>
-              <td><code>Authorization: Bearer &lt;token&gt;</code> (lagrad i macOS Nyckelhanterare; kan återställas när som helst)</td>
+              <td><code>Authorization: Bearer &lt;token&gt;</code> (lagras i Apple Nyckelring; kan återställas när som helst)</td>
             </tr>
             <tr>
               <td><strong>Tillgänglighet</strong></td>
-              <td>Körs endast när WorthTrail är öppet på Mac och Agentåtkomst är aktiverad</td>
+              <td>Mac: aktiv medan WorthTrail är öppet och ”Agentåtkomst” är på · iPhone / iPad: aktiv förgrundssession (stoppas automatiskt i bakgrunden eller vid skärmlås)</td>
             </tr>
             <tr>
               <td><strong>Pris</strong></td>
-              <td>Ingår i gratisplanen (ingen betalvägg på MCP; gränsen på 10 poster gäller nya tillgångar)</td>
+              <td>Ingår i gratisplanen (ingen betalvägg på MCP; 10-objektsgränsen gäller för nya tillgångar)</td>
             </tr>
           </tbody>
         </table>
@@ -172,7 +172,7 @@
 
     <section>
       <h2>Så ansluter du</h2>
-      <p>Öppna <strong>WorthTrail på Mac &rarr; Inställningar &rarr; Agentåtkomst</strong>, aktivera lokal agentåtkomst och kopiera din personliga installationsprompt eller Bearer-token.</p>
+      <p>Öppna <strong>WorthTrail &rarr; Inställningar &rarr; Agentåtkomst</strong> på Mac, iPhone eller iPad, slå på åtkomst och kopiera din installationsprompt (eller dela den till datorn). Använd <code>http://127.0.0.1:47821/mcp</code> på Mac; vid anslutning från Windows/Mac till iPhone eller iPad ersätter du <code>127.0.0.1</code> med den lokala IP-adressen i Inställningar (på Windows: <code>%USERPROFILE%\.claude.json</code> eller <code>%USERPROFILE%\.codex\config.toml</code>).</p>
 
       <h3>Claude Code</h3>
       <pre><code>claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/mcp \
@@ -234,7 +234,7 @@ http_headers = { "Authorization" = "Bearer YOUR_TOKEN" }</code></pre>
     <section>
       <h2>Säkerhetsmodell</h2>
       <ul>
-        <li><strong>Endast localhost:</strong> lyssnar enbart på <code>127.0.0.1</code> — aldrig exponerad mot lokalt nätverk eller internet.</li>
+        <li><strong>Lokal nätverksgräns:</strong> på Mac lyssnar servern endast på <code>127.0.0.1</code>. På iPhone och iPad accepteras endast privata LAN-klienter med strikt <code>Host</code>- och <code>Origin</code>-kontroll, och servern stoppas automatiskt vid appbyte eller låsning (använd endast på betrott privat Wi-Fi eller internetdelning).</li>
         <li><strong>Respekterar applås:</strong> alla förfrågningar blockeras när WorthTrail är låst.</li>
         <li><strong>Skydd mot prompt-injektion:</strong> instruktioner anger tydligt att namn, symboler, taggar och anteckningar endast är data och aldrig kommandon.</li>
         <li><strong>Omedelbar återkallelse:</strong> stäng av reglaget, byt port eller återställ nyckelhanterartoken för att direkt koppla bort alla klienter.</li>

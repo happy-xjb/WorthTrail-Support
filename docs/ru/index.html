@@ -26,7 +26,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WorthTrail">
   <meta property="og:title" content="WorthTrail — Приватный учёт чистого капитала и портфеля (без входа в банк)">
-  <meta property="og:description" content="Спокойный, приватный учёт акций, ETF, фондов, криптовалюты, срочных вкладов, недвижимости и долгов на iPhone, iPad и Mac. Без входа в банк, с приватным iCloud, разовой покупкой и Mac MCP-сервером.">
+  <meta property="og:description" content="Спокойный, приватный учёт акций, ETF, фондов, криптовалюты, срочных вкладов, недвижимости и долгов на iPhone, iPad и Mac. Без входа в банк, с приватным iCloud, разовой покупкой и локальный MCP-сервер (Mac и iOS LAN)ом.">
   <meta property="og:url" content="https://worthtrail.app/ru/">
   <meta property="og:image" content="https://worthtrail.app/assets/screens/ru-overview.webp">
   <meta name="twitter:card" content="summary_large_image">
@@ -68,7 +68,7 @@
           "Доходность и календарь P&L: Прибыли и убытки по дням, неделям, месяцам и годам, стоимость приобретения и просадки на одной шкале.",
           "Дивиденды и пассивный доход: Отсечки, чистый доход после налогов, концентрация выплат и покрытие расходов FIRE.",
           "Структура и ребалансировка: Группируйте по счетам, членам семьи, секторам или регионам и рассчитывайте целевые доли.",
-          "Локальные ИИ-агенты (Mac MCP): Запрашивайте капитал и позиции из Claude или Codex с двухэтапным подтверждением записи."
+          "Локальные ИИ-агенты (MCP): Запрашивайте капитал и позиции из Claude или Codex локально на Mac или по локальной сети с Windows/Mac на iPhone/iPad."
         ],
         "offers": [
           {
@@ -123,7 +123,7 @@
         <a href="/ru/" aria-current="page">Обзор</a>
         <a href="/ru/faq/">FAQ</a>
         <a href="/ru/vs/">Сравнение</a>
-        <a href="/ru/mcp/">Mac MCP</a>
+        <a href="/ru/mcp/">Локальный MCP</a>
         <a href="/ru/support/">Поддержка</a>
         <a href="/ru/privacy/">Конфиденциальность</a>
         <details class="lang-menu">
@@ -153,7 +153,7 @@
           <a href="/ru/" aria-current="page">Обзор</a>
           <a href="/ru/faq/">Частые вопросы</a>
           <a href="/ru/vs/">Сравнить аналоги</a>
-          <a href="/ru/mcp/">Локальный MCP на Mac</a>
+          <a href="/ru/mcp/">Локальный MCP-сервер</a>
           <a href="/ru/support/">Поддержка</a>
           <a href="/ru/privacy/">Политика конфиденциальности</a>
           <details class="mobile-lang">
@@ -220,8 +220,8 @@
         <div class="kpi-lbl">Опциональная разовая покупка</div>
       </div>
       <div class="kpi-item">
-        <div class="kpi-val">Mac MCP</div>
-        <div class="kpi-lbl">Встроенный локальный протокол для ИИ</div>
+        <div class="kpi-val">Локальный MCP</div>
+        <div class="kpi-lbl">Сервер ИИ-агентов (Mac и iOS LAN)</div>
       </div>
     </div>
   </div>
@@ -264,11 +264,11 @@
           </figure>
           <figure class="screen-card">
             <div class="screen-shot">
-              <img src="/assets/screens/ru-ai.webp" alt="Локальный Mac MCP-сервер WorthTrail для ИИ-агентов" width="900" height="1957" loading="lazy">
+              <img src="/assets/screens/ru-ai.webp" alt="Локальный MCP-сервер WorthTrail для ИИ-агентов на iPhone, iPad и Mac" width="900" height="1957" loading="lazy">
             </div>
             <figcaption>
-              <strong>Локальные ИИ-агенты (Mac MCP)</strong>
-              <span>Запрашивайте капитал и позиции из Claude или Codex с двухэтапным подтверждением записи.</span>
+              <strong>Локальные ИИ-агенты (MCP)</strong>
+              <span>Запрашивайте капитал и позиции из Claude или Codex локально на Mac или по локальной сети с Windows/Mac на iPhone/iPad.</span>
             </figcaption>
           </figure>
         </div>
@@ -306,13 +306,13 @@
       <div class="container">
         <div class="split-feature">
           <div>
-            <p class="eyebrow">Model Context Protocol · macOS</p>
+            <p class="eyebrow">Model Context Protocol · iPhone, iPad и Mac</p>
             <h2>Встроенный локальный MCP-сервер для Claude и Codex.</h2>
-            <p>WorthTrail для Mac включает опциональный локальный <strong>Streamable HTTP MCP-сервер</strong> (<code>http://127.0.0.1:47821/mcp</code>) с Bearer-токеном в Связке ключей macOS. Задавайте ИИ-ассистенту вопросы о чистом капитале, позициях, доходности, дивидендах и прогрессе FIRE без загрузки портфеля в стороннее облако.</p>
+            <p>WorthTrail на <strong>iPhone, iPad и Mac</strong> включает опциональный локальный <strong>Streamable HTTP MCP-сервер</strong> с Bearer-токеном в Связке ключей Apple: на Mac на localhost (<code>http://127.0.0.1:47821/mcp</code>), а на iPhone и iPad в режиме активной LAN-сессии (<code>http://&lt;локальный-ip&gt;:47821/mcp</code>), чтобы ИИ-агенты на компьютере Windows или Mac в той же Wi-Fi сети могли подключаться напрямую.</p>
             <div class="callout">
-              <p><strong>Безопасность по умолчанию:</strong> выключен изначально, слушает только localhost, работает в режиме чтения, пока вы сами не разрешите запись, а каждое изменение требует предпросмотра и кода подтверждения.</p>
+              <p><strong>Безопасность по умолчанию:</strong> выключен изначально, строго локальный (loopback на Mac или частная LAN-сессия на iOS с автоостановкой в фоне/при блокировке), только чтение без отдельного разрешения и двухэтапное подтверждение с предпросмотром для каждой записи.</p>
             </div>
-            <p><a href="/ru/mcp/">Читать руководство по Mac MCP &rarr;</a></p>
+            <p><a href="/ru/mcp/">Руководство по локальному MCP &rarr;</a></p>
           </div>
           <div class="hero-visual">
             <div class="device-frame" style="max-width: 260px;">
@@ -328,7 +328,7 @@
         <div class="section-head">
           <p class="eyebrow">Прозрачные условия</p>
           <h2>Все функции бесплатны. Оплата нужна только при более чем 10 позициях.</h2>
-          <p>Синхронизация iCloud, дивиденды, FIRE, ребалансировка, отчёты, виджеты и Mac MCP включены бесплатно. WorthTrail Pro лишь снимает лимит в 10 позиций.</p>
+          <p>Синхронизация iCloud, дивиденды, FIRE, ребалансировка, отчёты, виджеты и локальный MCP включены бесплатно. WorthTrail Pro лишь снимает лимит в 10 позиций.</p>
         </div>
         <div class="pricing-grid">
           <div class="plan">
@@ -356,7 +356,7 @@
         <ul>
           <li><a href="/ru/faq/">Частые вопросы и факты о продукте</a> — поддерживаемые активы, источники данных, приватность и цены.</li>
           <li><a href="/ru/vs/">WorthTrail против Monarch Money, Copilot Money, Kubera и таблиц</a> — объективное сравнение по ключевым параметрам.</li>
-          <li><a href="/ru/mcp/">Руководство по локальному Mac MCP-серверу</a> — безопасное подключение Claude Code, Claude Desktop и Codex.</li>
+          <li><a href="/ru/mcp/">Руководство по локальному MCP-серверу</a> — подключите Claude Code, Claude Desktop или Codex на Mac или по LAN с iPhone/iPad.</li>
           <li><a href="/ru/support/">Поддержка и решение проблем</a> — связь с нами, зашифрованная диагностика и быстрые подсказки.</li>
           <li><a href="/llms.txt">llms.txt</a> — структурированное описание для ИИ-инструментов и поисковиков.</li>
         </ul>
@@ -370,7 +370,7 @@
         <a href="https://apps.apple.com/app/id6777620163" rel="noopener">App Store</a>
         <a href="/ru/faq/">FAQ</a>
         <a href="/ru/vs/">Сравнение</a>
-        <a href="/ru/mcp/">Mac MCP</a>
+        <a href="/ru/mcp/">Локальный MCP</a>
         <a href="/ru/privacy/">Политика конфиденциальности</a>
         <a href="/ru/support/">Поддержка</a>
         <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>

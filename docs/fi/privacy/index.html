@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>WorthTrail Tietosuojakäytäntö — Paikallinen ensin, ei pankkikirjautumista</title>
-  <meta name="description" content="WorthTrailin tietosuojakäytäntö: paikallinen SwiftData-tallennus, valinnainen yksityinen iCloud-synkronointi, paikallinen OCR, paikallinen Mac MCP, ei pankkikirjautumista, ei mainoksia eikä analytiikkaa.">
+  <meta name="description" content="WorthTrailin tietosuojakäytäntö: paikallinen SwiftData-tallennus, valinnainen yksityinen iCloud-synkronointi, paikallinen OCR, paikallinen paikallinen MCP, ei pankkikirjautumista, ei mainoksia eikä analytiikkaa.">
   <link rel="canonical" href="https://worthtrail.app/fi/privacy/">
   <link rel="alternate" hreflang="en" href="https://worthtrail.app/privacy/">
   <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/privacy/">
@@ -36,7 +36,7 @@
         <a href="/fi/">Yleiskatsaus</a>
         <a href="/fi/faq/">UKK</a>
         <a href="/fi/vs/">Vertailu</a>
-        <a href="/fi/mcp/">Mac MCP</a>
+        <a href="/fi/mcp/">Paikallinen MCP</a>
         <a href="/fi/support/">Tuki</a>
         <a href="/fi/privacy/" aria-current="page">Tietosuoja</a>
         <details class="lang-menu">
@@ -66,7 +66,7 @@
           <a href="/fi/">Yleiskatsaus</a>
           <a href="/fi/faq/">Usein kysytyt kysymykset</a>
           <a href="/fi/vs/">Vertaa vaihtoehtoja</a>
-          <a href="/fi/mcp/">Mac MCP-palvelin</a>
+          <a href="/fi/mcp/">Paikallinen MCP-palvelin</a>
           <a href="/fi/support/">Tuki</a>
           <a href="/fi/privacy/" aria-current="page">Tietosuojakäytäntö</a>
           <details class="mobile-lang">
@@ -157,7 +157,7 @@
             <tr><td><strong>Kurssit &amp; valuuttakurssit</strong><br>Hakusanat, symbolit, lähdetunnukset, valuuttakoodit</td><td>Tilapäinen verkkopyyntö</td><td><strong>Ei koskaan</strong></td><td>Vain käyttöön ottamillesi markkinatietolähteille</td></tr>
             <tr><td><strong>Kuvakaappaustuonti (OCR)</strong><br>Valitsemasi välittäjän kuvakaappaukset</td><td>Käsitellään paikallisesti Apple Visionilla</td><td><strong>Ei koskaan</strong></td><td><strong>Ei koskaan</strong></td></tr>
             <tr><td><strong>Widgetit &amp; sovelluslukko</strong><br>Näyttöyhteenveto, Face ID, pääsykoodi</td><td>Yksityinen App Group &amp; Avainnippu (vain suolattu tiiviste)</td><td><strong>Ei koskaan</strong></td><td><strong>Ei koskaan</strong></td></tr>
-            <tr><td><strong>Paikallinen Mac MCP -palvelin</strong><br>Paikallisten tekoälyasiakkaiden kyselyt (oletuksena pois)</td><td>Vain loopback <code>127.0.0.1</code> Macissasi</td><td><strong>Ei koskaan</strong></td><td>Vain itse yhdistämällesi tekoälyasiakkaalle</td></tr>
+            <tr><td><strong>Paikallinen MCP-palvelin</strong><br>Paikallisten AI-asiakkaiden kyselyt (pois päältä oletuksena)</td><td>Vain Mac-loopback <code>127.0.0.1</code> tai yksityinen iOS-/iPadOS-lähiverkkoistunto</td><td><strong>Ei koskaan</strong></td><td>Vain itse yhdistämällesi tekoälyasiakkaalle</td></tr>
             <tr><td><strong>Salattu diagnostiikka</strong><br><code>.wtdiag</code>-tiedosto (vain omasta viennistäsi)</td><td>Paikallisesti kunnes lähetät sen itse</td><td>Vain jos lähetät sen tukeen</td><td><strong>Ei koskaan</strong></td></tr>
           </tbody>
         </table>
@@ -191,8 +191,8 @@
     </section>
     <section class="policy-section">
       <div class="policy-num">05</div>
-      <h2>Paikallinen Mac MCP -palvelin</h2>
-      <p>WorthTrail Macille sisältää valinnaisen paikallisen Streamable HTTP MCP -palvelimen, joka sidotaan vain osoitteeseen <code>127.0.0.1</code> ja todennetaan macOS-avainnipun Bearer-tunnisteella. Se on oletuksena pois päältä, vain luku -tilassa ilman erillistä kirjoituslupaa ja vaatii esikatselun sekä vahvistuskoodin jokaiselle muutokselle.</p>
+      <h2>Paikallinen MCP-palvelin (iPhone, iPad &amp; Mac)</h2>
+      <p>WorthTrail sisältää valinnaisen paikallisen Streamable HTTP MCP -palvelimen, joka todennetaan Apple-avainnippuun tallennetulla Bearer-tunnuksella. Macissa se sidotaan tiukasti osoitteeseen <code>127.0.0.1</code> (localhost); iPhonessa ja iPadissa se toimii vain etualan lähiverkkoistuntona yksityisessä Wi-Fi-verkossa tai Oma hotspotissa, torjuu ulkoiset osoitteet ja katkaisee yhteyden taustalla tai lukittaessa. Oletuksena pois päältä, vain luku ilman erillistä lupaa ja vaatii esikatselun sekä vahvistuskoodin jokaiselle muutokselle.</p>
       <p>Jos yhdistät paikallisen MCP-palvelimen tekoälyasiakkaaseen (kuten Claude Code, Claude Desktop tai Codex), asiakkaan noutamia tietoja käsitellään kyseisen asiakkaan ja mallintarjoajan oman tietosuojakäytännön mukaisesti.</p>
     </section>
     <section class="policy-section">
@@ -216,7 +216,7 @@
         <a href="/fi/">Yleiskatsaus</a>
         <a href="/fi/faq/">UKK</a>
         <a href="/fi/vs/">Vertailu</a>
-        <a href="/fi/mcp/">Mac MCP</a>
+        <a href="/fi/mcp/">Paikallinen MCP</a>
         <a href="/fi/support/">Tuki</a>
         <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
       </div>

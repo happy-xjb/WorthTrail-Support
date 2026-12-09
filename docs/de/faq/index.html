@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>WorthTrail FAQ &amp; Produktfakten — Nettovermögen ohne Bank-Login</title>
-  <meta name="description" content="Antworten auf häufige Fragen zu WorthTrail: Datenschutz ohne Bank-Login, Multi-Währungs-Vermögen, Einmalkauf, Dividenden, FIRE, Datenquellen und Mac MCP.">
+  <meta name="description" content="Antworten auf häufige Fragen zu WorthTrail: Datenschutz ohne Bank-Login, Multi-Währungs-Vermögen, Einmalkauf, Dividenden, FIRE, Datenquellen und lokaler MCP.">
   <link rel="canonical" href="https://worthtrail.app/de/faq/">
   <link rel="alternate" hreflang="en" href="https://worthtrail.app/faq/">
   <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/faq/">
@@ -80,10 +80,10 @@
       },
       {
         "@type": "Question",
-        "name": "Wie funktioniert der lokale Mac MCP-Server?",
+        "name": "Wie funktioniert der lokale MCP-Server auf Mac, iPhone und iPad?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Auf dem Mac bietet WorthTrail einen optionalen lokalen Streamable-HTTP-MCP-Server unter http://127.0.0.1:47821/mcp mit Schlüsselbund-Token für Claude Code, Claude Desktop und Codex. Schreibvorgänge sind standardmäßig deaktiviert und erfordern eine zweistufige Bestätigung."
+          "text": "WorthTrail enthält auf Mac, iPhone und iPad einen optionalen lokalen Streamable-HTTP-MCP-Server mit Schlüsselbund-Bearer-Token für Claude Code, Claude Desktop und Codex. Auf dem Mac läuft er lokal unter http://127.0.0.1:47821/mcp; auf iPhone und iPad als Vordergrund-LAN-Sitzung im privaten WLAN oder persönlichen Hotspot (http://<lokale-IP>:47821/mcp) für Windows- und Mac-Rechner im selben Netzwerk. Schreibvorgänge sind standardmäßig deaktiviert und erfordern eine zweistufige Vorschau-Bestätigung."
         }
       },
       {
@@ -117,7 +117,7 @@
         <a href="/de/">Übersicht</a>
         <a href="/de/faq/" aria-current="page">FAQ</a>
         <a href="/de/vs/">Vergleich</a>
-        <a href="/de/mcp/">Mac MCP</a>
+        <a href="/de/mcp/">Lokaler MCP</a>
         <a href="/de/support/">Support</a>
         <a href="/de/privacy/">Datenschutz</a>
         <details class="lang-menu">
@@ -147,7 +147,7 @@
           <a href="/de/">Übersicht</a>
           <a href="/de/faq/" aria-current="page">FAQ &amp; Fakten</a>
           <a href="/de/vs/">Alternativen im Vergleich</a>
-          <a href="/de/mcp/">Mac MCP-Server</a>
+          <a href="/de/mcp/">Lokaler MCP-Server</a>
           <a href="/de/support/">Support</a>
           <a href="/de/privacy/">Datenschutzrichtlinie</a>
           <details class="mobile-lang">
@@ -179,7 +179,7 @@
     <div class="hero-compact">
       <p class="eyebrow">Fakten &amp; Antworten</p>
       <h1>Häufig gestellte Fragen</h1>
-      <p class="lead">Klare Antworten zum Datenschutzmodell, den unterstützten Anlageklassen, Preisen und dem lokalen Mac MCP-Server.</p>
+      <p class="lead">Klare Antworten zum Datenschutzmodell, den unterstützten Anlageklassen, Preisen und dem lokalen lokalen MCP-Server.</p>
     </div>
   </div>
 
@@ -216,8 +216,8 @@
       </div>
 
       <div class="faq-item">
-        <h3>Wie funktioniert der lokale Mac MCP-Server?</h3>
-        <p>Auf dem Mac enthält WorthTrail einen optionalen lokalen Streamable-HTTP-MCP-Server (<code>http://127.0.0.1:47821/mcp</code>) mit Bearer-Token aus dem macOS-Schlüsselbund. Verbinden Sie Claude Code, Claude Desktop oder Codex, um Nettovermögen, Bestände, Rendite, Dividenden und FIRE-Kennzahlen abzufragen. Schreibvorgänge sind standardmäßig aus und verlangen stets Vorschau und Bestätigungscode. Siehe <a href="/de/mcp/">Mac MCP-Anleitung</a>.</p>
+        <h3>Wie funktioniert der lokale MCP-Server auf Mac, iPhone und iPad?</h3>
+        <p>WorthTrail enthält auf <strong>Mac, iPhone und iPad</strong> einen optionalen lokalen Streamable-HTTP-MCP-Server mit Apple-Schlüsselbund-Bearer-Token für Claude Code, Claude Desktop oder Codex. Auf dem <strong>Mac</strong> lauscht er lokal unter <code>http://127.0.0.1:47821/mcp</code>; auf <strong>iPhone und iPad</strong> läuft er als Vordergrund-LAN-Sitzung im privaten WLAN oder persönlichen Hotspot (<code>http://&lt;lokale-IP&gt;:47821/mcp</code>), sodass KI-Agenten auf einem Windows- oder Mac-Computer direkt verbinden können. Schreibaktionen sind standardmäßig deaktiviert und erfordern immer Vorschau + Bestätigungscode. Siehe <a href="/de/mcp/">Lokale MCP-Anleitung</a>.</p>
       </div>
 
       <div class="faq-item">
@@ -238,7 +238,7 @@
         <a href="https://apps.apple.com/app/id6777620163" rel="noopener">App Store</a>
         <a href="/de/">Übersicht</a>
         <a href="/de/vs/">Vergleich</a>
-        <a href="/de/mcp/">Mac MCP</a>
+        <a href="/de/mcp/">Lokaler MCP</a>
         <a href="/de/privacy/">Datenschutzrichtlinie</a>
         <a href="/de/support/">Support</a>
         <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>

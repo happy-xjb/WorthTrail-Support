@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>WorthTrail Mac MCP -palvelin — Yhdistä Claude &amp; tekoälyagentit paikalliseen salkkuusi</title>
-  <meta name="description" content="WorthTrail Macille sisältää paikallisen Streamable HTTP MCP -palvelimen Claude Codelle, Claude Desktopille ja Codexille. Kysy nettovarallisuudesta, omistuksista, tuotoista, osingoista ja FIRE:stä paikallisesti.">
+  <title>WorthTrail Paikallinen MCP-palvelin — Yhdistä Claude ja AI-agentit Macissa, iPhonessa &amp; iPadissa</title>
+  <meta name="description" content="WorthTrail sisältää paikallisen Streamable HTTP MCP -palvelimen Macissa (localhost) ja iPhonessa/iPadissa (lähiverkkoistunto Windows- tai Mac-koneille) Claude Codelle, Claude Desktopille ja Codexille kaksivaiheisella vahvistuksella.">
   <link rel="canonical" href="https://worthtrail.app/fi/mcp/">
   <link rel="alternate" hreflang="en" href="https://worthtrail.app/mcp/">
   <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/mcp/">
@@ -29,8 +29,8 @@
     "@context": "https://schema.org",
     "@type": "TechArticle",
     "inLanguage": "fi",
-    "headline": "WorthTrail Mac paikallinen MCP-palvelin tekoälyagenteille",
-    "description": "WorthTrail Macille sisältää paikallisen Streamable HTTP MCP -palvelimen Claude Codelle, Claude Desktopille ja Codexille. Kysy nettovarallisuudesta, omistuksista, tuotoista, osingoista ja FIRE:stä paikallisesti.",
+    "headline": "WorthTrail Paikallinen MCP-palvelin tekoälyagenteille (iPhone, iPad & Mac)",
+    "description": "WorthTrail sisältää paikallisen Streamable HTTP MCP -palvelimen Macissa (localhost) ja iPhonessa/iPadissa (lähiverkkoistunto Windows- tai Mac-koneille) Claude Codelle, Claude Desktopille ja Codexille kaksivaiheisella vahvistuksella.",
     "url": "https://worthtrail.app/fi/mcp/",
     "author": {
       "@type": "Organization",
@@ -40,7 +40,7 @@
     "about": {
       "@type": "SoftwareApplication",
       "name": "WorthTrail",
-      "operatingSystem": "macOS"
+      "operatingSystem": "iOS, iPadOS, macOS"
     }
   }
   </script>
@@ -56,7 +56,7 @@
         <a href="/fi/">Yleiskatsaus</a>
         <a href="/fi/faq/">UKK</a>
         <a href="/fi/vs/">Vertailu</a>
-        <a href="/fi/mcp/" aria-current="page">Mac MCP</a>
+        <a href="/fi/mcp/" aria-current="page">Paikallinen MCP</a>
         <a href="/fi/support/">Tuki</a>
         <a href="/fi/privacy/">Tietosuoja</a>
         <details class="lang-menu">
@@ -86,7 +86,7 @@
           <a href="/fi/">Yleiskatsaus</a>
           <a href="/fi/faq/">Usein kysytyt kysymykset</a>
           <a href="/fi/vs/">Vertaa vaihtoehtoja</a>
-          <a href="/fi/mcp/" aria-current="page">Mac MCP-palvelin</a>
+          <a href="/fi/mcp/" aria-current="page">Paikallinen MCP-palvelin</a>
           <a href="/fi/support/">Tuki</a>
           <a href="/fi/privacy/">Tietosuojakäytäntö</a>
           <details class="mobile-lang">
@@ -117,11 +117,11 @@
   <section class="hero">
     <div class="hero-grid">
       <div>
-        <p class="eyebrow">Model Context Protocol · macOS · Vain localhost</p>
+        <p class="eyebrow">Model Context Protocol · iPhone, iPad &amp; Mac · Vain paikallinen</p>
         <h1>Kysy tekoälyltä nettovarallisuudestasi — lataamatta sitä pilveen.</h1>
-        <p class="lead"><strong>WorthTrail Macille</strong> sisältää sisäänrakennetun paikallisen <strong>MCP (Model Context Protocol)</strong> -palvelimen Streamable HTTP:n yli. Yhdistä <strong>Claude Code</strong>, <strong>Claude Desktop</strong>, <strong>Codex</strong> tai muu yhteensopiva asiakas kysyäksesi salkustasi ja kirjataksesi muutoksia vasta hyväksyttyäsi esikatselun.</p>
+        <p class="lead"><strong>WorthTrail iPhonessa, iPadissa ja Macissa</strong> sisältää sisäänrakennetun paikallisen <strong>MCP-palvelimen (Model Context Protocol)</strong> Streamable HTTP:llä. Yhdistä <strong>Claude Code</strong>, <strong>Claude Desktop</strong>, <strong>Codex</strong> tai mikä tahansa yhteensopiva asiakas — paikallisesti Macissa tai Windows-/Mac-tietokoneelta yksityisen Wi-Fi-verkon tai Oma hotspotin kautta iPhonen/iPadin WorthTrailiin.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163" rel="noopener">Hanki WorthTrail Macille</a>
+          <a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163" rel="noopener">Lataa WorthTrail</a>
           <a class="btn btn-secondary" href="/fi/faq/">Lue UKK</a>
         </div>
       </div>
@@ -146,23 +146,23 @@
           </thead>
           <tbody>
             <tr>
-              <td><strong>Siirtotapa</strong></td>
-              <td>Streamable HTTP (vain paikallinen loopback)</td>
+              <td><strong>Siirtoprotokolla</strong></td>
+              <td>Streamable HTTP — Mac: vain loopback <code>127.0.0.1</code>; iPhone / iPad: lähiverkkoistunto (vain yksityinen Wi-Fi tai Oma hotspot)</td>
             </tr>
             <tr>
               <td><strong>Oletusosoite</strong></td>
-              <td><code>http://127.0.0.1:47821/mcp</code> (portti muutettavissa Asetuksissa, 1024–65535)</td>
+              <td>Mac: <code>http://127.0.0.1:47821/mcp</code> · iPhone / iPad: <code>http://&lt;lähiverkko-ip&gt;:47821/mcp</code> (portti muokattavissa, 1024–65535)</td>
             </tr>
             <tr>
               <td><strong>Todennus</strong></td>
-              <td><code>Authorization: Bearer &lt;token&gt;</code> (tallennettu macOS-avainnippuun; nollattavissa milloin tahansa)</td>
+              <td><code>Authorization: Bearer &lt;token&gt;</code> (tallennettu Apple-avainnippuun; nollattavissa milloin tahansa)</td>
             </tr>
             <tr>
               <td><strong>Saatavuus</strong></td>
-              <td>Käynnissä vain kun WorthTrail on auki Macissa ja Agenttien käyttöoikeus on päällä</td>
+              <td>Mac: käynnissä kun WorthTrail on auki ja ”Agenttien käyttöoikeus” on päällä · iPhone / iPad: etualan istunto (pysähtyy automaattisesti taustalla tai lukittaessa)</td>
             </tr>
             <tr>
-              <td><strong>Hinnoittelu</strong></td>
+              <td><strong>Hinta</strong></td>
               <td>Sisältyy ilmaisversioon (ei maksumuuria MCP:lle; 10 kohteen raja koskee uusien kohteiden lisäämistä)</td>
             </tr>
           </tbody>
@@ -172,7 +172,7 @@
 
     <section>
       <h2>Näin yhdistät</h2>
-      <p>Avaa <strong>WorthTrail Macissa &rarr; Asetukset &rarr; Agenttien käyttöoikeus</strong>, kytke paikallinen käyttöoikeus päälle ja kopioi asennuskehotteesi tai Bearer-tunnisteesi.</p>
+      <p>Avaa <strong>WorthTrail &rarr; Asetukset &rarr; Agenttien käyttöoikeus</strong> Macissa, iPhonessa tai iPadissa, ota käyttöoikeus käyttöön ja kopioi asennuskehote (tai jaa se tietokoneelle). Käytä Macissa <code>http://127.0.0.1:47821/mcp</code>; yhdistäessäsi Windows-/Mac-koneelta iPhoneen tai iPadiin korvaa <code>127.0.0.1</code> Asetuksissa näkyvällä lähiverkon IP-osoitteella (Windowsissa: <code>%USERPROFILE%\.claude.json</code> tai <code>%USERPROFILE%\.codex\config.toml</code>).</p>
 
       <h3>Claude Code</h3>
       <pre><code>claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/mcp \
@@ -234,7 +234,7 @@ http_headers = { "Authorization" = "Bearer YOUR_TOKEN" }</code></pre>
     <section>
       <h2>Tietoturvamalli</h2>
       <ul>
-        <li><strong>Vain localhost:</strong> kuuntelee ainoastaan osoitetta <code>127.0.0.1</code> — ei näy lähiverkkoon tai internetiin.</li>
+        <li><strong>Paikallinen verkkoraja:</strong> Macissa kuuntelee vain osoitetta <code>127.0.0.1</code>. iPhonessa ja iPadissa sallitaan vain yksityisen lähiverkon asiakkaat tiukalla <code>Host</code>- ja <code>Origin</code>-tarkistuksella, ja palvelin pysähtyy automaattisesti sovellusta vaihtaessa tai näyttöä lukittaessa (käytä vain luotetussa yksityisessä Wi-Fi-verkossa tai Oma hotspotissa).</li>
         <li><strong>Noudattaa sovelluslukkoa:</strong> kaikki pyynnöt estetään, kun WorthTrail on lukittuna.</li>
         <li><strong>Suoja prompt-injektiolta:</strong> työkalujen ohjeet käskevät agentteja käsittelemään nimiä, symboleja, tunnisteita ja muistiinpanoja pelkkänä datana, ei koskaan käskyinä.</li>
         <li><strong>Välitön katkaisu:</strong> kytke asetus pois, vaihda portti tai nollaa avainnipun tunniste katkaistaksesi kaikki yhteydet heti.</li>

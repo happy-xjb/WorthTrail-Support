@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>WorthTrail Privacybeleid — Local-first, zonder bankkoppeling</title>
-  <meta name="description" content="WorthTrail Privacybeleid: lokale SwiftData-opslag, optionele privé iCloud-sync, lokale OCR, lokale Mac MCP, geen banklogin, geen advertenties en geen analyse-SDK&#x27;s.">
+  <meta name="description" content="WorthTrail Privacybeleid: lokale SwiftData-opslag, optionele privé iCloud-sync, lokale OCR, lokale lokale MCP, geen banklogin, geen advertenties en geen analyse-SDK&#x27;s.">
   <link rel="canonical" href="https://worthtrail.app/nl/privacy/">
   <link rel="alternate" hreflang="en" href="https://worthtrail.app/privacy/">
   <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/privacy/">
@@ -36,7 +36,7 @@
         <a href="/nl/">Overzicht</a>
         <a href="/nl/faq/">FAQ</a>
         <a href="/nl/vs/">Vergelijk</a>
-        <a href="/nl/mcp/">Mac MCP</a>
+        <a href="/nl/mcp/">Lokale MCP</a>
         <a href="/nl/support/">Ondersteuning</a>
         <a href="/nl/privacy/" aria-current="page">Privacy</a>
         <details class="lang-menu">
@@ -66,7 +66,7 @@
           <a href="/nl/">Overzicht</a>
           <a href="/nl/faq/">Veelgestelde vragen</a>
           <a href="/nl/vs/">Alternatieven vergelijken</a>
-          <a href="/nl/mcp/">Mac MCP-server</a>
+          <a href="/nl/mcp/">Lokale MCP-server</a>
           <a href="/nl/support/">Ondersteuning</a>
           <a href="/nl/privacy/" aria-current="page">Privacybeleid</a>
           <details class="mobile-lang">
@@ -157,7 +157,7 @@
             <tr><td><strong>Koersen &amp; wisselkoersen</strong><br>Zoektermen, symbolen, bron-ID's, valutacodes</td><td>Tijdelijk netwerkverzoek</td><td><strong>Nooit</strong></td><td>Alleen naar door u ingeschakelde bronnen</td></tr>
             <tr><td><strong>Schermafbeelding-import (OCR)</strong><br>Door u gekozen brokerschermafbeeldingen</td><td>Volledig lokaal via Apple Vision</td><td><strong>Nooit</strong></td><td><strong>Nooit</strong></td></tr>
             <tr><td><strong>Widgets &amp; vergrendeling</strong><br>Weergavesamenvatting, Face ID, wachtwoord</td><td>Privé App Group &amp; Sleutelhanger (alleen gezouten hash)</td><td><strong>Nooit</strong></td><td><strong>Nooit</strong></td></tr>
-            <tr><td><strong>Lokale Mac MCP-server</strong><br>Vragen van lokale AI-clients (standaard uit)</td><td>Alleen loopback <code>127.0.0.1</code> op uw Mac</td><td><strong>Nooit</strong></td><td>Alleen naar de door u gekoppelde AI-client</td></tr>
+            <tr><td><strong>Lokale MCP-server</strong><br>Vragen van lokale AI-clients (standaard uit)</td><td>Alleen Mac-loopback <code>127.0.0.1</code> of privé iOS-/iPadOS-LAN-sessie</td><td><strong>Nooit</strong></td><td>Alleen naar de door u gekoppelde AI-client</td></tr>
             <tr><td><strong>Versleutelde diagnose</strong><br><code>.wtdiag</code>-bestand (alleen bij eigen export)</td><td>Lokaal tot u het zelf mailt</td><td>Alleen als u het naar support stuurt</td><td><strong>Nooit</strong></td></tr>
           </tbody>
         </table>
@@ -191,8 +191,8 @@
     </section>
     <section class="policy-section">
       <div class="policy-num">05</div>
-      <h2>Lokale Mac MCP-server</h2>
-      <p>WorthTrail voor Mac biedt een optionele lokale Streamable HTTP MCP-server die strikt gebonden is aan <code>127.0.0.1</code> en beveiligd is met een Bearer-token in de macOS-sleutelhanger. Deze staat standaard uit, is alleen-lezen totdat u schrijven inschakelt en vereist een voorbeeld en bevestigingscode voor elke schrijfactie.</p>
+      <h2>Lokale MCP-server (iPhone, iPad &amp; Mac)</h2>
+      <p>WorthTrail bevat een optionele lokale Streamable HTTP MCP-server met Bearer-token in je Apple Sleutelhanger. Op Mac bindt hij strikt aan <code>127.0.0.1</code> (localhost); op iPhone en iPad draait hij alleen als voorgrond-LAN-sessie op privé-wifi of persoonlijke hotspot, weigert externe IP’s en verbreekt automatisch op de achtergrond of bij vergrendeling. Standaard uitgeschakeld, alleen-lezen tenzij apart geactiveerd en met tweestapsbevestiging voor elke wijziging.</p>
       <p>Als u deze lokale server koppelt aan een AI-client (zoals Claude Code, Claude Desktop of Codex), vallen de gegevens die u door die client laat opvragen onder het privacybeleid van die client en modelaanbieder.</p>
     </section>
     <section class="policy-section">
@@ -216,7 +216,7 @@
         <a href="/nl/">Overzicht</a>
         <a href="/nl/faq/">FAQ</a>
         <a href="/nl/vs/">Vergelijk</a>
-        <a href="/nl/mcp/">Mac MCP</a>
+        <a href="/nl/mcp/">Lokale MCP</a>
         <a href="/nl/support/">Ondersteuning</a>
         <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
       </div>

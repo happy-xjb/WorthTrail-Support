@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>WorthTrail Mac MCP-server — Koppel Claude &amp; AI-agents lokaal aan uw portefeuille</title>
-  <meta name="description" content="WorthTrail voor Mac bevat een lokale Streamable HTTP MCP-server voor Claude Code, Claude Desktop en Codex. Bevraag nettovermogen, posities, prestaties, dividenden en FIRE lokaal.">
+  <title>WorthTrail Lokale MCP-server — Verbind Claude &amp; AI-agenten op Mac, iPhone &amp; iPad</title>
+  <meta name="description" content="WorthTrail bevat een lokale Streamable HTTP MCP-server op Mac (localhost) en op iPhone/iPad (LAN-sessie voor Windows of Mac) voor Claude Code, Claude Desktop en Codex met tweestapsbevestiging.">
   <link rel="canonical" href="https://worthtrail.app/nl/mcp/">
   <link rel="alternate" hreflang="en" href="https://worthtrail.app/mcp/">
   <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/mcp/">
@@ -29,8 +29,8 @@
     "@context": "https://schema.org",
     "@type": "TechArticle",
     "inLanguage": "nl",
-    "headline": "WorthTrail Mac lokale MCP-server voor AI-agents",
-    "description": "WorthTrail voor Mac bevat een lokale Streamable HTTP MCP-server voor Claude Code, Claude Desktop en Codex. Bevraag nettovermogen, posities, prestaties, dividenden en FIRE lokaal.",
+    "headline": "WorthTrail Lokale MCP-server voor AI-agenten (iPhone, iPad & Mac)",
+    "description": "WorthTrail bevat een lokale Streamable HTTP MCP-server op Mac (localhost) en op iPhone/iPad (LAN-sessie voor Windows of Mac) voor Claude Code, Claude Desktop en Codex met tweestapsbevestiging.",
     "url": "https://worthtrail.app/nl/mcp/",
     "author": {
       "@type": "Organization",
@@ -40,7 +40,7 @@
     "about": {
       "@type": "SoftwareApplication",
       "name": "WorthTrail",
-      "operatingSystem": "macOS"
+      "operatingSystem": "iOS, iPadOS, macOS"
     }
   }
   </script>
@@ -56,7 +56,7 @@
         <a href="/nl/">Overzicht</a>
         <a href="/nl/faq/">FAQ</a>
         <a href="/nl/vs/">Vergelijk</a>
-        <a href="/nl/mcp/" aria-current="page">Mac MCP</a>
+        <a href="/nl/mcp/" aria-current="page">Lokale MCP</a>
         <a href="/nl/support/">Ondersteuning</a>
         <a href="/nl/privacy/">Privacy</a>
         <details class="lang-menu">
@@ -86,7 +86,7 @@
           <a href="/nl/">Overzicht</a>
           <a href="/nl/faq/">Veelgestelde vragen</a>
           <a href="/nl/vs/">Alternatieven vergelijken</a>
-          <a href="/nl/mcp/" aria-current="page">Mac MCP-server</a>
+          <a href="/nl/mcp/" aria-current="page">Lokale MCP-server</a>
           <a href="/nl/support/">Ondersteuning</a>
           <a href="/nl/privacy/">Privacybeleid</a>
           <details class="mobile-lang">
@@ -117,11 +117,11 @@
   <section class="hero">
     <div class="hero-grid">
       <div>
-        <p class="eyebrow">Model Context Protocol · macOS · Alleen localhost</p>
+        <p class="eyebrow">Model Context Protocol · iPhone, iPad &amp; Mac · Alleen lokaal</p>
         <h1>Stel AI vragen over uw nettovermogen — zonder het naar een cloud te uploaden.</h1>
-        <p class="lead"><strong>WorthTrail voor Mac</strong> bevat een ingebouwde lokale <strong>MCP-server (Model Context Protocol)</strong> via Streamable HTTP. Koppel <strong>Claude Code</strong>, <strong>Claude Desktop</strong>, <strong>Codex</strong> of elke compatibele client om uw portefeuille op te vragen en wijzigingen pas na goedkeuring vast te leggen.</p>
+        <p class="lead"><strong>WorthTrail op iPhone, iPad en Mac</strong> bevat een ingebouwde lokale <strong>MCP-server (Model Context Protocol)</strong> via Streamable HTTP. Verbind <strong>Claude Code</strong>, <strong>Claude Desktop</strong>, <strong>Codex</strong> of andere compatibele clients — lokaal op Mac of vanaf een Windows-/Mac-computer via je privé-wifi of persoonlijke hotspot naar WorthTrail op iPhone of iPad.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163" rel="noopener">Haal WorthTrail voor Mac</a>
+          <a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163" rel="noopener">Download WorthTrail</a>
           <a class="btn btn-secondary" href="/nl/faq/">Lees de FAQ</a>
         </div>
       </div>
@@ -147,23 +147,23 @@
           <tbody>
             <tr>
               <td><strong>Transport</strong></td>
-              <td>Streamable HTTP (alleen lokale loopback)</td>
+              <td>Streamable HTTP — Mac: alleen loopback <code>127.0.0.1</code>; iPhone / iPad: LAN-sessie (alleen privé-wifi of persoonlijke hotspot)</td>
             </tr>
             <tr>
-              <td><strong>Standaard eindpunt</strong></td>
-              <td><code>http://127.0.0.1:47821/mcp</code> (poort instelbaar in Instellingen, 1024–65535)</td>
+              <td><strong>Standaard endpoint</strong></td>
+              <td>Mac: <code>http://127.0.0.1:47821/mcp</code> · iPhone / iPad: <code>http://&lt;lokaal-ip&gt;:47821/mcp</code> (poort instelbaar, 1024–65535)</td>
             </tr>
             <tr>
               <td><strong>Authenticatie</strong></td>
-              <td><code>Authorization: Bearer &lt;token&gt;</code> (opgeslagen in macOS-sleutelhanger; altijd te vernieuwen)</td>
+              <td><code>Authorization: Bearer &lt;token&gt;</code> (opgeslagen in Apple Sleutelhanger; altijd te resetten)</td>
             </tr>
             <tr>
               <td><strong>Beschikbaarheid</strong></td>
-              <td>Actief zolang WorthTrail open is op de Mac en Agenttoegang is ingeschakeld</td>
+              <td>Mac: actief zolang WorthTrail open is en ‘Agenttoegang’ aan staat · iPhone / iPad: actieve voorgrondsessie (stopt automatisch op de achtergrond of bij vergrendeling)</td>
             </tr>
             <tr>
               <td><strong>Prijs</strong></td>
-              <td>Inbegrepen in de gratis versie (geen betaalmuur op MCP; de limiet van 10 items geldt voor nieuwe bezittingen)</td>
+              <td>Inbegrepen in het gratis plan (geen betaalmuur voor MCP; de limiet van 10 items geldt voor nieuwe bezittingen)</td>
             </tr>
           </tbody>
         </table>
@@ -172,7 +172,7 @@
 
     <section>
       <h2>Verbinding maken</h2>
-      <p>Open <strong>WorthTrail op Mac &rarr; Instellingen &rarr; Agenttoegang</strong>, zet lokale agenttoegang aan en kopieer uw installatieprompt of Bearer-token.</p>
+      <p>Open <strong>WorthTrail &rarr; Instellingen &rarr; Agenttoegang</strong> op Mac, iPhone of iPad, zet toegang aan en kopieer je installatieprompt (of deel deze naar je computer). Gebruik op Mac <code>http://127.0.0.1:47821/mcp</code>; vervang voor iPhone/iPad <code>127.0.0.1</code> door het lokale IP-adres in Instellingen (op Windows: <code>%USERPROFILE%\.claude.json</code> of <code>%USERPROFILE%\.codex\config.toml</code>).</p>
 
       <h3>Claude Code</h3>
       <pre><code>claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/mcp \
@@ -234,7 +234,7 @@ http_headers = { "Authorization" = "Bearer YOUR_TOKEN" }</code></pre>
     <section>
       <h2>Beveiligingsmodel</h2>
       <ul>
-        <li><strong>Alleen localhost:</strong> luistert uitsluitend op <code>127.0.0.1</code> — nooit bereikbaar vanaf uw netwerk of internet.</li>
+        <li><strong>Lokale netwerkgrens:</strong> op Mac uitsluitend op <code>127.0.0.1</code>. Op iPhone en iPad worden alleen privé-LAN-clients met strikte <code>Host</code>- en <code>Origin</code>-controle geaccepteerd en stopt de server automatisch op de achtergrond of bij vergrendeling (gebruik alleen op vertrouwde privé-wifi of persoonlijke hotspot).</li>
         <li><strong>Respecteert app-vergrendeling:</strong> verzoeken worden geblokkeerd wanneer WorthTrail vergrendeld is.</li>
         <li><strong>Bescherming tegen prompt-injectie:</strong> toolinstructies verplichten agents om namen, symbolen, labels en notities strikt als gegevens te behandelen, nooit als opdrachten.</li>
         <li><strong>Direct intrekken:</strong> zet de schakelaar uit, wijzig de poort of reset het sleutelhangertoken om alle clients direct te verbreken.</li>

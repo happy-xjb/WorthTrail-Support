@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>WorthTrail Privatlivspolitik — Lokal-først, uden banklogin</title>
-  <meta name="description" content="WorthTrail privatlivspolitik: lokal SwiftData-lagring, valgfri privat iCloud-synk, lokal OCR, lokal Mac MCP, intet banklogin, ingen reklamer og ingen analyse-SDK&#x27;er.">
+  <meta name="description" content="WorthTrail privatlivspolitik: lokal SwiftData-lagring, valgfri privat iCloud-synk, lokal OCR, lokal lokal MCP, intet banklogin, ingen reklamer og ingen analyse-SDK&#x27;er.">
   <link rel="canonical" href="https://worthtrail.app/da/privacy/">
   <link rel="alternate" hreflang="en" href="https://worthtrail.app/privacy/">
   <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/privacy/">
@@ -36,7 +36,7 @@
         <a href="/da/">Overblik</a>
         <a href="/da/faq/">FAQ</a>
         <a href="/da/vs/">Sammenlign</a>
-        <a href="/da/mcp/">Mac MCP</a>
+        <a href="/da/mcp/">Lokal MCP</a>
         <a href="/da/support/">Support</a>
         <a href="/da/privacy/" aria-current="page">Privatliv</a>
         <details class="lang-menu">
@@ -66,7 +66,7 @@
           <a href="/da/">Overblik</a>
           <a href="/da/faq/">Ofte stillede spørgsmål</a>
           <a href="/da/vs/">Sammenlign alternativer</a>
-          <a href="/da/mcp/">Mac MCP-server</a>
+          <a href="/da/mcp/">Lokal MCP-server</a>
           <a href="/da/support/">Support</a>
           <a href="/da/privacy/" aria-current="page">Privatlivspolitik</a>
           <details class="mobile-lang">
@@ -157,7 +157,7 @@
             <tr><td><strong>Kurser &amp; valutakurser</strong><br>Søgeord, symboler, kilde-ID, valutakoder</td><td>Midlertidig netværksforespørgsel</td><td><strong>Aldrig</strong></td><td>Kun til de markedsdatakilder du aktiverer</td></tr>
             <tr><td><strong>Skærmbilledeimport (OCR)</strong><br>Mæglerskærmbilleder du vælger at scanne</td><td>Behandles lokalt via Apple Vision</td><td><strong>Aldrig</strong></td><td><strong>Aldrig</strong></td></tr>
             <tr><td><strong>Widgets &amp; applås</strong><br>Visningsoversigt, Face ID, adgangskode</td><td>Privat App Group &amp; Nøglering (kun saltet hash)</td><td><strong>Aldrig</strong></td><td><strong>Aldrig</strong></td></tr>
-            <tr><td><strong>Lokal Mac MCP-server</strong><br>Forespørgsler fra lokale AI-klienter (slået fra som standard)</td><td>Kun loopback <code>127.0.0.1</code> på din Mac</td><td><strong>Aldrig</strong></td><td>Kun til den AI-klient du selv forbinder</td></tr>
+            <tr><td><strong>Lokal MCP-server</strong><br>Forespørgsler fra lokale AI-klienter (slået fra som standard)</td><td>Kun Mac-loopback <code>127.0.0.1</code> eller privat iOS-/iPadOS-LAN-session</td><td><strong>Aldrig</strong></td><td>Kun til den AI-klient du selv forbinder</td></tr>
             <tr><td><strong>Krypteret diagnostik</strong><br><code>.wtdiag</code>-fil (kun ved egen eksport)</td><td>Gemt lokalt indtil du selv mailer den</td><td>Kun hvis du sender den til support</td><td><strong>Aldrig</strong></td></tr>
           </tbody>
         </table>
@@ -191,8 +191,8 @@
     </section>
     <section class="policy-section">
       <div class="policy-num">05</div>
-      <h2>Lokal Mac MCP-server</h2>
-      <p>WorthTrail til Mac inkluderer en valgfri lokal Streamable HTTP MCP-server bundet udelukkende til <code>127.0.0.1</code> og godkendt med Bearer-token i macOS Nøglering. Den er slået fra som standard, skrivebeskyttet medmindre du separat aktiverer skrivning, og kræver forhåndsvisning og bekræftelseskode for hver ændring.</p>
+      <h2>Lokal MCP-server (iPhone, iPad &amp; Mac)</h2>
+      <p>WorthTrail indeholder en valgfri lokal Streamable HTTP MCP-server godkendt med Bearer-token i Apple Nøglering. På Mac bindes den strengt til <code>127.0.0.1</code> (localhost); på iPhone og iPad kører den kun som forgrundssession på privat Wi-Fi eller internetdeling, afviser eksterne adresser og afbryder automatisk i baggrunden eller ved låsning. Slået fra som standard, skrivebeskyttet medmindre skrivning aktiveres separat, og kræver forhåndsvisning + bekræftelseskode for hver ændring.</p>
       <p>Hvis du forbinder den lokale MCP-server til en AI-klient (f.eks. Claude Code, Claude Desktop eller Codex), behandles de data, du beder klienten hente, efter den pågældende klients og modeludbyders egen privatlivspolitik.</p>
     </section>
     <section class="policy-section">
@@ -216,7 +216,7 @@
         <a href="/da/">Overblik</a>
         <a href="/da/faq/">FAQ</a>
         <a href="/da/vs/">Sammenlign</a>
-        <a href="/da/mcp/">Mac MCP</a>
+        <a href="/da/mcp/">Lokal MCP</a>
         <a href="/da/support/">Support</a>
         <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
       </div>

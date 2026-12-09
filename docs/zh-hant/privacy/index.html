@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>WorthTrail 隱私權政策 — 本機優先、零銀行登入</title>
-  <meta name="description" content="WorthTrail 隱私權政策：本機 SwiftData 儲存、選用個人 iCloud 私有同步、裝置端 OCR、本機 Mac MCP、零銀行登入、零廣告與零第三方分析 SDK。">
+  <meta name="description" content="WorthTrail 隱私權政策：本機 SwiftData 儲存、選用個人 iCloud 私有同步、裝置端 OCR、本機 本機 MCP、零銀行登入、零廣告與零第三方分析 SDK。">
   <link rel="canonical" href="https://worthtrail.app/zh-hant/privacy/">
   <link rel="alternate" hreflang="en" href="https://worthtrail.app/privacy/">
   <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/privacy/">
@@ -36,7 +36,7 @@
         <a href="/zh-hant/">概覽</a>
         <a href="/zh-hant/faq/">常見問題</a>
         <a href="/zh-hant/vs/">產品比較</a>
-        <a href="/zh-hant/mcp/">Mac MCP</a>
+        <a href="/zh-hant/mcp/">本機 MCP</a>
         <a href="/zh-hant/support/">支援</a>
         <a href="/zh-hant/privacy/" aria-current="page">隱私權</a>
         <details class="lang-menu">
@@ -66,7 +66,7 @@
           <a href="/zh-hant/">概覽</a>
           <a href="/zh-hant/faq/">常見問題</a>
           <a href="/zh-hant/vs/">比較替代方案</a>
-          <a href="/zh-hant/mcp/">Mac MCP 服務</a>
+          <a href="/zh-hant/mcp/">本機 MCP 服務</a>
           <a href="/zh-hant/support/">支援</a>
           <a href="/zh-hant/privacy/" aria-current="page">隱私權政策</a>
           <details class="mobile-lang">
@@ -157,7 +157,7 @@
             <tr><td><strong>報價與匯率查詢</strong><br>搜尋關鍵字、代碼、來源識別碼、幣別代碼</td><td>即時網路請求</td><td><strong>從不</strong></td><td>僅傳送給你啟用的市場資料來源</td></tr>
             <tr><td><strong>截圖批次匯入（OCR）</strong><br>你選取的券商或基金截圖</td><td>完全於裝置本機透過 Apple Vision 辨識</td><td><strong>從不</strong></td><td><strong>從不</strong></td></tr>
             <tr><td><strong>小工具與應用程式鎖</strong><br>顯示摘要、Face ID、密碼鎖</td><td>私有 App Group 與鑰匙圈（僅存加鹽雜湊）</td><td><strong>從不</strong></td><td><strong>從不</strong></td></tr>
-            <tr><td><strong>Mac 本機 MCP 服務</strong><br>本機 AI 用戶端查詢（預設關閉）</td><td>僅綁定 Mac 本機迴路 <code>127.0.0.1</code></td><td><strong>從不</strong></td><td>僅傳送給你主動連線的 AI 用戶端</td></tr>
+            <tr><td><strong>本機 MCP 服務</strong><br>本機 AI 用戶端查詢（預設關閉）</td><td>僅限 Mac 本機回環 <code>127.0.0.1</code> 或 iOS/iPadOS 私人區網工作階段</td><td><strong>從不</strong></td><td>僅傳送給你主動連線的 AI 用戶端</td></tr>
             <tr><td><strong>加密診斷檔案</strong><br><code>.wtdiag</code> 檔案（僅於主動匯出時產生）</td><td>儲存於本機，直至你自行寄信提交</td><td>僅於你主動寄給支援信箱時</td><td><strong>從不</strong></td></tr>
           </tbody>
         </table>
@@ -191,8 +191,8 @@
     </section>
     <section class="policy-section">
       <div class="policy-num">05</div>
-      <h2>Mac 本機 MCP 服務</h2>
-      <p>Mac 版 WorthTrail 提供可選的本機 Streamable HTTP MCP 服務，嚴格綁定 <code>127.0.0.1</code> 並以 macOS 鑰匙圈 Bearer Token 驗證。此服務預設關閉、預設唯讀，寫入須另行開啟並經預覽與確認碼兩步驟驗證。</p>
+      <h2>本機 MCP 服務（iPhone、iPad 與 Mac）</h2>
+      <p>WorthTrail 提供選用的本機 Streamable HTTP MCP 服務，並以儲存於 Apple 鑰匙圈的 Bearer Token 驗證。Mac 端嚴格綁定本機回環位址 <code>127.0.0.1</code>；iPhone 與 iPad 端僅於使用者手動開啟且 App 保持在前景時，在私人 Wi-Fi 或個人熱點以區網工作階段運行，拒絕非區網來源並在切背景或鎖定時自動中斷。該服務預設關閉、預設唯讀，寫入須另行開啟並經預覽與確認碼兩步驟驗證。</p>
       <p>若你主動將本機 MCP 服務連線至外部 AI 用戶端（如 Claude Code、Claude Desktop 或 Codex），你指示該用戶端查詢的資料將遵循該用戶端與模型供應商自身的隱私權政策。</p>
     </section>
     <section class="policy-section">
@@ -216,7 +216,7 @@
         <a href="/zh-hant/">概覽</a>
         <a href="/zh-hant/faq/">常見問題</a>
         <a href="/zh-hant/vs/">產品比較</a>
-        <a href="/zh-hant/mcp/">Mac MCP</a>
+        <a href="/zh-hant/mcp/">本機 MCP</a>
         <a href="/zh-hant/support/">支援</a>
         <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
       </div>

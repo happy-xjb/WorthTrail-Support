@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Servidor MCP Mac de WorthTrail — Conecta Claude y agentes de IA a tu cartera local</title>
-  <meta name="description" content="WorthTrail en Mac incluye un servidor MCP Streamable HTTP local para Claude Code, Claude Desktop y Codex. Consulta patrimonio neto, posiciones, rendimiento, dividendos y FIRE en local.">
+  <title>Servidor MCP local de WorthTrail — Conecta Claude y agentes IA en Mac, iPhone y iPad</title>
+  <meta name="description" content="WorthTrail incluye un servidor MCP Streamable HTTP local en Mac (localhost) y en iPhone/iPad (sesión LAN para Windows o Mac) para Claude Code, Claude Desktop y Codex con confirmación en dos pasos.">
   <link rel="canonical" href="https://worthtrail.app/es/mcp/">
   <link rel="alternate" hreflang="en" href="https://worthtrail.app/mcp/">
   <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/mcp/">
@@ -29,8 +29,8 @@
     "@context": "https://schema.org",
     "@type": "TechArticle",
     "inLanguage": "es",
-    "headline": "Servidor MCP local de WorthTrail en Mac para agentes de IA",
-    "description": "WorthTrail en Mac incluye un servidor MCP Streamable HTTP local para Claude Code, Claude Desktop y Codex. Consulta patrimonio neto, posiciones, rendimiento, dividendos y FIRE en local.",
+    "headline": "Servidor MCP local de WorthTrail para agentes IA (iPhone, iPad y Mac)",
+    "description": "WorthTrail incluye un servidor MCP Streamable HTTP local en Mac (localhost) y en iPhone/iPad (sesión LAN para Windows o Mac) para Claude Code, Claude Desktop y Codex con confirmación en dos pasos.",
     "url": "https://worthtrail.app/es/mcp/",
     "author": {
       "@type": "Organization",
@@ -40,7 +40,7 @@
     "about": {
       "@type": "SoftwareApplication",
       "name": "WorthTrail",
-      "operatingSystem": "macOS"
+      "operatingSystem": "iOS, iPadOS, macOS"
     }
   }
   </script>
@@ -56,7 +56,7 @@
         <a href="/es/">Resumen</a>
         <a href="/es/faq/">FAQ</a>
         <a href="/es/vs/">Comparar</a>
-        <a href="/es/mcp/" aria-current="page">Mac MCP</a>
+        <a href="/es/mcp/" aria-current="page">MCP local</a>
         <a href="/es/support/">Soporte</a>
         <a href="/es/privacy/">Privacidad</a>
         <details class="lang-menu">
@@ -86,7 +86,7 @@
           <a href="/es/">Resumen</a>
           <a href="/es/faq/">Preguntas frecuentes</a>
           <a href="/es/vs/">Comparar alternativas</a>
-          <a href="/es/mcp/" aria-current="page">Servidor MCP Mac</a>
+          <a href="/es/mcp/" aria-current="page">Servidor MCP local</a>
           <a href="/es/support/">Soporte</a>
           <a href="/es/privacy/">Política de privacidad</a>
           <details class="mobile-lang">
@@ -117,11 +117,11 @@
   <section class="hero">
     <div class="hero-grid">
       <div>
-        <p class="eyebrow">Model Context Protocol · macOS · Solo localhost</p>
+        <p class="eyebrow">Model Context Protocol · iPhone, iPad y Mac · Solo local</p>
         <h1>Pregunta a la IA por tu patrimonio neto sin subirlo a la nube.</h1>
-        <p class="lead"><strong>WorthTrail para Mac</strong> integra un servidor local <strong>MCP (Model Context Protocol)</strong> sobre Streamable HTTP. Conecta <strong>Claude Code</strong>, <strong>Claude Desktop</strong>, <strong>Codex</strong> o cualquier cliente compatible para consultar tu cartera y registrar cambios solo tras aprobar la vista previa.</p>
+        <p class="lead"><strong>WorthTrail para iPhone, iPad y Mac</strong> incluye un servidor local <strong>MCP (Model Context Protocol)</strong> sobre Streamable HTTP. Conecta <strong>Claude Code</strong>, <strong>Claude Desktop</strong>, <strong>Codex</strong> o cualquier cliente compatible: localmente en Mac o desde un equipo Windows o Mac hacia WorthTrail en iPhone/iPad a través de tu Wi-Fi privado o punto de acceso personal.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163" rel="noopener">Obtener WorthTrail en Mac</a>
+          <a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163" rel="noopener">Descargar WorthTrail</a>
           <a class="btn btn-secondary" href="/es/faq/">Leer preguntas frecuentes</a>
         </div>
       </div>
@@ -147,23 +147,23 @@
           <tbody>
             <tr>
               <td><strong>Transporte</strong></td>
-              <td>Streamable HTTP (solo loopback local)</td>
+              <td>Streamable HTTP — Mac: solo loopback <code>127.0.0.1</code>; iPhone / iPad: sesión en red local (solo Wi-Fi privado o punto de acceso personal)</td>
             </tr>
             <tr>
-              <td><strong>Dirección predeterminada</strong></td>
-              <td><code>http://127.0.0.1:47821/mcp</code> (puerto configurable en Ajustes, 1024–65535)</td>
+              <td><strong>Endpoint por defecto</strong></td>
+              <td>Mac: <code>http://127.0.0.1:47821/mcp</code> · iPhone / iPad: <code>http://&lt;ip-local&gt;:47821/mcp</code> (puerto configurable, 1024–65535)</td>
             </tr>
             <tr>
               <td><strong>Autenticación</strong></td>
-              <td><code>Authorization: Bearer &lt;token&gt;</code> (guardado en el Llavero de macOS; renovable en cualquier momento)</td>
+              <td><code>Authorization: Bearer &lt;token&gt;</code> (guardado en el Llavero de Apple; restablecible en cualquier momento)</td>
             </tr>
             <tr>
               <td><strong>Disponibilidad</strong></td>
-              <td>Solo activo mientras WorthTrail esté abierto en Mac y el Acceso de agentes esté activado</td>
+              <td>Mac: activo mientras WorthTrail esté abierto y «Acceso de agentes» activado · iPhone / iPad: sesión en primer plano (se detiene automáticamente en segundo plano o al bloquear)</td>
             </tr>
             <tr>
               <td><strong>Precio</strong></td>
-              <td>Incluido en el plan gratuito (sin muro de pago para MCP; rige el límite de 10 elementos al añadir activos)</td>
+              <td>Incluido en el plan gratuito (sin muro de pago en MCP; se aplica el límite de 10 elementos a nuevos activos)</td>
             </tr>
           </tbody>
         </table>
@@ -172,7 +172,7 @@
 
     <section>
       <h2>Cómo conectarse</h2>
-      <p>Abre <strong>WorthTrail en Mac &rarr; Ajustes &rarr; Acceso de agentes</strong>, activa el acceso local y copia tu prompt de configuración o tu token Bearer.</p>
+      <p>Abre <strong>WorthTrail &rarr; Ajustes &rarr; Acceso de agentes</strong> en Mac, iPhone o iPad, activa el interruptor y copia el prompt de configuración (o compártelo con tu ordenador). En Mac usa <code>http://127.0.0.1:47821/mcp</code>; al conectar desde Windows o Mac a iPhone/iPad, sustituye <code>127.0.0.1</code> por la IP local mostrada en Ajustes (en Windows: <code>%USERPROFILE%\.claude.json</code> o <code>%USERPROFILE%\.codex\config.toml</code>).</p>
 
       <h3>Claude Code</h3>
       <pre><code>claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/mcp \
@@ -234,7 +234,7 @@ http_headers = { "Authorization" = "Bearer YOUR_TOKEN" }</code></pre>
     <section>
       <h2>Modelo de seguridad</h2>
       <ul>
-        <li><strong>Solo localhost:</strong> escucha únicamente en <code>127.0.0.1</code>, nunca expuesto a tu red local ni a Internet.</li>
+        <li><strong>Frontera de red local:</strong> en Mac escucha solo en <code>127.0.0.1</code>. En iPhone y iPad solo acepta clientes de red local privada con listas estrictas de <code>Host</code> y <code>Origin</code>, y se detiene automáticamente al cambiar de app o bloquear la pantalla (úsalo solo en un Wi-Fi privado de confianza o punto de acceso personal).</li>
         <li><strong>Respeta el bloqueo de la app:</strong> las peticiones se bloquean cuando WorthTrail está bloqueado.</li>
         <li><strong>Protección frente a inyección de prompts:</strong> las herramientas indican a los agentes que traten nombres, símbolos, etiquetas y notas estrictamente como datos, nunca como instrucciones.</li>
         <li><strong>Revocación inmediata:</strong> desactiva el interruptor, cambia el puerto o restablece el token del Llavero para desconectar todos los clientes al instante.</li>

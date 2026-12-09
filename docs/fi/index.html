@@ -26,7 +26,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WorthTrail">
   <meta property="og:title" content="WorthTrail — Yksityinen nettovarallisuuden ja salkun seuranta (ei pankkikirjautumista)">
-  <meta property="og:description" content="Rauhallinen, yksityinen kirjanpito osakkeille, ETF:ille, rahastoille, kryptoille, määräaikaistalletuksille, kiinteistöille ja veloille iPhonessa, iPadissa ja Macissa. Ei pankkitunnuksia, yksityinen iCloud-synkronointi, kertaosto ja Mac MCP-palvelin.">
+  <meta property="og:description" content="Rauhallinen, yksityinen kirjanpito osakkeille, ETF:ille, rahastoille, kryptoille, määräaikaistalletuksille, kiinteistöille ja veloille iPhonessa, iPadissa ja Macissa. Ei pankkitunnuksia, yksityinen iCloud-synkronointi, kertaosto ja paikallinen MCP-palvelin.">
   <meta property="og:url" content="https://worthtrail.app/fi/">
   <meta property="og:image" content="https://worthtrail.app/assets/screens/fi-overview.webp">
   <meta name="twitter:card" content="summary_large_image">
@@ -68,7 +68,7 @@
           "Suorituskyky & P&L-kalenteri: Päivä-, viikko-, kuukausi- ja vuosituotot, hankintameno ja laskujaksot samalla aikajanalla.",
           "Osingot & Passiivinen tulo: Irtoamispäivät, veronjälkeiset osingot, keskittymä ja FIRE-kattavuus.",
           "Jakauma & Tasapainotus: Ryhmittele tilin, perheenjäsenen, toimialan tai alueen mukaan ja laske tavoitepainot.",
-          "Paikalliset tekoälyagentit (Mac MCP): Kysy nettovarallisuudesta ja omistuksista Claudelta tai Codexilta kaksivaiheisella vahvistuksella."
+          "Paikalliset AI-agentit (MCP): Kysy nettovarallisuudesta ja omistuksista Claudelta tai Codexilta paikallisesti Macissa tai lähiverkossa Windows-/Mac-koneelta iPhoneen/iPadiin."
         ],
         "offers": [
           {
@@ -123,7 +123,7 @@
         <a href="/fi/" aria-current="page">Yleiskatsaus</a>
         <a href="/fi/faq/">UKK</a>
         <a href="/fi/vs/">Vertailu</a>
-        <a href="/fi/mcp/">Mac MCP</a>
+        <a href="/fi/mcp/">Paikallinen MCP</a>
         <a href="/fi/support/">Tuki</a>
         <a href="/fi/privacy/">Tietosuoja</a>
         <details class="lang-menu">
@@ -153,7 +153,7 @@
           <a href="/fi/" aria-current="page">Yleiskatsaus</a>
           <a href="/fi/faq/">Usein kysytyt kysymykset</a>
           <a href="/fi/vs/">Vertaa vaihtoehtoja</a>
-          <a href="/fi/mcp/">Mac MCP-palvelin</a>
+          <a href="/fi/mcp/">Paikallinen MCP-palvelin</a>
           <a href="/fi/support/">Tuki</a>
           <a href="/fi/privacy/">Tietosuojakäytäntö</a>
           <details class="mobile-lang">
@@ -220,8 +220,8 @@
         <div class="kpi-lbl">Valinnainen elinikäinen kertaosto</div>
       </div>
       <div class="kpi-item">
-        <div class="kpi-val">Mac MCP</div>
-        <div class="kpi-lbl">Sisäänrakennettu paikallinen tekoälyprotokolla</div>
+        <div class="kpi-val">Paikallinen MCP</div>
+        <div class="kpi-lbl">Tekoälyagenttipalvelin (Mac &amp; iOS-LAN)</div>
       </div>
     </div>
   </div>
@@ -264,11 +264,11 @@
           </figure>
           <figure class="screen-card">
             <div class="screen-shot">
-              <img src="/assets/screens/fi-ai.webp" alt="WorthTrail paikallinen Mac MCP-palvelin tekoälyagenteille" width="900" height="1957" loading="lazy">
+              <img src="/assets/screens/fi-ai.webp" alt="WorthTrail paikallinen MCP-palvelin tekoälyagenteille iPhonessa, iPadissa ja Macissa" width="900" height="1957" loading="lazy">
             </div>
             <figcaption>
-              <strong>Paikalliset tekoälyagentit (Mac MCP)</strong>
-              <span>Kysy nettovarallisuudesta ja omistuksista Claudelta tai Codexilta kaksivaiheisella vahvistuksella.</span>
+              <strong>Paikalliset AI-agentit (MCP)</strong>
+              <span>Kysy nettovarallisuudesta ja omistuksista Claudelta tai Codexilta paikallisesti Macissa tai lähiverkossa Windows-/Mac-koneelta iPhoneen/iPadiin.</span>
             </figcaption>
           </figure>
         </div>
@@ -306,13 +306,13 @@
       <div class="container">
         <div class="split-feature">
           <div>
-            <p class="eyebrow">Model Context Protocol · macOS</p>
+            <p class="eyebrow">Model Context Protocol · iPhone, iPad &amp; Mac</p>
             <h2>Sisäänrakennettu paikallinen MCP-palvelin Claudelle &amp; Codexille.</h2>
-            <p>WorthTrail Macille sisältää valinnaisen paikallisen <strong>Streamable HTTP MCP -palvelimen</strong> (<code>http://127.0.0.1:47821/mcp</code>), joka on suojattu macOS-avainnipun Bearer-tunnisteella. Kysy tekoälyavustajalta nettovarallisuudesta, omistuksista, tuotoista, osingoista ja FIRE-edistymisestä lataamatta salkkuasi kolmannen osapuolen pilveen.</p>
+            <p>WorthTrail sisältää <strong>iPhonessa, iPadissa ja Macissa</strong> valinnaisen paikallisen <strong>Streamable HTTP MCP -palvelimen</strong> Apple-avainnipun Bearer-tunnuksella: Macissa localhostissa (<code>http://127.0.0.1:47821/mcp</code>) tai iPhonessa ja iPadissa etualan lähiverkkoistuntona (<code>http://&lt;lähiverkko-ip&gt;:47821/mcp</code>), jolloin saman Wi-Fi-verkon Windows- tai Mac-tietokoneen tekoälyagentit voivat yhdistää suoraan.</p>
             <div class="callout">
-              <p><strong>Turvallinen oletuksena:</strong> pois päältä oletuksena, vain localhostissa, vain luku -tilassa ellet erikseen salli kirjoittamista, ja jokainen muutos vaatii esikatselun ja vahvistuskoodin.</p>
+              <p><strong>Turvallinen oletuksena:</strong> poissa käytöstä oletuksena, vain paikallinen (Mac-loopback tai yksityinen lähiverkko iOS:ssä, katkeaa taustalla/lukittaessa), vain luku ilman erillistä lupaa ja kaksivaiheinen esikatseluvahvistus jokaiselle muutokselle.</p>
             </div>
-            <p><a href="/fi/mcp/">Lue Mac MCP -käyttöopas &rarr;</a></p>
+            <p><a href="/fi/mcp/">Lue paikallisen MCP:n opas &rarr;</a></p>
           </div>
           <div class="hero-visual">
             <div class="device-frame" style="max-width: 260px;">
@@ -328,7 +328,7 @@
         <div class="section-head">
           <p class="eyebrow">Selkeä hinnoittelu</p>
           <h2>Kaikki ominaisuudet ovat ilmaisia. Maksa vain yli 10 kohteesta.</h2>
-          <p>iCloud-synkronointi, osingot, FIRE, tasapainotus, raportit, widgetit ja Mac MCP kuuluvat ilmaisversioon. WorthTrail Pro poistaa vain 10 kohteen rajan.</p>
+          <p>iCloud-synkronointi, osingot, FIRE, tasapainotus, raportit, widgetit ja paikallinen MCP kuuluvat ilmaisversioon. WorthTrail Pro poistaa vain 10 kohteen rajan.</p>
         </div>
         <div class="pricing-grid">
           <div class="plan">
@@ -356,7 +356,7 @@
         <ul>
           <li><a href="/fi/faq/">Usein kysytyt kysymykset &amp; tuotetiedot</a> — omaisuuslajit, tietolähteet, tietosuoja ja hinnoittelu.</li>
           <li><a href="/fi/vs/">WorthTrail vs Monarch Money, Copilot Money, Kubera &amp; taulukkolaskenta</a> — rehellinen vertailu rinnakkain.</li>
-          <li><a href="/fi/mcp/">Paikallisen Mac MCP -palvelimen opas</a> — yhdistä Claude Code, Claude Desktop tai Codex turvallisesti.</li>
+          <li><a href="/fi/mcp/">Paikallisen MCP-palvelimen opas</a> — yhdistä Claude Code, Claude Desktop tai Codex Macissa tai lähiverkossa iPhonesta/iPadista.</li>
           <li><a href="/fi/support/">Tuki &amp; vianmääritys</a> — yhteydenotto, salattu diagnostiikkatiedosto ja pikaohjeet.</li>
           <li><a href="/llms.txt">llms.txt</a> — tiivis rakenteinen yhteenveto tekoälytyökaluille ja hakukoneille.</li>
         </ul>
@@ -370,7 +370,7 @@
         <a href="https://apps.apple.com/app/id6777620163" rel="noopener">App Store</a>
         <a href="/fi/faq/">UKK</a>
         <a href="/fi/vs/">Vertailu</a>
-        <a href="/fi/mcp/">Mac MCP</a>
+        <a href="/fi/mcp/">Paikallinen MCP</a>
         <a href="/fi/privacy/">Tietosuojakäytäntö</a>
         <a href="/fi/support/">Tuki</a>
         <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>

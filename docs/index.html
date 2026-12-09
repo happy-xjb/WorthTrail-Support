@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>WorthTrail — Private Net Worth &amp; Portfolio Tracker for iOS &amp; Mac (No Bank Login)</title>
-  <meta name="description" content="WorthTrail is a private, local-first net worth and portfolio tracker for iPhone, iPad, and Mac. Track stocks, ETFs, crypto, term deposits, real estate, and debts across currencies—no bank login, one-time lifetime option, and a local Mac MCP server.">
+  <meta name="description" content="WorthTrail is a private, local-first net worth and portfolio tracker for iPhone, iPad, and Mac. Track stocks, ETFs, crypto, term deposits, real estate, and debts across currencies—no bank login, one-time lifetime option, and a built-in local MCP server on Mac, iPhone, and iPad.">
   <link rel="canonical" href="https://worthtrail.app/">
   <link rel="alternate" hreflang="en" href="https://worthtrail.app/">
   <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/">
@@ -26,7 +26,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WorthTrail">
   <meta property="og:title" content="WorthTrail — Private Net Worth &amp; Portfolio Tracker (No Bank Login)">
-  <meta property="og:description" content="A quiet, private ledger for stocks, ETFs, funds, crypto, term deposits, property, and debts across currencies on iPhone, iPad, and Mac. Zero bank logins, optional private iCloud sync, lifetime purchase, and Mac MCP server.">
+  <meta property="og:description" content="A quiet, private ledger for stocks, ETFs, funds, crypto, term deposits, property, and debts across currencies on iPhone, iPad, and Mac. Zero bank logins, optional private iCloud sync, lifetime purchase, and built-in local MCP server.">
   <meta property="og:url" content="https://worthtrail.app/">
   <meta property="og:image" content="https://worthtrail.app/assets/screens/en-overview.webp">
   <meta name="twitter:card" content="summary_large_image">
@@ -60,7 +60,7 @@
           "https://worthtrail.app/assets/screens/en-composition.webp",
           "https://worthtrail.app/assets/screens/en-ai.webp"
         ],
-        "description": "WorthTrail is a private, local-first net worth and portfolio tracker for iPhone, iPad, and Mac. Track stocks, ETFs, crypto, term deposits, real estate, and debts across currencies—no bank login, one-time lifetime option, and a local Mac MCP server.",
+        "description": "WorthTrail is a private, local-first net worth and portfolio tracker for iPhone, iPad, and Mac. Track stocks, ETFs, crypto, term deposits, real estate, and debts across currencies—no bank login, one-time lifetime option, and a built-in local MCP server on Mac, iPhone, and iPad.",
         "featureList": [
           "Local-First & Private iCloud: Stored on your device with Apple SwiftData and synced exclusively through your personal CloudKit database. No developer server, no bank logins, no ads, and no third-party analytics SDKs.",
           "Global Markets & Fixed Deposits: Track stocks (US, HK, CN, TW, global), ETFs, funds, crypto, options, CDs/GICs/term deposits, bank wealth products, cash, property, and loans with configurable quote providers.",
@@ -68,7 +68,7 @@
           "Returns & P&L Calendar: Daily, weekly, monthly, and yearly earnings, cost basis, and drawdowns on one timeline.",
           "Dividends & Passive Income: Ex-date tracking, after-tax passive income, yield concentration, and FIRE coverage.",
           "Allocation & Rebalancing: Group by account, family member, sector, or region—and calculate target rebalancing.",
-          "Local AI Agents (Mac MCP): Query net worth and holdings from Claude or Codex with two-step write confirmation."
+          "Local AI Agents (MCP): Query net worth and holdings from Claude or Codex on Mac locally or from Windows/Mac over your local network."
         ],
         "offers": [
           {
@@ -123,7 +123,7 @@
         <a href="/" aria-current="page">Overview</a>
         <a href="/faq/">FAQ</a>
         <a href="/vs/">Compare</a>
-        <a href="/mcp/">Mac MCP</a>
+        <a href="/mcp/">Local MCP</a>
         <a href="/support/">Support</a>
         <a href="/privacy/">Privacy</a>
         <details class="lang-menu">
@@ -153,7 +153,7 @@
           <a href="/" aria-current="page">Overview</a>
           <a href="/faq/">FAQ &amp; Facts</a>
           <a href="/vs/">Compare Alternatives</a>
-          <a href="/mcp/">Mac MCP Server</a>
+          <a href="/mcp/">Local MCP Server</a>
           <a href="/support/">Support</a>
           <a href="/privacy/">Privacy Policy</a>
           <details class="mobile-lang">
@@ -220,8 +220,8 @@
         <div class="kpi-lbl">Optional one-time lifetime unlock</div>
       </div>
       <div class="kpi-item">
-        <div class="kpi-val">Mac MCP</div>
-        <div class="kpi-lbl">Built-in local AI agent protocol</div>
+        <div class="kpi-val">Local MCP</div>
+        <div class="kpi-lbl">Built-in AI agent server (Mac &amp; iOS LAN)</div>
       </div>
     </div>
   </div>
@@ -264,11 +264,11 @@
           </figure>
           <figure class="screen-card">
             <div class="screen-shot">
-              <img src="/assets/screens/en-ai.webp" alt="WorthTrail local MCP server for AI agents on Mac" width="900" height="1957" loading="lazy">
+              <img src="/assets/screens/en-ai.webp" alt="WorthTrail local MCP server for AI agents on iPhone, iPad, and Mac" width="900" height="1957" loading="lazy">
             </div>
             <figcaption>
-              <strong>Local AI Agents (Mac MCP)</strong>
-              <span>Query net worth and holdings from Claude or Codex with two-step write confirmation.</span>
+              <strong>Local AI Agents (MCP)</strong>
+              <span>Query net worth and holdings from Claude or Codex on Mac locally or from Windows/Mac over your local network.</span>
             </figcaption>
           </figure>
         </div>
@@ -306,13 +306,13 @@
       <div class="container">
         <div class="split-feature">
           <div>
-            <p class="eyebrow">Model Context Protocol · macOS</p>
+            <p class="eyebrow">Model Context Protocol · iPhone, iPad &amp; Mac</p>
             <h2>Built-in local MCP server for Claude &amp; Codex.</h2>
-            <p>WorthTrail for Mac runs an optional local <strong>Streamable HTTP MCP server</strong> (<code>http://127.0.0.1:47821/mcp</code>) authenticated via a Keychain Bearer token. Ask AI assistants plain-language questions about your net worth, holdings, returns, dividends, and FIRE progress without uploading your portfolio to a third-party cloud.</p>
+            <p>WorthTrail runs an optional local <strong>Streamable HTTP MCP server</strong> authenticated via an Apple Keychain Bearer token—bound to localhost (<code>http://127.0.0.1:47821/mcp</code>) on Mac, or as a foreground local-network session on iPhone and iPad (<code>http://&lt;local-ip&gt;:47821/mcp</code>) so AI agents on a nearby Windows or Mac computer can connect directly.</p>
             <div class="callout">
-              <p><strong>Safety by design:</strong> Off by default, localhost-only, read-only unless you explicitly enable writes, and every write requires a two-step preview and confirmation code.</p>
+              <p><strong>Safety by design:</strong> Off by default, local-only (Mac loopback or private LAN on iOS), read-only unless you explicitly enable writes, and every write requires a two-step preview and confirmation code.</p>
             </div>
-            <p><a href="/mcp/">Read the Mac MCP setup guide &rarr;</a></p>
+            <p><a href="/mcp/">Read the Local MCP setup guide &rarr;</a></p>
           </div>
           <div class="hero-visual">
             <div class="device-frame" style="max-width: 260px;">
@@ -328,7 +328,7 @@
         <div class="section-head">
           <p class="eyebrow">Transparent Terms</p>
           <h2>Every feature is free. Pay only if you hold more than 10 items.</h2>
-          <p>iCloud sync, dividends, FIRE, rebalancing, reports, widgets, and Mac MCP are all included in the free tier. WorthTrail Pro only removes the 10-item cap.</p>
+          <p>iCloud sync, dividends, FIRE, rebalancing, reports, widgets, and Local MCP are all included in the free tier. WorthTrail Pro only removes the 10-item cap.</p>
         </div>
         <div class="pricing-grid">
           <div class="plan">
@@ -356,7 +356,7 @@
         <ul>
           <li><a href="/faq/">Frequently Asked Questions &amp; Product Facts</a> — asset coverage, data sources, privacy, and pricing.</li>
           <li><a href="/vs/">WorthTrail vs Monarch Money, Copilot Money, Kubera &amp; Spreadsheets</a> — honest side-by-side comparison.</li>
-          <li><a href="/mcp/">Mac Local MCP Server Guide</a> — connect Claude Code, Claude Desktop, or Codex safely.</li>
+          <li><a href="/mcp/">Local MCP Server Guide</a> — connect Claude Code, Claude Desktop, or Codex on Mac or over LAN from iPhone/iPad.</li>
           <li><a href="/support/">Support &amp; Troubleshooting</a> — contact options, encrypted diagnostics, and quick guides.</li>
           <li><a href="/llms.txt">llms.txt</a> — concise structured summary for AI tools and search engines.</li>
         </ul>
@@ -370,7 +370,7 @@
         <a href="https://apps.apple.com/app/id6777620163" rel="noopener">App Store</a>
         <a href="/faq/">FAQ</a>
         <a href="/vs/">Compare</a>
-        <a href="/mcp/">Mac MCP</a>
+        <a href="/mcp/">Local MCP</a>
         <a href="/privacy/">Privacy Policy</a>
         <a href="/support/">Support</a>
         <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>WorthTrail 常见问题与产品说明 — 无需绑定银行的净资产记录工具</title>
-  <meta name="description" content="关于 WorthTrail 的常见问题：无需绑定银行卡如何记录资产、本地与 iCloud 隐私安全、免费版与 ¥88 永久买断定价、支持哪些股票基金和定存、分红与 FIRE 计算以及 Mac MCP 服务。">
+  <meta name="description" content="关于 WorthTrail 的常见问题：无需绑定银行卡如何记录资产、本地与 iCloud 隐私安全、免费版与 ¥88 永久买断定价、支持哪些股票基金和定存、分红与 FIRE 计算以及本地 MCP 服务。">
   <link rel="canonical" href="https://worthtrail.app/zh/faq/">
   <link rel="alternate" hreflang="en" href="https://worthtrail.app/faq/">
   <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/faq/">
@@ -80,10 +80,10 @@
       },
       {
         "@type": "Question",
-        "name": "Mac 版的本地 MCP 服务有什么用？安全吗？",
+        "name": "本地 MCP 服务在 Mac 和 iPhone / iPad 上怎么用？安全吗？",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Mac 版内置本地 Streamable HTTP MCP 服务（http://127.0.0.1:47821/mcp），可接入 Claude Code、Claude Desktop、Codex 等 AI 助手查询净资产、持仓、收益、分红与 FIRE 进度。该功能默认关闭，采用 Keychain Bearer Token 鉴权，写入需预览确认。"
+          "text": "WorthTrail 在 Mac、iPhone 和 iPad 上均内置本地 Streamable HTTP MCP 服务，使用 Apple 钥匙串 Bearer Token 鉴权，支持接入 Claude Code、Claude Desktop、Codex 等 AI 助手。Mac 端监听本机 127.0.0.1；iPhone / iPad 端以局域网前台会话模式运行在同一私人 Wi-Fi 或个人热点下，让附近的 Windows 或 Mac 电脑直接连接，切后台或锁屏自动断开。该功能默认关闭且默认只读，写入需预览确认。"
         }
       },
       {
@@ -117,7 +117,7 @@
         <a href="/zh/">概览</a>
         <a href="/zh/faq/" aria-current="page">常见问题</a>
         <a href="/zh/vs/">对比评测</a>
-        <a href="/zh/mcp/">Mac MCP</a>
+        <a href="/zh/mcp/">本地 MCP</a>
         <a href="/zh/support/">支持</a>
         <a href="/zh/privacy/">隐私政策</a>
         <details class="lang-menu">
@@ -147,7 +147,7 @@
           <a href="/zh/">概览</a>
           <a href="/zh/faq/" aria-current="page">常见问题</a>
           <a href="/zh/vs/">产品对比</a>
-          <a href="/zh/mcp/">Mac MCP 服务</a>
+          <a href="/zh/mcp/">本地 MCP 服务</a>
           <a href="/zh/support/">支持</a>
           <a href="/zh/privacy/">隐私政策</a>
           <details class="mobile-lang">
@@ -179,7 +179,7 @@
     <div class="hero-compact">
       <p class="eyebrow">产品说明与答疑</p>
       <h1>常见问题（FAQ）</h1>
-      <p class="lead">关于隐私架构、资产覆盖、收费方式、分红与 FIRE 计算以及 Mac MCP 服务的直接解答。</p>
+      <p class="lead">关于隐私架构、资产覆盖、收费方式、分红与 FIRE 计算以及本地 MCP 服务的直接解答。</p>
     </div>
   </div>
 
@@ -216,8 +216,8 @@
       </div>
 
       <div class="faq-item">
-        <h3>Mac 版的本地 MCP 服务有什么用？安全吗？</h3>
-        <p>Mac 版内置本地 Streamable HTTP MCP 服务（<code>http://127.0.0.1:47821/mcp</code>），支持 Claude Code、Claude Desktop、Codex 等客户端用自然语言查询净资产、持仓、阶段收益、分红与 FIRE 进度。该服务默认关闭，采用 Keychain 存储的 Bearer Token 鉴权，读写权限分离，任何写入都必须先返回预览与确认码、经你同意后才会执行。详情见 <a href="/zh/mcp/">Mac MCP 接入指南</a>。</p>
+        <h3>本地 MCP 服务在 Mac 和 iPhone / iPad 上怎么用？安全吗？</h3>
+        <p>WorthTrail 在 <strong>Mac、iPhone 与 iPad</strong> 上均内置本地 Streamable HTTP MCP 服务，使用 Apple 钥匙串存储的 Bearer Token 鉴权，支持 Claude Code、Claude Desktop、Codex 等客户端自然语言查询净资产、持仓、阶段收益、分红与 FIRE 进度。<strong>Mac 端</strong>监听本机回环（<code>http://127.0.0.1:47821/mcp</code>）；<strong>iPhone / iPad 端</strong>支持前台局域网会话模式（<code>http://&lt;局域网IP&gt;:47821/mcp</code>），让同一私人 Wi-Fi 或个人热点下的 Windows / Mac 电脑免安装直连，切后台或锁屏自动停止。该服务默认关闭、读写权限分离，任何写入都必须先返回预览与确认码、经你同意后才会执行。详情见 <a href="/zh/mcp/">本地 MCP 接入指南</a>。</p>
       </div>
 
       <div class="faq-item">
@@ -238,7 +238,7 @@
         <a href="https://apps.apple.com/app/id6777620163" rel="noopener">App Store</a>
         <a href="/zh/">概览</a>
         <a href="/zh/vs/">对比评测</a>
-        <a href="/zh/mcp/">Mac MCP</a>
+        <a href="/zh/mcp/">本地 MCP</a>
         <a href="/zh/privacy/">隐私政策</a>
         <a href="/zh/support/">支持</a>
         <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>

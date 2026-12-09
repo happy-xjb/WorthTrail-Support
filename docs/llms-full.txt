@@ -17,7 +17,7 @@ WorthTrail is localized in 45+ languages and supports multi-currency portfolios 
 - Multi-currency and cross-market investors holding a mix of stocks, ETFs, funds, crypto, options, fixed-term deposits (CDs/GICs/term deposits), cash, property, and loans.
 - Dividend and FIRE planners who want a dividend calendar, passive income coverage ratio, target allocation rebalancing, and customizable FIRE projections.
 - Users who prefer a generous free tier (all features included up to 10 items) and an affordable one-time lifetime purchase instead of expensive annual-only subscriptions.
-- Mac users who want to query or log portfolio data from AI agents (Claude Code, Claude Desktop, Codex) via a local MCP server.
+- Users who want to query or log portfolio data from AI agents (Claude Code, Claude Desktop, Codex) via a built-in local MCP server—on Mac locally (`127.0.0.1`) or from a nearby Windows/Mac computer over private Wi-Fi or Personal Hotspot to WorthTrail on iPhone/iPad.
 
 **Not ideal for:**
 - Users who primarily want automatic daily bank-transaction syncing, credit card expense categorization, or envelope budgeting (apps like Monarch Money, Copilot Money, or YNAB are built for that workflow).
@@ -40,8 +40,9 @@ WorthTrail is localized in 45+ languages and supports multi-currency portfolios 
    - Target allocation and rebalancing calculator (rebalance within current total or with new cash).
    - Excel (.xlsx) workbook and PDF report exports.
    - Home Screen widgets, including a privacy widget that hides amounts and shows only percentage change and trend curve.
-5. **Local MCP Server on Mac**:
-   - Off by default; runs locally at `http://127.0.0.1:47821/mcp` (configurable port) using Streamable HTTP transport with a Keychain-stored Bearer token.
+5. **Local MCP Server (iPhone, iPad & Mac)**:
+   - Off by default; runs locally using Streamable HTTP transport with a Keychain-stored Bearer token (configurable port, default `47821`).
+   - On Mac, binds strictly to `http://127.0.0.1:47821/mcp` while WorthTrail is open. On iPhone and iPad, runs as a foreground local-network session at `http://<local-ip>:47821/mcp` over private Wi-Fi or Personal Hotspot so AI agents on a nearby Windows or Mac computer can connect directly; stops automatically when backgrounded or locked.
    - Read tools return net worth, open positions, liabilities, historical snapshots, period performance, daily earnings, dividends, plans, and FIRE projections.
    - Write access is gated by a separate Settings toggle and enforced via a two-step confirmation flow: the first tool call returns a preview and short-lived confirmation code; the second call applies the change only after the user approves the preview. Every change is logged.
 
@@ -56,7 +57,7 @@ WorthTrail is localized in 45+ languages and supports multi-currency portfolios 
 
 ## 5. Pricing Model
 
-- **Free**: Includes every feature in WorthTrail (including iCloud sync, FIRE, dividends, rebalancing, reports, widgets, and Mac MCP) for up to **10 total items** (assets, cash accounts, and liabilities combined).
+- **Free**: Includes every feature in WorthTrail (including iCloud sync, FIRE, dividends, rebalancing, reports, widgets, and local MCP) for up to **10 total items** (assets, cash accounts, and liabilities combined).
 - **WorthTrail Pro** (unlocks unlimited assets only, no feature paywalls, no trial tricks):
   - Monthly: US$0.99 / month (CN: ¥8 / month)
   - Yearly: US$5.99 / year (CN: ¥38 / year)

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>WorthTrail Privacy Policy — Local-First, Zero Bank Logins</title>
-  <meta name="description" content="WorthTrail Privacy Policy: local-first SwiftData storage, optional private iCloud sync, on-device OCR, local Mac MCP, zero bank logins, zero ads, and zero third-party analytics SDKs.">
+  <meta name="description" content="WorthTrail Privacy Policy: local-first SwiftData storage, optional private iCloud sync, on-device OCR, local MCP server, zero bank logins, zero ads, and zero third-party analytics SDKs.">
   <link rel="canonical" href="https://worthtrail.app/privacy/">
   <link rel="alternate" hreflang="en" href="https://worthtrail.app/privacy/">
   <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/privacy/">
@@ -36,7 +36,7 @@
         <a href="/">Overview</a>
         <a href="/faq/">FAQ</a>
         <a href="/vs/">Compare</a>
-        <a href="/mcp/">Mac MCP</a>
+        <a href="/mcp/">Local MCP</a>
         <a href="/support/">Support</a>
         <a href="/privacy/" aria-current="page">Privacy</a>
         <details class="lang-menu">
@@ -66,7 +66,7 @@
           <a href="/">Overview</a>
           <a href="/faq/">FAQ &amp; Facts</a>
           <a href="/vs/">Compare Alternatives</a>
-          <a href="/mcp/">Mac MCP Server</a>
+          <a href="/mcp/">Local MCP Server</a>
           <a href="/support/">Support</a>
           <a href="/privacy/" aria-current="page">Privacy Policy</a>
           <details class="mobile-lang">
@@ -157,7 +157,7 @@
             <tr><td><strong>Market Quotes &amp; FX</strong><br>Search keywords, ticker symbols, provider IDs, currency codes</td><td>Transient network request</td><td><strong>Never</strong></td><td>Only to market data providers you enable</td></tr>
             <tr><td><strong>Screenshot OCR Import</strong><br>Broker / fund screenshots you choose to scan</td><td>Processed locally on-device via Apple Vision</td><td><strong>Never</strong></td><td><strong>Never</strong></td></tr>
             <tr><td><strong>Widgets &amp; App Lock</strong><br>Display summary, Face ID, passcode lock</td><td>Private App Group &amp; Keychain (salted hash only)</td><td><strong>Never</strong></td><td><strong>Never</strong></td></tr>
-            <tr><td><strong>Mac Local MCP Server</strong><br>Queries from local AI clients (off by default)</td><td>Loopback <code>127.0.0.1</code> on your Mac only</td><td><strong>Never</strong></td><td>Only to the AI client you explicitly connect</td></tr>
+            <tr><td><strong>Local MCP Server</strong><br>Queries from local AI clients (off by default)</td><td>Mac loopback <code>127.0.0.1</code> or iOS/iPadOS private LAN session only</td><td><strong>Never</strong></td><td>Only to the AI client you explicitly connect</td></tr>
             <tr><td><strong>Encrypted Diagnostics</strong><br><code>.wtdiag</code> file (only if you choose to export)</td><td>Saved locally until you email it yourself</td><td>Only if you send it to support</td><td><strong>Never</strong></td></tr>
           </tbody>
         </table>
@@ -191,8 +191,8 @@
     </section>
     <section class="policy-section">
       <div class="policy-num">05</div>
-      <h2>Mac Local MCP Server</h2>
-      <p>WorthTrail for Mac includes an optional local Streamable HTTP MCP server bound strictly to <code>127.0.0.1</code> (localhost) and authenticated with a Bearer token stored in your macOS Keychain. It is disabled by default, read-only unless you separately enable write access, and requires a two-step preview and confirmation code for every write.</p>
+      <h2>Local MCP Server (iPhone, iPad &amp; Mac)</h2>
+      <p>WorthTrail includes an optional local Streamable HTTP MCP server authenticated with a Bearer token stored in your Apple Keychain. On Mac it binds strictly to <code>127.0.0.1</code> (localhost); on iPhone and iPad it runs only as a foreground local-network session on your private Wi-Fi or Personal Hotspot, rejects non-LAN addresses, and disconnects automatically when you switch apps or lock your device. It is disabled by default, read-only unless you separately enable write access, and requires a two-step preview and confirmation code for every write.</p>
       <p>If you connect WorthTrail’s local MCP server to an AI client (such as Claude Code, Claude Desktop, or Codex), any portfolio data you instruct that AI client to query will be handled according to that AI client’s and model provider’s own privacy policy.</p>
     </section>
     <section class="policy-section">
@@ -216,7 +216,7 @@
         <a href="/">Overview</a>
         <a href="/faq/">FAQ</a>
         <a href="/vs/">Compare</a>
-        <a href="/mcp/">Mac MCP</a>
+        <a href="/mcp/">Local MCP</a>
         <a href="/support/">Support</a>
         <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
       </div>

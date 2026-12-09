@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FAQ WorthTrail — Suivi de patrimoine sans connexion bancaire</title>
-  <meta name="description" content="Réponses aux questions courantes sur WorthTrail : confidentialité sans connexion bancaire, actifs multidevises, achat unique, dividendes, FIRE, sources de données et Mac MCP.">
+  <meta name="description" content="Réponses aux questions courantes sur WorthTrail : confidentialité sans connexion bancaire, actifs multidevises, achat unique, dividendes, FIRE, sources de données et MCP local.">
   <link rel="canonical" href="https://worthtrail.app/fr/faq/">
   <link rel="alternate" hreflang="en" href="https://worthtrail.app/faq/">
   <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/faq/">
@@ -80,10 +80,10 @@
       },
       {
         "@type": "Question",
-        "name": "Comment fonctionne le serveur MCP local sur Mac ?",
+        "name": "Comment fonctionne le serveur MCP local sur Mac, iPhone et iPad ?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Sur Mac, WorthTrail intègre un serveur MCP Streamable HTTP local sur http://127.0.0.1:47821/mcp protégé par un jeton Bearer dans le Trousseau pour Claude Code, Claude Desktop et Codex. L’écriture est désactivée par défaut et exige une confirmation en deux étapes."
+          "text": "WorthTrail intègre sur Mac, iPhone et iPad un serveur MCP Streamable HTTP protégé par un jeton Bearer du trousseau Apple pour Claude Code, Claude Desktop et Codex. Sur Mac, il écoute sur 127.0.0.1 ; sur iPhone et iPad, il fonctionne en session réseau local au premier plan sur Wi-Fi privé ou partage de connexion (http://<ip-locale>:47821/mcp) pour les ordinateurs Windows ou Mac du même réseau. L’écriture est désactivée par défaut et exige une confirmation en deux étapes."
         }
       },
       {
@@ -117,7 +117,7 @@
         <a href="/fr/">Aperçu</a>
         <a href="/fr/faq/" aria-current="page">FAQ</a>
         <a href="/fr/vs/">Comparer</a>
-        <a href="/fr/mcp/">Mac MCP</a>
+        <a href="/fr/mcp/">MCP local</a>
         <a href="/fr/support/">Assistance</a>
         <a href="/fr/privacy/">Confidentialité</a>
         <details class="lang-menu">
@@ -147,7 +147,7 @@
           <a href="/fr/">Aperçu</a>
           <a href="/fr/faq/" aria-current="page">FAQ et faits</a>
           <a href="/fr/vs/">Comparer les alternatives</a>
-          <a href="/fr/mcp/">Serveur MCP Mac</a>
+          <a href="/fr/mcp/">Serveur MCP local</a>
           <a href="/fr/support/">Assistance</a>
           <a href="/fr/privacy/">Politique de confidentialité</a>
           <details class="mobile-lang">
@@ -216,8 +216,8 @@
       </div>
 
       <div class="faq-item">
-        <h3>Comment fonctionne le serveur MCP local sur Mac ?</h3>
-        <p>Sur Mac, WorthTrail intègre un serveur MCP Streamable HTTP local (<code>http://127.0.0.1:47821/mcp</code>) sécurisé par un jeton Bearer dans le Trousseau macOS. Connectez Claude Code, Claude Desktop ou Codex pour interroger votre patrimoine net, vos positions, performances, dividendes et objectifs FIRE. Les écritures sont désactivées par défaut et requièrent toujours aperçu et code de confirmation. Voir le <a href="/fr/mcp/">guide Mac MCP</a>.</p>
+        <h3>Comment fonctionne le serveur MCP local sur Mac, iPhone et iPad ?</h3>
+        <p>WorthTrail intègre sur <strong>Mac, iPhone et iPad</strong> un serveur MCP Streamable HTTP protégé par un jeton Bearer du trousseau Apple pour Claude Code, Claude Desktop ou Codex. Sur <strong>Mac</strong>, il écoute sur <code>http://127.0.0.1:47821/mcp</code> ; sur <strong>iPhone et iPad</strong>, il s’exécute en session réseau local au premier plan sur Wi-Fi privé ou partage de connexion (<code>http://&lt;ip-locale&gt;:47821/mcp</code>) afin qu’un ordinateur Windows ou Mac proche puisse se connecter directement. Les écritures sont désactivées par défaut et exigent toujours un aperçu et un code de confirmation. Voir le <a href="/fr/mcp/">guide MCP local</a>.</p>
       </div>
 
       <div class="faq-item">
@@ -238,7 +238,7 @@
         <a href="https://apps.apple.com/app/id6777620163" rel="noopener">App Store</a>
         <a href="/fr/">Aperçu</a>
         <a href="/fr/vs/">Comparer</a>
-        <a href="/fr/mcp/">Mac MCP</a>
+        <a href="/fr/mcp/">MCP local</a>
         <a href="/fr/privacy/">Politique de confidentialité</a>
         <a href="/fr/support/">Assistance</a>
         <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>

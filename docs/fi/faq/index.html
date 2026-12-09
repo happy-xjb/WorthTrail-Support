@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>WorthTrail UKK — Nettovarallisuuden seuranta ilman pankkikirjautumista</title>
-  <meta name="description" content="Vastauksia yleisiin kysymyksiin WorthTrailista: tietosuoja ilman pankkikirjautumista, useat valuutat, kertaosto, osingot, FIRE, tietolähteet ja Mac MCP.">
+  <meta name="description" content="Vastauksia yleisiin kysymyksiin WorthTrailista: tietosuoja ilman pankkikirjautumista, useat valuutat, kertaosto, osingot, FIRE, tietolähteet ja paikallinen MCP.">
   <link rel="canonical" href="https://worthtrail.app/fi/faq/">
   <link rel="alternate" hreflang="en" href="https://worthtrail.app/faq/">
   <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/faq/">
@@ -80,10 +80,10 @@
       },
       {
         "@type": "Question",
-        "name": "Miten paikallinen Mac MCP -palvelin toimii?",
+        "name": "Miten paikallinen MCP-palvelin toimii Macissa, iPhonessa ja iPadissa?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Macissa WorthTrail sisältää valinnaisen paikallisen Streamable HTTP MCP -palvelimen osoitteessa http://127.0.0.1:47821/mcp avainnipun Bearer-tunnisteella Claude Codelle, Claude Desktopille ja Codexille. Kirjoitus on oletuksena pois päältä ja vaatii kaksivaiheisen vahvistuksen."
+          "text": "WorthTrail sisältää Macissa, iPhonessa ja iPadissa valinnaisen paikallisen Streamable HTTP MCP -palvelimen Apple-avainnipun Bearer-tunnuksella Claude Codelle, Claude Desktopille ja Codexille. Macissa se kuuntelee osoitteessa http://127.0.0.1:47821/mcp; iPhonessa ja iPadissa se toimii etualan lähiverkkoistuntona yksityisessä Wi-Fi-verkossa tai Oma hotspot -yhteydessä (http://<lähiverkko-ip>:47821/mcp) saman verkon Windows- ja Mac-tietokoneille. Kirjoitus on oletuksena pois käytöstä ja vaatii kaksivaiheisen esikatseluvahvistuksen."
         }
       },
       {
@@ -117,7 +117,7 @@
         <a href="/fi/">Yleiskatsaus</a>
         <a href="/fi/faq/" aria-current="page">UKK</a>
         <a href="/fi/vs/">Vertailu</a>
-        <a href="/fi/mcp/">Mac MCP</a>
+        <a href="/fi/mcp/">Paikallinen MCP</a>
         <a href="/fi/support/">Tuki</a>
         <a href="/fi/privacy/">Tietosuoja</a>
         <details class="lang-menu">
@@ -147,7 +147,7 @@
           <a href="/fi/">Yleiskatsaus</a>
           <a href="/fi/faq/" aria-current="page">Usein kysytyt kysymykset</a>
           <a href="/fi/vs/">Vertaa vaihtoehtoja</a>
-          <a href="/fi/mcp/">Mac MCP-palvelin</a>
+          <a href="/fi/mcp/">Paikallinen MCP-palvelin</a>
           <a href="/fi/support/">Tuki</a>
           <a href="/fi/privacy/">Tietosuojakäytäntö</a>
           <details class="mobile-lang">
@@ -179,7 +179,7 @@
     <div class="hero-compact">
       <p class="eyebrow">Faktat &amp; vastaukset</p>
       <h1>Usein kysytyt kysymykset</h1>
-      <p class="lead">Suorat vastaukset WorthTrailin tietosuojasta, omaisuuslajeista, hinnoittelusta ja paikallisesta Mac MCP -palvelimesta.</p>
+      <p class="lead">Suorat vastaukset WorthTrailin tietosuojasta, omaisuuslajeista, hinnoittelusta ja paikallisesta paikallisesta MCP-palvelimesta.</p>
     </div>
   </div>
 
@@ -216,8 +216,8 @@
       </div>
 
       <div class="faq-item">
-        <h3>Miten paikallinen Mac MCP -palvelin toimii?</h3>
-        <p>Macissa WorthTrail sisältää valinnaisen paikallisen Streamable HTTP MCP -palvelimen (<code>http://127.0.0.1:47821/mcp</code>) macOS-avainnipun Bearer-tunnisteella. Yhdistä Claude Code, Claude Desktop tai Codex kysyäksesi nettovarallisuudesta, omistuksista, tuotoista, osingoista ja FIRE-tavoitteesta. Kirjoittaminen on pois päältä oletuksena ja vaatii aina esikatselun ja vahvistuskoodin. Katso <a href="/fi/mcp/">Mac MCP -opas</a>.</p>
+        <h3>Miten paikallinen MCP-palvelin toimii Macissa, iPhonessa ja iPadissa?</h3>
+        <p>WorthTrail sisältää <strong>Macissa, iPhonessa ja iPadissa</strong> valinnaisen paikallisen Streamable HTTP MCP -palvelimen Apple-avainnipun Bearer-tunnuksella Claude Codelle, Claude Desktopille tai Codexille. <strong>Macissa</strong> se kuuntelee osoitteessa <code>http://127.0.0.1:47821/mcp</code>; <strong>iPhonessa ja iPadissa</strong> se toimii etualan lähiverkkoistuntona yksityisessä Wi-Fi-verkossa tai Oma hotspotissa (<code>http://&lt;lähiverkko-ip&gt;:47821/mcp</code>), jolloin läheinen Windows- tai Mac-tietokone voi yhdistää suoraan. Kirjoitus on oletuksena pois päältä ja vaatii esikatselun sekä vahvistuskoodin. Katso <a href="/fi/mcp/">paikallisen MCP:n opas</a>.</p>
       </div>
 
       <div class="faq-item">
@@ -238,7 +238,7 @@
         <a href="https://apps.apple.com/app/id6777620163" rel="noopener">App Store</a>
         <a href="/fi/">Yleiskatsaus</a>
         <a href="/fi/vs/">Vertailu</a>
-        <a href="/fi/mcp/">Mac MCP</a>
+        <a href="/fi/mcp/">Paikallinen MCP</a>
         <a href="/fi/privacy/">Tietosuojakäytäntö</a>
         <a href="/fi/support/">Tuki</a>
         <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
