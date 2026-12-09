@@ -26,7 +26,7 @@ DOCS_DIR = ROOT / "docs"
 SITEMAP_PATH = DOCS_DIR / "sitemap.xml"
 
 HOST = "worthtrail.app"
-INDEXNOW_KEY = "614c7fe7d459ffb6788820195c33ad5a"
+INDEXNOW_KEY = "39e536743cc3090292496efe176ccfa6"
 KEY_LOCATION = f"https://{HOST}/{INDEXNOW_KEY}.txt"
 ENDPOINT = "https://api.indexnow.org/indexnow"
 USER_AGENT = "WorthTrail-IndexNow/1.0"

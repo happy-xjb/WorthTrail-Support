@@ -126,7 +126,7 @@ This regenerates all 92 HTML pages (84 core + 8 long-tail), `docs/robots.txt`, a
 
 ### IndexNow Auto-Submission
 
-- Key file: `docs/614c7fe7d459ffb6788820195c33ad5a.txt`
+- Key file: `docs/39e536743cc3090292496efe176ccfa6.txt`
 - GitHub Action: `.github/workflows/indexnow.yml` automatically submits `docs/sitemap.xml` URLs to `https://api.indexnow.org/indexnow` after pushes to `main`.
 - Manual run:
 
