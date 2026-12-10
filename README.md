@@ -17,7 +17,7 @@
 - **Privacy-first, no bank login**: No Plaid, no bank or brokerage credentials, no vendor cloud server, no ads, and no third-party analytics SDKs. Data stays on-device (Apple SwiftData) with optional sync via your private Apple iCloud (CloudKit) database and password-encrypted local backups.
 - **Complete multi-currency net worth**: Track global stocks (US, HK, CN A-shares, TW, and international markets), ETFs, mutual funds, crypto, options, fixed-term deposits (CDs/GICs/term deposits), bank wealth products, cash, custom assets (real estate, gold, bonds), and liabilities/loans in 45+ languages.
 - **Returns, dividends & FIRE planning**: Daily/weekly/monthly/yearly P&L calendar, cost basis, drawdowns, stock split adjustments, dividend calendar & after-tax passive income, recurring investment (DCA) plans, target allocation rebalancing, FIRE sustainability estimates, Home Screen privacy widgets, and Excel/PDF exports.
-- **Transparent pricing**: **Free** includes **all features** (including iCloud sync, FIRE, dividends, rebalancing, reports, widgets, and local MCP) for up to **10 total items**. **WorthTrail Pro** unlocks unlimited assets only: **US$0.99/month**, **US$5.99/year**, or **US$12.99 one-time Lifetime** (CN: ¥8/mo, ¥38/yr, ¥88 Lifetime).
+- **Transparent pricing**: **Free** includes **all features** (including iCloud sync, FIRE, dividends, rebalancing, reports, widgets, and local MCP) for up to **10 total items**. **WorthTrail Pro** unlocks unlimited assets only: **US$2.99/month**, **US$11.99/year**, or **US$49.99 one-time Lifetime** (CN: ¥22/mo, ¥88/yr, ¥328 Lifetime).
 
 ---
 

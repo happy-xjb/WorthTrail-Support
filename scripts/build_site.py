@@ -22,7 +22,7 @@ SITE_ORIGIN = "https://worthtrail.app"
 APP_STORE_URL = "https://apps.apple.com/app/id6777620163"
 SUPPORT_EMAIL = "support@worthtrail.app"
 GITHUB_REPO_URL = "https://github.com/happy-xjb/WorthTrail-Support"
-LASTMOD = "2026-12-09"
+LASTMOD = "2026-12-10"
 
 LANGUAGES = [
     {"id": "en", "prefix": "", "hreflang": "en", "html_lang": "en", "name": "English", "short": "EN", "screen": "en"},
