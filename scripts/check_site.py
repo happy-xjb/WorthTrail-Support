@@ -18,6 +18,7 @@ class Page(HTMLParser):
         super().__init__()
         self.lang = ""
         self.links: list[str] = []
+        self.language_links: dict[str, list[str]] = defaultdict(list)
         self.in_main = False
         self.content_links: list[str] = []
         self.assets: list[str] = []
@@ -42,11 +43,16 @@ class Page(HTMLParser):
         if tag == "main":
             self.in_main = True
         if tag == "a":
-            self.links.append(a.get("href", ""))
+            href = a.get("href", "")
+            self.links.append(href)
+            if "data-site-language" in a:
+                self.language_links[a["data-site-language"]].append(href)
             if self.in_main:
-                self.content_links.append(a.get("href", ""))
+                self.content_links.append(href)
         if tag == "img":
             assert a.get("alt"), f"Missing image alt: {a.get('src')}"
+            self.assets.append(a["src"])
+        if tag == "script" and "src" in a:
             self.assets.append(a["src"])
         if tag == "link":
             if a.get("rel") == "canonical":
@@ -122,11 +128,14 @@ def check(strict: bool = False):
         assert page.alternates == entries[canonical], route
         assert page.alternates[page.lang] == canonical, route
         assert page.alternates["x-default"] == page.alternates["en"], route
+        assert set(page.language_links) == page.alternates.keys() - {"x-default"}, route
         for lang, url in page.alternates.items():
-            alt = pages[urlsplit(url).path]
+            path = urlsplit(url).path
+            alt = pages[path]
             assert alt.alternates == page.alternates and lang in ("x-default", alt.lang), route
-            if lang not in ("x-default", page.lang):
-                assert urlsplit(url).path in page.links, f"Language switch missing on {route}"
+            if lang != "x-default":
+                href = "/?lang=en" if path == "/" else path
+                assert page.language_links[lang] == [href, href], (route, lang)
         assert len(page.values["title"]) == len(page.values["h1"]) == 1, route
         assert page.values["title"][0] and page.values["h1"][0], route
         assert page.headings[0] == 1 and all(b <= a+1 for a,b in zip(page.headings,page.headings[1:])), route

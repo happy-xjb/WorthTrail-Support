@@ -38,7 +38,7 @@ This repository hosts the static website and public support documentation for **
 
 ### Languages (14)
 
-- **Default (root `/`)**: English (`en`)
+- **Home entry (`/`)**: follows the browser's preferred languages and falls back to English (`en`). A language chosen in the site menu takes precedence on later visits. Language-specific URLs open directly.
 - **Chinese**: Simplified Chinese (`/zh/`, `zh-Hans`) & Traditional Chinese (`/zh-hant/`, `zh-Hant`)
 - **European & Russian markets**: German (`/de/`), French (`/fr/`), Spanish (`/es/`), Italian (`/it/`), European Portuguese (`/pt-pt/`), Dutch (`/nl/`), Swedish (`/sv/`), Danish (`/da/`), Norwegian (`/no/`), Finnish (`/fi/`), Russian (`/ru/`)
 

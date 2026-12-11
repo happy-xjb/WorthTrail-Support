@@ -106,11 +106,14 @@ def render_header(lang_cfg: dict, data: dict, current_page: str) -> str:
     for cfg in translations(current_page):
         is_cur = ' aria-current="true"' if cfg["id"] == lang_cfg["id"] else ""
         href = page_path(cfg, current_page)
+        if href == "/":
+            href = "/?lang=en"
+        attrs = f'href="{href}" data-site-language="{cfg["id"]}"{is_cur}'
         desktop_langs.append(
-            f'            <a href="{href}"{is_cur}><span>{e(cfg["name"])}</span><span class="lang-code">{e(cfg["short"])}</span></a>'
+            f'            <a {attrs}><span>{e(cfg["name"])}</span><span class="lang-code">{e(cfg["short"])}</span></a>'
         )
         mobile_langs.append(
-            f'              <a href="{href}"{is_cur}>{e(cfg["name"])}</a>'
+            f'              <a {attrs}>{e(cfg["name"])}</a>'
         )
 
     return f"""  <header class="site-header">
@@ -234,6 +237,7 @@ def render_head(
             web["breadcrumb"] = {"@id": node["@id"]}
     ld_json = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=2)
     ld_block = '\n  <script type="application/ld+json">' + ld_json.replace("<", "\\u003c") + "</script>"
+    language_script_attrs = "" if canonical == SITE_ORIGIN + "/" else " defer"
 
     return f"""<!DOCTYPE html>
 <html lang="{lang_cfg['html_lang']}">
@@ -244,6 +248,7 @@ def render_head(
   <meta name="description" content="{e(description)}">
   <link rel="canonical" href="{canonical}">
 {render_hreflangs(page)}
+  <script src="/assets/site-language.js"{language_script_attrs}></script>
   <link rel="icon" type="image/png" href="/assets/icon-192.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">{og_block}
   <link rel="stylesheet" href="/assets/style.css">{ld_block}
