@@ -20,10 +20,10 @@
     "disclaimer": "WorthTrail es solo para el registro y análisis personal de activos y no ofrece asesoramiento de inversión. Los datos de mercado pueden estar retrasados, ser incompletos o inexactos. Consulta siempre tus cuentas y extractos oficiales."
   },
   "home": {
-    "title": "WorthTrail — Control privado de patrimonio neto y cartera para iOS y Mac (sin conexión bancaria)",
-    "meta_description": "WorthTrail es un gestor privado de patrimonio neto para iPhone, iPad y Mac: sin vincular bancos, servidor MCP local integrado para asistentes IA, acciones, ETF, depósitos a plazo y compra única.",
-    "og_title": "WorthTrail — Control privado de patrimonio neto y cartera (sin conexión bancaria)",
-    "og_description": "Un registro sereno y privado para acciones, ETF, fondos, cripto, depósitos a plazo, inmuebles y deudas en iPhone, iPad y Mac. Sin acceso bancario, sincronización privada en iCloud, compra única y servidor MCP local (Mac y LAN iOS).",
+    "title": "Seguimiento de patrimonio e inversiones | WorthTrail",
+    "meta_description": "Reúne posiciones, efectivo, depósitos y deudas en tu dispositivo. Consulta ganancias y pérdidas, dividendos y el avance hacia FIRE en varias divisas.",
+    "og_title": "Seguimiento de patrimonio e inversiones | WorthTrail",
+    "og_description": "Reúne posiciones, efectivo, depósitos y deudas en tu dispositivo. Consulta ganancias y pérdidas, dividendos y el avance hacia FIRE en varias divisas.",
     "offer_currency": "USD",
     "offer_prices": [
       "2.99",
@@ -36,9 +36,9 @@
       "WorthTrail Pro Anual (Activos ilimitados)",
       "WorthTrail Pro De por vida (Pago único, activos ilimitados)"
     ],
-    "hero_eyebrow": "Registro patrimonial privado · iPhone · iPad · Mac",
-    "hero_h1": "Un registro sereno y privado para todo tu patrimonio neto.",
-    "hero_lead_html": "<strong>WorthTrail</strong> es un gestor local de patrimonio neto y cartera para dispositivos Apple. Controla acciones globales, ETF, fondos, cripto, opciones, depósitos a plazo, inmuebles y deudas en múltiples divisas — guardado solo en tu dispositivo y tu iCloud privado, <strong>sin conectar bancos</strong>, y con un servidor MCP local integrado para consultar tu cartera de forma privada con Claude u otros asistentes de IA.",
+    "hero_eyebrow": "Seguimiento de patrimonio e inversiones",
+    "hero_h1": "Controla tu patrimonio neto sin conectar el banco",
+    "hero_lead_html": "Reúne posiciones, efectivo, depósitos y deudas en tu dispositivo. Consulta ganancias y pérdidas, dividendos y el avance hacia FIRE en varias divisas.",
     "cta_primary": "Descargar en el App Store",
     "cta_secondary": "Comparar alternativas",
     "hero_trust": [
@@ -167,19 +167,51 @@
         "desc": "contacto directo, diagnóstico cifrado y guías rápidas."
       },
       {
-        "href": "/llms.txt",
+        "href": "/es/llms.txt",
         "title": "llms.txt",
         "desc": "resumen estructurado para herramientas de IA y buscadores."
       }
     ]
   },
   "faq": {
-    "title": "Preguntas frecuentes de WorthTrail — Patrimonio neto sin conexión bancaria",
-    "meta_description": "Respuestas a preguntas frecuentes sobre WorthTrail: privacidad sin acceso bancario, activos multidivisa, pago único, dividendos, FIRE, fuentes de datos y MCP local.",
+    "title": "Preguntas frecuentes | WorthTrail",
+    "meta_description": "Respuestas sobre el patrimonio neto, el registro de operaciones, la privacidad y la conexión local por MCP.",
     "eyebrow": "Datos y respuestas",
     "h1": "Preguntas frecuentes",
-    "lead": "Respuestas claras sobre la privacidad, cobertura de activos, precios y el servidor MCP de WorthTrail.",
+    "lead": "Respuestas sobre el patrimonio neto, el registro de operaciones, la privacidad y la conexión local por MCP.",
     "items": [
+      {
+        "q": "¿Cómo reúno distintas cuentas de inversión?",
+        "a_html": "Etiqueta las posiciones y el efectivo por cuenta. El patrimonio neto descuenta las deudas y muestra el total en la divisa base."
+      },
+      {
+        "q": "¿Puedo registrar compras y ventas de acciones y fondos?",
+        "a_html": "Sí. Introduce cantidad, precio ejecutado y comisiones para seguir el coste de adquisición y las ganancias o pérdidas realizadas y no realizadas."
+      },
+      {
+        "q": "¿Puede una IA preparar los movimientos?",
+        "a_html": "Un cliente compatible con MCP puede preparar una entrada a partir de tus datos y mostrarte una vista previa."
+      },
+      {
+        "q": "¿Puedo registrar varias operaciones a la vez?",
+        "a_html": "Puedes revisar y confirmar en un lote hasta 100 compras, ventas o movimientos de efectivo compatibles."
+      },
+      {
+        "q": "¿Cómo incorporo operaciones anteriores?",
+        "a_html": "Introduce primero las posiciones y saldos iniciales. Añade las operaciones en orden de fecha. Para posiciones actuales, puedes importar un CSV o una captura procesada en el dispositivo."
+      },
+      {
+        "q": "¿Funciona con Claude o Codex?",
+        "a_html": "Conecta un cliente compatible mediante MCP, consulta la cartera y revisa las operaciones propuestas antes de registrarlas."
+      },
+      {
+        "q": "¿Tengo que confirmar los cambios de la IA?",
+        "a_html": "El acceso es de solo lectura por defecto. Si permites la escritura, debes confirmar después de revisar la vista previa."
+      },
+      {
+        "q": "¿Necesito un servidor propio?",
+        "a_html": "El servicio local está integrado en el Mac. En iPhone y iPad puedes abrir una sesión en la red local mientras la app está en primer plano."
+      },
       {
         "q": "¿WorthTrail exige conectar una cuenta bancaria o de bróker?",
         "a_plain": "No. WorthTrail nunca pide credenciales bancarias ni integra Plaid u otros agregadores. Registras tus posiciones directamente y las cotizaciones públicas y tipos de cambio se actualizan solos.",

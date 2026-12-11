@@ -41,30 +41,32 @@ This repository hosts the static website and public support documentation for **
 - **Home entry (`/`)**: follows the browser's preferred languages and falls back to English (`en`). A language chosen in the site menu takes precedence on later visits. Language-specific URLs open directly.
 - **Chinese**: Simplified Chinese (`/zh/`, `zh-Hans`) & Traditional Chinese (`/zh-hant/`, `zh-Hant`)
 - **European & Russian markets**: German (`/de/`), French (`/fr/`), Spanish (`/es/`), Italian (`/it/`), European Portuguese (`/pt-pt/`), Dutch (`/nl/`), Swedish (`/sv/`), Danish (`/da/`), Norwegian (`/no/`), Finnish (`/fi/`), Russian (`/ru/`)
+- **Localized overviews**: Japanese (`/ja/`), Korean (`/ko/`), Arabic (`/ar/`)
 
 ### Pages per language
 
 - `/` (or `/<lang>/`) — Overview (`SoftwareApplication` with `featureList` & `Organization` JSON-LD)
 - `/faq/` — FAQ & Product Facts (`FAQPage` JSON-LD)
-- `/vs/` — Objective comparison vs Monarch Money, Copilot Money, Kubera, Portfolio Performance, Parqet, getquin, Finary, Sharesight, Snowball Analytics, and spreadsheets
+- `/vs/` — Investment tracker comparisons. The Simplified Chinese edition compares 有知有行、雪球、随手记、钱迹、Excel and fund holding views from 支付宝 and 天天基金.
 - `/mcp/` — Local MCP server guide for iPhone, iPad & Mac (`TechArticle` JSON-LD)
 - `/support/` — Support hub, topic mailto cards, encrypted diagnostics (`.wtdiag`), and troubleshooting
 - `/privacy/` — Privacy Policy with data-flow overview and structured legal sections
 
-Each language also includes the MCP tool directory and seven tool families, seven investment and MCP guides, and the release history.
+The 14 full editions also include the MCP tool directory, seven tool families, seven investment and MCP guides, and the release history. English and Simplified Chinese include additional feature guides. A route lists hreflang alternatives for its published translations.
 
 ### Editing & Building
 
-Do not hand-edit generated HTML files under `docs/`. Instead:
+Edit the content and templates to change the generated files under `docs/`.
 
 1. Edit `content/<lang>.json` (or `scripts/build_site.py` / `docs/assets/style.css`).
-2. Run:
+2. When editing page content, record the editorial update date and rebuild. Use the date of the substantive change.
 
 ```sh
-python3 scripts/build_site.py
+python3 scripts/build_site.py --refresh-dates YYYY-MM-DD
+python3 scripts/check_site.py --inventory maintenance/page-inventory.json
 ```
 
-The build reads the 14 locale files, comparison pages, localized guides and tool references (`content/articles/<lang>.json` and `content/reference/<lang>.json`) and a checked-in release catalog. It generates static pages, the language-aware sitemap, robots file, Markdown indexes and public input schemas without requiring an app checkout or third-party Python dependencies.
+The build writes HTML, per-page Markdown, a sitemap, per-language `llms.txt` and `llms-full.txt`, and public MCP input schemas. It uses the checked-in `content/page-editions.json` to date pages. Refreshing keeps existing dates for pages whose main content, title and description are unchanged. Include the edition manifest with source changes and generated files. For a reproducible rebuild, run `python3 scripts/build_site.py`.
 
 The read-only pull request check rebuilds and compares the published files and page inventory. To run the checks locally:
 
@@ -103,3 +105,5 @@ python3 scripts/submit_indexnow.py
 - Build command: *(empty — static files in `docs/` are committed directly)*
 - Output directory: `docs` (`wrangler.jsonc`)
 - Custom domain: `worthtrail.app`
+- The zone redirects HTTP to HTTPS and `www.worthtrail.app` to the apex, preserving paths and query strings.
+- The custom rule **Allow Python urllib on public crawler files** skips Browser Integrity Check for `Python-urllib/` GET/HEAD requests to the robots file, sitemap, public tool schema, and localized LLM indexes on the apex.

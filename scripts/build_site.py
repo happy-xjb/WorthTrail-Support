@@ -6,12 +6,14 @@ pages, robots.txt, and sitemap.xml into docs/.
 
 from __future__ import annotations
 
+import argparse
 import html
 import json
 import pathlib
 import sys
 import urllib.parse
 
+from editions import PageEditions, add_dates
 from public_docs import (
     breadcrumb_html,
     load_articles,
@@ -19,6 +21,7 @@ from public_docs import (
     related_section,
     render_body,
     render_llms,
+    render_markdown,
     sections_html,
 )
 
@@ -32,6 +35,9 @@ SUPPORT_EMAIL = "support@worthtrail.app"
 RELEASE = json.loads((CONTENT_DIR / "release.json").read_text())
 PRODUCT_ID = SITE_ORIGIN + "/#application"
 PUBLISHER_ID = SITE_ORIGIN + "/#publisher"
+PRODUCT_HUNT_URL = "https://www.producthunt.com/products/worthtrail"
+SUPPORT_REPO_URL = "https://github.com/happy-xjb/WorthTrail-Support"
+SHARE_IMAGE = SITE_ORIGIN + "/assets/share.png"
 
 LANGUAGES = [
     {"id": "en", "prefix": "", "hreflang": "en", "html_lang": "en", "name": "English", "short": "EN", "screen": "en"},
@@ -48,9 +54,19 @@ LANGUAGES = [
     {"id": "no", "prefix": "/no", "hreflang": "no", "html_lang": "no", "name": "Norsk", "short": "NO", "screen": "no"},
     {"id": "fi", "prefix": "/fi", "hreflang": "fi", "html_lang": "fi", "name": "Suomi", "short": "FI", "screen": "fi"},
     {"id": "ru", "prefix": "/ru", "hreflang": "ru", "html_lang": "ru", "name": "Русский", "short": "RU", "screen": "ru"},
+    {"id": "ja", "prefix": "/ja", "hreflang": "ja", "html_lang": "ja", "name": "日本語", "short": "JA", "store": "jp", "landing": True},
+    {"id": "ko", "prefix": "/ko", "hreflang": "ko", "html_lang": "ko", "name": "한국어", "short": "KO", "store": "kr", "landing": True},
+    {"id": "ar", "prefix": "/ar", "hreflang": "ar", "html_lang": "ar", "name": "العربية", "short": "AR", "dir": "rtl", "landing": True},
 ]
 
 PAGES = ["home", "faq", "vs", "mcp", "support", "privacy"]
+UPDATED_LABELS = {
+    "en": "Updated", "zh-Hans": "最后更新", "zh-Hant": "最後更新",
+    "de": "Aktualisiert am", "fr": "Mis à jour le", "es": "Actualizado el",
+    "it": "Aggiornato il", "pt-PT": "Atualizado em", "nl": "Bijgewerkt op",
+    "sv": "Uppdaterad", "da": "Opdateret", "no": "Oppdatert", "fi": "Päivitetty",
+    "ru": "Обновлено", "ja": "更新日", "ko": "업데이트", "ar": "آخر تحديث",
+}
 
 
 def e(text: str) -> str:
@@ -65,9 +81,8 @@ def page_path(lang_cfg: dict, page: str) -> str:
 
 
 def store_url(cfg: dict) -> str:
-    if cfg["id"] == "zh-Hans":
-        return "https://apps.apple.com/cn/app/id6777620163"
-    return APP_STORE_URL
+    storefront = cfg.get("store", "cn" if cfg["id"] == "zh-Hans" else "")
+    return APP_STORE_URL.replace(".com/", f".com/{storefront}/") if storefront else APP_STORE_URL
 
 
 def page_url(lang_cfg: dict, page: str) -> str:
@@ -80,12 +95,13 @@ def output_file(lang_cfg: dict, page: str) -> pathlib.Path:
 
 
 def translations(page: str) -> list[dict]:
-    return LANGUAGES[:1] if page.startswith("vs/") else LANGUAGES
+    return [cfg for cfg in LANGUAGES if page in cfg["pages"]]
 
 
 def alternates(page: str) -> dict[str, str]:
     result = {c["hreflang"]: page_url(c, page) for c in translations(page)}
-    result["x-default"] = page_url(LANGUAGES[0], page)
+    if "en" in result:
+        result["x-default"] = result["en"]
     return result
 
 
@@ -100,6 +116,15 @@ def render_header(lang_cfg: dict, data: dict, current_page: str) -> str:
     def nav_link(page: str, label: str) -> str:
         cur = ' aria-current="page"' if current_page == page else ""
         return f'<a href="{page_path(lang_cfg, page)}"{cur}>{e(label)}</a>'
+
+    nav_items = [
+        ("home", "overview", "overview"), ("faq", "faq", "faq_long"),
+        ("vs", "compare", "compare_long"), ("mcp", "mcp", "mcp_long"),
+        ("support", "support", "support"), ("privacy", "privacy", "privacy_long"),
+    ]
+    available = [(page, short, long) for page, short, long in nav_items if page in lang_cfg["pages"]]
+    desktop_nav = "\n        ".join(nav_link(page, nav[short]) for page, short, _ in available)
+    mobile_nav = "\n          ".join(nav_link(page, nav[long]) for page, _, long in available)
 
     desktop_langs = []
     mobile_langs = []
@@ -123,12 +148,7 @@ def render_header(lang_cfg: dict, data: dict, current_page: str) -> str:
         <span>WorthTrail</span>
       </a>
       <nav class="nav-links" aria-label="{e(nav['aria_label'])}">
-        {nav_link('home', nav['overview'])}
-        {nav_link('faq', nav['faq'])}
-        {nav_link('vs', nav['compare'])}
-        {nav_link('mcp', nav['mcp'])}
-        {nav_link('support', nav['support'])}
-        {nav_link('privacy', nav['privacy'])}
+        {desktop_nav}
         <details class="lang-menu">
           <summary aria-label="{e(nav['language_label'])}">{e(lang_cfg['short'])} &#9662;</summary>
           <div class="lang-menu-panel">
@@ -140,12 +160,7 @@ def render_header(lang_cfg: dict, data: dict, current_page: str) -> str:
       <details class="mobile-nav">
         <summary>{e(nav['menu'])}</summary>
         <div class="mobile-menu-panel">
-          {nav_link('home', nav['overview'])}
-          {nav_link('faq', nav['faq_long'])}
-          {nav_link('vs', nav['compare_long'])}
-          {nav_link('mcp', nav['mcp_long'])}
-          {nav_link('support', nav['support'])}
-          {nav_link('privacy', nav['privacy_long'])}
+          {mobile_nav}
           <details class="mobile-lang">
             <summary>{e(nav['language_label'])} · {e(lang_cfg['name'])}</summary>
             <div class="mobile-lang-grid">
@@ -172,12 +187,13 @@ def render_footer(lang_cfg: dict, data: dict, current_page: str) -> str:
         ("privacy", "privacy_long"),
         ("support", "support"),
     ]:
-        if page != current_page:
+        if page in lang_cfg["pages"] and page != current_page:
             links.append(f'<a href="{page_path(lang_cfg, page)}">{e(nav[key])}</a>')
-    labels = data["reference"]["labels"]
-    for route, label in (("mcp/tools", labels["directory"]), ("changelog", labels["release"])):
-        if route != current_page:
-            links.append(f'<a href="{page_path(lang_cfg, route)}">{e(label)}</a>')
+    labels = data.get("reference", {}).get("labels", {})
+    for route, key in (("mcp/tools", "directory"), ("changelog", "release")):
+        if route in lang_cfg["pages"] and route != current_page:
+            links.append(f'<a href="{page_path(lang_cfg, route)}">{e(labels[key])}</a>')
+    links.append(f'<a href="{lang_cfg["prefix"]}/llms.txt">llms.txt</a>')
     links.append(f'<a href="mailto:{SUPPORT_EMAIL}">{SUPPORT_EMAIL}</a>')
 
     return f"""  <footer class="site-footer">
@@ -197,11 +213,10 @@ def render_head(
     description: str,
     og_title: str | None = None,
     og_description: str | None = None,
-    og_image: str | None = None,
     json_ld: dict | None = None,
 ) -> str:
     canonical = page_url(lang_cfg, page)
-    image = og_image or f"{SITE_ORIGIN}/assets/screens/{lang_cfg['screen']}-overview.webp"
+    image = SHARE_IMAGE
     og_block = f"""
   <meta property="og:type" content="{'article' if page == 'mcp' or '/' in page or page == 'changelog' else 'website'}">
   <meta property="og:site_name" content="WorthTrail">
@@ -209,6 +224,10 @@ def render_head(
   <meta property="og:description" content="{e(og_description or description)}">
   <meta property="og:url" content="{canonical}">
   <meta property="og:image" content="{e(image)}">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WorthTrail">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{e(og_title or title)}">
   <meta name="twitter:description" content="{e(og_description or description)}">
@@ -239,8 +258,9 @@ def render_head(
     ld_block = '\n  <script type="application/ld+json">' + ld_json.replace("<", "\\u003c") + "</script>"
     language_script_attrs = "" if canonical == SITE_ORIGIN + "/" else " defer"
 
+    direction = f' dir="{lang_cfg["dir"]}"' if "dir" in lang_cfg else ""
     return f"""<!DOCTYPE html>
-<html lang="{lang_cfg['html_lang']}">
+<html lang="{lang_cfg['html_lang']}"{direction}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -248,6 +268,7 @@ def render_head(
   <meta name="description" content="{e(description)}">
   <link rel="canonical" href="{canonical}">
 {render_hreflangs(page)}
+  <link rel="alternate" type="text/markdown" href="{canonical}index.md">
   <script src="/assets/site-language.js"{language_script_attrs}></script>
   <link rel="icon" type="image/png" href="/assets/icon-192.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">{og_block}
@@ -286,7 +307,7 @@ def render_home(lang_cfg: dict, data: dict) -> str:
                     "@type": "CreativeWork",
                     "url": page_url(lang_cfg, "support"),
                 },
-                "sameAs": [APP_STORE_URL],
+                "sameAs": [APP_STORE_URL, PRODUCT_HUNT_URL],
                 "image": overview_img,
                 "screenshot": [
                     f"{SITE_ORIGIN}/assets/screens/{sc}-overview.webp",
@@ -307,6 +328,12 @@ def render_home(lang_cfg: dict, data: dict) -> str:
                 "url": f"{SITE_ORIGIN}/",
                 "logo": f"{SITE_ORIGIN}/assets/icon-192.png",
                 "email": SUPPORT_EMAIL,
+                "subjectOf": {"@type": "CreativeWork", "url": SUPPORT_REPO_URL},
+                "founder": {
+                    "@type": "Person", "@id": SITE_ORIGIN + "/#developer",
+                    "name": "jianbo xu", "alternateName": "健波 徐",
+                    "sameAs": ["https://apps.apple.com/developer/id1895683359"],
+                },
             },
         ],
     }
@@ -360,7 +387,6 @@ def render_home(lang_cfg: dict, data: dict) -> str:
         h["meta_description"],
         og_title=h["og_title"],
         og_description=h["og_description"],
-        og_image=overview_img,
         json_ld=json_ld,
     )
     return f"""{head}
@@ -836,7 +862,7 @@ def render_support(lang_cfg: dict, data: dict) -> str:
 def render_privacy(lang_cfg: dict, data: dict) -> str:
     p = data["privacy"]
     lang_pills = []
-    for cfg in LANGUAGES:
+    for cfg in translations("privacy"):
         is_cur = ' aria-current="true"' if cfg["id"] == lang_cfg["id"] else ""
         lang_pills.append(
             f'        <a href="{page_path(cfg, "privacy")}"{is_cur}>{e(cfg["name"])}</a>'
@@ -1097,12 +1123,14 @@ def render_robots() -> str:
     return "\n\n".join(blocks) + f"\n\nSitemap: {SITE_ORIGIN}/sitemap.xml\n"
 
 
-def render_sitemap(routes: list[tuple[dict, str]]) -> str:
+def render_sitemap(routes: list[tuple[dict, str]], editions: PageEditions) -> str:
     rows = []
     for cfg, page in routes:
         links = [f'    <xhtml:link rel="alternate" hreflang="{lang}" href="{url}"/>'
                  for lang, url in alternates(page).items()]
-        rows.extend(["  <url>", f"    <loc>{page_url(cfg, page)}</loc>", *links, "  </url>"])
+        modified = editions.current[page_path(cfg, page)]["modified"]
+        rows.extend(["  <url>", f"    <loc>{page_url(cfg, page)}</loc>",
+                     f"    <lastmod>{modified}</lastmod>", *links, "  </url>"])
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
             'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(rows) + "\n</urlset>\n")
@@ -1111,6 +1139,8 @@ def render_sitemap(routes: list[tuple[dict, str]]) -> str:
 def render_article(cfg: dict, data: dict, page: str, article: dict) -> str:
     labels = data["reference"]["labels"]
     crumbs = [{"name": data["nav"]["overview"], "path": page_path(cfg, "home")}]
+    if page.startswith("vs/"):
+        crumbs.append({"name": data["nav"]["compare_long"], "path": page_path(cfg, "vs")})
     if page.startswith("mcp/"):
         crumbs.append({"name": data["nav"]["mcp"], "path": page_path(cfg, "mcp")})
         if page.startswith("mcp/tools/"):
@@ -1121,13 +1151,21 @@ def render_article(cfg: dict, data: dict, page: str, article: dict) -> str:
              {"@type": "BreadcrumbList", "itemListElement": [
                  {"@type": "ListItem", "position": i, "name": c["name"], "item": SITE_ORIGIN + c["path"]}
                  for i, c in enumerate(crumbs, 1)]}]
+    if article.get("faq"):
+        graph.append({"@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": question, "acceptedAnswer": {"@type": "Answer", "text": answer}}
+            for question, answer in article["faq"]
+        ]})
+    crumbs_html = breadcrumb_html(crumbs) if page != "home" else ""
+    if page == "home":
+        graph = [node for node in graph if node["@type"] != "BreadcrumbList"]
     head = render_head(cfg, page, article["title"], article["description"], json_ld={"@graph": graph})
     body = render_body(article, labels["faq"])
     related = related_section(article.get("related", []), labels["related"])
     return f"""{head}
 <body>
 {render_header(cfg, data, page)}
-{breadcrumb_html(crumbs)}
+{crumbs_html}
 <main>
   <header class="hero"><div class="hero-compact">
     <h1>{e(article["h1"])}</h1>
@@ -1152,7 +1190,8 @@ RENDERERS = {
 }
 
 
-def build() -> int:
+def build(refresh_on=None) -> int:
+    editions = PageEditions(ROOT, refresh_on)
     loaded = {}
     lang_map = {cfg["id"]: cfg for cfg in LANGUAGES}
     for cfg in LANGUAGES:
@@ -1161,39 +1200,63 @@ def build() -> int:
             print(f"ERROR: missing content file {path}", file=sys.stderr)
             return 1
         data = json.loads(path.read_text(encoding="utf-8"))
-        data["reference"] = json.loads((CONTENT_DIR / "reference" / path.name).read_text(encoding="utf-8"))
+        if not cfg.get("landing"):
+            data["reference"] = json.loads((CONTENT_DIR / "reference" / path.name).read_text(encoding="utf-8"))
         loaded[cfg["id"]] = data
 
     catalog = json.loads((CONTENT_DIR / "mcp-tools.json").read_text())
-    articles = load_articles(CONTENT_DIR, catalog, RELEASE, LANGUAGES, loaded)
+    notes = json.loads((CONTENT_DIR / "tool-notes.json").read_text())
+    full_languages = [cfg for cfg in LANGUAGES if not cfg.get("landing")]
+    articles = load_articles(CONTENT_DIR, catalog, notes, RELEASE, full_languages, loaded)
+    longtail = json.loads(LONGTAIL_FILE.read_text())
+    for cfg in LANGUAGES:
+        lang = cfg["id"]
+        cfg["pages"] = {"home"} if cfg.get("landing") else set(PAGES) | set(articles[lang])
+    for item in longtail:
+        lang_map[item["lang"]]["pages"].add(item["slug"])
+
     routes = []
+    documents = []
+
+    def collect(cfg, page, source):
+        out = output_file(cfg, page)
+        edition = editions.page(page_path(cfg, page), out, source)
+        label = UPDATED_LABELS[cfg["id"]]
+        documents.append((out, add_dates(source, edition, label), page_url(cfg, page)))
+        routes.append((cfg, page))
+
     for cfg in LANGUAGES:
         data = loaded[cfg["id"]]
-        for page in PAGES:
-            out = output_file(cfg, page)
-            out.parent.mkdir(parents=True, exist_ok=True)
-            out.write_text(RENDERERS[page](cfg, data), encoding="utf-8")
-            routes.append((cfg, page))
-    for item in json.loads(LONGTAIL_FILE.read_text()):
+        if cfg.get("landing"):
+            collect(cfg, "home", render_article(cfg, data, "home", data["home"]))
+        else:
+            for page in PAGES:
+                collect(cfg, page, RENDERERS[page](cfg, data))
+    for item in longtail:
         cfg = lang_map[item["lang"]]
         page = item["slug"]
-        out = output_file(cfg, page)
-        out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(render_longtail(item, cfg, loaded[cfg["id"]]), encoding="utf-8")
-        routes.append((cfg, page))
+        collect(cfg, page, render_longtail(item, cfg, loaded[cfg["id"]]))
     for lang, pages in articles.items():
         cfg = lang_map[lang]
         for page, article in pages.items():
-            out = output_file(cfg, page)
-            out.parent.mkdir(parents=True, exist_ok=True)
-            out.write_text(render_article(cfg, loaded[lang], page, article), encoding="utf-8")
-            routes.append((cfg, page))
+            collect(cfg, page, render_article(cfg, loaded[lang], page, article))
+    editions.save()
+    for out, source, canonical in documents:
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(source, encoding="utf-8")
+        out.with_suffix(".md").write_text(render_markdown(source, canonical), encoding="utf-8")
     (DOCS_DIR / "robots.txt").write_text(render_robots(), encoding="utf-8")
-    (DOCS_DIR / "sitemap.xml").write_text(render_sitemap(routes), encoding="utf-8")
-    render_llms(DOCS_DIR, SITE_ORIGIN, APP_STORE_URL, loaded, articles, catalog, LANGUAGES)
-    print(f"Generated {len(routes)} static pages, sitemap, robots and both Markdown indexes.")
+    (DOCS_DIR / "sitemap.xml").write_text(render_sitemap(routes, editions), encoding="utf-8")
+    render_llms(DOCS_DIR, SITE_ORIGIN, loaded, articles, catalog, notes, longtail, LANGUAGES, store_url)
+    print(f"Generated {len(routes)} HTML/Markdown page pairs, sitemap, robots and localized LLM indexes.")
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(build())
+    from datetime import date
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--refresh-dates", type=date.fromisoformat,
+                        help="Record the supplied date for added or substantially changed pages (YYYY-MM-DD)")
+    args = parser.parse_args()
+    raise SystemExit(build(args.refresh_dates.isoformat() if args.refresh_dates else None))

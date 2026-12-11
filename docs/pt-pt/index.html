@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>WorthTrail — Controlo privado de património líquido e carteira para iOS e Mac (sem login bancário)</title>
-  <meta name="description" content="O WorthTrail é um gestor privado de património líquido para iPhone, iPad e Mac: sem ligar bancos, servidor MCP local integrado para assistentes IA, ações, ETFs, depósitos a prazo e compra única.">
+  <title>Património líquido e investimentos | WorthTrail</title>
+  <meta name="description" content="Reúna posições, disponibilidades, depósitos a prazo e passivos no seu dispositivo. Acompanhe mais e menos-valias, dividendos e o objetivo FIRE em várias moedas.">
   <link rel="canonical" href="https://worthtrail.app/pt-pt/">
   <link rel="alternate" hreflang="en" href="https://worthtrail.app/">
   <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/">
@@ -20,20 +20,28 @@
   <link rel="alternate" hreflang="no" href="https://worthtrail.app/no/">
   <link rel="alternate" hreflang="fi" href="https://worthtrail.app/fi/">
   <link rel="alternate" hreflang="ru" href="https://worthtrail.app/ru/">
+  <link rel="alternate" hreflang="ja" href="https://worthtrail.app/ja/">
+  <link rel="alternate" hreflang="ko" href="https://worthtrail.app/ko/">
+  <link rel="alternate" hreflang="ar" href="https://worthtrail.app/ar/">
   <link rel="alternate" hreflang="x-default" href="https://worthtrail.app/">
+  <link rel="alternate" type="text/markdown" href="https://worthtrail.app/pt-pt/index.md">
   <script src="/assets/site-language.js" defer></script>
   <link rel="icon" type="image/png" href="/assets/icon-192.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WorthTrail">
-  <meta property="og:title" content="WorthTrail — Controlo privado de património líquido e carteira (sem login bancário)">
-  <meta property="og:description" content="Um registo sereno e privado para ações, ETFs, fundos, cripto, depósitos a prazo, imóveis e passivos no iPhone, iPad e Mac. Sem acesso bancário, sincronização privada iCloud, compra vitalícia e servidor MCP Mac.">
+  <meta property="og:title" content="Património líquido e investimentos | WorthTrail">
+  <meta property="og:description" content="Reúna posições, disponibilidades, depósitos a prazo e passivos no seu dispositivo. Acompanhe mais e menos-valias, dividendos e o objetivo FIRE em várias moedas.">
   <meta property="og:url" content="https://worthtrail.app/pt-pt/">
-  <meta property="og:image" content="https://worthtrail.app/assets/screens/pt-pt-overview.webp">
+  <meta property="og:image" content="https://worthtrail.app/assets/share.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WorthTrail">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="WorthTrail — Controlo privado de património líquido e carteira (sem login bancário)">
-  <meta name="twitter:description" content="Um registo sereno e privado para ações, ETFs, fundos, cripto, depósitos a prazo, imóveis e passivos no iPhone, iPad e Mac. Sem acesso bancário, sincronização privada iCloud, compra vitalícia e servidor MCP Mac.">
-  <meta name="twitter:image" content="https://worthtrail.app/assets/screens/pt-pt-overview.webp">
+  <meta name="twitter:title" content="Património líquido e investimentos | WorthTrail">
+  <meta name="twitter:description" content="Reúna posições, disponibilidades, depósitos a prazo e passivos no seu dispositivo. Acompanhe mais e menos-valias, dividendos e o objetivo FIRE em várias moedas.">
+  <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
   <link rel="stylesheet" href="/assets/style.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -57,7 +65,8 @@
         "url": "https://worthtrail.app/pt-pt/support/"
       },
       "sameAs": [
-        "https://apps.apple.com/app/id6777620163"
+        "https://apps.apple.com/app/id6777620163",
+        "https://www.producthunt.com/products/worthtrail"
       ],
       "image": "https://worthtrail.app/assets/screens/pt-pt-overview.webp",
       "screenshot": [
@@ -67,7 +76,7 @@
         "https://worthtrail.app/assets/screens/pt-pt-composition.webp",
         "https://worthtrail.app/assets/screens/pt-pt-ai.webp"
       ],
-      "description": "O WorthTrail é um gestor privado de património líquido para iPhone, iPad e Mac: sem ligar bancos, servidor MCP local integrado para assistentes IA, ações, ETFs, depósitos a prazo e compra única.",
+      "description": "Reúna posições, disponibilidades, depósitos a prazo e passivos no seu dispositivo. Acompanhe mais e menos-valias, dividendos e o objetivo FIRE em várias moedas.",
       "featureList": [
         "Local-first e iCloud privado: Guardado no seu dispositivo com Apple SwiftData e sincronizado apenas através da sua base de dados privada CloudKit. Sem servidor do programador, sem login bancário, sem anúncios nem SDKs de analítica.",
         "Mercados globais e depósitos a prazo: Acompanhe ações (EUA, Europa, HK, CN, TW e globais), ETFs, fundos, cripto, opções, depósitos a prazo, numerário, imóveis e empréstimos com fontes configuráveis.",
@@ -99,21 +108,36 @@
       "name": "WorthTrail",
       "url": "https://worthtrail.app/",
       "logo": "https://worthtrail.app/assets/icon-192.png",
-      "email": "support@worthtrail.app"
+      "email": "support@worthtrail.app",
+      "subjectOf": {
+        "@type": "CreativeWork",
+        "url": "https://github.com/happy-xjb/WorthTrail-Support"
+      },
+      "founder": {
+        "@type": "Person",
+        "@id": "https://worthtrail.app/#developer",
+        "name": "jianbo xu",
+        "alternateName": "健波 徐",
+        "sameAs": [
+          "https://apps.apple.com/developer/id1895683359"
+        ]
+      }
     },
     {
       "@type": "WebPage",
       "@id": "https://worthtrail.app/pt-pt/#page",
       "url": "https://worthtrail.app/pt-pt/",
-      "name": "WorthTrail — Controlo privado de património líquido e carteira para iOS e Mac (sem login bancário)",
-      "description": "O WorthTrail é um gestor privado de património líquido para iPhone, iPad e Mac: sem ligar bancos, servidor MCP local integrado para assistentes IA, ações, ETFs, depósitos a prazo e compra única.",
+      "name": "Património líquido e investimentos | WorthTrail",
+      "description": "Reúna posições, disponibilidades, depósitos a prazo e passivos no seu dispositivo. Acompanhe mais e menos-valias, dividendos e o objetivo FIRE em várias moedas.",
       "inLanguage": "pt-PT",
       "isPartOf": {
         "@id": "https://worthtrail.app/#website"
       },
       "about": {
         "@id": "https://worthtrail.app/#application"
-      }
+      },
+      "datePublished": "2026-11-27",
+      "dateModified": "2026-12-12"
     }
   ]
 }</script>
@@ -149,6 +173,9 @@
             <a href="/no/" data-site-language="no"><span>Norsk</span><span class="lang-code">NO</span></a>
             <a href="/fi/" data-site-language="fi"><span>Suomi</span><span class="lang-code">FI</span></a>
             <a href="/ru/" data-site-language="ru"><span>Русский</span><span class="lang-code">RU</span></a>
+            <a href="/ja/" data-site-language="ja"><span>日本語</span><span class="lang-code">JA</span></a>
+            <a href="/ko/" data-site-language="ko"><span>한국어</span><span class="lang-code">KO</span></a>
+            <a href="/ar/" data-site-language="ar"><span>العربية</span><span class="lang-code">AR</span></a>
           </div>
         </details>
         <a class="nav-cta" href="https://apps.apple.com/app/id6777620163" rel="noopener">App Store</a>
@@ -179,6 +206,9 @@
               <a href="/no/" data-site-language="no">Norsk</a>
               <a href="/fi/" data-site-language="fi">Suomi</a>
               <a href="/ru/" data-site-language="ru">Русский</a>
+              <a href="/ja/" data-site-language="ja">日本語</a>
+              <a href="/ko/" data-site-language="ko">한국어</a>
+              <a href="/ar/" data-site-language="ar">العربية</a>
             </div>
           </details>
           <a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163" rel="noopener">Descarregar na App Store</a>
@@ -191,9 +221,9 @@
   <header class="hero">
     <div class="hero-grid">
       <div>
-        <p class="eyebrow">Registo patrimonial privado · iPhone · iPad · Mac</p>
-        <h1>Um registo discreto e privado para todo o seu património líquido.</h1>
-        <p class="lead">O <strong>WorthTrail</strong> é um gestor local-first de património líquido e carteira para dispositivos Apple. Acompanhe ações globais, ETFs, fundos, cripto, opções, depósitos a prazo, imóveis e passivos em várias moedas — guardados apenas no seu dispositivo e no seu iCloud privado, <strong>sem qualquer login bancário</strong>, e com um servidor MCP local integrado para consultar a sua carteira em privado com o Claude ou outros assistentes de IA.</p>
+        <p class="eyebrow">Património líquido e investimentos</p>
+        <h1>Acompanhe o património líquido sem ligar o banco</h1>
+        <p class="lead">Reúna posições, disponibilidades, depósitos a prazo e passivos no seu dispositivo. Acompanhe mais e menos-valias, dividendos e o objetivo FIRE em várias moedas.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163" rel="noopener">Descarregar na App Store</a>
           <a class="btn btn-secondary" href="/pt-pt/vs/">Comparar alternativas</a>
@@ -366,12 +396,13 @@
           <li><a href="/pt-pt/vs/">WorthTrail vs Monarch Money, Copilot Money, Kubera e folhas de cálculo</a> — comparação honesta lado a lado.</li>
           <li><a href="/pt-pt/mcp/">Guia do servidor MCP local</a> — ligue o Claude Code ou Codex no Mac ou por rede local no iPhone/iPad.</li>
           <li><a href="/pt-pt/support/">Suporte e resolução de problemas</a> — contacto rápido, diagnóstico encriptado e guias práticos.</li>
-          <li><a href="/llms.txt">llms.txt</a> — resumo estruturado para ferramentas de IA e motores de busca.</li>
+          <li><a href="/pt-pt/llms.txt">llms.txt</a> — resumo estruturado para ferramentas de IA e motores de busca.</li>
         </ul>
       </div>
     </section>
   </div>
-  </main>
+  <p class="page-updated container-narrow">Atualizado em <time datetime="2026-12-12">2026-12-12</time></p>
+</main>
 
   <footer class="site-footer">
     <div class="container">
@@ -384,6 +415,7 @@
         <a href="/pt-pt/support/">Suporte</a>
         <a href="/pt-pt/mcp/tools/">Referência das ferramentas MCP</a>
         <a href="/pt-pt/changelog/">Histórico de versões</a>
+        <a href="/pt-pt/llms.txt">llms.txt</a>
         <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
       </div>
       <p class="disclaimer">O WorthTrail destina-se apenas ao registo e análise pessoal do património e não presta aconselhamento financeiro. Os dados de mercado podem estar atrasados, incompletos ou imprecisos. Consulte sempre as suas contas e extratos oficiais.</p>

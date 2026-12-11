@@ -21,6 +21,7 @@
   <link rel="alternate" hreflang="fi" href="https://worthtrail.app/fi/guides/claude-mcp-net-worth-tracker/">
   <link rel="alternate" hreflang="ru" href="https://worthtrail.app/ru/guides/claude-mcp-net-worth-tracker/">
   <link rel="alternate" hreflang="x-default" href="https://worthtrail.app/guides/claude-mcp-net-worth-tracker/">
+  <link rel="alternate" type="text/markdown" href="https://worthtrail.app/guides/claude-mcp-net-worth-tracker/index.md">
   <script src="/assets/site-language.js" defer></script>
   <link rel="icon" type="image/png" href="/assets/icon-192.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -29,11 +30,15 @@
   <meta property="og:title" content="Track investments with Claude Code and local MCP | WorthTrail">
   <meta property="og:description" content="Connect Claude Code to WorthTrail on Mac or to a foreground iPhone or iPad. Check net worth first, then preview a stock or fund entry.">
   <meta property="og:url" content="https://worthtrail.app/guides/claude-mcp-net-worth-tracker/">
-  <meta property="og:image" content="https://worthtrail.app/assets/screens/en-overview.webp">
+  <meta property="og:image" content="https://worthtrail.app/assets/share.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WorthTrail">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Track investments with Claude Code and local MCP | WorthTrail">
   <meta name="twitter:description" content="Connect Claude Code to WorthTrail on Mac or to a foreground iPhone or iPad. Check net worth first, then preview a stock or fund entry.">
-  <meta name="twitter:image" content="https://worthtrail.app/assets/screens/en-overview.webp">
+  <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
   <link rel="stylesheet" href="/assets/style.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -52,7 +57,9 @@
       },
       "about": {
         "@id": "https://worthtrail.app/#application"
-      }
+      },
+      "datePublished": "2026-12-02",
+      "dateModified": "2026-12-11"
     },
     {
       "@type": "BreadcrumbList",
@@ -73,7 +80,17 @@
       "@id": "https://worthtrail.app/guides/claude-mcp-net-worth-tracker/#breadcrumbs"
     },
     {
-      "@type": "WebPage",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "My phone shows an address but Claude cannot connect. What should I check?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use the displayed LAN address and port, keep the screen open and use the current token. On a computer, 127.0.0.1 points to the computer itself."
+          }
+        }
+      ],
       "@id": "https://worthtrail.app/guides/claude-mcp-net-worth-tracker/#page",
       "url": "https://worthtrail.app/guides/claude-mcp-net-worth-tracker/",
       "name": "Track investments with Claude Code and local MCP | WorthTrail",
@@ -87,7 +104,9 @@
       },
       "breadcrumb": {
         "@id": "https://worthtrail.app/guides/claude-mcp-net-worth-tracker/#breadcrumbs"
-      }
+      },
+      "datePublished": "2026-12-02",
+      "dateModified": "2026-12-11"
     }
   ]
 }</script>
@@ -171,6 +190,7 @@
 <section><h2>Claude Desktop and remote connectors</h2><p>The terminal command configures Claude Code. Anthropic’s remote custom connectors connect from its cloud, including when added in Desktop chat. A device-local HTTP endpoint requires a client runtime with a local route. Check which Claude surface is running the server connection before using a setup recipe. <a href="https://code.claude.com/docs/en/mcp">Claude Code MCP documentation</a> · <a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp">Anthropic connector requirements</a>.</p></section><section><h2>Frequently asked questions</h2><h3>My phone shows an address but Claude cannot connect. What should I check?</h3><p>Use the displayed LAN address and port, keep the screen open and use the current token. On a computer, 127.0.0.1 points to the computer itself.</p></section><p class="availability">Native transaction batches arrived on Mac in 1.4.64. iPhone and iPad LAN sessions arrived in 1.4.65. Rules checked against 1.4.69.</p><section><h2>Related guides</h2><ul><li><a href="/mcp/">Read your portfolio and record investment transactions with MCP</a></li><li><a href="/guides/bulk-investment-transactions/">Enter a statement of historical trades in one reviewed batch</a></li><li><a href="/guides/codex-investment-tracking/">Record stock and fund transactions with Codex</a></li><li><a href="/mcp/tools/transactions/">Investment transactions and cash</a></li></ul></section>
     <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163">Download on the App Store</a></p>
   </div>
+<p class="page-updated container-narrow">Updated <time datetime="2026-12-11">2026-12-11</time></p>
 </main>
   <footer class="site-footer">
     <div class="container">
@@ -185,6 +205,7 @@
         <a href="/support/">Support</a>
         <a href="/mcp/tools/">MCP tool reference</a>
         <a href="/changelog/">Release history</a>
+        <a href="/llms.txt">llms.txt</a>
         <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
       </div>
       <p class="disclaimer">WorthTrail is for personal asset recording and analysis only and does not provide investment advice. Market data may be delayed, incomplete, or inaccurate. Please refer to your actual accounts and official statements.</p>

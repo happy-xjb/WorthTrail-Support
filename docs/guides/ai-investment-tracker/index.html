@@ -21,6 +21,7 @@
   <link rel="alternate" hreflang="fi" href="https://worthtrail.app/fi/guides/ai-investment-tracker/">
   <link rel="alternate" hreflang="ru" href="https://worthtrail.app/ru/guides/ai-investment-tracker/">
   <link rel="alternate" hreflang="x-default" href="https://worthtrail.app/guides/ai-investment-tracker/">
+  <link rel="alternate" type="text/markdown" href="https://worthtrail.app/guides/ai-investment-tracker/index.md">
   <script src="/assets/site-language.js" defer></script>
   <link rel="icon" type="image/png" href="/assets/icon-192.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -29,11 +30,15 @@
   <meta property="og:title" content="AI investment journal for stocks, ETFs and funds | WorthTrail">
   <meta property="og:description" content="Turn a trade in your own words into a portfolio entry. Match the holding, check units, fees and cash settlement, then approve the write in your MCP client.">
   <meta property="og:url" content="https://worthtrail.app/guides/ai-investment-tracker/">
-  <meta property="og:image" content="https://worthtrail.app/assets/screens/en-overview.webp">
+  <meta property="og:image" content="https://worthtrail.app/assets/share.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WorthTrail">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="AI investment journal for stocks, ETFs and funds | WorthTrail">
   <meta name="twitter:description" content="Turn a trade in your own words into a portfolio entry. Match the holding, check units, fees and cash settlement, then approve the write in your MCP client.">
-  <meta name="twitter:image" content="https://worthtrail.app/assets/screens/en-overview.webp">
+  <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
   <link rel="stylesheet" href="/assets/style.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -52,7 +57,9 @@
       },
       "about": {
         "@id": "https://worthtrail.app/#application"
-      }
+      },
+      "datePublished": "2026-12-11",
+      "dateModified": "2026-12-11"
     },
     {
       "@type": "BreadcrumbList",
@@ -73,7 +80,25 @@
       "@id": "https://worthtrail.app/guides/ai-investment-tracker/#breadcrumbs"
     },
     {
-      "@type": "WebPage",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can my assistant read a screenshot?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "That depends on the client and the file format. Ask it to extract a draft table and flag unreadable fields. WorthTrail MCP receives structured arguments. The app’s separate on-device screenshot importer creates holdings."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it place a live order?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The change updates your personal ledger. Quotes can refresh independently. A broker login and order-routing connection are outside this workflow."
+          }
+        }
+      ],
       "@id": "https://worthtrail.app/guides/ai-investment-tracker/#page",
       "url": "https://worthtrail.app/guides/ai-investment-tracker/",
       "name": "AI investment journal for stocks, ETFs and funds | WorthTrail",
@@ -87,7 +112,9 @@
       },
       "breadcrumb": {
         "@id": "https://worthtrail.app/guides/ai-investment-tracker/#breadcrumbs"
-      }
+      },
+      "datePublished": "2026-12-11",
+      "dateModified": "2026-12-11"
     }
   ]
 }</script>
@@ -171,6 +198,7 @@
 <section><h2>A fund subscription and redemption</h2><p>For an existing CNY fund, “Subscribe for 800 confirmed units at NAV 1.25, with a ¥2 fee” maps to <code>record_buy</code>. “Redeem 300 units at NAV 1.30, fee ¥1” maps to <code>record_sell</code>. Supply the actual execution dates. Review these separately or ask for one batch preview. Selling requires sufficient units on the trade date.</p></section><section><h2>Frequently asked questions</h2><h3>Can my assistant read a screenshot?</h3><p>That depends on the client and the file format. Ask it to extract a draft table and flag unreadable fields. WorthTrail MCP receives structured arguments. The app’s separate on-device screenshot importer creates holdings.</p><h3>Does it place a live order?</h3><p>No. The change updates your personal ledger. Quotes can refresh independently. A broker login and order-routing connection are outside this workflow.</p></section><p class="availability">Native transaction batches arrived on Mac in 1.4.64. iPhone and iPad LAN sessions arrived in 1.4.65. Rules checked against 1.4.69.</p><section><h2>Related guides</h2><ul><li><a href="/mcp/">Read your portfolio and record investment transactions with MCP</a></li><li><a href="/guides/bulk-investment-transactions/">Enter a statement of historical trades in one reviewed batch</a></li><li><a href="/guides/investment-performance/">Understand what changed your holdings and your returns</a></li><li><a href="/mcp/tools/transactions/">Investment transactions and cash</a></li><li><a href="/changelog/">Investment tracking and MCP release history</a></li></ul></section>
     <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163">Download on the App Store</a></p>
   </div>
+<p class="page-updated container-narrow">Updated <time datetime="2026-12-11">2026-12-11</time></p>
 </main>
   <footer class="site-footer">
     <div class="container">
@@ -185,6 +213,7 @@
         <a href="/support/">Support</a>
         <a href="/mcp/tools/">MCP tool reference</a>
         <a href="/changelog/">Release history</a>
+        <a href="/llms.txt">llms.txt</a>
         <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
       </div>
       <p class="disclaimer">WorthTrail is for personal asset recording and analysis only and does not provide investment advice. Market data may be delayed, incomplete, or inaccurate. Please refer to your actual accounts and official statements.</p>

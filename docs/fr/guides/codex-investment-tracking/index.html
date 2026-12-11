@@ -21,6 +21,7 @@
   <link rel="alternate" hreflang="fi" href="https://worthtrail.app/fi/guides/codex-investment-tracking/">
   <link rel="alternate" hreflang="ru" href="https://worthtrail.app/ru/guides/codex-investment-tracking/">
   <link rel="alternate" hreflang="x-default" href="https://worthtrail.app/guides/codex-investment-tracking/">
+  <link rel="alternate" type="text/markdown" href="https://worthtrail.app/fr/guides/codex-investment-tracking/index.md">
   <script src="/assets/site-language.js" defer></script>
   <link rel="icon" type="image/png" href="/assets/icon-192.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -29,11 +30,15 @@
   <meta property="og:title" content="Enregistrer des opérations sur actions et fonds avec Codex | WorthTrail">
   <meta property="og:description" content="Configurez une connexion locale Codex MCP, vérifiez votre portefeuille et examinez une transaction de fonds historique avant qu&#x27;elle ne soit enregistrée.">
   <meta property="og:url" content="https://worthtrail.app/fr/guides/codex-investment-tracking/">
-  <meta property="og:image" content="https://worthtrail.app/assets/screens/fr-overview.webp">
+  <meta property="og:image" content="https://worthtrail.app/assets/share.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WorthTrail">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Enregistrer des opérations sur actions et fonds avec Codex | WorthTrail">
   <meta name="twitter:description" content="Configurez une connexion locale Codex MCP, vérifiez votre portefeuille et examinez une transaction de fonds historique avant qu&#x27;elle ne soit enregistrée.">
-  <meta name="twitter:image" content="https://worthtrail.app/assets/screens/fr-overview.webp">
+  <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
   <link rel="stylesheet" href="/assets/style.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -52,7 +57,9 @@
       },
       "about": {
         "@id": "https://worthtrail.app/#application"
-      }
+      },
+      "datePublished": "2026-12-11",
+      "dateModified": "2026-12-11"
     },
     {
       "@type": "BreadcrumbList",
@@ -73,7 +80,25 @@
       "@id": "https://worthtrail.app/fr/guides/codex-investment-tracking/#breadcrumbs"
     },
     {
-      "@type": "WebPage",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "La connexion Codex lui donne-t-elle une autorité commerciale ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Il peut interroger et, avec l'enregistrement activé, mettre à jour votre grand livre WorthTrail. Le service ne détient aucune information d'identification en matière de courtage."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Pourquoi un appel confirmé a-t-il expiré ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Vérifiez la session et le jeton en cours. Demandez un nouvel aperçu, examinez à nouveau les lignes et envoyez le nouveau code avec des arguments inchangés."
+          }
+        }
+      ],
       "@id": "https://worthtrail.app/fr/guides/codex-investment-tracking/#page",
       "url": "https://worthtrail.app/fr/guides/codex-investment-tracking/",
       "name": "Enregistrer des opérations sur actions et fonds avec Codex | WorthTrail",
@@ -87,7 +112,9 @@
       },
       "breadcrumb": {
         "@id": "https://worthtrail.app/fr/guides/codex-investment-tracking/#breadcrumbs"
-      }
+      },
+      "datePublished": "2026-12-11",
+      "dateModified": "2026-12-11"
     }
   ]
 }</script>
@@ -172,6 +199,7 @@ bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"</code></pre></section>
 <section><h2>Prévisualiser un rachat de fonds</h2><p>Demandez « Faites correspondre ce relevé à mon fonds sous le courtier B. Prévisualisez le rachat de 50 parts à 1.20, frais 0.50, dans la devise du fonds. Codex fournit l'ID correspondant à <code>record_sell</code>. Vérifiez la date d'exécution et les unités restantes. Avec l'enregistrement activé, approuvez l'aperçu et demandez à Codex de vérifier la ligne stockée.</p><p>Pour un fichier de relevé local, accordez à l’application client l’accès uniquement au fichier concerné. Demandez un brouillon de lignes ambiguës avant d'envoyer des appels d'écriture. <a href="https://developers.openai.com/codex/mcp/">Codex MCP configuration</a>.</p></section><section><h2>Questions fréquemment posées</h2><h3>La connexion Codex lui donne-t-elle une autorité commerciale ?</h3><p>Il peut interroger et, avec l&#x27;enregistrement activé, mettre à jour votre grand livre WorthTrail. Le service ne détient aucune information d&#x27;identification en matière de courtage.</p><h3>Pourquoi un appel confirmé a-t-il expiré ?</h3><p>Vérifiez la session et le jeton en cours. Demandez un nouvel aperçu, examinez à nouveau les lignes et envoyez le nouveau code avec des arguments inchangés.</p></section><p class="availability">Les lots de transactions natifs sont arrivés sur Mac en 1.4.64. Les sessions LAN iPhone et iPad sont arrivées en 1.4.65. Règles vérifiées par rapport à 1.4.69.</p><section><h2>Guides associés</h2><ul><li><a href="/fr/mcp/">Consulter son patrimoine et enregistrer ses opérations</a></li><li><a href="/fr/guides/ai-investment-tracker/">Enregistrer des opérations sur actions et fonds avec un assistant IA</a></li><li><a href="/fr/guides/bulk-investment-transactions/">Saisir en lot les opérations d’un relevé de courtier</a></li><li><a href="/fr/mcp/tools/transactions/">Opérations sur titres et mouvements d’espèces</a></li></ul></section>
     <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163">Télécharger sur l’App Store</a></p>
   </div>
+<p class="page-updated container-narrow">Mis à jour le <time datetime="2026-12-11">2026-12-11</time></p>
 </main>
   <footer class="site-footer">
     <div class="container">
@@ -185,6 +213,7 @@ bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"</code></pre></section>
         <a href="/fr/support/">Assistance</a>
         <a href="/fr/mcp/tools/">Référence des outils MCP</a>
         <a href="/fr/changelog/">Historique des versions</a>
+        <a href="/fr/llms.txt">llms.txt</a>
         <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
       </div>
       <p class="disclaimer">WorthTrail est destiné uniquement au suivi et à l’analyse personnelle de votre patrimoine et ne fournit aucun conseil en investissement. Les données de marché peuvent être différées, incomplètes ou inexactes. Référez-vous toujours à vos comptes et relevés officiels.</p>

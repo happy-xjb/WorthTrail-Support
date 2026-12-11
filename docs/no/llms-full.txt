@@ -1,0 +1,488 @@
+# WorthTrail
+
+> Samle beholdninger, kontanter, fastrenteinnskudd og gjeld på enheten. Følg avkastning, utbytte og FIRE-målet ditt på tvers av valutaer.
+
+[HTML](https://worthtrail.app/no/) · [llms.txt](https://worthtrail.app/no/llms.txt)
+
+## Lokal-først & Privat iCloud
+
+Lagres på enheten med Apple SwiftData og synkroniseres kun via din private CloudKit-database. Ingen utviklerserver, ingen bankinnlogging, ingen reklame og ingen analyse-SDK-er.
+
+## Globale markeder & Tidsinnskudd
+
+Følg aksjer (USA, Norden, Europa, HK, CN, TW, globalt), ETF-er, fond, krypto, opsjoner, tidsinnskudd, kontanter, eiendom og lån med valgfrie kurskilder.
+
+## FIRE, Utbytte & Rebalansering
+
+Beregn FIRE-dato og hvor lenge kapitalen varer, følg utbytte og renter etter skatt, gjentakende planer, aksjesplitt og eksporter Excel- eller PDF-rapporter.
+
+## [Ofte stilte spørsmål](https://worthtrail.app/no/faq/)
+
+### Hvordan samler jeg flere investeringskontoer?
+
+Merk beholdninger og kontanter med riktig konto. Nettoformuen trekker fra gjeld og viser summen i basisvalutaen.
+
+### Kan jeg registrere kjøp og salg av aksjer og fond?
+
+Ja. Registrer antall, handelskurs og gebyrer for å følge kostpris samt realisert og urealisert gevinst eller tap.
+
+### Kan en KI-assistent klargjøre en postering?
+
+En kompatibel MCP-klient kan klargjøre en postering fra opplysningene dine og vise den til gjennomgang.
+
+### Kan jeg føre flere transaksjoner samtidig?
+
+Du kan gjennomgå og bekrefte opptil 100 støttede kjøp, salg eller kontobevegelser samlet.
+
+### Hvordan registrerer jeg eldre handler?
+
+Legg inn inngående beholdninger og saldoer før du registrerer handlene etter dato. Nåværende beholdninger kan importeres fra CSV eller skjermbilder behandlet på enheten.
+
+### Kan jeg bruke Claude eller Codex?
+
+Koble en kompatibel klient til WorthTrail via MCP. Sjekk porteføljen og se over posteringen som foreslås.
+
+### Må jeg bekrefte endringer fra KI?
+
+Tilgangen er begrenset til lesing som standard. Med skrivetilgang må du fortsatt kontrollere og bekrefte endringen.
+
+### Trenger jeg en egen server?
+
+Den lokale tjenesten er innebygd på Mac. På iPhone og iPad kan du åpne en økt på lokalnettet mens appen er i forgrunnen.
+
+### Krever WorthTrail tilkobling til bank- eller meglerkonto?
+
+Nei. WorthTrail er bevisst laget uten bankinnlogging og uten Plaid. Du registrerer beholdninger, kontanter, tidsinnskudd og forpliktelser direkte, mens offentlige kurser og valutakurser oppdateres automatisk.
+
+### Hvor lagres porteføljedataene mine?
+
+Dataene lagres lokalt på enheten via Apple SwiftData. Valgfri synkronisering mellom enheter bruker utelukkende din private Apple iCloud-database (CloudKit). Utvikleren driver ingen server som mottar porteføljen din, og appen inneholder ingen reklame eller analyse-SDK-er.
+
+### Hvordan fungerer prisene? Finnes det et engangskjøp?
+
+Ja. Gratisversjonen omfatter alle funksjoner opptil 10 poster (eiendeler, kontanter og forpliktelser samlet). WorthTrail Pro fjerner kun 10-postersgrensen: US$2,99/mnd, US$19,99/år eller US$49,99 engangskjøp (lokale NOK-priser i App Store).
+
+### Hvilke eiendelstyper og markeder støttes?
+
+WorthTrail dekker globale aksjer (USA, Norden, Europa, HK, CN, TW m.fl.), ETF-er, fond, kryptovaluta, opsjoner, tidsinnskudd, kontanter, manuelt verdsatte eiendeler (eiendom, gull, obligasjoner) og forpliktelser (boliglån, lån). Alle valutaer regnes automatisk om til din hovedvaluta.
+
+### Hvilke markedsdatakilder bruker WorthTrail?
+
+Du kan aktivere, deaktivere og endre rekkefølge på kilder under Innstillinger > Datakilder og status, inkludert Yahoo Finance, Webull, Binance, OKX, Sina Finance, TWSE og ExchangeRate-API. Kun nødvendige symboler og valutaer sendes til aktiverte kilder.
+
+### Støtter WorthTrail utbytte, FIRE og rebalansering?
+
+Ja. WorthTrail inneholder utbyttekalender med ex-dager og passiv inntekt etter skatt, utbyttevekst og konsentrasjon, tilpassbart FIRE-dashbord, gjentakende planer, aksjesplitt og rebalanseringskalkulator.
+
+### Hvordan fungerer den lokale MCP-serveren på Mac, iPhone og iPad?
+
+WorthTrail har på Mac, iPhone og iPad en valgfri lokal Streamable HTTP MCP-server beskyttet med Bearer-token i Apple Nøkkelring for Claude Code eller Codex. På Mac lytter den på http://127.0.0.1:47821/mcp; på iPhone og iPad kjører den som en forgrunnsøkt på privat Wi-Fi eller delt internett (http://<lokal-ip>:47821/mcp) slik at en Windows- eller Mac-datamaskin i nærheten kan koble til direkte. Skriving er slått av som standard og krever forhåndsvisning og bekreftelseskode. Se guiden for lokal MCP.
+
+### Kan jeg eksportere data eller ta lokale sikkerhetskopier?
+
+Ja. Du kan eksportere passordbeskyttede, krypterte lokale sikkerhetskopier (og gjenopprette når som helst) samt Excel-arbeidsbøker (.xlsx) og PDF-rapporter.
+
+### Hvilke plattformer støttes?
+
+WorthTrail er tilgjengelig på iPhone, iPad og Mac via Apple App Store på over 45 språk. Android- og nettversjon er foreløpig ikke tilgjengelig.
+
+## [WorthTrail sammenlignet med populære formuesapper](https://worthtrail.app/no/vs/)
+
+## [Hvordan kan vi hjelpe?](https://worthtrail.app/no/support/)
+
+## [Personvernerklæring](https://worthtrail.app/no/privacy/)
+
+## [Se formuen og registrer handler](https://worthtrail.app/no/mcp/)
+
+## [Registrer aksje- og fondshandler med en KI-assistent](https://worthtrail.app/no/guides/ai-investment-tracker/)
+
+Fortell en tilkoblet assistent hva du har kjøpt eller solgt. WorthTrail finner effekten på investeringsjournalen din og returnerer en forhåndsvisning. Du bestemmer selv om du vil ta det opp. Den resulterende beholdningen ligger ved siden av kontanter, innskudd og gjeld i nettoformue.
+
+### Start med handelsbekreftelsen
+
+For et aksjekjøp trenger du investeringsposisjon, handelsdato og antall aksjer. Ta med fyllprisen og provisjonen for å spore kostnadene. For et aksjefond, bruk de bekreftede andelene og handelen NAV på bekreftelsen. Et beløp som debiteres fra banken din alene kan inkludere et gebyr eller dekke en ordre som fortsatt venter på tildeling.
+
+### Fra en setning til en registrert handel
+
+Aktiver Agenttilgang i WorthTrail og koble til klienten din. Be den liste opp posisjoner. Match symbolet, valutaen og kontokoden. Hvis dette er en ny beholdning, etablere åpningsposisjonen først.
+For en eksisterende USD-posisjon, prøv «Ta opp mitt kjøp på 2 i juni av 10-aksjer til $125, med en provisjon på $1. Vis meg forhåndsvisningen først.» Agenten bruker record_buy med beholdnings-ID, mengde, pris, gebyr og dato. En tilknyttet kontantkonto må være i USD.
+Sjekk 10-andelsøkningen og gebyret. Med ordinære aksjer og knyttet oppgjør er kontantutbetalingen $1,251. Godkjenne i samtalen. Klientapplikasjonen gjentar samtalen med bekreftelseskoden. Sjekk oppføringen med list_transactions.
+
+### Et kjøp av fondsandeler og innløsning
+
+For et eksisterende CNY-fond, "Abonner på 800 bekreftede enheter på NAV 1.25, med en ¥2-avgift" kart til record_buy. «Løs inn 300 enheter på NAV 1.30, avgift ¥1» kart til record_sell. Oppgi de faktiske utførelsesdatoene. Se gjennom disse separat eller be om én batch-forhåndsvisning. Salg krever tilstrekkelige enheter på handelsdatoen.
+
+**Kan assistenten min lese et skjermbilde?**
+
+Det avhenger av klientapplikasjonen og filformatet. Be den trekke ut et utkast til tabell og flagge uleselige felt. WorthTrail MCP mottar strukturerte argumenter. Appens separate skjermdumpimportør på enheten oppretter beholdninger.
+
+**Legger den inn en direktebestilling?**
+
+Nei. Endringen oppdaterer din personlige reskontro. Sitater kan oppdateres uavhengig. En meglerpålogging og ordrerutingsforbindelse er utenfor denne arbeidsflyten.
+
+## [Registrer handlene fra en kontoutskrift samlet](https://worthtrail.app/no/guides/bulk-investment-transactions/)
+
+En assistent kan lese en uttalelse du deler, forberede rader og ringe WorthTrails opprinnelige batchverktøy. Én godkjenning dekker 1–100 rader. Bruk CSV og skjermdumpimportører på enheten når du har en liste over gjeldende beholdninger.
+
+### Velg riktig utgangspunkt
+
+En beholdning CSV eller skjermbilde gir deg posisjoner, mengder og kostnader på ett tidspunkt. Bruk Masseimport for å kartlegge kolonner eller gjennomgå lokalt anerkjente beholdninger. En handelsbekreftelse eller meglererklæring har utført handler med datoer og kontantbevegelser. Gi den filen til et klientprogram som kan lese den og be om en datert tabell. WorthTrail MCP godtar transaksjonsobjekter. Den har ingen argument for opplasting av setningsfil.
+
+### Bygg reskontroen på nytt i datorekkefølge
+
+Start med åpningsbeholdningen og kontanter som faktisk ble holdt før den første raden. Match valutaer og kontokoder. Sjekk eksisterende historikk for rader som allerede er lagt inn. Et øyeblikksbilde av gjeldende beholdning pluss de samme historiske kjøpene ville dobbelttelle enheter.
+La klientapplikasjonen sortere etter handelstid og vise enheter, utførelsespris, gebyrer, valuta og oppgjørskonto. Hold ukjente linjer til side. Utelat en egen provisjonsrad hvis samme gebyr allerede er på en handel.
+Send opptil 100 rader til record_batch_transactions. Den forstår buy, sell, cash_change, cash_fee, cash_interest og cash_transfer. Utbytte bruker separate utbytte- eller avstemmingsverktøy.
+Sammenlign forhåndsvisningen med kontoutskriften, godkjenn hele partiet og sjekk beholdning og avsluttende kontanter. Mer enn 100 rader trenger flere godkjenninger. Bruk mindre påfølgende batcher hvis en rad er avhengig av en tidligere endring som ennå ikke er registrert.
+
+### Fungert eksempel
+
+En erklæring viser et kjøp av fem ETF enheter til $80, et separat $2 depotgebyr og $4 kontantrenter. På en eksisterende holding og matchende kontantkonto blir disse et kjøp avgjort for $400, et kontantgebyr og kontantrenter. Forventet kontantendring er −$398. Klientapplikasjonen sender inn radene i den rekkefølgen du sjekket.
+
+### Feil og trygge gjenforsøk
+
+En avvist forhåndsvisning identifiserer radindekser og returnerer ingen kode. Korriger radene og forhåndsvis på nytt. Ved en commit-feil gjenoppretter batchbehandleren den tidligere porteføljetilstanden. En akseptert batch har én endrings-ID for angre. En timeout kan skjule en vellykket forpliktelse. Sjekk agentendringer og transaksjonshistorikk før du sender inn på nytt. Dette verktøyet har ingen generell duplikatnøkkel eller krasj-holdbarhetsgaranti på tvers av separate batcher.
+
+**Kan jeg gå inn i handler fra flere år siden?**
+
+Ja, innenfor reskontroens datoregler. En handel kan ikke gå foran investeringsposisjonens åpningsdato. Rekonstruer åpningsposisjonen, sjekk datoer og avstem hver erklæringsperiode før du fortsetter.
+
+**Dekker én bekreftelse hele filen?**
+
+Den dekker nøyaktig én innsendt batch med de samme argumentene. En fil kan kreve flere grupper eller andre verktøy, hver med sin egen forhåndsvisning.
+
+## [Se beholdninger, kontosaldoer og gjeld på tvers av kontoer](https://worthtrail.app/no/guides/multi-account-portfolio/)
+
+Du kan spore flere meglere, en fondsplattform, innskudd og et boliglån sammen uten å koble til noen av disse kontoene. Kontokoder bevarer hvor hver posisjon hører hjemme. Markedskurser og FX-kurser verdsetter investeringsposisjonene du registrerer.
+
+### Sett opp en kontovisning
+
+Lag en tagggruppe for kontoer og en tag for hver megler-, bank- eller fondsplattform. Registrer hver beholdning og oppgjørssaldo én gang. Legg til gjeld separat.
+Merk posisjoner og kontanter med tilsvarende konto. Hvis samme ETF holdes hos to meglere med forskjellige kostnader, behold to merkede posisjoner. I MCP, sjekk eksisterende treff før du velger å tillate et duplikatsymbol.
+Velg rapporteringsvaluta. Gjennomgå eiendeler og gjeld i oversikten, og sammenlign deretter kontogrupper. Overføringer mellom dine sporede kontantkontoer kan registreres som én koblet overføring.
+
+### Eksempel med to meglere
+
+Plasser en USD ETF og dens USD-saldo under megler A. Merk et CNY-fond og dets kontanter under megler B. Porteføljen verdsetter begge i din basisvaluta. Legg til innskudd og utestående lån for å se husholdningens nettoverdi. Bruk list_tags og get_allocation med kontoetikettgruppen for å lese hver gruppes eiendeler, gjeld og nettoverdi.
+
+**Vil meglerens nye handler vises automatisk?**
+
+Du registrerer eller importerer handlene. Automatiske prisoppdateringer endrer verdivurderinger. Valgfri privat iCloud-synkronisering bærer WorthTrail-dataene dine på tvers av enhetene dine.
+
+**Er det et eget verktøy for tilkobling av meglerkonto?**
+
+Bruk kontokoder og ID-er for beholdninger og kontantkontoer. MCP kan liste disse og deres tildeling. Den logger ikke på meglere.
+
+## [Forstå endringer i beholdning og avkastning](https://worthtrail.app/no/guides/investment-performance/)
+
+WorthTrail viser hva du eier i dag og hvordan det presterte over tid. Åpningskostnad og prissatte handler støtter kostnadsbasert rapportering. Daglige poster og kontantstrømmer støtter inntjeningskalenderen og resultatkurven.
+
+### Les et salg mot den gjenværende beholdningen
+
+Start med 10 aksjer til en registrert pris på $100 hver. Selg fire for $110 hver med en $2 salgsavgift. Uten andre justeringer er den realiserte gevinsten $38. Seks aksjer gjenstår. Ved en kurs på $110 er deres urealiserte gevinst $60. Senere kursendringer påvirker de seks åpne aksjene.
+
+### Finn figurene
+
+Angi åpningsenhetene og kostnadene, og registrer deretter kjøp og salg med de faktiske prisene og gebyrene. Et mengdesalg kan ikke etablere en realisert gevinst.
+Åpne Ytelse for å se kostnadsoversikten, kalenderen eller periodekurven. Sjekk at datoperioden og omfanget samsvarer med spørsmålet.
+Gjennom MCP be om get_cost_basis for kostnadsberegnet beholdning og lukkede resultater, eller get_daily_earnings for kalender P&L. Bruk get_performance med range: 1M for en månedlig visning.
+
+### Separat investeringsavkastning fra penger lagt til
+
+Et innskudd øker kontosaldoen. Inntjeningsberegningen justerer for kapitalstrømmer. En endring i nettoformuen kan også inkludere forpliktelser og valutakursbevegelser. Sjekk basisvaluta, prishistorikk og rapporteringsperiode ved avstemming av tall.
+
+**Hvorfor mangler en gevinst?**
+
+Beholdninger uten bokført kostnad kan fortsatt ha markedsverdi. Kostnadsrapporten identifiserer posisjoner med kostnad. En periodeendring kan være utilgjengelig når det ikke er tilstrekkelig historikk.
+
+## [Les porteføljen og bokfør en handel med Claude Code](https://worthtrail.app/no/guides/claude-mcp-net-worth-tracker/)
+
+Bruk Claude Code på datamaskinen som kan nå WorthTrail. Start med en lesning som "Hva er mine totale eiendeler og gjeld?" Aktiver opptak når du vil at Claude skal utarbeide og bruke hovedbokoppføringer.
+
+### Koble til fra terminalen
+
+På Mac åpner du Agenttilgang. På iPhone eller iPad, start økten, tillat tilgang til lokalt nettverk og forbli på Agenttilgang-skjermen på klarert Wi-Fi eller personlig hotspot.
+På datamaskinen bruker du URL-en og tokenet som vises med WorthTrail. For standard Mac-port registrerer kommandoen nedenfor en brukerdefinert server. Bytt ut telefonens viste URL med en LAN-økt.
+I Claude Code åpne /mcp for å inspisere forbindelsen. Be om get_net_worth og list_positions før du aktiverer skriving.
+claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/mcp --header "Authorization: Bearer YOUR_TOKEN"
+
+### Fra første lesing til bekreftet oppføring
+
+Prøv "Hvilke av mine midler har en registrert kostnad?" Aktiver deretter La agenter registrere endringer og spør "Forhåndsvis et kjøp av 12 flere enheter i denne beholdningen til 8.50 i sin egen valuta." Sjekk investeringsposisjon, utførelsesdato, pris og kontantkonto. Etter godkjenning sender Claude de samme argumentene med koden. Be om investeringsposisjonens transaksjonsliste for å sjekke resultatet.
+
+### Claude Desktop og eksterne kontakter
+
+Terminalkommandoen konfigurerer Claude Code. Anthropics eksterne tilpassede koblinger kobles fra skyen, inkludert når de legges til i Desktop-chat. Et enhetslokalt HTTP-endepunkt krever en klientkjøringstid med en lokal rute. Sjekk hvilken Claude overflate som kjører servertilkoblingen før du bruker en oppsettoppskrift. Claude Code MCP dokumentasjon · Antropiske koblingskrav.
+
+**Telefonen min viser en adresse, men Claude kan ikke koble til. Hva bør jeg sjekke?**
+
+Bruk den viste LAN-adressen og porten, hold skjermen åpen og bruk gjeldende token. På en datamaskin peker 127.0.0.1 på selve datamaskinen.
+
+## [Registrer aksje- og fondshandler med Codex](https://worthtrail.app/no/guides/codex-investment-tracking/)
+
+En lokal Codex-klient kan lese WorthTrail over Streamable HTTP og forberede transaksjonsoppføringer. Bruk en datamaskin med tilgang til Mac loopback-endepunktet eller til iPhone eller iPads aktive private nettverksøkt.
+
+### Konfigurer Codex på datamaskinen
+
+Åpne Agenttilgang i WorthTrail. Kopier endepunktet og plasser dets token i miljøvariabelen WORTHTRAIL_MCP_TOKEN som er tilgjengelig for Codex-prosessen din.
+Legg til følgende til Codex brukerkonfigurasjon (~/.codex/config.toml). For en iPhone eller iPad, bruk dens viste adresse i stedet for localhost. Behold legitimasjonen på datamaskinen.
+Åpne en lokal Codex-økt og sjekk codex mcp list. Be den om å liste posisjoner og deres valutaer før du registrerer noe.
+[mcp_servers.worthtrail]
+url = "http://127.0.0.1:47821/mcp"
+bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"
+
+### Forhåndsvis en fondsinnløsning
+
+Spør "Match denne erklæringen til mitt fond under megler B. Forhåndsvis innløsning av 50-enheter til 1.20, gebyr 0.50, i fondets valuta." Codex leverer den matchede ID-en til record_sell. Sjekk utførelsesdatoen og gjenværende enheter. Med opptak aktivert, godkjenne forhåndsvisningen og be Codex om å bekrefte den lagrede raden.
+For en lokal erklæringsfil, gi klientapplikasjonen tilgang bare til den relevante filen. Be om et utkast til tvetydige rader før du sender noen skriveanrop. Codex MCP konfigurasjon.
+
+**Gir tilkobling av Codex den handelsautoritet?**
+
+Den kan spørre og, med opptak aktivert, oppdatere WorthTrail hovedbok. Tjenesten har ingen legitimasjon for meglerhandel.
+
+**Hvorfor utløp en bekreftet samtale?**
+
+Sjekk gjeldende økt og token. Be om en ny forhåndsvisning, se gjennom radene på nytt og send den nye koden med uendrede argumenter.
+
+## [Før oversikt over investeringer uten banktilkobling](https://worthtrail.app/no/guides/no-bank-login-net-worth-tracker/)
+
+Du kan bruke WorthTrail uten bank- eller meglerinformasjon. Porteføljen din lagres lokalt med SwiftData. Du velger om du vil synkronisere gjennom din private iCloud-database eller gi en AI-klient tilgang.
+
+### Bygg en lokal balanse
+
+Legg til en kontantsaldo, en aksje eller et fond og en forpliktelse. Bruk en investeringsposisjon CSV eller skjermdumpimportøren på enheten for en større startportefølje.
+Angi rapporteringsvaluta og se gjennom oversikten. Støttede symboler og valutaer kan oppdateres fra leverandører av markedsdata. For eiendom eller andre manuelt verdsatte eiendeler, skriv inn en verdivurdering selv.
+Bruk en passordkryptert lokal sikkerhetskopi for en bærbar kopi. Aktiver privat iCloud-synkronisering når du vil at dine egne Apple-enheter skal dele hovedboken.
+
+### Velg hva AI-klienten din mottar
+
+Agenttilgang er valgfritt. En lokal tilkobling leverer forespurte verktøyresultater til klientapplikasjonen du autoriserer. En vertsbasert modell kan motta disse resultatene eller en hvilken som helst fil du gir klientapplikasjonen under sine egne vilkår. For utvinning av uttalelser, fjern irrelevante personopplysninger før deling. Bruk lesetilgang for en saldosjekk og aktiver registrering kun for endringer du har tenkt å gjennomgå.
+
+**Kan jeg spore priser uten bankpålogging?**
+
+Ja. Offentlige tilbud og FX-oppdateringer verdsetter investeringsposisjonene du leverer. En prisfeed importerer ikke saldoer, handler eller kontantbevegelser fra en bank.
+
+**Hvilke enheter og begrensninger gjelder?**
+
+Bruk iOS eller iPadOS 17 eller nyere, eller macOS 14 eller senere. Alle funksjoner er tilgjengelige for opptil ti kombinerte eiendeler, kontantkontoer og forpliktelser. Pro løfter varegrensen.
+
+## [Oversikt over MCP-verktøy](https://worthtrail.app/no/mcp/tools/)
+
+Oversikten bygger på katalogen tools/list i WorthTrail 1.4.69. Velg verktøy etter oppgave, og bruk ID-er fra din egen portefølje i kallet.
+
+### Tilkobling, tillatelser og svar
+
+Slå på Agenttilgang, lås opp WorthTrail og vent på at hovedboken skal lastes. Send autentiserte forespørsler til Mac loopback-endepunktet eller det aktive iPhone eller iPad LAN-endepunktet. Hver POST til /mcp krever gjeldende Bearer-token. Skriving krever også La agenter registrere endringer. Discovery viser alle verktøydefinisjoner selv med opptak av. Gratisgodtgjørelsen dekker ti samlede eiendeler, kontantkonti og gjeld. Transaksjoner på eksisterende posisjoner forbruker ikke en vare.
+Eksempler viser params av en JSON-RPC tools/call. Erstatt illustrative UUID-er, datoer og beløp med oppsøkte ID-er og faktiske kontodetaljer. Vellykkede lesinger returnerer JSON i result.structuredContent og en tekstgjengivelse i content. Hver verktøyoppføring beskriver resultatet. For sidelesinger, send next_offset som neste forskyvning til null.
+En skriveforhåndsvisning returnerer status: needs_confirmation, preview, confirmation og expires_in_seconds. Klientapplikasjonen viser forhåndsvisningen, får din godkjenning og sender det samme verktøyet og argumentene pluss engangskoden. Koder er som standard ti minutter, med 2, 5, 10, 30 og 60 minutter tilgjengelig. Serveren sjekker token, innstillinger, argumenter og kode. Menneskelig godkjenning skjer i klientsøknaden. En vellykket endring returnerer normalt status: recorded, forhåndsvisningen, change_id og can_undo. Angre i seg selv oppretter ikke en ny endrings-ID.
+Et ugyldig token returnerer HTTP 401. En avvist opprinnelse eller vert returnerer 403. Verktøyargument og låsefeil returnerer result.isError og en melding. Et ukjent verktøynavn er JSON-RPC −32602. Inspiser den strukturerte statusen for batchvalideringsfeil også. Fiks inndata og forhåndsvisning igjen etter en utløpt eller brukt kode.
+Forespørselsteksten HTTP er begrenset til 1 MiB. Større forespørsler returnerer 413. Transaksjonsradgrensen kontrolleres separat.
+
+### Dato, valuta og argumentkonvensjoner
+
+Bruk JSON tall for beløp, priser, mengder og gebyrer. Bruk støttede ISO-valutakoder. Rapportering er standard til basisvalutaen. Handler bruker investeringsposisjonsvalutaen og valgfritt kontantoppgjør krever en matchende kontovaluta. Bruk ISO 8601 med en offset for et handelstidsstempel. Uten forskyvning gjelder lokal enhetstid. En bar YYYY-MM-DD på en handel betyr lokal middag. Datoperiodefiltre godtar YYYY-MM-DD. Uttalelsesavstemming godtar også en IANA tidssone. Prosentandeler er brøker, så 0.05 betyr 5%.
+Tabeller inkluderer obligatoriske og valgfrie felt, nestede typer og annonserte begrensninger. Utelatte verdier følger de angitte standardinnstillingene eller behandlerens betingede regler. Nye planer trenger en frekvens, CUSTOM-intervaller trenger to datoer, og et innskudd trenger nøyaktig én termin- eller forfallsspesifikasjon. Sjekk formålet med verktøyet for den aktuelle eiendelen eller posttypen. På enheten din returnerer initialize serverInfo.version. Last ned inputskjemaene og merknadene.
+To behandlere spesialiserer den delte valutafeltbeskrivelsen i råskjemaet. På search_assets filtrerer den resultater, uten valutabegrensninger når den utelates. Et erklæringsutbytte bruker investeringsposisjonens valuta som standard, inkludert i en avstemmingsbatch. Tabellene dokumenterer disse behandlerreglene. De nedlastbare skjemaene beholder de annonserte definisjonene.
+
+### Transaksjonsbatcher, feil og gjenforsøk
+
+record_batch_transactions godtar 1–100 objekter. Hver har en type og de tilsvarende enkeltverktøysargumentene. Støttede typer er buy, sell, cash_change, cash_interest, cash_fee og cash_transfer. Den som ringer leverer bestillingen. Enhver ugyldig rad returnerer validation_failed, nullbaserte radindekser og feil uten kode. Bekreftelse forplikter radene i rekkefølge. En kastet commit-feil gjenoppretter den tidligere porteføljetilstanden. En vellykket batch logges og kan angres som en enhet. Tverrbatch-atomitet og gjenoppretting etter prosessavslutning er utenfor denne garantien.
+Vanlige handler og transaksjonspartier har ingen generell ekstern handels-ID, duplikatfilter eller idempotensnøkkel. Bekreftelseskoden forhindrer avspilling av den koden. En ny forhåndsvisning kan registrere de samme handlene to ganger. Sjekk loggen og reskontro etter tapt svar. Uttalelsesutbytte og avstemming har spesifikke prøvesemantikk for reference og batch_id. Et matchende nytt forsøk kan returnere already_recorded med operation_id. Motstridende argumenter avvises. Hver avstemmingsradmatrise godtar maksimalt 1,000 oppføringer. add_market_assets åpner for 50 noterte beholdninger med sine egne duplikatsymbolsjekker.
+
+### Ett kjøp, fra forhåndsvisning til bekreftelse
+
+Erstatt prøve-UUID med en faktisk beholdning åpnet før handelsdatoen. Send forhåndsvisningsforespørselen først.
+{
+"jsonrpc": "2.0",
+"id": 1,
+"method": "tools/call",
+"params": {
+"name": "record_buy",
+"arguments": {
+"asset_id": "00000000-0000-4000-8000-000000000001",
+"quantity": 10,
+"price": 125,
+"fee": 1,
+"date": "2026-06-02T10:30:00-04:00"
+}
+}
+}
+Sjekk enheter, pris, gebyrer, tid og investeringsposisjonen endres i structuredContent.preview. Etter godkjenning erstatter du CODE_FROM_PREVIEW med den uutløpte bekreftelsen fra det svaret. Hold investeringsposisjons-ID og alle handelsargumenter identiske.
+{
+"jsonrpc": "2.0",
+"id": 2,
+"method": "tools/call",
+"params": {
+"name": "record_buy",
+"arguments": {
+"asset_id": "00000000-0000-4000-8000-000000000001",
+"quantity": 10,
+"price": 125,
+"fee": 1,
+"date": "2026-06-02T10:30:00-04:00",
+"confirmation": "CODE_FROM_PREVIEW"
+}
+}
+}
+Ved suksess, sjekk status og change_id, ring deretter list_transactions med samme asset_id. For batchregistrering gjelder de samme to trinnene for hele varearrayet, inkludert rekkefølgen.
+
+### Støttede valutakoder
+
+AED · AFN · ALL · AMD · AOA · ARS · AUD · AZN · BAM · BBD · BDT · BHD · BMD · BND · BOB · BRL · BSD · BTN · BWP · BYN · BZD · CAD · CDF · CHF · CLP · CNY · COP · CRC · CVE · CZK · DKK · DOP · DZD · EGP · EUR · FJD · GBP · GEL · GHS · GMD · GTQ · GYD · HKD · HNL · HUF · IDR · ILS · INR · IQD · ISK · JMD · JOD · JPY · KES · KGS · KHR · KRW · KWD · KYD · KZT · LAK · LBP · LKR · LRD · LYD · MAD · MDL · MGA · MKD · MMK · MNT · MOP · MRU · MUR · MVR · MWK · MXN · MYR · MZN · NAD · NGN · NIO · NOK · NPR · NZD · OMR · PAB · PEN · PGK · PHP · PKR · PLN · PYG · QAR · RON · RSD · RUB · RWF · SAR · SBD · SCR · SEK · SGD · SLE · SRD · STN · SZL · THB · TJS · TMT · TND · TOP · TRY · TTD · TWD · TZS · UAH · UGX · USD · UYU · UZS · VES · VND · VUV · XAF · XCD · XOF · YER · ZAR · ZMW · ZWG
+
+## [Versjonshistorikk for porteføljen og MCP](https://worthtrail.app/no/changelog/)
+
+Disse milepælene identifiserer plattformen som sendte hver funksjon. Nylige oppføringer bruker UTC-datoer fra Apples versjonshistorikk. Den første Mac-utgivelsen bruker datoen som vises på den tyske butikkfronten. Apple versjonshistorikk.
+
+### 1.4.69 · desember 10, 2026 · iPhone og iPad
+
+Ytelse har en enklere omfangsvelger og modulbestilling. CSV-eksemplet bruker den regionale valutaen og importforhåndsvisninger bruker lokale tallformater.
+
+### 1.4.68 · desember 9, 2026 · iPhone og iPad
+
+Utforsk sammensetning over tid etter valuta og filtrer aktiva, ytelse og historikk etter valuta. Les ytelsesguiden.
+
+### 1.4.65 · desember 4, 2026 · iPhone, iPad og Mac
+
+Forgrunns lokalnettverk Agenttilgang ankom iPhone og iPad. Masseimport fikk et AI Agent-inngangspunkt. Mac beholder loopback-tilkoblingen. Sammenlign enhetsoppsett og tillatelser.
+
+### 1.4.64 · desember 3, 2026 · Mac
+
+Det utgitte verktøysettet inkluderer innfødte blandede transaksjonsgrupper med én forhåndsvisning og bekreftelse. Handels- og FX-gebyrer og livssyklusposter for opsjoner støttes. Se batchtransaksjonsskjemaet.
+
+### 1.4.57 · november 18, 2026 · iPhone og iPad
+
+Skjermbildegjenkjenning på enheten og kolonnetilordnet CSV importer ekstra åpningsbeholdninger i bulk. Velg arbeidsflyten for filen din.
+
+### 1.4.46 · november 3, 2026 · Mac
+
+En kumulativ inntjeningskurve ble lagt til. Lokale agenter fikk tilgang til daglig historie, beholdninger og transaksjonsposter.
+
+### 1.4.31 · oktober 10, 2026 · Første Mac MCP-utgivelse
+
+Den første Mac-utgivelsen sendte lokale porteføljeforespørsler og autorisert hovedbok skriver sammen. Opptak krevde en separat bryter, forhåndsvisning og bekreftelseskode. Den moderne iPhone-skjermen forklarte Mac-oppsettet. Mobilserveren fulgte etter 1.4.65. Les om tilgang og bekreftelse.
+Utgivelsesnotatene 6, 2026 iPhone introduserte Mac-funksjonen for iPhone-brukere. Den datoen identifiserer iPhone-utgivelsen.
+Tysk Mac App Store versjonslogg
+
+### Hva går hvor?
+
+Klientapplikasjonen tolker ordene dine og, hvis den støtter formatet, trekker ut rader fra skjermbilder eller filer. MCP mottar strukturerte tall, datoer og beholdnings-ID-er. Mac godtar loopback-tilkoblinger. En datamaskin i nærheten kan nå iPhone eller iPad (1.4.65+) på klarert Wi-Fi eller personlig hotspot mens Agenttilgang-skjermen er åpen. Claude Code og lokal Codex støtte HTTP med et Bearer-token. Nettskybaserte Claude eksterne koblinger kan ikke nå dette private endepunktet direkte.
+Hovedboken er lagret på enheten din med valgfri privat iCloud-synkronisering. Kunden din kan sende resultatene til sin modellleverandør. Den gratis planen inkluderer MCP for opptil ti eiendeler, kontantkontoer og forpliktelser til sammen. Krever iOS/iPadOS 17+ eller macOS 14+. Bla gjennom verktøyreferansen.
+
+### Fra handelsbekreftelse til transaksjonspost
+
+Aksjekjøp: "På juni 2 kjøpte jeg 10 flere aksjer til $125 med en $1 provisjon." Bruk list_positions for å matche investeringsposisjonen og en eventuell oppgjørskonto i samme valuta, deretter record_buy.
+Fondsutveksling: «Abonner på 800 enheter på NAV 1.25» og «Løs inn 300 enheter på NAV 1.30.» Oppgi bekreftede enheter, datoer, avgifter og valuta. For en eksisterende holder disse kartene til record_buy og record_sell.
+Flere handler eller en gammel uttalelse: be en dyktig klient om å trekke ut en datert tabell over fyllinger og kontantbevegelser. Sammenlign med eksisterende oppføringer, sorter etter byttetid og send støttede rader til record_batch_transactions.
+Les forhåndsvisningen. Etter din godkjenning gjentar klientapplikasjonen den samme samtalen med engangskoden. Sjekk hovedboken med list_history, kostnader og gevinster med get_cost_basis, og totale eiendeler og nettoverdi med get_net_worth.
+
+## Oversikt over MCP-verktøy
+
+
+### [Portefølje, avkastning og øyeblikksbilder](https://worthtrail.app/no/mcp/tools/portfolio/)
+
+- [create_snapshot](https://worthtrail.app/no/mcp/tools/portfolio/#create_snapshot) · Skriving · tillat registrering og bekreft forhåndsvisningen
+- [delete_snapshots](https://worthtrail.app/no/mcp/tools/portfolio/#delete_snapshots) · Skriving · tillat registrering og bekreft forhåndsvisningen
+- [get_allocation](https://worthtrail.app/no/mcp/tools/portfolio/#get_allocation) · Lesing · aktiver agenttilgang og lås opp appen
+- [get_asset_history](https://worthtrail.app/no/mcp/tools/portfolio/#get_asset_history) · Lesing · aktiver agenttilgang og lås opp appen
+- [get_cost_basis](https://worthtrail.app/no/mcp/tools/portfolio/#get_cost_basis) · Lesing · aktiver agenttilgang og lås opp appen
+- [get_daily_earnings](https://worthtrail.app/no/mcp/tools/portfolio/#get_daily_earnings) · Lesing · aktiver agenttilgang og lås opp appen
+- [get_data_status](https://worthtrail.app/no/mcp/tools/portfolio/#get_data_status) · Lesing · aktiver agenttilgang og lås opp appen
+- [get_drawdown](https://worthtrail.app/no/mcp/tools/portfolio/#get_drawdown) · Lesing · aktiver agenttilgang og lås opp appen
+- [get_exchange_rates](https://worthtrail.app/no/mcp/tools/portfolio/#get_exchange_rates) · Lesing · aktiver agenttilgang og lås opp appen
+- [get_fire](https://worthtrail.app/no/mcp/tools/portfolio/#get_fire) · Lesing · aktiver agenttilgang og lås opp appen
+- [get_net_worth](https://worthtrail.app/no/mcp/tools/portfolio/#get_net_worth) · Lesing · aktiver agenttilgang og lås opp appen
+- [get_performance](https://worthtrail.app/no/mcp/tools/portfolio/#get_performance) · Lesing · aktiver agenttilgang og lås opp appen
+- [get_snapshot_detail](https://worthtrail.app/no/mcp/tools/portfolio/#get_snapshot_detail) · Lesing · aktiver agenttilgang og lås opp appen
+- [get_snapshots](https://worthtrail.app/no/mcp/tools/portfolio/#get_snapshots) · Lesing · aktiver agenttilgang og lås opp appen
+- [list_liabilities](https://worthtrail.app/no/mcp/tools/portfolio/#list_liabilities) · Lesing · aktiver agenttilgang og lås opp appen
+- [list_positions](https://worthtrail.app/no/mcp/tools/portfolio/#list_positions) · Lesing · aktiver agenttilgang og lås opp appen
+- [list_snapshot_records](https://worthtrail.app/no/mcp/tools/portfolio/#list_snapshot_records) · Lesing · aktiver agenttilgang og lås opp appen
+- [set_base_currency](https://worthtrail.app/no/mcp/tools/portfolio/#set_base_currency) · Skriving · tillat registrering og bekreft forhåndsvisningen
+- [update_fire_settings](https://worthtrail.app/no/mcp/tools/portfolio/#update_fire_settings) · Skriving · tillat registrering og bekreft forhåndsvisningen
+
+### [Verdipapirhandler og kontobevegelser](https://worthtrail.app/no/mcp/tools/transactions/)
+
+- [correct_holding](https://worthtrail.app/no/mcp/tools/transactions/#correct_holding) · Skriving · tillat registrering og bekreft forhåndsvisningen
+- [delete_transaction](https://worthtrail.app/no/mcp/tools/transactions/#delete_transaction) · Skriving · tillat registrering og bekreft forhåndsvisningen
+- [list_history](https://worthtrail.app/no/mcp/tools/transactions/#list_history) · Lesing · aktiver agenttilgang og lås opp appen
+- [list_transactions](https://worthtrail.app/no/mcp/tools/transactions/#list_transactions) · Lesing · aktiver agenttilgang og lås opp appen
+- [record_batch_transactions](https://worthtrail.app/no/mcp/tools/transactions/#record_batch_transactions) · Skriving · tillat registrering og bekreft forhåndsvisningen
+- [record_buy](https://worthtrail.app/no/mcp/tools/transactions/#record_buy) · Skriving · tillat registrering og bekreft forhåndsvisningen
+- [record_cash_change](https://worthtrail.app/no/mcp/tools/transactions/#record_cash_change) · Skriving · tillat registrering og bekreft forhåndsvisningen
+- [record_cash_fee](https://worthtrail.app/no/mcp/tools/transactions/#record_cash_fee) · Skriving · tillat registrering og bekreft forhåndsvisningen
+- [record_cash_interest](https://worthtrail.app/no/mcp/tools/transactions/#record_cash_interest) · Skriving · tillat registrering og bekreft forhåndsvisningen
+- [record_cash_transfer](https://worthtrail.app/no/mcp/tools/transactions/#record_cash_transfer) · Skriving · tillat registrering og bekreft forhåndsvisningen
+- [record_corporate_action](https://worthtrail.app/no/mcp/tools/transactions/#record_corporate_action) · Skriving · tillat registrering og bekreft forhåndsvisningen
+- [record_sell](https://worthtrail.app/no/mcp/tools/transactions/#record_sell) · Skriving · tillat registrering og bekreft forhåndsvisningen
+- [record_unit_yield](https://worthtrail.app/no/mcp/tools/transactions/#record_unit_yield) · Skriving · tillat registrering og bekreft forhåndsvisningen
+- [update_cash_transaction](https://worthtrail.app/no/mcp/tools/transactions/#update_cash_transaction) · Skriving · tillat registrering og bekreft forhåndsvisningen
+- [update_transaction](https://worthtrail.app/no/mcp/tools/transactions/#update_transaction) · Skriving · tillat registrering og bekreft forhåndsvisningen
+
+### [Beholdning, kontoer og tagger](https://worthtrail.app/no/mcp/tools/assets/)
+
+- [add_cash_account](https://worthtrail.app/no/mcp/tools/assets/#add_cash_account) · Skriving · tillat registrering og bekreft forhåndsvisningen
+- [add_manual_asset](https://worthtrail.app/no/mcp/tools/assets/#add_manual_asset) · Skriving · tillat registrering og bekreft forhåndsvisningen
+- [add_market_asset](https://worthtrail.app/no/mcp/tools/assets/#add_market_asset) · Skriving · tillat registrering og bekreft forhåndsvisningen
+- [add_market_assets](https://worthtrail.app/no/mcp/tools/assets/#add_market_assets) · Skriving · tillat registrering og bekreft forhåndsvisningen
+- [close_position](https://worthtrail.app/no/mcp/tools/assets/#close_position) · Skriving · tillat registrering og bekreft forhåndsvisningen
+- [delete_asset](https://worthtrail.app/no/mcp/tools/assets/#delete_asset) · Skriving · tillat registrering og bekreft forhåndsvisningen
+- [delete_asset_price](https://worthtrail.app/no/mcp/tools/assets/#delete_asset_price) · Skriving · tillat registrering og bekreft forhåndsvisningen
+- [delete_tag_group](https://worthtrail.app/no/mcp/tools/assets/#delete_tag_group) · Skriving · tillat registrering og bekreft forhåndsvisningen
+- [list_asset_prices](https://worthtrail.app/no/mcp/tools/assets/#list_asset_prices) · Lesing · aktiver agenttilgang og lås opp appen
+- [list_closed_positions](https://worthtrail.app/no/mcp/tools/assets/#list_closed_positions) · Lesing · aktiver agenttilgang og lås opp appen
+- [list_deleted_records](https://worthtrail.app/no/mcp/tools/assets/#list_deleted_records) · Lesing · aktiver agenttilgang og lås opp appen
+- [list_tags](https://worthtrail.app/no/mcp/tools/assets/#list_tags) · Lesing · aktiver agenttilgang og lås opp appen
+- [record_asset_price](https://worthtrail.app/no/mcp/tools/assets/#record_asset_price) · Skriving · tillat registrering og bekreft forhåndsvisningen
+- [save_tag_group](https://worthtrail.app/no/mcp/tools/assets/#save_tag_group) · Skriving · tillat registrering og bekreft forhåndsvisningen
+- [search_assets](https://worthtrail.app/no/mcp/tools/assets/#search_assets) · Lesing · aktiver agenttilgang og lås opp appen
+- [update_asset](https://worthtrail.app/no/mcp/tools/assets/#update_asset) · Skriving · tillat registrering og bekreft forhåndsvisningen
+- [update_closing_record](https://worthtrail.app/no/mcp/tools/assets/#update_closing_record) · Skriving · tillat registrering og bekreft forhåndsvisningen
+
+### [Utbytte og avstemming av kontoutskrifter](https://worthtrail.app/no/mcp/tools/income/)
+
+- [get_dividend_forecast](https://worthtrail.app/no/mcp/tools/income/#get_dividend_forecast) · Lesing · aktiver agenttilgang og lås opp appen
+- [get_dividend_settings](https://worthtrail.app/no/mcp/tools/income/#get_dividend_settings) · Lesing · aktiver agenttilgang og lås opp appen
+- [get_reconciliation](https://worthtrail.app/no/mcp/tools/income/#get_reconciliation) · Lesing · aktiver agenttilgang og lås opp appen
+- [list_dividend_events](https://worthtrail.app/no/mcp/tools/income/#list_dividend_events) · Lesing · aktiver agenttilgang og lås opp appen
+- [list_dividends](https://worthtrail.app/no/mcp/tools/income/#list_dividends) · Lesing · aktiver agenttilgang og lås opp appen
+- [record_reconciliation](https://worthtrail.app/no/mcp/tools/income/#record_reconciliation) · Skriving · tillat registrering og bekreft forhåndsvisningen
+- [record_statement_dividend](https://worthtrail.app/no/mcp/tools/income/#record_statement_dividend) · Skriving · tillat registrering og bekreft forhåndsvisningen
+- [set_dividend_basis_tag_group](https://worthtrail.app/no/mcp/tools/income/#set_dividend_basis_tag_group) · Skriving · tillat registrering og bekreft forhåndsvisningen
+- [set_dividend_ignored](https://worthtrail.app/no/mcp/tools/income/#set_dividend_ignored) · Skriving · tillat registrering og bekreft forhåndsvisningen
+- [update_dividend_default](https://worthtrail.app/no/mcp/tools/income/#update_dividend_default) · Skriving · tillat registrering og bekreft forhåndsvisningen
+- [update_dividend_record](https://worthtrail.app/no/mcp/tools/income/#update_dividend_record) · Skriving · tillat registrering og bekreft forhåndsvisningen
+- [update_dividend_setting](https://worthtrail.app/no/mcp/tools/income/#update_dividend_setting) · Skriving · tillat registrering og bekreft forhåndsvisningen
+
+### [Gjeld, fastrenteinnskudd og faste planer](https://worthtrail.app/no/mcp/tools/plans/)
+
+- [add_liability](https://worthtrail.app/no/mcp/tools/plans/#add_liability) · Skriving · tillat registrering og bekreft forhåndsvisningen
+- [delete_liability](https://worthtrail.app/no/mcp/tools/plans/#delete_liability) · Skriving · tillat registrering og bekreft forhåndsvisningen
+- [list_liability_transactions](https://worthtrail.app/no/mcp/tools/plans/#list_liability_transactions) · Lesing · aktiver agenttilgang og lås opp appen
+- [list_plan_occurrences](https://worthtrail.app/no/mcp/tools/plans/#list_plan_occurrences) · Lesing · aktiver agenttilgang og lås opp appen
+- [list_recurring_plans](https://worthtrail.app/no/mcp/tools/plans/#list_recurring_plans) · Lesing · aktiver agenttilgang og lås opp appen
+- [list_term_deposit_events](https://worthtrail.app/no/mcp/tools/plans/#list_term_deposit_events) · Lesing · aktiver agenttilgang og lås opp appen
+- [list_term_deposits](https://worthtrail.app/no/mcp/tools/plans/#list_term_deposits) · Lesing · aktiver agenttilgang og lås opp appen
+- [open_term_deposit](https://worthtrail.app/no/mcp/tools/plans/#open_term_deposit) · Skriving · tillat registrering og bekreft forhåndsvisningen
+- [record_liability_increase](https://worthtrail.app/no/mcp/tools/plans/#record_liability_increase) · Skriving · tillat registrering og bekreft forhåndsvisningen
+- [record_liability_repayment](https://worthtrail.app/no/mcp/tools/plans/#record_liability_repayment) · Skriving · tillat registrering og bekreft forhåndsvisningen
+- [save_investment_plan](https://worthtrail.app/no/mcp/tools/plans/#save_investment_plan) · Skriving · tillat registrering og bekreft forhåndsvisningen
+- [save_repayment_plan](https://worthtrail.app/no/mcp/tools/plans/#save_repayment_plan) · Skriving · tillat registrering og bekreft forhåndsvisningen
+- [set_liability_balance](https://worthtrail.app/no/mcp/tools/plans/#set_liability_balance) · Skriving · tillat registrering og bekreft forhåndsvisningen
+- [set_plan_state](https://worthtrail.app/no/mcp/tools/plans/#set_plan_state) · Skriving · tillat registrering og bekreft forhåndsvisningen
+- [settle_term_deposit](https://worthtrail.app/no/mcp/tools/plans/#settle_term_deposit) · Skriving · tillat registrering og bekreft forhåndsvisningen
+- [update_liability](https://worthtrail.app/no/mcp/tools/plans/#update_liability) · Skriving · tillat registrering og bekreft forhåndsvisningen
+
+### [Opsjonskontrakter og oppgjør](https://worthtrail.app/no/mcp/tools/options/)
+
+- [add_option_position](https://worthtrail.app/no/mcp/tools/options/#add_option_position) · Skriving · tillat registrering og bekreft forhåndsvisningen
+- [record_option_assignment](https://worthtrail.app/no/mcp/tools/options/#record_option_assignment) · Skriving · tillat registrering og bekreft forhåndsvisningen
+- [record_option_expiration](https://worthtrail.app/no/mcp/tools/options/#record_option_expiration) · Skriving · tillat registrering og bekreft forhåndsvisningen
+- [search_option_chain](https://worthtrail.app/no/mcp/tools/options/#search_option_chain) · Lesing · aktiver agenttilgang og lås opp appen
+
+### [Agentens endringer og sikkerhetskopier](https://worthtrail.app/no/mcp/tools/access/)
+
+- [get_backup_status](https://worthtrail.app/no/mcp/tools/access/#get_backup_status) · Lesing · aktiver agenttilgang og lås opp appen
+- [list_agent_changes](https://worthtrail.app/no/mcp/tools/access/#list_agent_changes) · Lesing · aktiver agenttilgang og lås opp appen
+- [undo_agent_change](https://worthtrail.app/no/mcp/tools/access/#undo_agent_change) · Skriving · tillat registrering og bekreft forhåndsvisningen
+- [upload_backup](https://worthtrail.app/no/mcp/tools/access/#upload_backup) · Skriving · tillat registrering og bekreft forhåndsvisningen

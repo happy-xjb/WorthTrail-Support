@@ -20,10 +20,10 @@
     "disclaimer": "WorthTrail est destiné uniquement au suivi et à l’analyse personnelle de votre patrimoine et ne fournit aucun conseil en investissement. Les données de marché peuvent être différées, incomplètes ou inexactes. Référez-vous toujours à vos comptes et relevés officiels."
   },
   "home": {
-    "title": "WorthTrail — Suivi privé de patrimoine net et portefeuille sur iOS et Mac (sans connexion bancaire)",
-    "meta_description": "WorthTrail est un suivi de patrimoine net privé sur iPhone, iPad et Mac — sans connexion bancaire, serveur MCP local intégré pour assistants IA, actions, ETF, dépôts à terme et achat unique.",
-    "og_title": "WorthTrail — Suivi privé de patrimoine net et portefeuille (sans connexion bancaire)",
-    "og_description": "Un registre privé et apaisé pour actions, ETF, fonds, crypto, dépôts à terme, immobilier et dettes sur iPhone, iPad et Mac. Zéro connexion bancaire, synchro iCloud privée, achat à vie et serveur MCP Mac.",
+    "title": "Suivi du patrimoine et des placements | WorthTrail",
+    "meta_description": "Rassemblez positions, liquidités, dépôts à terme et dettes dans un registre sur votre appareil. Suivez les gains et pertes, les dividendes et votre objectif FIRE dans plusieurs devises.",
+    "og_title": "Suivi du patrimoine et des placements | WorthTrail",
+    "og_description": "Rassemblez positions, liquidités, dépôts à terme et dettes dans un registre sur votre appareil. Suivez les gains et pertes, les dividendes et votre objectif FIRE dans plusieurs devises.",
     "offer_currency": "USD",
     "offer_prices": [
       "2.99",
@@ -36,9 +36,9 @@
       "WorthTrail Pro Annuel (Actifs illimités)",
       "WorthTrail Pro À vie (Achat unique, actifs illimités)"
     ],
-    "hero_eyebrow": "Registre patrimonial privé · iPhone · iPad · Mac",
-    "hero_h1": "Un registre discret et privé pour l’ensemble de votre patrimoine net.",
-    "hero_lead_html": "<strong>WorthTrail</strong> est un gestionnaire de patrimoine net et de portefeuille local-first pour vos appareils Apple. Suivez actions mondiales, ETF, fonds, crypto, options, dépôts à terme, immobilier et dettes en plusieurs devises — stockés uniquement sur votre appareil et votre iCloud privé, <strong>sans aucune connexion bancaire</strong>, avec un serveur MCP local intégré pour interroger Claude ou d’autres assistants IA en toute confidentialité.",
+    "hero_eyebrow": "Suivi du patrimoine et des placements",
+    "hero_h1": "Suivez votre patrimoine sans connexion bancaire",
+    "hero_lead_html": "Rassemblez positions, liquidités, dépôts à terme et dettes dans un registre sur votre appareil. Suivez les gains et pertes, les dividendes et votre objectif FIRE dans plusieurs devises.",
     "cta_primary": "Télécharger sur l’App Store",
     "cta_secondary": "Comparer les alternatives",
     "hero_trust": [
@@ -167,19 +167,51 @@
         "desc": "contact rapide, diagnostic chiffré et guides pratiques."
       },
       {
-        "href": "/llms.txt",
+        "href": "/fr/llms.txt",
         "title": "llms.txt",
         "desc": "résumé structuré pour les outils d’IA et moteurs de recherche."
       }
     ]
   },
   "faq": {
-    "title": "FAQ WorthTrail — Suivi de patrimoine sans connexion bancaire",
-    "meta_description": "Réponses aux questions courantes sur WorthTrail : confidentialité sans connexion bancaire, actifs multidevises, achat unique, dividendes, FIRE, sources de données et MCP local.",
+    "title": "FAQ et faits | WorthTrail",
+    "meta_description": "Réponses sur le suivi du patrimoine, les opérations de portefeuille, les données privées et la connexion MCP locale.",
     "eyebrow": "Faits et réponses",
     "h1": "Questions fréquentes",
-    "lead": "Des réponses directes sur le modèle de confidentialité, les actifs suivis, les tarifs et le serveur MCP Mac de WorthTrail.",
+    "lead": "Réponses sur le suivi du patrimoine, les opérations de portefeuille, les données privées et la connexion MCP locale.",
     "items": [
+      {
+        "q": "Comment regrouper plusieurs comptes d’investissement ?",
+        "a_html": "Associez vos positions et liquidités à leurs comptes. La valeur nette déduit les dettes et convertit le total dans la devise de référence."
+      },
+      {
+        "q": "Puis-je enregistrer des achats et ventes de titres ?",
+        "a_html": "Indiquez la quantité, le cours d’exécution et les frais pour suivre le prix de revient et les plus ou moins-values, latentes ou réalisées."
+      },
+      {
+        "q": "Une IA peut-elle préparer mes écritures ?",
+        "a_html": "Un client compatible MCP peut transformer vos indications en écritures et vous présenter un aperçu à vérifier."
+      },
+      {
+        "q": "Puis-je enregistrer plusieurs opérations à la fois ?",
+        "a_html": "Un lot peut contenir jusqu’à 100 achats, ventes ou mouvements de liquidités pris en charge, à vérifier avant validation."
+      },
+      {
+        "q": "Comment reprendre l’historique de mes transactions ?",
+        "a_html": "Saisissez les positions et soldes d’ouverture avant les opérations datées. Un CSV ou une capture d’écran traitée sur l’appareil peut servir à importer les positions actuelles."
+      },
+      {
+        "q": "Puis-je utiliser Claude ou Codex ?",
+        "a_html": "Connectez un client compatible par MCP pour consulter le portefeuille et vérifier une opération proposée avant de l’enregistrer."
+      },
+      {
+        "q": "Les écritures nécessitent-elles une confirmation ?",
+        "a_html": "L’accès est en lecture seule par défaut. Après autorisation de l’écriture, chaque aperçu doit être confirmé."
+      },
+      {
+        "q": "Dois-je héberger un serveur ?",
+        "a_html": "Le service est intégré sur Mac. Sur iPhone ou iPad, une session sur le réseau local est possible lorsque l’app reste au premier plan."
+      },
       {
         "q": "WorthTrail demande-t-il de connecter un compte bancaire ou courtier ?",
         "a_plain": "Non. WorthTrail ne demande jamais d’identifiants bancaires ou de courtier et n’intègre ni Plaid ni d’agrégateur tiers. Vous saisissez vos positions directement, et les cours publics et taux de change se mettent à jour automatiquement.",

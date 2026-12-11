@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>WorthTrail FAQ — Följ nettoförmögenhet utan bankinloggning</title>
-  <meta name="description" content="Svar på vanliga frågor om WorthTrail: integritet utan bankinloggning, flera valutor, engångsköp, utdelningar, FIRE, datakällor och lokal MCP.">
+  <title>Vanliga frågor | WorthTrail</title>
+  <meta name="description" content="Svar om nettoförmögenhet, registrering av värdepappersaffärer, integritet och lokal MCP-anslutning.">
   <link rel="canonical" href="https://worthtrail.app/sv/faq/">
   <link rel="alternate" hreflang="en" href="https://worthtrail.app/faq/">
   <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/faq/">
@@ -21,19 +21,24 @@
   <link rel="alternate" hreflang="fi" href="https://worthtrail.app/fi/faq/">
   <link rel="alternate" hreflang="ru" href="https://worthtrail.app/ru/faq/">
   <link rel="alternate" hreflang="x-default" href="https://worthtrail.app/faq/">
+  <link rel="alternate" type="text/markdown" href="https://worthtrail.app/sv/faq/index.md">
   <script src="/assets/site-language.js" defer></script>
   <link rel="icon" type="image/png" href="/assets/icon-192.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WorthTrail">
-  <meta property="og:title" content="WorthTrail FAQ — Följ nettoförmögenhet utan bankinloggning">
-  <meta property="og:description" content="Svar på vanliga frågor om WorthTrail: integritet utan bankinloggning, flera valutor, engångsköp, utdelningar, FIRE, datakällor och lokal MCP.">
+  <meta property="og:title" content="Vanliga frågor | WorthTrail">
+  <meta property="og:description" content="Svar om nettoförmögenhet, registrering av värdepappersaffärer, integritet och lokal MCP-anslutning.">
   <meta property="og:url" content="https://worthtrail.app/sv/faq/">
-  <meta property="og:image" content="https://worthtrail.app/assets/screens/sv-overview.webp">
+  <meta property="og:image" content="https://worthtrail.app/assets/share.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WorthTrail">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="WorthTrail FAQ — Följ nettoförmögenhet utan bankinloggning">
-  <meta name="twitter:description" content="Svar på vanliga frågor om WorthTrail: integritet utan bankinloggning, flera valutor, engångsköp, utdelningar, FIRE, datakällor och lokal MCP.">
-  <meta name="twitter:image" content="https://worthtrail.app/assets/screens/sv-overview.webp">
+  <meta name="twitter:title" content="Vanliga frågor | WorthTrail">
+  <meta name="twitter:description" content="Svar om nettoförmögenhet, registrering av värdepappersaffärer, integritet och lokal MCP-anslutning.">
+  <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
   <link rel="stylesheet" href="/assets/style.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -42,6 +47,70 @@
       "@type": "FAQPage",
       "inLanguage": "sv",
       "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Hur samlar jag innehav från flera institut?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Märk innehav och likvida medel efter konto. Förmögenhetsöversikten drar av skulder och räknar om till din basvaluta."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kan jag registrera köp och försäljningar av aktier och fonder?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. Ange antal, avslutskurs och avgifter för att följa inköpsvärde samt realiserad och orealiserad vinst eller förlust."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kan en AI-assistent förbereda en transaktion?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En kompatibel MCP-klient kan förbereda en transaktion och visa ett underlag som du får granska."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kan jag registrera flera transaktioner samtidigt?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Du kan granska och bekräfta högst 100 köp, försäljningar eller likvidtransaktioner som stöds i ett steg."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hur registrerar jag äldre affärer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Börja med ingående innehav och saldon. Lägg därefter till transaktionerna i datumordning. Dagens innehav kan importeras via CSV eller en skärmdump som behandlas på enheten."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Fungerar det med Claude eller Codex?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Anslut en kompatibel klient via MCP. Läs först av portföljen och kontrollera transaktionen som föreslås."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Måste jag bekräfta ändringar från AI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Åtkomsten är skrivskyddad från början. Med skrivrättigheter godkänner du ändringen efter att ha granskat förhandsvisningen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Måste jag driva en egen server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tjänsten finns inbyggd på Mac. På iPhone och iPad kan du starta en session i det lokala nätverket medan appen är i förgrunden."
+          }
+        },
         {
           "@type": "Question",
           "name": "Kräver WorthTrail att man kopplar ett bank- eller mäklarkonto?",
@@ -117,14 +186,16 @@
       ],
       "@id": "https://worthtrail.app/sv/faq/#page",
       "url": "https://worthtrail.app/sv/faq/",
-      "name": "WorthTrail FAQ — Följ nettoförmögenhet utan bankinloggning",
-      "description": "Svar på vanliga frågor om WorthTrail: integritet utan bankinloggning, flera valutor, engångsköp, utdelningar, FIRE, datakällor och lokal MCP.",
+      "name": "Vanliga frågor | WorthTrail",
+      "description": "Svar om nettoförmögenhet, registrering av värdepappersaffärer, integritet och lokal MCP-anslutning.",
       "isPartOf": {
         "@id": "https://worthtrail.app/#website"
       },
       "about": {
         "@id": "https://worthtrail.app/#application"
-      }
+      },
+      "datePublished": "2026-11-27",
+      "dateModified": "2026-12-12"
     }
   ]
 }</script>
@@ -203,12 +274,52 @@
     <div class="hero-compact">
       <p class="eyebrow">Fakta &amp; svar</p>
       <h1>Vanliga frågor</h1>
-      <p class="lead">Raka svar om integritet, tillgångsslag, prissättning och den lokala lokal MCP-servern.</p>
+      <p class="lead">Svar om nettoförmögenhet, registrering av värdepappersaffärer, integritet och lokal MCP-anslutning.</p>
     </div>
   </div>
 
   <div class="page-sections container-narrow">
     <section class="section-compact">
+      <div class="faq-item">
+        <h2>Hur samlar jag innehav från flera institut?</h2>
+        <p>Märk innehav och likvida medel efter konto. Förmögenhetsöversikten drar av skulder och räknar om till din basvaluta.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>Kan jag registrera köp och försäljningar av aktier och fonder?</h2>
+        <p>Ja. Ange antal, avslutskurs och avgifter för att följa inköpsvärde samt realiserad och orealiserad vinst eller förlust.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>Kan en AI-assistent förbereda en transaktion?</h2>
+        <p>En kompatibel MCP-klient kan förbereda en transaktion och visa ett underlag som du får granska.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>Kan jag registrera flera transaktioner samtidigt?</h2>
+        <p>Du kan granska och bekräfta högst 100 köp, försäljningar eller likvidtransaktioner som stöds i ett steg.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>Hur registrerar jag äldre affärer?</h2>
+        <p>Börja med ingående innehav och saldon. Lägg därefter till transaktionerna i datumordning. Dagens innehav kan importeras via CSV eller en skärmdump som behandlas på enheten.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>Fungerar det med Claude eller Codex?</h2>
+        <p>Anslut en kompatibel klient via MCP. Läs först av portföljen och kontrollera transaktionen som föreslås.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>Måste jag bekräfta ändringar från AI?</h2>
+        <p>Åtkomsten är skrivskyddad från början. Med skrivrättigheter godkänner du ändringen efter att ha granskat förhandsvisningen.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>Måste jag driva en egen server?</h2>
+        <p>Tjänsten finns inbyggd på Mac. På iPhone och iPad kan du starta en session i det lokala nätverket medan appen är i förgrunden.</p>
+      </div>
+
       <div class="faq-item">
         <h2>Kräver WorthTrail att man kopplar ett bank- eller mäklarkonto?</h2>
         <p><strong>Nej.</strong> WorthTrail är medvetet byggt utan bankinloggning och utan Plaid. Du lägger in innehav, kontanter, bundet sparande och skulder direkt, medan marknadskurser och växelkurser uppdateras automatiskt.</p>
@@ -255,7 +366,8 @@
       </div>
     </section>
   </div>
-  </main>
+  <p class="page-updated container-narrow">Uppdaterad <time datetime="2026-12-12">2026-12-12</time></p>
+</main>
 
   <footer class="site-footer">
     <div class="container">
@@ -268,6 +380,7 @@
         <a href="/sv/support/">Support</a>
         <a href="/sv/mcp/tools/">Referens för MCP-verktyg</a>
         <a href="/sv/changelog/">Versionshistorik</a>
+        <a href="/sv/llms.txt">llms.txt</a>
         <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
       </div>
       <p class="disclaimer">WorthTrail är endast avsett för personlig bokföring och analys av tillgångar och utgör inte investeringsrådgivning. Marknadsdata kan vara fördröjda, ofullständiga eller felaktiga. Kontrollera alltid dina faktiska konton och officiella kontoutdrag.</p>

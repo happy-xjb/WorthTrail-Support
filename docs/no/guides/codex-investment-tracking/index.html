@@ -21,6 +21,7 @@
   <link rel="alternate" hreflang="fi" href="https://worthtrail.app/fi/guides/codex-investment-tracking/">
   <link rel="alternate" hreflang="ru" href="https://worthtrail.app/ru/guides/codex-investment-tracking/">
   <link rel="alternate" hreflang="x-default" href="https://worthtrail.app/guides/codex-investment-tracking/">
+  <link rel="alternate" type="text/markdown" href="https://worthtrail.app/no/guides/codex-investment-tracking/index.md">
   <script src="/assets/site-language.js" defer></script>
   <link rel="icon" type="image/png" href="/assets/icon-192.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -29,11 +30,15 @@
   <meta property="og:title" content="Registrer aksje- og fondshandler med Codex | WorthTrail">
   <meta property="og:description" content="Konfigurer en lokal Codex MCP-tilkobling, sjekk porteføljen din og se gjennom en historisk fondstransaksjon før den registreres.">
   <meta property="og:url" content="https://worthtrail.app/no/guides/codex-investment-tracking/">
-  <meta property="og:image" content="https://worthtrail.app/assets/screens/no-overview.webp">
+  <meta property="og:image" content="https://worthtrail.app/assets/share.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WorthTrail">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Registrer aksje- og fondshandler med Codex | WorthTrail">
   <meta name="twitter:description" content="Konfigurer en lokal Codex MCP-tilkobling, sjekk porteføljen din og se gjennom en historisk fondstransaksjon før den registreres.">
-  <meta name="twitter:image" content="https://worthtrail.app/assets/screens/no-overview.webp">
+  <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
   <link rel="stylesheet" href="/assets/style.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -52,7 +57,9 @@
       },
       "about": {
         "@id": "https://worthtrail.app/#application"
-      }
+      },
+      "datePublished": "2026-12-11",
+      "dateModified": "2026-12-11"
     },
     {
       "@type": "BreadcrumbList",
@@ -73,7 +80,25 @@
       "@id": "https://worthtrail.app/no/guides/codex-investment-tracking/#breadcrumbs"
     },
     {
-      "@type": "WebPage",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Gir tilkobling av Codex den handelsautoritet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Den kan spørre og, med opptak aktivert, oppdatere WorthTrail hovedbok. Tjenesten har ingen legitimasjon for meglerhandel."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hvorfor utløp en bekreftet samtale?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sjekk gjeldende økt og token. Be om en ny forhåndsvisning, se gjennom radene på nytt og send den nye koden med uendrede argumenter."
+          }
+        }
+      ],
       "@id": "https://worthtrail.app/no/guides/codex-investment-tracking/#page",
       "url": "https://worthtrail.app/no/guides/codex-investment-tracking/",
       "name": "Registrer aksje- og fondshandler med Codex | WorthTrail",
@@ -87,7 +112,9 @@
       },
       "breadcrumb": {
         "@id": "https://worthtrail.app/no/guides/codex-investment-tracking/#breadcrumbs"
-      }
+      },
+      "datePublished": "2026-12-11",
+      "dateModified": "2026-12-11"
     }
   ]
 }</script>
@@ -172,6 +199,7 @@ bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"</code></pre></section>
 <section><h2>Forhåndsvis en fondsinnløsning</h2><p>Spør "Match denne erklæringen til mitt fond under megler B. Forhåndsvis innløsning av 50-enheter til 1.20, gebyr 0.50, i fondets valuta." Codex leverer den matchede ID-en til <code>record_sell</code>. Sjekk utførelsesdatoen og gjenværende enheter. Med opptak aktivert, godkjenne forhåndsvisningen og be Codex om å bekrefte den lagrede raden.</p><p>For en lokal erklæringsfil, gi klientapplikasjonen tilgang bare til den relevante filen. Be om et utkast til tvetydige rader før du sender noen skriveanrop. <a href="https://developers.openai.com/codex/mcp/">Codex MCP konfigurasjon</a>.</p></section><section><h2>Ofte stilte spørsmål</h2><h3>Gir tilkobling av Codex den handelsautoritet?</h3><p>Den kan spørre og, med opptak aktivert, oppdatere WorthTrail hovedbok. Tjenesten har ingen legitimasjon for meglerhandel.</p><h3>Hvorfor utløp en bekreftet samtale?</h3><p>Sjekk gjeldende økt og token. Be om en ny forhåndsvisning, se gjennom radene på nytt og send den nye koden med uendrede argumenter.</p></section><p class="availability">Innfødte transaksjonsgrupper kom på Mac i 1.4.64. iPhone og iPad LAN-økter ankom i 1.4.65. Regler sjekket mot 1.4.69.</p><section><h2>Relaterte veiledninger</h2><ul><li><a href="/no/mcp/">Se formuen og registrer handler</a></li><li><a href="/no/guides/ai-investment-tracker/">Registrer aksje- og fondshandler med en KI-assistent</a></li><li><a href="/no/guides/bulk-investment-transactions/">Registrer handlene fra en kontoutskrift samlet</a></li><li><a href="/no/mcp/tools/transactions/">Verdipapirhandler og kontobevegelser</a></li></ul></section>
     <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163">Last ned i App Store</a></p>
   </div>
+<p class="page-updated container-narrow">Oppdatert <time datetime="2026-12-11">2026-12-11</time></p>
 </main>
   <footer class="site-footer">
     <div class="container">
@@ -185,6 +213,7 @@ bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"</code></pre></section>
         <a href="/no/support/">Støtte</a>
         <a href="/no/mcp/tools/">Oversikt over MCP-verktøy</a>
         <a href="/no/changelog/">Versjonshistorikk</a>
+        <a href="/no/llms.txt">llms.txt</a>
         <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
       </div>
       <p class="disclaimer">WorthTrail er kun ment for personlig registrering og analyse av eiendeler og gir ikke investeringsråd. Markedsdata kan være forsinket, ufullstendige eller unøyaktige. Vis alltid til dine faktiske kontoer og offisielle kontoutskrifter.</p>

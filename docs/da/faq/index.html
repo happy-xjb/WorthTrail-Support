@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>WorthTrail FAQ — Formueoversigt uden banklogin</title>
-  <meta name="description" content="Svar på ofte stillede spørgsmål om WorthTrail: privatliv uden banklogin, flere valutaer, engangskøb, udbytte, FIRE, datakilder og lokal MCP.">
+  <title>Ofte stillede spørgsmål | WorthTrail</title>
+  <meta name="description" content="Svar om formue, registrering af handler, databeskyttelse og lokal MCP-forbindelse.">
   <link rel="canonical" href="https://worthtrail.app/da/faq/">
   <link rel="alternate" hreflang="en" href="https://worthtrail.app/faq/">
   <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/faq/">
@@ -21,19 +21,24 @@
   <link rel="alternate" hreflang="fi" href="https://worthtrail.app/fi/faq/">
   <link rel="alternate" hreflang="ru" href="https://worthtrail.app/ru/faq/">
   <link rel="alternate" hreflang="x-default" href="https://worthtrail.app/faq/">
+  <link rel="alternate" type="text/markdown" href="https://worthtrail.app/da/faq/index.md">
   <script src="/assets/site-language.js" defer></script>
   <link rel="icon" type="image/png" href="/assets/icon-192.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WorthTrail">
-  <meta property="og:title" content="WorthTrail FAQ — Formueoversigt uden banklogin">
-  <meta property="og:description" content="Svar på ofte stillede spørgsmål om WorthTrail: privatliv uden banklogin, flere valutaer, engangskøb, udbytte, FIRE, datakilder og lokal MCP.">
+  <meta property="og:title" content="Ofte stillede spørgsmål | WorthTrail">
+  <meta property="og:description" content="Svar om formue, registrering af handler, databeskyttelse og lokal MCP-forbindelse.">
   <meta property="og:url" content="https://worthtrail.app/da/faq/">
-  <meta property="og:image" content="https://worthtrail.app/assets/screens/da-overview.webp">
+  <meta property="og:image" content="https://worthtrail.app/assets/share.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WorthTrail">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="WorthTrail FAQ — Formueoversigt uden banklogin">
-  <meta name="twitter:description" content="Svar på ofte stillede spørgsmål om WorthTrail: privatliv uden banklogin, flere valutaer, engangskøb, udbytte, FIRE, datakilder og lokal MCP.">
-  <meta name="twitter:image" content="https://worthtrail.app/assets/screens/da-overview.webp">
+  <meta name="twitter:title" content="Ofte stillede spørgsmål | WorthTrail">
+  <meta name="twitter:description" content="Svar om formue, registrering af handler, databeskyttelse og lokal MCP-forbindelse.">
+  <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
   <link rel="stylesheet" href="/assets/style.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -42,6 +47,70 @@
       "@type": "FAQPage",
       "inLanguage": "da",
       "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Hvordan samler jeg beholdninger fra flere depoter?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Giv beholdninger og likvidkonti et kontotag. Formueoversigten trækker gælden fra og viser beløbet i basisvalutaen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kan jeg registrere handler med aktier og fonde?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. Registrér antal, handelskurs og omkostninger for at følge kostpris samt realiserede og urealiserede gevinster eller tab."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kan en AI-assistent klargøre en handel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En kompatibel MCP-klient kan klargøre en post ud fra dine oplysninger og vise den til gennemsyn."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kan jeg registrere flere handler på én gang?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Du kan gennemgå og bekræfte op til 100 understøttede køb, salg eller kontohændelser samlet."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hvordan efterregistrerer jeg gamle handler?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Start med begyndelsesbeholdninger og saldi, og tilføj handlerne i datoorden. Aktuelle beholdninger kan importeres via CSV eller et skærmbillede behandlet på enheden."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kan jeg bruge Claude eller Codex?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tilslut en kompatibel klient via MCP. Kontrollér først porteføljen og derefter udkastet til posteringen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kræver ændringer fra AI en bekræftelse?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Klienten har som udgangspunkt kun læseadgang. Hvis du giver skriveadgang, skal du godkende ændringen i forhåndsvisningen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Skal jeg have min egen server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tjenesten er indbygget på Mac. På iPhone og iPad kan du bruge en session på lokalnettet, mens appen er i forgrunden."
+          }
+        },
         {
           "@type": "Question",
           "name": "Kræver WorthTrail tilslutning af en bank- eller mæglerkonto?",
@@ -117,14 +186,16 @@
       ],
       "@id": "https://worthtrail.app/da/faq/#page",
       "url": "https://worthtrail.app/da/faq/",
-      "name": "WorthTrail FAQ — Formueoversigt uden banklogin",
-      "description": "Svar på ofte stillede spørgsmål om WorthTrail: privatliv uden banklogin, flere valutaer, engangskøb, udbytte, FIRE, datakilder og lokal MCP.",
+      "name": "Ofte stillede spørgsmål | WorthTrail",
+      "description": "Svar om formue, registrering af handler, databeskyttelse og lokal MCP-forbindelse.",
       "isPartOf": {
         "@id": "https://worthtrail.app/#website"
       },
       "about": {
         "@id": "https://worthtrail.app/#application"
-      }
+      },
+      "datePublished": "2026-11-27",
+      "dateModified": "2026-12-12"
     }
   ]
 }</script>
@@ -203,12 +274,52 @@
     <div class="hero-compact">
       <p class="eyebrow">Fakta &amp; svar</p>
       <h1>Ofte stillede spørgsmål</h1>
-      <p class="lead">Klare svar om privatliv, aktivtyper, priser og den lokale lokal MCP-server.</p>
+      <p class="lead">Svar om formue, registrering af handler, databeskyttelse og lokal MCP-forbindelse.</p>
     </div>
   </div>
 
   <div class="page-sections container-narrow">
     <section class="section-compact">
+      <div class="faq-item">
+        <h2>Hvordan samler jeg beholdninger fra flere depoter?</h2>
+        <p>Giv beholdninger og likvidkonti et kontotag. Formueoversigten trækker gælden fra og viser beløbet i basisvalutaen.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>Kan jeg registrere handler med aktier og fonde?</h2>
+        <p>Ja. Registrér antal, handelskurs og omkostninger for at følge kostpris samt realiserede og urealiserede gevinster eller tab.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>Kan en AI-assistent klargøre en handel?</h2>
+        <p>En kompatibel MCP-klient kan klargøre en post ud fra dine oplysninger og vise den til gennemsyn.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>Kan jeg registrere flere handler på én gang?</h2>
+        <p>Du kan gennemgå og bekræfte op til 100 understøttede køb, salg eller kontohændelser samlet.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>Hvordan efterregistrerer jeg gamle handler?</h2>
+        <p>Start med begyndelsesbeholdninger og saldi, og tilføj handlerne i datoorden. Aktuelle beholdninger kan importeres via CSV eller et skærmbillede behandlet på enheden.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>Kan jeg bruge Claude eller Codex?</h2>
+        <p>Tilslut en kompatibel klient via MCP. Kontrollér først porteføljen og derefter udkastet til posteringen.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>Kræver ændringer fra AI en bekræftelse?</h2>
+        <p>Klienten har som udgangspunkt kun læseadgang. Hvis du giver skriveadgang, skal du godkende ændringen i forhåndsvisningen.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>Skal jeg have min egen server?</h2>
+        <p>Tjenesten er indbygget på Mac. På iPhone og iPad kan du bruge en session på lokalnettet, mens appen er i forgrunden.</p>
+      </div>
+
       <div class="faq-item">
         <h2>Kræver WorthTrail tilslutning af en bank- eller mæglerkonto?</h2>
         <p><strong>Nej.</strong> WorthTrail er bevidst bygget uden banklogin og uden Plaid. Du registrerer beholdninger, kontanter, tidsindskud og forpligtelser direkte, mens offentlige markeds- og valutakurser opdateres automatisk.</p>
@@ -255,7 +366,8 @@
       </div>
     </section>
   </div>
-  </main>
+  <p class="page-updated container-narrow">Opdateret <time datetime="2026-12-12">2026-12-12</time></p>
+</main>
 
   <footer class="site-footer">
     <div class="container">
@@ -268,6 +380,7 @@
         <a href="/da/support/">Support</a>
         <a href="/da/mcp/tools/">Oversigt over MCP-værktøjer</a>
         <a href="/da/changelog/">Versionshistorik</a>
+        <a href="/da/llms.txt">llms.txt</a>
         <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
       </div>
       <p class="disclaimer">WorthTrail er udelukkende beregnet til personlig formueoversigt og analyse og udgør ikke investeringsrådgivning. Markedsdata kan være forsinkede, ufuldstændige eller unøjagtige. Henvis altid til dine faktiske konti og officielle opgørelser.</p>

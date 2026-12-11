@@ -20,10 +20,10 @@
     "disclaimer": "WorthTrail dient ausschließlich der persönlichen Vermögensaufzeichnung und -analyse und stellt keine Anlageberatung dar. Marktdaten können verzögert, unvollständig oder ungenau sein. Maßgeblich sind stets Ihre tatsächlichen Konten und offiziellen Abrechnungen."
   },
   "home": {
-    "title": "WorthTrail — Privater Nettovermögens- & Depot-Tracker für iOS & Mac (ohne Bank-Login)",
-    "meta_description": "WorthTrail ist ein privater Nettovermögens- & Portfolio-Tracker für iPhone, iPad & Mac – ohne Bank-Login, mit lokalem MCP-Server für KI-Assistenten, Aktien, ETFs, Festgeld & Einmalkauf.",
-    "og_title": "WorthTrail — Privater Nettovermögens- & Portfolio-Tracker (ohne Bank-Login)",
-    "og_description": "Ein ruhiges, privates Vermögensbuch für Aktien, ETFs, Fonds, Krypto, Festgeld, Immobilien und Verbindlichkeiten auf iPhone, iPad und Mac. Ohne Bank-Login, mit privatem iCloud-Sync, Einmalkauf und lokalem MCP-Server (Mac & iOS-LAN).",
+    "title": "Nettovermögen und Depot im Blick | WorthTrail",
+    "meta_description": "Erfassen Sie Wertpapiere, Guthaben, Festgeld und Verbindlichkeiten gerätebasiert. Verfolgen Sie Gewinne, Dividenden und Ihre FIRE-Planung über mehrere Depots und Währungen hinweg.",
+    "og_title": "Nettovermögen und Depot im Blick | WorthTrail",
+    "og_description": "Erfassen Sie Wertpapiere, Guthaben, Festgeld und Verbindlichkeiten gerätebasiert. Verfolgen Sie Gewinne, Dividenden und Ihre FIRE-Planung über mehrere Depots und Währungen hinweg.",
     "offer_currency": "USD",
     "offer_prices": [
       "2.99",
@@ -36,9 +36,9 @@
       "WorthTrail Pro Jährlich (Unbegrenzte Positionen)",
       "WorthTrail Pro Einmalkauf (Unbegrenzte Positionen)"
     ],
-    "hero_eyebrow": "Privates Vermögensbuch · iPhone · iPad · Mac",
-    "hero_h1": "Ein ruhiges, privates Buch für Ihr gesamtes Nettovermögen.",
-    "hero_lead_html": "<strong>WorthTrail</strong> ist ein lokal gespeicherter Nettovermögens- und Depot-Tracker für Apple-Geräte. Verwalten Sie weltweite Aktien, ETFs, Fonds, Krypto, Optionen, Festgeld, Immobilien und Verbindlichkeiten über mehrere Währungen hinweg – ausschließlich auf Ihrem Gerät und in Ihrer privaten iCloud, <strong>ganz ohne Bank-Login</strong>, und auf Wunsch lokal per integriertem MCP-Server mit Claude oder anderen KI-Assistenten abfragbar.",
+    "hero_eyebrow": "Nettovermögen und Depot im Blick",
+    "hero_h1": "Nettovermögen im Blick, ohne Bank-Login",
+    "hero_lead_html": "Erfassen Sie Wertpapiere, Guthaben, Festgeld und Verbindlichkeiten gerätebasiert. Verfolgen Sie Gewinne, Dividenden und Ihre FIRE-Planung über mehrere Depots und Währungen hinweg.",
     "cta_primary": "Im App Store laden",
     "cta_secondary": "Alternativen vergleichen",
     "hero_trust": [
@@ -167,19 +167,51 @@
         "desc": "Kontaktoptionen, verschlüsselte Diagnosedatei und Kurzhilfen."
       },
       {
-        "href": "/llms.txt",
+        "href": "/de/llms.txt",
         "title": "llms.txt",
         "desc": "Strukturierte Kurzübersicht für KI-Tools und Suchmaschinen."
       }
     ]
   },
   "faq": {
-    "title": "WorthTrail FAQ & Produktfakten — Nettovermögen ohne Bank-Login",
-    "meta_description": "Antworten auf häufige Fragen zu WorthTrail: Datenschutz ohne Bank-Login, Multi-Währungs-Vermögen, Einmalkauf, Dividenden, FIRE, Datenquellen und lokaler MCP.",
+    "title": "FAQ & Fakten | WorthTrail",
+    "meta_description": "Antworten zum Nettovermögen, zu Depotbuchungen, Datenschutz und zur optionalen lokalen MCP-Verbindung.",
     "eyebrow": "Fakten & Antworten",
     "h1": "Häufig gestellte Fragen",
-    "lead": "Klare Antworten zum Datenschutzmodell, den unterstützten Anlageklassen, Preisen und dem lokalen lokalen MCP-Server.",
+    "lead": "Antworten zum Nettovermögen, zu Depotbuchungen, Datenschutz und zur optionalen lokalen MCP-Verbindung.",
     "items": [
+      {
+        "q": "Wie fasse ich mehrere Depots und Bankkonten zusammen?",
+        "a_html": "Kennzeichnen Sie Positionen und Guthaben nach Konto. Das Nettovermögen fasst Vermögenswerte abzüglich Verbindlichkeiten in der Basiswährung zusammen."
+      },
+      {
+        "q": "Kann ich Aktien- und Fondsgeschäfte erfassen?",
+        "a_html": "Ja. Erfassen Sie Stückzahl, Ausführungskurs und Gebühren, um Anschaffungskosten sowie realisierte und nicht realisierte Gewinne und Verluste zu verfolgen."
+      },
+      {
+        "q": "Kann ein KI-Assistent Buchungen vorbereiten?",
+        "a_html": "Ein kompatibler MCP-Client kann aus Ihren Angaben einen Buchungsentwurf erstellen und zur Prüfung vorlegen."
+      },
+      {
+        "q": "Sind Stapelbuchungen möglich?",
+        "a_html": "Unterstützte Käufe, Verkäufe und Kontobewegungen lassen sich in Stapeln mit bis zu 100 Zeilen prüfen und bestätigen."
+      },
+      {
+        "q": "Wie trage ich ältere Geschäfte nach?",
+        "a_html": "Erfassen Sie zuerst Anfangsbestände und Guthaben. Ergänzen Sie dann datierte Abrechnungen. Für aktuelle Positionen gibt es CSV- und lokalen Screenshot-Import."
+      },
+      {
+        "q": "Kann ich Claude oder Codex verwenden?",
+        "a_html": "Ja. Verbinden Sie einen kompatiblen Client per MCP. Rufen Sie zuerst das Depot ab und prüfen Sie den Buchungsentwurf."
+      },
+      {
+        "q": "Muss ich KI-Buchungen bestätigen?",
+        "a_html": "Der Zugriff ist standardmäßig lesend. Bei freigegebenen Schreibrechten folgt auf die Vorschau eine Bestätigung."
+      },
+      {
+        "q": "Brauche ich einen eigenen Server?",
+        "a_html": "Nein. Der MCP-Dienst ist auf dem Mac integriert. Auf iPhone und iPad ist eine Sitzung im lokalen Netzwerk möglich, solange die App im Vordergrund ist."
+      },
       {
         "q": "Muss ich ein Bank- oder Brokerkonto mit WorthTrail verbinden?",
         "a_plain": "Nein. WorthTrail fragt niemals nach Bank- oder Broker-Zugangsdaten und integriert weder Plaid noch andere Konten-Aggregatoren. Sie erfassen Bestände und Salden direkt, während Marktpreise und Wechselkurse automatisch aktualisiert werden.",

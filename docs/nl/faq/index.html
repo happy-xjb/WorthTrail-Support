@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>WorthTrail FAQ — Nettovermogen bijhouden zonder bankkoppeling</title>
-  <meta name="description" content="Antwoorden op veelgestelde vragen over WorthTrail: privacy zonder banklogin, meerdere valuta&#x27;s, eenmalige aankoop, dividenden, FIRE, gegevensbronnen en lokale MCP.">
+  <title>Veelgestelde vragen | WorthTrail</title>
+  <meta name="description" content="Antwoorden over nettovermogen, transacties, privacy en de optionele lokale MCP-verbinding.">
   <link rel="canonical" href="https://worthtrail.app/nl/faq/">
   <link rel="alternate" hreflang="en" href="https://worthtrail.app/faq/">
   <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/faq/">
@@ -21,19 +21,24 @@
   <link rel="alternate" hreflang="fi" href="https://worthtrail.app/fi/faq/">
   <link rel="alternate" hreflang="ru" href="https://worthtrail.app/ru/faq/">
   <link rel="alternate" hreflang="x-default" href="https://worthtrail.app/faq/">
+  <link rel="alternate" type="text/markdown" href="https://worthtrail.app/nl/faq/index.md">
   <script src="/assets/site-language.js" defer></script>
   <link rel="icon" type="image/png" href="/assets/icon-192.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WorthTrail">
-  <meta property="og:title" content="WorthTrail FAQ — Nettovermogen bijhouden zonder bankkoppeling">
-  <meta property="og:description" content="Antwoorden op veelgestelde vragen over WorthTrail: privacy zonder banklogin, meerdere valuta&#x27;s, eenmalige aankoop, dividenden, FIRE, gegevensbronnen en lokale MCP.">
+  <meta property="og:title" content="Veelgestelde vragen | WorthTrail">
+  <meta property="og:description" content="Antwoorden over nettovermogen, transacties, privacy en de optionele lokale MCP-verbinding.">
   <meta property="og:url" content="https://worthtrail.app/nl/faq/">
-  <meta property="og:image" content="https://worthtrail.app/assets/screens/nl-overview.webp">
+  <meta property="og:image" content="https://worthtrail.app/assets/share.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WorthTrail">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="WorthTrail FAQ — Nettovermogen bijhouden zonder bankkoppeling">
-  <meta name="twitter:description" content="Antwoorden op veelgestelde vragen over WorthTrail: privacy zonder banklogin, meerdere valuta&#x27;s, eenmalige aankoop, dividenden, FIRE, gegevensbronnen en lokale MCP.">
-  <meta name="twitter:image" content="https://worthtrail.app/assets/screens/nl-overview.webp">
+  <meta name="twitter:title" content="Veelgestelde vragen | WorthTrail">
+  <meta name="twitter:description" content="Antwoorden over nettovermogen, transacties, privacy en de optionele lokale MCP-verbinding.">
+  <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
   <link rel="stylesheet" href="/assets/style.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -42,6 +47,70 @@
       "@type": "FAQPage",
       "inLanguage": "nl",
       "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Hoe voeg ik beleggingen van verschillende brokers samen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Geef posities en tegoeden een rekeninglabel. Het nettovermogen trekt schulden af en rekent het saldo om naar de basisvaluta."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kan ik aan- en verkopen van aandelen en fondsen bijhouden?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. Leg aantal, uitvoeringskoers en kosten vast. Zo volg je de aankoopwaarde en het gerealiseerde en ongerealiseerde resultaat."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kan een AI-assistent transacties voorbereiden?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Een geschikte MCP-client kan je gegevens omzetten in een concept dat je kunt controleren."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kan ik meerdere transacties tegelijk vastleggen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Je kunt maximaal 100 ondersteunde aan- en verkopen of kasmutaties in één groep controleren en bevestigen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hoe voer ik oudere transacties in?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Begin met de beginposities en beginsaldi. Voeg transacties vervolgens op datum toe. Huidige posities kun je importeren uit CSV of een lokaal verwerkte schermafbeelding."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Werkt dit met Claude of Codex?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Verbind een geschikte client via MCP. Vraag eerst je posities op en controleer de voorgestelde transactie."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Moet ik AI-wijzigingen bevestigen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Standaard kan de client alleen lezen. Geef je schrijfrechten, dan bevestig je de wijziging na de voorvertoning."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Moet ik zelf een server beheren?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "De Mac-app heeft een ingebouwde lokale dienst. Op iPhone en iPad is er een sessie via het lokale netwerk zolang de app op de voorgrond staat."
+          }
+        },
         {
           "@type": "Question",
           "name": "Moet ik een bank- of beleggingsrekening koppelen aan WorthTrail?",
@@ -117,14 +186,16 @@
       ],
       "@id": "https://worthtrail.app/nl/faq/#page",
       "url": "https://worthtrail.app/nl/faq/",
-      "name": "WorthTrail FAQ — Nettovermogen bijhouden zonder bankkoppeling",
-      "description": "Antwoorden op veelgestelde vragen over WorthTrail: privacy zonder banklogin, meerdere valuta's, eenmalige aankoop, dividenden, FIRE, gegevensbronnen en lokale MCP.",
+      "name": "Veelgestelde vragen | WorthTrail",
+      "description": "Antwoorden over nettovermogen, transacties, privacy en de optionele lokale MCP-verbinding.",
       "isPartOf": {
         "@id": "https://worthtrail.app/#website"
       },
       "about": {
         "@id": "https://worthtrail.app/#application"
-      }
+      },
+      "datePublished": "2026-11-27",
+      "dateModified": "2026-12-12"
     }
   ]
 }</script>
@@ -203,12 +274,52 @@
     <div class="hero-compact">
       <p class="eyebrow">Feiten &amp; antwoorden</p>
       <h1>Veelgestelde vragen</h1>
-      <p class="lead">Heldere antwoorden over privacy, ondersteunde bezittingen, prijzen en de lokale lokale MCP-server.</p>
+      <p class="lead">Antwoorden over nettovermogen, transacties, privacy en de optionele lokale MCP-verbinding.</p>
     </div>
   </div>
 
   <div class="page-sections container-narrow">
     <section class="section-compact">
+      <div class="faq-item">
+        <h2>Hoe voeg ik beleggingen van verschillende brokers samen?</h2>
+        <p>Geef posities en tegoeden een rekeninglabel. Het nettovermogen trekt schulden af en rekent het saldo om naar de basisvaluta.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>Kan ik aan- en verkopen van aandelen en fondsen bijhouden?</h2>
+        <p>Ja. Leg aantal, uitvoeringskoers en kosten vast. Zo volg je de aankoopwaarde en het gerealiseerde en ongerealiseerde resultaat.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>Kan een AI-assistent transacties voorbereiden?</h2>
+        <p>Een geschikte MCP-client kan je gegevens omzetten in een concept dat je kunt controleren.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>Kan ik meerdere transacties tegelijk vastleggen?</h2>
+        <p>Je kunt maximaal 100 ondersteunde aan- en verkopen of kasmutaties in één groep controleren en bevestigen.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>Hoe voer ik oudere transacties in?</h2>
+        <p>Begin met de beginposities en beginsaldi. Voeg transacties vervolgens op datum toe. Huidige posities kun je importeren uit CSV of een lokaal verwerkte schermafbeelding.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>Werkt dit met Claude of Codex?</h2>
+        <p>Verbind een geschikte client via MCP. Vraag eerst je posities op en controleer de voorgestelde transactie.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>Moet ik AI-wijzigingen bevestigen?</h2>
+        <p>Standaard kan de client alleen lezen. Geef je schrijfrechten, dan bevestig je de wijziging na de voorvertoning.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>Moet ik zelf een server beheren?</h2>
+        <p>De Mac-app heeft een ingebouwde lokale dienst. Op iPhone en iPad is er een sessie via het lokale netwerk zolang de app op de voorgrond staat.</p>
+      </div>
+
       <div class="faq-item">
         <h2>Moet ik een bank- of beleggingsrekening koppelen aan WorthTrail?</h2>
         <p><strong>Nee.</strong> WorthTrail is bewust gebouwd zonder bankkoppeling of Plaid. U registreert posities, contanten, spaardeposito's en schulden zelf, terwijl openbare koersen en wisselkoersen automatisch verversen.</p>
@@ -255,7 +366,8 @@
       </div>
     </section>
   </div>
-  </main>
+  <p class="page-updated container-narrow">Bijgewerkt op <time datetime="2026-12-12">2026-12-12</time></p>
+</main>
 
   <footer class="site-footer">
     <div class="container">
@@ -268,6 +380,7 @@
         <a href="/nl/support/">Ondersteuning</a>
         <a href="/nl/mcp/tools/">Overzicht van MCP-tools</a>
         <a href="/nl/changelog/">Versiegeschiedenis</a>
+        <a href="/nl/llms.txt">llms.txt</a>
         <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
       </div>
       <p class="disclaimer">WorthTrail is uitsluitend bedoeld voor persoonlijke vermogensregistratie en -analyse en geeft geen beleggingsadvies. Koersgegevens kunnen vertraagd, onvolledig of onnauwkeurig zijn. Raadpleeg altijd uw eigen rekeningen en officiële afschriften.</p>

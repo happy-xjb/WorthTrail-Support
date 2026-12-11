@@ -1,0 +1,488 @@
+# WorthTrail
+
+> Reúne posiciones, efectivo, depósitos y deudas en tu dispositivo. Consulta ganancias y pérdidas, dividendos y el avance hacia FIRE en varias divisas.
+
+[HTML](https://worthtrail.app/es/) · [llms.txt](https://worthtrail.app/es/llms.txt)
+
+## Local-first e iCloud privado
+
+Guardado en tu dispositivo con Apple SwiftData y sincronizado solo en tu base privada de CloudKit. Sin servidor del desarrollador, sin conexión bancaria, sin anuncios ni SDK de analítica.
+
+## Mercados globales y depósitos a plazo
+
+Controla acciones (EE. UU., Europa, HK, CN, TW y globales), ETF, fondos, cripto, opciones, depósitos a plazo, efectivo, inmuebles y préstamos con fuentes configurables.
+
+## FIRE, dividendos y rebalanceo
+
+Estima tu fecha FIRE y la duración de tu capital, sigue dividendos e intereses netos, planes recurrentes, splits y exporta informes en Excel o PDF.
+
+## [Preguntas frecuentes](https://worthtrail.app/es/faq/)
+
+### ¿Cómo reúno distintas cuentas de inversión?
+
+Etiqueta las posiciones y el efectivo por cuenta. El patrimonio neto descuenta las deudas y muestra el total en la divisa base.
+
+### ¿Puedo registrar compras y ventas de acciones y fondos?
+
+Sí. Introduce cantidad, precio ejecutado y comisiones para seguir el coste de adquisición y las ganancias o pérdidas realizadas y no realizadas.
+
+### ¿Puede una IA preparar los movimientos?
+
+Un cliente compatible con MCP puede preparar una entrada a partir de tus datos y mostrarte una vista previa.
+
+### ¿Puedo registrar varias operaciones a la vez?
+
+Puedes revisar y confirmar en un lote hasta 100 compras, ventas o movimientos de efectivo compatibles.
+
+### ¿Cómo incorporo operaciones anteriores?
+
+Introduce primero las posiciones y saldos iniciales. Añade las operaciones en orden de fecha. Para posiciones actuales, puedes importar un CSV o una captura procesada en el dispositivo.
+
+### ¿Funciona con Claude o Codex?
+
+Conecta un cliente compatible mediante MCP, consulta la cartera y revisa las operaciones propuestas antes de registrarlas.
+
+### ¿Tengo que confirmar los cambios de la IA?
+
+El acceso es de solo lectura por defecto. Si permites la escritura, debes confirmar después de revisar la vista previa.
+
+### ¿Necesito un servidor propio?
+
+El servicio local está integrado en el Mac. En iPhone y iPad puedes abrir una sesión en la red local mientras la app está en primer plano.
+
+### ¿WorthTrail exige conectar una cuenta bancaria o de bróker?
+
+No. WorthTrail está diseñado expresamente sin conexión bancaria ni Plaid. Registras tus posiciones, efectivo, depósitos y deudas directamente, mientras las cotizaciones públicas y tipos de cambio se actualizan automáticamente.
+
+### ¿Dónde se guardan los datos de mi cartera?
+
+Tus datos se guardan en tu dispositivo con Apple SwiftData. La sincronización opcional entre dispositivos usa tu base de datos privada de Apple iCloud (CloudKit). El desarrollador no gestiona ningún servidor que reciba tu cartera y la app no incluye anuncios ni SDK de analítica.
+
+### ¿Cómo funcionan los precios? ¿Hay pago único?
+
+Sí. La versión gratuita incluye todas las funciones hasta 10 elementos (activos, efectivo y deudas en conjunto). WorthTrail Pro solo elimina el límite de 10: US$2,99/mes, US$19,99/año o US$49,99 pago único de por vida (equivalencia regional en el App Store).
+
+### ¿Qué tipos de activos y mercados son compatibles?
+
+WorthTrail controla acciones globales (EE. UU., Europa, HK, CN, TW y bolsas internacionales), ETF, fondos de inversión, criptomonedas, opciones, depósitos a plazo, efectivo, activos manuales personalizados (inmuebles, oro, bonos) y deudas (hipotecas, préstamos, tarjetas). Todas las divisas se convierten a tu divisa principal.
+
+### ¿Qué proveedores de datos de mercado utiliza WorthTrail?
+
+Puedes activar, desactivar y reordenar fuentes en Ajustes > Fuentes y estado, como Yahoo Finance, Webull, Binance, OKX, Sina Finance, TWSE y ExchangeRate-API. Solo se envían los símbolos y divisas necesarios a los proveedores activados.
+
+### ¿Incluye dividendos, planificación FIRE y rebalanceo?
+
+Sí. Incluye calendario de dividendos con ingresos pasivos tras impuestos, análisis de crecimiento y concentración, panel FIRE personalizable (objetivo, cobertura, fecha estimada y sostenibilidad por edad), planes recurrentes, ajuste de splits y calculadora de rebalanceo.
+
+### ¿Cómo funciona el servidor MCP local en Mac, iPhone y iPad?
+
+WorthTrail incluye en Mac, iPhone y iPad un servidor MCP Streamable HTTP local protegido con un token Bearer del Llavero de Apple para Claude Code o Codex. En Mac escucha en http://127.0.0.1:47821/mcp; en iPhone y iPad funciona como sesión en red local en primer plano sobre Wi-Fi privado o punto de acceso personal (http://<ip-local>:47821/mcp) para que un ordenador Windows o Mac cercano se conecte directamente. La escritura está desactivada por defecto y exige vista previa y código de confirmación. Consulta la guía de MCP local.
+
+### ¿Puedo exportar mis datos o hacer copias de seguridad locales?
+
+Sí. Puedes exportar copias de seguridad locales cifradas con contraseña (y restaurarlas cuando quieras), además de libros de Excel (.xlsx) e informes en PDF.
+
+### ¿En qué plataformas está disponible?
+
+WorthTrail está disponible en iPhone, iPad y Mac mediante el Apple App Store en más de 45 idiomas. Actualmente no dispone de versión Android ni web.
+
+## [WorthTrail frente a otras apps de patrimonio neto](https://worthtrail.app/es/vs/)
+
+## [¿En qué podemos ayudarte?](https://worthtrail.app/es/support/)
+
+## [Política de privacidad](https://worthtrail.app/es/privacy/)
+
+## [Consultar el patrimonio y registrar operaciones de inversión](https://worthtrail.app/es/mcp/)
+
+## [Registrar operaciones con acciones y fondos con un asistente de IA](https://worthtrail.app/es/guides/ai-investment-tracker/)
+
+Cuéntale a un asistente conectado lo que compraste o vendiste. WorthTrail encuentra el efecto en su diario de inversiones y devuelve una vista previa. Tú decides si grabarlo. La participación resultante se sitúa junto a su efectivo, depósitos y deudas en el patrimonio neto.
+
+### Comience con la confirmación comercial
+
+Para comprar acciones necesita la posición de inversión, la fecha de negociación y el número de acciones. Incluya el precio de ejecución y la comisión para realizar un seguimiento del costo. Para un fondo mutuo, utilice las unidades confirmadas y negocie NAV en la confirmación. Un importe debitado únicamente de su banco puede incluir una tarifa o cubrir un pedido aún pendiente de asignación.
+
+### De una frase a un oficio registrado
+
+Habilite Acceso de agentes en WorthTrail y conecte su cliente. Pídale que enumere las posiciones. Haga coincidir el símbolo, la moneda y la etiqueta de cuenta. Si se trata de una participación nueva, establezca primero su posición de apertura.
+Para un puesto USD existente, intente "Registrar mi compra del 2 de junio de 10 acciones a $125, con una comisión de $1. Muéstreme la vista previa primero". El agente utiliza record_buy con su ID de explotación, cantidad, precio, tarifa y fecha. Una cuenta de efectivo vinculada debe estar en USD.
+Consulta el aumento de 10 acción y la tarifa. Con acciones ordinarias y liquidación vinculada, la salida de efectivo es de $1,251. Aprobar en la conversación. La aplicación cliente repite la llamada con el código de confirmación. Verifique la entrada con list_transactions.
+
+### Compra de participaciones del fondo y reembolso
+
+Para un fondo CNY existente, “Suscríbase a 800 unidades confirmadas en NAV 1.25, con una tarifa de ¥2” se asigna a record_buy. “Canjee 300 unidades a NAV 1.30, tarifa ¥1” se asigna a record_sell. Proporcione las fechas reales de ejecución. Revíselos por separado o solicite una vista previa de un lote. La venta requiere suficientes unidades en la fecha de negociación.
+
+**¿Puede mi asistente leer una captura de pantalla?**
+
+Eso depende de la aplicación cliente y del formato de archivo. Pídale que extraiga un borrador de tabla y marque los campos ilegibles. WorthTrail MCP recibe argumentos estructurados. El importador de capturas de pantalla independiente en el dispositivo de la aplicación crea existencias.
+
+**¿Hace un pedido en vivo?**
+
+No. El cambio actualiza su libro de contabilidad personal. Las cotizaciones se pueden actualizar de forma independiente. El inicio de sesión de un corredor y la conexión de enrutamiento de pedidos están fuera de este flujo de trabajo.
+
+## [Registrar por lotes las operaciones de un extracto del bróker](https://worthtrail.app/es/guides/bulk-investment-transactions/)
+
+Un asistente puede leer una declaración que usted comparte, preparar filas y llamar a la herramienta por lotes nativa de WorthTrail. Una aprobación cubre 1–100 filas. Utilice el CSV y los importadores de capturas de pantalla en el dispositivo cuando tenga una lista de las existencias actuales.
+
+### Elija el punto de partida correcto
+
+Una existencia CSV o una captura de pantalla le brinda posiciones, cantidades y costos en un momento dado. Utilice Importación por lotes para asignar columnas o revisar las existencias reconocidas localmente. Una confirmación comercial o una declaración del corredor ha ejecutado operaciones con fechas y movimientos de efectivo. Entregue ese archivo a una aplicación cliente que pueda leerlo y solicite una tabla con fecha. WorthTrail MCP acepta objetos de transacción. No tiene ningún argumento de carga del archivo de declaración.
+
+### Reconstruir el libro mayor en orden de fecha
+
+Comience con las tenencias iniciales y el efectivo que realmente se tenía antes de la primera fila. Haga coincidir monedas y etiquetas de cuenta. Verifique el historial existente para ver las filas ya ingresadas. Una instantánea de las tenencias actuales más las mismas compras históricas contarían dos veces las unidades.
+Haga que la aplicación del cliente ordene por tiempo de operación y muestre unidades, precio de ejecución, tarifas, moneda y cuenta de liquidación. Mantenga a un lado las líneas no reconocidas. Omita una fila de comisión separada si ya existe la misma tarifa en una operación.
+Envíe hasta 100 filas a record_batch_transactions. Entiende buy, sell, cash_change, cash_fee, cash_interest y cash_transfer. Los dividendos utilizan herramientas separadas de conciliación o dividendos.
+Compare la vista previa con el estado de cuenta, apruebe todo el lote y verifique las tenencias y el efectivo de cierre. Más de 100 filas necesitan múltiples aprobaciones. Utilice lotes sucesivos más pequeños si una fila depende de un cambio anterior que aún no se ha registrado.
+
+### Ejemplo resuelto
+
+Un estado de cuenta enumera una compra de cinco ETF unidades a $80, un cargo de custodia separado de $2 y $4 de intereses en efectivo. En una cuenta de efectivo existente y de contrapartida, estas se convierten en una compra liquidada por $400, una tarifa en efectivo e intereses en efectivo. El cambio de efectivo esperado es −$398. La aplicación cliente envía las filas en el orden que usted marcó.
+
+### Errores y reintentos seguros
+
+Una vista previa rechazada identifica los índices de filas y no devuelve ningún código. Corrija las filas y obtenga una vista previa nuevamente. En caso de error de confirmación, el controlador de lotes restaura el estado anterior de la cartera. Un lote aceptado tiene un ID de cambio para deshacer. Un tiempo de espera puede ocultar una confirmación exitosa. Verifique los cambios del agente y el historial de transacciones antes de volver a enviar. Esta herramienta no tiene una clave duplicada general ni una garantía de durabilidad contra fallas en lotes separados.
+
+**¿Puedo ingresar operaciones de hace varios años?**
+
+Sí, dentro de las reglas de fechas del libro mayor. Una operación no puede preceder a la fecha de apertura de la posición de inversión. Reconstruya la posición de apertura, verifique las fechas y concilie cada período del estado de cuenta antes de continuar.
+
+**¿Una confirmación cubre todo el expediente?**
+
+Cubre exactamente un lote presentado con los mismos argumentos. Un archivo puede requerir varios lotes u otras herramientas, cada uno con su propia vista previa.
+
+## [Consultar posiciones, efectivo y deudas de varias cuentas](https://worthtrail.app/es/guides/multi-account-portfolio/)
+
+Puede realizar un seguimiento de varios corredores, una plataforma de fondos, depósitos y una hipoteca juntos sin conectar ninguna de esas cuentas. Las etiquetas de cuenta conservan el lugar al que pertenece cada posición. Las cotizaciones de mercado y las tasas FX valoran las posiciones de inversión que registre.
+
+### Configurar una vista de cuenta
+
+Cree un grupo de etiquetas para cuentas y una etiqueta para cada corretaje, banco o plataforma de fondos. Registre cada saldo de tenencia y liquidación una vez. Agregue los pasivos por separado.
+Etiquetar posiciones y efectivo con la cuenta correspondiente. Si el mismo ETF se mantiene en dos corredores con costos diferentes, mantenga dos posiciones etiquetadas. En MCP, verifique las coincidencias existentes antes de elegir permitir un símbolo duplicado.
+Elija la moneda de sus informes. Revise los activos y pasivos en la descripción general y luego compare los grupos de cuentas. Las transferencias entre sus cuentas de efectivo rastreadas se pueden registrar como una transferencia vinculada.
+
+### Ejemplo con dos corredores
+
+Coloque un USD ETF y su saldo USD en el Agente A. Etiquete un fondo CNY y su efectivo en el Agente B. La cartera valora ambos en su moneda base. Agregue su depósito y préstamo pendiente para ver el patrimonio neto del hogar. Utilice list_tags y get_allocation con el grupo de etiquetas de cuenta para leer los activos, pasivos y valor neto de cada grupo.
+
+**¿Las nuevas operaciones de mi corredor aparecerán automáticamente?**
+
+Usted registra o importa las operaciones. Las actualizaciones automáticas de precios cambian las valoraciones. La sincronización privada iCloud opcional transporta sus datos WorthTrail a través de sus dispositivos.
+
+**¿Existe una herramienta de conexión de cuenta de corretaje independiente?**
+
+Utilice etiquetas de cuenta y los ID de tenencias y cuentas de efectivo. MCP puede enumerarlos y su asignación. No inicia sesión en los corredores.
+
+## [Entender la evolución de las posiciones y su rentabilidad](https://worthtrail.app/es/guides/investment-performance/)
+
+WorthTrail muestra lo que posee hoy y su desempeño a lo largo del tiempo. Los costos de apertura y las operaciones con precios respaldan los informes basados en costos. Los registros diarios y los flujos de efectivo respaldan el calendario de ganancias y la curva de desempeño.
+
+### Leer una venta contra la participación restante
+
+Comience con 10 acciones a un costo registrado de $100 cada una. Venda cuatro por $110 cada uno con una tarifa de venta de $2. Sin otros ajustes, la ganancia realizada es de $38. Quedan seis acciones. Con una cotización de $110, su ganancia no realizada es de $60. Los cambios de cotización posteriores afectan a las seis acciones abiertas.
+
+### Encuentra las figuras
+
+Ingrese las unidades de apertura y el costo, luego registre las compras y ventas con los precios y tarifas reales. Una venta de cantidad únicamente no puede establecer una ganancia realizada.
+Abra Rendimiento para revisar el desglose de costos, el calendario o la curva del período. Verifique que el rango de fechas y el alcance coincidan con la pregunta.
+A través de MCP solicite get_cost_basis para tenencias valoradas y resultados cerrados, o get_daily_earnings para el calendario P&L. Utilice get_performance con range: 1M para obtener una vista mensual.
+
+### Separar el retorno de la inversión del dinero agregado
+
+Un depósito aumenta el saldo de la cuenta. El cálculo de las ganancias se ajusta a los flujos de capital. Un cambio en el patrimonio neto también puede incluir pasivos y movimientos del tipo de cambio. Verifique la moneda base, el historial de precios y el período del informe al conciliar cifras.
+
+**¿Por qué falta una ganancia?**
+
+Las participaciones sin un costo registrado aún pueden tener un valor de mercado. El informe de costos identifica posiciones con costo. Un cambio de período puede no estar disponible cuando no hay suficiente historial.
+
+## [Consultar la cartera y registrar operaciones con Claude Code](https://worthtrail.app/es/guides/claude-mcp-net-worth-tracker/)
+
+Utilice Claude Code en la computadora que pueda alcanzar WorthTrail. Comience con una lectura como "¿Cuáles son mis activos y pasivos totales?" Habilite la grabación cuando desee que Claude redacte y aplique asientos contables.
+
+### Conectar desde la terminal
+
+En Mac, abra Acceso de agentes. En iPhone o iPad, inicie la sesión, permita el acceso a la red local y permanezca en la pantalla Acceso de agentes en Wi-Fi o punto de acceso personal confiable.
+En la computadora, use la URL y el token que se muestran en WorthTrail. Para el puerto Mac predeterminado, el siguiente comando registra un servidor de ámbito de usuario. Sustituya la URL que se muestra en el teléfono por una sesión LAN.
+En Claude Code abra /mcp para inspeccionar la conexión. Solicite get_net_worth y list_positions antes de habilitar las escrituras.
+claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/mcp --header "Authorization: Bearer YOUR_TOKEN"
+
+### Desde la primera lectura hasta una entrada confirmada
+
+Pruebe "¿Cuál de mis fondos tiene un costo registrado?" Luego habilite Permitir que los agentes registren cambios y pregunte "Vista previa de una compra de 12 unidades más en esta participación a 8.50 en su propia moneda". Consulta la posición de inversión, fecha de ejecución, precio y cuenta de efectivo. Después de la aprobación, Claude envía los mismos argumentos con el código. Solicite la lista de transacciones de la posición de inversión para verificar el resultado.
+
+### Claude Conectores de escritorio y remotos
+
+El comando de terminal configura Claude Code. Los conectores personalizados remotos de Anthropic se conectan desde su nube, incluso cuando se agregan al chat de escritorio. Un punto final HTTP local del dispositivo requiere un tiempo de ejecución de cliente con una ruta local. Verifique qué superficie Claude está ejecutando la conexión del servidor antes de usar una receta de configuración. Claude Code MCP documentación · Requisitos del conector antrópico.
+
+**Mi teléfono muestra una dirección pero Claude no puede conectarse. ¿Qué debo comprobar?**
+
+Utilice la dirección LAN y el puerto mostrados, mantenga la pantalla abierta y utilice el token actual. En una computadora, 127.0.0.1 apunta a la computadora misma.
+
+## [Registrar operaciones con acciones y fondos con Codex](https://worthtrail.app/es/guides/codex-investment-tracking/)
+
+Un cliente Codex local puede leer WorthTrail sobre Streamable HTTP y preparar entradas de transacciones. Utilice una computadora con acceso al punto final de loopback de Mac o a la sesión de red privada activa de iPhone o iPad.
+
+### Configura Codex en tu computadora
+
+Abra Acceso de agentes en WorthTrail. Copie el punto final y coloque su token en la variable de entorno WORTHTRAIL_MCP_TOKEN disponible para su proceso Codex.
+Agregue lo siguiente a su configuración de usuario Codex (~/.codex/config.toml). Para un iPhone o iPad, use su dirección mostrada en lugar de localhost. Mantenga las credenciales en su computadora.
+Abra una sesión Codex local y verifique codex mcp list. Pídale que enumere las posiciones y sus monedas antes de registrar nada.
+[mcp_servers.worthtrail]
+url = "http://127.0.0.1:47821/mcp"
+bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"
+
+### Vista previa del reembolso de un fondo
+
+Pregunte "Coteje este estado de cuenta con mi fondo bajo el corredor B. Obtenga una vista previa del canje de 50 unidades a 1.20, tarifa 0.50, en la moneda del fondo". Codex proporciona la identificación coincidente a record_sell. Consultar fecha de ejecución y unidades restantes. Con la grabación habilitada, apruebe la vista previa y solicite a Codex que verifique la fila almacenada.
+Para un archivo de declaración local, otorgue a la aplicación cliente acceso solo al archivo relevante. Solicite un borrador de filas ambiguas antes de enviar cualquier llamada de escritura. Codex MCP configuración.
+
+**¿La conexión Codex le otorga autoridad comercial?**
+
+Puede consultar y, con la grabación habilitada, actualizar su libro mayor WorthTrail. El servicio no tiene credenciales comerciales de corretaje.
+
+**¿Por qué expiró una llamada confirmada?**
+
+Verifique la sesión actual y el token. Solicite una vista previa nueva, revise las filas nuevamente y envíe el nuevo código con los argumentos sin cambios.
+
+## [Llevar un registro de inversiones sin conectar el banco](https://worthtrail.app/es/guides/no-bank-login-net-worth-tracker/)
+
+Puede utilizar WorthTrail sin credenciales bancarias ni de corretaje. Su cartera se almacena localmente con SwiftData. Usted elige si desea sincronizar a través de su base de datos privada iCloud o otorgar acceso a un cliente de IA.
+
+### Construir un balance local
+
+Agregue un saldo de efectivo, una acción o fondo y un pasivo. Utilice posiciones de inversión CSV o el importador de capturas de pantalla en el dispositivo para obtener una cartera inicial más grande.
+Establezca la moneda del informe y revise la descripción general. Los símbolos y monedas admitidos pueden actualizarse desde los proveedores de datos de mercado. Para propiedades u otros activos valorados manualmente, introduzca una valoración usted mismo.
+Utilice una copia de seguridad local cifrada con contraseña para obtener una copia portátil. Habilite la sincronización privada iCloud cuando desee que sus propios dispositivos Apple compartan el libro mayor.
+
+### Elija lo que recibe su cliente de IA
+
+Acceso de agentes es opcional. Una conexión local entrega los resultados de la herramienta solicitados a la aplicación cliente que usted autorice. Un modelo alojado puede recibir esos resultados o cualquier archivo que le proporcione a la aplicación cliente bajo sus propios términos. Para extraer declaraciones, elimine los datos personales irrelevantes antes de compartirlos. Utilice el acceso de lectura para verificar el saldo y habilite la grabación solo para los cambios que desee revisar.
+
+**¿Puedo realizar un seguimiento de los precios sin iniciar sesión en el banco?**
+
+Sí. Cotiza públicamente y FX actualiza el valor de las posiciones de inversión que ofreces. Un feed de precios no importa saldos, transacciones o movimientos de efectivo de un banco.
+
+**¿Qué dispositivos y límites se aplican?**
+
+Utilice iOS o iPadOS 17 o posterior, o macOS 14 o posterior. Todas las funciones están disponibles para hasta diez activos, cuentas de efectivo y pasivos combinados. Pro eleva el límite de artículos.
+
+## [Referencia de herramientas MCP](https://worthtrail.app/es/mcp/tools/)
+
+Esta referencia utiliza el catálogo tools/list de WorthTrail 1.4.69. Elige la herramienta según la tarea y prepara la llamada con los identificadores de tu cartera.
+
+### Conexión, permisos y respuestas.
+
+Active Acceso de agentes, desbloquee WorthTrail y espere a que se cargue el libro mayor. Envíe solicitudes autenticadas al punto final de bucle invertido de Mac o al punto final de LAN activo iPhone o iPad. Cada POST a /mcp requiere el token Bearer actual. Las escrituras también requieren Permitir que los agentes registren cambios. Discovery enumera todas las definiciones de herramientas incluso con la grabación desactivada. La asignación gratuita cubre diez activos, cuentas de efectivo y pasivos combinados. Las transacciones en posiciones existentes no consumen ningún artículo.
+Los ejemplos muestran el params de un JSON-RPC tools/call. Reemplace los UUID, fechas y montos ilustrativos con ID buscados y detalles reales del estado de cuenta. Las lecturas exitosas devuelven JSON en result.structuredContent y una representación de texto en content. Cada entrada de herramienta describe su resultado. Para lecturas paginadas, pase next_offset como siguiente desplazamiento hasta null.
+Una vista previa de escritura devuelve status: needs_confirmation, preview, confirmation y expires_in_seconds. La aplicación cliente muestra la vista previa, obtiene su aprobación y envía la misma herramienta y argumentos más el código de un solo uso. Los códigos predeterminados son diez minutos, con 2, 5, 10, 30 y 60 minutos disponibles. El servidor verifica el token, la configuración, los argumentos y el código. La aprobación humana tiene lugar en la aplicación del cliente. Un cambio exitoso normalmente devuelve status: recorded, su vista previa, change_id y can_undo. Deshacer por sí solo no crea un nuevo ID de cambio.
+Un token no válido devuelve HTTP 401. Un origen o host rechazado regresa 403. Los argumentos de la herramienta y los fallos de bloqueo devuelven result.isError y un mensaje. El nombre de una herramienta desconocida es JSON-RPC −32602. Inspeccione también el estado estructurado para detectar errores de validación de lotes. Corrija la entrada y obtenga una vista previa nuevamente después de un código caducado o usado.
+El cuerpo de la solicitud HTTP está limitado a 1 MiB. Las solicitudes más grandes regresan 413. El límite de filas de transacciones se verifica por separado.
+
+### Convenciones de fecha, moneda y argumentos.
+
+Utilice números JSON para montos, precios, cantidades y tarifas. Utilice códigos de moneda ISO compatibles. Los informes se realizan de forma predeterminada en la moneda base. Las operaciones utilizan la moneda de la posición de inversión y la liquidación en efectivo opcional requiere una moneda de cuenta coincidente. Utilice ISO 8601 con un desplazamiento para una marca de tiempo comercial. Sin compensación, se aplica la hora del dispositivo local. Un YYYY-MM-DD desnudo en una operación significa mediodía local. Los filtros de rango de fechas aceptan YYYY-MM-DD. La conciliación de estados de cuenta también acepta una zona horaria IANA. Los porcentajes son fracciones, entonces 0.05 significa 5%.
+Las tablas incluyen campos obligatorios y opcionales, tipos anidados y restricciones anunciadas. Los valores omitidos siguen los valores predeterminados establecidos o las reglas condicionales del controlador. Los nuevos planes necesitan una frecuencia, los rangos CUSTOM necesitan dos fechas y un depósito necesita exactamente un plazo o especificación de vencimiento. Verifique el propósito de la herramienta para el activo o tipo de registro relevante. En su dispositivo, initialize devuelve serverInfo.version. Descargue los esquemas de entrada y las anotaciones.
+Dos controladores especializan la descripción del campo de moneda compartida en el esquema sin formato. En search_assets filtra los resultados, sin restricción de moneda cuando se omite. Un dividendo en el extracto utiliza la moneda de la posición de inversión de forma predeterminada, incluso dentro de un lote de conciliación. Las tablas documentan estas reglas del controlador. Los esquemas descargables conservan las definiciones anunciadas.
+
+### Lotes de transacciones, fallas y reintentos
+
+record_batch_transactions acepta 1–100 objetos. Cada uno tiene un type y los argumentos de herramienta única correspondientes. Los tipos admitidos son buy, sell, cash_change, cash_interest, cash_fee y cash_transfer. La persona que llama proporciona la orden. Cualquier fila no válida devuelve validation_failed, índices de fila de base cero y errores sin código. La confirmación confirma las filas en orden. Un error de confirmación arrojado restaura el estado anterior de la cartera. Un lote exitoso se registra y se puede deshacer como una unidad. La atomicidad entre lotes y la recuperación tras la terminación del proceso están fuera de esta garantía.
+Las operaciones ordinarias y los lotes de transacciones no tienen un ID de comercio exterior general, un filtro duplicado ni una clave de idempotencia. El código de confirmación impide la repetición de ese código. Una nueva vista previa puede registrar las mismas operaciones dos veces. Verifique el registro y el libro mayor después de perder una respuesta. Los dividendos y la conciliación del estado de cuenta tienen una semántica de reintento específica para reference y batch_id. Un reintento coincidente puede devolver already_recorded con operation_id. Se rechazan los argumentos contradictorios. Cada matriz de filas de conciliación acepta como máximo 1,000 entradas. add_market_assets abre hasta 50 participaciones cotizadas con sus propias comprobaciones de símbolos duplicados.
+
+### Una compra, desde la vista previa hasta la confirmación
+
+Reemplace el UUID de muestra con una tenencia real abierta antes de la fecha de negociación. Envíe primero la solicitud de vista previa.
+{
+"jsonrpc": "2.0",
+"id": 1,
+"method": "tools/call",
+"params": {
+"name": "record_buy",
+"arguments": {
+"asset_id": "00000000-0000-4000-8000-000000000001",
+"quantity": 10,
+"price": 125,
+"fee": 1,
+"date": "2026-06-02T10:30:00-04:00"
+}
+}
+}
+Verifique las unidades, el precio, las tarifas, el tiempo y el cambio de posición de inversión en structuredContent.preview. Después de la aprobación, reemplace CODE_FROM_PREVIEW con la confirmación vigente de esa respuesta. Mantenga idénticos el ID de la posición de inversión y todos los argumentos comerciales.
+{
+"jsonrpc": "2.0",
+"id": 2,
+"method": "tools/call",
+"params": {
+"name": "record_buy",
+"arguments": {
+"asset_id": "00000000-0000-4000-8000-000000000001",
+"quantity": 10,
+"price": 125,
+"fee": 1,
+"date": "2026-06-02T10:30:00-04:00",
+"confirmation": "CODE_FROM_PREVIEW"
+}
+}
+}
+Si tiene éxito, verifique el estado y change_id, luego llame a list_transactions con el mismo asset_id. Para la entrada por lotes, se aplican los mismos dos pasos a toda la matriz de artículos, incluido su orden.
+
+### Códigos de moneda admitidos
+
+AED · AFN · ALL · AMD · AOA · ARS · AUD · AZN · BAM · BBD · BDT · BHD · BMD · BND · BOB · BRL · BSD · BTN · BWP · BYN · BZD · CAD · CDF · CHF · CLP · CNY · COP · CRC · CVE · CZK · DKK · DOP · DZD · EGP · EUR · FJD · GBP · GEL · GHS · GMD · GTQ · GYD · HKD · HNL · HUF · IDR · ILS · INR · IQD · ISK · JMD · JOD · JPY · KES · KGS · KHR · KRW · KWD · KYD · KZT · LAK · LBP · LKR · LRD · LYD · MAD · MDL · MGA · MKD · MMK · MNT · MOP · MRU · MUR · MVR · MWK · MXN · MYR · MZN · NAD · NGN · NIO · NOK · NPR · NZD · OMR · PAB · PEN · PGK · PHP · PKR · PLN · PYG · QAR · RON · RSD · RUB · RWF · SAR · SBD · SCR · SEK · SGD · SLE · SRD · STN · SZL · THB · TJS · TMT · TND · TOP · TRY · TTD · TWD · TZS · UAH · UGX · USD · UYU · UZS · VES · VND · VUV · XAF · XCD · XOF · YER · ZAR · ZMW · ZWG
+
+## [Historial de versiones de cartera y MCP](https://worthtrail.app/es/changelog/)
+
+Estos hitos identifican la plataforma que proporcionó cada capacidad. Las entradas recientes utilizan fechas UTC del historial de versiones de Apple. La primera versión de Mac utiliza la fecha que se muestra en la tienda alemana. Historial de versiones de Apple.
+
+### 1.4.69 · Diciembre 10, 2026 · iPhone y iPad
+
+Performance tiene un selector de alcance y un ordenamiento de módulos más simples. El ejemplo CSV usa la moneda regional y las vistas previas de importación usan formatos de números locales.
+
+### 1.4.68 · Diciembre 9, 2026 · iPhone y iPad
+
+Explore la composición a lo largo del tiempo por moneda y filtre activos, rendimiento e historial por moneda. Lea la guía de desempeño.
+
+### 1.4.65 · Diciembre 4, 2026 · iPhone, iPad y Mac
+
+La red local en primer plano Acceso de agentes llegó a iPhone y iPad. Importación por lotes obtuvo un punto de entrada de Agente de IA. Mac conserva su conexión loopback. Compare la configuración y los permisos del dispositivo.
+
+### 1.4.64 · Diciembre 3, 2026 · Mac
+
+El conjunto de herramientas lanzado incluye lotes de transacciones mixtas nativas con una vista previa y confirmación. Se admiten tarifas comerciales y FX y registros del ciclo de vida de opciones. Consulte el esquema de transacciones por lotes.
+
+### 1.4.57 · Noviembre 18, 2026 · iPhone y iPad
+
+Reconocimiento de capturas de pantalla en el dispositivo e importación asignada de columnas CSV de forma masiva de existencias de apertura agregadas. Elija el flujo de trabajo para su archivo.
+
+### 1.4.46 · Noviembre 3, 2026 · Mac
+
+Se agregó una curva de ganancias acumuladas. Los agentes locales obtuvieron acceso al historial diario, tenencias y registros de transacciones.
+
+### 1.4.31 · Octubre 10, 2026 · Primer lanzamiento de Mac MCP
+
+La primera versión de Mac incluía consultas de cartera local y escrituras de contabilidad autorizadas juntas. La grabación requería un cambio, una vista previa y un código de confirmación por separado. La pantalla contemporánea iPhone explicaba la configuración de Mac. El servidor móvil siguió en 1.4.65. Leer sobre acceso y confirmación.
+Las notas de la versión 6, 2026 iPhone de octubre introdujeron la función Mac a los usuarios iPhone. Esa fecha identifica el lanzamiento iPhone.
+Historial de versiones de la Mac App Store alemana
+
+### ¿Qué corre hacia dónde?
+
+La aplicación cliente interpreta sus palabras y, si admite el formato, extrae filas de capturas de pantalla o archivos. MCP recibe números estructurados, fechas e identificaciones de tenencias. Mac acepta conexiones loopback. Una computadora cercana puede acceder a iPhone o iPad (1.4.65+) en una red Wi-Fi o un punto de acceso personal confiable mientras la pantalla Acceso de agentes está abierta. Claude Code y soporte local Codex HTTP con un token Bearer. Los conectores remotos Claude alojados en la nube no pueden llegar directamente a este punto final privado.
+El libro de contabilidad se almacena en su dispositivo con sincronización privada iCloud opcional. Su cliente puede pasar los resultados a su proveedor de modelos. El plan gratuito incluye MCP para hasta diez activos, cuentas de efectivo y pasivos combinados. Requiere iOS/iPadOS 17+ o macOS 14+. Explore la referencia de la herramienta.
+
+### Desde la confirmación comercial hasta el registro de la transacción
+
+Compra de acciones: “El 2 de junio compré 10 acciones más a $125 con una comisión de $1”. Utilice list_positions para hacer coincidir la posición de inversión y cualquier cuenta de liquidación en la misma moneda, luego record_buy.
+Negociación de fondos: "Suscríbase a 800 unidades a NAV 1.25" y "Canjee 300 unidades a NAV 1.30". Proporcione las unidades, fechas, tarifas y moneda confirmadas. Para un mapa existente que contenga estos mapas en record_buy y record_sell.
+Varias operaciones o un extracto antiguo: solicite a un cliente capacitado que extraiga una tabla fechada de rellenos y movimientos de efectivo. Compare con las entradas existentes, ordene por hora de negociación y envíe filas admitidas a record_batch_transactions.
+Lea la vista previa. Luego de su aprobación, la aplicación del cliente repite la misma llamada con el código de un solo uso. Consulte el libro mayor con list_history, los costos y ganancias con get_cost_basis y los activos totales y el patrimonio neto con get_net_worth.
+
+## Referencia de herramientas MCP
+
+
+### [Cartera, rendimiento y capturas](https://worthtrail.app/es/mcp/tools/portfolio/)
+
+- [create_snapshot](https://worthtrail.app/es/mcp/tools/portfolio/#create_snapshot) · Escritura · requiere permiso de registro y confirmación de la vista previa
+- [delete_snapshots](https://worthtrail.app/es/mcp/tools/portfolio/#delete_snapshots) · Escritura · requiere permiso de registro y confirmación de la vista previa
+- [get_allocation](https://worthtrail.app/es/mcp/tools/portfolio/#get_allocation) · Lectura · requiere acceso de agentes y la app desbloqueada
+- [get_asset_history](https://worthtrail.app/es/mcp/tools/portfolio/#get_asset_history) · Lectura · requiere acceso de agentes y la app desbloqueada
+- [get_cost_basis](https://worthtrail.app/es/mcp/tools/portfolio/#get_cost_basis) · Lectura · requiere acceso de agentes y la app desbloqueada
+- [get_daily_earnings](https://worthtrail.app/es/mcp/tools/portfolio/#get_daily_earnings) · Lectura · requiere acceso de agentes y la app desbloqueada
+- [get_data_status](https://worthtrail.app/es/mcp/tools/portfolio/#get_data_status) · Lectura · requiere acceso de agentes y la app desbloqueada
+- [get_drawdown](https://worthtrail.app/es/mcp/tools/portfolio/#get_drawdown) · Lectura · requiere acceso de agentes y la app desbloqueada
+- [get_exchange_rates](https://worthtrail.app/es/mcp/tools/portfolio/#get_exchange_rates) · Lectura · requiere acceso de agentes y la app desbloqueada
+- [get_fire](https://worthtrail.app/es/mcp/tools/portfolio/#get_fire) · Lectura · requiere acceso de agentes y la app desbloqueada
+- [get_net_worth](https://worthtrail.app/es/mcp/tools/portfolio/#get_net_worth) · Lectura · requiere acceso de agentes y la app desbloqueada
+- [get_performance](https://worthtrail.app/es/mcp/tools/portfolio/#get_performance) · Lectura · requiere acceso de agentes y la app desbloqueada
+- [get_snapshot_detail](https://worthtrail.app/es/mcp/tools/portfolio/#get_snapshot_detail) · Lectura · requiere acceso de agentes y la app desbloqueada
+- [get_snapshots](https://worthtrail.app/es/mcp/tools/portfolio/#get_snapshots) · Lectura · requiere acceso de agentes y la app desbloqueada
+- [list_liabilities](https://worthtrail.app/es/mcp/tools/portfolio/#list_liabilities) · Lectura · requiere acceso de agentes y la app desbloqueada
+- [list_positions](https://worthtrail.app/es/mcp/tools/portfolio/#list_positions) · Lectura · requiere acceso de agentes y la app desbloqueada
+- [list_snapshot_records](https://worthtrail.app/es/mcp/tools/portfolio/#list_snapshot_records) · Lectura · requiere acceso de agentes y la app desbloqueada
+- [set_base_currency](https://worthtrail.app/es/mcp/tools/portfolio/#set_base_currency) · Escritura · requiere permiso de registro y confirmación de la vista previa
+- [update_fire_settings](https://worthtrail.app/es/mcp/tools/portfolio/#update_fire_settings) · Escritura · requiere permiso de registro y confirmación de la vista previa
+
+### [Operaciones de inversión y movimientos de efectivo](https://worthtrail.app/es/mcp/tools/transactions/)
+
+- [correct_holding](https://worthtrail.app/es/mcp/tools/transactions/#correct_holding) · Escritura · requiere permiso de registro y confirmación de la vista previa
+- [delete_transaction](https://worthtrail.app/es/mcp/tools/transactions/#delete_transaction) · Escritura · requiere permiso de registro y confirmación de la vista previa
+- [list_history](https://worthtrail.app/es/mcp/tools/transactions/#list_history) · Lectura · requiere acceso de agentes y la app desbloqueada
+- [list_transactions](https://worthtrail.app/es/mcp/tools/transactions/#list_transactions) · Lectura · requiere acceso de agentes y la app desbloqueada
+- [record_batch_transactions](https://worthtrail.app/es/mcp/tools/transactions/#record_batch_transactions) · Escritura · requiere permiso de registro y confirmación de la vista previa
+- [record_buy](https://worthtrail.app/es/mcp/tools/transactions/#record_buy) · Escritura · requiere permiso de registro y confirmación de la vista previa
+- [record_cash_change](https://worthtrail.app/es/mcp/tools/transactions/#record_cash_change) · Escritura · requiere permiso de registro y confirmación de la vista previa
+- [record_cash_fee](https://worthtrail.app/es/mcp/tools/transactions/#record_cash_fee) · Escritura · requiere permiso de registro y confirmación de la vista previa
+- [record_cash_interest](https://worthtrail.app/es/mcp/tools/transactions/#record_cash_interest) · Escritura · requiere permiso de registro y confirmación de la vista previa
+- [record_cash_transfer](https://worthtrail.app/es/mcp/tools/transactions/#record_cash_transfer) · Escritura · requiere permiso de registro y confirmación de la vista previa
+- [record_corporate_action](https://worthtrail.app/es/mcp/tools/transactions/#record_corporate_action) · Escritura · requiere permiso de registro y confirmación de la vista previa
+- [record_sell](https://worthtrail.app/es/mcp/tools/transactions/#record_sell) · Escritura · requiere permiso de registro y confirmación de la vista previa
+- [record_unit_yield](https://worthtrail.app/es/mcp/tools/transactions/#record_unit_yield) · Escritura · requiere permiso de registro y confirmación de la vista previa
+- [update_cash_transaction](https://worthtrail.app/es/mcp/tools/transactions/#update_cash_transaction) · Escritura · requiere permiso de registro y confirmación de la vista previa
+- [update_transaction](https://worthtrail.app/es/mcp/tools/transactions/#update_transaction) · Escritura · requiere permiso de registro y confirmación de la vista previa
+
+### [Posiciones, cuentas y etiquetas](https://worthtrail.app/es/mcp/tools/assets/)
+
+- [add_cash_account](https://worthtrail.app/es/mcp/tools/assets/#add_cash_account) · Escritura · requiere permiso de registro y confirmación de la vista previa
+- [add_manual_asset](https://worthtrail.app/es/mcp/tools/assets/#add_manual_asset) · Escritura · requiere permiso de registro y confirmación de la vista previa
+- [add_market_asset](https://worthtrail.app/es/mcp/tools/assets/#add_market_asset) · Escritura · requiere permiso de registro y confirmación de la vista previa
+- [add_market_assets](https://worthtrail.app/es/mcp/tools/assets/#add_market_assets) · Escritura · requiere permiso de registro y confirmación de la vista previa
+- [close_position](https://worthtrail.app/es/mcp/tools/assets/#close_position) · Escritura · requiere permiso de registro y confirmación de la vista previa
+- [delete_asset](https://worthtrail.app/es/mcp/tools/assets/#delete_asset) · Escritura · requiere permiso de registro y confirmación de la vista previa
+- [delete_asset_price](https://worthtrail.app/es/mcp/tools/assets/#delete_asset_price) · Escritura · requiere permiso de registro y confirmación de la vista previa
+- [delete_tag_group](https://worthtrail.app/es/mcp/tools/assets/#delete_tag_group) · Escritura · requiere permiso de registro y confirmación de la vista previa
+- [list_asset_prices](https://worthtrail.app/es/mcp/tools/assets/#list_asset_prices) · Lectura · requiere acceso de agentes y la app desbloqueada
+- [list_closed_positions](https://worthtrail.app/es/mcp/tools/assets/#list_closed_positions) · Lectura · requiere acceso de agentes y la app desbloqueada
+- [list_deleted_records](https://worthtrail.app/es/mcp/tools/assets/#list_deleted_records) · Lectura · requiere acceso de agentes y la app desbloqueada
+- [list_tags](https://worthtrail.app/es/mcp/tools/assets/#list_tags) · Lectura · requiere acceso de agentes y la app desbloqueada
+- [record_asset_price](https://worthtrail.app/es/mcp/tools/assets/#record_asset_price) · Escritura · requiere permiso de registro y confirmación de la vista previa
+- [save_tag_group](https://worthtrail.app/es/mcp/tools/assets/#save_tag_group) · Escritura · requiere permiso de registro y confirmación de la vista previa
+- [search_assets](https://worthtrail.app/es/mcp/tools/assets/#search_assets) · Lectura · requiere acceso de agentes y la app desbloqueada
+- [update_asset](https://worthtrail.app/es/mcp/tools/assets/#update_asset) · Escritura · requiere permiso de registro y confirmación de la vista previa
+- [update_closing_record](https://worthtrail.app/es/mcp/tools/assets/#update_closing_record) · Escritura · requiere permiso de registro y confirmación de la vista previa
+
+### [Dividendos y conciliación de extractos](https://worthtrail.app/es/mcp/tools/income/)
+
+- [get_dividend_forecast](https://worthtrail.app/es/mcp/tools/income/#get_dividend_forecast) · Lectura · requiere acceso de agentes y la app desbloqueada
+- [get_dividend_settings](https://worthtrail.app/es/mcp/tools/income/#get_dividend_settings) · Lectura · requiere acceso de agentes y la app desbloqueada
+- [get_reconciliation](https://worthtrail.app/es/mcp/tools/income/#get_reconciliation) · Lectura · requiere acceso de agentes y la app desbloqueada
+- [list_dividend_events](https://worthtrail.app/es/mcp/tools/income/#list_dividend_events) · Lectura · requiere acceso de agentes y la app desbloqueada
+- [list_dividends](https://worthtrail.app/es/mcp/tools/income/#list_dividends) · Lectura · requiere acceso de agentes y la app desbloqueada
+- [record_reconciliation](https://worthtrail.app/es/mcp/tools/income/#record_reconciliation) · Escritura · requiere permiso de registro y confirmación de la vista previa
+- [record_statement_dividend](https://worthtrail.app/es/mcp/tools/income/#record_statement_dividend) · Escritura · requiere permiso de registro y confirmación de la vista previa
+- [set_dividend_basis_tag_group](https://worthtrail.app/es/mcp/tools/income/#set_dividend_basis_tag_group) · Escritura · requiere permiso de registro y confirmación de la vista previa
+- [set_dividend_ignored](https://worthtrail.app/es/mcp/tools/income/#set_dividend_ignored) · Escritura · requiere permiso de registro y confirmación de la vista previa
+- [update_dividend_default](https://worthtrail.app/es/mcp/tools/income/#update_dividend_default) · Escritura · requiere permiso de registro y confirmación de la vista previa
+- [update_dividend_record](https://worthtrail.app/es/mcp/tools/income/#update_dividend_record) · Escritura · requiere permiso de registro y confirmación de la vista previa
+- [update_dividend_setting](https://worthtrail.app/es/mcp/tools/income/#update_dividend_setting) · Escritura · requiere permiso de registro y confirmación de la vista previa
+
+### [Deudas, depósitos a plazo y planes periódicos](https://worthtrail.app/es/mcp/tools/plans/)
+
+- [add_liability](https://worthtrail.app/es/mcp/tools/plans/#add_liability) · Escritura · requiere permiso de registro y confirmación de la vista previa
+- [delete_liability](https://worthtrail.app/es/mcp/tools/plans/#delete_liability) · Escritura · requiere permiso de registro y confirmación de la vista previa
+- [list_liability_transactions](https://worthtrail.app/es/mcp/tools/plans/#list_liability_transactions) · Lectura · requiere acceso de agentes y la app desbloqueada
+- [list_plan_occurrences](https://worthtrail.app/es/mcp/tools/plans/#list_plan_occurrences) · Lectura · requiere acceso de agentes y la app desbloqueada
+- [list_recurring_plans](https://worthtrail.app/es/mcp/tools/plans/#list_recurring_plans) · Lectura · requiere acceso de agentes y la app desbloqueada
+- [list_term_deposit_events](https://worthtrail.app/es/mcp/tools/plans/#list_term_deposit_events) · Lectura · requiere acceso de agentes y la app desbloqueada
+- [list_term_deposits](https://worthtrail.app/es/mcp/tools/plans/#list_term_deposits) · Lectura · requiere acceso de agentes y la app desbloqueada
+- [open_term_deposit](https://worthtrail.app/es/mcp/tools/plans/#open_term_deposit) · Escritura · requiere permiso de registro y confirmación de la vista previa
+- [record_liability_increase](https://worthtrail.app/es/mcp/tools/plans/#record_liability_increase) · Escritura · requiere permiso de registro y confirmación de la vista previa
+- [record_liability_repayment](https://worthtrail.app/es/mcp/tools/plans/#record_liability_repayment) · Escritura · requiere permiso de registro y confirmación de la vista previa
+- [save_investment_plan](https://worthtrail.app/es/mcp/tools/plans/#save_investment_plan) · Escritura · requiere permiso de registro y confirmación de la vista previa
+- [save_repayment_plan](https://worthtrail.app/es/mcp/tools/plans/#save_repayment_plan) · Escritura · requiere permiso de registro y confirmación de la vista previa
+- [set_liability_balance](https://worthtrail.app/es/mcp/tools/plans/#set_liability_balance) · Escritura · requiere permiso de registro y confirmación de la vista previa
+- [set_plan_state](https://worthtrail.app/es/mcp/tools/plans/#set_plan_state) · Escritura · requiere permiso de registro y confirmación de la vista previa
+- [settle_term_deposit](https://worthtrail.app/es/mcp/tools/plans/#settle_term_deposit) · Escritura · requiere permiso de registro y confirmación de la vista previa
+- [update_liability](https://worthtrail.app/es/mcp/tools/plans/#update_liability) · Escritura · requiere permiso de registro y confirmación de la vista previa
+
+### [Contratos de opciones y liquidación](https://worthtrail.app/es/mcp/tools/options/)
+
+- [add_option_position](https://worthtrail.app/es/mcp/tools/options/#add_option_position) · Escritura · requiere permiso de registro y confirmación de la vista previa
+- [record_option_assignment](https://worthtrail.app/es/mcp/tools/options/#record_option_assignment) · Escritura · requiere permiso de registro y confirmación de la vista previa
+- [record_option_expiration](https://worthtrail.app/es/mcp/tools/options/#record_option_expiration) · Escritura · requiere permiso de registro y confirmación de la vista previa
+- [search_option_chain](https://worthtrail.app/es/mcp/tools/options/#search_option_chain) · Lectura · requiere acceso de agentes y la app desbloqueada
+
+### [Cambios del agente y copias de seguridad](https://worthtrail.app/es/mcp/tools/access/)
+
+- [get_backup_status](https://worthtrail.app/es/mcp/tools/access/#get_backup_status) · Lectura · requiere acceso de agentes y la app desbloqueada
+- [list_agent_changes](https://worthtrail.app/es/mcp/tools/access/#list_agent_changes) · Lectura · requiere acceso de agentes y la app desbloqueada
+- [undo_agent_change](https://worthtrail.app/es/mcp/tools/access/#undo_agent_change) · Escritura · requiere permiso de registro y confirmación de la vista previa
+- [upload_backup](https://worthtrail.app/es/mcp/tools/access/#upload_backup) · Escritura · requiere permiso de registro y confirmación de la vista previa

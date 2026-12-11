@@ -1,0 +1,488 @@
+# WorthTrail
+
+> 彙整各券商的股票、ETF、基金、現金、定存與負債，追蹤持倉損益與股利，並試算 FIRE 財務自由進度。資料優先儲存在裝置上。
+
+[HTML](https://worthtrail.app/zh-hant/) · [llms.txt](https://worthtrail.app/zh-hant/llms.txt)
+
+## 本機 SwiftData + 私人 iCloud
+
+所有持倉、快照與備註預設儲存在你的裝置上，開啟同步後僅存入個人 Apple CloudKit 私有資料庫。開發者不營運儲存你資料的伺服器，零廣告、零第三方分析 SDK。
+
+## 全球市場與定期存款
+
+支援美股、台股、港股、A股及全球股市、ETF、基金、加密貨幣、期權、定期存款、現金、房產黃金及各類負債，可自由配置報價資料來源。
+
+## FIRE、定投計劃與再平衡
+
+提供可自訂年支出、提領率與規劃年齡的 FIRE 進度與資產續航估算、股利追蹤、定投計劃、股票分割調整，以及 Excel 與 PDF 報表匯出。
+
+## [常見問題（FAQ）](https://worthtrail.app/zh-hant/faq/)
+
+### 如何彙整多家券商與銀行的資產？
+
+用帳戶標籤區分各平台的持倉與現金，在同一基準幣別下查看總資產、負債與淨資產。
+
+### 可以記錄股票和基金交易、查看損益嗎？
+
+可以。記錄成交數量、價格與費用，即可查看持倉成本、已實現與浮動損益。
+
+### 可以請 AI 協助記錄成交嗎？
+
+支援 MCP 的助理可以整理成交資料，並傳回預覽供你核對後寫入。
+
+### MCP 可以一次記錄多筆交易嗎？
+
+可在同一批次預覽並確認最多 100 筆支援的買賣與現金異動。
+
+### 如何補登歷史成交？
+
+先按對帳單確認期初持倉與現金，再依日期補登買賣、費用與交割。現有持倉可用 CSV 或裝置上的截圖辨識匯入。
+
+### 可以用 Claude 或 Codex 做投資記帳嗎？
+
+可以。透過 MCP 連線到 WorthTrail，先查詢持倉，再預覽和確認要記入的交易。
+
+### AI 可以直接寫入帳本嗎？
+
+預設唯讀。開啟寫入權限後，仍要先預覽，再確認寫入。
+
+### 需要自行部署伺服器嗎？
+
+不需要。Mac 可啟動內建本機服務，iPhone、iPad 可在 App 留在前景時開啟區域網路工作階段。
+
+### WorthTrail 需要連結銀行或券商帳號嗎？
+
+不需要。WorthTrail 專為不願交出銀行或券商憑證的使用者設計。你直接記錄持倉、現金、定存與負債，公開市場報價與匯率會自動刷新。
+
+### 我的投資組合資料儲存在哪裡？
+
+所有資料預設使用 Apple SwiftData 儲存在你的裝置本機。選用的跨裝置同步僅透過你個人的 Apple iCloud（CloudKit）私有資料庫進行。開發者不營運接收你資產的伺服器，App 內也無廣告或第三方分析 SDK。
+
+### 定價如何計算？支援一次性永久買斷嗎？
+
+支援。免費版開放全部功能，最多可記錄 10 項（資產、現金帳戶與負債合計）。WorthTrail Pro 僅移除 10 項上限：US$2.99/月、US$19.99/年或 US$49.99 一次性永久買斷（實際當地幣別價格以 App Store 為準）。
+
+### 支援哪些資產類型、市場與幣別？
+
+支援全球股票（美股、台股、港股、A股及國際市場）、ETF、基金、加密貨幣、期權、定期存款、現金、手動估值的自訂資產（房產、黃金、債券），以及房貸、貸款與信用卡等負債。所有外幣會自動換算為你的主幣別。
+
+### WorthTrail 使用哪些市場資料來源？
+
+你可在 設定 > 資料來源與狀態 中自由啟用、停用與排序資料來源，包括 Yahoo Finance、Webull、Binance、OKX、新浪財經、TWSE（台灣證交所）與 ExchangeRate-API。查詢報價時僅會向已啟用的來源傳送必要代碼與幣別。
+
+### 支援股利、FIRE 規劃與再平衡試算嗎？
+
+全部支援。包含股利日曆（除息入帳與稅後被動收入）、成長與集中度分析、可自訂的 FIRE 儀表板（目標、覆蓋率、預計達成日與規劃年齡續航）、定投計劃、股票分割調整與目標配置再平衡試算。
+
+### 本機 MCP 服務在 Mac、iPhone 與 iPad 上如何運作？
+
+WorthTrail 在 Mac、iPhone 與 iPad 皆內建本機 Streamable HTTP MCP 服務，使用 Apple 鑰匙圈儲存的 Bearer Token 驗證，可連線 Claude Code 或 Codex 查詢淨資產、持倉、報酬、股利與 FIRE 指標。Mac 端監聽本機回環（http://127.0.0.1:47821/mcp）；iPhone / iPad 端以區域網路前景工作階段運行（http://<區網IP>:47821/mcp），讓同一私人 Wi-Fi 或個人熱點下的 Windows / Mac 電腦免安裝直連，切背景或鎖定自動中斷。寫入預設停用並強制兩步驟預覽與確認碼。詳情見 本機 MCP 指南。
+
+### 可以匯出資料或進行本機備份嗎？
+
+可以。你可以匯出受密碼加密保護的本機備份檔案（隨時可還原），也能匯出 Excel（.xlsx）活頁簿與 PDF 報表以便歸檔或進一步分析。
+
+### 支援哪些平台？
+
+WorthTrail 支援 iPhone、iPad 與 Mac，可於 Apple App Store 下載，內建 45+ 種語言。目前暫不提供 Android 或網頁版。
+
+## [WorthTrail 與主流淨資產及投資組合工具比較](https://worthtrail.app/zh-hant/vs/)
+
+## [我們能為您提供什麼協助？](https://worthtrail.app/zh-hant/support/)
+
+## [隱私權政策](https://worthtrail.app/zh-hant/privacy/)
+
+## [用 AI 查詢資產並確認投資交易](https://worthtrail.app/zh-hant/mcp/)
+
+## [讓 AI 幫你記一筆股票或基金交易](https://worthtrail.app/zh-hant/guides/ai-investment-tracker/)
+
+可以把一筆已成交的股票買賣或基金申贖告訴 AI。用戶端整理成交資訊，WorthTrail 計算持倉和現金如何變化。你核對預覽並同意後，這筆記錄才會進入帳本，與存款、現金和負債一起計入淨資產。
+
+### 先找齊成交憑證上的數字
+
+股票看成交日期、股數、成交價和費用。場外基金看確認份額和成交淨值。只有銀行卡扣款金額時，申購費和待確認份額都可能影響結果。請先讓用戶端列出缺少的欄位，拿到確認單後再記。
+
+### 用一句話記錄股票買入
+
+開啟「設定 → Agent 存取」並連線用戶端。先讓它列出持倉，按證券程式碼、幣別和券商標籤確認是哪一筆。新持倉需先建倉。
+例如對已有美元持倉說「6 月 2 日每股 125 美元買入 10 股，佣金 1 美元，從美元現金帳戶結算，先給我看預覽」。用戶端用持倉 ID、日期、數量、單價、費用和現金帳戶 ID 呼叫 record_buy。
+核對持倉增加 10 股，普通股票這筆支出合計 1,251 美元。你在對話裡同意後，用戶端帶上確認碼提交，再用 list_transactions 核對實際記錄。
+
+### 申購與贖回怎樣記
+
+對已有人民幣基金說「按確認淨值 1.25 元申購 800 份，申購費 2 元」或「按 1.30 元贖回 300 份，贖回費 1 元」，並附實際成交日期。前者用 record_buy，後者用 record_sell。贖回日須有足夠份額。兩筆可以分別預覽，也可以放進一個批次。
+
+**能直接給 AI 發成交截圖嗎？**
+
+取決於所用用戶端能讀取哪些圖片或檔案。讓它先列出識別結果和不確定項。MCP 接收結構化參數。App 自帶的本機截圖辨識用於匯入持倉。
+
+**會向券商發起申購或下單嗎？**
+
+不會。這裡記錄的是你已經完成的交易，影響 WorthTrail 帳本。公開行情另行更新。
+
+## [把歷史交割單整理成一批投資交易](https://worthtrail.app/zh-hant/guides/bulk-investment-transactions/)
+
+交割單裡有連續多筆成交時，可以讓能讀取該檔案的 AI 用戶端先整理流水，再呼叫 WorthTrail 的原生批次工具。每批 1–100 筆，核對整批預覽後確認一次。只有當前持倉表時，可以直接使用 App 的 CSV 或持倉截圖匯入。
+
+### 先分清持倉表和歷史流水
+
+持倉表回答某一天持有多少份、成本是多少。在「批次匯入」裡對應 CSV 欄位或檢查本機識別出的持倉即可。交割單記錄每天買賣、費用及資金進出，把檔案交給支援該格式的用戶端，讓它先列逐筆明細。MCP 接收明細物件，沒有直接上傳券商 PDF 的參數。
+
+### 從期初餘額開始補錄
+
+先建立首筆成交前的真實持倉與現金餘額，匹配券商標籤和幣別。用已有流水排重。直接在今天的持倉數量上再加過去的買入，會把份額算兩次。
+讓用戶端按成交時間排好順序，列出方向、數量、成交價、手續費和結算帳戶。看不清的行單獨列出。已隨買賣計入的佣金無需再記一次費用。
+每批最多 100 行。record_batch_transactions 支援買入、賣出、現金存取、現金利息、獨立費用及現金劃轉。股息需用股息或對帳工具單獨處理。
+核對每行預覽後確認整批，再比較期末份額與現金餘額。超出 100 行時分批。依賴前一筆新狀態的交易若預檢失敗，可先確認並核對前一批，再預覽下一批。
+
+### 三行交割單如何落帳
+
+例如某美元帳戶以 80 美元買入 5 份 ETF，另扣託管費 2 美元，收到現金利息 4 美元。對應一筆關聯美元現金帳戶的買入、一筆現金費用、一筆利息。這三行的現金淨變動應為 −398 美元。請逐項核對實際憑證。
+
+### 出錯或超時時怎樣處理
+
+預檢發現錯誤會列出行號，整批沒有確認碼。修正後重新預覽。提交中某行拋錯時，處理器恢復本批提交前的組合狀態。成功後可用一個變更 ID 撤銷整批。普通批次工具沒有通用冪等鍵；如果響應超時，先查變更紀錄與流水，再決定是否補錄。跨批次不提供整體還原或崩潰恢復保證。
+
+**能讓 AI 補錄過去幾年的交易嗎？**
+
+可以。成交日期不能早於對應持倉的建倉日期。先還原期初持倉和餘額，再按對帳週期補錄，逐期核對。
+
+**一個確認碼能覆蓋整個檔案嗎？**
+
+一個碼對應同一工具、同一組參數的一次批次呼叫。一個檔案若拆成多批或使用股息等其他工具，每次寫入都要單獨核對。
+
+## [把不同券商和基金平台的資產彙總到一處](https://worthtrail.app/zh-hant/guides/multi-account-portfolio/)
+
+可以把不同券商的股票、基金平台的份額、銀行存款和貸款放在同一個總覽裡。帳戶標籤標記每筆資產放在哪裡，系統按主幣別彙總市值。你決定何時更新持倉數量或補錄交易。
+
+### 按帳戶建立檢視
+
+建立一個帳戶標籤組，為每個券商、銀行或基金平台設定標籤。每筆持倉和結算現金只錄一次，貸款單獨記在負債裡。
+同一只 ETF 在兩個券商持有且成本不同，可以分成兩筆持倉，各自加標籤。透過 MCP 建倉時，先核對已有同程式碼持倉，再決定是否允許重複程式碼。
+選擇主幣別，在總覽看資產和負債，再按帳戶標籤檢視各組。自己兩個現金帳戶之間的劃轉可以記作一筆關聯轉帳。
+
+### 兩個帳戶怎麼核對
+
+把美元 ETF 和美元現金標記為「券商 A」，人民幣基金和現金標記為「平台 B」。彙總用同一主幣別，單筆仍能核對原幣份額和成本。加入定存和未還貸款後，可檢視家庭淨資產。讓 AI 先用 list_tags 找到帳戶標籤組，再用 get_allocation 檢視各帳戶的資產、負債和淨額。
+
+**券商裡的新成交會自動出現嗎？**
+
+你需要輸入或匯入成交。自動更新行情會重估已輸入的持倉。可選的私人 iCloud 同步則在自己的 Apple 裝置之間同步 WorthTrail 帳本。
+
+**有沒有單獨查詢券商帳戶的工具？**
+
+帳戶檢視由標籤組、持倉 ID 和現金帳戶 ID 組成。MCP 可以查詢這些資料及分組彙總，沒有券商登入介面。
+
+## [看清股票基金持倉、成本與交易損益](https://worthtrail.app/zh-hant/guides/investment-performance/)
+
+持倉告訴你現在有多少，成本和已成交記錄用來計算賺虧。WorthTrail 將賣出的已實現損益、剩餘持倉的浮動損益和按日累計的期間收益分別展示。
+
+### 賣出後還剩多少成本
+
+假設 10 股的單位成本為 100 美元，按每股 110 美元賣出 4 股，賣出手續費 2 美元。在沒有其他調整的情況下，這筆已實現收益是 38 美元。剩下 6 股，若報價仍為 110 美元，浮動收益為 60 美元。後續股價影響的是剩餘持倉。
+
+### 從帳本找到相應數字
+
+填好期初份額和成本，按實際成交價、手續費記錄買賣。只有數量的賣出記錄無法計算該次已實現收益。
+開啟「損益表現」，按需要檢視成本、收益日曆或期間曲線。對比時確認統計範圍、日期與幣別一致。
+透過 MCP，get_cost_basis 可以檢視有成本記錄的持倉與已平倉結果；get_daily_earnings 檢視日曆損益；get_performance 選 1M 可查近一個月表現。
+
+### 入金之後為什麼淨資產和收益不同
+
+新增本金會提高餘額，計算期間收益時會調整資金流入流出的影響。淨資產還會受到負債和外幣折算的影響。與券商核對時，同時檢查幣別、歷史價格是否齊全和報告期間。
+
+**為什麼有市值卻沒有損益？**
+
+沒有記錄成本的資產可以有市值，但不能據此推算買入成本。成本頁會單列有成本的持倉；歷史記錄不足時，區間變化也可能為空。
+
+## [用 Claude Code 查詢資產並記一筆交易](https://worthtrail.app/zh-hant/guides/claude-mcp-net-worth-tracker/)
+
+在能連線 WorthTrail 的電腦上執行 Claude Code。先問「我的總資產和負債各是多少」，確認讀到了自己的帳本，再按需開啟記錄變動。
+
+### 在電腦上建立連線
+
+Mac 開啟「Agent 存取」。iPhone 或 iPad 先允許本機網路權限，開啟前臺會話，停留在該頁面，並與電腦連到同一可信 Wi-Fi 或個人熱點。
+從設定頁複製端點和權杖。下面是 Mac 預設地址的示例。連線手機時改為手機上顯示的完整網址，權杖替換為自己的值。
+在 Claude Code 裡用 /mcp 檢查連線。先請它呼叫 get_net_worth 和 list_positions。
+claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/mcp --header "Authorization: Bearer YOUR_TOKEN"
+
+### 從查詢到確認
+
+先問「我的哪些基金有成本記錄？」隨後開啟「允許 Agent 記錄變動」，讓它「給這筆持倉按每份 8.50 的成交價增加 12 份，先給我看預覽」。核對持倉、成交日期、幣別和現金帳戶。你同意後，Claude 用相同參數和確認碼提交，再查該持倉的流水。
+
+### Claude Desktop 與遠端連接器
+
+上述終端命令配置 Claude Code。Claude Desktop 聊天中的遠端自定義連接器由 Anthropic 雲端發起連線，無法直接存取你的迴環或私網地址。請選能從本機存取端點的用戶端執行方式。Claude Code MCP 文件 · Anthropic 連接器要求。
+
+**手機顯示了網址，為什麼還是連不上？**
+
+使用頁面顯示的區域網地址和埠，保持前臺會話，並確認權杖仍有效。在電腦上填 127.0.0.1 只會連到電腦自身。
+
+## [用 Codex 核對持倉、輸入股票基金交易](https://worthtrail.app/zh-hant/guides/codex-investment-tracking/)
+
+在本機執行的 Codex 可以透過 Streamable HTTP 查詢 WorthTrail，也可以在授權後記錄交易。電腦需要能存取本機 Mac 的迴路位址，或 iPhone、iPad 正在執行的區域網會話。
+
+### 配置本機 Codex
+
+開啟 WorthTrail 的「Agent 存取」，複製端點，把權杖放入啟動 Codex 時可讀取的環境變數 WORTHTRAIL_MCP_TOKEN。
+在使用者設定檔 ~/.codex/config.toml 中加入下方配置。連線 iPhone 或 iPad 時，將本機地址改為裝置上顯示的地址。權杖儲存在自己的電腦上。
+用 codex mcp list 檢查配置，在本機會話中讓 Codex 列出持倉與幣別，先驗證讀取。
+[mcp_servers.worthtrail]
+url = "http://127.0.0.1:47821/mcp"
+bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"
+
+### 預覽一筆基金贖回
+
+例如「找到平台 B 裡的這隻基金，按 1.20 元預覽贖回 50 份，手續費 0.50 元」。Codex 用匹配到的 ID 呼叫 record_sell。檢查成交日期、剩餘份額和結算帳戶。允許寫入後，在對話中明確確認，最後讓它回查流水。
+如需解析交割單，可將相關檔案交給能讀取該格式的用戶端，先讓它列出有疑問的行。Codex MCP 配置文件。
+
+**連線後能操作真實證券帳戶嗎？**
+
+只能查詢和更新你授權存取的 WorthTrail 帳本。該服務沒有券商下單權限。
+
+**確認碼過期怎麼辦？**
+
+檢查會話與權杖，重新請求預覽，核對後再用新確認碼和原參數提交。
+
+## [不連結銀行帳戶，如何在本機管理資產](https://worthtrail.app/zh-hant/guides/no-bank-login-net-worth-tracker/)
+
+WorthTrail 支援直接記錄資產，不需要銀行卡或券商登入憑據。組合資料透過 SwiftData 儲存在裝置上。你可以自行決定是否啟用私人 iCloud 同步，以及是否讓 AI 用戶端讀取帳本。
+
+### 建立自己的資產負債表
+
+先輸入一筆現金、一隻股票或基金和一項負債。已有較多持倉時，可對映持倉 CSV 的列，或讓 App 在本機識別持倉截圖，檢查後再匯入。
+選擇主幣別，在總覽檢視合計。支援的標的和匯率可從行情源更新，房產等手動估值資產可自行輸入估值。
+需要離線副本時匯出密碼加密的本機備份。希望多臺 Apple 裝置共用帳本時，可開啟私人 iCloud 同步。
+
+### 決定哪些資料交給 AI
+
+「Agent 存取」預設關閉。連線後，所選用戶端會收到你讓它查詢的結果。若使用雲端模型，用戶端可能根據其自身政策傳送這些結果或你提供的檔案。交割單中無關的資訊可以先刪去。只查餘額時只需讀取權限，需要記帳時再開啟寫入。
+
+**不連券商能更新股價嗎？**
+
+可以。行情和匯率更新依賴標的和幣別。券商餘額、份額和交易流水由你輸入或匯入。
+
+**哪些裝置可用？免費版有什麼限制？**
+
+支援 iOS、iPadOS 17 及以上或 macOS 14 及以上。免費版允許資產、現金帳戶和負債合計 10 項，可使用 MCP。Pro 解除數量上限。
+
+## [MCP 工具參考](https://worthtrail.app/zh-hant/mcp/tools/)
+
+本參考依據 WorthTrail 1.4.69 的 tools/list 生成。按任務選擇工具；先從查詢結果取得本帳本的持倉或現金帳戶 ID，再構造寫入請求。
+
+### 連線、權限與傳回結果
+
+開啟 Agent 存取，解鎖 App，等待資料載入。Mac 使用迴路位址，iPhone 或 iPad 使用設定頁顯示的前景連線的區域網路位址。每次 POST 到 /mcp 均需目前的 Bearer 權杖，寫入另需「允許 Agent 記錄變動」。tools/list 可列出全部定義，寫入權限決定能否執行。免費版的 10 項上限對新建資產、現金和負債生效，已有持倉上的交易筆數不佔此額度。
+呼叫範例展示 JSON-RPC tools/call 的 params。範例 UUID、日期和金額為範例值，請替換成自己查詢的物件和真實成交資訊。成功查詢的 JSON 在 result.structuredContent，同時提供 content 文字。讀工具的用途說明列出所傳回的資料。可翻頁的工具用 next_offset 繼續查詢，直至為空。
+寫工具第一次傳回 status: needs_confirmation、preview、confirmation、expires_in_seconds。用戶端展示預覽，等你同意後，用相同工具、相同參數附上一次性碼。預設 10 分鐘，可設 2、5、10、30 或 60 分鐘。確認由用戶端向使用者取得，伺服器會驗證權杖、開關、參數和確認碼，不彈出獨立的券商或裝置授權單。成功通常傳回 status: recorded、預覽、change_id 和 can_undo；撤銷本身沒有新的變更 ID。
+無效權杖會收到 HTTP 401，被拒絕的來源或 Host 會收到 403。工具參數或鎖定錯誤在 result.isError 與文字訊息中，未註冊的工具名是 JSON-RPC −32602。批次預檢失敗還須檢查結構化的 status。修正參數後重新預覽，過期或已使用的碼不可重用。
+HTTP 請求體上限為 1 MiB，超出時傳回 413。交易的行數上限還會單獨校驗。
+
+### 日期、幣別與條件參數
+
+交易金額、單價、數量和費用用 JSON 數字，不附幣別符號。幣別使用支援的 ISO 程式碼；讀取彙總預設用主幣別。買賣使用持倉原幣，現金結算須為同幣別。交易日期可用帶偏移的 ISO 8601；省略偏移按裝置本機時間解釋；僅給 YYYY-MM-DD 按當天當地中午。查詢的起止日用 YYYY-MM-DD。帳單對帳支援 IANA 時區。百分比按小數填寫，0.05 表示 5%。
+表格標出頂層必填項、巢狀物件和 Schema 宣告的限制。省略欄位時，表格說明的預設值或該工具的業務規則生效。例如新建計劃須指定頻率，CUSTOM 區間須同時提供兩端，定存期限三選一。各工具適用資產見用途與參數說明。裝置實際版本可在 initialize 的 serverInfo.version 中核對。機器可讀的全部輸入 Schema 與權限標記。
+原始 Schema 的 currency 通用說明有兩處需按工具理解。search_assets 的 currency 是可選的搜尋篩選，省略時不限定幣別。帳單股息省略 currency 時使用該持倉的幣別，包含對帳批次內的股息。參數列按處理器行為說明，下載的 Schema 保留服務實際傳回的欄位定義。
+
+### 批次交易失敗與重試
+
+record_batch_transactions 接收 1–100 個物件，每行有 type 及對應單筆工具的參數。支援 buy、sell、cash_change、cash_interest、cash_fee、cash_transfer。順序由呼叫者提供，不自動按日期排序。一行失敗會傳回 validation_failed、從 0 起的行號、明細與錯誤，無確認碼。整批確認後順序提交；處理中拋錯會恢復之前的組合狀態。一個成功批次對應一個可整體撤銷的變更。不能據此推斷跨檔案、跨批次或程序崩潰時的資料庫原子性。
+普通買賣和批次流水沒有通用的外部交易 ID、去重或冪等鍵。確認碼防止同碼重放；重新預覽同一流水仍可能重複入帳。響應丟失時先查紀錄與流水。股息帳單的 reference 和對帳工具的 batch_id 有專用重試語義：相同內容可傳回 already_recorded 和 operation_id，內容不同會拒絕。對帳的每個明細陣列最多 1,000 行。批次建倉 add_market_assets 每次最多 50 筆，使用獨立的同程式碼檢查。
+
+### 一筆買入的完整確認流程
+
+前提是該示例 ID 已替換為實際持倉 ID，建倉早於成交日。先發預覽請求。
+{
+"jsonrpc": "2.0",
+"id": 1,
+"method": "tools/call",
+"params": {
+"name": "record_buy",
+"arguments": {
+"asset_id": "00000000-0000-4000-8000-000000000001",
+"quantity": 10,
+"price": 125,
+"fee": 1,
+"date": "2026-06-02T10:30:00-04:00"
+}
+}
+}
+檢視 structuredContent.preview 中的數量、價格、費用、成交時間和持倉變化。使用者同意後，把 CODE_FROM_PREVIEW 替換為上次響應中尚有效的 confirmation 值。資產 ID 和交易參數保持一致。
+{
+"jsonrpc": "2.0",
+"id": 2,
+"method": "tools/call",
+"params": {
+"name": "record_buy",
+"arguments": {
+"asset_id": "00000000-0000-4000-8000-000000000001",
+"quantity": 10,
+"price": 125,
+"fee": 1,
+"date": "2026-06-02T10:30:00-04:00",
+"confirmation": "CODE_FROM_PREVIEW"
+}
+}
+}
+成功後核對 status 與 change_id，再用 list_transactions 查詢同一 asset_id。批次呼叫採用同樣的兩步流程，items 陣列與行順序也須一致。
+
+### 支援的幣別代碼
+
+AED · AFN · ALL · AMD · AOA · ARS · AUD · AZN · BAM · BBD · BDT · BHD · BMD · BND · BOB · BRL · BSD · BTN · BWP · BYN · BZD · CAD · CDF · CHF · CLP · CNY · COP · CRC · CVE · CZK · DKK · DOP · DZD · EGP · EUR · FJD · GBP · GEL · GHS · GMD · GTQ · GYD · HKD · HNL · HUF · IDR · ILS · INR · IQD · ISK · JMD · JOD · JPY · KES · KGS · KHR · KRW · KWD · KYD · KZT · LAK · LBP · LKR · LRD · LYD · MAD · MDL · MGA · MKD · MMK · MNT · MOP · MRU · MUR · MVR · MWK · MXN · MYR · MZN · NAD · NGN · NIO · NOK · NPR · NZD · OMR · PAB · PEN · PGK · PHP · PKR · PLN · PYG · QAR · RON · RSD · RUB · RWF · SAR · SBD · SCR · SEK · SGD · SLE · SRD · STN · SZL · THB · TJS · TMT · TND · TOP · TRY · TTD · TWD · TZS · UAH · UGX · USD · UYU · UZS · VES · VND · VUV · XAF · XCD · XOF · YER · ZAR · ZMW · ZWG
+
+## [投資記帳與 MCP 更新記錄](https://worthtrail.app/zh-hant/changelog/)
+
+以下里程碑註明適用平台。近期條目採用 Apple 版本歷史的 UTC 日期；Mac 首版標註德國區歷史頁顯示的日期。 Apple 版本紀錄。
+
+### 1.4.69 · 2026-12-10 · iPhone 與 iPad
+
+損益表現頁簡化統計範圍選擇，可在頁底調整模組順序；CSV 示例使用地區幣別，匯入預覽按地區格式顯示金額。
+
+### 1.4.68 · 2026-12-09 · iPhone 與 iPad
+
+可按幣別檢視資產構成和歷史變化，並篩選資產、業績和交易記錄。參閱持倉與收益核對指南。
+
+### 1.4.65 · 2026-12-04 · iPhone、iPad 與 Mac
+
+iPhone 和 iPad 可在可信區域網內提供 MCP 前臺會話。批次匯入新增 AI Agent 入口。Mac 繼續透過本機迴路位址連線。檢視裝置連線與授權說明。
+
+### 1.4.64 · 2026-12-03 · Mac
+
+已釋出的工具增加原生混合流水批次輸入，一次預覽並確認整批；交易和換匯支援費用，選擇權可記錄到期或交割。檢視批次交易參數。
+
+### 1.4.57 · 2026-11-18 · iPhone 與 iPad
+
+截圖本機識別與 CSV 列對映可用於批次新增持倉。按檔案內容選擇匯入方式。
+
+### 1.4.46 · 2026-11-03 · Mac
+
+新增累計損益曲線。本機 Agent 可查詢每日曆史、持倉和交易記錄。
+
+### 1.4.31 · 2026-10-10 · Mac 首版 MCP
+
+Mac 首版即提供內建 MCP 查詢和授權後的交易寫入。獨立寫入開關、預覽和確認碼一併提供。同期 iPhone 的頁面介紹 Mac 配置；手機本機會話在 1.4.65 推出。檢視安全與權限說明。
+2026-10-06 的 iPhone 1.4.31 釋出記錄介紹了 Mac 端功能。此日期對應 iPhone 版本。
+德國區 Mac App Store 歷史記錄
+
+### 識別、連線和確認分別由誰負責？
+
+AI 用戶端解釋自然語言，按其自身能力讀取截圖或交割單；MCP 接收數字、日期與持倉 ID。Mac 透過本機迴路位址連線；iPhone、iPad（1.4.65 起）需停留在「Agent 存取」頁面，由同一可信 Wi-Fi 或熱點下的電腦連線。Claude Code 與本機 Codex 支援 HTTP 加 Bearer 權杖。Claude 雲端遠端連接器無法直接存取裝置的私人網路位址。
+資料儲存在本機，可選私人 iCloud 同步。用戶端可能將查詢結果發給模型服務供應商。免費版包含 MCP，資產、現金和負債合計上限為 10 項。系統要求 iOS/iPadOS 17 或 macOS 14 及以上。檢視工具參考。
+
+### 從成交憑證到記入帳本
+
+股票買入：告訴 AI「6 月 2 日買入已有持倉 10 股，每股 125 美元，佣金 1 美元」。它用 list_positions 匹配同幣別帳戶，交給 record_buy。
+基金申贖：把確認單上的份額和淨值交給 AI，如「按 1.25 元申購 800 份」和「按 1.30 元贖回 300 份」。已有持倉分別用 record_buy 與 record_sell，標明各自日期和費用。
+多筆或歷史交割單：讓能讀取檔案的用戶端先整理時間、份額、成交價與費用。對照已有流水排重，按時間排列可支援的行，透過 record_batch_transactions 預覽整批。
+用戶端展示預覽，等你同意後帶一次性確認碼和原參數再次呼叫。只修改 WorthTrail 帳本。用 list_history 回查記錄、get_cost_basis 核對收益、get_net_worth 核對總資產及淨資產。
+
+## MCP 工具參考
+
+
+### [資產、損益與歷史快照](https://worthtrail.app/zh-hant/mcp/tools/portfolio/)
+
+- [create_snapshot](https://worthtrail.app/zh-hant/mcp/tools/portfolio/#create_snapshot) · 寫入 · 需開啟記錄權限並確認預覽
+- [delete_snapshots](https://worthtrail.app/zh-hant/mcp/tools/portfolio/#delete_snapshots) · 寫入 · 需開啟記錄權限並確認預覽
+- [get_allocation](https://worthtrail.app/zh-hant/mcp/tools/portfolio/#get_allocation) · 讀取 · 需開啟 Agent 存取並解鎖 App
+- [get_asset_history](https://worthtrail.app/zh-hant/mcp/tools/portfolio/#get_asset_history) · 讀取 · 需開啟 Agent 存取並解鎖 App
+- [get_cost_basis](https://worthtrail.app/zh-hant/mcp/tools/portfolio/#get_cost_basis) · 讀取 · 需開啟 Agent 存取並解鎖 App
+- [get_daily_earnings](https://worthtrail.app/zh-hant/mcp/tools/portfolio/#get_daily_earnings) · 讀取 · 需開啟 Agent 存取並解鎖 App
+- [get_data_status](https://worthtrail.app/zh-hant/mcp/tools/portfolio/#get_data_status) · 讀取 · 需開啟 Agent 存取並解鎖 App
+- [get_drawdown](https://worthtrail.app/zh-hant/mcp/tools/portfolio/#get_drawdown) · 讀取 · 需開啟 Agent 存取並解鎖 App
+- [get_exchange_rates](https://worthtrail.app/zh-hant/mcp/tools/portfolio/#get_exchange_rates) · 讀取 · 需開啟 Agent 存取並解鎖 App
+- [get_fire](https://worthtrail.app/zh-hant/mcp/tools/portfolio/#get_fire) · 讀取 · 需開啟 Agent 存取並解鎖 App
+- [get_net_worth](https://worthtrail.app/zh-hant/mcp/tools/portfolio/#get_net_worth) · 讀取 · 需開啟 Agent 存取並解鎖 App
+- [get_performance](https://worthtrail.app/zh-hant/mcp/tools/portfolio/#get_performance) · 讀取 · 需開啟 Agent 存取並解鎖 App
+- [get_snapshot_detail](https://worthtrail.app/zh-hant/mcp/tools/portfolio/#get_snapshot_detail) · 讀取 · 需開啟 Agent 存取並解鎖 App
+- [get_snapshots](https://worthtrail.app/zh-hant/mcp/tools/portfolio/#get_snapshots) · 讀取 · 需開啟 Agent 存取並解鎖 App
+- [list_liabilities](https://worthtrail.app/zh-hant/mcp/tools/portfolio/#list_liabilities) · 讀取 · 需開啟 Agent 存取並解鎖 App
+- [list_positions](https://worthtrail.app/zh-hant/mcp/tools/portfolio/#list_positions) · 讀取 · 需開啟 Agent 存取並解鎖 App
+- [list_snapshot_records](https://worthtrail.app/zh-hant/mcp/tools/portfolio/#list_snapshot_records) · 讀取 · 需開啟 Agent 存取並解鎖 App
+- [set_base_currency](https://worthtrail.app/zh-hant/mcp/tools/portfolio/#set_base_currency) · 寫入 · 需開啟記錄權限並確認預覽
+- [update_fire_settings](https://worthtrail.app/zh-hant/mcp/tools/portfolio/#update_fire_settings) · 寫入 · 需開啟記錄權限並確認預覽
+
+### [投資交易與現金明細](https://worthtrail.app/zh-hant/mcp/tools/transactions/)
+
+- [correct_holding](https://worthtrail.app/zh-hant/mcp/tools/transactions/#correct_holding) · 寫入 · 需開啟記錄權限並確認預覽
+- [delete_transaction](https://worthtrail.app/zh-hant/mcp/tools/transactions/#delete_transaction) · 寫入 · 需開啟記錄權限並確認預覽
+- [list_history](https://worthtrail.app/zh-hant/mcp/tools/transactions/#list_history) · 讀取 · 需開啟 Agent 存取並解鎖 App
+- [list_transactions](https://worthtrail.app/zh-hant/mcp/tools/transactions/#list_transactions) · 讀取 · 需開啟 Agent 存取並解鎖 App
+- [record_batch_transactions](https://worthtrail.app/zh-hant/mcp/tools/transactions/#record_batch_transactions) · 寫入 · 需開啟記錄權限並確認預覽
+- [record_buy](https://worthtrail.app/zh-hant/mcp/tools/transactions/#record_buy) · 寫入 · 需開啟記錄權限並確認預覽
+- [record_cash_change](https://worthtrail.app/zh-hant/mcp/tools/transactions/#record_cash_change) · 寫入 · 需開啟記錄權限並確認預覽
+- [record_cash_fee](https://worthtrail.app/zh-hant/mcp/tools/transactions/#record_cash_fee) · 寫入 · 需開啟記錄權限並確認預覽
+- [record_cash_interest](https://worthtrail.app/zh-hant/mcp/tools/transactions/#record_cash_interest) · 寫入 · 需開啟記錄權限並確認預覽
+- [record_cash_transfer](https://worthtrail.app/zh-hant/mcp/tools/transactions/#record_cash_transfer) · 寫入 · 需開啟記錄權限並確認預覽
+- [record_corporate_action](https://worthtrail.app/zh-hant/mcp/tools/transactions/#record_corporate_action) · 寫入 · 需開啟記錄權限並確認預覽
+- [record_sell](https://worthtrail.app/zh-hant/mcp/tools/transactions/#record_sell) · 寫入 · 需開啟記錄權限並確認預覽
+- [record_unit_yield](https://worthtrail.app/zh-hant/mcp/tools/transactions/#record_unit_yield) · 寫入 · 需開啟記錄權限並確認預覽
+- [update_cash_transaction](https://worthtrail.app/zh-hant/mcp/tools/transactions/#update_cash_transaction) · 寫入 · 需開啟記錄權限並確認預覽
+- [update_transaction](https://worthtrail.app/zh-hant/mcp/tools/transactions/#update_transaction) · 寫入 · 需開啟記錄權限並確認預覽
+
+### [持倉、現金帳戶與標籤](https://worthtrail.app/zh-hant/mcp/tools/assets/)
+
+- [add_cash_account](https://worthtrail.app/zh-hant/mcp/tools/assets/#add_cash_account) · 寫入 · 需開啟記錄權限並確認預覽
+- [add_manual_asset](https://worthtrail.app/zh-hant/mcp/tools/assets/#add_manual_asset) · 寫入 · 需開啟記錄權限並確認預覽
+- [add_market_asset](https://worthtrail.app/zh-hant/mcp/tools/assets/#add_market_asset) · 寫入 · 需開啟記錄權限並確認預覽
+- [add_market_assets](https://worthtrail.app/zh-hant/mcp/tools/assets/#add_market_assets) · 寫入 · 需開啟記錄權限並確認預覽
+- [close_position](https://worthtrail.app/zh-hant/mcp/tools/assets/#close_position) · 寫入 · 需開啟記錄權限並確認預覽
+- [delete_asset](https://worthtrail.app/zh-hant/mcp/tools/assets/#delete_asset) · 寫入 · 需開啟記錄權限並確認預覽
+- [delete_asset_price](https://worthtrail.app/zh-hant/mcp/tools/assets/#delete_asset_price) · 寫入 · 需開啟記錄權限並確認預覽
+- [delete_tag_group](https://worthtrail.app/zh-hant/mcp/tools/assets/#delete_tag_group) · 寫入 · 需開啟記錄權限並確認預覽
+- [list_asset_prices](https://worthtrail.app/zh-hant/mcp/tools/assets/#list_asset_prices) · 讀取 · 需開啟 Agent 存取並解鎖 App
+- [list_closed_positions](https://worthtrail.app/zh-hant/mcp/tools/assets/#list_closed_positions) · 讀取 · 需開啟 Agent 存取並解鎖 App
+- [list_deleted_records](https://worthtrail.app/zh-hant/mcp/tools/assets/#list_deleted_records) · 讀取 · 需開啟 Agent 存取並解鎖 App
+- [list_tags](https://worthtrail.app/zh-hant/mcp/tools/assets/#list_tags) · 讀取 · 需開啟 Agent 存取並解鎖 App
+- [record_asset_price](https://worthtrail.app/zh-hant/mcp/tools/assets/#record_asset_price) · 寫入 · 需開啟記錄權限並確認預覽
+- [save_tag_group](https://worthtrail.app/zh-hant/mcp/tools/assets/#save_tag_group) · 寫入 · 需開啟記錄權限並確認預覽
+- [search_assets](https://worthtrail.app/zh-hant/mcp/tools/assets/#search_assets) · 讀取 · 需開啟 Agent 存取並解鎖 App
+- [update_asset](https://worthtrail.app/zh-hant/mcp/tools/assets/#update_asset) · 寫入 · 需開啟記錄權限並確認預覽
+- [update_closing_record](https://worthtrail.app/zh-hant/mcp/tools/assets/#update_closing_record) · 寫入 · 需開啟記錄權限並確認預覽
+
+### [股息與對帳單核對](https://worthtrail.app/zh-hant/mcp/tools/income/)
+
+- [get_dividend_forecast](https://worthtrail.app/zh-hant/mcp/tools/income/#get_dividend_forecast) · 讀取 · 需開啟 Agent 存取並解鎖 App
+- [get_dividend_settings](https://worthtrail.app/zh-hant/mcp/tools/income/#get_dividend_settings) · 讀取 · 需開啟 Agent 存取並解鎖 App
+- [get_reconciliation](https://worthtrail.app/zh-hant/mcp/tools/income/#get_reconciliation) · 讀取 · 需開啟 Agent 存取並解鎖 App
+- [list_dividend_events](https://worthtrail.app/zh-hant/mcp/tools/income/#list_dividend_events) · 讀取 · 需開啟 Agent 存取並解鎖 App
+- [list_dividends](https://worthtrail.app/zh-hant/mcp/tools/income/#list_dividends) · 讀取 · 需開啟 Agent 存取並解鎖 App
+- [record_reconciliation](https://worthtrail.app/zh-hant/mcp/tools/income/#record_reconciliation) · 寫入 · 需開啟記錄權限並確認預覽
+- [record_statement_dividend](https://worthtrail.app/zh-hant/mcp/tools/income/#record_statement_dividend) · 寫入 · 需開啟記錄權限並確認預覽
+- [set_dividend_basis_tag_group](https://worthtrail.app/zh-hant/mcp/tools/income/#set_dividend_basis_tag_group) · 寫入 · 需開啟記錄權限並確認預覽
+- [set_dividend_ignored](https://worthtrail.app/zh-hant/mcp/tools/income/#set_dividend_ignored) · 寫入 · 需開啟記錄權限並確認預覽
+- [update_dividend_default](https://worthtrail.app/zh-hant/mcp/tools/income/#update_dividend_default) · 寫入 · 需開啟記錄權限並確認預覽
+- [update_dividend_record](https://worthtrail.app/zh-hant/mcp/tools/income/#update_dividend_record) · 寫入 · 需開啟記錄權限並確認預覽
+- [update_dividend_setting](https://worthtrail.app/zh-hant/mcp/tools/income/#update_dividend_setting) · 寫入 · 需開啟記錄權限並確認預覽
+
+### [負債、定存與定期計畫](https://worthtrail.app/zh-hant/mcp/tools/plans/)
+
+- [add_liability](https://worthtrail.app/zh-hant/mcp/tools/plans/#add_liability) · 寫入 · 需開啟記錄權限並確認預覽
+- [delete_liability](https://worthtrail.app/zh-hant/mcp/tools/plans/#delete_liability) · 寫入 · 需開啟記錄權限並確認預覽
+- [list_liability_transactions](https://worthtrail.app/zh-hant/mcp/tools/plans/#list_liability_transactions) · 讀取 · 需開啟 Agent 存取並解鎖 App
+- [list_plan_occurrences](https://worthtrail.app/zh-hant/mcp/tools/plans/#list_plan_occurrences) · 讀取 · 需開啟 Agent 存取並解鎖 App
+- [list_recurring_plans](https://worthtrail.app/zh-hant/mcp/tools/plans/#list_recurring_plans) · 讀取 · 需開啟 Agent 存取並解鎖 App
+- [list_term_deposit_events](https://worthtrail.app/zh-hant/mcp/tools/plans/#list_term_deposit_events) · 讀取 · 需開啟 Agent 存取並解鎖 App
+- [list_term_deposits](https://worthtrail.app/zh-hant/mcp/tools/plans/#list_term_deposits) · 讀取 · 需開啟 Agent 存取並解鎖 App
+- [open_term_deposit](https://worthtrail.app/zh-hant/mcp/tools/plans/#open_term_deposit) · 寫入 · 需開啟記錄權限並確認預覽
+- [record_liability_increase](https://worthtrail.app/zh-hant/mcp/tools/plans/#record_liability_increase) · 寫入 · 需開啟記錄權限並確認預覽
+- [record_liability_repayment](https://worthtrail.app/zh-hant/mcp/tools/plans/#record_liability_repayment) · 寫入 · 需開啟記錄權限並確認預覽
+- [save_investment_plan](https://worthtrail.app/zh-hant/mcp/tools/plans/#save_investment_plan) · 寫入 · 需開啟記錄權限並確認預覽
+- [save_repayment_plan](https://worthtrail.app/zh-hant/mcp/tools/plans/#save_repayment_plan) · 寫入 · 需開啟記錄權限並確認預覽
+- [set_liability_balance](https://worthtrail.app/zh-hant/mcp/tools/plans/#set_liability_balance) · 寫入 · 需開啟記錄權限並確認預覽
+- [set_plan_state](https://worthtrail.app/zh-hant/mcp/tools/plans/#set_plan_state) · 寫入 · 需開啟記錄權限並確認預覽
+- [settle_term_deposit](https://worthtrail.app/zh-hant/mcp/tools/plans/#settle_term_deposit) · 寫入 · 需開啟記錄權限並確認預覽
+- [update_liability](https://worthtrail.app/zh-hant/mcp/tools/plans/#update_liability) · 寫入 · 需開啟記錄權限並確認預覽
+
+### [選擇權合約與交割](https://worthtrail.app/zh-hant/mcp/tools/options/)
+
+- [add_option_position](https://worthtrail.app/zh-hant/mcp/tools/options/#add_option_position) · 寫入 · 需開啟記錄權限並確認預覽
+- [record_option_assignment](https://worthtrail.app/zh-hant/mcp/tools/options/#record_option_assignment) · 寫入 · 需開啟記錄權限並確認預覽
+- [record_option_expiration](https://worthtrail.app/zh-hant/mcp/tools/options/#record_option_expiration) · 寫入 · 需開啟記錄權限並確認預覽
+- [search_option_chain](https://worthtrail.app/zh-hant/mcp/tools/options/#search_option_chain) · 讀取 · 需開啟 Agent 存取並解鎖 App
+
+### [Agent 變更紀錄與備份](https://worthtrail.app/zh-hant/mcp/tools/access/)
+
+- [get_backup_status](https://worthtrail.app/zh-hant/mcp/tools/access/#get_backup_status) · 讀取 · 需開啟 Agent 存取並解鎖 App
+- [list_agent_changes](https://worthtrail.app/zh-hant/mcp/tools/access/#list_agent_changes) · 讀取 · 需開啟 Agent 存取並解鎖 App
+- [undo_agent_change](https://worthtrail.app/zh-hant/mcp/tools/access/#undo_agent_change) · 寫入 · 需開啟記錄權限並確認預覽
+- [upload_backup](https://worthtrail.app/zh-hant/mcp/tools/access/#upload_backup) · 寫入 · 需開啟記錄權限並確認預覽

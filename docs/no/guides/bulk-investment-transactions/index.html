@@ -21,6 +21,7 @@
   <link rel="alternate" hreflang="fi" href="https://worthtrail.app/fi/guides/bulk-investment-transactions/">
   <link rel="alternate" hreflang="ru" href="https://worthtrail.app/ru/guides/bulk-investment-transactions/">
   <link rel="alternate" hreflang="x-default" href="https://worthtrail.app/guides/bulk-investment-transactions/">
+  <link rel="alternate" type="text/markdown" href="https://worthtrail.app/no/guides/bulk-investment-transactions/index.md">
   <script src="/assets/site-language.js" defer></script>
   <link rel="icon" type="image/png" href="/assets/icon-192.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -29,11 +30,15 @@
   <meta property="og:title" content="Registrer handlene fra en kontoutskrift samlet | WorthTrail">
   <meta property="og:description" content="Importer aksje- og fondstransaksjonshistorikk gjennom en AI-klient. Se de seks støttede radtypene, 100-radgrensen, feilhåndtering og duplikatsjekker.">
   <meta property="og:url" content="https://worthtrail.app/no/guides/bulk-investment-transactions/">
-  <meta property="og:image" content="https://worthtrail.app/assets/screens/no-overview.webp">
+  <meta property="og:image" content="https://worthtrail.app/assets/share.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WorthTrail">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Registrer handlene fra en kontoutskrift samlet | WorthTrail">
   <meta name="twitter:description" content="Importer aksje- og fondstransaksjonshistorikk gjennom en AI-klient. Se de seks støttede radtypene, 100-radgrensen, feilhåndtering og duplikatsjekker.">
-  <meta name="twitter:image" content="https://worthtrail.app/assets/screens/no-overview.webp">
+  <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
   <link rel="stylesheet" href="/assets/style.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -52,7 +57,9 @@
       },
       "about": {
         "@id": "https://worthtrail.app/#application"
-      }
+      },
+      "datePublished": "2026-12-11",
+      "dateModified": "2026-12-11"
     },
     {
       "@type": "BreadcrumbList",
@@ -73,7 +80,25 @@
       "@id": "https://worthtrail.app/no/guides/bulk-investment-transactions/#breadcrumbs"
     },
     {
-      "@type": "WebPage",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Kan jeg gå inn i handler fra flere år siden?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja, innenfor reskontroens datoregler. En handel kan ikke gå foran investeringsposisjonens åpningsdato. Rekonstruer åpningsposisjonen, sjekk datoer og avstem hver erklæringsperiode før du fortsetter."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Dekker én bekreftelse hele filen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Den dekker nøyaktig én innsendt batch med de samme argumentene. En fil kan kreve flere grupper eller andre verktøy, hver med sin egen forhåndsvisning."
+          }
+        }
+      ],
       "@id": "https://worthtrail.app/no/guides/bulk-investment-transactions/#page",
       "url": "https://worthtrail.app/no/guides/bulk-investment-transactions/",
       "name": "Registrer handlene fra en kontoutskrift samlet | WorthTrail",
@@ -87,7 +112,9 @@
       },
       "breadcrumb": {
         "@id": "https://worthtrail.app/no/guides/bulk-investment-transactions/#breadcrumbs"
-      }
+      },
+      "datePublished": "2026-12-11",
+      "dateModified": "2026-12-11"
     }
   ]
 }</script>
@@ -172,6 +199,7 @@
 <section><h2>Feil og trygge gjenforsøk</h2><p>En avvist forhåndsvisning identifiserer radindekser og returnerer ingen kode. Korriger radene og forhåndsvis på nytt. Ved en commit-feil gjenoppretter batchbehandleren den tidligere porteføljetilstanden. En akseptert batch har én endrings-ID for angre. En timeout kan skjule en vellykket forpliktelse. Sjekk agentendringer og transaksjonshistorikk før du sender inn på nytt. Dette verktøyet har ingen generell duplikatnøkkel eller krasj-holdbarhetsgaranti på tvers av separate batcher.</p></section><section><h2>Ofte stilte spørsmål</h2><h3>Kan jeg gå inn i handler fra flere år siden?</h3><p>Ja, innenfor reskontroens datoregler. En handel kan ikke gå foran investeringsposisjonens åpningsdato. Rekonstruer åpningsposisjonen, sjekk datoer og avstem hver erklæringsperiode før du fortsetter.</p><h3>Dekker én bekreftelse hele filen?</h3><p>Den dekker nøyaktig én innsendt batch med de samme argumentene. En fil kan kreve flere grupper eller andre verktøy, hver med sin egen forhåndsvisning.</p></section><p class="availability">Innfødte transaksjonsgrupper kom på Mac i 1.4.64. iPhone og iPad LAN-økter ankom i 1.4.65. Regler sjekket mot 1.4.69.</p><section><h2>Relaterte veiledninger</h2><ul><li><a href="/no/guides/ai-investment-tracker/">Registrer aksje- og fondshandler med en KI-assistent</a></li><li><a href="/no/mcp/tools/transactions/">Verdipapirhandler og kontobevegelser</a></li><li><a href="/no/mcp/tools/income/">Utbytte og avstemming av kontoutskrifter</a></li><li><a href="/no/guides/claude-mcp-net-worth-tracker/">Les porteføljen og bokfør en handel med Claude Code</a></li><li><a href="/no/guides/codex-investment-tracking/">Registrer aksje- og fondshandler med Codex</a></li><li><a href="/no/changelog/">Versjonshistorikk for porteføljen og MCP</a></li></ul></section>
     <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163">Last ned i App Store</a></p>
   </div>
+<p class="page-updated container-narrow">Oppdatert <time datetime="2026-12-11">2026-12-11</time></p>
 </main>
   <footer class="site-footer">
     <div class="container">
@@ -185,6 +213,7 @@
         <a href="/no/support/">Støtte</a>
         <a href="/no/mcp/tools/">Oversikt over MCP-verktøy</a>
         <a href="/no/changelog/">Versjonshistorikk</a>
+        <a href="/no/llms.txt">llms.txt</a>
         <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
       </div>
       <p class="disclaimer">WorthTrail er kun ment for personlig registrering og analyse av eiendeler og gir ikke investeringsråd. Markedsdata kan være forsinket, ufullstendige eller unøyaktige. Vis alltid til dine faktiske kontoer og offisielle kontoutskrifter.</p>

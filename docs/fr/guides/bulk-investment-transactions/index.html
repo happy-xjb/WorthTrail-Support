@@ -21,6 +21,7 @@
   <link rel="alternate" hreflang="fi" href="https://worthtrail.app/fi/guides/bulk-investment-transactions/">
   <link rel="alternate" hreflang="ru" href="https://worthtrail.app/ru/guides/bulk-investment-transactions/">
   <link rel="alternate" hreflang="x-default" href="https://worthtrail.app/guides/bulk-investment-transactions/">
+  <link rel="alternate" type="text/markdown" href="https://worthtrail.app/fr/guides/bulk-investment-transactions/index.md">
   <script src="/assets/site-language.js" defer></script>
   <link rel="icon" type="image/png" href="/assets/icon-192.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -29,11 +30,15 @@
   <meta property="og:title" content="Saisir en lot les opérations d’un relevé de courtier | WorthTrail">
   <meta property="og:description" content="Importez l’historique des transactions d’actions et de fonds via un client IA. Consultez les six types de lignes pris en charge, la limite de 100 lignes, la gestion des échecs et les contrôles en double.">
   <meta property="og:url" content="https://worthtrail.app/fr/guides/bulk-investment-transactions/">
-  <meta property="og:image" content="https://worthtrail.app/assets/screens/fr-overview.webp">
+  <meta property="og:image" content="https://worthtrail.app/assets/share.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WorthTrail">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Saisir en lot les opérations d’un relevé de courtier | WorthTrail">
   <meta name="twitter:description" content="Importez l’historique des transactions d’actions et de fonds via un client IA. Consultez les six types de lignes pris en charge, la limite de 100 lignes, la gestion des échecs et les contrôles en double.">
-  <meta name="twitter:image" content="https://worthtrail.app/assets/screens/fr-overview.webp">
+  <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
   <link rel="stylesheet" href="/assets/style.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -52,7 +57,9 @@
       },
       "about": {
         "@id": "https://worthtrail.app/#application"
-      }
+      },
+      "datePublished": "2026-12-11",
+      "dateModified": "2026-12-11"
     },
     {
       "@type": "BreadcrumbList",
@@ -73,7 +80,25 @@
       "@id": "https://worthtrail.app/fr/guides/bulk-investment-transactions/#breadcrumbs"
     },
     {
-      "@type": "WebPage",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Puis-je accéder à des transactions datant de plusieurs années ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui, dans le respect des règles de date du grand livre. Une transaction ne peut pas précéder la date d’ouverture de la position d’investissement. Reconstituez la position d'ouverture, vérifiez les dates et rapprochez chaque période de relevé avant de continuer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Une confirmation couvre-t-elle l’intégralité du dossier ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Il couvre exactement un lot soumis avec les mêmes arguments. Un fichier peut nécessiter plusieurs lots ou autres outils, chacun avec son propre aperçu."
+          }
+        }
+      ],
       "@id": "https://worthtrail.app/fr/guides/bulk-investment-transactions/#page",
       "url": "https://worthtrail.app/fr/guides/bulk-investment-transactions/",
       "name": "Saisir en lot les opérations d’un relevé de courtier | WorthTrail",
@@ -87,7 +112,9 @@
       },
       "breadcrumb": {
         "@id": "https://worthtrail.app/fr/guides/bulk-investment-transactions/#breadcrumbs"
-      }
+      },
+      "datePublished": "2026-12-11",
+      "dateModified": "2026-12-11"
     }
   ]
 }</script>
@@ -172,6 +199,7 @@
 <section><h2>Erreurs et tentatives sécurisées</h2><p>Un aperçu rejeté identifie les index de lignes et ne renvoie aucun code. Corrigez les lignes et prévisualisez à nouveau. En cas d'erreur de validation, le gestionnaire de lots restaure l'état précédent du portefeuille. Un lot accepté possède un ID de modification à annuler. Un délai d'attente peut masquer une validation réussie. Vérifiez les modifications apportées aux agents et l'historique des transactions avant de soumettre à nouveau. Cet outil n'a pas de clé générale en double ni de garantie de durabilité en cas de crash sur des lots distincts.</p></section><section><h2>Questions fréquemment posées</h2><h3>Puis-je accéder à des transactions datant de plusieurs années ?</h3><p>Oui, dans le respect des règles de date du grand livre. Une transaction ne peut pas précéder la date d’ouverture de la position d’investissement. Reconstituez la position d&#x27;ouverture, vérifiez les dates et rapprochez chaque période de relevé avant de continuer.</p><h3>Une confirmation couvre-t-elle l’intégralité du dossier ?</h3><p>Il couvre exactement un lot soumis avec les mêmes arguments. Un fichier peut nécessiter plusieurs lots ou autres outils, chacun avec son propre aperçu.</p></section><p class="availability">Les lots de transactions natifs sont arrivés sur Mac en 1.4.64. Les sessions LAN iPhone et iPad sont arrivées en 1.4.65. Règles vérifiées par rapport à 1.4.69.</p><section><h2>Guides associés</h2><ul><li><a href="/fr/guides/ai-investment-tracker/">Enregistrer des opérations sur actions et fonds avec un assistant IA</a></li><li><a href="/fr/mcp/tools/transactions/">Opérations sur titres et mouvements d’espèces</a></li><li><a href="/fr/mcp/tools/income/">Dividendes et rapprochement des relevés</a></li><li><a href="/fr/guides/claude-mcp-net-worth-tracker/">Consulter son portefeuille et saisir une opération avec Claude Code</a></li><li><a href="/fr/guides/codex-investment-tracking/">Enregistrer des opérations sur actions et fonds avec Codex</a></li><li><a href="/fr/changelog/">Historique des versions du portefeuille et de MCP</a></li></ul></section>
     <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163">Télécharger sur l’App Store</a></p>
   </div>
+<p class="page-updated container-narrow">Mis à jour le <time datetime="2026-12-11">2026-12-11</time></p>
 </main>
   <footer class="site-footer">
     <div class="container">
@@ -185,6 +213,7 @@
         <a href="/fr/support/">Assistance</a>
         <a href="/fr/mcp/tools/">Référence des outils MCP</a>
         <a href="/fr/changelog/">Historique des versions</a>
+        <a href="/fr/llms.txt">llms.txt</a>
         <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
       </div>
       <p class="disclaimer">WorthTrail est destiné uniquement au suivi et à l’analyse personnelle de votre patrimoine et ne fournit aucun conseil en investissement. Les données de marché peuvent être différées, incomplètes ou inexactes. Référez-vous toujours à vos comptes et relevés officiels.</p>

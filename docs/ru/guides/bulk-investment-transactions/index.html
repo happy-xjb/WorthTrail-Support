@@ -21,6 +21,7 @@
   <link rel="alternate" hreflang="fi" href="https://worthtrail.app/fi/guides/bulk-investment-transactions/">
   <link rel="alternate" hreflang="ru" href="https://worthtrail.app/ru/guides/bulk-investment-transactions/">
   <link rel="alternate" hreflang="x-default" href="https://worthtrail.app/guides/bulk-investment-transactions/">
+  <link rel="alternate" type="text/markdown" href="https://worthtrail.app/ru/guides/bulk-investment-transactions/index.md">
   <script src="/assets/site-language.js" defer></script>
   <link rel="icon" type="image/png" href="/assets/icon-192.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -29,11 +30,15 @@
   <meta property="og:title" content="Как внести сделки из брокерского отчёта одним пакетом | WorthTrail">
   <meta property="og:description" content="Импортируйте историю транзакций акций и фондов через AI-клиент. Ознакомьтесь с шестью поддерживаемыми типами строк, ограничением количества строк 100, обработкой ошибок и проверкой дубликатов.">
   <meta property="og:url" content="https://worthtrail.app/ru/guides/bulk-investment-transactions/">
-  <meta property="og:image" content="https://worthtrail.app/assets/screens/ru-overview.webp">
+  <meta property="og:image" content="https://worthtrail.app/assets/share.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WorthTrail">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Как внести сделки из брокерского отчёта одним пакетом | WorthTrail">
   <meta name="twitter:description" content="Импортируйте историю транзакций акций и фондов через AI-клиент. Ознакомьтесь с шестью поддерживаемыми типами строк, ограничением количества строк 100, обработкой ошибок и проверкой дубликатов.">
-  <meta name="twitter:image" content="https://worthtrail.app/assets/screens/ru-overview.webp">
+  <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
   <link rel="stylesheet" href="/assets/style.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -52,7 +57,9 @@
       },
       "about": {
         "@id": "https://worthtrail.app/#application"
-      }
+      },
+      "datePublished": "2026-12-11",
+      "dateModified": "2026-12-11"
     },
     {
       "@type": "BreadcrumbList",
@@ -73,7 +80,25 @@
       "@id": "https://worthtrail.app/ru/guides/bulk-investment-transactions/#breadcrumbs"
     },
     {
-      "@type": "WebPage",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Могу ли я войти в сделки, совершенные несколько лет назад?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да, в рамках правил даты реестра. Сделка не может предшествовать дате открытия инвестиционной позиции. Прежде чем продолжить, реконструируйте открытую позицию, проверьте даты и согласуйте каждый период отчета."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Одно подтверждение охватывает весь файл?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Он охватывает ровно один отправленный пакет с одинаковыми аргументами. Для файла может потребоваться несколько пакетов или других инструментов, каждый со своим предварительным просмотром."
+          }
+        }
+      ],
       "@id": "https://worthtrail.app/ru/guides/bulk-investment-transactions/#page",
       "url": "https://worthtrail.app/ru/guides/bulk-investment-transactions/",
       "name": "Как внести сделки из брокерского отчёта одним пакетом | WorthTrail",
@@ -87,7 +112,9 @@
       },
       "breadcrumb": {
         "@id": "https://worthtrail.app/ru/guides/bulk-investment-transactions/#breadcrumbs"
-      }
+      },
+      "datePublished": "2026-12-11",
+      "dateModified": "2026-12-11"
     }
   ]
 }</script>
@@ -172,6 +199,7 @@
 <section><h2>Ошибки и безопасные повторы</h2><p>Отклоненный предварительный просмотр идентифицирует индексы строк и не возвращает код. Исправьте строки и повторите предварительный просмотр. При ошибке фиксации обработчик пакетов восстанавливает предыдущее состояние портфеля. Принятый пакет имеет один идентификатор изменения для отмены. Тайм-аут может скрыть успешную фиксацию. Перед повторной отправкой проверьте изменения агента и историю транзакций. Этот инструмент не имеет общего дублирующего ключа или гарантии устойчивости к сбоям для отдельных пакетов.</p></section><section><h2>Часто задаваемые вопросы</h2><h3>Могу ли я войти в сделки, совершенные несколько лет назад?</h3><p>Да, в рамках правил даты реестра. Сделка не может предшествовать дате открытия инвестиционной позиции. Прежде чем продолжить, реконструируйте открытую позицию, проверьте даты и согласуйте каждый период отчета.</p><h3>Одно подтверждение охватывает весь файл?</h3><p>Он охватывает ровно один отправленный пакет с одинаковыми аргументами. Для файла может потребоваться несколько пакетов или других инструментов, каждый со своим предварительным просмотром.</p></section><p class="availability">Собственные пакеты транзакций прибыли на Mac в 1.4.64. Сеансы iPhone и iPad LAN прибыли в 1.4.65. Правила проверены на соответствие 1.4.69.</p><section><h2>Материалы по теме</h2><ul><li><a href="/ru/guides/ai-investment-tracker/">Как записать сделки с акциями и фондами с помощью ИИ</a></li><li><a href="/ru/mcp/tools/transactions/">Сделки и движение денежных средств</a></li><li><a href="/ru/mcp/tools/income/">Дивиденды и сверка с выпиской</a></li><li><a href="/ru/guides/claude-mcp-net-worth-tracker/">Как посмотреть портфель и записать сделку через Claude Code</a></li><li><a href="/ru/guides/codex-investment-tracking/">Как записать сделки с акциями и фондами через Codex</a></li><li><a href="/ru/changelog/">История версий портфеля и MCP</a></li></ul></section>
     <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163">Скачать в App Store</a></p>
   </div>
+<p class="page-updated container-narrow">Обновлено <time datetime="2026-12-11">2026-12-11</time></p>
 </main>
   <footer class="site-footer">
     <div class="container">
@@ -185,6 +213,7 @@
         <a href="/ru/support/">Поддержка</a>
         <a href="/ru/mcp/tools/">Справочник инструментов MCP</a>
         <a href="/ru/changelog/">История версий</a>
+        <a href="/ru/llms.txt">llms.txt</a>
         <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
       </div>
       <p class="disclaimer">WorthTrail предназначен исключительно для личного учёта и анализа активов и не является инвестиционной рекомендацией. Рыночные данные могут поступать с задержкой, быть неполными или неточными. Всегда сверяйтесь со своими реальными счетами и официальными выписками.</p>

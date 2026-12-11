@@ -20,10 +20,10 @@
     "disclaimer": "WorthTrail is uitsluitend bedoeld voor persoonlijke vermogensregistratie en -analyse en geeft geen beleggingsadvies. Koersgegevens kunnen vertraagd, onvolledig of onnauwkeurig zijn. Raadpleeg altijd uw eigen rekeningen en officiële afschriften."
   },
   "home": {
-    "title": "WorthTrail — Privé nettovermogen- en portefeuilletracker voor iOS & Mac (zonder bankkoppeling)",
-    "meta_description": "WorthTrail is een private nettovermogen- & portefeuilletracker voor iPhone, iPad en Mac: zonder bankkoppeling, ingebouwde lokale MCP-server voor AI-assistenten, aandelen, ETF's, deposito's & eenmalige aankoop.",
-    "og_title": "WorthTrail — Privé nettovermogen- en portefeuilletracker (zonder bankkoppeling)",
-    "og_description": "Een rustig, privé vermogensoverzicht voor aandelen, ETF's, fondsen, crypto, spaardeposito's, vastgoed en schulden op iPhone, iPad en Mac. Geen banklogin, privé iCloud-sync, eenmalige aankoop en lokale MCP-server (Mac & iOS-LAN).",
+    "title": "Nettovermogen en beleggingen | WorthTrail",
+    "meta_description": "Breng posities, tegoeden, deposito’s en schulden samen op je apparaat. Volg je beleggingsresultaat, dividend en FIRE-doel in meerdere valuta.",
+    "og_title": "Nettovermogen en beleggingen | WorthTrail",
+    "og_description": "Breng posities, tegoeden, deposito’s en schulden samen op je apparaat. Volg je beleggingsresultaat, dividend en FIRE-doel in meerdere valuta.",
     "offer_currency": "USD",
     "offer_prices": [
       "2.99",
@@ -36,9 +36,9 @@
       "WorthTrail Pro Jaarlijks (Onbeperkte bezittingen)",
       "WorthTrail Pro Levenslang (Eenmalige aankoop, onbeperkt)"
     ],
-    "hero_eyebrow": "Privé vermogensoverzicht · iPhone · iPad · Mac",
-    "hero_h1": "Een rustig, privé overzicht van uw volledige nettovermogen.",
-    "hero_lead_html": "<strong>WorthTrail</strong> is een local-first nettovermogen- en portefeuilletracker voor Apple-apparaten. Volg wereldwijde aandelen, ETF's, fondsen, crypto, opties, spaardeposito's, vastgoed en schulden in meerdere valuta's — uitsluitend opgeslagen op uw apparaat en privé iCloud, <strong>zonder bankkoppeling</strong>, plus een ingebouwde lokale MCP-server om Claude of andere AI-assistenten privé vragen over uw vermogen te stellen.",
+    "hero_eyebrow": "Nettovermogen en beleggingen",
+    "hero_h1": "Volg je nettovermogen zonder bankkoppeling",
+    "hero_lead_html": "Breng posities, tegoeden, deposito’s en schulden samen op je apparaat. Volg je beleggingsresultaat, dividend en FIRE-doel in meerdere valuta.",
     "cta_primary": "Download in de App Store",
     "cta_secondary": "Alternatieven vergelijken",
     "hero_trust": [
@@ -167,19 +167,51 @@
         "desc": "contactopties, versleuteld diagnosebestand en snelle hulp."
       },
       {
-        "href": "/llms.txt",
+        "href": "/nl/llms.txt",
         "title": "llms.txt",
         "desc": "beknopte gestructureerde samenvatting voor AI-tools en zoekmachines."
       }
     ]
   },
   "faq": {
-    "title": "WorthTrail FAQ — Nettovermogen bijhouden zonder bankkoppeling",
-    "meta_description": "Antwoorden op veelgestelde vragen over WorthTrail: privacy zonder banklogin, meerdere valuta's, eenmalige aankoop, dividenden, FIRE, gegevensbronnen en lokale MCP.",
+    "title": "Veelgestelde vragen | WorthTrail",
+    "meta_description": "Antwoorden over nettovermogen, transacties, privacy en de optionele lokale MCP-verbinding.",
     "eyebrow": "Feiten & antwoorden",
     "h1": "Veelgestelde vragen",
-    "lead": "Heldere antwoorden over privacy, ondersteunde bezittingen, prijzen en de lokale lokale MCP-server.",
+    "lead": "Antwoorden over nettovermogen, transacties, privacy en de optionele lokale MCP-verbinding.",
     "items": [
+      {
+        "q": "Hoe voeg ik beleggingen van verschillende brokers samen?",
+        "a_html": "Geef posities en tegoeden een rekeninglabel. Het nettovermogen trekt schulden af en rekent het saldo om naar de basisvaluta."
+      },
+      {
+        "q": "Kan ik aan- en verkopen van aandelen en fondsen bijhouden?",
+        "a_html": "Ja. Leg aantal, uitvoeringskoers en kosten vast. Zo volg je de aankoopwaarde en het gerealiseerde en ongerealiseerde resultaat."
+      },
+      {
+        "q": "Kan een AI-assistent transacties voorbereiden?",
+        "a_html": "Een geschikte MCP-client kan je gegevens omzetten in een concept dat je kunt controleren."
+      },
+      {
+        "q": "Kan ik meerdere transacties tegelijk vastleggen?",
+        "a_html": "Je kunt maximaal 100 ondersteunde aan- en verkopen of kasmutaties in één groep controleren en bevestigen."
+      },
+      {
+        "q": "Hoe voer ik oudere transacties in?",
+        "a_html": "Begin met de beginposities en beginsaldi. Voeg transacties vervolgens op datum toe. Huidige posities kun je importeren uit CSV of een lokaal verwerkte schermafbeelding."
+      },
+      {
+        "q": "Werkt dit met Claude of Codex?",
+        "a_html": "Verbind een geschikte client via MCP. Vraag eerst je posities op en controleer de voorgestelde transactie."
+      },
+      {
+        "q": "Moet ik AI-wijzigingen bevestigen?",
+        "a_html": "Standaard kan de client alleen lezen. Geef je schrijfrechten, dan bevestig je de wijziging na de voorvertoning."
+      },
+      {
+        "q": "Moet ik zelf een server beheren?",
+        "a_html": "De Mac-app heeft een ingebouwde lokale dienst. Op iPhone en iPad is er een sessie via het lokale netwerk zolang de app op de voorgrond staat."
+      },
       {
         "q": "Moet ik een bank- of beleggingsrekening koppelen aan WorthTrail?",
         "a_plain": "Nee. WorthTrail vraagt nooit om bank- of brokerinloggegevens en gebruikt geen Plaid of aggregators. U voert posities direct in terwijl beurskoersen en wisselkoersen automatisch worden bijgewerkt.",

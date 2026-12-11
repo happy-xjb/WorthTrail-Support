@@ -315,9 +315,12 @@ a:hover {
 }
 
 .mobile-menu-panel a {
-  color: var(--ink);
   font-size: 15.5px;
   padding: 4px 0;
+}
+
+.mobile-menu-panel a:not(.btn) {
+  color: var(--ink);
 }
 
 .mobile-menu-panel a[aria-current="page"] {
@@ -1087,4 +1090,15 @@ pre code {
   .parameters th, .parameters td { padding: 10px 8px; overflow-wrap: anywhere; }
   .parameters thead th:first-child { width: 27%; }
   .parameters thead th:nth-child(2) { width: 22%; }
+}
+
+.page-updated {
+  color: var(--ink-2);
+  font-size: 0.875rem;
+  margin-block: 24px 32px;
+}
+
+[dir="rtl"] .lang-menu-panel {
+  right: auto;
+  left: 0;
 }

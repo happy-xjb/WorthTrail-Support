@@ -21,6 +21,7 @@
   <link rel="alternate" hreflang="fi" href="https://worthtrail.app/fi/guides/claude-mcp-net-worth-tracker/">
   <link rel="alternate" hreflang="ru" href="https://worthtrail.app/ru/guides/claude-mcp-net-worth-tracker/">
   <link rel="alternate" hreflang="x-default" href="https://worthtrail.app/guides/claude-mcp-net-worth-tracker/">
+  <link rel="alternate" type="text/markdown" href="https://worthtrail.app/zh/guides/claude-mcp-net-worth-tracker/index.md">
   <script src="/assets/site-language.js" defer></script>
   <link rel="icon" type="image/png" href="/assets/icon-192.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -29,11 +30,15 @@
   <meta property="og:title" content="Claude Code 投资记账教程：查询持仓与确认成交 | WorthTrail">
   <meta property="og:description" content="从 Mac 本机或 iPhone、iPad 局域网连接 Claude Code，先核对净资产，再预览并确认一笔股票买入或基金申购。">
   <meta property="og:url" content="https://worthtrail.app/zh/guides/claude-mcp-net-worth-tracker/">
-  <meta property="og:image" content="https://worthtrail.app/assets/screens/zh-overview.webp">
+  <meta property="og:image" content="https://worthtrail.app/assets/share.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WorthTrail">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Claude Code 投资记账教程：查询持仓与确认成交 | WorthTrail">
   <meta name="twitter:description" content="从 Mac 本机或 iPhone、iPad 局域网连接 Claude Code，先核对净资产，再预览并确认一笔股票买入或基金申购。">
-  <meta name="twitter:image" content="https://worthtrail.app/assets/screens/zh-overview.webp">
+  <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
   <link rel="stylesheet" href="/assets/style.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -52,7 +57,9 @@
       },
       "about": {
         "@id": "https://worthtrail.app/#application"
-      }
+      },
+      "datePublished": "2026-12-02",
+      "dateModified": "2026-12-11"
     },
     {
       "@type": "BreadcrumbList",
@@ -73,7 +80,17 @@
       "@id": "https://worthtrail.app/zh/guides/claude-mcp-net-worth-tracker/#breadcrumbs"
     },
     {
-      "@type": "WebPage",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "手机显示了网址，为什么还是连不上？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使用页面显示的局域网地址和端口，保持前台会话，并确认令牌仍有效。在电脑上填 127.0.0.1 只会连到电脑自身。"
+          }
+        }
+      ],
       "@id": "https://worthtrail.app/zh/guides/claude-mcp-net-worth-tracker/#page",
       "url": "https://worthtrail.app/zh/guides/claude-mcp-net-worth-tracker/",
       "name": "Claude Code 投资记账教程：查询持仓与确认成交 | WorthTrail",
@@ -87,7 +104,9 @@
       },
       "breadcrumb": {
         "@id": "https://worthtrail.app/zh/guides/claude-mcp-net-worth-tracker/#breadcrumbs"
-      }
+      },
+      "datePublished": "2026-12-02",
+      "dateModified": "2026-12-11"
     }
   ]
 }</script>
@@ -171,6 +190,7 @@
 <section><h2>Claude Desktop 与远程连接器</h2><p>上述终端命令配置 Claude Code。Claude Desktop 聊天中的远程自定义连接器由 Anthropic 云端发起连接，无法直接访问你的回环或私网地址。请选能从本机访问端点的客户端运行方式。<a href="https://code.claude.com/docs/en/mcp">Claude Code MCP 文档</a> · <a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp">Anthropic 连接器要求</a>。</p></section><section><h2>常见问题</h2><h3>手机显示了网址，为什么还是连不上？</h3><p>使用页面显示的局域网地址和端口，保持前台会话，并确认令牌仍有效。在电脑上填 127.0.0.1 只会连到电脑自身。</p></section><p class="availability">Mac 从 1.4.64 起支持原生交易批次，iPhone 和 iPad 从 1.4.65 起支持局域网连接。规则按 1.4.69 核对。</p><section><h2>延伸阅读</h2><ul><li><a href="/zh/mcp/">用 MCP 查询资产、预览并录入投资交易</a></li><li><a href="/zh/guides/bulk-investment-transactions/">把历史交割单整理成一批投资交易</a></li><li><a href="/zh/guides/codex-investment-tracking/">用 Codex 核对持仓、录入股票基金交易</a></li><li><a href="/zh/mcp/tools/transactions/">投资交易与现金流水</a></li></ul></section>
     <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/cn/app/id6777620163">前往 App Store 下载</a></p>
   </div>
+<p class="page-updated container-narrow">最后更新 <time datetime="2026-12-11">2026-12-11</time></p>
 </main>
   <footer class="site-footer">
     <div class="container">
@@ -184,6 +204,7 @@
         <a href="/zh/support/">支持</a>
         <a href="/zh/mcp/tools/">MCP 工具参考</a>
         <a href="/zh/changelog/">版本更新</a>
+        <a href="/zh/llms.txt">llms.txt</a>
         <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
       </div>
       <p class="disclaimer">WorthTrail 仅用于个人资产记录与分析，不提供任何投资建议。市场数据可能存在延迟、不完整或不准确，请以您的实际账户及官方账单为准。</p>

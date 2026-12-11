@@ -21,6 +21,7 @@
   <link rel="alternate" hreflang="fi" href="https://worthtrail.app/fi/guides/multi-account-portfolio/">
   <link rel="alternate" hreflang="ru" href="https://worthtrail.app/ru/guides/multi-account-portfolio/">
   <link rel="alternate" hreflang="x-default" href="https://worthtrail.app/guides/multi-account-portfolio/">
+  <link rel="alternate" type="text/markdown" href="https://worthtrail.app/fi/guides/multi-account-portfolio/index.md">
   <script src="/assets/site-language.js" defer></script>
   <link rel="icon" type="image/png" href="/assets/icon-192.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -29,11 +30,15 @@
   <meta property="og:title" content="Tarkastele eri tilien omistuksia, käteisvaroja ja velkoja | WorthTrail">
   <meta property="og:description" content="Ryhmittele osakkeet, varat ja käteisvarat tilikohtaisesti, vertaile eri alustojen positioita ja muunna ne perusvaluuttaksi konsolidoitua nettovarallisuutta varten.">
   <meta property="og:url" content="https://worthtrail.app/fi/guides/multi-account-portfolio/">
-  <meta property="og:image" content="https://worthtrail.app/assets/screens/fi-overview.webp">
+  <meta property="og:image" content="https://worthtrail.app/assets/share.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WorthTrail">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Tarkastele eri tilien omistuksia, käteisvaroja ja velkoja | WorthTrail">
   <meta name="twitter:description" content="Ryhmittele osakkeet, varat ja käteisvarat tilikohtaisesti, vertaile eri alustojen positioita ja muunna ne perusvaluuttaksi konsolidoitua nettovarallisuutta varten.">
-  <meta name="twitter:image" content="https://worthtrail.app/assets/screens/fi-overview.webp">
+  <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
   <link rel="stylesheet" href="/assets/style.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -52,7 +57,9 @@
       },
       "about": {
         "@id": "https://worthtrail.app/#application"
-      }
+      },
+      "datePublished": "2026-12-11",
+      "dateModified": "2026-12-11"
     },
     {
       "@type": "BreadcrumbList",
@@ -73,7 +80,25 @@
       "@id": "https://worthtrail.app/fi/guides/multi-account-portfolio/#breadcrumbs"
     },
     {
-      "@type": "WebPage",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Näkyvätkö välittäjäni uudet kaupat automaattisesti?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tallennat tai tuot kaupat. Automaattiset hintapäivitykset muuttavat arvostuksia. Valinnainen yksityinen iCloud-synkronointi siirtää WorthTrail-tietosi laitteidesi välillä."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Onko olemassa erillistä välitystilin yhdistämistyökalua?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Käytä tilitunnisteita sekä omistusten ja kassatilien tunnuksia. MCP voi luetella nämä ja niiden allokoinnin. Se ei kirjaudu välittäjiin."
+          }
+        }
+      ],
       "@id": "https://worthtrail.app/fi/guides/multi-account-portfolio/#page",
       "url": "https://worthtrail.app/fi/guides/multi-account-portfolio/",
       "name": "Tarkastele eri tilien omistuksia, käteisvaroja ja velkoja | WorthTrail",
@@ -87,7 +112,9 @@
       },
       "breadcrumb": {
         "@id": "https://worthtrail.app/fi/guides/multi-account-portfolio/#breadcrumbs"
-      }
+      },
+      "datePublished": "2026-12-11",
+      "dateModified": "2026-12-11"
     }
   ]
 }</script>
@@ -170,6 +197,7 @@
 <section><h2>Esimerkki kahden välittäjän kanssa</h2><p>Sijoita USD ETF ja sen saldo USD Välittäjä A -kohtaan. Merkitse rahasto CNY ja sen käteisvarat Välittäjä B -kohtaan. Salkun arvo on molemmat perusvaluutassasi. Lisää talletuksesi ja erääntyvä laina nähdäksesi kotitalouden nettovarallisuuden. Käytä <code>list_tags</code> ja <code>get_allocation</code> tilitunnisteryhmän kanssa lukeaksesi kunkin ryhmän varat, velat ja nettoarvon.</p></section><section><h2>Usein kysytyt kysymykset</h2><h3>Näkyvätkö välittäjäni uudet kaupat automaattisesti?</h3><p>Tallennat tai tuot kaupat. Automaattiset hintapäivitykset muuttavat arvostuksia. Valinnainen yksityinen iCloud-synkronointi siirtää WorthTrail-tietosi laitteidesi välillä.</p><h3>Onko olemassa erillistä välitystilin yhdistämistyökalua?</h3><p>Käytä tilitunnisteita sekä omistusten ja kassatilien tunnuksia. MCP voi luetella nämä ja niiden allokoinnin. Se ei kirjaudu välittäjiin.</p></section><p class="availability">Vahvistettu arvoilla WorthTrail 1.4.69 iOS/iPadOS 17+ ja macOS 14+.</p><section><h2>Aiheeseen liittyvät oppaat</h2><ul><li><a href="/fi/guides/investment-performance/">Selvitä, miten omistukset ja tuotto ovat muuttuneet</a></li><li><a href="/fi/guides/no-bank-login-net-worth-tracker/">Seuraa sijoituksia ilman pankkiyhteyttä</a></li><li><a href="/fi/guides/ai-investment-tracker/">Kirjaa osake- ja rahastokaupat tekoälyavustajalla</a></li><li><a href="/fi/mcp/tools/portfolio/">Salkku, tuotto ja tilannekuvat</a></li></ul></section>
     <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163">Lataa App Storesta</a></p>
   </div>
+<p class="page-updated container-narrow">Päivitetty <time datetime="2026-12-11">2026-12-11</time></p>
 </main>
   <footer class="site-footer">
     <div class="container">
@@ -183,6 +211,7 @@
         <a href="/fi/support/">Tuki</a>
         <a href="/fi/mcp/tools/">MCP-työkalujen viiteopas</a>
         <a href="/fi/changelog/">Versiohistoria</a>
+        <a href="/fi/llms.txt">llms.txt</a>
         <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
       </div>
       <p class="disclaimer">WorthTrail on tarkoitettu vain henkilökohtaiseen varallisuuden seurantaan ja analyysiin eikä tarjoa sijoitusneuvontaa. Markkinatiedot voivat olla viivästyneitä, puutteellisia tai epätarkkoja. Tarkista tiedot aina omilta tileiltäsi ja virallisista tiliotteista.</p>

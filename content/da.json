@@ -20,10 +20,10 @@
     "disclaimer": "WorthTrail er udelukkende beregnet til personlig formueoversigt og analyse og udgør ikke investeringsrådgivning. Markedsdata kan være forsinkede, ufuldstændige eller unøjagtige. Henvis altid til dine faktiske konti og officielle opgørelser."
   },
   "home": {
-    "title": "WorthTrail — Privat formue- og porteføljetracker til iOS & Mac (uden banklogin)",
-    "meta_description": "WorthTrail er en privat formue- og porteføljetracker til iPhone, iPad og Mac – uden banklogin, indbygget lokal MCP-server til AI-assistenter, aktier, ETF'er, tidsindskud og engangskøb.",
-    "og_title": "WorthTrail — Privat formue- og porteføljetracker (uden banklogin)",
-    "og_description": "En rolig, privat oversigt til aktier, ETF'er, fonde, krypto, tidsindskud, ejendom og forpligtelser på iPhone, iPad og Mac. Intet banklogin, privat iCloud-synk, engangskøb og lokal MCP-server (Mac & iOS-LAN).",
+    "title": "Formue og investeringer | WorthTrail",
+    "meta_description": "Saml beholdninger, likvidkonti, tidsindskud og gæld på din enhed. Følg afkast, udbytter og dit FIRE-mål på tværs af valutaer.",
+    "og_title": "Formue og investeringer | WorthTrail",
+    "og_description": "Saml beholdninger, likvidkonti, tidsindskud og gæld på din enhed. Følg afkast, udbytter og dit FIRE-mål på tværs af valutaer.",
     "offer_currency": "USD",
     "offer_prices": [
       "2.99",
@@ -36,9 +36,9 @@
       "WorthTrail Pro Årlig (Ubegrænsede aktiver)",
       "WorthTrail Pro Livstid (Engangskøb, ubegrænsede aktiver)"
     ],
-    "hero_eyebrow": "Privat formueoversigt · iPhone · iPad · Mac",
-    "hero_h1": "En rolig, privat oversigt over hele din samlede formue.",
-    "hero_lead_html": "<strong>WorthTrail</strong> er en lokal-først formue- og porteføljetracker til Apple-enheder. Følg globale aktier, ETF'er, fonde, krypto, optioner, tidsindskud, ejendom og forpligtelser i flere valutaer — gemt udelukkende på din enhed og din private iCloud, <strong>helt uden banklogin</strong>, plus en indbygget lokal MCP-server til privat at spørge Claude eller andre AI-assistenter om din portefølje.",
+    "hero_eyebrow": "Formue og investeringer",
+    "hero_h1": "Følg din formue uden at forbinde banken",
+    "hero_lead_html": "Saml beholdninger, likvidkonti, tidsindskud og gæld på din enhed. Følg afkast, udbytter og dit FIRE-mål på tværs af valutaer.",
     "cta_primary": "Hent i App Store",
     "cta_secondary": "Sammenlign alternativer",
     "hero_trust": [
@@ -167,19 +167,51 @@
         "desc": "kontaktmuligheder, krypteret diagnostikfil og hurtige guides."
       },
       {
-        "href": "/llms.txt",
+        "href": "/da/llms.txt",
         "title": "llms.txt",
         "desc": "struktureret oversigt til AI-værktøjer og søgemaskiner."
       }
     ]
   },
   "faq": {
-    "title": "WorthTrail FAQ — Formueoversigt uden banklogin",
-    "meta_description": "Svar på ofte stillede spørgsmål om WorthTrail: privatliv uden banklogin, flere valutaer, engangskøb, udbytte, FIRE, datakilder og lokal MCP.",
+    "title": "Ofte stillede spørgsmål | WorthTrail",
+    "meta_description": "Svar om formue, registrering af handler, databeskyttelse og lokal MCP-forbindelse.",
     "eyebrow": "Fakta & svar",
     "h1": "Ofte stillede spørgsmål",
-    "lead": "Klare svar om privatliv, aktivtyper, priser og den lokale lokal MCP-server.",
+    "lead": "Svar om formue, registrering af handler, databeskyttelse og lokal MCP-forbindelse.",
     "items": [
+      {
+        "q": "Hvordan samler jeg beholdninger fra flere depoter?",
+        "a_html": "Giv beholdninger og likvidkonti et kontotag. Formueoversigten trækker gælden fra og viser beløbet i basisvalutaen."
+      },
+      {
+        "q": "Kan jeg registrere handler med aktier og fonde?",
+        "a_html": "Ja. Registrér antal, handelskurs og omkostninger for at følge kostpris samt realiserede og urealiserede gevinster eller tab."
+      },
+      {
+        "q": "Kan en AI-assistent klargøre en handel?",
+        "a_html": "En kompatibel MCP-klient kan klargøre en post ud fra dine oplysninger og vise den til gennemsyn."
+      },
+      {
+        "q": "Kan jeg registrere flere handler på én gang?",
+        "a_html": "Du kan gennemgå og bekræfte op til 100 understøttede køb, salg eller kontohændelser samlet."
+      },
+      {
+        "q": "Hvordan efterregistrerer jeg gamle handler?",
+        "a_html": "Start med begyndelsesbeholdninger og saldi, og tilføj handlerne i datoorden. Aktuelle beholdninger kan importeres via CSV eller et skærmbillede behandlet på enheden."
+      },
+      {
+        "q": "Kan jeg bruge Claude eller Codex?",
+        "a_html": "Tilslut en kompatibel klient via MCP. Kontrollér først porteføljen og derefter udkastet til posteringen."
+      },
+      {
+        "q": "Kræver ændringer fra AI en bekræftelse?",
+        "a_html": "Klienten har som udgangspunkt kun læseadgang. Hvis du giver skriveadgang, skal du godkende ændringen i forhåndsvisningen."
+      },
+      {
+        "q": "Skal jeg have min egen server?",
+        "a_html": "Tjenesten er indbygget på Mac. På iPhone og iPad kan du bruge en session på lokalnettet, mens appen er i forgrunden."
+      },
       {
         "q": "Kræver WorthTrail tilslutning af en bank- eller mæglerkonto?",
         "a_plain": "Nej. WorthTrail beder aldrig om bank- eller mæglerlogin og bruger ikke Plaid eller aggregatorer. Du registrerer beholdninger direkte, mens kurser og valutakurser opdateres automatisk.",

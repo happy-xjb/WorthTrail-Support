@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>WorthTrail FAQ &amp; Produktfakten — Nettovermögen ohne Bank-Login</title>
-  <meta name="description" content="Antworten auf häufige Fragen zu WorthTrail: Datenschutz ohne Bank-Login, Multi-Währungs-Vermögen, Einmalkauf, Dividenden, FIRE, Datenquellen und lokaler MCP.">
+  <title>FAQ &amp; Fakten | WorthTrail</title>
+  <meta name="description" content="Antworten zum Nettovermögen, zu Depotbuchungen, Datenschutz und zur optionalen lokalen MCP-Verbindung.">
   <link rel="canonical" href="https://worthtrail.app/de/faq/">
   <link rel="alternate" hreflang="en" href="https://worthtrail.app/faq/">
   <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/faq/">
@@ -21,19 +21,24 @@
   <link rel="alternate" hreflang="fi" href="https://worthtrail.app/fi/faq/">
   <link rel="alternate" hreflang="ru" href="https://worthtrail.app/ru/faq/">
   <link rel="alternate" hreflang="x-default" href="https://worthtrail.app/faq/">
+  <link rel="alternate" type="text/markdown" href="https://worthtrail.app/de/faq/index.md">
   <script src="/assets/site-language.js" defer></script>
   <link rel="icon" type="image/png" href="/assets/icon-192.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WorthTrail">
-  <meta property="og:title" content="WorthTrail FAQ &amp; Produktfakten — Nettovermögen ohne Bank-Login">
-  <meta property="og:description" content="Antworten auf häufige Fragen zu WorthTrail: Datenschutz ohne Bank-Login, Multi-Währungs-Vermögen, Einmalkauf, Dividenden, FIRE, Datenquellen und lokaler MCP.">
+  <meta property="og:title" content="FAQ &amp; Fakten | WorthTrail">
+  <meta property="og:description" content="Antworten zum Nettovermögen, zu Depotbuchungen, Datenschutz und zur optionalen lokalen MCP-Verbindung.">
   <meta property="og:url" content="https://worthtrail.app/de/faq/">
-  <meta property="og:image" content="https://worthtrail.app/assets/screens/de-overview.webp">
+  <meta property="og:image" content="https://worthtrail.app/assets/share.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WorthTrail">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="WorthTrail FAQ &amp; Produktfakten — Nettovermögen ohne Bank-Login">
-  <meta name="twitter:description" content="Antworten auf häufige Fragen zu WorthTrail: Datenschutz ohne Bank-Login, Multi-Währungs-Vermögen, Einmalkauf, Dividenden, FIRE, Datenquellen und lokaler MCP.">
-  <meta name="twitter:image" content="https://worthtrail.app/assets/screens/de-overview.webp">
+  <meta name="twitter:title" content="FAQ &amp; Fakten | WorthTrail">
+  <meta name="twitter:description" content="Antworten zum Nettovermögen, zu Depotbuchungen, Datenschutz und zur optionalen lokalen MCP-Verbindung.">
+  <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
   <link rel="stylesheet" href="/assets/style.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -42,6 +47,70 @@
       "@type": "FAQPage",
       "inLanguage": "de",
       "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Wie fasse ich mehrere Depots und Bankkonten zusammen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Kennzeichnen Sie Positionen und Guthaben nach Konto. Das Nettovermögen fasst Vermögenswerte abzüglich Verbindlichkeiten in der Basiswährung zusammen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kann ich Aktien- und Fondsgeschäfte erfassen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. Erfassen Sie Stückzahl, Ausführungskurs und Gebühren, um Anschaffungskosten sowie realisierte und nicht realisierte Gewinne und Verluste zu verfolgen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kann ein KI-Assistent Buchungen vorbereiten?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ein kompatibler MCP-Client kann aus Ihren Angaben einen Buchungsentwurf erstellen und zur Prüfung vorlegen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Sind Stapelbuchungen möglich?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Unterstützte Käufe, Verkäufe und Kontobewegungen lassen sich in Stapeln mit bis zu 100 Zeilen prüfen und bestätigen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wie trage ich ältere Geschäfte nach?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Erfassen Sie zuerst Anfangsbestände und Guthaben. Ergänzen Sie dann datierte Abrechnungen. Für aktuelle Positionen gibt es CSV- und lokalen Screenshot-Import."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kann ich Claude oder Codex verwenden?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. Verbinden Sie einen kompatiblen Client per MCP. Rufen Sie zuerst das Depot ab und prüfen Sie den Buchungsentwurf."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Muss ich KI-Buchungen bestätigen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Der Zugriff ist standardmäßig lesend. Bei freigegebenen Schreibrechten folgt auf die Vorschau eine Bestätigung."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Brauche ich einen eigenen Server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nein. Der MCP-Dienst ist auf dem Mac integriert. Auf iPhone und iPad ist eine Sitzung im lokalen Netzwerk möglich, solange die App im Vordergrund ist."
+          }
+        },
         {
           "@type": "Question",
           "name": "Muss ich ein Bank- oder Brokerkonto mit WorthTrail verbinden?",
@@ -117,14 +186,16 @@
       ],
       "@id": "https://worthtrail.app/de/faq/#page",
       "url": "https://worthtrail.app/de/faq/",
-      "name": "WorthTrail FAQ & Produktfakten — Nettovermögen ohne Bank-Login",
-      "description": "Antworten auf häufige Fragen zu WorthTrail: Datenschutz ohne Bank-Login, Multi-Währungs-Vermögen, Einmalkauf, Dividenden, FIRE, Datenquellen und lokaler MCP.",
+      "name": "FAQ & Fakten | WorthTrail",
+      "description": "Antworten zum Nettovermögen, zu Depotbuchungen, Datenschutz und zur optionalen lokalen MCP-Verbindung.",
       "isPartOf": {
         "@id": "https://worthtrail.app/#website"
       },
       "about": {
         "@id": "https://worthtrail.app/#application"
-      }
+      },
+      "datePublished": "2026-11-27",
+      "dateModified": "2026-12-12"
     }
   ]
 }</script>
@@ -203,12 +274,52 @@
     <div class="hero-compact">
       <p class="eyebrow">Fakten &amp; Antworten</p>
       <h1>Häufig gestellte Fragen</h1>
-      <p class="lead">Klare Antworten zum Datenschutzmodell, den unterstützten Anlageklassen, Preisen und dem lokalen lokalen MCP-Server.</p>
+      <p class="lead">Antworten zum Nettovermögen, zu Depotbuchungen, Datenschutz und zur optionalen lokalen MCP-Verbindung.</p>
     </div>
   </div>
 
   <div class="page-sections container-narrow">
     <section class="section-compact">
+      <div class="faq-item">
+        <h2>Wie fasse ich mehrere Depots und Bankkonten zusammen?</h2>
+        <p>Kennzeichnen Sie Positionen und Guthaben nach Konto. Das Nettovermögen fasst Vermögenswerte abzüglich Verbindlichkeiten in der Basiswährung zusammen.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>Kann ich Aktien- und Fondsgeschäfte erfassen?</h2>
+        <p>Ja. Erfassen Sie Stückzahl, Ausführungskurs und Gebühren, um Anschaffungskosten sowie realisierte und nicht realisierte Gewinne und Verluste zu verfolgen.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>Kann ein KI-Assistent Buchungen vorbereiten?</h2>
+        <p>Ein kompatibler MCP-Client kann aus Ihren Angaben einen Buchungsentwurf erstellen und zur Prüfung vorlegen.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>Sind Stapelbuchungen möglich?</h2>
+        <p>Unterstützte Käufe, Verkäufe und Kontobewegungen lassen sich in Stapeln mit bis zu 100 Zeilen prüfen und bestätigen.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>Wie trage ich ältere Geschäfte nach?</h2>
+        <p>Erfassen Sie zuerst Anfangsbestände und Guthaben. Ergänzen Sie dann datierte Abrechnungen. Für aktuelle Positionen gibt es CSV- und lokalen Screenshot-Import.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>Kann ich Claude oder Codex verwenden?</h2>
+        <p>Ja. Verbinden Sie einen kompatiblen Client per MCP. Rufen Sie zuerst das Depot ab und prüfen Sie den Buchungsentwurf.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>Muss ich KI-Buchungen bestätigen?</h2>
+        <p>Der Zugriff ist standardmäßig lesend. Bei freigegebenen Schreibrechten folgt auf die Vorschau eine Bestätigung.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>Brauche ich einen eigenen Server?</h2>
+        <p>Nein. Der MCP-Dienst ist auf dem Mac integriert. Auf iPhone und iPad ist eine Sitzung im lokalen Netzwerk möglich, solange die App im Vordergrund ist.</p>
+      </div>
+
       <div class="faq-item">
         <h2>Muss ich ein Bank- oder Brokerkonto mit WorthTrail verbinden?</h2>
         <p><strong>Nein.</strong> WorthTrail wurde bewusst ohne Bank-Login und ohne Plaid entwickelt. Sie erfassen Bestände, Bargeld, Festgeld und Verbindlichkeiten direkt, während öffentliche Marktkurse und Wechselkurse automatisch aktualisiert werden.</p>
@@ -255,7 +366,8 @@
       </div>
     </section>
   </div>
-  </main>
+  <p class="page-updated container-narrow">Aktualisiert am <time datetime="2026-12-12">2026-12-12</time></p>
+</main>
 
   <footer class="site-footer">
     <div class="container">
@@ -268,6 +380,7 @@
         <a href="/de/support/">Support</a>
         <a href="/de/mcp/tools/">MCP-Werkzeugreferenz</a>
         <a href="/de/changelog/">Versionsverlauf</a>
+        <a href="/de/llms.txt">llms.txt</a>
         <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
       </div>
       <p class="disclaimer">WorthTrail dient ausschließlich der persönlichen Vermögensaufzeichnung und -analyse und stellt keine Anlageberatung dar. Marktdaten können verzögert, unvollständig oder ungenau sein. Maßgeblich sind stets Ihre tatsächlichen Konten und offiziellen Abrechnungen.</p>

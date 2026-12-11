@@ -21,6 +21,7 @@
   <link rel="alternate" hreflang="fi" href="https://worthtrail.app/fi/guides/ai-investment-tracker/">
   <link rel="alternate" hreflang="ru" href="https://worthtrail.app/ru/guides/ai-investment-tracker/">
   <link rel="alternate" hreflang="x-default" href="https://worthtrail.app/guides/ai-investment-tracker/">
+  <link rel="alternate" type="text/markdown" href="https://worthtrail.app/pt-pt/guides/ai-investment-tracker/index.md">
   <script src="/assets/site-language.js" defer></script>
   <link rel="icon" type="image/png" href="/assets/icon-192.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -29,11 +30,15 @@
   <meta property="og:title" content="Registar operações sobre ações e fundos com um assistente de IA | WorthTrail">
   <meta property="og:description" content="Transforme uma negociação com as suas próprias palavras numa entrada de portfólio. Combine a posição de investimento, verifique as unidades, as taxas e a liquidação em dinheiro e, em seguida, aprove a gravação no seu cliente MCP.">
   <meta property="og:url" content="https://worthtrail.app/pt-pt/guides/ai-investment-tracker/">
-  <meta property="og:image" content="https://worthtrail.app/assets/screens/pt-pt-overview.webp">
+  <meta property="og:image" content="https://worthtrail.app/assets/share.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WorthTrail">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Registar operações sobre ações e fundos com um assistente de IA | WorthTrail">
   <meta name="twitter:description" content="Transforme uma negociação com as suas próprias palavras numa entrada de portfólio. Combine a posição de investimento, verifique as unidades, as taxas e a liquidação em dinheiro e, em seguida, aprove a gravação no seu cliente MCP.">
-  <meta name="twitter:image" content="https://worthtrail.app/assets/screens/pt-pt-overview.webp">
+  <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
   <link rel="stylesheet" href="/assets/style.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -52,7 +57,9 @@
       },
       "about": {
         "@id": "https://worthtrail.app/#application"
-      }
+      },
+      "datePublished": "2026-12-11",
+      "dateModified": "2026-12-11"
     },
     {
       "@type": "BreadcrumbList",
@@ -73,7 +80,25 @@
       "@id": "https://worthtrail.app/pt-pt/guides/ai-investment-tracker/#breadcrumbs"
     },
     {
-      "@type": "WebPage",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "O meu assistente pode ler uma captura de ecrã?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Isto depende da aplicação cliente e do formato do ficheiro. Peça para extrair uma tabela de rascunho e sinalizar campos ilegíveis. WorthTrail MCP recebe argumentos estruturados. O importador separado de capturas de ecrã no dispositivo da aplicação cria acervos."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ele faz um pedido ao vivo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Não. A alteração atualiza o seu livro de registo pessoal. As cotações podem ser atualizadas de forma independente. O login do corretor e a ligação de encaminhamento de encomendas estão fora deste fluxo de trabalho."
+          }
+        }
+      ],
       "@id": "https://worthtrail.app/pt-pt/guides/ai-investment-tracker/#page",
       "url": "https://worthtrail.app/pt-pt/guides/ai-investment-tracker/",
       "name": "Registar operações sobre ações e fundos com um assistente de IA | WorthTrail",
@@ -87,7 +112,9 @@
       },
       "breadcrumb": {
         "@id": "https://worthtrail.app/pt-pt/guides/ai-investment-tracker/#breadcrumbs"
-      }
+      },
+      "datePublished": "2026-12-11",
+      "dateModified": "2026-12-11"
     }
   ]
 }</script>
@@ -171,6 +198,7 @@
 <section><h2>Uma compra de unidades de participação de fundo e resgate</h2><p>Para um fundo CNY existente, “Subscrever 800 unidades confirmadas em NAV 1.25, com uma taxa de ¥2” mapeia para <code>record_buy</code>. “Resgatar 300 unidades em NAV 1.30, taxa ¥1” mapeia para <code>record_sell</code>. Forneça as datas reais de execução. Reveja-os separadamente ou solicite uma visualização em lote. A venda requer unidades suficientes à data da negociação.</p></section><section><h2>Perguntas frequentes</h2><h3>O meu assistente pode ler uma captura de ecrã?</h3><p>Isto depende da aplicação cliente e do formato do ficheiro. Peça para extrair uma tabela de rascunho e sinalizar campos ilegíveis. WorthTrail MCP recebe argumentos estruturados. O importador separado de capturas de ecrã no dispositivo da aplicação cria acervos.</p><h3>Ele faz um pedido ao vivo?</h3><p>Não. A alteração atualiza o seu livro de registo pessoal. As cotações podem ser atualizadas de forma independente. O login do corretor e a ligação de encaminhamento de encomendas estão fora deste fluxo de trabalho.</p></section><p class="availability">Os lotes de transações nativas chegaram ao Mac em 1.4.64. As sessões LAN iPhone e iPad chegaram às 1.4.65. Regras verificadas em 1.4.69.</p><section><h2>Guias relacionados</h2><ul><li><a href="/pt-pt/mcp/">Consultar o património e registar operações de investimento</a></li><li><a href="/pt-pt/guides/bulk-investment-transactions/">Registar em lote as operações de um extrato da corretora</a></li><li><a href="/pt-pt/guides/investment-performance/">Compreender a evolução das posições e da rendibilidade</a></li><li><a href="/pt-pt/mcp/tools/transactions/">Operações de investimento e movimentos de numerário</a></li><li><a href="/pt-pt/changelog/">Histórico de versões da carteira e do MCP</a></li></ul></section>
     <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163">Descarregar na App Store</a></p>
   </div>
+<p class="page-updated container-narrow">Atualizado em <time datetime="2026-12-11">2026-12-11</time></p>
 </main>
   <footer class="site-footer">
     <div class="container">
@@ -184,6 +212,7 @@
         <a href="/pt-pt/support/">Suporte</a>
         <a href="/pt-pt/mcp/tools/">Referência das ferramentas MCP</a>
         <a href="/pt-pt/changelog/">Histórico de versões</a>
+        <a href="/pt-pt/llms.txt">llms.txt</a>
         <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
       </div>
       <p class="disclaimer">O WorthTrail destina-se apenas ao registo e análise pessoal do património e não presta aconselhamento financeiro. Os dados de mercado podem estar atrasados, incompletos ou imprecisos. Consulte sempre as suas contas e extratos oficiais.</p>

@@ -1,0 +1,684 @@
+# WorthTrail
+
+> WorthTrail 把不同平台的持仓、现金、存款和负债汇总在你的设备上。查看投资盈亏和分红，记录定投，并测算距离 FIRE 财务自由还有多远。
+
+[HTML](https://worthtrail.app/zh/) · [llms.txt](https://worthtrail.app/zh/llms.txt)
+
+## 本机 SwiftData + 私人 iCloud
+
+所有持仓、快照与备注默认存在你的设备上，开启同步后仅存入你个人的 Apple CloudKit 私有数据库。开发者不运营存储你数据的服务器，零广告、零第三方分析 SDK。
+
+## 跨市场投资与定期存款
+
+支持美股、港股、A股、台股、ETF、基金、加密货币、期权、定期存款与大额存单、支持的部分银行理财产品、房产黄金及各类负债，多币种自动换算。
+
+## FIRE、定投、拆股与报表
+
+支持自定义年支出与提取率的 FIRE 进度及资产够用年限测算、定投计划、拆股调整、隐私小组件，以及 Excel 工作簿与 PDF 报告导出。
+
+## [净资产与投资记账常见问题](https://worthtrail.app/zh/faq/)
+
+### 我的股票基金分布在多个平台，怎样统计总资产？
+
+为各券商或平台建立账户标签，把持仓和现金分别录入一次，按主币种汇总。净资产会再扣除负债。 把不同券商和基金平台的资产汇总到一处。
+
+### 能记录股票和基金交易并计算盈亏吗？
+
+可以。录入期初成本、买卖份额、成交价和费用后，在盈亏表现查看已实现和浮动盈亏。有市值但缺少成本时不会推算成本收益。 看清股票基金持仓、成本与交易盈亏。
+
+### AI 能帮我录入成交吗？
+
+可以。客户端把自然语言或其能读取的凭证整理成结构化交易，WorthTrail 预览持仓和现金的变化。你确认后才写入。 让 AI 帮你记一笔股票或基金交易。
+
+### MCP 能同时录入多笔交易吗？
+
+能。原生批量工具每次接收 1–100 行，整批只需一次确认。任一行预检失败就返回错误行，不给出确认码。 把历史交割单整理成一批投资交易。
+
+### 可以补录过去几年的交割单吗？
+
+可以。先还原期初持仓和余额，按成交时间核对、分批录入。成交不能早于该持仓的开始时间。 把历史交割单整理成一批投资交易。
+
+### 能用 Claude 或 Codex 记账吗？
+
+能。本地 Claude Code 或 Codex 连接 App 内置的 MCP 即可查询。开户、下单和资金划转指令不会发送到真实券商。 用 MCP 查询资产、预览并录入投资交易。
+
+### AI 写入是否要确认？
+
+要。先打开「允许 Agent 记录变动」，让客户端展示预览。你同意后，它用相同参数和一次性码提交。提交结果会说明能否撤销。 WorthTrail MCP 工具参考。
+
+### 需要自行部署 MCP 服务器吗？
+
+无需部署。Mac 监听本机，iPhone 和 iPad 可让同一可信私网的电脑连接前台会话。客户端必须能从本地网络到达该设备。 用 MCP 查询资产、预览并录入投资交易。
+
+### WorthTrail 需要绑定银行卡或券商账号吗？
+
+不需要。WorthTrail 专门为不想授权银行或券商登录凭证的用户设计。你可以直接记录持仓、现金、定存和负债，公开市场的股价、币价和汇率会自动更新。
+
+### 我的资产数据存在哪里？开发者能看到吗？
+
+所有数据默认使用 Apple SwiftData 保存在你的设备本地。开启 iCloud 同步后，同步数据仅存在你个人的 Apple CloudKit 私有数据库中。开发者不运营接收你资产数据的服务器，App 内没有任何广告或第三方分析 SDK。
+
+### 怎么收费？支持一次性买断吗？
+
+支持买断。免费版开放全部功能，可记录最多 10 项（资产、现金与负债合计）。Pro 仅解除 10 项数量限制：中国大陆参考价为 ¥22/月、¥148/年、¥328 永久买断（美区 $2.99/月、$19.99/年、$49.99 永久买断），具体以 App Store 实际显示为准。
+
+### 支持哪些资产类型、市场和币种？
+
+支持美股、港股、A股、台股及全球股票、ETF、基金、加密货币、期权、定期存款与大额存单、支持的部分银行理财产品、现金、房产/黄金/债券等自定义资产，以及房贷、消费贷和信用卡等负债。所有外币资产会自动按汇率折算为你设定的主币种。
+
+### 行情数据来自哪里？
+
+你可以在 App 的设置 > 数据源与状态中自由开启、关闭和排序数据源，包括 Yahoo Finance、新浪财经、微牛、Binance、OKX、TWSE、ExchangeRate-API 及支持的部分银行理财数据源。查询行情时仅会向你启用的数据源发送必要的代码与币种请求。
+
+### 支持分红、定投、再平衡和 FIRE 测算吗？
+
+全部支持。包括分红日历、税后被动收入与集中度分析、定投计划、目标配置与再平衡测算、拆股自动调整，以及可自定义年支出、提取率和规划年龄的 FIRE 进度与资产够用多久估算。
+
+### 本地 MCP 服务在 Mac 和 iPhone / iPad 上怎么用？安全吗？
+
+WorthTrail 在 Mac、iPhone 与 iPad 上均内置本地 Streamable HTTP MCP 服务，使用 Apple 钥匙串存储的 Bearer Token 鉴权，支持 Claude Code、Codex 等客户端自然语言查询净资产、持仓、阶段收益、分红与 FIRE 进度。Mac 端监听本机回环（http://127.0.0.1:47821/mcp）；iPhone / iPad 端支持前台局域网会话模式（http://<局域网IP>:47821/mcp），让同一私人 Wi-Fi 或个人热点下的 Windows / Mac 电脑免安装直连，切后台或锁屏自动停止。该服务默认关闭、读写权限分离，任何写入都必须先返回预览与确认码、经你同意后才会执行。详情见 本地 MCP 接入指南。
+
+### 支持导出和备份吗？
+
+支持。你可以导出带密码加密的本地备份文件并随时恢复，也可以导出 Excel（.xlsx）工作簿和 PDF 报告，方便归档或进一步分析。
+
+### 支持哪些设备和系统？
+
+支持 iPhone、iPad 与 Mac，可在 Apple App Store 下载，内置 45+ 种语言。目前暂不提供 Android 或网页版。
+
+## [WorthTrail 与国内常用投资记账工具对比](https://worthtrail.app/zh/vs/)
+
+## [需要什么帮助？](https://worthtrail.app/zh/support/)
+
+## [隐私政策](https://worthtrail.app/zh/privacy/)
+
+## [用 MCP 查询资产、预览并录入投资交易](https://worthtrail.app/zh/mcp/)
+
+## [让 AI 帮你记一笔股票或基金交易](https://worthtrail.app/zh/guides/ai-investment-tracker/)
+
+可以把一笔已成交的股票买卖或基金申赎告诉 AI。客户端整理成交信息，WorthTrail 计算持仓和现金如何变化。你核对预览并同意后，这笔记录才会进入账本，与存款、现金和负债一起计入净资产。
+
+### 先找齐成交凭证上的数字
+
+股票看成交日期、股数、成交价和费用。场外基金看确认份额和成交净值。只有银行卡扣款金额时，申购费和待确认份额都可能影响结果。请先让客户端列出缺少的字段，拿到确认单后再记。
+
+### 用一句话记录股票买入
+
+打开「设置 → Agent 访问」并连接客户端。先让它列出持仓，按证券代码、币种和券商标签确认是哪一笔。新持仓需先建仓。
+例如对已有美元持仓说「6 月 2 日每股 125 美元买入 10 股，佣金 1 美元，从美元现金账户结算，先给我看预览」。客户端用持仓 ID、日期、数量、单价、费用和现金账户 ID 调用 record_buy。
+核对持仓增加 10 股，普通股票这笔支出合计 1,251 美元。你在对话里同意后，客户端带上确认码提交，再用 list_transactions 核对实际记录。
+
+### 申购与赎回怎样记
+
+对已有人民币基金说「按确认净值 1.25 元申购 800 份，申购费 2 元」或「按 1.30 元赎回 300 份，赎回费 1 元」，并附实际成交日期。前者用 record_buy，后者用 record_sell。赎回日须有足够份额。两笔可以分别预览，也可以放进一个批次。
+
+**能直接给 AI 发成交截图吗？**
+
+取决于所用客户端能读取哪些图片或文件。让它先列出识别结果和不确定项。MCP 接收结构化参数。App 自带的本地截图识别用于导入持仓。
+
+**会向券商发起申购或下单吗？**
+
+不会。这里记录的是你已经完成的交易，影响 WorthTrail 账本。公开行情另行更新。
+
+## [把历史交割单整理成一批投资交易](https://worthtrail.app/zh/guides/bulk-investment-transactions/)
+
+交割单里有连续多笔成交时，可以让能读取该文件的 AI 客户端先整理流水，再调用 WorthTrail 的原生批量工具。每批 1–100 笔，核对整批预览后确认一次。只有当前持仓表时，可以直接使用 App 的 CSV 或持仓截图导入。
+
+### 先分清持仓表和历史流水
+
+持仓表回答某一天持有多少份、成本是多少。在「批量导入」里映射 CSV 列或检查本地识别出的持仓即可。交割单记录每天买卖、费用及资金进出，把文件交给支持该格式的客户端，让它先列逐笔明细。MCP 接收明细对象，没有直接上传券商 PDF 的参数。
+
+### 从期初余额开始补录
+
+先建立首笔成交前的真实持仓与现金余额，匹配券商标签和币种。用已有流水排重。直接在今天的持仓数量上再加过去的买入，会把份额算两次。
+让客户端按成交时间排好顺序，列出方向、数量、成交价、手续费和结算账户。看不清的行单独列出。已随买卖计入的佣金无需再记一次费用。
+每批最多 100 行。record_batch_transactions 支持买入、卖出、现金存取、现金利息、独立费用及现金划转。分红需用股息或对账工具单独处理。
+核对每行预览后确认整批，再比较期末份额与现金余额。超出 100 行时分批。依赖前一笔新状态的交易若预检失败，可先确认并核对前一批，再预览下一批。
+
+### 三行交割单如何落账
+
+例如某美元账户以 80 美元买入 5 份 ETF，另扣托管费 2 美元，收到现金利息 4 美元。对应一笔关联美元现金账户的买入、一笔现金费用、一笔利息。这三行的现金净变动应为 −398 美元。请逐项核对实际凭证。
+
+### 出错或超时时怎样处理
+
+预检发现错误会列出行号，整批没有确认码。修正后重新预览。提交中某行抛错时，处理器恢复本批提交前的组合状态。成功后可用一个变更 ID 撤销整批。普通批量工具没有通用幂等键；如果响应超时，先查变更日志与流水，再决定是否补录。跨批次不提供整体回滚或崩溃恢复保证。
+
+**能让 AI 补录过去几年的交易吗？**
+
+可以。成交日期不能早于对应持仓的建仓日期。先还原期初持仓和余额，再按对账周期补录，逐期核对。
+
+**一个确认码能覆盖整个文件吗？**
+
+一个码对应同一工具、同一组参数的一次批量调用。一个文件若拆成多批或使用分红等其他工具，每次写入都要单独核对。
+
+## [把不同券商和基金平台的资产汇总到一处](https://worthtrail.app/zh/guides/multi-account-portfolio/)
+
+可以把不同券商的股票、基金平台的份额、银行存款和贷款放在同一个总览里。账户标签标记每笔资产放在哪里，系统按主币种汇总市值。你决定何时更新持仓数量或补录交易。
+
+### 按账户建立视图
+
+创建一个账户标签组，为每个券商、银行或基金平台设置标签。每笔持仓和结算现金只录一次，贷款单独记在负债里。
+同一只 ETF 在两个券商持有且成本不同，可以分成两笔持仓，各自加标签。通过 MCP 建仓时，先核对已有同代码持仓，再决定是否允许重复代码。
+选择主币种，在总览看资产和负债，再按账户标签查看各组。自己两个现金账户之间的划转可以记作一笔关联转账。
+
+### 两个账户怎么核对
+
+把美元 ETF 和美元现金标记为「券商 A」，人民币基金和现金标记为「平台 B」。汇总用同一主币种，单笔仍能核对原币份额和成本。加入定存和未还贷款后，可查看家庭净资产。让 AI 先用 list_tags 找到账户标签组，再用 get_allocation 查看各账户的资产、负债和净额。
+
+**券商里的新成交会自动出现吗？**
+
+你需要录入或导入成交。自动更新行情会重估已录入的持仓。可选的私人 iCloud 同步则在自己的 Apple 设备之间同步 WorthTrail 账本。
+
+**有没有单独查询券商账户的工具？**
+
+账户视图由标签组、持仓 ID 和现金账户 ID 组成。MCP 可以查询这些数据及分组汇总，没有券商登录接口。
+
+## [看清股票基金持仓、成本与交易盈亏](https://worthtrail.app/zh/guides/investment-performance/)
+
+持仓告诉你现在有多少，成本和已成交记录用来计算赚亏。WorthTrail 将卖出的已实现盈亏、剩余持仓的浮动盈亏和按日累计的期间收益分别展示。
+
+### 卖出后还剩多少成本
+
+假设 10 股的单位成本为 100 美元，按每股 110 美元卖出 4 股，卖出手续费 2 美元。在没有其他调整的情况下，这笔已实现收益是 38 美元。剩下 6 股，若报价仍为 110 美元，浮动收益为 60 美元。后续股价影响的是剩余持仓。
+
+### 从账本找到相应数字
+
+填好期初份额和成本，按实际成交价、手续费记录买卖。只有数量的卖出记录无法计算该次已实现收益。
+打开「盈亏表现」，按需要查看成本、收益日历或期间曲线。对比时确认统计范围、日期与币种一致。
+通过 MCP，get_cost_basis 可以查看有成本记录的持仓与已平仓结果；get_daily_earnings 查看日历盈亏；get_performance 选 1M 可查近一个月表现。
+
+### 入金之后为什么净资产和收益不同
+
+新增本金会提高余额，计算期间收益时会调整资金流入流出的影响。净资产还会受到负债和外币折算的影响。与券商核对时，同时检查币种、历史价格是否齐全和报告期间。
+
+**为什么有市值却没有盈亏？**
+
+没有记录成本的资产可以有市值，但不能据此推算买入成本。成本页会单列有成本的持仓；历史记录不足时，区间变化也可能为空。
+
+## [用 Claude Code 查询资产并记一笔交易](https://worthtrail.app/zh/guides/claude-mcp-net-worth-tracker/)
+
+在能连接 WorthTrail 的电脑上运行 Claude Code。先问「我的总资产和负债各是多少」，确认读到了自己的账本，再按需开启记录变动。
+
+### 在电脑上建立连接
+
+Mac 打开「Agent 访问」。iPhone 或 iPad 先允许本地网络权限，开启前台会话，停留在该页面，并与电脑连到同一可信 Wi-Fi 或个人热点。
+从设置页复制端点和令牌。下面是 Mac 默认地址的示例。连接手机时改为手机上显示的完整网址，令牌替换为自己的值。
+在 Claude Code 里用 /mcp 检查连接。先请它调用 get_net_worth 和 list_positions。
+claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/mcp --header "Authorization: Bearer YOUR_TOKEN"
+
+### 从查询到确认
+
+先问「我的哪些基金有成本记录？」随后打开「允许 Agent 记录变动」，让它「给这笔持仓按每份 8.50 的成交价增加 12 份，先给我看预览」。核对持仓、成交日期、币种和现金账户。你同意后，Claude 用相同参数和确认码提交，再查该持仓的流水。
+
+### Claude Desktop 与远程连接器
+
+上述终端命令配置 Claude Code。Claude Desktop 聊天中的远程自定义连接器由 Anthropic 云端发起连接，无法直接访问你的回环或私网地址。请选能从本机访问端点的客户端运行方式。Claude Code MCP 文档 · Anthropic 连接器要求。
+
+**手机显示了网址，为什么还是连不上？**
+
+使用页面显示的局域网地址和端口，保持前台会话，并确认令牌仍有效。在电脑上填 127.0.0.1 只会连到电脑自身。
+
+## [用 Codex 核对持仓、录入股票基金交易](https://worthtrail.app/zh/guides/codex-investment-tracking/)
+
+在本机运行的 Codex 可以通过 Streamable HTTP 查询 WorthTrail，也可以在授权后记录交易。电脑需要能访问本机 Mac 的回环地址，或 iPhone、iPad 正在运行的局域网会话。
+
+### 配置本地 Codex
+
+打开 WorthTrail 的「Agent 访问」，复制端点，把令牌放入启动 Codex 时可读取的环境变量 WORTHTRAIL_MCP_TOKEN。
+在用户配置文件 ~/.codex/config.toml 中加入下方配置。连接 iPhone 或 iPad 时，将本机地址改为设备上显示的地址。令牌保存在自己的电脑上。
+用 codex mcp list 检查配置，在本地会话中让 Codex 列出持仓与币种，先验证读取。
+[mcp_servers.worthtrail]
+url = "http://127.0.0.1:47821/mcp"
+bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"
+
+### 预览一笔基金赎回
+
+例如「找到平台 B 里的这只基金，按 1.20 元预览赎回 50 份，手续费 0.50 元」。Codex 用匹配到的 ID 调用 record_sell。检查成交日期、剩余份额和结算账户。允许写入后，在对话中明确确认，最后让它回查流水。
+如需解析交割单，可将相关文件交给能读取该格式的客户端，先让它列出有疑问的行。Codex MCP 配置文档。
+
+**连接后能操作真实证券账户吗？**
+
+只能查询和更新你授权访问的 WorthTrail 账本。该服务没有券商下单权限。
+
+**确认码过期怎么办？**
+
+检查会话与令牌，重新请求预览，核对后再用新确认码和原参数提交。
+
+## [不绑定银行卡，如何在本机管理资产](https://worthtrail.app/zh/guides/no-bank-login-net-worth-tracker/)
+
+WorthTrail 支持直接记录资产，不需要银行卡或券商登录凭据。组合数据通过 SwiftData 保存在设备上。你可以自行决定是否启用私人 iCloud 同步，以及是否让 AI 客户端读取账本。
+
+### 建立自己的资产负债表
+
+先录入一笔现金、一只股票或基金和一项负债。已有较多持仓时，可映射持仓 CSV 的列，或让 App 在本地识别持仓截图，检查后再导入。
+选择主币种，在总览查看合计。支持的标的和汇率可从行情源更新，房产等手动估值资产可自行录入估值。
+需要离线副本时导出密码加密的本地备份。希望多台 Apple 设备共用账本时，可开启私人 iCloud 同步。
+
+### 决定哪些数据交给 AI
+
+「Agent 访问」默认关闭。连接后，所选客户端会收到你让它查询的结果。若使用云端模型，客户端可能根据其自身政策传送这些结果或你提供的文件。交割单中无关的信息可以先删去。只查余额时只需读取权限，需要记账时再开启写入。
+
+**不连券商能更新股价吗？**
+
+可以。行情和汇率更新依赖标的和币种。券商余额、份额和交易流水由你录入或导入。
+
+**哪些设备可用？免费版有什么限制？**
+
+支持 iOS、iPadOS 17 及以上或 macOS 14 及以上。免费版允许资产、现金账户和负债合计 10 项，可使用 MCP。Pro 解除数量上限。
+
+## [WorthTrail MCP 工具参考](https://worthtrail.app/zh/mcp/tools/)
+
+本参考依据 WorthTrail 1.4.69 的 tools/list 生成。按任务选择工具；先从查询结果取得本账本的持仓或现金账户 ID，再构造写入请求。
+
+### 连接、权限与返回结果
+
+开启 Agent 访问，解锁 App，等待数据加载。Mac 使用回环地址，iPhone 或 iPad 使用设置页显示的前台局域网地址。每次 POST 到 /mcp 均需当前 Bearer 令牌，写入另需「允许 Agent 记录变动」。tools/list 可列出全部定义，写入权限决定能否执行。免费版的 10 项上限对新建资产、现金和负债生效，已有持仓上的交易笔数不占此额度。
+调用示例展示 JSON-RPC tools/call 的 params。示例 UUID、日期和金额为演示值，请替换成自己查询的对象和真实成交信息。成功查询的 JSON 在 result.structuredContent，同时提供 content 文本。读工具的用途说明列出所返回的数据。可翻页的工具用 next_offset 继续查询，直至为空。
+写工具第一次返回 status: needs_confirmation、preview、confirmation、expires_in_seconds。客户端展示预览，等你同意后，用相同工具、相同参数附上一次性码。默认 10 分钟，可设 2、5、10、30 或 60 分钟。确认由客户端向用户取得，服务端校验令牌、开关、参数和确认码，不弹出独立的券商或设备授权单。成功通常返回 status: recorded、预览、change_id 和 can_undo；撤销本身没有新的变更 ID。
+无效令牌会收到 HTTP 401，被拒绝的来源或 Host 会收到 403。工具参数或锁定错误在 result.isError 与文本消息中，未注册的工具名是 JSON-RPC −32602。批量预检失败还须检查结构化的 status。修正参数后重新预览，过期或已使用的码不可重用。
+HTTP 请求体上限为 1 MiB，超出时返回 413。交易的行数上限还会单独校验。
+
+### 日期、币种与条件参数
+
+交易金额、单价、数量和费用用 JSON 数字，不附币种符号。币种使用支持的 ISO 代码；读取汇总默认用主币种。买卖使用持仓原币，现金结算须为同币种。交易日期可用带偏移的 ISO 8601；省略偏移按设备本地时间解释；仅给 YYYY-MM-DD 按当天当地中午。查询的起止日用 YYYY-MM-DD。账单对账支持 IANA 时区。百分比按小数填写，0.05 表示 5%。
+表格标出顶层必填项、嵌套对象和 Schema 声明的限制。省略字段时，表格说明的默认值或该工具的业务规则生效。例如新建计划须指定频率，CUSTOM 区间须同时提供两端，定存期限三选一。各工具适用资产见用途与参数说明。设备实际版本可在 initialize 的 serverInfo.version 中核对。机器可读的全部输入 Schema 与权限标记。
+原始 Schema 的 currency 通用说明有两处需按工具理解。search_assets 的 currency 是可选的搜索筛选，省略时不限定币种。账单分红省略 currency 时使用该持仓的币种，包含对账批次内的股息。参数表按处理器行为说明，下载的 Schema 保留服务实际返回的字段定义。
+
+### 批量、失败与幂等
+
+record_batch_transactions 接收 1–100 个对象，每行有 type 及对应单笔工具的参数。支持 buy、sell、cash_change、cash_interest、cash_fee、cash_transfer。顺序由调用者提供，不自动按日期排序。一行失败会返回 validation_failed、从 0 起的行号、明细与错误，无确认码。整批确认后顺序提交；处理中抛错会恢复之前的组合状态。一个成功批次对应一个可整体撤销的变更。不能据此推断跨文件、跨批次或进程崩溃时的数据库原子性。
+普通买卖和批量流水没有通用的外部交易 ID、去重或幂等键。确认码防止同码重放；重新预览同一流水仍可能重复入账。响应丢失时先查日志与流水。分红账单的 reference 和对账工具的 batch_id 有专用重试语义：相同内容可返回 already_recorded 和 operation_id，内容不同会拒绝。对账的每个明细数组最多 1,000 行。批量建仓 add_market_assets 每次最多 50 笔，使用独立的同代码检查。
+
+### 一笔买入的完整确认流程
+
+前提是该示例 ID 已替换为实际持仓 ID，建仓早于成交日。先发预览请求。
+{
+"jsonrpc": "2.0",
+"id": 1,
+"method": "tools/call",
+"params": {
+"name": "record_buy",
+"arguments": {
+"asset_id": "00000000-0000-4000-8000-000000000001",
+"quantity": 10,
+"price": 125,
+"fee": 1,
+"date": "2026-06-02T10:30:00-04:00"
+}
+}
+}
+查看 structuredContent.preview 中的数量、价格、费用、成交时间和持仓变化。用户同意后，把 CODE_FROM_PREVIEW 替换为上次响应中尚有效的 confirmation 值。资产 ID 和交易参数保持一致。
+{
+"jsonrpc": "2.0",
+"id": 2,
+"method": "tools/call",
+"params": {
+"name": "record_buy",
+"arguments": {
+"asset_id": "00000000-0000-4000-8000-000000000001",
+"quantity": 10,
+"price": 125,
+"fee": 1,
+"date": "2026-06-02T10:30:00-04:00",
+"confirmation": "CODE_FROM_PREVIEW"
+}
+}
+}
+成功后核对 status 与 change_id，再用 list_transactions 查询同一 asset_id。批量调用采用同样的两步流程，items 数组与行顺序也须一致。
+
+### 支持的币种代码
+
+AED · AFN · ALL · AMD · AOA · ARS · AUD · AZN · BAM · BBD · BDT · BHD · BMD · BND · BOB · BRL · BSD · BTN · BWP · BYN · BZD · CAD · CDF · CHF · CLP · CNY · COP · CRC · CVE · CZK · DKK · DOP · DZD · EGP · EUR · FJD · GBP · GEL · GHS · GMD · GTQ · GYD · HKD · HNL · HUF · IDR · ILS · INR · IQD · ISK · JMD · JOD · JPY · KES · KGS · KHR · KRW · KWD · KYD · KZT · LAK · LBP · LKR · LRD · LYD · MAD · MDL · MGA · MKD · MMK · MNT · MOP · MRU · MUR · MVR · MWK · MXN · MYR · MZN · NAD · NGN · NIO · NOK · NPR · NZD · OMR · PAB · PEN · PGK · PHP · PKR · PLN · PYG · QAR · RON · RSD · RUB · RWF · SAR · SBD · SCR · SEK · SGD · SLE · SRD · STN · SZL · THB · TJS · TMT · TND · TOP · TRY · TTD · TWD · TZS · UAH · UGX · USD · UYU · UZS · VES · VND · VUV · XAF · XCD · XOF · YER · ZAR · ZMW · ZWG
+
+## [投资记账与 MCP 更新记录](https://worthtrail.app/zh/changelog/)
+
+以下里程碑注明适用平台。近期条目采用 Apple 版本历史的 UTC 日期；Mac 首版标注德国区历史页显示的日期。 Apple 版本历史.
+
+### 1.4.69 · 2026-12-10 · iPhone 与 iPad
+
+盈亏表现页简化统计范围选择，可在页底调整模块顺序；CSV 示例使用地区币种，导入预览按地区格式显示金额。
+
+### 1.4.68 · 2026-12-09 · iPhone 与 iPad
+
+可按币种查看资产构成和历史变化，并筛选资产、业绩和交易记录。参阅持仓与收益核对指南。
+
+### 1.4.65 · 2026-12-04 · iPhone、iPad 与 Mac
+
+iPhone 和 iPad 可在可信局域网内提供 MCP 前台会话。批量导入新增 AI Agent 入口。Mac 继续通过本机回环地址连接。查看设备连接与授权说明。
+
+### 1.4.64 · 2026-12-03 · Mac
+
+已发布的工具增加原生混合流水批量录入，一次预览并确认整批；交易和换汇支持费用，期权可记录到期或交割。查看批量交易参数。
+
+### 1.4.57 · 2026-11-18 · iPhone 与 iPad
+
+截图本地识别与 CSV 列映射可用于批量添加持仓。按文件内容选择导入方式。
+
+### 1.4.46 · 2026-11-03 · Mac
+
+新增累计盈亏曲线。本地 Agent 可查询每日历史、持仓和交易记录。
+
+### 1.4.31 · 2026-10-10 · Mac 首版 MCP
+
+Mac 首版即提供内置 MCP 查询和授权后的交易写入。独立写入开关、预览和确认码一并提供。同期 iPhone 的页面介绍 Mac 配置；手机本地会话在 1.4.65 推出。查看安全与权限说明。
+2026-10-06 的 iPhone 1.4.31 发布记录介绍了 Mac 端功能。此日期对应 iPhone 版本。
+德国区 Mac App Store 历史记录
+
+## [分红追踪与股息日历](https://worthtrail.app/zh/guides/dividend-tracker/)
+
+WorthTrail 可集中追踪不同券商的股票和 ETF 分红。股息日历区分除息日和到账日，月度统计将已收分红与预计分红分开。
+
+### 查看哪一天预计到账
+
+对数据源覆盖的持仓，在完整日历查看即将到来的派息及历史记录。预计金额取决于派息资料与持股数量。缺少记录或实际到账不一致时，可以按券商对账单手动记录或核对。
+
+### 关注实际到手的股息
+
+记录到账金额与预扣税，比较每月税后收入。分红页还能查看收入集中在哪些持仓。常规股息和符合条件的定期存款利息可计入 FIRE 的被动收入测算。
+
+## [FIRE 财务自由计算器](https://worthtrail.app/zh/guides/fire-planning/)
+
+WorthTrail 的 FIRE 页面按年支出和提取率计算目标金额，用你选入的资产显示进度，并估算被动收入能覆盖多少支出。
+
+### 设定目标和计入范围
+
+目标金额等于年支出除以提取率。例如年支出 12 万元、提取率 4%，对应目标 300 万元。选择计入的资产，并决定是否纳入符合条件的股息与定期存款利息。
+
+### 测算达成时间和资产够用多久
+
+调整每年投入与预期年化收益，查看预计达成时间。打开「够用多久」，可以按设定的条件比较已计入资产可支撑的支出年限。市场、通胀和日常开支都会变化，测算结果供情景比较。
+
+## [定投计划与历史补录](https://worthtrail.app/zh/guides/recurring-investments/)
+
+WorthTrail 能按计划在账本中记录股票、ETF 或基金定投。支持按金额或份额设定计划，在有可用历史行情的情况下补记过往的计划买入。
+
+### 设置定投规则
+
+选择已有持仓、周期和固定金额或数量。关联同币种现金账户后，定投记账可同时反映扣款。实际申购或买入仍由你使用的券商、银行或基金平台办理。
+
+### 补录前先对账
+
+检查初始持仓与已经记入的成交，避免重复补入同一笔。查看计划记录和需要处理的事项，对照确认单核对执行日期、价格和份额。
+
+## [定期存款到期提醒与续存记录](https://worthtrail.app/zh/guides/term-deposit-rollover/)
+
+WorthTrail 可跟踪不同银行的定期存款。登记本金、利率和到期日后，可查看待到期存款，并设置到期后的账本处理方式。
+
+### 选择本息续存或仅续本金
+
+到期可以记录本息转出，也可以登记本息一起续存，或只续本金、将利息转入现金账户。启用自动续存估算后，请按银行新一期合同核对并修正利率。
+
+### 回查每一期合同
+
+通过到期提醒和续存历史核对本金、利息及日期。WorthTrail 更新的是个人账本，实际支取或续存由银行办理。
+
+## [房贷与负债还款记录](https://worthtrail.app/zh/guides/debt-repayment/)
+
+WorthTrail 把房贷和其他负债纳入净资产。你可以记录每次还款，查看负债余额以及关联现金账户如何变化。
+
+### 分开记录本金和利息
+
+按银行还款明细区分冲减负债余额的本金、利息和费用。实际发生提前还款时，可以依据账单补记本金变动。
+
+### 设置自动还款计划
+
+选择负债和扣款账户，在账本中记录定期还款。总览可提示临近扣款或预计现金不足。实际扣款仍由银行或贷款机构处理。
+
+## [期权持仓与拆股合股调整](https://worthtrail.app/zh/guides/options-and-stock-splits/)
+
+WorthTrail 能把期权和股票一起纳入持仓。对数据源支持的股票公司行动，可以核对拆股或合股的比例与生效日，再记入持仓调整。
+
+### 记录期权合约
+
+核对标的、认购或认沽类型、行权价、到期日与合约乘数，按实际合约和成交价记账。报价是否可用取决于数据源和具体合约。
+
+### 核对拆股或合股前后的成本
+
+拆股和合股改变股数及每股成本，持仓总成本保持不变。按股数定投的计划还要单独检查下一期数量是否需要修改。
+
+## [从券商持仓截图或 CSV 导入持仓](https://worthtrail.app/zh/guides/screenshot-csv-import/)
+
+WorthTrail 的批量导入支持在设备上识别券商持仓截图，也可导入持仓 CSV。你可以逐项核对识别结果，再把持仓写入账本。
+
+### 检查持仓快照
+
+用清晰截图或按导入说明准备 CSV。核对证券代码、市场、份额、币种和成本。同一证券在不同券商的持仓应保留各自的账户标签。
+
+### 交割单应按交易记录处理
+
+持仓快照反映某个时点的份额和成本。带成交日期的买卖、手续费等属于交易历史。若计划还原历史，应先确定期初持仓，避免把同一批份额计入两次。
+
+## [Excel 与 PDF 投资报表及加密备份](https://worthtrail.app/zh/guides/export-and-backup/)
+
+WorthTrail 支持导出 Excel 工作簿，方便在表格中分析，也可导出 PDF 报告用于阅读或分享。需要恢复账本时，请使用 App 内的加密备份。
+
+### 选择报表格式
+
+在设置中找到报表导出，选择 Excel 或 PDF。分享前核对导出范围和文件内容，报表可能包含持仓代码与金额。
+
+### 保留可恢复的备份
+
+通过备份与恢复流程保存账本副本，并妥善留存恢复所需信息。报表用于查看和分析，加密诊断文件用于联系支持排查问题。
+
+## [用快捷指令和 Siri 记持仓变动，添加桌面小组件](https://worthtrail.app/zh/guides/shortcuts-and-widgets/)
+
+WorthTrail 的「记录资产变动」快捷指令无需打开 App，即可为已有持仓或现金账户记一笔。在「快捷指令」里设置动作后，也可在当前系统与语言支持时通过 Siri 调用。
+
+### 用快捷指令记一笔基金成交
+
+添加「记录资产变动」，选择已有基金、增减方向、确认份额、成交价格和日期。现金账户则选择现金变动和金额。其余参数随动作而异。这一步写入设备上的投资账本。
+
+### 在桌面查看持仓或待办
+
+在系统小组件列表里添加 WorthTrail，可选择净资产、持仓、日程或隐私小组件。显示内容以系统取得的最新快照为准。
+
+## [到期提醒与总览待办](https://worthtrail.app/zh/guides/reminders-and-todo/)
+
+WorthTrail 提供定存到期、分红以及定投或还款扣款提醒。总览待办可汇集近期事项、预计资金不足和需要处理的计划。
+
+### 打开对应资产或负债
+
+点选待办即可查看对应的定期、定投或负债详情。预计现金余额依据账本已记录的余额和扣款计划，不包含未登记的收入。
+
+### 选择希望收到的通知
+
+为 WorthTrail 授权系统通知后，可以在 App 内调整各类提醒。定投和还款可设置为预计现金不足时提醒。提醒用于核对账本和安排资金。
+
+## [Face ID 应用锁与隐藏金额](https://worthtrail.app/zh/guides/app-lock/)
+
+WorthTrail 支持以 Face ID 等设备认证开启应用锁，也可单独隐藏资产金额，便于在旁人面前查看持仓构成。
+
+### 开启应用锁
+
+在设置中开启应用锁，并通过系统完成身份验证。可用的认证方式视硬件与系统设置而定。
+
+### 展示前隐藏金额
+
+开启「隐藏金额」后可以在界面上遮盖余额。分享报表、截图或展示小组件前，请分别检查对应内容和显示设置。
+
+## [在 Mac 上管理净资产与投资持仓](https://worthtrail.app/zh/guides/mac-portfolio-tracker/)
+
+WorthTrail 的 Mac 版沿用 iPhone 和 iPad 的持仓、交易与规划流程，在紧凑的窗口里汇总资产、现金与负债。
+
+### 可选择通过私人 iCloud 同步
+
+希望在多台设备上使用同一账本时，请登录同一 Apple 账户并在 WorthTrail 启用同步。也可以让账本只保存在当前设备。
+
+### 按需使用 Mac 本地 MCP
+
+Mac 可以为支持 MCP 的客户端启动内置本地服务。在「Agent 访问」中设置权限，确认写入前先核对预览。持仓、报表和计算功能可以独立使用。
+
+## [银行理财净值追踪和持仓记账](https://worthtrail.app/zh/guides/china-bank-wealth/)
+
+WorthTrail 可按具体产品和份额跟踪银行理财持仓，利用公开数据更新已覆盖产品的单位净值。数据源覆盖招银理财、工银理财、中银理财、平安理财、兴银理财等部分产品与份额。
+
+### 按完整产品代码匹配份额
+
+在资产搜索时输入持仓凭证上的产品代码，核对发行机构、渠道份额、币种和名称。录入确认份额和买入成本。即使名称相近，不同渠道或份额也可能对应不同的净值序列。
+
+### 单位净值如何更新
+
+刷新时读取公开披露的数据，以数据源提供的净值日期为准。银行披露可能滞后，部分渠道或私募份额没有可用公开净值。搜索不到准确份额时，可用手动资产记录估值。
+
+### 与银行账单对账
+
+公开净值用于估算持仓市值。买入、赎回及实际到账金额仍按银行确认单记账。WorthTrail 无需登录网银，也不会从银行读取个人交易。
+
+## [WorthTrail 与有知有行记账对比](https://worthtrail.app/zh/vs/youzhiyouxing/)
+
+有行记账适合按账户记市值和出入金，回看投入与收益。WorthTrail 可以把每项持仓和成交与现金、存款和负债一起记入多币种净资产账本。
+
+### 按账户记市值，还是逐笔管理持仓
+
+有行记账允许按类别和渠道记录现有投资，适合定期用实际市值更新账户。WorthTrail 可对已覆盖的标的刷新公开行情，并记录实际成交、费用及现金结算。
+
+### 如何迁入期初记录
+
+如果只有账户市值，可以先按同一天登记期初资产与现金。若还要追踪每项持仓的交易盈亏，则从券商单据补录数量、成本和实际日期。参考 有知有行记账使用指南。
+
+## [WorthTrail 与雪球组合对比](https://worthtrail.app/zh/vs/xueqiu/)
+
+雪球的组合和模拟盈亏适合看投资组合与股票收益。WorthTrail 适合将实际持仓、成交、现金、存款、房贷和多个币种放在同一份个人账本中。
+
+### 如何选择记录范围
+
+雪球模拟盈亏可记录持股与公司行动，并观察组合业绩。用 WorthTrail 可按券商给实际持仓加账户标签，同时核对成交费用、现金结算和净资产。参见 雪球模拟盈亏帮助。
+
+### 如何避免重复计入
+
+把真实成交与模拟组合分开核对。先确定同一天的股票数量、成本与券商现金，再建立期初账本。需要复原交易历史时，从期初而不是当前快照往后录入。
+
+## [WorthTrail 与 Excel 投资记账对比](https://worthtrail.app/zh/vs/excel/)
+
+Excel 适合自定义字段、公式和报表。WorthTrail 提供预设的持仓、净资产、分红和定投记录流程，也可以将报表导出为 Excel 工作簿继续分析。
+
+### 表格可自定义，应用可减少维护
+
+用 Excel 可以自行定义估值时点、币种换算与数据输入方式。用 WorthTrail 可让覆盖范围内的行情和汇率随刷新更新，记入实际成交并检查分红、费用和净资产。
+
+### 从表格建立期初持仓
+
+按持仓 CSV 说明整理代码、数量和成本，导入预览前核对币种与标签。历史成交另按日期录入，避免把持仓快照和同一批历史买入叠加。
+
+### 识别、连接和确认分别由谁负责？
+
+AI 客户端解释自然语言，按其自身能力读取截图或交割单；MCP 接收数字、日期与持仓 ID。Mac 通过本机回环地址连接；iPhone、iPad（1.4.65 起）需停留在「Agent 访问」页面，由同一可信 Wi-Fi 或热点下的电脑连接。Claude Code 与本地 Codex 支持 HTTP 加 Bearer 令牌。Claude 云端远程连接器无法直接访问设备私网地址。
+数据保存在本机，可选私人 iCloud 同步。客户端可能将查询结果发给其模型提供商。免费版包含 MCP，资产、现金和负债合计上限为 10 项。系统要求 iOS/iPadOS 17 或 macOS 14 及以上。查看工具参考。
+
+### 从成交凭证到记入账本
+
+股票买入：告诉 AI「6 月 2 日买入已有持仓 10 股，每股 125 美元，佣金 1 美元」。它用 list_positions 匹配同币种账户，交给 record_buy。
+基金申赎：把确认单上的份额和净值交给 AI，如「按 1.25 元申购 800 份」和「按 1.30 元赎回 300 份」。已有持仓分别用 record_buy 与 record_sell，标明各自日期和费用。
+多笔或历史交割单：让能读取文件的客户端先整理时间、份额、成交价与费用。对照已有流水排重，按时间排列可支持的行，通过 record_batch_transactions 预览整批。
+客户端展示预览，等你同意后带一次性确认码和原参数再次调用。只修改 WorthTrail 账本。用 list_history 回查记录、get_cost_basis 核对收益、get_net_worth 核对总资产及净资产。
+
+## MCP 工具参考
+
+
+### [资产、收益与历史快照](https://worthtrail.app/zh/mcp/tools/portfolio/)
+
+- [create_snapshot](https://worthtrail.app/zh/mcp/tools/portfolio/#create_snapshot) · 写入 · 需开启记录并确认预览
+- [delete_snapshots](https://worthtrail.app/zh/mcp/tools/portfolio/#delete_snapshots) · 写入 · 需开启记录并确认预览
+- [get_allocation](https://worthtrail.app/zh/mcp/tools/portfolio/#get_allocation) · 读取 · 需开启 Agent 访问并解锁
+- [get_asset_history](https://worthtrail.app/zh/mcp/tools/portfolio/#get_asset_history) · 读取 · 需开启 Agent 访问并解锁
+- [get_cost_basis](https://worthtrail.app/zh/mcp/tools/portfolio/#get_cost_basis) · 读取 · 需开启 Agent 访问并解锁
+- [get_daily_earnings](https://worthtrail.app/zh/mcp/tools/portfolio/#get_daily_earnings) · 读取 · 需开启 Agent 访问并解锁
+- [get_data_status](https://worthtrail.app/zh/mcp/tools/portfolio/#get_data_status) · 读取 · 需开启 Agent 访问并解锁
+- [get_drawdown](https://worthtrail.app/zh/mcp/tools/portfolio/#get_drawdown) · 读取 · 需开启 Agent 访问并解锁
+- [get_exchange_rates](https://worthtrail.app/zh/mcp/tools/portfolio/#get_exchange_rates) · 读取 · 需开启 Agent 访问并解锁
+- [get_fire](https://worthtrail.app/zh/mcp/tools/portfolio/#get_fire) · 读取 · 需开启 Agent 访问并解锁
+- [get_net_worth](https://worthtrail.app/zh/mcp/tools/portfolio/#get_net_worth) · 读取 · 需开启 Agent 访问并解锁
+- [get_performance](https://worthtrail.app/zh/mcp/tools/portfolio/#get_performance) · 读取 · 需开启 Agent 访问并解锁
+- [get_snapshot_detail](https://worthtrail.app/zh/mcp/tools/portfolio/#get_snapshot_detail) · 读取 · 需开启 Agent 访问并解锁
+- [get_snapshots](https://worthtrail.app/zh/mcp/tools/portfolio/#get_snapshots) · 读取 · 需开启 Agent 访问并解锁
+- [list_liabilities](https://worthtrail.app/zh/mcp/tools/portfolio/#list_liabilities) · 读取 · 需开启 Agent 访问并解锁
+- [list_positions](https://worthtrail.app/zh/mcp/tools/portfolio/#list_positions) · 读取 · 需开启 Agent 访问并解锁
+- [list_snapshot_records](https://worthtrail.app/zh/mcp/tools/portfolio/#list_snapshot_records) · 读取 · 需开启 Agent 访问并解锁
+- [set_base_currency](https://worthtrail.app/zh/mcp/tools/portfolio/#set_base_currency) · 写入 · 需开启记录并确认预览
+- [update_fire_settings](https://worthtrail.app/zh/mcp/tools/portfolio/#update_fire_settings) · 写入 · 需开启记录并确认预览
+
+### [投资交易与现金流水](https://worthtrail.app/zh/mcp/tools/transactions/)
+
+- [correct_holding](https://worthtrail.app/zh/mcp/tools/transactions/#correct_holding) · 写入 · 需开启记录并确认预览
+- [delete_transaction](https://worthtrail.app/zh/mcp/tools/transactions/#delete_transaction) · 写入 · 需开启记录并确认预览
+- [list_history](https://worthtrail.app/zh/mcp/tools/transactions/#list_history) · 读取 · 需开启 Agent 访问并解锁
+- [list_transactions](https://worthtrail.app/zh/mcp/tools/transactions/#list_transactions) · 读取 · 需开启 Agent 访问并解锁
+- [record_batch_transactions](https://worthtrail.app/zh/mcp/tools/transactions/#record_batch_transactions) · 写入 · 需开启记录并确认预览
+- [record_buy](https://worthtrail.app/zh/mcp/tools/transactions/#record_buy) · 写入 · 需开启记录并确认预览
+- [record_cash_change](https://worthtrail.app/zh/mcp/tools/transactions/#record_cash_change) · 写入 · 需开启记录并确认预览
+- [record_cash_fee](https://worthtrail.app/zh/mcp/tools/transactions/#record_cash_fee) · 写入 · 需开启记录并确认预览
+- [record_cash_interest](https://worthtrail.app/zh/mcp/tools/transactions/#record_cash_interest) · 写入 · 需开启记录并确认预览
+- [record_cash_transfer](https://worthtrail.app/zh/mcp/tools/transactions/#record_cash_transfer) · 写入 · 需开启记录并确认预览
+- [record_corporate_action](https://worthtrail.app/zh/mcp/tools/transactions/#record_corporate_action) · 写入 · 需开启记录并确认预览
+- [record_sell](https://worthtrail.app/zh/mcp/tools/transactions/#record_sell) · 写入 · 需开启记录并确认预览
+- [record_unit_yield](https://worthtrail.app/zh/mcp/tools/transactions/#record_unit_yield) · 写入 · 需开启记录并确认预览
+- [update_cash_transaction](https://worthtrail.app/zh/mcp/tools/transactions/#update_cash_transaction) · 写入 · 需开启记录并确认预览
+- [update_transaction](https://worthtrail.app/zh/mcp/tools/transactions/#update_transaction) · 写入 · 需开启记录并确认预览
+
+### [持仓、现金账户与标签](https://worthtrail.app/zh/mcp/tools/assets/)
+
+- [add_cash_account](https://worthtrail.app/zh/mcp/tools/assets/#add_cash_account) · 写入 · 需开启记录并确认预览
+- [add_manual_asset](https://worthtrail.app/zh/mcp/tools/assets/#add_manual_asset) · 写入 · 需开启记录并确认预览
+- [add_market_asset](https://worthtrail.app/zh/mcp/tools/assets/#add_market_asset) · 写入 · 需开启记录并确认预览
+- [add_market_assets](https://worthtrail.app/zh/mcp/tools/assets/#add_market_assets) · 写入 · 需开启记录并确认预览
+- [close_position](https://worthtrail.app/zh/mcp/tools/assets/#close_position) · 写入 · 需开启记录并确认预览
+- [delete_asset](https://worthtrail.app/zh/mcp/tools/assets/#delete_asset) · 写入 · 需开启记录并确认预览
+- [delete_asset_price](https://worthtrail.app/zh/mcp/tools/assets/#delete_asset_price) · 写入 · 需开启记录并确认预览
+- [delete_tag_group](https://worthtrail.app/zh/mcp/tools/assets/#delete_tag_group) · 写入 · 需开启记录并确认预览
+- [list_asset_prices](https://worthtrail.app/zh/mcp/tools/assets/#list_asset_prices) · 读取 · 需开启 Agent 访问并解锁
+- [list_closed_positions](https://worthtrail.app/zh/mcp/tools/assets/#list_closed_positions) · 读取 · 需开启 Agent 访问并解锁
+- [list_deleted_records](https://worthtrail.app/zh/mcp/tools/assets/#list_deleted_records) · 读取 · 需开启 Agent 访问并解锁
+- [list_tags](https://worthtrail.app/zh/mcp/tools/assets/#list_tags) · 读取 · 需开启 Agent 访问并解锁
+- [record_asset_price](https://worthtrail.app/zh/mcp/tools/assets/#record_asset_price) · 写入 · 需开启记录并确认预览
+- [save_tag_group](https://worthtrail.app/zh/mcp/tools/assets/#save_tag_group) · 写入 · 需开启记录并确认预览
+- [search_assets](https://worthtrail.app/zh/mcp/tools/assets/#search_assets) · 读取 · 需开启 Agent 访问并解锁
+- [update_asset](https://worthtrail.app/zh/mcp/tools/assets/#update_asset) · 写入 · 需开启记录并确认预览
+- [update_closing_record](https://worthtrail.app/zh/mcp/tools/assets/#update_closing_record) · 写入 · 需开启记录并确认预览
+
+### [分红与账单对账](https://worthtrail.app/zh/mcp/tools/income/)
+
+- [get_dividend_forecast](https://worthtrail.app/zh/mcp/tools/income/#get_dividend_forecast) · 读取 · 需开启 Agent 访问并解锁
+- [get_dividend_settings](https://worthtrail.app/zh/mcp/tools/income/#get_dividend_settings) · 读取 · 需开启 Agent 访问并解锁
+- [get_reconciliation](https://worthtrail.app/zh/mcp/tools/income/#get_reconciliation) · 读取 · 需开启 Agent 访问并解锁
+- [list_dividend_events](https://worthtrail.app/zh/mcp/tools/income/#list_dividend_events) · 读取 · 需开启 Agent 访问并解锁
+- [list_dividends](https://worthtrail.app/zh/mcp/tools/income/#list_dividends) · 读取 · 需开启 Agent 访问并解锁
+- [record_reconciliation](https://worthtrail.app/zh/mcp/tools/income/#record_reconciliation) · 写入 · 需开启记录并确认预览
+- [record_statement_dividend](https://worthtrail.app/zh/mcp/tools/income/#record_statement_dividend) · 写入 · 需开启记录并确认预览
+- [set_dividend_basis_tag_group](https://worthtrail.app/zh/mcp/tools/income/#set_dividend_basis_tag_group) · 写入 · 需开启记录并确认预览
+- [set_dividend_ignored](https://worthtrail.app/zh/mcp/tools/income/#set_dividend_ignored) · 写入 · 需开启记录并确认预览
+- [update_dividend_default](https://worthtrail.app/zh/mcp/tools/income/#update_dividend_default) · 写入 · 需开启记录并确认预览
+- [update_dividend_record](https://worthtrail.app/zh/mcp/tools/income/#update_dividend_record) · 写入 · 需开启记录并确认预览
+- [update_dividend_setting](https://worthtrail.app/zh/mcp/tools/income/#update_dividend_setting) · 写入 · 需开启记录并确认预览
+
+### [负债、定存与定期计划](https://worthtrail.app/zh/mcp/tools/plans/)
+
+- [add_liability](https://worthtrail.app/zh/mcp/tools/plans/#add_liability) · 写入 · 需开启记录并确认预览
+- [delete_liability](https://worthtrail.app/zh/mcp/tools/plans/#delete_liability) · 写入 · 需开启记录并确认预览
+- [list_liability_transactions](https://worthtrail.app/zh/mcp/tools/plans/#list_liability_transactions) · 读取 · 需开启 Agent 访问并解锁
+- [list_plan_occurrences](https://worthtrail.app/zh/mcp/tools/plans/#list_plan_occurrences) · 读取 · 需开启 Agent 访问并解锁
+- [list_recurring_plans](https://worthtrail.app/zh/mcp/tools/plans/#list_recurring_plans) · 读取 · 需开启 Agent 访问并解锁
+- [list_term_deposit_events](https://worthtrail.app/zh/mcp/tools/plans/#list_term_deposit_events) · 读取 · 需开启 Agent 访问并解锁
+- [list_term_deposits](https://worthtrail.app/zh/mcp/tools/plans/#list_term_deposits) · 读取 · 需开启 Agent 访问并解锁
+- [open_term_deposit](https://worthtrail.app/zh/mcp/tools/plans/#open_term_deposit) · 写入 · 需开启记录并确认预览
+- [record_liability_increase](https://worthtrail.app/zh/mcp/tools/plans/#record_liability_increase) · 写入 · 需开启记录并确认预览
+- [record_liability_repayment](https://worthtrail.app/zh/mcp/tools/plans/#record_liability_repayment) · 写入 · 需开启记录并确认预览
+- [save_investment_plan](https://worthtrail.app/zh/mcp/tools/plans/#save_investment_plan) · 写入 · 需开启记录并确认预览
+- [save_repayment_plan](https://worthtrail.app/zh/mcp/tools/plans/#save_repayment_plan) · 写入 · 需开启记录并确认预览
+- [set_liability_balance](https://worthtrail.app/zh/mcp/tools/plans/#set_liability_balance) · 写入 · 需开启记录并确认预览
+- [set_plan_state](https://worthtrail.app/zh/mcp/tools/plans/#set_plan_state) · 写入 · 需开启记录并确认预览
+- [settle_term_deposit](https://worthtrail.app/zh/mcp/tools/plans/#settle_term_deposit) · 写入 · 需开启记录并确认预览
+- [update_liability](https://worthtrail.app/zh/mcp/tools/plans/#update_liability) · 写入 · 需开启记录并确认预览
+
+### [期权合约与交割](https://worthtrail.app/zh/mcp/tools/options/)
+
+- [add_option_position](https://worthtrail.app/zh/mcp/tools/options/#add_option_position) · 写入 · 需开启记录并确认预览
+- [record_option_assignment](https://worthtrail.app/zh/mcp/tools/options/#record_option_assignment) · 写入 · 需开启记录并确认预览
+- [record_option_expiration](https://worthtrail.app/zh/mcp/tools/options/#record_option_expiration) · 写入 · 需开启记录并确认预览
+- [search_option_chain](https://worthtrail.app/zh/mcp/tools/options/#search_option_chain) · 读取 · 需开启 Agent 访问并解锁
+
+### [Agent 变更日志与备份](https://worthtrail.app/zh/mcp/tools/access/)
+
+- [get_backup_status](https://worthtrail.app/zh/mcp/tools/access/#get_backup_status) · 读取 · 需开启 Agent 访问并解锁
+- [list_agent_changes](https://worthtrail.app/zh/mcp/tools/access/#list_agent_changes) · 读取 · 需开启 Agent 访问并解锁
+- [undo_agent_change](https://worthtrail.app/zh/mcp/tools/access/#undo_agent_change) · 写入 · 需开启记录并确认预览
+- [upload_backup](https://worthtrail.app/zh/mcp/tools/access/#upload_backup) · 写入 · 需开启记录并确认预览

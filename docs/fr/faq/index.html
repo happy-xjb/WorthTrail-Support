@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FAQ WorthTrail — Suivi de patrimoine sans connexion bancaire</title>
-  <meta name="description" content="Réponses aux questions courantes sur WorthTrail : confidentialité sans connexion bancaire, actifs multidevises, achat unique, dividendes, FIRE, sources de données et MCP local.">
+  <title>FAQ et faits | WorthTrail</title>
+  <meta name="description" content="Réponses sur le suivi du patrimoine, les opérations de portefeuille, les données privées et la connexion MCP locale.">
   <link rel="canonical" href="https://worthtrail.app/fr/faq/">
   <link rel="alternate" hreflang="en" href="https://worthtrail.app/faq/">
   <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/faq/">
@@ -21,19 +21,24 @@
   <link rel="alternate" hreflang="fi" href="https://worthtrail.app/fi/faq/">
   <link rel="alternate" hreflang="ru" href="https://worthtrail.app/ru/faq/">
   <link rel="alternate" hreflang="x-default" href="https://worthtrail.app/faq/">
+  <link rel="alternate" type="text/markdown" href="https://worthtrail.app/fr/faq/index.md">
   <script src="/assets/site-language.js" defer></script>
   <link rel="icon" type="image/png" href="/assets/icon-192.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WorthTrail">
-  <meta property="og:title" content="FAQ WorthTrail — Suivi de patrimoine sans connexion bancaire">
-  <meta property="og:description" content="Réponses aux questions courantes sur WorthTrail : confidentialité sans connexion bancaire, actifs multidevises, achat unique, dividendes, FIRE, sources de données et MCP local.">
+  <meta property="og:title" content="FAQ et faits | WorthTrail">
+  <meta property="og:description" content="Réponses sur le suivi du patrimoine, les opérations de portefeuille, les données privées et la connexion MCP locale.">
   <meta property="og:url" content="https://worthtrail.app/fr/faq/">
-  <meta property="og:image" content="https://worthtrail.app/assets/screens/fr-overview.webp">
+  <meta property="og:image" content="https://worthtrail.app/assets/share.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WorthTrail">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="FAQ WorthTrail — Suivi de patrimoine sans connexion bancaire">
-  <meta name="twitter:description" content="Réponses aux questions courantes sur WorthTrail : confidentialité sans connexion bancaire, actifs multidevises, achat unique, dividendes, FIRE, sources de données et MCP local.">
-  <meta name="twitter:image" content="https://worthtrail.app/assets/screens/fr-overview.webp">
+  <meta name="twitter:title" content="FAQ et faits | WorthTrail">
+  <meta name="twitter:description" content="Réponses sur le suivi du patrimoine, les opérations de portefeuille, les données privées et la connexion MCP locale.">
+  <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
   <link rel="stylesheet" href="/assets/style.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -42,6 +47,70 @@
       "@type": "FAQPage",
       "inLanguage": "fr",
       "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Comment regrouper plusieurs comptes d’investissement ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Associez vos positions et liquidités à leurs comptes. La valeur nette déduit les dettes et convertit le total dans la devise de référence."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Puis-je enregistrer des achats et ventes de titres ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Indiquez la quantité, le cours d’exécution et les frais pour suivre le prix de revient et les plus ou moins-values, latentes ou réalisées."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Une IA peut-elle préparer mes écritures ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Un client compatible MCP peut transformer vos indications en écritures et vous présenter un aperçu à vérifier."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Puis-je enregistrer plusieurs opérations à la fois ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Un lot peut contenir jusqu’à 100 achats, ventes ou mouvements de liquidités pris en charge, à vérifier avant validation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Comment reprendre l’historique de mes transactions ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Saisissez les positions et soldes d’ouverture avant les opérations datées. Un CSV ou une capture d’écran traitée sur l’appareil peut servir à importer les positions actuelles."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Puis-je utiliser Claude ou Codex ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Connectez un client compatible par MCP pour consulter le portefeuille et vérifier une opération proposée avant de l’enregistrer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Les écritures nécessitent-elles une confirmation ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "L’accès est en lecture seule par défaut. Après autorisation de l’écriture, chaque aperçu doit être confirmé."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Dois-je héberger un serveur ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le service est intégré sur Mac. Sur iPhone ou iPad, une session sur le réseau local est possible lorsque l’app reste au premier plan."
+          }
+        },
         {
           "@type": "Question",
           "name": "WorthTrail demande-t-il de connecter un compte bancaire ou courtier ?",
@@ -117,14 +186,16 @@
       ],
       "@id": "https://worthtrail.app/fr/faq/#page",
       "url": "https://worthtrail.app/fr/faq/",
-      "name": "FAQ WorthTrail — Suivi de patrimoine sans connexion bancaire",
-      "description": "Réponses aux questions courantes sur WorthTrail : confidentialité sans connexion bancaire, actifs multidevises, achat unique, dividendes, FIRE, sources de données et MCP local.",
+      "name": "FAQ et faits | WorthTrail",
+      "description": "Réponses sur le suivi du patrimoine, les opérations de portefeuille, les données privées et la connexion MCP locale.",
       "isPartOf": {
         "@id": "https://worthtrail.app/#website"
       },
       "about": {
         "@id": "https://worthtrail.app/#application"
-      }
+      },
+      "datePublished": "2026-11-27",
+      "dateModified": "2026-12-12"
     }
   ]
 }</script>
@@ -203,12 +274,52 @@
     <div class="hero-compact">
       <p class="eyebrow">Faits et réponses</p>
       <h1>Questions fréquentes</h1>
-      <p class="lead">Des réponses directes sur le modèle de confidentialité, les actifs suivis, les tarifs et le serveur MCP Mac de WorthTrail.</p>
+      <p class="lead">Réponses sur le suivi du patrimoine, les opérations de portefeuille, les données privées et la connexion MCP locale.</p>
     </div>
   </div>
 
   <div class="page-sections container-narrow">
     <section class="section-compact">
+      <div class="faq-item">
+        <h2>Comment regrouper plusieurs comptes d’investissement ?</h2>
+        <p>Associez vos positions et liquidités à leurs comptes. La valeur nette déduit les dettes et convertit le total dans la devise de référence.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>Puis-je enregistrer des achats et ventes de titres ?</h2>
+        <p>Indiquez la quantité, le cours d’exécution et les frais pour suivre le prix de revient et les plus ou moins-values, latentes ou réalisées.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>Une IA peut-elle préparer mes écritures ?</h2>
+        <p>Un client compatible MCP peut transformer vos indications en écritures et vous présenter un aperçu à vérifier.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>Puis-je enregistrer plusieurs opérations à la fois ?</h2>
+        <p>Un lot peut contenir jusqu’à 100 achats, ventes ou mouvements de liquidités pris en charge, à vérifier avant validation.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>Comment reprendre l’historique de mes transactions ?</h2>
+        <p>Saisissez les positions et soldes d’ouverture avant les opérations datées. Un CSV ou une capture d’écran traitée sur l’appareil peut servir à importer les positions actuelles.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>Puis-je utiliser Claude ou Codex ?</h2>
+        <p>Connectez un client compatible par MCP pour consulter le portefeuille et vérifier une opération proposée avant de l’enregistrer.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>Les écritures nécessitent-elles une confirmation ?</h2>
+        <p>L’accès est en lecture seule par défaut. Après autorisation de l’écriture, chaque aperçu doit être confirmé.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>Dois-je héberger un serveur ?</h2>
+        <p>Le service est intégré sur Mac. Sur iPhone ou iPad, une session sur le réseau local est possible lorsque l’app reste au premier plan.</p>
+      </div>
+
       <div class="faq-item">
         <h2>WorthTrail demande-t-il de connecter un compte bancaire ou courtier ?</h2>
         <p><strong>Non.</strong> WorthTrail est volontairement conçu sans connexion bancaire ni Plaid. Vous enregistrez vos positions, espèces, dépôts et dettes directement, tandis que les cours publics et taux de change s’actualisent automatiquement.</p>
@@ -255,7 +366,8 @@
       </div>
     </section>
   </div>
-  </main>
+  <p class="page-updated container-narrow">Mis à jour le <time datetime="2026-12-12">2026-12-12</time></p>
+</main>
 
   <footer class="site-footer">
     <div class="container">
@@ -268,6 +380,7 @@
         <a href="/fr/support/">Assistance</a>
         <a href="/fr/mcp/tools/">Référence des outils MCP</a>
         <a href="/fr/changelog/">Historique des versions</a>
+        <a href="/fr/llms.txt">llms.txt</a>
         <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
       </div>
       <p class="disclaimer">WorthTrail est destiné uniquement au suivi et à l’analyse personnelle de votre patrimoine et ne fournit aucun conseil en investissement. Les données de marché peuvent être différées, incomplètes ou inexactes. Référez-vous toujours à vos comptes et relevés officiels.</p>

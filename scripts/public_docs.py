@@ -3,8 +3,12 @@ from __future__ import annotations
 
 import html
 import json
+import re
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import urljoin
+
+from editions import main_content
 
 
 def breadcrumb_html(crumbs: list[dict]) -> str:
@@ -49,6 +53,76 @@ def plain_text(markup: str) -> str:
     reader = TextReader()
     reader.feed(markup)
     return "\n".join(line.strip() for line in "".join(reader.parts).splitlines() if line.strip())
+
+
+class MarkdownReader(HTMLParser):
+    """Keep published headings, links and examples in the text representation."""
+
+    def __init__(self, canonical):
+        super().__init__()
+        self.canonical = canonical
+        self.parts = []
+        self.href = None
+        self.in_pre = False
+        self.header_cells = 0
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if re.fullmatch(r"h[1-6]", tag):
+            self.parts.append("\n\n" + "#" * int(tag[1]) + " ")
+        elif tag in ("p", "table", "ul", "ol"):
+            self.parts.append("\n\n")
+        elif tag == "li":
+            self.parts.append("\n- ")
+        elif tag == "br" or attrs.get("class") == "parameter-rule":
+            self.parts.append(" ")
+        elif tag == "tr":
+            self.parts.append("\n| ")
+        elif tag == "th":
+            self.header_cells += 1
+        elif tag == "a" and attrs.get("href"):
+            self.href = urljoin(self.canonical, attrs["href"])
+            self.parts.append("[")
+        elif tag == "pre":
+            self.in_pre = True
+            self.parts.append("\n\n````\n")
+        elif tag == "code" and not self.in_pre:
+            self.parts.append("`")
+
+    def handle_endtag(self, tag):
+        if tag == "a" and self.href:
+            href = self.href.replace("(", "%28").replace(")", "%29")
+            self.parts.append(f"]({href})")
+            self.href = None
+        elif tag == "code" and not self.in_pre:
+            self.parts.append("`")
+        elif tag == "pre":
+            self.parts.append("\n````\n")
+            self.in_pre = False
+        elif tag in ("th", "td"):
+            self.parts.append(" | ")
+        elif tag == "thead" and self.header_cells:
+            self.parts.append("\n| " + "--- | " * self.header_cells)
+            self.header_cells = 0
+        elif tag in ("p", "table", "ul", "ol") or re.fullmatch(r"h[1-6]", tag):
+            self.parts.append("\n")
+
+    def handle_data(self, data):
+        if self.in_pre:
+            self.parts.append(data)
+        elif data.strip():
+            self.parts.append(re.sub(r"\s+", " ", data))
+        elif self.parts and not self.parts[-1].endswith((" ", "\n")):
+            self.parts.append(" ")
+
+
+def render_markdown(source: str, canonical: str) -> str:
+    reader = MarkdownReader(canonical)
+    reader.feed(main_content(source))
+    reader.close()
+    lines = [line.rstrip() for line in "".join(reader.parts).splitlines()]
+    body = re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
+    return f"[HTML]({canonical})\n\n{body}\n"
 
 
 def render_body(article: dict, faq_heading: str) -> str:
@@ -129,8 +203,7 @@ def reference_section(tool: dict, note: dict, copy: dict) -> str:
             f'<pre><code>{html.escape(example)}</code></pre></section>')
 
 
-def load_articles(content: Path, catalog: list[dict], release: dict, languages: list[dict], localized: dict) -> dict:
-    notes = json.loads((content / "tool-notes.json").read_text())
+def load_articles(content: Path, catalog: list[dict], notes: dict, release: dict, languages: list[dict], localized: dict) -> dict:
     if {t["name"] for t in catalog} != set(notes):
         raise ValueError("Reconcile editorial coverage with the released tools/list catalog")
     by_lang = {}
@@ -200,59 +273,89 @@ def load_articles(content: Path, catalog: list[dict], release: dict, languages: 
             {"path": prefix + "mcp/#security", "title": core["mcp"]["security_h2"]},
         ]
         by_lang[lang] = pages
+    expected = {page for page, article in by_lang["en"].items() if not article.get("market_only")}
     for lang, pages in by_lang.items():
-        if pages.keys() != by_lang["en"].keys():
+        shared = {page for page in pages if not pages[page].get("market_only")}
+        if shared != expected:
             raise ValueError(f"Missing article translation for {lang}")
     return by_lang
 
 
-def render_llms(docs, origin, app_store, localized, articles, catalog, languages):
-    short = ["# WorthTrail", "", f"> {plain_text(localized['en']['home']['hero_lead_html'])}", "",
-             f"[Official website]({origin}/) · [简体中文]({origin}/zh/) · [App Store]({app_store})", ""]
-    full = []
+def render_llms(docs, origin, localized, articles, catalog, notes, longtail, languages, store_url):
     for cfg in languages:
         lang = cfg["id"]
-        pages = articles[lang]
         prefix = cfg["prefix"] + "/"
         core = localized[lang]
-        short.extend(["## " + cfg["name"], "",
-                      plain_text(core["mcp"]["lead_html"]), ""])
-        if lang == "zh-Hans":
-            short.extend([plain_text(core["home"]["hero_lead_html"]), "", "[中国大陆 App Store](https://apps.apple.com/cn/app/id6777620163)", ""])
-        for key in ("mcp", "faq", "support", "privacy"):
-            short.append(f"- [{core[key]['h1']}]({origin}{prefix}{key}/)")
-        full.extend(["", "## " + core["home"]["hero_h1"], "", plain_text(core["home"]["hero_lead_html"])])
-        for item in core["home"]["pillars"]:
-            full.extend(["", "### " + item["title"], plain_text(item["desc"])])
-        full.extend(["", f"## [{core['faq']['h1']}]({origin}{prefix}faq/)"])
-        for item in core["faq"]["items"]:
-            full.extend(["", "### " + item["q"], plain_text(item["a_html"])])
-        for key, page in pages.items():
-            url = f"{origin}{prefix}{key}/"
-            if not key.startswith("mcp/tools/"):
-                short.append(f"- [{page['h1']}]({url}) — {page['description']}")
-            if key.startswith("mcp/tools/"):
+        home = core["home"]
+        summary = plain_text(home.get("hero_lead_html", home.get("lead", "")))
+        links = []
+        for key in ("faq", "vs", "support", "privacy", "mcp"):
+            if key in core:
+                links.append((key, core[key]["h1"], None))
+        for route, article in articles.get(lang, {}).items():
+            if not route.startswith("mcp/") or route == "mcp/tools":
+                links.append((route, article["h1"], article))
+        for item in longtail:
+            if item["lang"] == lang:
+                links.append((item["slug"], plain_text(item["h1"]), None))
+
+        short = ["# WorthTrail", "", f"> {summary}", "",
+                 f"[WorthTrail]({origin}{prefix}) · [App Store]({store_url(cfg)})", "",
+                 f"- [llms-full.txt]({origin}{prefix}llms-full.txt)",
+                 f"- [MCP schema.json]({origin}/mcp/tools/schema.json)"]
+        for route, title, article in links:
+            detail = f': {article["description"]}' if article else ""
+            short.append(f"- [{title}]({origin}{prefix}{route}/){detail}")
+        if lang == "en":
+            short.extend(["", "## Other languages", ""])
+            short.extend(f'- [{other["name"]}]({origin}{other["prefix"]}/llms.txt)' for other in languages if other != cfg)
+
+        full = ["# WorthTrail", "", f"> {summary}", "",
+                f"[HTML]({origin}{prefix}) · [llms.txt]({origin}{prefix}llms.txt)"]
+        for item in home.get("pillars", []):
+            full.extend(["", f"## {item['title']}", "", plain_text(item["desc"])])
+        if cfg.get("landing"):
+            for sec in home["sections"]:
+                full.extend(["", f"## {sec['heading']}", "", plain_text(sec["body"])])
+            for question, answer in home["faq"]:
+                full.extend(["", f"### {question}", "", answer])
+        if "faq" in core:
+            full.extend(["", f"## [{core['faq']['h1']}]({origin}{prefix}faq/)"])
+            for item in core["faq"]["items"]:
+                full.extend(["", f"### {item['q']}", "", plain_text(item["a_html"])])
+        for route, title, article in links:
+            if route == "faq":
                 continue
-            full.extend(["", f"## [{page['h1']}]({url})", "", plain_text(page["lead"])])
-            for sec in page["sections"]:
-                if key == "mcp/tools" and sec == page["sections"][0]:
+            full.extend(["", f"## [{title}]({origin}{prefix}{route}/)"])
+            if article is None:
+                continue
+            full.extend(["", plain_text(article["lead"])])
+            for section in article["sections"]:
+                if route == "mcp/tools" and section is article["sections"][0]:
                     continue
-                full.extend(["", "### " + sec["heading"], "", plain_text(sec["body"])])
-            for q, a in page.get("faq", []):
-                full.extend(["", "**" + q + "**", a])
-        for sec in core["mcp"]["workflows"]:
-            full.extend(["", "### " + sec["heading"], "", plain_text(sec["body"])])
-        short.append("")
-    short.extend([f"[Full text]({origin}/llms-full.txt) · [Tool schemas]({origin}/mcp/tools/schema.json)", ""])
-    notes = json.loads((Path(__file__).resolve().parents[1] / "content/tool-notes.json").read_text())
-    full.extend(["", "## Tool directory", ""])
-    for tool in catalog:
-        name = tool["name"]
-        note = notes[name]
-        mode = "Read" if tool["annotations"]["readOnlyHint"] else "Write"
-        full.append(f"- [{name}]({origin}/mcp/tools/{note['group']}/#{name}) · {mode}. {localized['en']['reference']['descriptions'][name]}")
-    tool_dir = docs / "mcp/tools"
+                full.extend(["", "### " + section["heading"], "", plain_text(section["body"])])
+            for question, answer in article.get("faq", []):
+                full.extend(["", f"**{question}**", "", answer])
+        if lang in articles:
+            reference = core["reference"]
+            for section in core["mcp"]["workflows"]:
+                full.extend(["", "### " + section["heading"], "", plain_text(section["body"])])
+            full.extend(["", f'## {reference["labels"]["directory"]}', ""])
+            for group, title in reference["groups"].items():
+                url = f"{origin}{prefix}mcp/tools/{group}/"
+                full.extend(["", f"### [{title}]({url})", ""])
+                for tool in catalog:
+                    name = tool["name"]
+                    if notes[name]["group"] == group:
+                        mode = reference["labels"]["read" if tool["annotations"]["readOnlyHint"] else "write"]
+                        full.append(f'- [{name}]({url}#{name}) · {mode}')
+
+        out = docs / prefix.strip("/")
+        for name, lines, limit in (("llms.txt", short, 10_000), ("llms-full.txt", full, 100_000)):
+            content = "\n".join(lines) + "\n"
+            if len(content.encode("utf-8")) > limit:
+                raise ValueError(f"{prefix}{name} exceeds {limit} UTF-8 bytes")
+            (out / name).write_text(content, encoding="utf-8")
+
     schema = {"tools": [{k: t[k] for k in ("name", "inputSchema", "annotations")} for t in catalog]}
-    (tool_dir / "schema.json").write_text(json.dumps(schema, ensure_ascii=False, indent=2) + "\n")
-    (docs / "llms.txt").write_text("\n".join(short))
-    (docs / "llms-full.txt").write_text("\n".join(short + full) + "\n")
+    (docs / "mcp/tools/schema.json").write_text(json.dumps(schema, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

@@ -20,10 +20,10 @@
     "disclaimer": "WorthTrail er kun ment for personlig registrering og analyse av eiendeler og gir ikke investeringsråd. Markedsdata kan være forsinket, ufullstendige eller unøyaktige. Vis alltid til dine faktiske kontoer og offisielle kontoutskrifter."
   },
   "home": {
-    "title": "WorthTrail — Privat nettoformue- og porteføljesporing for iOS & Mac (uten bankinnlogging)",
-    "meta_description": "WorthTrail er en privat nettoformue- og porteføljesporing for iPhone, iPad og Mac – uten bankinnlogging, innebygd lokal MCP-server for AI-assistenter, aksjer, ETF-er, tidsinnskudd og engangskjøp.",
-    "og_title": "WorthTrail — Privat nettoformue- og porteføljesporing (uten bankinnlogging)",
-    "og_description": "En rolig, privat oversikt for aksjer, ETF-er, fond, krypto, tidsinnskudd, eiendom og forpliktelser på iPhone, iPad og Mac. Ingen bankinnlogging, privat iCloud-synk, engangskjøp og lokal MCP-server (Mac & iOS-LAN).",
+    "title": "Nettoformue og investeringer | WorthTrail",
+    "meta_description": "Samle beholdninger, kontanter, fastrenteinnskudd og gjeld på enheten. Følg avkastning, utbytte og FIRE-målet ditt på tvers av valutaer.",
+    "og_title": "Nettoformue og investeringer | WorthTrail",
+    "og_description": "Samle beholdninger, kontanter, fastrenteinnskudd og gjeld på enheten. Følg avkastning, utbytte og FIRE-målet ditt på tvers av valutaer.",
     "offer_currency": "USD",
     "offer_prices": [
       "2.99",
@@ -36,9 +36,9 @@
       "WorthTrail Pro Årlig (Ubegrensede eiendeler)",
       "WorthTrail Pro Livstid (Engangskjøp, ubegrensede eiendeler)"
     ],
-    "hero_eyebrow": "Privat formuesoversikt · iPhone · iPad · Mac",
-    "hero_h1": "En rolig, privat oversikt over hele din nettoformue.",
-    "hero_lead_html": "<strong>WorthTrail</strong> er en lokal-først nettoformue- og porteføljesporing for Apple-enheter. Følg globale aksjer, ETF-er, fond, krypto, opsjoner, tidsinnskudd, eiendom og forpliktelser i flere valutaer — lagret utelukkende på enheten din og din private iCloud, <strong>helt uten bankinnlogging</strong>, samt en innebygd lokal MCP-server for å privat spørre Claude eller andre AI-assistenter om porteføljen din.",
+    "hero_eyebrow": "Nettoformue og investeringer",
+    "hero_h1": "Følg nettoformuen uten å koble til banken",
+    "hero_lead_html": "Samle beholdninger, kontanter, fastrenteinnskudd og gjeld på enheten. Følg avkastning, utbytte og FIRE-målet ditt på tvers av valutaer.",
     "cta_primary": "Last ned i App Store",
     "cta_secondary": "Sammenlign alternativer",
     "hero_trust": [
@@ -167,19 +167,51 @@
         "desc": "kontaktvalg, kryptert diagnostikkfil og raske guider."
       },
       {
-        "href": "/llms.txt",
+        "href": "/no/llms.txt",
         "title": "llms.txt",
         "desc": "strukturert sammendrag for AI-verktøy og søkemotorer."
       }
     ]
   },
   "faq": {
-    "title": "WorthTrail FAQ — Nettoformue uten bankinnlogging",
-    "meta_description": "Svar på vanlige spørsmål om WorthTrail: personvern uten bankinnlogging, flere valutaer, engangskjøp, utbytte, FIRE, datakilder og lokal MCP.",
+    "title": "Ofte stilte spørsmål | WorthTrail",
+    "meta_description": "Svar om nettoformue, registrering av handler, personvern og lokal MCP-tilkobling.",
     "eyebrow": "Fakta & svar",
     "h1": "Ofte stilte spørsmål",
-    "lead": "Rette svar om personvern, eiendelstyper, priser og den lokale lokal MCP-serveren.",
+    "lead": "Svar om nettoformue, registrering av handler, personvern og lokal MCP-tilkobling.",
     "items": [
+      {
+        "q": "Hvordan samler jeg flere investeringskontoer?",
+        "a_html": "Merk beholdninger og kontanter med riktig konto. Nettoformuen trekker fra gjeld og viser summen i basisvalutaen."
+      },
+      {
+        "q": "Kan jeg registrere kjøp og salg av aksjer og fond?",
+        "a_html": "Ja. Registrer antall, handelskurs og gebyrer for å følge kostpris samt realisert og urealisert gevinst eller tap."
+      },
+      {
+        "q": "Kan en KI-assistent klargjøre en postering?",
+        "a_html": "En kompatibel MCP-klient kan klargjøre en postering fra opplysningene dine og vise den til gjennomgang."
+      },
+      {
+        "q": "Kan jeg føre flere transaksjoner samtidig?",
+        "a_html": "Du kan gjennomgå og bekrefte opptil 100 støttede kjøp, salg eller kontobevegelser samlet."
+      },
+      {
+        "q": "Hvordan registrerer jeg eldre handler?",
+        "a_html": "Legg inn inngående beholdninger og saldoer før du registrerer handlene etter dato. Nåværende beholdninger kan importeres fra CSV eller skjermbilder behandlet på enheten."
+      },
+      {
+        "q": "Kan jeg bruke Claude eller Codex?",
+        "a_html": "Koble en kompatibel klient til WorthTrail via MCP. Sjekk porteføljen og se over posteringen som foreslås."
+      },
+      {
+        "q": "Må jeg bekrefte endringer fra KI?",
+        "a_html": "Tilgangen er begrenset til lesing som standard. Med skrivetilgang må du fortsatt kontrollere og bekrefte endringen."
+      },
+      {
+        "q": "Trenger jeg en egen server?",
+        "a_html": "Den lokale tjenesten er innebygd på Mac. På iPhone og iPad kan du åpne en økt på lokalnettet mens appen er i forgrunnen."
+      },
       {
         "q": "Krever WorthTrail tilkobling til bank- eller meglerkonto?",
         "a_plain": "Nei. WorthTrail ber aldri om bank- eller meglerinnlogging og bruker ikke Plaid eller aggregatorer. Du registrerer beholdninger direkte mens kurser og valutakurser oppdateres automatisk.",

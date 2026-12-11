@@ -21,6 +21,7 @@
   <link rel="alternate" hreflang="fi" href="https://worthtrail.app/fi/guides/multi-account-portfolio/">
   <link rel="alternate" hreflang="ru" href="https://worthtrail.app/ru/guides/multi-account-portfolio/">
   <link rel="alternate" hreflang="x-default" href="https://worthtrail.app/guides/multi-account-portfolio/">
+  <link rel="alternate" type="text/markdown" href="https://worthtrail.app/guides/multi-account-portfolio/index.md">
   <script src="/assets/site-language.js" defer></script>
   <link rel="icon" type="image/png" href="/assets/icon-192.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -29,11 +30,15 @@
   <meta property="og:title" content="Multi-account portfolio and net worth tracker | WorthTrail">
   <meta property="og:description" content="Group stocks, funds and cash by account, compare positions across platforms, and convert them to a base currency for a consolidated net worth.">
   <meta property="og:url" content="https://worthtrail.app/guides/multi-account-portfolio/">
-  <meta property="og:image" content="https://worthtrail.app/assets/screens/en-overview.webp">
+  <meta property="og:image" content="https://worthtrail.app/assets/share.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WorthTrail">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Multi-account portfolio and net worth tracker | WorthTrail">
   <meta name="twitter:description" content="Group stocks, funds and cash by account, compare positions across platforms, and convert them to a base currency for a consolidated net worth.">
-  <meta name="twitter:image" content="https://worthtrail.app/assets/screens/en-overview.webp">
+  <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
   <link rel="stylesheet" href="/assets/style.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -52,7 +57,9 @@
       },
       "about": {
         "@id": "https://worthtrail.app/#application"
-      }
+      },
+      "datePublished": "2026-12-11",
+      "dateModified": "2026-12-11"
     },
     {
       "@type": "BreadcrumbList",
@@ -73,7 +80,25 @@
       "@id": "https://worthtrail.app/guides/multi-account-portfolio/#breadcrumbs"
     },
     {
-      "@type": "WebPage",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Will my broker’s new trades appear automatically?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You record or import the trades. Automatic price updates change valuations. Optional private iCloud sync carries your WorthTrail data across your devices."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there a separate brokerage-account connection tool?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use account tags and the IDs of holdings and cash accounts. MCP can list these and their allocation. It does not log in to brokers."
+          }
+        }
+      ],
       "@id": "https://worthtrail.app/guides/multi-account-portfolio/#page",
       "url": "https://worthtrail.app/guides/multi-account-portfolio/",
       "name": "Multi-account portfolio and net worth tracker | WorthTrail",
@@ -87,7 +112,9 @@
       },
       "breadcrumb": {
         "@id": "https://worthtrail.app/guides/multi-account-portfolio/#breadcrumbs"
-      }
+      },
+      "datePublished": "2026-12-11",
+      "dateModified": "2026-12-11"
     }
   ]
 }</script>
@@ -170,6 +197,7 @@
 <section><h2>Example with two brokers</h2><p>Place a USD ETF and its USD balance under Broker A. Tag a CNY fund and its cash under Broker B. The portfolio values both in your base currency. Add your deposit and outstanding loan to see household net worth. Use <code>list_tags</code> and <code>get_allocation</code> with the account tag group to read each group’s assets, liabilities and net value.</p></section><section><h2>Frequently asked questions</h2><h3>Will my broker’s new trades appear automatically?</h3><p>You record or import the trades. Automatic price updates change valuations. Optional private iCloud sync carries your WorthTrail data across your devices.</p><h3>Is there a separate brokerage-account connection tool?</h3><p>Use account tags and the IDs of holdings and cash accounts. MCP can list these and their allocation. It does not log in to brokers.</p></section><p class="availability">Verified with WorthTrail 1.4.69 for iOS/iPadOS 17+ and macOS 14+.</p><section><h2>Related guides</h2><ul><li><a href="/guides/investment-performance/">Understand what changed your holdings and your returns</a></li><li><a href="/guides/no-bank-login-net-worth-tracker/">Keep a personal investment ledger without linking your bank</a></li><li><a href="/guides/ai-investment-tracker/">Record stock and fund trades with an AI assistant</a></li><li><a href="/mcp/tools/portfolio/">Portfolio, performance and snapshots</a></li></ul></section>
     <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163">Download on the App Store</a></p>
   </div>
+<p class="page-updated container-narrow">Updated <time datetime="2026-12-11">2026-12-11</time></p>
 </main>
   <footer class="site-footer">
     <div class="container">
@@ -184,6 +212,7 @@
         <a href="/support/">Support</a>
         <a href="/mcp/tools/">MCP tool reference</a>
         <a href="/changelog/">Release history</a>
+        <a href="/llms.txt">llms.txt</a>
         <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
       </div>
       <p class="disclaimer">WorthTrail is for personal asset recording and analysis only and does not provide investment advice. Market data may be delayed, incomplete, or inaccurate. Please refer to your actual accounts and official statements.</p>

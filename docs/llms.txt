@@ -1,263 +1,57 @@
 # WorthTrail
 
-> WorthTrail: Net Worth Tracker brings investments across accounts together with cash, deposits and debt in one local-first ledger. Record stock, ETF and fund trades and review realized and unrealized gains. With built-in MCP, an AI assistant can prepare several entries for you to review and approve.
+> WorthTrail brings your holdings, cash, deposits and debt into a private ledger. See what drives investment gains, track dividends and plan for FIRE across accounts and currencies.
 
-[Official website](https://worthtrail.app/) · [简体中文](https://worthtrail.app/zh/) · [App Store](https://apps.apple.com/app/id6777620163)
+[WorthTrail](https://worthtrail.app/) · [App Store](https://apps.apple.com/app/id6777620163)
 
-## English
-
-WorthTrail has a built-in Model Context Protocol (MCP) server. Claude Code, Codex and other compatible clients can read net worth, positions and performance. With recording enabled, they can enter stock trades, fund subscriptions and redemptions, and cash movements. Review 1–100 entries in one batch preview. The app hosts the server on your device.
-
-- [Read your portfolio and record investment transactions with MCP](https://worthtrail.app/mcp/)
+- [llms-full.txt](https://worthtrail.app/llms-full.txt)
+- [MCP schema.json](https://worthtrail.app/mcp/tools/schema.json)
 - [Net worth and investment tracking questions](https://worthtrail.app/faq/)
+- [WorthTrail vs Popular Net Worth Trackers](https://worthtrail.app/vs/)
 - [How can we help?](https://worthtrail.app/support/)
 - [Privacy Policy](https://worthtrail.app/privacy/)
-- [Record stock and fund trades with an AI assistant](https://worthtrail.app/guides/ai-investment-tracker/) — Turn a trade in your own words into a portfolio entry. Match the holding, check units, fees and cash settlement, then approve the write in your MCP client.
-- [Enter a statement of historical trades in one reviewed batch](https://worthtrail.app/guides/bulk-investment-transactions/) — Import stock and fund transaction history through an AI client. See the six supported row types, the 100-row limit, failure handling and duplicate checks.
-- [See holdings across brokers alongside cash and debt](https://worthtrail.app/guides/multi-account-portfolio/) — Group stocks, funds and cash by account, compare positions across platforms, and convert them to a base currency for a consolidated net worth.
-- [Understand what changed your holdings and your returns](https://worthtrail.app/guides/investment-performance/) — Follow cost basis, gains on sales and unrealized gains on open stock and fund positions. Compare period earnings with net worth and cash flows.
-- [Use Claude Code to read your portfolio and record a trade](https://worthtrail.app/guides/claude-mcp-net-worth-tracker/) — Connect Claude Code to WorthTrail on Mac or to a foreground iPhone or iPad. Check net worth first, then preview a stock or fund entry.
-- [Record stock and fund transactions with Codex](https://worthtrail.app/guides/codex-investment-tracking/) — Configure a local Codex MCP connection, check your portfolio and review a historical fund transaction before it is recorded.
-- [Keep a personal investment ledger without linking your bank](https://worthtrail.app/guides/no-bank-login-net-worth-tracker/) — Track investments, deposits and debt on your device. See what stays local, what optional iCloud sync shares, and what a connected AI client can see.
-- [WorthTrail MCP tool reference](https://worthtrail.app/mcp/tools/) — Look up the published tool schemas, permissions, results and examples. Check batch size, confirmation scope, transaction rollback and retry behavior.
-- [Investment tracking and MCP release history](https://worthtrail.app/changelog/) — Find the releases that introduced Mac MCP reads and writes, transaction batches, iPhone and iPad local sessions and changes to portfolio performance.
+- [Read your portfolio and record investment transactions with MCP](https://worthtrail.app/mcp/)
+- [Record stock and fund trades with an AI assistant](https://worthtrail.app/guides/ai-investment-tracker/): Turn a trade in your own words into a portfolio entry. Match the holding, check units, fees and cash settlement, then approve the write in your MCP client.
+- [Enter a statement of historical trades in one reviewed batch](https://worthtrail.app/guides/bulk-investment-transactions/): Import stock and fund transaction history through an AI client. See the six supported row types, the 100-row limit, failure handling and duplicate checks.
+- [See holdings across brokers alongside cash and debt](https://worthtrail.app/guides/multi-account-portfolio/): Group stocks, funds and cash by account, compare positions across platforms, and convert them to a base currency for a consolidated net worth.
+- [Understand what changed your holdings and your returns](https://worthtrail.app/guides/investment-performance/): Follow cost basis, gains on sales and unrealized gains on open stock and fund positions. Compare period earnings with net worth and cash flows.
+- [Use Claude Code to read your portfolio and record a trade](https://worthtrail.app/guides/claude-mcp-net-worth-tracker/): Connect Claude Code to WorthTrail on Mac or to a foreground iPhone or iPad. Check net worth first, then preview a stock or fund entry.
+- [Record stock and fund transactions with Codex](https://worthtrail.app/guides/codex-investment-tracking/): Configure a local Codex MCP connection, check your portfolio and review a historical fund transaction before it is recorded.
+- [Keep a personal investment ledger without linking your bank](https://worthtrail.app/guides/no-bank-login-net-worth-tracker/): Track investments, deposits and debt on your device. See what stays local, what optional iCloud sync shares, and what a connected AI client can see.
+- [WorthTrail MCP tool reference](https://worthtrail.app/mcp/tools/): Look up the published tool schemas, permissions, results and examples. Check batch size, confirmation scope, transaction rollback and retry behavior.
+- [Investment tracking and MCP release history](https://worthtrail.app/changelog/): Find the releases that introduced Mac MCP reads and writes, transaction batches, iPhone and iPad local sessions and changes to portfolio performance.
+- [Dividend tracker and payment calendar](https://worthtrail.app/guides/dividend-tracker/): See received and expected stock and ETF dividends, after-tax income by month, and payment dates in one calendar.
+- [FIRE calculator for financial independence](https://worthtrail.app/guides/fire-planning/): Calculate a FIRE target, estimate when you might reach it and see how long a portfolio could cover spending.
+- [Recurring investments and dollar-cost averaging](https://worthtrail.app/guides/recurring-investments/): Set up an investment schedule, link a cash account and review backfilled purchases in your portfolio ledger.
+- [Term deposit maturity and rollover tracker](https://worthtrail.app/guides/term-deposit-rollover/): Record fixed-term deposits, see upcoming maturities and follow estimated renewals or interest paid to cash.
+- [Mortgage and debt repayment tracker](https://worthtrail.app/guides/debt-repayment/): Record outstanding liabilities and scheduled repayments alongside the assets in your net worth.
+- [Options tracking and stock split adjustments](https://worthtrail.app/guides/options-and-stock-splits/): Track option contracts alongside stocks and handle changes in stock quantity and per-share cost after a split.
+- [Import portfolio holdings from screenshots or CSV](https://worthtrail.app/guides/screenshot-csv-import/): Use on-device OCR or a holdings CSV to add positions, then review symbols, quantities and costs before saving.
+- [Excel and PDF reports, export and backup](https://worthtrail.app/guides/export-and-backup/): Export a WorthTrail portfolio report to Excel or PDF, and save a separate encrypted backup for recovery.
+- [Apple Shortcuts, Siri and portfolio widgets](https://worthtrail.app/guides/shortcuts-and-widgets/): Record an asset change with an Apple Shortcut or compatible Siri phrase, and put portfolio information in a widget.
+- [Maturity reminders and portfolio to-dos](https://worthtrail.app/guides/reminders-and-todo/): See term deposits, upcoming deductions and investment plans that need attention in WorthTrail’s Overview.
+- [Face ID app lock and hidden amounts](https://worthtrail.app/guides/app-lock/): Protect access to WorthTrail with device authentication and hide amounts when showing a portfolio screen.
+- [Net worth and portfolio tracking on Mac](https://worthtrail.app/guides/mac-portfolio-tracker/): Use WorthTrail on Mac to review investments, cash, liabilities and dividend income alongside your work.
+- [WorthTrail vs Kubera](https://worthtrail.app/vs/kubera/)
+- [WorthTrail vs Monarch Money](https://worthtrail.app/vs/monarch-money/)
+- [WorthTrail vs Parqet & getquin](https://worthtrail.app/vs/parqet/)
+- [WorthTrail vs Portfolio Performance](https://worthtrail.app/vs/portfolio-performance/)
 
-## 简体中文
+## Other languages
 
-WorthTrail 内置本地 MCP 服务（Model Context Protocol）。Claude Code、Codex 等兼容客户端可查询净资产、股票基金持仓及收益。启用「允许 Agent 记录变动」后，还能记录买卖、基金申赎和现金流水，每批 1–100 笔，共用一次预览确认。无需另行部署服务器。
-
-WorthTrail - 净资产管理、投资持仓与收益记账是一款本地优先的个人资产管理 App。把不同平台的股票、ETF、基金、现金、定存和负债按主币种汇总，查看持仓成本与已实现、浮动盈亏。你可以手工记成交，也可以让 AI 整理多笔交易，经预览确认后记入账本。
-
-[中国大陆 App Store](https://apps.apple.com/cn/app/id6777620163)
-
-- [用 MCP 查询资产、预览并录入投资交易](https://worthtrail.app/zh/mcp/)
-- [净资产与投资记账常见问题](https://worthtrail.app/zh/faq/)
-- [需要什么帮助？](https://worthtrail.app/zh/support/)
-- [隐私政策](https://worthtrail.app/zh/privacy/)
-- [让 AI 帮你记一笔股票或基金交易](https://worthtrail.app/zh/guides/ai-investment-tracker/) — 用自然语言说明买卖方向、成交份额、价格和手续费，让 AI 匹配已有持仓、预览现金变动，经你同意后记入投资账本。
-- [把历史交割单整理成一批投资交易](https://worthtrail.app/zh/guides/bulk-investment-transactions/) — 了解持仓 CSV、券商持仓截图和交割单的不同录入方式。通过 AI 客户端整理交易，按批预览最多 100 笔，核对成交、费用和现金。
-- [把不同券商和基金平台的资产汇总到一处](https://worthtrail.app/zh/guides/multi-account-portfolio/) — 用账户标签区分多平台持仓与现金，以主币种统一查看总资产和净资产，保留各券商持仓成本，无需绑定账户。
-- [看清股票基金持仓、成本与交易盈亏](https://worthtrail.app/zh/guides/investment-performance/) — 从买卖成交价与费用追踪持仓成本、已实现和浮动盈亏，按期间查看收益日历，理解入金、汇率与净资产变化之间的关系。
-- [用 Claude Code 查询资产并记一笔交易](https://worthtrail.app/zh/guides/claude-mcp-net-worth-tracker/) — 从 Mac 本机或 iPhone、iPad 局域网连接 Claude Code，先核对净资产，再预览并确认一笔股票买入或基金申购。
-- [用 Codex 核对持仓、录入股票基金交易](https://worthtrail.app/zh/guides/codex-investment-tracking/) — 配置 Codex 的本地 MCP 连接与令牌环境变量，查询持仓后，按确认份额预览基金赎回，再核查已记入的流水。
-- [不绑定银行卡，如何在本机管理资产](https://worthtrail.app/zh/guides/no-bank-login-net-worth-tracker/) — 用本地账本记录股票、基金、存款和负债，了解持仓截图识别、私人 iCloud 同步，以及连接外部 AI 时的数据范围。
-- [WorthTrail MCP 工具参考](https://worthtrail.app/zh/mcp/tools/) — 按任务查阅已发布 MCP 工具的输入 Schema、读写权限、返回值、调用示例与校验规则，了解批量交易的确认、回滚和重试。
-- [投资记账与 MCP 更新记录](https://worthtrail.app/zh/changelog/) — 按已发布版本查看 Mac MCP 的读写、交易批量录入、手机局域网会话和收益统计更新，并查找对应操作指南。
-
-## 繁體中文
-
-開啟寫入權限後，AI 可記錄股票與基金交易。每批可放入 1 至 100 筆，逐筆核對預覽後一次確認。截圖或檔案由你選用的 AI 用戶端解析。 WorthTrail（iPhone、iPad 與 Mac 版）內建基於 Streamable HTTP 的本機 MCP（Model Context Protocol） 服務。無論在 Mac 本機，或透過同一私人 Wi-Fi / 個人熱點從 Windows 或 Mac 電腦連線 iPhone / iPad 上的 WorthTrail，皆可安全接入 Claude Code、Codex 或其他相容用戶端。
-
-- [用 AI 查詢資產並確認投資交易](https://worthtrail.app/zh-hant/mcp/)
-- [常見問題（FAQ）](https://worthtrail.app/zh-hant/faq/)
-- [我們能為您提供什麼協助？](https://worthtrail.app/zh-hant/support/)
-- [隱私權政策](https://worthtrail.app/zh-hant/privacy/)
-- [讓 AI 幫你記一筆股票或基金交易](https://worthtrail.app/zh-hant/guides/ai-investment-tracker/) — 用自然語言說明買賣方向、成交份額、價格和手續費，讓 AI 匹配已有持倉、預覽現金變動，經你同意後記入投資帳本。
-- [把歷史交割單整理成一批投資交易](https://worthtrail.app/zh-hant/guides/bulk-investment-transactions/) — 瞭解持倉 CSV、券商持倉截圖和交割單的不同輸入方式。透過 AI 用戶端整理交易，按批預覽最多 100 筆，核對成交、費用和現金。
-- [把不同券商和基金平台的資產彙總到一處](https://worthtrail.app/zh-hant/guides/multi-account-portfolio/) — 用帳戶標籤區分多平台持倉與現金，以主幣別統一檢視總資產和淨資產，保留各券商持倉成本，無需繫結帳戶。
-- [看清股票基金持倉、成本與交易損益](https://worthtrail.app/zh-hant/guides/investment-performance/) — 從買賣成交價與費用追蹤持倉成本、已實現和浮動損益，按期間檢視收益日曆，理解入金、匯率與淨資產變化之間的關係。
-- [用 Claude Code 查詢資產並記一筆交易](https://worthtrail.app/zh-hant/guides/claude-mcp-net-worth-tracker/) — 從 Mac 本機或 iPhone、iPad 區域網連線 Claude Code，先核對淨資產，再預覽並確認一筆股票買入或基金申購。
-- [用 Codex 核對持倉、輸入股票基金交易](https://worthtrail.app/zh-hant/guides/codex-investment-tracking/) — 配置 Codex 的本機 MCP 連線與權杖環境變數，查詢持倉後，按確認份額預覽基金贖回，再核查已記入的流水。
-- [不連結銀行帳戶，如何在本機管理資產](https://worthtrail.app/zh-hant/guides/no-bank-login-net-worth-tracker/) — 用本機帳本記錄股票、基金、存款和負債，瞭解持倉截圖辨識、私人 iCloud 同步，以及連線外部 AI 時的資料範圍。
-- [MCP 工具參考](https://worthtrail.app/zh-hant/mcp/tools/) — 按任務查閱已釋出 MCP 工具的輸入 Schema、讀寫權限、傳回值、呼叫範例與校驗規則，瞭解批次交易的確認、還原和重試。
-- [投資記帳與 MCP 更新記錄](https://worthtrail.app/zh-hant/changelog/) — 按已釋出版本檢視 Mac MCP 的讀寫、交易批次輸入、手機區域網會話和收益統計更新，並查詢對應操作指南。
-
-## Deutsch
-
-Mit Schreibzugriff kann der Assistent Käufe und Verkäufe von Aktien und Fonds erfassen. Prüfen Sie die Vorschau für bis zu 100 Buchungen und bestätigen Sie den gesamten Stapel. Belege liest der gewählte KI-Client. WorthTrail für iPhone, iPad und Mac enthält einen lokalen MCP-Server (Model Context Protocol) über Streamable HTTP. Verbinden Sie Claude Code Codex oder andere kompatible Clients—lokal auf dem Mac oder von einem Windows-/Mac-Rechner über Ihr privates WLAN bzw. den persönlichen Hotspot mit WorthTrail auf iPhone oder iPad.
-
-- [Bestände abfragen und Wertpapiergeschäfte erfassen](https://worthtrail.app/de/mcp/)
-- [Häufig gestellte Fragen](https://worthtrail.app/de/faq/)
-- [Wie können wir helfen?](https://worthtrail.app/de/support/)
-- [Datenschutzrichtlinie](https://worthtrail.app/de/privacy/)
-- [Aktien- und Fondsgeschäfte mit einem KI-Assistenten erfassen](https://worthtrail.app/de/guides/ai-investment-tracker/) — Verwandeln Sie einen Trade in Ihren eigenen Worten in einen Portfolioeintrag. Passen Sie die Anlageposition an, überprüfen Sie die Einheiten, Gebühren und die Barabwicklung und genehmigen Sie dann den Eintrag in Ihrem MCP-Kunden.
-- [Historische Wertpapiergeschäfte aus einer Abrechnung gesammelt erfassen](https://worthtrail.app/de/guides/bulk-investment-transactions/) — Importieren Sie den Aktien- und Fondstransaktionsverlauf über einen KI-Client. Sehen Sie sich die sechs unterstützten Zeilentypen, das 100-Zeilenlimit, die Fehlerbehandlung und Duplikatprüfungen an.
-- [Positionen, Guthaben und Schulden über mehrere Konten hinweg verfolgen](https://worthtrail.app/de/guides/multi-account-portfolio/) — Gruppieren Sie Aktien, Fonds und Bargeld nach Konto, vergleichen Sie Positionen plattformübergreifend und konvertieren Sie sie in eine Basiswährung für ein konsolidiertes Nettovermögen.
-- [Wertentwicklung und Ergebnis einer Position nachvollziehen](https://worthtrail.app/de/guides/investment-performance/) — Verfolgen Sie die Kostenbasis, Verkaufsgewinne und nicht realisierte Gewinne aus offenen Aktien- und Fondspositionen. Vergleichen Sie die Periodengewinne mit dem Nettovermögen und den Cashflows.
-- [Portfolio mit Claude Code abfragen und Geschäfte erfassen](https://worthtrail.app/de/guides/claude-mcp-net-worth-tracker/) — Verbinden Sie Claude Code mit WorthTrail auf dem Mac oder mit einem Vordergrund-iPhone oder iPad. Überprüfen Sie zunächst das Nettovermögen und sehen Sie sich dann eine Vorschau eines Aktien- oder Fondseintrags an.
-- [Aktien- und Fondsgeschäfte mit Codex erfassen](https://worthtrail.app/de/guides/codex-investment-tracking/) — Konfigurieren Sie eine lokale Codex MCP-Verbindung, überprüfen Sie Ihr Portfolio und überprüfen Sie eine historische Fondstransaktion, bevor sie aufgezeichnet wird.
-- [Ein Anlagebuch ohne Bankzugang führen](https://worthtrail.app/de/guides/no-bank-login-net-worth-tracker/) — Verfolgen Sie Investitionen, Einlagen und Schulden auf Ihrem Gerät. Sehen Sie, was lokal bleibt, welche optionalen iCloud Synchronisierungsfreigaben und was ein verbundener KI-Client sehen kann.
-- [MCP-Werkzeugreferenz](https://worthtrail.app/de/mcp/tools/) — Suchen Sie nach den veröffentlichten Tool-Schemata, Berechtigungen, Ergebnissen und Beispielen. Überprüfen Sie die Batch-Größe, den Bestätigungsbereich, das Transaktions-Rollback und das Wiederholungsverhalten.
-- [Versionsverlauf für Portfolio und MCP](https://worthtrail.app/de/changelog/) — Finden Sie die Versionen, die Mac MCP Lese- und Schreibvorgänge, Transaktionsstapel, iPhone und iPad lokale Sitzungen und Änderungen an der Portfolioleistung eingeführt haben.
-
-## Français
-
-Avec votre autorisation, l’assistant peut inscrire des achats et ventes d’actions ou de parts de fonds. Vérifiez le détail de 1 à 100 opérations avant de valider le lot. Votre client IA se charge de lire les relevés. WorthTrail sur iPhone, iPad et Mac intègre un serveur local MCP (Model Context Protocol) en Streamable HTTP. Connectez Claude Code Codex ou tout client MCP compatible — en local sur Mac, ou depuis un PC Windows ou un Mac vers WorthTrail sur iPhone/iPad via votre Wi-Fi privé ou partage de connexion.
-
-- [Consulter son patrimoine et enregistrer ses opérations](https://worthtrail.app/fr/mcp/)
-- [Questions fréquentes](https://worthtrail.app/fr/faq/)
-- [Comment pouvons-nous vous aider ?](https://worthtrail.app/fr/support/)
-- [Politique de confidentialité](https://worthtrail.app/fr/privacy/)
-- [Enregistrer des opérations sur actions et fonds avec un assistant IA](https://worthtrail.app/fr/guides/ai-investment-tracker/) — Transformez une transaction avec vos propres mots en une entrée de portefeuille. Faites correspondre la position d'investissement, vérifiez les unités, les frais et le règlement en espèces, puis approuvez l'écriture dans votre client MCP.
-- [Saisir en lot les opérations d’un relevé de courtier](https://worthtrail.app/fr/guides/bulk-investment-transactions/) — Importez l’historique des transactions d’actions et de fonds via un client IA. Consultez les six types de lignes pris en charge, la limite de 100 lignes, la gestion des échecs et les contrôles en double.
-- [Suivre ses positions, ses liquidités et ses dettes sur plusieurs comptes](https://worthtrail.app/fr/guides/multi-account-portfolio/) — Regroupez les actions, les fonds et les liquidités par compte, comparez les positions sur toutes les plateformes et convertissez-les dans une devise de base pour une valeur nette consolidée.
-- [Comprendre l’évolution des positions et du rendement](https://worthtrail.app/fr/guides/investment-performance/) — Suivez la base des coûts, les gains sur les ventes et les gains non réalisés sur les positions ouvertes en actions et en fonds. Comparez les revenus de la période avec la valeur nette et les flux de trésorerie.
-- [Consulter son portefeuille et saisir une opération avec Claude Code](https://worthtrail.app/fr/guides/claude-mcp-net-worth-tracker/) — Connectez Claude Code à WorthTrail sur Mac ou à un premier plan iPhone ou iPad. Vérifiez d’abord la valeur nette, puis prévisualisez une entrée d’action ou de fonds.
-- [Enregistrer des opérations sur actions et fonds avec Codex](https://worthtrail.app/fr/guides/codex-investment-tracking/) — Configurez une connexion locale Codex MCP, vérifiez votre portefeuille et examinez une transaction de fonds historique avant qu'elle ne soit enregistrée.
-- [Tenir un registre de placements sans connecter sa banque](https://worthtrail.app/fr/guides/no-bank-login-net-worth-tracker/) — Suivez les investissements, les dépôts et les dettes sur votre appareil. Découvrez ce qui reste local, quels partages de synchronisation iCloud facultatifs et ce qu'un client IA connecté peut voir.
-- [Référence des outils MCP](https://worthtrail.app/fr/mcp/tools/) — Recherchez les schémas d'outils, les autorisations, les résultats et les exemples publiés. Vérifiez la taille du lot, la portée de la confirmation, l'annulation des transactions et le comportement des nouvelles tentatives.
-- [Historique des versions du portefeuille et de MCP](https://worthtrail.app/fr/changelog/) — Recherchez les versions qui ont introduit les lectures et écritures Mac MCP, les lots de transactions, les sessions locales iPhone et iPad et les modifications apportées aux performances du portefeuille.
-
-## Español
-
-Con permiso de escritura, el asistente puede registrar operaciones con acciones y fondos. Revise la vista previa de hasta 100 apuntes y confirme el lote. El cliente de IA elegido interpreta los extractos. WorthTrail para iPhone, iPad y Mac incluye un servidor local MCP (Model Context Protocol) sobre Streamable HTTP. Conecta Claude Code Codex o cualquier cliente compatible: localmente en Mac o desde un equipo Windows o Mac hacia WorthTrail en iPhone/iPad a través de tu Wi-Fi privado o punto de acceso personal.
-
-- [Consultar el patrimonio y registrar operaciones de inversión](https://worthtrail.app/es/mcp/)
-- [Preguntas frecuentes](https://worthtrail.app/es/faq/)
-- [¿En qué podemos ayudarte?](https://worthtrail.app/es/support/)
-- [Política de privacidad](https://worthtrail.app/es/privacy/)
-- [Registrar operaciones con acciones y fondos con un asistente de IA](https://worthtrail.app/es/guides/ai-investment-tracker/) — Convierta una operación en sus propias palabras en una entrada de cartera. Haga coincidir la posición de inversión, verifique las unidades, las tarifas y la liquidación en efectivo, luego apruebe la escritura en su cliente MCP.
-- [Registrar por lotes las operaciones de un extracto del bróker](https://worthtrail.app/es/guides/bulk-investment-transactions/) — Importe el historial de transacciones de fondos y acciones a través de un cliente de IA. Vea los seis tipos de filas admitidos, el límite de 100 fila, el manejo de fallas y las comprobaciones de duplicados.
-- [Consultar posiciones, efectivo y deudas de varias cuentas](https://worthtrail.app/es/guides/multi-account-portfolio/) — Agrupe acciones, fondos y efectivo por cuenta, compare posiciones entre plataformas y conviértalas a una moneda base para obtener un patrimonio neto consolidado.
-- [Entender la evolución de las posiciones y su rentabilidad](https://worthtrail.app/es/guides/investment-performance/) — Siga la base de costos, ganancias sobre ventas y ganancias no realizadas sobre acciones abiertas y posiciones de fondos. Compare las ganancias del período con el patrimonio neto y los flujos de efectivo.
-- [Consultar la cartera y registrar operaciones con Claude Code](https://worthtrail.app/es/guides/claude-mcp-net-worth-tracker/) — Conecte Claude Code a WorthTrail en Mac o a un iPhone o iPad en primer plano. Primero verifique el patrimonio neto y luego obtenga una vista previa de una entrada de acciones o fondos.
-- [Registrar operaciones con acciones y fondos con Codex](https://worthtrail.app/es/guides/codex-investment-tracking/) — Configure una conexión local Codex MCP, verifique su cartera y revise una transacción histórica de fondos antes de que se registre.
-- [Llevar un registro de inversiones sin conectar el banco](https://worthtrail.app/es/guides/no-bank-login-net-worth-tracker/) — Realice un seguimiento de inversiones, depósitos y deudas en su dispositivo. Vea qué permanece local, qué se comparte con la sincronización iCloud opcional y qué puede ver un cliente de IA conectado.
-- [Referencia de herramientas MCP](https://worthtrail.app/es/mcp/tools/) — Busque los esquemas, permisos, resultados y ejemplos de herramientas publicadas. Verifique el tamaño del lote, el alcance de la confirmación, la reversión de la transacción y el comportamiento de reintento.
-- [Historial de versiones de cartera y MCP](https://worthtrail.app/es/changelog/) — Encuentre las versiones que introdujeron lecturas y escrituras MCP de Mac, lotes de transacciones, sesiones locales iPhone y iPad y cambios en el rendimiento de la cartera.
-
-## Italiano
-
-Con il permesso di scrittura, l’assistente può registrare acquisti e vendite di azioni e quote di fondi. Controlla l’anteprima di un massimo di 100 movimenti e conferma il lotto. I documenti vengono letti dal client IA scelto. WorthTrail su iPhone, iPad e Mac include un server locale MCP (Model Context Protocol) via Streamable HTTP. Collega Claude Code Codex o qualsiasi client compatibile: localmente su Mac oppure da un computer Windows o Mac verso WorthTrail su iPhone/iPad tramite Wi-Fi privato o hotspot personale.
-
-- [Consultare il patrimonio e registrare le operazioni](https://worthtrail.app/it/mcp/)
-- [Domande frequenti](https://worthtrail.app/it/faq/)
-- [Come possiamo aiutarti?](https://worthtrail.app/it/support/)
-- [Informativa sulla privacy](https://worthtrail.app/it/privacy/)
-- [Registrare operazioni su azioni e fondi con un assistente IA](https://worthtrail.app/it/guides/ai-investment-tracker/) — Trasforma un'operazione con parole tue in una voce di portafoglio. Abbina la posizione di investimento, controlla le unità, le commissioni e il regolamento in contanti, quindi approva la scrittura nel tuo cliente MCP.
-- [Registrare insieme le operazioni di un estratto conto](https://worthtrail.app/it/guides/bulk-investment-transactions/) — Importa la cronologia delle transazioni di azioni e fondi tramite un client AI. Visualizza i sei tipi di righe supportati, il limite di 100 righe, la gestione degli errori e i controlli duplicati.
-- [Seguire posizioni, liquidità e debiti su più conti](https://worthtrail.app/it/guides/multi-account-portfolio/) — Raggruppa azioni, fondi e contanti per conto, confronta le posizioni su piattaforme e convertile in una valuta di base per un patrimonio netto consolidato.
-- [Capire come cambiano le posizioni e il rendimento](https://worthtrail.app/it/guides/investment-performance/) — Segui la base dei costi, gli utili sulle vendite e gli utili non realizzati su azioni aperte e posizioni di fondi. Confronta gli utili periodici con il patrimonio netto e i flussi di cassa.
-- [Consultare il portafoglio e registrare operazioni con Claude Code](https://worthtrail.app/it/guides/claude-mcp-net-worth-tracker/) — Collega Claude Code a WorthTrail su Mac o a un iPhone o iPad in primo piano. Controlla prima il patrimonio netto, quindi visualizza l'anteprima di un'azione o di un fondo.
-- [Registrare operazioni su azioni e fondi con Codex](https://worthtrail.app/it/guides/codex-investment-tracking/) — Configura una connessione locale Codex MCP, controlla il tuo portafoglio e rivedi una transazione storica del fondo prima che venga registrata.
-- [Tenere un registro degli investimenti senza collegare la banca](https://worthtrail.app/it/guides/no-bank-login-net-worth-tracker/) — Tieni traccia di investimenti, depositi e debiti sul tuo dispositivo. Scopri cosa rimane locale, quali condivisioni di sincronizzazione iCloud opzionali e cosa può vedere un client AI connesso.
-- [Guida agli strumenti MCP](https://worthtrail.app/it/mcp/tools/) — Consulta gli schemi degli strumenti pubblicati, le autorizzazioni, i risultati e gli esempi. Controlla la dimensione del batch, l'ambito della conferma, il rollback delle transazioni e il comportamento dei nuovi tentativi.
-- [Cronologia delle versioni per il portafoglio e MCP](https://worthtrail.app/it/changelog/) — Trova le versioni che hanno introdotto le letture e le scritture per Mac MCP, i batch di transazioni, le sessioni locali iPhone e iPad e le modifiche alle prestazioni del portafoglio.
-
-## Português
-
-Com autorização de escrita, o assistente pode registar operações com ações e fundos. Reveja até 100 movimentos na pré-visualização e confirme o lote. A leitura dos extratos cabe ao cliente de IA escolhido. O WorthTrail no iPhone, iPad e Mac inclui um servidor local MCP (Model Context Protocol) via Streamable HTTP. Ligue o Claude Code Codex ou qualquer cliente compatível — localmente no Mac ou a partir de um computador Windows/Mac para o WorthTrail no iPhone ou iPad através de Wi-Fi privado ou ponto de acesso pessoal.
-
-- [Consultar o património e registar operações de investimento](https://worthtrail.app/pt-pt/mcp/)
-- [Perguntas frequentes](https://worthtrail.app/pt-pt/faq/)
-- [Como podemos ajudar?](https://worthtrail.app/pt-pt/support/)
-- [Política de Privacidade](https://worthtrail.app/pt-pt/privacy/)
-- [Registar operações sobre ações e fundos com um assistente de IA](https://worthtrail.app/pt-pt/guides/ai-investment-tracker/) — Transforme uma negociação com as suas próprias palavras numa entrada de portfólio. Combine a posição de investimento, verifique as unidades, as taxas e a liquidação em dinheiro e, em seguida, aprove a gravação no seu cliente MCP.
-- [Registar em lote as operações de um extrato da corretora](https://worthtrail.app/pt-pt/guides/bulk-investment-transactions/) — Importe o histórico de transações de ações e fundos através de um cliente de IA. Veja os seis tipos de linhas suportados, o limite de 100 linhas, o tratamento de falhas e as verificações de duplicados.
-- [Consultar posições, saldos e dívidas em várias contas](https://worthtrail.app/pt-pt/guides/multi-account-portfolio/) — Agrupe ações, fundos e dinheiro por conta, compare posições entre plataformas e converta-as numa moeda base para obter um património líquido consolidado.
-- [Compreender a evolução das posições e da rendibilidade](https://worthtrail.app/pt-pt/guides/investment-performance/) — Acompanhe a base de custos, os ganhos em vendas e os ganhos não realizados em ações abertas e posições de fundos. Compare os lucros do período com o capital próprio e os fluxos de caixa.
-- [Consultar a carteira e registar operações com o Claude Code](https://worthtrail.app/pt-pt/guides/claude-mcp-net-worth-tracker/) — Ligue Claude Code a WorthTrail no Mac ou a um iPhone ou iPad em primeiro plano. Verifique primeiro o património líquido e, em seguida, visualize uma ação ou entrada de fundo.
-- [Registar operações sobre ações e fundos com o Codex](https://worthtrail.app/pt-pt/guides/codex-investment-tracking/) — Configure uma ligação Codex MCP local, verifique a sua carteira e reveja o histórico de uma transação de fundo antes de esta ser registada.
-- [Manter um registo de investimentos sem ligar a conta bancária](https://worthtrail.app/pt-pt/guides/no-bank-login-net-worth-tracker/) — Acompanhe investimentos, depósitos e dívidas no seu dispositivo. Veja o que permanece local, que partilhas de sincronização iCloud opcionais e o que um cliente de IA ligado pode ver.
-- [Referência das ferramentas MCP](https://worthtrail.app/pt-pt/mcp/tools/) — Procure os esquemas, permissões, resultados e exemplos de ferramentas publicadas. Verifique o tamanho do lote, o âmbito da confirmação, a reversão da transação e o comportamento de novas tentativas.
-- [Histórico de versões da carteira e do MCP](https://worthtrail.app/pt-pt/changelog/) — Encontre os lançamentos que introduziram leituras e escritas Mac MCP, lotes de transações, sessões locais iPhone e iPad e alterações no desempenho do portefólio.
-
-## Nederlands
-
-Met schrijfrechten kan de assistent transacties in aandelen en beleggingsfondsen vastleggen. Controleer het overzicht van maximaal 100 boekingen en bevestig de hele reeks. De gekozen AI-client leest de afschriften. WorthTrail op iPhone, iPad en Mac bevat een ingebouwde lokale MCP-server (Model Context Protocol) via Streamable HTTP. Verbind Claude Code Codex of andere compatibele clients — lokaal op Mac of vanaf een Windows-/Mac-computer via je privé-wifi of persoonlijke hotspot naar WorthTrail op iPhone of iPad.
-
-- [Vermogen opvragen en beleggingstransacties vastleggen](https://worthtrail.app/nl/mcp/)
-- [Veelgestelde vragen](https://worthtrail.app/nl/faq/)
-- [Waarmee kunnen we helpen?](https://worthtrail.app/nl/support/)
-- [Privacybeleid](https://worthtrail.app/nl/privacy/)
-- [Aandelen- en fondstransacties vastleggen met een AI-assistent](https://worthtrail.app/nl/guides/ai-investment-tracker/) — Verander een transactie in uw eigen woorden in een portfolio-invoer. Match de beleggingspositie, controleer eenheden, kosten en contante afrekening en keur vervolgens de schrijfwijze in uw MCP-klant goed.
-- [Transacties uit een rekeningoverzicht in één keer invoeren](https://worthtrail.app/nl/guides/bulk-investment-transactions/) — Importeer aandelen- en fondstransactiegeschiedenis via een AI-client. Bekijk de zes ondersteunde rijtypen, de 100-rijlimiet, foutafhandeling en dubbele controles.
-- [Posities, geldsaldi en schulden over meerdere rekeningen bekijken](https://worthtrail.app/nl/guides/multi-account-portfolio/) — Groepeer aandelen, fondsen en contanten per rekening, vergelijk posities op verschillende platforms en converteer ze naar een basisvaluta voor een geconsolideerd nettovermogen.
-- [Veranderingen in posities en rendement verklaren](https://worthtrail.app/nl/guides/investment-performance/) — Volg de kostenbasis, winsten op verkopen en ongerealiseerde winsten op open aandelen- en fondsposities. Vergelijk periodewinsten met nettowaarde en kasstromen.
-- [De portefeuille opvragen en een transactie boeken met Claude Code](https://worthtrail.app/nl/guides/claude-mcp-net-worth-tracker/) — Verbind Claude Code met WorthTrail op Mac of met een voorgrond iPhone of iPad. Controleer eerst het nettovermogen en bekijk vervolgens een voorbeeld van een aandeel of fondsinvoer.
-- [Aandelen- en fondstransacties boeken met Codex](https://worthtrail.app/nl/guides/codex-investment-tracking/) — Configureer een lokale Codex MCP verbinding, controleer uw portefeuille en bekijk een historische fondstransactie voordat deze wordt vastgelegd.
-- [Beleggingen bijhouden zonder bankkoppeling](https://worthtrail.app/nl/guides/no-bank-login-net-worth-tracker/) — Volg investeringen, stortingen en schulden op uw apparaat. Bekijk wat lokaal blijft, welke optionele iCloud synchronisatie deelt en wat een verbonden AI-client kan zien.
-- [Overzicht van MCP-tools](https://worthtrail.app/nl/mcp/tools/) — Zoek de gepubliceerde toolschema's, machtigingen, resultaten en voorbeelden. Controleer de batchgrootte, het bevestigingsbereik, het terugdraaien van transacties en het gedrag van nieuwe pogingen.
-- [Versiegeschiedenis van de portefeuille en MCP](https://worthtrail.app/nl/changelog/) — Zoek de releases die Mac MCP lees- en schrijfbewerkingen, transactiebatches, iPhone en iPad lokale sessies en wijzigingen in de portfolioprestaties introduceerden.
-
-## Svenska
-
-Med skrivbehörighet kan assistenten registrera köp och försäljning av aktier och fondandelar. Granska upp till 100 poster och godkänn hela gruppen. AI-klienten du väljer tolkar underlagen. WorthTrail på iPhone, iPad och Mac har en inbyggd lokal MCP-server (Model Context Protocol) via Streamable HTTP. Anslut Claude Code Codex eller valfri kompatibel klient — lokalt på Mac eller från en Windows-/Mac-dator över privat Wi-Fi eller internetdelning till WorthTrail på iPhone/iPad.
-
-- [Se ditt innehav och registrera affärer](https://worthtrail.app/sv/mcp/)
-- [Vanliga frågor](https://worthtrail.app/sv/faq/)
-- [Hur kan vi hjälpa dig?](https://worthtrail.app/sv/support/)
-- [Integritetspolicy](https://worthtrail.app/sv/privacy/)
-- [Registrera aktie- och fondaffärer med en AI-assistent](https://worthtrail.app/sv/guides/ai-investment-tracker/) — Förvandla en handel med dina egna ord till en portföljpost. Matcha investeringspositionen, kontrollera enheter, avgifter och kontantavräkning, godkänn sedan inskrivningen i din MCP-klient.
-- [Registrera affärerna från ett kontoutdrag i en omgång](https://worthtrail.app/sv/guides/bulk-investment-transactions/) — Importera aktie- och fondtransaktionshistorik genom en AI-klient. Se de sex radtyper som stöds, 100-radgränsen, felhantering och dubbletter av kontroller.
-- [Se innehav, likvida medel och skulder på flera konton](https://worthtrail.app/sv/guides/multi-account-portfolio/) — Gruppera aktier, fonder och kontanter efter konto, jämför positioner på olika plattformar och konvertera dem till en basvaluta för ett konsoliderat nettovärde.
-- [Förstå förändringar i innehav och avkastning](https://worthtrail.app/sv/guides/investment-performance/) — Följ kostnadsbas, vinster på försäljning och orealiserade vinster på öppna aktier och fondpositioner. Jämför periodens resultat med nettoförmögenhet och kassaflöden.
-- [Granska portföljen och registrera affärer med Claude Code](https://worthtrail.app/sv/guides/claude-mcp-net-worth-tracker/) — Anslut Claude Code till WorthTrail på Mac eller till en förgrund iPhone eller iPad. Kontrollera nettoförmögenheten först och förhandsgranska sedan en aktie eller fondpost.
-- [Registrera aktie- och fondaffärer med Codex](https://worthtrail.app/sv/guides/codex-investment-tracking/) — Konfigurera en lokal Codex MCP-anslutning, kontrollera din portfölj och granska en historisk fondtransaktion innan den registreras.
-- [Följ investeringar utan att koppla ett bankkonto](https://worthtrail.app/sv/guides/no-bank-login-net-worth-tracker/) — Spåra investeringar, insättningar och skulder på din enhet. Se vad som förblir lokalt, vilka valfria iCloud synkroniseringsresurser och vad en ansluten AI-klient kan se.
-- [Referens för MCP-verktyg](https://worthtrail.app/sv/mcp/tools/) — Slå upp de publicerade verktygsscheman, behörigheter, resultat och exempel. Kontrollera batchstorlek, bekräftelseomfång, återställning av transaktioner och försök igen.
-- [Versionshistorik för portföljen och MCP](https://worthtrail.app/sv/changelog/) — Hitta utgåvorna som introducerade Mac MCP läsning och skrivning, transaktionsbatcher, iPhone och iPad lokala sessioner och ändringar i portföljens prestanda.
-
-## Dansk
-
-Med skriveadgang kan assistenten registrere køb og salg af aktier og investeringsbeviser. Gennemgå op til 100 posteringer, og godkend dem samlet. Den valgte AI-klient læser bilagene. WorthTrail på iPhone, iPad og Mac har en indbygget lokal MCP-server (Model Context Protocol) over Streamable HTTP. Forbind Claude Code Codex eller enhver kompatibel klient — lokalt på Mac eller fra en Windows-/Mac-computer over privat Wi-Fi eller internetdeling til WorthTrail på iPhone/iPad.
-
-- [Se din formue og registrer handler](https://worthtrail.app/da/mcp/)
-- [Ofte stillede spørgsmål](https://worthtrail.app/da/faq/)
-- [Hvordan kan vi hjælpe?](https://worthtrail.app/da/support/)
-- [Privatlivspolitik](https://worthtrail.app/da/privacy/)
-- [Registrer aktie- og fondshandler med en AI-assistent](https://worthtrail.app/da/guides/ai-investment-tracker/) — Gør en handel med dine egne ord til en porteføljepost. Match investeringspositionen, check enheder, gebyrer og kontant afregning, og godkend derefter skrivningen i din MCP klient.
-- [Registrer handlerne fra et kontoudtog samlet](https://worthtrail.app/da/guides/bulk-investment-transactions/) — Importer aktie- og fondstransaktionshistorik gennem en AI-klient. Se de seks understøttede rækketyper, 100-rækkegrænsen, fejlhåndtering og dobbelttjek.
-- [Få overblik over beholdninger, kontosaldi og gæld på tværs af konti](https://worthtrail.app/da/guides/multi-account-portfolio/) — Gruppér aktier, midler og kontanter efter konto, sammenlign positioner på tværs af platforme, og konverter dem til en basisvaluta for en konsolideret nettoværdi.
-- [Forstå ændringer i beholdninger og afkast](https://worthtrail.app/da/guides/investment-performance/) — Følg omkostningsgrundlag, gevinster ved salg og urealiserede gevinster på åbne aktier og fondspositioner. Sammenlign periodeindtjening med nettoformue og pengestrømme.
-- [Se porteføljen og registrer handler med Claude Code](https://worthtrail.app/da/guides/claude-mcp-net-worth-tracker/) — Tilslut Claude Code til WorthTrail på Mac eller til en forgrund iPhone eller iPad. Tjek først nettoværdien, og se derefter et eksempel på en aktie- eller fondsindgang.
-- [Registrer aktie- og fondshandler med Codex](https://worthtrail.app/da/guides/codex-investment-tracking/) — Konfigurer en lokal Codex MCP-forbindelse, tjek din portefølje og gennemgå en historisk fondstransaktion, før den registreres.
-- [Før regnskab med investeringer uden at forbinde banken](https://worthtrail.app/da/guides/no-bank-login-net-worth-tracker/) — Spor investeringer, indskud og gæld på din enhed. Se, hvad der forbliver lokalt, hvilke valgfrie iCloud synkroniseringsshares, og hvad en tilsluttet AI-klient kan se.
-- [Oversigt over MCP-værktøjer](https://worthtrail.app/da/mcp/tools/) — Slå de offentliggjorte værktøjsskemaer, tilladelser, resultater og eksempler op. Tjek batchstørrelse, bekræftelsesomfang, tilbagerulning af transaktioner, og forsøg igen.
-- [Versionshistorik for porteføljen og MCP](https://worthtrail.app/da/changelog/) — Find de udgivelser, der introducerede Mac MCP læsning og skrivning, transaktionsbatcher, iPhone og iPad lokale sessioner og ændringer i porteføljeydelsen.
-
-## Norsk
-
-Med skrivetilgang kan assistenten registrere kjøp og salg av aksjer og fondsandeler. Se gjennom opptil 100 posteringer og godkjenn dem samlet. Den valgte KI-klienten leser bilagene. WorthTrail på iPhone, iPad og Mac har en innebygd lokal MCP-server (Model Context Protocol) over Streamable HTTP. Koble til Claude Code Codex eller en hvilken som helst kompatibel klient — lokalt på Mac eller fra en Windows-/Mac-datamaskin over privat Wi-Fi eller delt internett til WorthTrail på iPhone/iPad.
-
-- [Se formuen og registrer handler](https://worthtrail.app/no/mcp/)
-- [Ofte stilte spørsmål](https://worthtrail.app/no/faq/)
-- [Hvordan kan vi hjelpe?](https://worthtrail.app/no/support/)
-- [Personvernerklæring](https://worthtrail.app/no/privacy/)
-- [Registrer aksje- og fondshandler med en KI-assistent](https://worthtrail.app/no/guides/ai-investment-tracker/) — Gjør en handel med dine egne ord til en porteføljeoppføring. Match investeringsposisjonen, sjekk enheter, gebyrer og kontantoppgjør, og godkjenn deretter skrivingen i MCP-klienten din.
-- [Registrer handlene fra en kontoutskrift samlet](https://worthtrail.app/no/guides/bulk-investment-transactions/) — Importer aksje- og fondstransaksjonshistorikk gjennom en AI-klient. Se de seks støttede radtypene, 100-radgrensen, feilhåndtering og duplikatsjekker.
-- [Se beholdninger, kontosaldoer og gjeld på tvers av kontoer](https://worthtrail.app/no/guides/multi-account-portfolio/) — Grupper aksjer, fond og kontanter etter konto, sammenlign posisjoner på tvers av plattformer og konverter dem til en basisvaluta for en konsolidert nettoverdi.
-- [Forstå endringer i beholdning og avkastning](https://worthtrail.app/no/guides/investment-performance/) — Følg kostnadsgrunnlag, gevinster ved salg og urealiserte gevinster på åpne aksje- og fondsposisjoner. Sammenlign periodeinntjening med nettoformue og kontantstrømmer.
-- [Les porteføljen og bokfør en handel med Claude Code](https://worthtrail.app/no/guides/claude-mcp-net-worth-tracker/) — Koble Claude Code til WorthTrail på Mac eller til en forgrunn iPhone eller iPad. Sjekk nettoformuen først, og forhåndsvis deretter en aksje- eller fondsoppføring.
-- [Registrer aksje- og fondshandler med Codex](https://worthtrail.app/no/guides/codex-investment-tracking/) — Konfigurer en lokal Codex MCP-tilkobling, sjekk porteføljen din og se gjennom en historisk fondstransaksjon før den registreres.
-- [Før oversikt over investeringer uten banktilkobling](https://worthtrail.app/no/guides/no-bank-login-net-worth-tracker/) — Spor investeringer, innskudd og gjeld på enheten din. Se hva som forblir lokalt, hvilke valgfrie iCloud synkroniseringsandeler og hva en tilkoblet AI-klient kan se.
-- [Oversikt over MCP-verktøy](https://worthtrail.app/no/mcp/tools/) — Slå opp de publiserte verktøyskjemaene, tillatelsene, resultatene og eksemplene. Sjekk batchstørrelse, bekreftelsesomfang, tilbakeføring av transaksjoner og prøv på nytt.
-- [Versjonshistorikk for porteføljen og MCP](https://worthtrail.app/no/changelog/) — Finn utgivelsene som introduserte Mac MCP lesing og skriving, transaksjonsbatcher, iPhone og iPad lokale økter og endringer i porteføljeytelse.
-
-## Suomi
-
-Kirjoitusoikeuden saanut avustaja voi kirjata osake- ja rahastokauppoja. Tarkista enintään 100 tapahtuman esikatselu ja hyväksy koko erä kerralla. Valitsemasi tekoälysovellus tulkitsee tositteet. WorthTrail iPhonessa, iPadissa ja Macissa sisältää sisäänrakennetun paikallisen MCP-palvelimen (Model Context Protocol) Streamable HTTP:llä. Yhdistä Claude Code Codex tai mikä tahansa yhteensopiva asiakas — paikallisesti Macissa tai Windows-/Mac-tietokoneelta yksityisen Wi-Fi-verkon tai Oma hotspotin kautta iPhonen/iPadin WorthTrailiin.
-
-- [Tarkista varallisuus ja kirjaa sijoitustapahtumat](https://worthtrail.app/fi/mcp/)
-- [Usein kysytyt kysymykset](https://worthtrail.app/fi/faq/)
-- [Miten voimme auttaa?](https://worthtrail.app/fi/support/)
-- [Tietosuojakäytäntö](https://worthtrail.app/fi/privacy/)
-- [Kirjaa osake- ja rahastokaupat tekoälyavustajalla](https://worthtrail.app/fi/guides/ai-investment-tracker/) — Muuta kauppa omin sanoin portfoliomerkinnäksi. Yhdistä sijoitusasema, sekkiosuudet, palkkiot ja käteissuoritus ja hyväksy sitten asiakkaasi MCP kirjoitus.
-- [Kirjaa tiliotteen kaupat yhtenä eränä](https://worthtrail.app/fi/guides/bulk-investment-transactions/) — Tuo osake- ja rahastotapahtumahistoria tekoälyasiakkaan kautta. Katso kuusi tuettua rivityyppiä, 100-rivien raja, vikojen käsittely ja päällekkäiset tarkistukset.
-- [Tarkastele eri tilien omistuksia, käteisvaroja ja velkoja](https://worthtrail.app/fi/guides/multi-account-portfolio/) — Ryhmittele osakkeet, varat ja käteisvarat tilikohtaisesti, vertaile eri alustojen positioita ja muunna ne perusvaluuttaksi konsolidoitua nettovarallisuutta varten.
-- [Selvitä, miten omistukset ja tuotto ovat muuttuneet](https://worthtrail.app/fi/guides/investment-performance/) — Seuraa kustannusperusteita, myyntivoittoja ja realisoitumattomia voittoja avoimissa osake- ja rahastopositioissa. Vertaa ajanjakson tuloja nettovarallisuuteen ja kassavirtoihin.
-- [Tarkastele salkkua ja kirjaa kauppa Claude Codella](https://worthtrail.app/fi/guides/claude-mcp-net-worth-tracker/) — Yhdistä Claude Code kohtaan WorthTrail Macissa tai etualaan iPhone tai iPad. Tarkista ensin nettovarallisuus ja esikatsele sitten osaketta tai rahastomerkintää.
-- [Kirjaa osake- ja rahastokaupat Codexilla](https://worthtrail.app/fi/guides/codex-investment-tracking/) — Määritä paikallinen Codex MCP-yhteys, tarkista salkkusi ja tarkista historiallinen rahastotapahtuma ennen sen kirjaamista.
-- [Seuraa sijoituksia ilman pankkiyhteyttä](https://worthtrail.app/fi/guides/no-bank-login-net-worth-tracker/) — Seuraa sijoituksia, talletuksia ja velkoja laitteellasi. Katso, mikä pysyy paikallisena, mitkä valinnaiset iCloud synkronointiosuudet ja mitä yhdistetty AI-asiakas voi nähdä.
-- [MCP-työkalujen viiteopas](https://worthtrail.app/fi/mcp/tools/) — Etsi julkaistut työkalumallit, käyttöoikeudet, tulokset ja esimerkit. Tarkista erän koko, vahvistuksen laajuus, tapahtuman palautus ja uudelleenyritys.
-- [Salkun ja MCP:n versiohistoria](https://worthtrail.app/fi/changelog/) — Löydä julkaisut, jotka esittelivät Macin MCP luku- ja kirjoitustoiminnot, tapahtumaerät, iPhone ja iPad paikalliset istunnot ja muutokset portfolion suorituskykyyn.
-
-## Русский
-
-С разрешением на запись помощник может внести покупки и продажи акций и паёв фондов. Проверьте до 100 операций в предварительном просмотре и подтвердите весь пакет. Выписки разбирает выбранный ИИ-клиент. WorthTrail на iPhone, iPad и Mac включает встроенный локальный MCP-сервер (Model Context Protocol) поверх Streamable HTTP. Подключайте Claude Code Codex или любой совместимый клиент — локально на Mac или с компьютера Windows/Mac к WorthTrail на iPhone/iPad через частный Wi-Fi или режим модема.
-
-- [Просмотр активов и учёт инвестиционных сделок](https://worthtrail.app/ru/mcp/)
-- [Частые вопросы](https://worthtrail.app/ru/faq/)
-- [Чем мы можем помочь?](https://worthtrail.app/ru/support/)
-- [Политика конфиденциальности](https://worthtrail.app/ru/privacy/)
-- [Как записать сделки с акциями и фондами с помощью ИИ](https://worthtrail.app/ru/guides/ai-investment-tracker/) — Превратите сделку своими словами в запись в портфеле. Сопоставьте инвестиционную позицию, проверьте единицы, комиссии и денежный расчет, а затем подтвердите запись в своем клиенте MCP.
-- [Как внести сделки из брокерского отчёта одним пакетом](https://worthtrail.app/ru/guides/bulk-investment-transactions/) — Импортируйте историю транзакций акций и фондов через AI-клиент. Ознакомьтесь с шестью поддерживаемыми типами строк, ограничением количества строк 100, обработкой ошибок и проверкой дубликатов.
-- [Как учитывать позиции, деньги и долги на разных счетах](https://worthtrail.app/ru/guides/multi-account-portfolio/) — Группируйте акции, средства и денежные средства по счетам, сравнивайте позиции на разных платформах и конвертируйте их в базовую валюту для получения консолидированной чистой стоимости.
-- [Как оценить изменение позиций и доходности](https://worthtrail.app/ru/guides/investment-performance/) — Отслеживайте себестоимость, прибыль от продаж и нереализованную прибыль по открытым акциям и позициям фонда. Сравните доходы за период с собственным капиталом и денежными потоками.
-- [Как посмотреть портфель и записать сделку через Claude Code](https://worthtrail.app/ru/guides/claude-mcp-net-worth-tracker/) — Подключите Claude Code к WorthTrail на Mac или к iPhone или iPad на переднем плане. Сначала проверьте собственный капитал, а затем просмотрите запись в акции или фонде.
-- [Как записать сделки с акциями и фондами через Codex](https://worthtrail.app/ru/guides/codex-investment-tracking/) — Настройте локальное соединение Codex MCP, проверьте свой портфель и просмотрите исторические транзакции с фондами, прежде чем они будут записаны.
-- [Как вести учёт инвестиций без подключения к банку](https://worthtrail.app/ru/guides/no-bank-login-net-worth-tracker/) — Отслеживайте инвестиции, депозиты и долги на своем устройстве. Посмотрите, что остается локальным, какие дополнительные общие ресурсы синхронизации iCloud и что может видеть подключенный AI-клиент.
-- [Справочник инструментов MCP](https://worthtrail.app/ru/mcp/tools/) — Найдите опубликованные схемы инструментов, разрешения, результаты и примеры. Проверьте размер пакета, область подтверждения, откат транзакции и поведение повторных попыток.
-- [История версий портфеля и MCP](https://worthtrail.app/ru/changelog/) — Найдите выпуски, в которых были реализованы операции чтения и записи Mac MCP, пакеты транзакций, iPhone и iPad локальные сеансы, а также изменения в производительности портфеля.
-
-[Full text](https://worthtrail.app/llms-full.txt) · [Tool schemas](https://worthtrail.app/mcp/tools/schema.json)
+- [简体中文](https://worthtrail.app/zh/llms.txt)
+- [繁體中文](https://worthtrail.app/zh-hant/llms.txt)
+- [Deutsch](https://worthtrail.app/de/llms.txt)
+- [Français](https://worthtrail.app/fr/llms.txt)
+- [Español](https://worthtrail.app/es/llms.txt)
+- [Italiano](https://worthtrail.app/it/llms.txt)
+- [Português](https://worthtrail.app/pt-pt/llms.txt)
+- [Nederlands](https://worthtrail.app/nl/llms.txt)
+- [Svenska](https://worthtrail.app/sv/llms.txt)
+- [Dansk](https://worthtrail.app/da/llms.txt)
+- [Norsk](https://worthtrail.app/no/llms.txt)
+- [Suomi](https://worthtrail.app/fi/llms.txt)
+- [Русский](https://worthtrail.app/ru/llms.txt)
+- [日本語](https://worthtrail.app/ja/llms.txt)
+- [한국어](https://worthtrail.app/ko/llms.txt)
+- [العربية](https://worthtrail.app/ar/llms.txt)

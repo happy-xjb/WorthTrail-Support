@@ -21,6 +21,7 @@
   <link rel="alternate" hreflang="fi" href="https://worthtrail.app/fi/guides/bulk-investment-transactions/">
   <link rel="alternate" hreflang="ru" href="https://worthtrail.app/ru/guides/bulk-investment-transactions/">
   <link rel="alternate" hreflang="x-default" href="https://worthtrail.app/guides/bulk-investment-transactions/">
+  <link rel="alternate" type="text/markdown" href="https://worthtrail.app/nl/guides/bulk-investment-transactions/index.md">
   <script src="/assets/site-language.js" defer></script>
   <link rel="icon" type="image/png" href="/assets/icon-192.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -29,11 +30,15 @@
   <meta property="og:title" content="Transacties uit een rekeningoverzicht in één keer invoeren | WorthTrail">
   <meta property="og:description" content="Importeer aandelen- en fondstransactiegeschiedenis via een AI-client. Bekijk de zes ondersteunde rijtypen, de 100-rijlimiet, foutafhandeling en dubbele controles.">
   <meta property="og:url" content="https://worthtrail.app/nl/guides/bulk-investment-transactions/">
-  <meta property="og:image" content="https://worthtrail.app/assets/screens/nl-overview.webp">
+  <meta property="og:image" content="https://worthtrail.app/assets/share.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WorthTrail">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Transacties uit een rekeningoverzicht in één keer invoeren | WorthTrail">
   <meta name="twitter:description" content="Importeer aandelen- en fondstransactiegeschiedenis via een AI-client. Bekijk de zes ondersteunde rijtypen, de 100-rijlimiet, foutafhandeling en dubbele controles.">
-  <meta name="twitter:image" content="https://worthtrail.app/assets/screens/nl-overview.webp">
+  <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
   <link rel="stylesheet" href="/assets/style.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -52,7 +57,9 @@
       },
       "about": {
         "@id": "https://worthtrail.app/#application"
-      }
+      },
+      "datePublished": "2026-12-11",
+      "dateModified": "2026-12-11"
     },
     {
       "@type": "BreadcrumbList",
@@ -73,7 +80,25 @@
       "@id": "https://worthtrail.app/nl/guides/bulk-investment-transactions/#breadcrumbs"
     },
     {
-      "@type": "WebPage",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Kan ik transacties van enkele jaren geleden invoeren?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja, binnen de datumregels van het grootboek. Een transactie kan niet voorafgaan aan de openingsdatum van de investeringspositie. Reconstrueer de openingspositie, controleer de datums en stem elke afschriftperiode af voordat u verdergaat."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Geldt één bevestiging voor het gehele dossier?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Het betreft precies één ingediende batch met dezelfde argumenten. Voor een bestand kunnen meerdere batches of andere tools nodig zijn, elk met een eigen voorbeeld."
+          }
+        }
+      ],
       "@id": "https://worthtrail.app/nl/guides/bulk-investment-transactions/#page",
       "url": "https://worthtrail.app/nl/guides/bulk-investment-transactions/",
       "name": "Transacties uit een rekeningoverzicht in één keer invoeren | WorthTrail",
@@ -87,7 +112,9 @@
       },
       "breadcrumb": {
         "@id": "https://worthtrail.app/nl/guides/bulk-investment-transactions/#breadcrumbs"
-      }
+      },
+      "datePublished": "2026-12-11",
+      "dateModified": "2026-12-11"
     }
   ]
 }</script>
@@ -172,6 +199,7 @@
 <section><h2>Fouten en veilige nieuwe pogingen</h2><p>Een afgewezen voorbeeld identificeert rijindexen en retourneert geen code. Corrigeer de rijen en bekijk opnieuw een voorbeeld. Bij een commitfout herstelt de batchhandler de eerdere portfoliostatus. Een geaccepteerde batch heeft één wijzigings-ID waarmee u deze ongedaan kunt maken. Een time-out kan een succesvolle commit verbergen. Controleer agentwijzigingen en transactiegeschiedenis voordat u deze opnieuw verzendt. Deze tool heeft geen algemene garantie op dubbele sleutels of crashduurzaamheid voor afzonderlijke batches.</p></section><section><h2>Veelgestelde vragen</h2><h3>Kan ik transacties van enkele jaren geleden invoeren?</h3><p>Ja, binnen de datumregels van het grootboek. Een transactie kan niet voorafgaan aan de openingsdatum van de investeringspositie. Reconstrueer de openingspositie, controleer de datums en stem elke afschriftperiode af voordat u verdergaat.</p><h3>Geldt één bevestiging voor het gehele dossier?</h3><p>Het betreft precies één ingediende batch met dezelfde argumenten. Voor een bestand kunnen meerdere batches of andere tools nodig zijn, elk met een eigen voorbeeld.</p></section><p class="availability">Native transactiebatches zijn in 1.4.64 op de Mac aangekomen. iPhone en iPad LAN-sessies zijn aangekomen in 1.4.65. Regels gecontroleerd aan de hand van 1.4.69.</p><section><h2>Gerelateerde handleidingen</h2><ul><li><a href="/nl/guides/ai-investment-tracker/">Aandelen- en fondstransacties vastleggen met een AI-assistent</a></li><li><a href="/nl/mcp/tools/transactions/">Beleggingstransacties en geldmutaties</a></li><li><a href="/nl/mcp/tools/income/">Dividend en controle van rekeningoverzichten</a></li><li><a href="/nl/guides/claude-mcp-net-worth-tracker/">De portefeuille opvragen en een transactie boeken met Claude Code</a></li><li><a href="/nl/guides/codex-investment-tracking/">Aandelen- en fondstransacties boeken met Codex</a></li><li><a href="/nl/changelog/">Versiegeschiedenis van de portefeuille en MCP</a></li></ul></section>
     <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163">Download in de App Store</a></p>
   </div>
+<p class="page-updated container-narrow">Bijgewerkt op <time datetime="2026-12-11">2026-12-11</time></p>
 </main>
   <footer class="site-footer">
     <div class="container">
@@ -185,6 +213,7 @@
         <a href="/nl/support/">Ondersteuning</a>
         <a href="/nl/mcp/tools/">Overzicht van MCP-tools</a>
         <a href="/nl/changelog/">Versiegeschiedenis</a>
+        <a href="/nl/llms.txt">llms.txt</a>
         <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
       </div>
       <p class="disclaimer">WorthTrail is uitsluitend bedoeld voor persoonlijke vermogensregistratie en -analyse en geeft geen beleggingsadvies. Koersgegevens kunnen vertraagd, onvolledig of onnauwkeurig zijn. Raadpleeg altijd uw eigen rekeningen en officiële afschriften.</p>

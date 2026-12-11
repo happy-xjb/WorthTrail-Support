@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>WorthTrail 常見問題與產品資訊 — 無需連結銀行的淨資產工具</title>
-  <meta name="description" content="關於 WorthTrail 的常見問題：無需連結銀行的隱私架構、多幣別資產、買斷定價、股利、FIRE、資料來源與 本機 MCP 服務。">
+  <title>常見問題 | WorthTrail</title>
+  <meta name="description" content="了解如何彙整資產、記錄投資交易、保護裝置上的資料，以及使用 WorthTrail 的本機 MCP。">
   <link rel="canonical" href="https://worthtrail.app/zh-hant/faq/">
   <link rel="alternate" hreflang="en" href="https://worthtrail.app/faq/">
   <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/faq/">
@@ -21,19 +21,24 @@
   <link rel="alternate" hreflang="fi" href="https://worthtrail.app/fi/faq/">
   <link rel="alternate" hreflang="ru" href="https://worthtrail.app/ru/faq/">
   <link rel="alternate" hreflang="x-default" href="https://worthtrail.app/faq/">
+  <link rel="alternate" type="text/markdown" href="https://worthtrail.app/zh-hant/faq/index.md">
   <script src="/assets/site-language.js" defer></script>
   <link rel="icon" type="image/png" href="/assets/icon-192.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WorthTrail">
-  <meta property="og:title" content="WorthTrail 常見問題與產品資訊 — 無需連結銀行的淨資產工具">
-  <meta property="og:description" content="關於 WorthTrail 的常見問題：無需連結銀行的隱私架構、多幣別資產、買斷定價、股利、FIRE、資料來源與 本機 MCP 服務。">
+  <meta property="og:title" content="常見問題 | WorthTrail">
+  <meta property="og:description" content="了解如何彙整資產、記錄投資交易、保護裝置上的資料，以及使用 WorthTrail 的本機 MCP。">
   <meta property="og:url" content="https://worthtrail.app/zh-hant/faq/">
-  <meta property="og:image" content="https://worthtrail.app/assets/screens/zh-hant-overview.webp">
+  <meta property="og:image" content="https://worthtrail.app/assets/share.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WorthTrail">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="WorthTrail 常見問題與產品資訊 — 無需連結銀行的淨資產工具">
-  <meta name="twitter:description" content="關於 WorthTrail 的常見問題：無需連結銀行的隱私架構、多幣別資產、買斷定價、股利、FIRE、資料來源與 本機 MCP 服務。">
-  <meta name="twitter:image" content="https://worthtrail.app/assets/screens/zh-hant-overview.webp">
+  <meta name="twitter:title" content="常見問題 | WorthTrail">
+  <meta name="twitter:description" content="了解如何彙整資產、記錄投資交易、保護裝置上的資料，以及使用 WorthTrail 的本機 MCP。">
+  <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
   <link rel="stylesheet" href="/assets/style.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -42,6 +47,70 @@
       "@type": "FAQPage",
       "inLanguage": "zh-Hant",
       "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "如何彙整多家券商與銀行的資產？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "用帳戶標籤區分各平台的持倉與現金，在同一基準幣別下查看總資產、負債與淨資產。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "可以記錄股票和基金交易、查看損益嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以。記錄成交數量、價格與費用，即可查看持倉成本、已實現與浮動損益。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "可以請 AI 協助記錄成交嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "支援 MCP 的助理可以整理成交資料，並傳回預覽供你核對後寫入。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "MCP 可以一次記錄多筆交易嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可在同一批次預覽並確認最多 100 筆支援的買賣與現金異動。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "如何補登歷史成交？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "先按對帳單確認期初持倉與現金，再依日期補登買賣、費用與交割。現有持倉可用 CSV 或裝置上的截圖辨識匯入。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "可以用 Claude 或 Codex 做投資記帳嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以。透過 MCP 連線到 WorthTrail，先查詢持倉，再預覽和確認要記入的交易。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AI 可以直接寫入帳本嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "預設唯讀。開啟寫入權限後，仍要先預覽，再確認寫入。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "需要自行部署伺服器嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不需要。Mac 可啟動內建本機服務，iPhone、iPad 可在 App 留在前景時開啟區域網路工作階段。"
+          }
+        },
         {
           "@type": "Question",
           "name": "WorthTrail 需要連結銀行或券商帳號嗎？",
@@ -117,14 +186,16 @@
       ],
       "@id": "https://worthtrail.app/zh-hant/faq/#page",
       "url": "https://worthtrail.app/zh-hant/faq/",
-      "name": "WorthTrail 常見問題與產品資訊 — 無需連結銀行的淨資產工具",
-      "description": "關於 WorthTrail 的常見問題：無需連結銀行的隱私架構、多幣別資產、買斷定價、股利、FIRE、資料來源與 本機 MCP 服務。",
+      "name": "常見問題 | WorthTrail",
+      "description": "了解如何彙整資產、記錄投資交易、保護裝置上的資料，以及使用 WorthTrail 的本機 MCP。",
       "isPartOf": {
         "@id": "https://worthtrail.app/#website"
       },
       "about": {
         "@id": "https://worthtrail.app/#application"
-      }
+      },
+      "datePublished": "2026-11-27",
+      "dateModified": "2026-12-12"
     }
   ]
 }</script>
@@ -203,12 +274,52 @@
     <div class="hero-compact">
       <p class="eyebrow">事實與解答</p>
       <h1>常見問題（FAQ）</h1>
-      <p class="lead">關於隱私架構、支援的資產類別、收費方式與本機 MCP 服務的直接解答。</p>
+      <p class="lead">了解如何彙整資產、記錄投資交易、保護裝置上的資料，以及使用 WorthTrail 的本機 MCP。</p>
     </div>
   </div>
 
   <div class="page-sections container-narrow">
     <section class="section-compact">
+      <div class="faq-item">
+        <h2>如何彙整多家券商與銀行的資產？</h2>
+        <p>用帳戶標籤區分各平台的持倉與現金，在同一基準幣別下查看總資產、負債與淨資產。</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>可以記錄股票和基金交易、查看損益嗎？</h2>
+        <p>可以。記錄成交數量、價格與費用，即可查看持倉成本、已實現與浮動損益。</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>可以請 AI 協助記錄成交嗎？</h2>
+        <p>支援 MCP 的助理可以整理成交資料，並傳回預覽供你核對後寫入。</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>MCP 可以一次記錄多筆交易嗎？</h2>
+        <p>可在同一批次預覽並確認最多 100 筆支援的買賣與現金異動。</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>如何補登歷史成交？</h2>
+        <p>先按對帳單確認期初持倉與現金，再依日期補登買賣、費用與交割。現有持倉可用 CSV 或裝置上的截圖辨識匯入。</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>可以用 Claude 或 Codex 做投資記帳嗎？</h2>
+        <p>可以。透過 MCP 連線到 WorthTrail，先查詢持倉，再預覽和確認要記入的交易。</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>AI 可以直接寫入帳本嗎？</h2>
+        <p>預設唯讀。開啟寫入權限後，仍要先預覽，再確認寫入。</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>需要自行部署伺服器嗎？</h2>
+        <p>不需要。Mac 可啟動內建本機服務，iPhone、iPad 可在 App 留在前景時開啟區域網路工作階段。</p>
+      </div>
+
       <div class="faq-item">
         <h2>WorthTrail 需要連結銀行或券商帳號嗎？</h2>
         <p><strong>不需要。</strong>WorthTrail 專為不願交出銀行或券商憑證的使用者設計。你直接記錄持倉、現金、定存與負債，公開市場報價與匯率會自動刷新。</p>
@@ -255,7 +366,8 @@
       </div>
     </section>
   </div>
-  </main>
+  <p class="page-updated container-narrow">最後更新 <time datetime="2026-12-12">2026-12-12</time></p>
+</main>
 
   <footer class="site-footer">
     <div class="container">
@@ -268,6 +380,7 @@
         <a href="/zh-hant/support/">支援</a>
         <a href="/zh-hant/mcp/tools/">MCP 工具參考</a>
         <a href="/zh-hant/changelog/">版本紀錄</a>
+        <a href="/zh-hant/llms.txt">llms.txt</a>
         <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
       </div>
       <p class="disclaimer">WorthTrail 僅供個人資產記錄與分析使用，不提供任何投資建議。市場資料可能存在延遲、不完整或不準確之情形，請以您的實際帳戶及官方對帳單為準。</p>

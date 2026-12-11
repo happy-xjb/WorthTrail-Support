@@ -1,0 +1,488 @@
+# WorthTrail
+
+> Breng posities, tegoeden, deposito’s en schulden samen op je apparaat. Volg je beleggingsresultaat, dividend en FIRE-doel in meerdere valuta.
+
+[HTML](https://worthtrail.app/nl/) · [llms.txt](https://worthtrail.app/nl/llms.txt)
+
+## Local-first & Privé iCloud
+
+Lokaal opgeslagen met Apple SwiftData en uitsluitend gesynchroniseerd via uw persoonlijke CloudKit-database. Geen ontwikkelaarsserver, geen bankkoppeling, geen advertenties of analyse-SDK's.
+
+## Wereldwijde markten & Spaardeposito's
+
+Volg aandelen (VS, Europa, HK, CN, TW, wereldwijd), ETF's, fondsen, crypto, opties, spaardeposito's, contanten, vastgoed en leningen met zelf te kiezen gegevensbronnen.
+
+## FIRE, Dividenden & Herbalanceren
+
+Bereken uw FIRE-datum en vermogensduur, volg netto dividenden en depositorente, beleggingsplannen, aandelensplitsingen en exporteer Excel- of PDF-rapporten.
+
+## [Veelgestelde vragen](https://worthtrail.app/nl/faq/)
+
+### Hoe voeg ik beleggingen van verschillende brokers samen?
+
+Geef posities en tegoeden een rekeninglabel. Het nettovermogen trekt schulden af en rekent het saldo om naar de basisvaluta.
+
+### Kan ik aan- en verkopen van aandelen en fondsen bijhouden?
+
+Ja. Leg aantal, uitvoeringskoers en kosten vast. Zo volg je de aankoopwaarde en het gerealiseerde en ongerealiseerde resultaat.
+
+### Kan een AI-assistent transacties voorbereiden?
+
+Een geschikte MCP-client kan je gegevens omzetten in een concept dat je kunt controleren.
+
+### Kan ik meerdere transacties tegelijk vastleggen?
+
+Je kunt maximaal 100 ondersteunde aan- en verkopen of kasmutaties in één groep controleren en bevestigen.
+
+### Hoe voer ik oudere transacties in?
+
+Begin met de beginposities en beginsaldi. Voeg transacties vervolgens op datum toe. Huidige posities kun je importeren uit CSV of een lokaal verwerkte schermafbeelding.
+
+### Werkt dit met Claude of Codex?
+
+Verbind een geschikte client via MCP. Vraag eerst je posities op en controleer de voorgestelde transactie.
+
+### Moet ik AI-wijzigingen bevestigen?
+
+Standaard kan de client alleen lezen. Geef je schrijfrechten, dan bevestig je de wijziging na de voorvertoning.
+
+### Moet ik zelf een server beheren?
+
+De Mac-app heeft een ingebouwde lokale dienst. Op iPhone en iPad is er een sessie via het lokale netwerk zolang de app op de voorgrond staat.
+
+### Moet ik een bank- of beleggingsrekening koppelen aan WorthTrail?
+
+Nee. WorthTrail is bewust gebouwd zonder bankkoppeling of Plaid. U registreert posities, contanten, spaardeposito's en schulden zelf, terwijl openbare koersen en wisselkoersen automatisch verversen.
+
+### Waar worden mijn portefeuillegegevens opgeslagen?
+
+Uw gegevens staan lokaal op uw apparaat met Apple SwiftData. Optionele synchronisatie tussen apparaten verloopt uitsluitend via uw persoonlijke Apple iCloud-privédatabase (CloudKit). De ontwikkelaar beheert geen server die uw portefeuille ontvangt en de app bevat geen advertenties of analyse-SDK's.
+
+### Hoe werken de prijzen? Is er een eenmalige aankoop?
+
+Ja. De gratis versie bevat alle functies tot 10 items (bezittingen, contanten en schulden samen). WorthTrail Pro heft alleen die limiet op: US$2,99/maand, US$19,99/jaar of US$49,99 eenmalig levenslang (lokale europrijzen in de App Store).
+
+### Welke soorten bezittingen en markten worden ondersteund?
+
+WorthTrail volgt wereldwijde aandelen (VS, Europa, HK, CN, TW en internationale beurzen), ETF's, fondsen, cryptovaluta, opties, spaardeposito's, contanten, handmatig gewaardeerde bezittingen (vastgoed, goud, obligaties) en schulden (hypotheken, leningen). Alle valuta's worden omgerekend naar uw hoofdvaluta.
+
+### Welke koersbronnen gebruikt WorthTrail?
+
+In Instellingen > Gegevensbronnen schakelt u bronnen vrij in, uit en op volgorde, waaronder Yahoo Finance, Webull, Binance, OKX, Sina Finance, TWSE en ExchangeRate-API. Alleen benodigde symbolen en valuta's worden naar ingeschakelde bronnen gestuurd.
+
+### Ondersteunt WorthTrail dividenden, FIRE en herbalanceren?
+
+Ja. WorthTrail biedt een dividendkalender met ex-data en netto passief inkomen, groei- en concentratieanalyses, een aanpasbaar FIRE-dashboard, periodieke beleggingsplannen, aandelensplitsingen en een rekenhulp voor herbalanceren.
+
+### Hoe werkt de lokale MCP-server op Mac, iPhone en iPad?
+
+WorthTrail bevat op Mac, iPhone en iPad een optionele lokale Streamable HTTP MCP-server met Apple Sleutelhanger Bearer-token voor Claude Code of Codex. Op Mac luistert hij op http://127.0.0.1:47821/mcp; op iPhone en iPad draait hij als voorgrond-LAN-sessie op privé-wifi of persoonlijke hotspot (http://<lokaal-ip>:47821/mcp), zodat AI-agenten op een nabije Windows- of Mac-computer direct kunnen verbinden. Schrijven staat standaard uit en vereist altijd een voorbeeld en bevestigingscode. Zie de lokale MCP-handleiding.
+
+### Kan ik mijn gegevens exporteren of lokaal back-uppen?
+
+Ja. U kunt met een wachtwoord versleutelde lokale back-ups exporteren (en altijd herstellen), evenals Excel-werkmappen (.xlsx) en PDF-rapporten.
+
+### Welke platformen worden ondersteund?
+
+WorthTrail is beschikbaar op iPhone, iPad en Mac via de Apple App Store in meer dan 45 talen. Een Android- of webversie is momenteel niet beschikbaar.
+
+## [WorthTrail vergeleken met populaire vermogenstrackers](https://worthtrail.app/nl/vs/)
+
+## [Waarmee kunnen we helpen?](https://worthtrail.app/nl/support/)
+
+## [Privacybeleid](https://worthtrail.app/nl/privacy/)
+
+## [Vermogen opvragen en beleggingstransacties vastleggen](https://worthtrail.app/nl/mcp/)
+
+## [Aandelen- en fondstransacties vastleggen met een AI-assistent](https://worthtrail.app/nl/guides/ai-investment-tracker/)
+
+Vertel een verbonden assistent wat u heeft gekocht of verkocht. WorthTrail zoekt het effect op uw beleggingsdagboek en retourneert een voorbeeld. Jij beslist of je het opneemt. De resulterende holding bevindt zich naast uw contant geld, deposito's en schulden in nettowaarde.
+
+### Begin met de handelsbevestiging
+
+Voor een aandelenaankoop heeft u de investeringspositie, de handelsdatum en het aantal aandelen nodig. Voeg de vulprijs en commissie toe om de kosten bij te houden. Voor een beleggingsfonds gebruikt u de bevestigde eenheden en handelt u NAV op de bevestiging. Een bedrag dat alleen van uw bank wordt afgeschreven, kan kosten inhouden of een bestelling dekken die nog in afwachting is van toewijzing.
+
+### Van een zin tot een opgenomen transactie
+
+Schakel Agenttoegang in WorthTrail in en verbind uw client. Vraag het om posities te vermelden. Zorg dat het symbool, de valuta en de accounttag overeenkomen. Als dit een nieuwe holding is, bepaal dan eerst de openingspositie.
+Voor een bestaande USD positie kunt u "Registreer mijn aankoop van 10 aandelen in juni 2 voor $125, met een commissie van $1. Laat me eerst het voorbeeld zien." De agent gebruikt record_buy met uw holding-ID, hoeveelheid, prijs, vergoeding en datum. Een gekoppelde geldrekening moet in USD staan.
+Controleer de 10-aandeelverhoging en de vergoeding. Bij gewone aandelen en gekoppelde afwikkeling bedraagt de kasuitstroom $1,251. Goedkeuren in het gesprek. De clienttoepassing herhaalt de oproep met de bevestigingscode. Controleer de invoer met list_transactions.
+
+### Een aankoop van fondseenheden en aflossing
+
+Voor een bestaand CNY fonds wordt 'Abonneer je op 800 bevestigde eenheden op NAV 1.25, met een vergoeding van ¥2' toegewezen aan record_buy. “Wissel 300 eenheden in op NAV 1.30, vergoeding ¥1” wordt toegewezen aan record_sell. Geef de daadwerkelijke uitvoeringsdata op. Bekijk deze afzonderlijk of vraag om één batchvoorbeeld. Voor verkoop zijn voldoende eenheden vereist op de handelsdatum.
+
+**Kan mijn assistent een screenshot lezen?**
+
+Dat is afhankelijk van de clienttoepassing en het bestandsformaat. Vraag het om een concepttabel uit te pakken en onleesbare velden te markeren. WorthTrail MCP ontvangt gestructureerde argumenten. De afzonderlijke screenshot-importeur op het apparaat van de app maakt holdings aan.
+
+**Plaatst het een live bestelling?**
+
+Nee. Door de wijziging wordt uw persoonlijk grootboek bijgewerkt. Citaten kunnen onafhankelijk worden vernieuwd. Een makelaarsaanmelding en een orderrouteringsverbinding vallen buiten deze workflow.
+
+## [Transacties uit een rekeningoverzicht in één keer invoeren](https://worthtrail.app/nl/guides/bulk-investment-transactions/)
+
+Een assistent kan een verklaring die u deelt voorlezen, rijen voorbereiden en de eigen batchtool van WorthTrail aanroepen. Eén goedkeuring heeft betrekking op rijen 1–100. Gebruik de importeerfunctie CSV en screenshots op het apparaat als u een lijst met huidige bezittingen heeft.
+
+### Kies het juiste startpunt
+
+Een holdings CSV of screenshot geeft u posities, hoeveelheden en kosten op een bepaald moment. Gebruik Batchimport om kolommen in kaart te brengen of de lokaal erkende bedrijven te bekijken. Een handelsbevestiging of makelaarsverklaring heeft transacties uitgevoerd met datums en contante bewegingen. Geef dat bestand aan een clienttoepassing die het kan lezen en vraag om een gedateerde tabel. WorthTrail MCP accepteert transactieobjecten. Het heeft geen argument voor het uploaden van instructiebestanden.
+
+### Bouw het grootboek opnieuw op in datumvolgorde
+
+Begin met de openingsposities en het contante geld dat feitelijk vóór de eerste rij wordt aangehouden. Match valuta's en accounttags. Controleer de bestaande geschiedenis op reeds ingevoerde rijen. Een momentopname van het huidige bezit plus dezelfde historische aankopen zouden de eenheden dubbel tellen.
+Laat de klantapplicatie sorteren op handelstijd en toon eenheden, uitvoeringsprijs, kosten, valuta en vereffeningsrekening. Houd niet-herkende lijnen opzij. Laat een afzonderlijke commissierij weg als dezelfde vergoeding al voor een transactie geldt.
+Stuur maximaal 100 rijen naar record_batch_transactions. Het begrijpt buy, sell, cash_change, cash_fee, cash_interest en cash_transfer. Voor dividenden worden afzonderlijke dividend- of afstemmingsinstrumenten gebruikt.
+Vergelijk het voorbeeld met het afschrift, keur de hele batch goed en controleer de holdings en het afsluiten van contant geld. Voor meer dan 100 rijen zijn meerdere goedkeuringen nodig. Gebruik kleinere opeenvolgende batches als een rij afhankelijk is van een eerdere wijziging die nog moet worden vastgelegd.
+
+### Uitgewerkt voorbeeld
+
+Een afschrift vermeldt een aankoop van vijf ETF eenheden tegen $80, een afzonderlijk bewaarloon van $2 en $4 aan contante rente. Op een bestaande holding- en matching-geldrekening worden deze een aankoop die wordt verrekend voor $400, een contante vergoeding en contante rente. Het verwachte wisselgeld is −$398. De clienttoepassing verzendt de rijen in de volgorde die u hebt gecontroleerd.
+
+### Fouten en veilige nieuwe pogingen
+
+Een afgewezen voorbeeld identificeert rijindexen en retourneert geen code. Corrigeer de rijen en bekijk opnieuw een voorbeeld. Bij een commitfout herstelt de batchhandler de eerdere portfoliostatus. Een geaccepteerde batch heeft één wijzigings-ID waarmee u deze ongedaan kunt maken. Een time-out kan een succesvolle commit verbergen. Controleer agentwijzigingen en transactiegeschiedenis voordat u deze opnieuw verzendt. Deze tool heeft geen algemene garantie op dubbele sleutels of crashduurzaamheid voor afzonderlijke batches.
+
+**Kan ik transacties van enkele jaren geleden invoeren?**
+
+Ja, binnen de datumregels van het grootboek. Een transactie kan niet voorafgaan aan de openingsdatum van de investeringspositie. Reconstrueer de openingspositie, controleer de datums en stem elke afschriftperiode af voordat u verdergaat.
+
+**Geldt één bevestiging voor het gehele dossier?**
+
+Het betreft precies één ingediende batch met dezelfde argumenten. Voor een bestand kunnen meerdere batches of andere tools nodig zijn, elk met een eigen voorbeeld.
+
+## [Posities, geldsaldi en schulden over meerdere rekeningen bekijken](https://worthtrail.app/nl/guides/multi-account-portfolio/)
+
+U kunt verschillende makelaars, een fondsplatform, deposito's en een hypotheek samen volgen zonder een van deze accounts te koppelen. Accounttags behouden waar elke positie thuishoort. Marktkoersen en FX koersen waarderen de beleggingsposities die u vastlegt.
+
+### Stel een accountweergave in
+
+Maak een taggroep voor accounts en een tag voor elk makelaars-, bank- of fondsplatform. Registreer elk bezits- en vereffeningssaldo één keer. Passiva apart toevoegen.
+Tag posities en contant geld met de bijbehorende rekening. Als dezelfde ETF wordt aangehouden bij twee makelaars met verschillende kosten, behoud dan twee getagde posities. Controleer in MCP bestaande overeenkomsten voordat u ervoor kiest een duplicaatsymbool toe te staan.
+Kies uw rapportagevaluta. Bekijk activa en passiva in het overzicht en vergelijk vervolgens rekeninggroepen. Overboekingen tussen uw bijgehouden geldrekeningen kunnen worden geregistreerd als één gekoppelde overboeking.
+
+### Voorbeeld met twee makelaars
+
+Plaats een USD ETF en zijn USD saldo onder makelaar A. Tag een CNY fonds en zijn contanten onder makelaar B. De portefeuillewaarden zijn beide in uw basisvaluta. Voeg uw storting en uitstaande lening toe om het nettovermogen van uw huishouden te zien. Gebruik list_tags en get_allocation met de accounttaggroep om de activa, passiva en nettowaarde van elke groep te lezen.
+
+**Zullen de nieuwe transacties van mijn makelaar automatisch verschijnen?**
+
+U registreert of importeert de transacties. Automatische prijsupdates veranderen waarderingen. Optionele privé-iCloud-synchronisatie draagt uw WorthTrail-gegevens over op al uw apparaten.
+
+**Is er een aparte tool voor het koppelen van makelaarsrekeningen?**
+
+Gebruik accounttags en de ID's van tegoeden en geldrekeningen. MCP kan deze en hun toewijzing vermelden. Er wordt niet ingelogd bij makelaars.
+
+## [Veranderingen in posities en rendement verklaren](https://worthtrail.app/nl/guides/investment-performance/)
+
+WorthTrail laat zien wat u vandaag bezit en hoe het in de loop van de tijd heeft gepresteerd. Openingskosten en geprijsde transacties ondersteunen rapportage op basis van kosten. Dagelijkse gegevens en kasstromen ondersteunen de winstkalender en prestatiecurve.
+
+### Lees een verkoop tegen het resterende belang
+
+Begin met 10 aandelen tegen een geregistreerde kostprijs van $100 elk. Verkoop er vier voor $110 elk met een verkoopvergoeding van $2. Zonder andere aanpassingen bedraagt de gerealiseerde winst $38. Er blijven zes aandelen over. Bij een koers van $110 bedraagt hun ongerealiseerde winst $60. Latere koerswijzigingen zijn van invloed op de open zes aandelen.
+
+### Zoek de cijfers
+
+Voer de openingseenheden en kosten in en registreer vervolgens de aankopen en verkopen met de werkelijke prijzen en vergoedingen. Een verkoop op basis van alleen kwantiteit kan geen gerealiseerde winst opleveren.
+Open Prestaties om de kostenspecificatie, kalender- of periodecurve te bekijken. Controleer of het datumbereik en het bereik overeenkomen met de vraag.
+Vraag via MCP naar get_cost_basis voor begroot holdings en gesloten resultaten, of get_daily_earnings voor kalender P&L. Gebruik get_performance met range: 1M voor een maandoverzicht.
+
+### Afzonderlijk beleggingsrendement van toegevoegd geld
+
+Een storting verhoogt het rekeningsaldo. Bij de winstberekening wordt rekening gehouden met kapitaalstromen. Een verandering in het vermogen kan ook verplichtingen en wisselkoersschommelingen omvatten. Controleer de basisvaluta, prijsgeschiedenis en rapportageperiode bij het afstemmen van cijfers.
+
+**Waarom ontbreekt er een winst?**
+
+Bezittingen zonder geregistreerde kosten kunnen nog steeds een marktwaarde hebben. Het kostenrapport identificeert posities met kosten. Een periodewijziging kan niet beschikbaar zijn als er onvoldoende historie is.
+
+## [De portefeuille opvragen en een transactie boeken met Claude Code](https://worthtrail.app/nl/guides/claude-mcp-net-worth-tracker/)
+
+Gebruik Claude Code op de computer die WorthTrail kan bereiken. Begin met een vraag als 'Wat zijn mijn totale bezittingen en schulden?' Schakel opnemen in wanneer u Claude grootboekposten wilt opstellen en vereffenen.
+
+### Maak verbinding vanaf de terminal
+
+Op Mac open je Agenttoegang. Op iPhone of iPad start u de sessie, staat u toegang tot het lokale netwerk toe en blijft u op het scherm Agenttoegang op vertrouwde Wi-Fi of persoonlijke hotspot.
+Gebruik op de computer de URL en het token weergegeven door WorthTrail. Voor de standaard Mac-poort registreert de onderstaande opdracht een gebruikersgerichte server. Vervang de weergegeven URL van de telefoon voor een LAN-sessie.
+Open in Claude Code /mcp om de verbinding te inspecteren. Vraag om get_net_worth en list_positions voordat u schrijven inschakelt.
+claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/mcp --header "Authorization: Bearer YOUR_TOKEN"
+
+### Van de eerste lezing tot een bevestigde inzending
+
+Probeer 'Welke van mijn fondsen heeft geregistreerde kosten?' Schakel vervolgens Agents wijzigingen laten vastleggen in en vraag 'Bekijk een voorbeeld van een aankoop van 12 extra eenheden in deze holding tegen 8.50 in zijn eigen valuta.' Controleer de investeringspositie, uitvoeringsdatum, prijs en geldrekening. Na goedkeuring verzendt Claude dezelfde argumenten met de code. Vraag naar de transactielijst van de investeringspositie om het resultaat te controleren.
+
+### Claude Desktop- en externe connectoren
+
+Het terminalcommando configureert Claude Code. De aangepaste externe connectoren van Anthropic maken verbinding vanuit de cloud, ook wanneer ze worden toegevoegd in Desktop-chat. Voor een apparaat-lokaal HTTP eindpunt is een clientruntime met een lokale route vereist. Controleer welk Claude oppervlak de serververbinding uitvoert voordat u een installatierecept gebruikt. Claude Code MCP documentatie · Vereisten voor antropische connectoren.
+
+**Mijn telefoon toont een adres, maar Claude kan geen verbinding maken. Wat moet ik controleren?**
+
+Gebruik het weergegeven LAN-adres en de weergegeven poort, houd het scherm open en gebruik de huidige token. Op een computer verwijst 127.0.0.1 naar de computer zelf.
+
+## [Aandelen- en fondstransacties boeken met Codex](https://worthtrail.app/nl/guides/codex-investment-tracking/)
+
+Een lokale Codex-client kan WorthTrail over Streamable HTTP lezen en transactie-invoer voorbereiden. Gebruik een computer met toegang tot het Mac-loopback-eindpunt of tot de actieve privénetwerksessie van iPhone of iPad.
+
+### Configureer Codex op uw computer
+
+Open Agenttoegang in WorthTrail. Kopieer het eindpunt en plaats het token ervan in de omgevingsvariabele WORTHTRAIL_MCP_TOKEN die beschikbaar is voor uw Codex proces.
+Voeg het volgende toe aan uw Codex gebruikersconfiguratie (~/.codex/config.toml). Voor een iPhone of iPad gebruikt u het weergegeven adres in plaats van localhost. Bewaar de inloggegevens op uw computer.
+Open een lokale Codex sessie en vink codex mcp list aan. Vraag het om posities en hun valuta op te sommen voordat u iets opneemt.
+[mcp_servers.worthtrail]
+url = "http://127.0.0.1:47821/mcp"
+bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"
+
+### Bekijk een voorbeeld van een terugbetaling van een fonds
+
+Vraag 'Verbind deze verklaring met mijn fonds onder Broker B. Bekijk een voorbeeld van de terugbetaling van 50 eenheden tegen 1.20, vergoeding 0.50, in de valuta van het fonds.' Codex levert de overeenkomende ID aan record_sell. Controleer de uitvoeringsdatum en resterende eenheden. Zorg ervoor dat opnemen is ingeschakeld, keur het voorbeeld goed en vraag Codex om de opgeslagen rij te verifiëren.
+Voor een lokaal overzichtsbestand verleent u de clienttoepassing alleen toegang tot het relevante bestand. Vraag om een concept van dubbelzinnige rijen voordat u schrijfoproepen verzendt. Codex MCP configuratie.
+
+**Geeft het verbinden van Codex handelsautoriteit?**
+
+Het kan uw WorthTrail grootboek opvragen en, als opnemen is ingeschakeld, bijwerken. De service heeft geen inloggegevens voor makelaardij.
+
+**Waarom is een bevestigd gesprek verlopen?**
+
+Controleer de huidige sessie en het token. Vraag een nieuwe preview aan, bekijk de rijen opnieuw en verzend de nieuwe code met ongewijzigde argumenten.
+
+## [Beleggingen bijhouden zonder bankkoppeling](https://worthtrail.app/nl/guides/no-bank-login-net-worth-tracker/)
+
+U kunt WorthTrail gebruiken zonder bank- of makelaarsgegevens. Uw portfolio wordt lokaal opgeslagen bij SwiftData. U kiest of u wilt synchroniseren via uw privé iCloud database of een AI-client toegang wilt verlenen.
+
+### Bouw een lokale balans op
+
+Voeg een kassaldo, een aandeel of fonds en een verplichting toe. Gebruik een investeringspositie CSV of de screenshot-importeur op het apparaat voor een grotere startportfolio.
+Stel de rapportagevaluta in en bekijk het overzicht. Ondersteunde symbolen en valuta's kunnen worden vernieuwd via aanbieders van marktgegevens. Voor onroerend goed of andere handmatig getaxeerde bezittingen voert u zelf een taxatie in.
+Gebruik een met een wachtwoord gecodeerde lokale back-up voor een draagbare kopie. Schakel privésynchronisatie iCloud in als u wilt dat uw eigen Apple-apparaten het grootboek delen.
+
+### Kies wat uw AI-client ontvangt
+
+Agenttoegang is optioneel. Een lokale verbinding levert de gevraagde toolresultaten aan de clienttoepassing die u autoriseert. Een gehost model kan deze resultaten of elk bestand dat u aan de clienttoepassing geeft, onder zijn eigen voorwaarden ontvangen. Voor het extraheren van verklaringen verwijdert u irrelevante persoonlijke gegevens voordat u ze deelt. Gebruik leestoegang voor een saldocontrole en schakel het opnemen alleen in voor wijzigingen die u wilt bekijken.
+
+**Kan ik prijzen volgen zonder banklogin?**
+
+Ja. Openbare koers- en FX-updates waarderen de beleggingsposities die u aanbiedt. Een prijsfeed importeert geen saldi, transacties of geldbewegingen van een bank.
+
+**Welke apparaten en limieten zijn van toepassing?**
+
+Gebruik iOS of iPadOS 17 of hoger, of macOS 14 of hoger. Alle functies zijn beschikbaar voor maximaal tien gecombineerde activa, geldrekeningen en passiva. Pro heft de artikellimiet op.
+
+## [Overzicht van MCP-tools](https://worthtrail.app/nl/mcp/tools/)
+
+Dit overzicht is gebaseerd op de catalogus tools/list van WorthTrail 1.4.69. Kies een tool voor de gewenste taak en gebruik de ID’s uit je eigen portefeuille voor de aanroep.
+
+### Verbinding, machtigingen en reacties
+
+Schakel Agenttoegang in, ontgrendel WorthTrail en wacht tot het grootboek is geladen. Stuur geverifieerde verzoeken naar het Mac-loopback-eindpunt of het actieve iPhone of iPad LAN-eindpunt. Voor elke POST naar /mcp is het huidige Bearer-token vereist. Voor schrijfbewerkingen is ook Agents wijzigingen laten vastleggen vereist. Discovery geeft een overzicht van alle gereedschapsdefinities, zelfs als de registratie is uitgeschakeld. De gratis vergoeding dekt tien gecombineerde activa, kasrekeningen en passiva. Transacties op bestaande posities verbruiken geen item.
+Voorbeelden tonen de params van een JSON-RPC tools/call. Vervang illustratieve UUID's, datums en bedragen door opgezochte ID's en feitelijke afschriftdetails. Succesvolle lezing retourneert JSON in result.structuredContent en een tekstweergave in content. Elke gereedschapsinvoer beschrijft het resultaat ervan. Voor paginalezingen geeft u next_offset door als de volgende offset tot null.
+Een schrijfvoorbeeld retourneert status: needs_confirmation, preview, confirmation en expires_in_seconds. De clientapplicatie toont de preview, verkrijgt uw goedkeuring en verzendt dezelfde tool en argumenten plus de eenmalige code. Codes zijn standaard tien minuten, waarbij 2, 5, 10, 30 en 60 minuten beschikbaar zijn. De server controleert het token, de instellingen, argumenten en code. Menselijke goedkeuring vindt plaats in de clientapplicatie. Een succesvolle wijziging retourneert normaal gesproken status: recorded, het bijbehorende voorbeeld, change_id en can_undo. Ongedaan maken zelf creëert geen nieuwe wijzigings-ID.
+Een ongeldig token retourneert HTTP 401. Een afgewezen herkomst of host retourneert 403. Fouten in het argument van het hulpmiddel en het vergrendelen retourneren result.isError en een bericht. Een onbekende gereedschapsnaam is JSON-RPC −32602. Controleer ook de gestructureerde status op batchvalidatiefouten. Herstel de invoer en bekijk opnieuw een voorbeeld na een verlopen of gebruikte code.
+De HTTP verzoektekst is beperkt tot 1 MiB. Grotere verzoeken retourneren 413. De transactierijlimiet wordt afzonderlijk gecontroleerd.
+
+### Datum-, valuta- en argumentconventies
+
+Gebruik JSON cijfers voor bedragen, prijzen, hoeveelheden en vergoedingen. Gebruik ondersteunde ISO-valutacodes. Standaard wordt bij de rapportage gebruik gemaakt van de basisvaluta. Transacties maken gebruik van de valuta van de beleggingspositie en voor optionele contante afwikkeling is een overeenkomende rekeningvaluta vereist. Gebruik ISO 8601 met een offset voor een handelstijdstempel. Zonder offset geldt de lokale apparaattijd. Een kale YYYY-MM-DD op een transactie betekent lokale middag. Datumbereikfilters accepteren YYYY-MM-DD. Afstemming van afschriften accepteert ook een tijdzone IANA. Percentages zijn breuken, dus 0.05 betekent 5%.
+Tabellen bevatten verplichte en optionele velden, geneste typen en geadverteerde beperkingen. Weggelaten waarden volgen de aangegeven standaardwaarden of de voorwaardelijke regels van de handler. Nieuwe plannen hebben een frequentie nodig, CUSTOM bereiken hebben twee datums nodig en een deposito heeft precies één termijn- of looptijdspecificatie nodig. Controleer het doel van het hulpmiddel voor het relevante item of recordtype. Op uw apparaat retourneert initialize serverInfo.version. Download de invoerschema's en annotaties.
+Twee handlers specialiseren de beschrijving van het gedeelde valutaveld in het onbewerkte schema. Op search_assets worden de resultaten gefilterd, zonder valutabeperking als deze wordt weggelaten. Een overzichtsdividend gebruikt standaard de valuta van de investeringspositie, ook binnen een afstemmingsbatch. De tabellen documenteren deze handlerregels. De downloadbare schema's behouden de geadverteerde definities.
+
+### Transactiebatches, mislukkingen en nieuwe pogingen
+
+record_batch_transactions accepteert 1–100 objecten. Elk heeft een type en de bijbehorende argumenten met één tool. Ondersteunde typen zijn buy, sell, cash_change, cash_interest, cash_fee en cash_transfer. De beller geeft de bestelling door. Elke ongeldige rij retourneert validation_failed, op nul gebaseerde rijindexen en fouten zonder code. Bij bevestiging worden de rijen in volgorde vastgelegd. Een gegenereerde commit-fout herstelt de eerdere portfoliostatus. Een succesvolle batch wordt geregistreerd en kan als eenheid ongedaan worden gemaakt. Cross-batch atomiciteit en herstel na procesbeëindiging vallen buiten deze garantie.
+Gewone transacties en transactiebatches hebben geen algemene externe handels-ID, duplicaatfilter of idempotentiesleutel. De bevestigingscode voorkomt herhaling van die code. Een nieuwe preview kan dezelfde transacties twee keer opnemen. Controleer het logboek en het grootboek na een verloren antwoord. Verklaringsdividenden en afstemming hebben specifieke semantiek voor nieuwe pogingen voor reference en batch_id. Een overeenkomende nieuwe poging kan already_recorded retourneren met operation_id. Tegenstrijdige argumenten worden verworpen. Elke afstemmingsrijarray accepteert maximaal 1,000 vermeldingen. add_market_assets opent voor 50 genoteerde holdings met zijn eigen dubbele symboolcontroles.
+
+### Eén aankoop, van preview tot bevestiging
+
+Vervang de voorbeeld-UUID door een feitelijke holding die vóór de handelsdatum is geopend. Verstuur eerst het previewverzoek.
+{
+"jsonrpc": "2.0",
+"id": 1,
+"method": "tools/call",
+"params": {
+"name": "record_buy",
+"arguments": {
+"asset_id": "00000000-0000-4000-8000-000000000001",
+"quantity": 10,
+"price": 125,
+"fee": 1,
+"date": "2026-06-02T10:30:00-04:00"
+}
+}
+}
+Controleer eenheden, prijs, kosten, tijd en de verandering van de investeringspositie in structuredContent.preview. Na goedkeuring vervangt u CODE_FROM_PREVIEW door de nog niet verlopen bevestiging van dat antwoord. Houd de investeringspositie-ID en alle handelsargumenten identiek.
+{
+"jsonrpc": "2.0",
+"id": 2,
+"method": "tools/call",
+"params": {
+"name": "record_buy",
+"arguments": {
+"asset_id": "00000000-0000-4000-8000-000000000001",
+"quantity": 10,
+"price": 125,
+"fee": 1,
+"date": "2026-06-02T10:30:00-04:00",
+"confirmation": "CODE_FROM_PREVIEW"
+}
+}
+}
+Controleer bij succes de status en change_id en roep vervolgens list_transactions aan met dezelfde asset_id. Voor batchinvoer zijn dezelfde twee stappen van toepassing op de gehele itemreeks, inclusief de volgorde ervan.
+
+### Ondersteunde valutacodes
+
+AED · AFN · ALL · AMD · AOA · ARS · AUD · AZN · BAM · BBD · BDT · BHD · BMD · BND · BOB · BRL · BSD · BTN · BWP · BYN · BZD · CAD · CDF · CHF · CLP · CNY · COP · CRC · CVE · CZK · DKK · DOP · DZD · EGP · EUR · FJD · GBP · GEL · GHS · GMD · GTQ · GYD · HKD · HNL · HUF · IDR · ILS · INR · IQD · ISK · JMD · JOD · JPY · KES · KGS · KHR · KRW · KWD · KYD · KZT · LAK · LBP · LKR · LRD · LYD · MAD · MDL · MGA · MKD · MMK · MNT · MOP · MRU · MUR · MVR · MWK · MXN · MYR · MZN · NAD · NGN · NIO · NOK · NPR · NZD · OMR · PAB · PEN · PGK · PHP · PKR · PLN · PYG · QAR · RON · RSD · RUB · RWF · SAR · SBD · SCR · SEK · SGD · SLE · SRD · STN · SZL · THB · TJS · TMT · TND · TOP · TRY · TTD · TWD · TZS · UAH · UGX · USD · UYU · UZS · VES · VND · VUV · XAF · XCD · XOF · YER · ZAR · ZMW · ZWG
+
+## [Versiegeschiedenis van de portefeuille en MCP](https://worthtrail.app/nl/changelog/)
+
+Deze mijlpalen identificeren het platform dat elke mogelijkheid heeft geleverd. Recente vermeldingen gebruiken UTC-datums uit de versiegeschiedenis van Apple. De eerste Mac-release gebruikt de datum die op de Duitse winkelpui wordt weergegeven. Apple-versiegeschiedenis.
+
+### 1.4.69 · december 10, 2026 · iPhone en iPad
+
+Performance heeft een eenvoudiger bereikkiezer en modulebestelling. Het voorbeeld CSV gebruikt de regionale valuta en importvoorbeelden gebruiken lokale getalnotaties.
+
+### 1.4.68 · december 9, 2026 · iPhone en iPad
+
+Ontdek de samenstelling in de loop van de tijd op valuta en filter activa, prestaties en geschiedenis op valuta. Lees de prestatiegids.
+
+### 1.4.65 · december 4, 2026 · iPhone, iPad en Mac
+
+Voorgrond lokaal netwerk Agenttoegang arriveerde op iPhone en iPad. Batchimport heeft een toegangspunt voor een AI-agent verkregen. Mac behoudt zijn loopback-verbinding. Vergelijk apparaatinstellingen en rechten.
+
+### 1.4.64 · december 3, 2026 · Mac
+
+De vrijgegeven toolset bevat native gemengde transactiebatches met één voorbeeld en bevestiging. Handels- en FX-kosten en levenscyclusrecords van opties worden ondersteund. Zie het batchtransactieschema.
+
+### 1.4.57 · november 18, 2026 · iPhone en iPad
+
+Schermherkenning op het apparaat en in kolommen in kaart gebrachte CSV import van toegevoegde openingsbezit in bulk. Kies de workflow voor uw bestand.
+
+### 1.4.46 · november 3, 2026 · Mac
+
+Er is een cumulatieve winstcurve toegevoegd. Lokale agenten kregen toegang tot de dagelijkse geschiedenis, holdings en transactiegegevens.
+
+### 1.4.31 · Oktober 10, 2026 · Eerste Mac MCP-release
+
+De eerste Mac-release bracht lokale portfolioquery's en geautoriseerde grootboekschrijven samen. Voor opnemen was een aparte schakelaar, preview en bevestigingscode nodig. Op het hedendaagse iPhone-scherm werd de Mac-installatie uitgelegd. De mobiele server volgde in 1.4.65. Lees over toegang en bevestiging.
+In de releaseopmerkingen van 6, 2026 iPhone van oktober werd de Mac-functie geïntroduceerd bij iPhone-gebruikers. Die datum identificeert de iPhone-release.
+Versiegeschiedenis van de Duitse Mac App Store
+
+### Wat loopt waar?
+
+De clientapplicatie interpreteert uw woorden en haalt, als deze het formaat ondersteunt, rijen uit schermafbeeldingen of bestanden. MCP ontvangt gestructureerde nummers, datums en holding-ID's. Mac accepteert loopback-verbindingen. Een computer in de buurt kan iPhone of iPad (1.4.65+) bereiken op vertrouwde Wi-Fi of persoonlijke hotspot terwijl het scherm Agenttoegang geopend is. Claude Code en lokaal Codex ondersteunen HTTP met een Bearer token. In de cloud gehoste Claude externe connectoren kunnen dit privé-eindpunt niet rechtstreeks bereiken.
+Het grootboek wordt op uw apparaat opgeslagen met optionele privé-iCloud-synchronisatie. Uw klant kan resultaten doorgeven aan zijn modelaanbieder. Het gratis abonnement omvat MCP voor maximaal tien activa, geldrekeningen en passiva samen. Vereist iOS/iPadOS 17+ of macOS 14+. Blader door de gereedschapsreferentie.
+
+### Van handelsbevestiging tot transactierecord
+
+Aankoop van aandelen: “Op 2 juni kocht ik 10 extra aandelen voor $125 met een commissie van $1.” Gebruik list_positions om de investeringspositie en een vereffeningsrekening in dezelfde valuta te matchen, en vervolgens record_buy.
+Fondshandel: "Abonneer u op 800 eenheden tegen NAV 1.25" en "Wissel 300 eenheden in tegen NAV 1.30." Geef de bevestigde eenheden, data, kosten en valuta op. Voor een bestaande holding wijzen deze op record_buy en record_sell.
+Verschillende transacties of een oude verklaring: vraag een bekwame klant om een gedateerde tabel met vullingen en geldbewegingen te extraheren. Vergelijk met bestaande vermeldingen, sorteer op handelstijd en stuur ondersteunde rijen naar record_batch_transactions.
+Lees het voorproefje. Na uw goedkeuring herhaalt de clientapplicatie dezelfde oproep met de eenmalige code. Controleer het grootboek met list_history, kosten en winsten met get_cost_basis, en totale activa en vermogenssaldo met get_net_worth.
+
+## Overzicht van MCP-tools
+
+
+### [Portefeuille, rendement en snapshots](https://worthtrail.app/nl/mcp/tools/portfolio/)
+
+- [create_snapshot](https://worthtrail.app/nl/mcp/tools/portfolio/#create_snapshot) · Schrijven · registratie toestaan en voorbeeld bevestigen
+- [delete_snapshots](https://worthtrail.app/nl/mcp/tools/portfolio/#delete_snapshots) · Schrijven · registratie toestaan en voorbeeld bevestigen
+- [get_allocation](https://worthtrail.app/nl/mcp/tools/portfolio/#get_allocation) · Lezen · agenttoegang inschakelen en de app ontgrendelen
+- [get_asset_history](https://worthtrail.app/nl/mcp/tools/portfolio/#get_asset_history) · Lezen · agenttoegang inschakelen en de app ontgrendelen
+- [get_cost_basis](https://worthtrail.app/nl/mcp/tools/portfolio/#get_cost_basis) · Lezen · agenttoegang inschakelen en de app ontgrendelen
+- [get_daily_earnings](https://worthtrail.app/nl/mcp/tools/portfolio/#get_daily_earnings) · Lezen · agenttoegang inschakelen en de app ontgrendelen
+- [get_data_status](https://worthtrail.app/nl/mcp/tools/portfolio/#get_data_status) · Lezen · agenttoegang inschakelen en de app ontgrendelen
+- [get_drawdown](https://worthtrail.app/nl/mcp/tools/portfolio/#get_drawdown) · Lezen · agenttoegang inschakelen en de app ontgrendelen
+- [get_exchange_rates](https://worthtrail.app/nl/mcp/tools/portfolio/#get_exchange_rates) · Lezen · agenttoegang inschakelen en de app ontgrendelen
+- [get_fire](https://worthtrail.app/nl/mcp/tools/portfolio/#get_fire) · Lezen · agenttoegang inschakelen en de app ontgrendelen
+- [get_net_worth](https://worthtrail.app/nl/mcp/tools/portfolio/#get_net_worth) · Lezen · agenttoegang inschakelen en de app ontgrendelen
+- [get_performance](https://worthtrail.app/nl/mcp/tools/portfolio/#get_performance) · Lezen · agenttoegang inschakelen en de app ontgrendelen
+- [get_snapshot_detail](https://worthtrail.app/nl/mcp/tools/portfolio/#get_snapshot_detail) · Lezen · agenttoegang inschakelen en de app ontgrendelen
+- [get_snapshots](https://worthtrail.app/nl/mcp/tools/portfolio/#get_snapshots) · Lezen · agenttoegang inschakelen en de app ontgrendelen
+- [list_liabilities](https://worthtrail.app/nl/mcp/tools/portfolio/#list_liabilities) · Lezen · agenttoegang inschakelen en de app ontgrendelen
+- [list_positions](https://worthtrail.app/nl/mcp/tools/portfolio/#list_positions) · Lezen · agenttoegang inschakelen en de app ontgrendelen
+- [list_snapshot_records](https://worthtrail.app/nl/mcp/tools/portfolio/#list_snapshot_records) · Lezen · agenttoegang inschakelen en de app ontgrendelen
+- [set_base_currency](https://worthtrail.app/nl/mcp/tools/portfolio/#set_base_currency) · Schrijven · registratie toestaan en voorbeeld bevestigen
+- [update_fire_settings](https://worthtrail.app/nl/mcp/tools/portfolio/#update_fire_settings) · Schrijven · registratie toestaan en voorbeeld bevestigen
+
+### [Beleggingstransacties en geldmutaties](https://worthtrail.app/nl/mcp/tools/transactions/)
+
+- [correct_holding](https://worthtrail.app/nl/mcp/tools/transactions/#correct_holding) · Schrijven · registratie toestaan en voorbeeld bevestigen
+- [delete_transaction](https://worthtrail.app/nl/mcp/tools/transactions/#delete_transaction) · Schrijven · registratie toestaan en voorbeeld bevestigen
+- [list_history](https://worthtrail.app/nl/mcp/tools/transactions/#list_history) · Lezen · agenttoegang inschakelen en de app ontgrendelen
+- [list_transactions](https://worthtrail.app/nl/mcp/tools/transactions/#list_transactions) · Lezen · agenttoegang inschakelen en de app ontgrendelen
+- [record_batch_transactions](https://worthtrail.app/nl/mcp/tools/transactions/#record_batch_transactions) · Schrijven · registratie toestaan en voorbeeld bevestigen
+- [record_buy](https://worthtrail.app/nl/mcp/tools/transactions/#record_buy) · Schrijven · registratie toestaan en voorbeeld bevestigen
+- [record_cash_change](https://worthtrail.app/nl/mcp/tools/transactions/#record_cash_change) · Schrijven · registratie toestaan en voorbeeld bevestigen
+- [record_cash_fee](https://worthtrail.app/nl/mcp/tools/transactions/#record_cash_fee) · Schrijven · registratie toestaan en voorbeeld bevestigen
+- [record_cash_interest](https://worthtrail.app/nl/mcp/tools/transactions/#record_cash_interest) · Schrijven · registratie toestaan en voorbeeld bevestigen
+- [record_cash_transfer](https://worthtrail.app/nl/mcp/tools/transactions/#record_cash_transfer) · Schrijven · registratie toestaan en voorbeeld bevestigen
+- [record_corporate_action](https://worthtrail.app/nl/mcp/tools/transactions/#record_corporate_action) · Schrijven · registratie toestaan en voorbeeld bevestigen
+- [record_sell](https://worthtrail.app/nl/mcp/tools/transactions/#record_sell) · Schrijven · registratie toestaan en voorbeeld bevestigen
+- [record_unit_yield](https://worthtrail.app/nl/mcp/tools/transactions/#record_unit_yield) · Schrijven · registratie toestaan en voorbeeld bevestigen
+- [update_cash_transaction](https://worthtrail.app/nl/mcp/tools/transactions/#update_cash_transaction) · Schrijven · registratie toestaan en voorbeeld bevestigen
+- [update_transaction](https://worthtrail.app/nl/mcp/tools/transactions/#update_transaction) · Schrijven · registratie toestaan en voorbeeld bevestigen
+
+### [Posities, rekeningen en tags](https://worthtrail.app/nl/mcp/tools/assets/)
+
+- [add_cash_account](https://worthtrail.app/nl/mcp/tools/assets/#add_cash_account) · Schrijven · registratie toestaan en voorbeeld bevestigen
+- [add_manual_asset](https://worthtrail.app/nl/mcp/tools/assets/#add_manual_asset) · Schrijven · registratie toestaan en voorbeeld bevestigen
+- [add_market_asset](https://worthtrail.app/nl/mcp/tools/assets/#add_market_asset) · Schrijven · registratie toestaan en voorbeeld bevestigen
+- [add_market_assets](https://worthtrail.app/nl/mcp/tools/assets/#add_market_assets) · Schrijven · registratie toestaan en voorbeeld bevestigen
+- [close_position](https://worthtrail.app/nl/mcp/tools/assets/#close_position) · Schrijven · registratie toestaan en voorbeeld bevestigen
+- [delete_asset](https://worthtrail.app/nl/mcp/tools/assets/#delete_asset) · Schrijven · registratie toestaan en voorbeeld bevestigen
+- [delete_asset_price](https://worthtrail.app/nl/mcp/tools/assets/#delete_asset_price) · Schrijven · registratie toestaan en voorbeeld bevestigen
+- [delete_tag_group](https://worthtrail.app/nl/mcp/tools/assets/#delete_tag_group) · Schrijven · registratie toestaan en voorbeeld bevestigen
+- [list_asset_prices](https://worthtrail.app/nl/mcp/tools/assets/#list_asset_prices) · Lezen · agenttoegang inschakelen en de app ontgrendelen
+- [list_closed_positions](https://worthtrail.app/nl/mcp/tools/assets/#list_closed_positions) · Lezen · agenttoegang inschakelen en de app ontgrendelen
+- [list_deleted_records](https://worthtrail.app/nl/mcp/tools/assets/#list_deleted_records) · Lezen · agenttoegang inschakelen en de app ontgrendelen
+- [list_tags](https://worthtrail.app/nl/mcp/tools/assets/#list_tags) · Lezen · agenttoegang inschakelen en de app ontgrendelen
+- [record_asset_price](https://worthtrail.app/nl/mcp/tools/assets/#record_asset_price) · Schrijven · registratie toestaan en voorbeeld bevestigen
+- [save_tag_group](https://worthtrail.app/nl/mcp/tools/assets/#save_tag_group) · Schrijven · registratie toestaan en voorbeeld bevestigen
+- [search_assets](https://worthtrail.app/nl/mcp/tools/assets/#search_assets) · Lezen · agenttoegang inschakelen en de app ontgrendelen
+- [update_asset](https://worthtrail.app/nl/mcp/tools/assets/#update_asset) · Schrijven · registratie toestaan en voorbeeld bevestigen
+- [update_closing_record](https://worthtrail.app/nl/mcp/tools/assets/#update_closing_record) · Schrijven · registratie toestaan en voorbeeld bevestigen
+
+### [Dividend en controle van rekeningoverzichten](https://worthtrail.app/nl/mcp/tools/income/)
+
+- [get_dividend_forecast](https://worthtrail.app/nl/mcp/tools/income/#get_dividend_forecast) · Lezen · agenttoegang inschakelen en de app ontgrendelen
+- [get_dividend_settings](https://worthtrail.app/nl/mcp/tools/income/#get_dividend_settings) · Lezen · agenttoegang inschakelen en de app ontgrendelen
+- [get_reconciliation](https://worthtrail.app/nl/mcp/tools/income/#get_reconciliation) · Lezen · agenttoegang inschakelen en de app ontgrendelen
+- [list_dividend_events](https://worthtrail.app/nl/mcp/tools/income/#list_dividend_events) · Lezen · agenttoegang inschakelen en de app ontgrendelen
+- [list_dividends](https://worthtrail.app/nl/mcp/tools/income/#list_dividends) · Lezen · agenttoegang inschakelen en de app ontgrendelen
+- [record_reconciliation](https://worthtrail.app/nl/mcp/tools/income/#record_reconciliation) · Schrijven · registratie toestaan en voorbeeld bevestigen
+- [record_statement_dividend](https://worthtrail.app/nl/mcp/tools/income/#record_statement_dividend) · Schrijven · registratie toestaan en voorbeeld bevestigen
+- [set_dividend_basis_tag_group](https://worthtrail.app/nl/mcp/tools/income/#set_dividend_basis_tag_group) · Schrijven · registratie toestaan en voorbeeld bevestigen
+- [set_dividend_ignored](https://worthtrail.app/nl/mcp/tools/income/#set_dividend_ignored) · Schrijven · registratie toestaan en voorbeeld bevestigen
+- [update_dividend_default](https://worthtrail.app/nl/mcp/tools/income/#update_dividend_default) · Schrijven · registratie toestaan en voorbeeld bevestigen
+- [update_dividend_record](https://worthtrail.app/nl/mcp/tools/income/#update_dividend_record) · Schrijven · registratie toestaan en voorbeeld bevestigen
+- [update_dividend_setting](https://worthtrail.app/nl/mcp/tools/income/#update_dividend_setting) · Schrijven · registratie toestaan en voorbeeld bevestigen
+
+### [Schulden, termijndeposito’s en periodieke plannen](https://worthtrail.app/nl/mcp/tools/plans/)
+
+- [add_liability](https://worthtrail.app/nl/mcp/tools/plans/#add_liability) · Schrijven · registratie toestaan en voorbeeld bevestigen
+- [delete_liability](https://worthtrail.app/nl/mcp/tools/plans/#delete_liability) · Schrijven · registratie toestaan en voorbeeld bevestigen
+- [list_liability_transactions](https://worthtrail.app/nl/mcp/tools/plans/#list_liability_transactions) · Lezen · agenttoegang inschakelen en de app ontgrendelen
+- [list_plan_occurrences](https://worthtrail.app/nl/mcp/tools/plans/#list_plan_occurrences) · Lezen · agenttoegang inschakelen en de app ontgrendelen
+- [list_recurring_plans](https://worthtrail.app/nl/mcp/tools/plans/#list_recurring_plans) · Lezen · agenttoegang inschakelen en de app ontgrendelen
+- [list_term_deposit_events](https://worthtrail.app/nl/mcp/tools/plans/#list_term_deposit_events) · Lezen · agenttoegang inschakelen en de app ontgrendelen
+- [list_term_deposits](https://worthtrail.app/nl/mcp/tools/plans/#list_term_deposits) · Lezen · agenttoegang inschakelen en de app ontgrendelen
+- [open_term_deposit](https://worthtrail.app/nl/mcp/tools/plans/#open_term_deposit) · Schrijven · registratie toestaan en voorbeeld bevestigen
+- [record_liability_increase](https://worthtrail.app/nl/mcp/tools/plans/#record_liability_increase) · Schrijven · registratie toestaan en voorbeeld bevestigen
+- [record_liability_repayment](https://worthtrail.app/nl/mcp/tools/plans/#record_liability_repayment) · Schrijven · registratie toestaan en voorbeeld bevestigen
+- [save_investment_plan](https://worthtrail.app/nl/mcp/tools/plans/#save_investment_plan) · Schrijven · registratie toestaan en voorbeeld bevestigen
+- [save_repayment_plan](https://worthtrail.app/nl/mcp/tools/plans/#save_repayment_plan) · Schrijven · registratie toestaan en voorbeeld bevestigen
+- [set_liability_balance](https://worthtrail.app/nl/mcp/tools/plans/#set_liability_balance) · Schrijven · registratie toestaan en voorbeeld bevestigen
+- [set_plan_state](https://worthtrail.app/nl/mcp/tools/plans/#set_plan_state) · Schrijven · registratie toestaan en voorbeeld bevestigen
+- [settle_term_deposit](https://worthtrail.app/nl/mcp/tools/plans/#settle_term_deposit) · Schrijven · registratie toestaan en voorbeeld bevestigen
+- [update_liability](https://worthtrail.app/nl/mcp/tools/plans/#update_liability) · Schrijven · registratie toestaan en voorbeeld bevestigen
+
+### [Optiecontracten en afwikkeling](https://worthtrail.app/nl/mcp/tools/options/)
+
+- [add_option_position](https://worthtrail.app/nl/mcp/tools/options/#add_option_position) · Schrijven · registratie toestaan en voorbeeld bevestigen
+- [record_option_assignment](https://worthtrail.app/nl/mcp/tools/options/#record_option_assignment) · Schrijven · registratie toestaan en voorbeeld bevestigen
+- [record_option_expiration](https://worthtrail.app/nl/mcp/tools/options/#record_option_expiration) · Schrijven · registratie toestaan en voorbeeld bevestigen
+- [search_option_chain](https://worthtrail.app/nl/mcp/tools/options/#search_option_chain) · Lezen · agenttoegang inschakelen en de app ontgrendelen
+
+### [Wijzigingen door de agent en back-ups](https://worthtrail.app/nl/mcp/tools/access/)
+
+- [get_backup_status](https://worthtrail.app/nl/mcp/tools/access/#get_backup_status) · Lezen · agenttoegang inschakelen en de app ontgrendelen
+- [list_agent_changes](https://worthtrail.app/nl/mcp/tools/access/#list_agent_changes) · Lezen · agenttoegang inschakelen en de app ontgrendelen
+- [undo_agent_change](https://worthtrail.app/nl/mcp/tools/access/#undo_agent_change) · Schrijven · registratie toestaan en voorbeeld bevestigen
+- [upload_backup](https://worthtrail.app/nl/mcp/tools/access/#upload_backup) · Schrijven · registratie toestaan en voorbeeld bevestigen

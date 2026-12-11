@@ -1,5 +1,6 @@
 """Validate published HTML, language clusters, local links and the tool catalog (offline)."""
 import argparse
+from datetime import date
 import json
 import re
 import xml.etree.ElementTree as ET
@@ -7,6 +8,7 @@ from collections import Counter, defaultdict
 from html.parser import HTMLParser
 from importlib import import_module
 from pathlib import Path
+from struct import unpack
 from urllib.parse import unquote, urljoin, urlsplit
 from urllib.robotparser import RobotFileParser
 
@@ -25,6 +27,8 @@ class Page(HTMLParser):
         self.ids: list[str] = []
         self.canonicals: list[str] = []
         self.alternates: dict[str, str] = {}
+        self.markdown: list[str] = []
+        self.updated: list[str] = []
         self.meta: dict[str, str] = {}
         self.values: dict[str, list[str]] = defaultdict(list)
         self.headings: list[int] = []
@@ -42,6 +46,8 @@ class Page(HTMLParser):
             self.ids.append(a["id"])
         if tag == "main":
             self.in_main = True
+        if tag == "time" and self.in_main:
+            self.updated.append(a["datetime"])
         if tag == "a":
             href = a.get("href", "")
             self.links.append(href)
@@ -60,6 +66,8 @@ class Page(HTMLParser):
             elif "hreflang" in a:
                 assert a["hreflang"] not in self.alternates, "Duplicate hreflang"
                 self.alternates[a["hreflang"]] = a["href"]
+            elif a.get("rel") == "alternate" and a.get("type") == "text/markdown":
+                self.markdown.append(a["href"])
             elif "href" in a:
                 self.assets.append(a["href"])
         if tag == "meta":
@@ -112,6 +120,7 @@ def check(strict: bool = False):
     sitemap = ET.parse(DOCS_DIR / "sitemap.xml")
     entries = {row.findtext("{*}loc"): {alt.attrib["hreflang"]: alt.attrib["href"] for alt in row.findall("{*}link")}
                for row in sitemap.findall("{*}url")}
+    dates = {row.findtext("{*}loc"): row.findtext("{*}lastmod") for row in sitemap.findall("{*}url")}
     assert len(entries) == len(sitemap.findall("{*}url")), "Duplicate sitemap entries"
     assert set(entries) == {SITE_ORIGIN + route for route in pages}, "Sitemap and emitted routes differ"
     robots = RobotFileParser()
@@ -127,7 +136,7 @@ def check(strict: bool = False):
         assert page.canonicals == [canonical], route
         assert page.alternates == entries[canonical], route
         assert page.alternates[page.lang] == canonical, route
-        assert page.alternates["x-default"] == page.alternates["en"], route
+        assert page.alternates.get("x-default") == page.alternates.get("en"), route
         assert set(page.language_links) == page.alternates.keys() - {"x-default"}, route
         for lang, url in page.alternates.items():
             path = urlsplit(url).path
@@ -147,9 +156,22 @@ def check(strict: bool = False):
         assert page.meta["og:url"] == canonical and all(page.meta.get(k) for k in (
             "description", "og:title", "og:description", "og:type", "og:image", "twitter:card",
             "twitter:title", "twitter:description", "twitter:image")), route
+        assert page.meta["og:image:type"] == "image/png", route
+        assert (page.meta["og:image:width"], page.meta["og:image:height"]) == ("1200", "630"), route
         assert len(page.structured) == 1 and page.structured[0]["@context"] == "https://schema.org", route
         graph = page.structured[0]["@graph"]
         assert any(n.get("@id") == canonical + "#page" for n in graph), route
+        assert page.updated == [dates[canonical]], route
+        modified = date.fromisoformat(dates[canonical])
+        for node in graph:
+            if node["@type"] in ("Article", "TechArticle", "FAQPage", "WebPage"):
+                assert node["dateModified"] == modified.isoformat(), route
+                assert date.fromisoformat(node["datePublished"]) <= modified, route
+        markdown_url = canonical + "index.md"
+        assert page.markdown == [markdown_url], route
+        markdown = (DOCS_DIR / route.lstrip("/") / "index.md").read_text(encoding="utf-8")
+        assert f"[HTML]({canonical})" in markdown and f'# {page.values["h1"][0]}' in markdown, route
+        assert page.updated[0] in markdown, route
         for url in [*page.links, *page.assets, page.meta["og:image"], page.meta["twitter:image"]]:
             dst = urlsplit(urljoin(canonical, url))
             if dst.scheme not in ("http", "https"):
@@ -179,30 +201,44 @@ def check(strict: bool = False):
     notes = json.loads((ROOT / "content/tool-notes.json").read_text())
     if strict:
         check_examples(catalog, notes)
+    image = (DOCS_DIR / "assets/share.png").read_bytes()
+    assert image.startswith(b"\x89PNG\r\n\x1a\n") and unpack(">II", image[16:24]) == (1200, 630)
+    markdown_routes = {"/" + p.relative_to(DOCS_DIR).as_posix().removesuffix("index.md")
+                       for p in DOCS_DIR.rglob("index.md")}
+    assert markdown_routes == set(pages), "Markdown and HTML routes differ"
+    full_languages = [cfg for cfg in LANGUAGES if not cfg.get("landing")]
     for cfg in LANGUAGES:
         prefix = cfg["prefix"]
-        for route in pages:
-            if route.startswith(("/guides/", "/mcp/", "/changelog/")):
-                local = pages[prefix + route]
-                assert set(local.alternates) == {c["hreflang"] for c in LANGUAGES} | {"x-default"}, route
+        if not cfg.get("landing"):
+            for route, local in pages.items():
+                if local.lang != cfg["html_lang"] or not route.removeprefix(prefix).startswith(("/guides/", "/mcp/", "/changelog/")):
+                    continue
+                if not route.removeprefix(prefix).startswith("/guides/"):
+                    assert set(local.alternates) == {c["hreflang"] for c in full_languages} | {"x-default"}, route
                 for link in local.content_links:
                     if link.startswith("/") and not urlsplit(link).path.endswith("/schema.json"):
                         assert pages[urlsplit(link).path].lang == cfg["html_lang"], (route, link)
+        else:
+            assert pages[f"{prefix}/"].lang == cfg["html_lang"]
+        for name, limit in (("llms.txt", 10_000), ("llms-full.txt", 100_000)):
+            index = DOCS_DIR / prefix.lstrip("/") / name
+            assert 0 < index.stat().st_size <= limit, index
+            body = index.read_text(encoding="utf-8")
+            for href in re.findall(r"\]\((https?://[^)]+)\)", body):
+                if href.startswith(SITE_ORIGIN + "/"):
+                    path = urlsplit(href).path
+                    assert path in pages or (DOCS_DIR / path.lstrip("/")).is_file(), (index, href)
+    english_index = (DOCS_DIR / "llms.txt").read_text(encoding="utf-8")
+    assert all(SITE_ORIGIN + cfg["prefix"] + "/llms.txt)" in english_index for cfg in LANGUAGES[1:])
     for tool in catalog:
         name = tool["name"]
         note = notes[name]
-        for cfg in LANGUAGES:
+        for cfg in full_languages:
             route = f'{cfg["prefix"]}/mcp/tools/{note["group"]}/'
             assert name in pages[route].ids, (route, name)
         schema = tool["inputSchema"]
         example = note["example"]
         assert set(schema.get("required", [])) <= example.keys() <= schema["properties"].keys(), name
-    for text in ("llms.txt", "llms-full.txt"):
-        body = (DOCS_DIR / text).read_text()
-        for href in re.findall(r"\]\((https?://[^)]+)\)",body):
-            if href.startswith(SITE_ORIGIN + "/"):
-                path = urlsplit(href).path
-                assert path in pages or (DOCS_DIR / path.lstrip("/")).is_file(), (text, href)
     print(f"{len(pages)} reachable routes, {count} local links/assets, {len(catalog)} documented tools, "
           f"{len(external)} external destinations. Titles, descriptions, alternates, robots, JSON-LD and sitemap OK.")
     return pages, external
