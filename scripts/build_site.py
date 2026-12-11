@@ -188,8 +188,6 @@ def render_header(lang_cfg: dict, data: dict, current_page: str) -> str:
 def render_footer(lang_cfg: dict, data: dict, current_page: str) -> str:
     nav = data["nav"]
     links = [f'<a href="{store_url(lang_cfg)}" rel="noopener">App Store</a>']
-    if lang_cfg["id"] == "en":
-        links.append('<a lang="zh-Hans" href="https://apps.apple.com/cn/app/id6777620163">App Store（中国大陆）</a>')
     for page, key in [
         ("home", "overview"),
         ("faq", "faq"),
@@ -206,7 +204,6 @@ def render_footer(lang_cfg: dict, data: dict, current_page: str) -> str:
     for route, key in (("mcp/tools", "directory"), ("changelog", "release")):
         if route in lang_cfg["pages"] and route != current_page:
             links.append(f'<a href="{page_path(lang_cfg, route)}">{e(labels[key])}</a>')
-    links.append(f'<a href="{lang_cfg["prefix"]}/llms.txt">llms.txt</a>')
     links.append(f'<a href="mailto:{SUPPORT_EMAIL}">{SUPPORT_EMAIL}</a>')
 
     return f"""  <footer class="site-footer">
@@ -285,6 +282,7 @@ def render_head(
   <link rel="canonical" href="{canonical}">
 {render_hreflangs(page)}
   <link rel="alternate" type="text/markdown" href="{canonical}index.md">
+  <link rel="describedby" href="{lang_cfg['prefix']}/llms.txt">
   <script src="/assets/site-language.js"{language_script_attrs}></script>
   <link rel="icon" type="image/png" href="/assets/icon-192.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">{og_block}
