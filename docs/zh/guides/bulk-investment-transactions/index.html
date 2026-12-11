@@ -59,7 +59,7 @@
         "@id": "https://worthtrail.app/#application"
       },
       "datePublished": "2026-12-11",
-      "dateModified": "2026-12-11"
+      "dateModified": "2026-12-12"
     },
     {
       "@type": "BreadcrumbList",
@@ -114,7 +114,7 @@
         "@id": "https://worthtrail.app/zh/guides/bulk-investment-transactions/#breadcrumbs"
       },
       "datePublished": "2026-12-11",
-      "dateModified": "2026-12-11"
+      "dateModified": "2026-12-12"
     }
   ]
 }</script>
@@ -133,6 +133,7 @@
         <a href="/zh/mcp/">本地 MCP</a>
         <a href="/zh/support/">支持</a>
         <a href="/zh/privacy/">隐私政策</a>
+        <a href="/zh/changelog/">版本更新</a>
         <details class="lang-menu">
           <summary aria-label="语言">简中 &#9662;</summary>
           <div class="lang-menu-panel">
@@ -163,6 +164,7 @@
           <a href="/zh/mcp/">本地 MCP 服务</a>
           <a href="/zh/support/">支持</a>
           <a href="/zh/privacy/">隐私政策</a>
+          <a href="/zh/changelog/">版本更新</a>
           <details class="mobile-lang">
             <summary>语言 · 简体中文</summary>
             <div class="mobile-lang-grid">
@@ -196,10 +198,10 @@
   <div class="page-sections container-narrow"><section><h2>先分清持仓表和历史流水</h2><p>持仓表回答某一天持有多少份、成本是多少。在「批量导入」里映射 CSV 列或检查本地识别出的持仓即可。交割单记录每天买卖、费用及资金进出，把文件交给支持该格式的客户端，让它先列逐笔明细。MCP 接收明细对象，没有直接上传券商 PDF 的参数。</p></section>
 <section><h2>从期初余额开始补录</h2><ol><li>先建立首笔成交前的真实持仓与现金余额，匹配券商标签和币种。用已有流水排重。直接在今天的持仓数量上再加过去的买入，会把份额算两次。</li><li>让客户端按成交时间排好顺序，列出方向、数量、成交价、手续费和结算账户。看不清的行单独列出。已随买卖计入的佣金无需再记一次费用。</li><li>每批最多 100 行。<code>record_batch_transactions</code> 支持买入、卖出、现金存取、现金利息、独立费用及现金划转。分红需用股息或对账工具单独处理。</li><li>核对每行预览后确认整批，再比较期末份额与现金余额。超出 100 行时分批。依赖前一笔新状态的交易若预检失败，可先确认并核对前一批，再预览下一批。</li></ol></section>
 <section><h2>三行交割单如何落账</h2><p>例如某美元账户以 80 美元买入 5 份 ETF，另扣托管费 2 美元，收到现金利息 4 美元。对应一笔关联美元现金账户的买入、一笔现金费用、一笔利息。这三行的现金净变动应为 −398 美元。请逐项核对实际凭证。</p></section>
-<section><h2>出错或超时时怎样处理</h2><p>预检发现错误会列出行号，整批没有确认码。修正后重新预览。提交中某行抛错时，处理器恢复本批提交前的组合状态。成功后可用一个变更 ID 撤销整批。普通批量工具没有通用幂等键；如果响应超时，先查变更日志与流水，再决定是否补录。跨批次不提供整体回滚或崩溃恢复保证。</p></section><section><h2>常见问题</h2><h3>能让 AI 补录过去几年的交易吗？</h3><p>可以。成交日期不能早于对应持仓的建仓日期。先还原期初持仓和余额，再按对账周期补录，逐期核对。</p><h3>一个确认码能覆盖整个文件吗？</h3><p>一个码对应同一工具、同一组参数的一次批量调用。一个文件若拆成多批或使用分红等其他工具，每次写入都要单独核对。</p></section><p class="availability">Mac 从 1.4.64 起支持原生交易批次，iPhone 和 iPad 从 1.4.65 起支持局域网连接。规则按 1.4.69 核对。</p><section><h2>延伸阅读</h2><ul><li><a href="/zh/guides/ai-investment-tracker/">让 AI 帮你记一笔股票或基金交易</a></li><li><a href="/zh/mcp/tools/transactions/">投资交易与现金流水</a></li><li><a href="/zh/mcp/tools/income/">分红与账单对账</a></li><li><a href="/zh/guides/claude-mcp-net-worth-tracker/">用 Claude Code 查询资产并记一笔交易</a></li><li><a href="/zh/guides/codex-investment-tracking/">用 Codex 核对持仓、录入股票基金交易</a></li><li><a href="/zh/changelog/">投资记账与 MCP 更新记录</a></li></ul></section>
+<section><h2>出错或超时时怎样处理</h2><p>预检发现错误会列出行号，整批没有确认码。修正后重新预览。提交中某行抛错时，处理器恢复本批提交前的组合状态。成功后可用一个变更 ID 撤销整批。普通批量工具没有通用幂等键；如果响应超时，先查变更日志与流水，再决定是否补录。跨批次不提供整体回滚或崩溃恢复保证。</p></section><section><h2>常见问题</h2><h3>能让 AI 补录过去几年的交易吗？</h3><p>可以。成交日期不能早于对应持仓的建仓日期。先还原期初持仓和余额，再按对账周期补录，逐期核对。</p><h3>一个确认码能覆盖整个文件吗？</h3><p>一个码对应同一工具、同一组参数的一次批量调用。一个文件若拆成多批或使用分红等其他工具，每次写入都要单独核对。</p></section><p class="availability">Mac 从 1.4.64 起支持原生交易批次，iPhone 和 iPad 从 1.4.65 起支持局域网连接。规则按 1.4.69 核对。</p><section><h2>延伸阅读</h2><ul><li><a href="/zh/guides/ai-investment-tracker/">让 AI 帮你记一笔股票或基金交易</a></li><li><a href="/zh/mcp/tools/transactions/">投资交易与现金流水</a></li><li><a href="/zh/mcp/tools/income/">分红与账单对账</a></li><li><a href="/zh/guides/claude-mcp-net-worth-tracker/">用 Claude Code 查询资产并记一笔交易</a></li><li><a href="/zh/guides/codex-investment-tracking/">用 Codex 核对持仓、录入股票基金交易</a></li><li><a href="/zh/changelog/">版本更新</a></li></ul></section>
     <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/cn/app/id6777620163">前往 App Store 下载</a></p>
   </div>
-<p class="page-updated container-narrow">最后更新 <time datetime="2026-12-11">2026-12-11</time></p>
+<p class="page-updated container-narrow">最后更新 <time datetime="2026-12-12">2026-12-12</time></p>
 </main>
   <footer class="site-footer">
     <div class="container">

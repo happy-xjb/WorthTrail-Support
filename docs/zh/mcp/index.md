@@ -88,7 +88,7 @@ bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"
 - [用 Claude Code 查询资产并记一笔交易](https://worthtrail.app/zh/guides/claude-mcp-net-worth-tracker/)
 - [用 Codex 核对持仓、录入股票基金交易](https://worthtrail.app/zh/guides/codex-investment-tracking/)
 - [隐私政策](https://worthtrail.app/zh/privacy/)
-- [投资记账与 MCP 更新记录](https://worthtrail.app/zh/changelog/)
+- [版本更新](https://worthtrail.app/zh/changelog/)
 - [安全模型](https://worthtrail.app/zh/mcp/#security)
 
-最后更新 2026-12-11
+最后更新 2026-12-12

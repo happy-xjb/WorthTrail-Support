@@ -59,7 +59,7 @@
         "@id": "https://worthtrail.app/#application"
       },
       "datePublished": "2026-12-11",
-      "dateModified": "2026-12-11"
+      "dateModified": "2026-12-12"
     },
     {
       "@type": "BreadcrumbList",
@@ -114,7 +114,7 @@
         "@id": "https://worthtrail.app/fi/guides/bulk-investment-transactions/#breadcrumbs"
       },
       "datePublished": "2026-12-11",
-      "dateModified": "2026-12-11"
+      "dateModified": "2026-12-12"
     }
   ]
 }</script>
@@ -133,6 +133,7 @@
         <a href="/fi/mcp/">Paikallinen MCP</a>
         <a href="/fi/support/">Tuki</a>
         <a href="/fi/privacy/">Tietosuoja</a>
+        <a href="/fi/changelog/">Versiohistoria</a>
         <details class="lang-menu">
           <summary aria-label="Kieli">FI &#9662;</summary>
           <div class="lang-menu-panel">
@@ -163,6 +164,7 @@
           <a href="/fi/mcp/">Paikallinen MCP-palvelin</a>
           <a href="/fi/support/">Tuki</a>
           <a href="/fi/privacy/">Tietosuojakäytäntö</a>
+          <a href="/fi/changelog/">Versiohistoria</a>
           <details class="mobile-lang">
             <summary>Kieli · Suomi</summary>
             <div class="mobile-lang-grid">
@@ -196,10 +198,10 @@
   <div class="page-sections container-narrow"><section><h2>Valitse oikea lähtökohta</h2><p>Omistus CSV tai kuvakaappaus antaa sinulle sijainnit, määrät ja kustannukset kerralla. Käytä Erätuonti kartoittaaksesi sarakkeita tai tarkastellaksesi paikallisesti tunnustettuja tiloja. Kaupan vahvistus tai välittäjän lausunto on tehnyt kauppoja päivämäärillä ja kassaliikkeillä. Anna tiedosto asiakassovellukselle, joka voi lukea sen ja pyytää päivättyä taulukkoa. WorthTrail MCP hyväksyy tapahtumaobjektit. Sillä ei ole lausunto-tiedoston latausargumenttia.</p></section>
 <section><h2>Rakenna pääkirja uudelleen päivämääräjärjestyksessä</h2><ol><li>Aloita avausvaroista ja ennen ensimmäistä riviä tosiasiallisesti hallussa olevasta käteisestä. Yhdistä valuutat ja tilitunnisteet. Tarkista olemassa oleva historia jo syötettyjen rivien varalta. Nykyisen omistuksen tilannekuva ja samat historialliset ostot laskevat yksiköt kaksinkertaisesti.</li><li>Pyydä asiakassovellusta lajittelemaan kaupankäyntiajan ja näyttöyksiköiden, toteutushinnan, palkkioiden, valuutan ja selvitystilin mukaan. Pidä tuntemattomat rivit sivussa. Jätä erillinen palkkiorivi pois, jos sama maksu on jo kaupassa.</li><li>Lähetä enintään 100 riviä numeroon <code>record_batch_transactions</code>. Se ymmärtää sanat <code>buy</code>, <code>sell</code>, <code>cash_change</code>, <code>cash_fee</code>, <code>cash_interest</code> ja <code>cash_transfer</code>. Osingot käyttävät erillisiä osinko- tai täsmäytystyökaluja.</li><li>Vertaa esikatselua tiliotteeseen, hyväksy koko erä ja shekkitilastot ja sulkemiskassat. Yli 100 riviä tarvitsee useita hyväksyntöjä. Käytä pienempiä peräkkäisiä eriä, jos rivi riippuu aikaisemmasta muutoksesta, jota ei ole vielä kirjattu.</li></ol></section>
 <section><h2>Toiminut esimerkki</h2><p>Tiliotteessa luetellaan viiden ETF yksikön osto hintaan 80 dollaria, erillinen 2 dollarin säilytysmaksu ja 4 dollarin käteiskorko. Olemassa olevalla omistustilillä ja vastaavalla kassatilillä näistä tulee ostoksia, joista maksetaan 400 dollaria, käteispalkkio ja käteiskorko. Odotettu käteisen muutos on −$398. Asiakassovellus lähettää rivit tarkistamassasi järjestyksessä.</p></section>
-<section><h2>Virheet ja turvalliset uudelleenyritykset</h2><p>Hylätty esikatselu tunnistaa rivihakemistot eikä palauta koodia. Korjaa rivit ja esikatsele uudelleen. Toimitusvirheen yhteydessä eräkäsittelijä palauttaa aiemman portfolion tilan. Hyväksytyssä erässä on yksi muutostunnus kumoamista varten. Aikakatkaisu voi piilottaa onnistuneen sitoumuksen. Tarkista edustajan muutokset ja tapahtumahistoria ennen uudelleen lähettämistä. Tällä työkalulla ei ole yleistä päällekkäistä avainta tai kaatumiskestävyystakuuta eri erissä.</p></section><section><h2>Usein kysytyt kysymykset</h2><h3>Voinko tehdä kauppoja usean vuoden takaa?</h3><p>Kyllä, pääkirjan päivämääräsääntöjen mukaisesti. Kauppa ei voi tapahtua ennen sijoitusaseman avauspäivää. Muodosta avaussijainti, tarkista päivämäärät ja sovita jokainen tilikausi ennen jatkamista.</p><h3>Kattaako yksi vahvistus koko tiedoston?</h3><p>Se kattaa täsmälleen yhden lähetetyn erän samoilla argumenteilla. Tiedosto voi vaatia useita eriä tai muita työkaluja, joista jokaisella on oma esikatselu.</p></section><p class="availability">Natiivitapahtumaerät saapuivat Macille vuonna 1.4.64. iPhone ja iPad LAN-istunnot saapuivat vuonna 1.4.65. Säännöt tarkistettu 1.4.69 mukaan.</p><section><h2>Aiheeseen liittyvät oppaat</h2><ul><li><a href="/fi/guides/ai-investment-tracker/">Kirjaa osake- ja rahastokaupat tekoälyavustajalla</a></li><li><a href="/fi/mcp/tools/transactions/">Arvopaperikaupat ja käteistapahtumat</a></li><li><a href="/fi/mcp/tools/income/">Osingot ja tiliotteiden täsmäytys</a></li><li><a href="/fi/guides/claude-mcp-net-worth-tracker/">Tarkastele salkkua ja kirjaa kauppa Claude Codella</a></li><li><a href="/fi/guides/codex-investment-tracking/">Kirjaa osake- ja rahastokaupat Codexilla</a></li><li><a href="/fi/changelog/">Salkun ja MCP:n versiohistoria</a></li></ul></section>
+<section><h2>Virheet ja turvalliset uudelleenyritykset</h2><p>Hylätty esikatselu tunnistaa rivihakemistot eikä palauta koodia. Korjaa rivit ja esikatsele uudelleen. Toimitusvirheen yhteydessä eräkäsittelijä palauttaa aiemman portfolion tilan. Hyväksytyssä erässä on yksi muutostunnus kumoamista varten. Aikakatkaisu voi piilottaa onnistuneen sitoumuksen. Tarkista edustajan muutokset ja tapahtumahistoria ennen uudelleen lähettämistä. Tällä työkalulla ei ole yleistä päällekkäistä avainta tai kaatumiskestävyystakuuta eri erissä.</p></section><section><h2>Usein kysytyt kysymykset</h2><h3>Voinko tehdä kauppoja usean vuoden takaa?</h3><p>Kyllä, pääkirjan päivämääräsääntöjen mukaisesti. Kauppa ei voi tapahtua ennen sijoitusaseman avauspäivää. Muodosta avaussijainti, tarkista päivämäärät ja sovita jokainen tilikausi ennen jatkamista.</p><h3>Kattaako yksi vahvistus koko tiedoston?</h3><p>Se kattaa täsmälleen yhden lähetetyn erän samoilla argumenteilla. Tiedosto voi vaatia useita eriä tai muita työkaluja, joista jokaisella on oma esikatselu.</p></section><p class="availability">Natiivitapahtumaerät saapuivat Macille vuonna 1.4.64. iPhone ja iPad LAN-istunnot saapuivat vuonna 1.4.65. Säännöt tarkistettu 1.4.69 mukaan.</p><section><h2>Aiheeseen liittyvät oppaat</h2><ul><li><a href="/fi/guides/ai-investment-tracker/">Kirjaa osake- ja rahastokaupat tekoälyavustajalla</a></li><li><a href="/fi/mcp/tools/transactions/">Arvopaperikaupat ja käteistapahtumat</a></li><li><a href="/fi/mcp/tools/income/">Osingot ja tiliotteiden täsmäytys</a></li><li><a href="/fi/guides/claude-mcp-net-worth-tracker/">Tarkastele salkkua ja kirjaa kauppa Claude Codella</a></li><li><a href="/fi/guides/codex-investment-tracking/">Kirjaa osake- ja rahastokaupat Codexilla</a></li><li><a href="/fi/changelog/">Versiohistoria</a></li></ul></section>
     <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163">Lataa App Storesta</a></p>
   </div>
-<p class="page-updated container-narrow">Päivitetty <time datetime="2026-12-11">2026-12-11</time></p>
+<p class="page-updated container-narrow">Päivitetty <time datetime="2026-12-12">2026-12-12</time></p>
 </main>
   <footer class="site-footer">
     <div class="container">

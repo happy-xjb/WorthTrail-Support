@@ -19,7 +19,7 @@
       }
     ],
     "title": "WorthTrail vs Kubera (2026): Private No-Bank-Login & Lifetime Alternative",
-    "meta_description": "Honest comparison of WorthTrail vs Kubera for multi-currency net worth tracking. Compare privacy (no bank login vs aggregators), local iCloud storage vs cloud, local MCP, and $49.99 lifetime vs ~$199+/yr.",
+    "meta_description": "Compare WorthTrail and Kubera for multi-currency net worth tracking, bank connections, storage and AI access. WorthTrail offers Local MCP and Kubera offers cloud-hosted Remote MCP for Claude.",
     "eyebrow": "1-on-1 Comparison · Net Worth Trackers",
     "h1": "WorthTrail vs Kubera",
     "lead_html": "Both <strong>WorthTrail</strong> and <strong>Kubera</strong> are built for people who care about complete, multi-currency net worth rather than daily budgeting. The core difference is architecture: Kubera is a cloud web app powered by bank and brokerage aggregators, while WorthTrail is a <strong>native, local-first Apple app with zero bank logins</strong> and a one-time lifetime option.",
@@ -27,14 +27,15 @@
     "choose_wt_title": "Choose WorthTrail if you want…",
     "choose_wt_items": [
       "Zero bank or brokerage logins—no Plaid, Yodlee, or third-party account aggregators.",
-      "Local-first storage (Apple SwiftData + optional private iCloud) so your portfolio never sits on a vendor server.",
-      "Native iPhone, iPad, and Mac speed with P&amp;L calendar, dividend calendar, fixed-term deposits, rebalancing, FIRE projections, and a built-in local MCP server (Mac &amp; iOS LAN).",
+      "On-device portfolio storage with optional sync through your private iCloud account.",
+      "Native iPhone, iPad, and Mac speed with P&amp;L calendar, dividend calendar, fixed-term deposits, rebalancing, FIRE projections, and a built-in local MCP server (Mac loopback or iPhone/iPad on a private LAN).",
       "All features free up to 10 items, and US$19.99/year or US$49.99 one-time Lifetime for unlimited assets."
     ],
     "choose_other_title": "Choose Kubera if you want…",
     "choose_other_items": [
       "Automated multi-aggregator syncing across US and international banks and brokerages.",
       "A cross-platform web app that works on Windows, Linux, and Android in addition to iOS.",
+      "A cloud-hosted Remote MCP connector that lets Claude read your Kubera account and apply supported updates after you approve them.",
       "Built-in estate planning / beneficiary dead-man’s-switch sharing for family handoff.",
       "You are comfortable storing your net worth in a vendor cloud and paying an annual subscription (~$199+/year)."
     ],
@@ -70,11 +71,7 @@
         "<strong>P&amp;L calendar, dividend calendar, DCA, rebalancing &amp; FIRE planner</strong>",
         "Net worth history, IRR &amp; recaps"
       ],
-      [
-        "AI Integration",
-        "<strong>Built-in local MCP server (Mac &amp; iOS LAN — Claude Code and Codex)</strong>",
-        "No local MCP server"
-      ],
+      "mcp_comparison",
       [
         "Pricing",
         "<strong>Free (10 items, all features); $2.99/mo, $19.99/yr, or $49.99 Lifetime</strong>",
@@ -87,7 +84,15 @@
         "h2": "Privacy & Data Ownership",
         "paragraphs_html": [
           "Kubera’s main convenience is automated account linking through third-party financial aggregators. That requires granting ongoing read access to your bank and brokerage connections and storing your consolidated balance sheet on Kubera’s cloud servers.",
-          "<strong>WorthTrail takes the opposite approach:</strong> you never enter a bank password or connect an aggregator. Public market prices and foreign exchange rates refresh automatically from configurable providers (Yahoo Finance, Webull, Binance, OKX, Sina Finance, TWSE), while your holdings and transactions remain strictly on your device and optional private iCloud database."
+          "WorthTrail stores your holdings and transactions on your device, with optional sync through your private iCloud account. Public market prices and exchange rates refresh separately from configurable providers."
+        ]
+      },
+      {
+        "h2": "How each MCP connection handles portfolio data",
+        "paragraphs_html": [
+          "<strong>WorthTrail Local MCP</strong> runs inside the app without a WorthTrail cloud relay. On Mac it uses loopback on the same Mac. On iPhone and iPad it hosts a foreground session over trusted Wi-Fi or Personal Hotspot so a nearby Windows PC or Mac can connect directly. See the <a href=\"/mcp/\">Local MCP setup guide</a>.",
+          "<strong>Kubera Remote MCP</strong> runs on Kubera’s cloud infrastructure. Connect Claude with Kubera’s custom connector and authorize your account. Claude can read your portfolio data and propose supported updates for you to approve.",
+          "When you use a cloud AI service with either product, its own data handling settings apply to the information it receives."
         ]
       },
       {
@@ -101,6 +106,10 @@
       {
         "q": "Is WorthTrail a good Kubera alternative if I do not want to link my bank accounts?",
         "a_plain": "Yes. WorthTrail is specifically built as a privacy-first, no-bank-login net worth tracker on iPhone, iPad, and Mac. You record your positions, cash, deposits, property, and debts directly while market quotes and FX rates update automatically."
+      },
+      {
+        "q": "Do WorthTrail and Kubera both support MCP?",
+        "a_plain": "Yes. WorthTrail offers on-device Local MCP on Mac loopback or a private iPhone or iPad LAN session, without a WorthTrail cloud relay. Kubera offers cloud-hosted Remote MCP through an authorized Claude connector."
       },
       {
         "q": "Does WorthTrail support multi-currency portfolios like Kubera?",
@@ -200,11 +209,7 @@
         "<strong>Built-in</strong>",
         "Basic investment overview"
       ],
-      [
-        "Local AI / MCP",
-        "<strong>Built-in local MCP server (Mac &amp; iOS LAN)</strong>",
-        "No local MCP server"
-      ],
+      "mcp_comparison",
       [
         "Pricing",
         "<strong>Free (10 items); $2.99/mo, $19.99/yr, or $49.99 Lifetime</strong>",
@@ -283,7 +288,7 @@
     "choose_wt_items": [
       "Zero vendor cloud and zero account registration—everything stays on your Apple devices and optional private iCloud.",
       "Complete net worth in one place: not just stocks and ETFs, but also fixed-term deposits, cash accounts, real estate, custom assets, and mortgages/debts.",
-      "Built-in FIRE planning, target allocation rebalancing, P&amp;L calendar, dividend calendar, and a built-in local MCP server (Mac &amp; iOS LAN).",
+      "Built-in FIRE planning, target allocation rebalancing, P&amp;L calendar, dividend calendar, and a built-in local MCP server (Mac loopback or iPhone/iPad on a private LAN).",
       "All features free up to 10 items, then US$19.99/yr or US$49.99 one-time Lifetime instead of €60–€150+/year subscriptions."
     ],
     "choose_other_title": "Choose Parqet or getquin if you want…",
@@ -318,11 +323,7 @@
         "<strong>Built-in (no feature paywall)</strong>",
         "Strong dividends; advanced analytics gated by paid tiers"
       ],
-      [
-        "Local AI / MCP",
-        "<strong>Built-in local MCP server (Mac &amp; iOS LAN)</strong>",
-        "No local MCP server"
-      ],
+      "mcp_comparison",
       [
         "Pricing",
         "<strong>Free (10 items); $19.99/yr or $49.99 Lifetime</strong>",
@@ -400,7 +401,7 @@
     "choose_wt_items": [
       "A fast, native Apple experience across iPhone, iPad, and Mac with automatic private iCloud sync instead of managing desktop XML files.",
       "Quick on-device CSV or broker screenshot OCR import, fixed-term deposits with maturity reminders, liabilities/mortgages, and Home Screen privacy widgets.",
-      "Built-in FIRE progress &amp; sustainability estimates, dividend calendar, rebalancing calculator, and a local MCP server (Mac &amp; iOS LAN) for Claude Code or Codex."
+      "Built-in FIRE progress &amp; sustainability estimates, dividend calendar, rebalancing calculator, and a local MCP server (Mac loopback or iPhone/iPad on a private LAN) for Claude Code or Codex."
     ],
     "choose_other_title": "Choose Portfolio Performance if you want…",
     "choose_other_items": [
@@ -435,11 +436,7 @@
         "<strong>Stocks, ETFs, crypto, term deposits, property, debts &amp; FIRE planner</strong>",
         "Deep investment accounting (stocks, ETFs, cash)"
       ],
-      [
-        "Local AI / MCP",
-        "<strong>Built-in local MCP server (Mac &amp; iOS LAN)</strong>",
-        "No built-in MCP server"
-      ],
+      "mcp_comparison",
       [
         "Pricing",
         "<strong>Free (10 items); $19.99/yr or $49.99 Lifetime</strong>",

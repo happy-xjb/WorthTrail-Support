@@ -15,7 +15,7 @@ Strumenti diversi rispondono a esigenze diverse. Ecco un confronto trasparente t
 | Multivaluta e mercati globali | Multivaluta nativo; azioni globali, ETF, cripto, depositi | Soprattutto USA / Canada | Soprattutto USA | Forte su globale e multivaluta | Manuale / formule proprie |
 | Budget e spese bancarie | Non è un’app di budget | Forte | Forte | Non è un’app di budget | Manuale |
 | Dividendi, FIRE e ribilanciamento | Integrati | Obiettivi base | Investimenti base | Focus patrimonio e IRR | Formule personalizzate |
-| IA locale / Server MCP | Server MCP locale integrato (Mac e LAN iOS) | Nessun MCP locale | Nessun MCP locale | Nessun MCP locale | Configurazione manuale |
+| Connessione MCP | MCP locale sul dispositivo (loopback su Mac o rete privata su iPhone e iPad) | MCP remoto ospitato nel cloud (lettura e modifiche autorizzate) | MCP remoto ospitato nel cloud (sola lettura) | MCP remoto ospitato nel cloud (connettore personalizzato di Claude) | Configurazione manuale |
 | Prezzi | Gratis (10 voci, tutto); $2,99/m, $19,99/a o $49,99 a vita | Solo abbonamento (~$99,99/anno) | Solo abbonamento (~$95/anno) | Solo abbonamento (~$199+/anno) | Gratis / suite Office |
 | Piattaforme | iPhone, iPad, Mac | Web, iOS, Android | iOS, Mac, Web | Web, iOS, Android | Multipiattaforma |
 
@@ -78,4 +78,4 @@ Come si confronta WorthTrail con le piattaforme di portafoglio più diffuse in E
 Inizia gratis con tutte le funzioni fino a 10 voci, senza registrazione e senza collegare banche.
 [Scarica su App Store](https://apps.apple.com/app/id6777620163) [Leggi le FAQ](https://worthtrail.app/it/faq/)
 
-Aggiornato il 2026-12-11
+Aggiornato il 2026-12-12

@@ -64,7 +64,7 @@
 
 ## 本地 MCP 服务在 Mac 和 iPhone / iPad 上怎么用？安全吗？
 
-WorthTrail 在 Mac、iPhone 与 iPad 上均内置本地 Streamable HTTP MCP 服务，使用 Apple 钥匙串存储的 Bearer Token 鉴权，支持 Claude Code、Codex 等客户端自然语言查询净资产、持仓、阶段收益、分红与 FIRE 进度。Mac 端监听本机回环（`http://127.0.0.1:47821/mcp`）；iPhone / iPad 端支持前台局域网会话模式（`http://<局域网IP>:47821/mcp`），让同一私人 Wi-Fi 或个人热点下的 Windows / Mac 电脑免安装直连，切后台或锁屏自动停止。该服务默认关闭、读写权限分离，任何写入都必须先返回预览与确认码、经你同意后才会执行。详情见 [本地 MCP 接入指南](https://worthtrail.app/zh/mcp/)。
+WorthTrail 内置可选的本地 MCP 服务，可连接 Claude Code、Codex 等兼容客户端。Mac 端通过同一台 Mac 的本机回环连接，默认地址为 `http://127.0.0.1:47821/mcp`。iPhone 和 iPad 支持前台局域网会话，同一可信 Wi-Fi 或个人热点内的 Windows 或 Mac 电脑可直接连接。服务使用 Apple 钥匙串存储的 Bearer Token 鉴权，无需 WorthTrail 云端中转。「Agent 访问」默认关闭，写入需单独授权并预览确认。详情见[本地 MCP 接入指南](https://worthtrail.app/zh/mcp/)。
 
 ## 支持导出和备份吗？
 
@@ -74,4 +74,4 @@ WorthTrail 在 Mac、iPhone 与 iPad 上均内置本地 Streamable HTTP MCP 服�
 
 支持 iPhone、iPad 与 Mac，可在 [Apple App Store](https://apps.apple.com/cn/app/id6777620163) 下载，内置 45+ 种语言。目前暂不提供 Android 或网页版。
 
-最后更新 2026-12-11
+最后更新 2026-12-12

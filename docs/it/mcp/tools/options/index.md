@@ -152,8 +152,8 @@ Campi dei risultati (se applicabile) · `underlying` · `expirations` · `contra
 
 - [Guida agli strumenti MCP](https://worthtrail.app/it/mcp/tools/)
 - [Consultare il patrimonio e registrare le operazioni](https://worthtrail.app/it/mcp/)
-- [Cronologia delle versioni per il portafoglio e MCP](https://worthtrail.app/it/changelog/)
+- [Cronologia delle versioni](https://worthtrail.app/it/changelog/)
 
 [Scarica su App Store](https://apps.apple.com/app/id6777620163)
 
-Aggiornato il 2026-12-11
+Aggiornato il 2026-12-12

@@ -31,8 +31,8 @@ Vahvistettu arvoilla WorthTrail 1.4.69 iOS/iPadOS 17+ ja macOS 14+.
 - [Tarkastele eri tilien omistuksia, käteisvaroja ja velkoja](https://worthtrail.app/fi/guides/multi-account-portfolio/)
 - [Kirjaa osake- ja rahastokaupat tekoälyavustajalla](https://worthtrail.app/fi/guides/ai-investment-tracker/)
 - [Salkku, tuotto ja tilannekuvat](https://worthtrail.app/fi/mcp/tools/portfolio/)
-- [Salkun ja MCP:n versiohistoria](https://worthtrail.app/fi/changelog/)
+- [Versiohistoria](https://worthtrail.app/fi/changelog/)
 
 [Lataa App Storesta](https://apps.apple.com/app/id6777620163)
 
-Päivitetty 2026-12-11
+Päivitetty 2026-12-12

@@ -15,7 +15,7 @@ Cada herramienta resuelve necesidades distintas. Aquí tienes una comparativa cl
 | Multidivisa y mercados globales | Multidivisa nativo; acciones globales, ETF, cripto, depósitos | Principalmente EE. UU. / Canadá | Principalmente EE. UU. | Fuerte en global y multidivisa | Manual / fórmulas propias |
 | Presupuesto y gastos bancarios | No es app de presupuestos | Fuerte | Fuerte | No es app de presupuestos | Manual |
 | Dividendos, FIRE y rebalanceo | Integrados | Objetivos básicos | Inversiones básicas | Enfoque patrimonio y TIR | Fórmulas propias |
-| IA local / Servidor MCP | Servidor MCP local integrado (Mac y LAN iOS) | Sin MCP local | Sin MCP local | Sin MCP local | Configuración manual |
+| Conexión MCP | MCP local en el dispositivo (bucle local en Mac o red privada en iPhone y iPad) | MCP remoto alojado en la nube (lectura y cambios autorizados) | MCP remoto alojado en la nube (solo lectura) | MCP remoto alojado en la nube (conector personalizado de Claude) | Configuración manual |
 | Modelo de precios | Gratis (10 elementos, todo); $2,99/m, $19,99/a o $49,99 pago único | Solo suscripción (~$99,99/año) | Solo suscripción (~$95/año) | Solo suscripción (~$199+/año) | Gratis / suite ofimática |
 | Plataformas | iPhone, iPad, Mac | Web, iOS, Android | iOS, Mac, Web | Web, iOS, Android | Multiplataforma |
 
@@ -78,4 +78,4 @@ Cómo se compara WorthTrail con las plataformas de seguimiento de inversiones m�
 Empieza gratis con todas las funciones hasta 10 elementos, sin crear cuenta ni conectar bancos.
 [Descargar en el App Store](https://apps.apple.com/app/id6777620163) [Leer preguntas frecuentes](https://worthtrail.app/es/faq/)
 
-Actualizado el 2026-12-11
+Actualizado el 2026-12-12

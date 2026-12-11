@@ -42,8 +42,8 @@ Les lots de transactions natifs sont arrivés sur Mac en 1.4.64. Les sessions LA
 - [Dividendes et rapprochement des relevés](https://worthtrail.app/fr/mcp/tools/income/)
 - [Consulter son portefeuille et saisir une opération avec Claude Code](https://worthtrail.app/fr/guides/claude-mcp-net-worth-tracker/)
 - [Enregistrer des opérations sur actions et fonds avec Codex](https://worthtrail.app/fr/guides/codex-investment-tracking/)
-- [Historique des versions du portefeuille et de MCP](https://worthtrail.app/fr/changelog/)
+- [Historique des versions](https://worthtrail.app/fr/changelog/)
 
 [Télécharger sur l’App Store](https://apps.apple.com/app/id6777620163)
 
-Mis à jour le 2026-12-11
+Mis à jour le 2026-12-12

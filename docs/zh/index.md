@@ -87,6 +87,6 @@ Pro 永久买断 ¥328 一次买断
 - [用 Claude Code 查询资产并记一笔交易](https://worthtrail.app/zh/guides/claude-mcp-net-worth-tracker/) — 从 Mac 本机或 iPhone、iPad 局域网连接 Claude Code，先核对净资产，再预览并确认一笔股票买入或基金申购。
 - [用 Codex 核对持仓、录入股票基金交易](https://worthtrail.app/zh/guides/codex-investment-tracking/) — 配置 Codex 的本地 MCP 连接与令牌环境变量，查询持仓后，按确认份额预览基金赎回，再核查已记入的流水。
 - [WorthTrail MCP 工具参考](https://worthtrail.app/zh/mcp/tools/) — 按任务查阅已发布 MCP 工具的输入 Schema、读写权限、返回值、调用示例与校验规则，了解批量交易的确认、回滚和重试。
-- [投资记账与 MCP 更新记录](https://worthtrail.app/zh/changelog/) — 按已发布版本查看 Mac MCP 的读写、交易批量录入、手机局域网会话和收益统计更新，并查找对应操作指南。
+- [投资记账与 MCP 更新记录](https://worthtrail.app/zh/changelog/) — 查看 iPhone、iPad 和 Mac 的近期版本更新与较早的重要更新。
 
 最后更新 2026-12-12

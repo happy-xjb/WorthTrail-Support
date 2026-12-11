@@ -59,7 +59,7 @@
         "@id": "https://worthtrail.app/#application"
       },
       "datePublished": "2026-12-11",
-      "dateModified": "2026-12-11"
+      "dateModified": "2026-12-12"
     },
     {
       "@type": "BreadcrumbList",
@@ -114,7 +114,7 @@
         "@id": "https://worthtrail.app/it/guides/ai-investment-tracker/#breadcrumbs"
       },
       "datePublished": "2026-12-11",
-      "dateModified": "2026-12-11"
+      "dateModified": "2026-12-12"
     }
   ]
 }</script>
@@ -133,6 +133,7 @@
         <a href="/it/mcp/">MCP locale</a>
         <a href="/it/support/">Supporto</a>
         <a href="/it/privacy/">Privacy</a>
+        <a href="/it/changelog/">Cronologia delle versioni</a>
         <details class="lang-menu">
           <summary aria-label="Lingua">IT &#9662;</summary>
           <div class="lang-menu-panel">
@@ -163,6 +164,7 @@
           <a href="/it/mcp/">Server MCP locale</a>
           <a href="/it/support/">Supporto</a>
           <a href="/it/privacy/">Informativa sulla privacy</a>
+          <a href="/it/changelog/">Cronologia delle versioni</a>
           <details class="mobile-lang">
             <summary>Lingua · Italiano</summary>
             <div class="mobile-lang-grid">
@@ -195,10 +197,10 @@
   </div></header>
   <div class="page-sections container-narrow"><section><h2>Inizia con la conferma dell&#x27;operazione</h2><p>Per un acquisto di azioni sono necessari la posizione di investimento, la data di negoziazione e il numero di azioni. Includi il prezzo di riempimento e la commissione per tenere traccia dei costi. Per un fondo comune, utilizzare le quote confermate e la negoziazione NAV sulla conferma. Un importo addebitato esclusivamente alla tua banca può includere una commissione o coprire un ordine ancora in attesa di assegnazione.</p></section>
 <section><h2>Dalla sentenza allo scambio registrato</h2><ol><li>Abilita Accesso agenti in WorthTrail e connetti il tuo client. Chiedigli di elencare le posizioni. Abbina il simbolo, la valuta e il tag dell'account. Se si tratta di una nuova partecipazione, stabilisci prima la sua posizione di apertura.</li><li>Per una posizione USD esistente, prova "Registra il mio acquisto di 2 di giugno di 10 azioni a $ 125, con una commissione di $ 1. Mostrami prima l'anteprima. " L'agente utilizza <code>record_buy</code> con l'ID della tua azienda, la quantità, il prezzo, la commissione e la data. Un conto in contanti collegato deve essere in USD.</li><li>Controlla l'aumento della quota di 10 e la commissione. Con le azioni ordinarie e il regolamento collegato, il deflusso di cassa è di $ 1,251. Approva nella conversazione. L'applicazione client ripete la chiamata con il codice di conferma. Controlla la voce con <code>list_transactions</code>.</li></ol></section>
-<section><h2>Acquisto di quote di fondi e riscatto</h2><p>Per un fondo esistente da CNY, “Sottoscrivi per 800 unità confermate a NAV 1.25, con una commissione di ¥2” corrisponde a <code>record_buy</code>. "Riscatta 300 unità a NAV 1.30, tariffa ¥1" mappata su <code>record_sell</code>. Fornire le date di esecuzione effettive. Esaminateli separatamente o richiedete un'anteprima batch. La vendita richiede unità sufficienti alla data di negoziazione.</p></section><section><h2>Domande frequenti</h2><h3>Il mio assistente può leggere uno screenshot?</h3><p>Dipende dall&#x27;applicazione client e dal formato del file. Chiedigli di estrarre una bozza di tabella e contrassegnare i campi illeggibili. WorthTrail MCP riceve argomenti strutturati. L&#x27;importatore di screenshot separato sul dispositivo dell&#x27;app crea partecipazioni.</p><h3>Effettua un ordine in tempo reale?</h3><p>No. La modifica aggiorna il tuo registro personale. Le quotazioni possono essere aggiornate in modo indipendente. L&#x27;accesso al broker e la connessione per l&#x27;instradamento degli ordini sono esterni a questo flusso di lavoro.</p></section><p class="availability">I batch di transazioni native sono arrivati su Mac in 1.4.64. Le sessioni LAN iPhone e iPad sono arrivate in 1.4.65. Regole controllate rispetto a 1.4.69.</p><section><h2>Guide correlate</h2><ul><li><a href="/it/mcp/">Consultare il patrimonio e registrare le operazioni</a></li><li><a href="/it/guides/bulk-investment-transactions/">Registrare insieme le operazioni di un estratto conto</a></li><li><a href="/it/guides/investment-performance/">Capire come cambiano le posizioni e il rendimento</a></li><li><a href="/it/mcp/tools/transactions/">Operazioni di investimento e movimenti di liquidità</a></li><li><a href="/it/changelog/">Cronologia delle versioni per il portafoglio e MCP</a></li></ul></section>
+<section><h2>Acquisto di quote di fondi e riscatto</h2><p>Per un fondo esistente da CNY, “Sottoscrivi per 800 unità confermate a NAV 1.25, con una commissione di ¥2” corrisponde a <code>record_buy</code>. "Riscatta 300 unità a NAV 1.30, tariffa ¥1" mappata su <code>record_sell</code>. Fornire le date di esecuzione effettive. Esaminateli separatamente o richiedete un'anteprima batch. La vendita richiede unità sufficienti alla data di negoziazione.</p></section><section><h2>Domande frequenti</h2><h3>Il mio assistente può leggere uno screenshot?</h3><p>Dipende dall&#x27;applicazione client e dal formato del file. Chiedigli di estrarre una bozza di tabella e contrassegnare i campi illeggibili. WorthTrail MCP riceve argomenti strutturati. L&#x27;importatore di screenshot separato sul dispositivo dell&#x27;app crea partecipazioni.</p><h3>Effettua un ordine in tempo reale?</h3><p>No. La modifica aggiorna il tuo registro personale. Le quotazioni possono essere aggiornate in modo indipendente. L&#x27;accesso al broker e la connessione per l&#x27;instradamento degli ordini sono esterni a questo flusso di lavoro.</p></section><p class="availability">I batch di transazioni native sono arrivati su Mac in 1.4.64. Le sessioni LAN iPhone e iPad sono arrivate in 1.4.65. Regole controllate rispetto a 1.4.69.</p><section><h2>Guide correlate</h2><ul><li><a href="/it/mcp/">Consultare il patrimonio e registrare le operazioni</a></li><li><a href="/it/guides/bulk-investment-transactions/">Registrare insieme le operazioni di un estratto conto</a></li><li><a href="/it/guides/investment-performance/">Capire come cambiano le posizioni e il rendimento</a></li><li><a href="/it/mcp/tools/transactions/">Operazioni di investimento e movimenti di liquidità</a></li><li><a href="/it/changelog/">Cronologia delle versioni</a></li></ul></section>
     <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163">Scarica su App Store</a></p>
   </div>
-<p class="page-updated container-narrow">Aggiornato il <time datetime="2026-12-11">2026-12-11</time></p>
+<p class="page-updated container-narrow">Aggiornato il <time datetime="2026-12-12">2026-12-12</time></p>
 </main>
   <footer class="site-footer">
     <div class="container">

@@ -93,8 +93,8 @@ AED · AFN · ALL · AMD · AOA · ARS · AUD · AZN · BAM · BBD · BDT · BHD
 
 - [Se formuen og registrer handler](https://worthtrail.app/no/mcp/)
 - [Registrer handlene fra en kontoutskrift samlet](https://worthtrail.app/no/guides/bulk-investment-transactions/)
-- [Versjonshistorikk for porteføljen og MCP](https://worthtrail.app/no/changelog/)
+- [Versjonshistorikk](https://worthtrail.app/no/changelog/)
 
 [Last ned i App Store](https://apps.apple.com/app/id6777620163)
 
-Oppdatert 2026-12-11
+Oppdatert 2026-12-12

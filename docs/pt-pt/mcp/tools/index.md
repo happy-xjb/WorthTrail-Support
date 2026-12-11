@@ -93,8 +93,8 @@ AED · AFN · ALL · AMD · AOA · ARS · AUD · AZN · BAM · BBD · BDT · BHD
 
 - [Consultar o património e registar operações de investimento](https://worthtrail.app/pt-pt/mcp/)
 - [Registar em lote as operações de um extrato da corretora](https://worthtrail.app/pt-pt/guides/bulk-investment-transactions/)
-- [Histórico de versões da carteira e do MCP](https://worthtrail.app/pt-pt/changelog/)
+- [Histórico de versões](https://worthtrail.app/pt-pt/changelog/)
 
 [Descarregar na App Store](https://apps.apple.com/app/id6777620163)
 
-Atualizado em 2026-12-11
+Atualizado em 2026-12-12

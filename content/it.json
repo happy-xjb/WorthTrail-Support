@@ -315,14 +315,7 @@
         "Focus patrimonio e IRR",
         "Formule personalizzate"
       ],
-      [
-        "IA locale / Server MCP",
-        "<strong>Server MCP locale integrato (Mac e LAN iOS)</strong>",
-        "Nessun MCP locale",
-        "Nessun MCP locale",
-        "Nessun MCP locale",
-        "Configurazione manuale"
-      ],
+      "mcp_comparison",
       [
         "Prezzi",
         "<strong>Gratis (10 voci, tutto); $2,99/m, $19,99/a o $49,99 a vita</strong>",
@@ -462,7 +455,17 @@
         "Freemium; Finary Plus (~149+ €/anno)",
         "Freemium; abbonamenti (~150–300+ $/anno)"
       ]
-    ]
+    ],
+    "mcp_comparison": {
+      "label": "Connessione MCP",
+      "products": {
+        "WorthTrail": "<strong>MCP locale sul dispositivo (loopback su Mac o rete privata su iPhone e iPad)</strong>",
+        "Monarch Money": "MCP remoto ospitato nel cloud (lettura e modifiche autorizzate)",
+        "Copilot Money": "MCP remoto ospitato nel cloud (sola lettura)",
+        "Kubera": "MCP remoto ospitato nel cloud (connettore personalizzato di Claude)",
+        "Fogli di calcolo": "Configurazione manuale"
+      }
+    }
   },
   "mcp": {
     "title": "Consultare il patrimonio e registrare le operazioni | WorthTrail MCP",

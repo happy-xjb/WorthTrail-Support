@@ -36,8 +36,8 @@ Inbyggda transaktionsbatcher kom till Mac i 1.4.64. iPhone och iPad LAN-sessione
 - [Registrera affärerna från ett kontoutdrag i en omgång](https://worthtrail.app/sv/guides/bulk-investment-transactions/)
 - [Förstå förändringar i innehav och avkastning](https://worthtrail.app/sv/guides/investment-performance/)
 - [Värdepappersaffärer och kontotransaktioner](https://worthtrail.app/sv/mcp/tools/transactions/)
-- [Versionshistorik för portföljen och MCP](https://worthtrail.app/sv/changelog/)
+- [Versionshistorik](https://worthtrail.app/sv/changelog/)
 
 [Ladda ner på App Store](https://apps.apple.com/app/id6777620163)
 
-Uppdaterad 2026-12-11
+Uppdaterad 2026-12-12

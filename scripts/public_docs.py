@@ -4,6 +4,7 @@ from __future__ import annotations
 import html
 import json
 import re
+from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin
@@ -137,6 +138,15 @@ def render_body(article: dict, faq_heading: str) -> str:
     return body
 
 
+def comparison_rows(table: dict, mcp: dict | None) -> list[list[str]]:
+    """Reuse connection facts in the overview and the individual comparison tables."""
+    return [
+        [mcp["label"], *(mcp["products"][name] for name in table["table_headers"][1:])]
+        if row == "mcp_comparison" else row
+        for row in table["table_rows"]
+    ]
+
+
 def schema_rows(schema: dict, tool: str, copy: dict, prefix: str = "") -> list[str]:
     rows = []
     fields = schema.get("properties", {})
@@ -203,9 +213,47 @@ def reference_section(tool: dict, note: dict, copy: dict) -> str:
             f'<pre><code>{html.escape(example)}</code></pre></section>')
 
 
+def published_releases(release: dict) -> dict:
+    listed = release["published_releases"]
+    by_anchor = {item["anchor"]: item for item in listed}
+    by_platform = set()
+    previous_date = date.max
+    if len(by_anchor) != len(listed):
+        raise ValueError("Duplicate changelog anchor")
+    for item in listed:
+        released_on = date.fromisoformat(item["date"])
+        if released_on > previous_date:
+            raise ValueError("Order published releases by date, newest first")
+        previous_date = released_on
+        for platform in item["platforms"]:
+            key = (platform, item["version"])
+            if key in by_platform:
+                raise ValueError(f"Duplicate published version: {key}")
+            by_platform.add(key)
+    latest_ios = next((item["version"] for item in listed if "ios" in item["platforms"]), None)
+    if latest_ios != release["ios_version"]:
+        raise ValueError("The latest public iOS version must match the changelog")
+    return by_anchor
+
+
+def localize_release_sections(article: dict, releases: dict, lang: str) -> None:
+    sections = {section["id"]: section for section in article["sections"]}
+    if sections.keys() != releases.keys() or len(sections) != len(article["sections"]):
+        raise ValueError(f"Changelog entries do not match the published releases for {lang}")
+    article["sections"] = []
+    for anchor, item in releases.items():
+        platforms = article["platforms"]["+".join(item["platforms"])]
+        heading = f'{item["version"]} · {item["date"]} · {platforms}'
+        body = sections[anchor]["body"]
+        if not plain_text(body):
+            raise ValueError(f"Missing changelog text for {lang} {anchor}")
+        article["sections"].append({"id": anchor, "heading": heading, "body": body})
+
+
 def load_articles(content: Path, catalog: list[dict], notes: dict, release: dict, languages: list[dict], localized: dict) -> dict:
     if {t["name"] for t in catalog} != set(notes):
         raise ValueError("Reconcile editorial coverage with the released tools/list catalog")
+    releases = published_releases(release)
     by_lang = {}
     for cfg in languages:
         lang = cfg["id"]
@@ -219,6 +267,7 @@ def load_articles(content: Path, catalog: list[dict], notes: dict, release: dict
         if set(copy["groups"]) != {note["group"] for note in notes.values()}:
             raise ValueError(f"Incomplete tool families for {lang}")
         pages = json.loads((content / "articles" / f"{lang}.json").read_text())
+        localize_release_sections(pages["changelog"], releases, lang)
         group_links = []
         for group, title in copy["groups"].items():
             members = [t for t in catalog if notes[t["name"]]["group"] == group]
@@ -327,6 +376,10 @@ def render_llms(docs, origin, localized, articles, catalog, notes, longtail, lan
             if route == "faq":
                 continue
             full.extend(["", f"## [{title}]({origin}{prefix}{route}/)"])
+            if route == "vs" and (mcp := core["vs"].get("mcp_comparison")):
+                full.extend(["", f'### {mcp["label"]}', ""])
+                for product in core["vs"]["table_headers"][1:]:
+                    full.append(f'- {product}: {plain_text(mcp["products"][product])}')
             if article is None:
                 continue
             full.extend(["", plain_text(article["lead"])])

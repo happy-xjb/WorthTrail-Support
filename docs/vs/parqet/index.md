@@ -13,7 +13,7 @@ Parqet and getquin are popular European portfolio and dividend trackers with web
 
 - Zero vendor cloud and zero account registration—everything stays on your Apple devices and optional private iCloud.
 - Complete net worth in one place: not just stocks and ETFs, but also fixed-term deposits, cash accounts, real estate, custom assets, and mortgages/debts.
-- Built-in FIRE planning, target allocation rebalancing, P&L calendar, dividend calendar, and a built-in local MCP server (Mac & iOS LAN).
+- Built-in FIRE planning, target allocation rebalancing, P&L calendar, dividend calendar, and a built-in local MCP server (Mac loopback or iPhone/iPad on a private LAN).
 - All features free up to 10 items, then US$19.99/yr or US$49.99 one-time Lifetime instead of €60–€150+/year subscriptions.
 
 ### Choose Parqet or getquin if you want…
@@ -29,7 +29,7 @@ Parqet and getquin are popular European portfolio and dividend trackers with web
 | Net Worth Scope | Full net worth: stocks, ETFs, crypto, term deposits, cash, property & debts | Primarily stock, ETF & dividend portfolios |
 | Broker PDF / Open Banking | Manual, CSV & on-device screenshot OCR (no bank login) | Strong EU broker PDF import / Open Banking |
 | Dividends, FIRE & Rebalancing | Built-in (no feature paywall) | Strong dividends; advanced analytics gated by paid tiers |
-| Local AI / MCP | Built-in local MCP server (Mac & iOS LAN) | No local MCP server |
+| MCP connection | Local MCP on your device (Mac loopback or iPhone/iPad over a private LAN) | Parqet: cloud-hosted Remote MCP for Claude |
 | Pricing | Free (10 items); $19.99/yr or $49.99 Lifetime | Freemium; paid tiers (~€60–€150+/yr) |
 
 Third-party pricing and features are approximate and may change; check Parqet and getquin’s official websites for current details.
@@ -59,4 +59,4 @@ Yes. WorthTrail is localized in 45+ languages including German, French, Spanish,
 - [No-Bank-Login Net Worth Tracker Guide](https://worthtrail.app/guides/no-bank-login-net-worth-tracker/)
 - [Local MCP Server Guide](https://worthtrail.app/mcp/)
 
-Updated 2026-12-11
+Updated 2026-12-12

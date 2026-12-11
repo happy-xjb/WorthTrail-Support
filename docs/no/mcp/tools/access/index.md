@@ -102,8 +102,8 @@ Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
 - [Oversikt over MCP-verktøy](https://worthtrail.app/no/mcp/tools/)
 - [Se formuen og registrer handler](https://worthtrail.app/no/mcp/)
-- [Versjonshistorikk for porteføljen og MCP](https://worthtrail.app/no/changelog/)
+- [Versjonshistorikk](https://worthtrail.app/no/changelog/)
 
 [Last ned i App Store](https://apps.apple.com/app/id6777620163)
 
-Oppdatert 2026-12-11
+Oppdatert 2026-12-12

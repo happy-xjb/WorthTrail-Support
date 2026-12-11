@@ -393,8 +393,8 @@ Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `c
 
 - [MCP-Werkzeugreferenz](https://worthtrail.app/de/mcp/tools/)
 - [Bestände abfragen und Wertpapiergeschäfte erfassen](https://worthtrail.app/de/mcp/)
-- [Versionsverlauf für Portfolio und MCP](https://worthtrail.app/de/changelog/)
+- [Versionsverlauf](https://worthtrail.app/de/changelog/)
 
 [Im App Store laden](https://apps.apple.com/app/id6777620163)
 
-Aktualisiert am 2026-12-11
+Aktualisiert am 2026-12-12

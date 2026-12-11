@@ -393,8 +393,8 @@ Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_u
 
 - [Oversigt over MCP-værktøjer](https://worthtrail.app/da/mcp/tools/)
 - [Se din formue og registrer handler](https://worthtrail.app/da/mcp/)
-- [Versionshistorik for porteføljen og MCP](https://worthtrail.app/da/changelog/)
+- [Udgivelseshistorik](https://worthtrail.app/da/changelog/)
 
 [Hent i App Store](https://apps.apple.com/app/id6777620163)
 
-Opdateret 2026-12-11
+Opdateret 2026-12-12

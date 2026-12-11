@@ -36,8 +36,8 @@ Native Transaktionsstapel kamen im Jahr 1.4.64 auf dem Mac an. iPhone und iPad L
 - [Historische Wertpapiergeschäfte aus einer Abrechnung gesammelt erfassen](https://worthtrail.app/de/guides/bulk-investment-transactions/)
 - [Wertentwicklung und Ergebnis einer Position nachvollziehen](https://worthtrail.app/de/guides/investment-performance/)
 - [Wertpapiergeschäfte und Kontobuchungen](https://worthtrail.app/de/mcp/tools/transactions/)
-- [Versionsverlauf für Portfolio und MCP](https://worthtrail.app/de/changelog/)
+- [Versionsverlauf](https://worthtrail.app/de/changelog/)
 
 [Im App Store laden](https://apps.apple.com/app/id6777620163)
 
-Aktualisiert am 2026-12-11
+Aktualisiert am 2026-12-12

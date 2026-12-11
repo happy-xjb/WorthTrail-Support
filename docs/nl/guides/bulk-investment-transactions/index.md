@@ -42,8 +42,8 @@ Native transactiebatches zijn in 1.4.64 op de Mac aangekomen. iPhone en iPad LAN
 - [Dividend en controle van rekeningoverzichten](https://worthtrail.app/nl/mcp/tools/income/)
 - [De portefeuille opvragen en een transactie boeken met Claude Code](https://worthtrail.app/nl/guides/claude-mcp-net-worth-tracker/)
 - [Aandelen- en fondstransacties boeken met Codex](https://worthtrail.app/nl/guides/codex-investment-tracking/)
-- [Versiegeschiedenis van de portefeuille en MCP](https://worthtrail.app/nl/changelog/)
+- [Versiegeschiedenis](https://worthtrail.app/nl/changelog/)
 
 [Download in de App Store](https://apps.apple.com/app/id6777620163)
 
-Bijgewerkt op 2026-12-11
+Bijgewerkt op 2026-12-12

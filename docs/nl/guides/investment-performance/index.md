@@ -31,8 +31,8 @@ Geverifieerd met WorthTrail 1.4.69 voor iOS/iPadOS 17+ en macOS 14+.
 - [Posities, geldsaldi en schulden over meerdere rekeningen bekijken](https://worthtrail.app/nl/guides/multi-account-portfolio/)
 - [Aandelen- en fondstransacties vastleggen met een AI-assistent](https://worthtrail.app/nl/guides/ai-investment-tracker/)
 - [Portefeuille, rendement en snapshots](https://worthtrail.app/nl/mcp/tools/portfolio/)
-- [Versiegeschiedenis van de portefeuille en MCP](https://worthtrail.app/nl/changelog/)
+- [Versiegeschiedenis](https://worthtrail.app/nl/changelog/)
 
 [Download in de App Store](https://apps.apple.com/app/id6777620163)
 
-Bijgewerkt op 2026-12-11
+Bijgewerkt op 2026-12-12

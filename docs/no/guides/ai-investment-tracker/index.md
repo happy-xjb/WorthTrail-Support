@@ -36,8 +36,8 @@ Innfødte transaksjonsgrupper kom på Mac i 1.4.64. iPhone og iPad LAN-økter an
 - [Registrer handlene fra en kontoutskrift samlet](https://worthtrail.app/no/guides/bulk-investment-transactions/)
 - [Forstå endringer i beholdning og avkastning](https://worthtrail.app/no/guides/investment-performance/)
 - [Verdipapirhandler og kontobevegelser](https://worthtrail.app/no/mcp/tools/transactions/)
-- [Versjonshistorikk for porteføljen og MCP](https://worthtrail.app/no/changelog/)
+- [Versjonshistorikk](https://worthtrail.app/no/changelog/)
 
 [Last ned i App Store](https://apps.apple.com/app/id6777620163)
 
-Oppdatert 2026-12-11
+Oppdatert 2026-12-12

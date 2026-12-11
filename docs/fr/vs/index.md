@@ -15,7 +15,7 @@ Chaque outil patrimonial répond à un besoin différent. Voici une comparaison 
 | Multidevise & marchés mondiaux | Multidevise natif ; actions mondiales, ETF, crypto, dépôts | Surtout US / Canada | Surtout US | Très bon global & multidevise | Manuel / formules |
 | Budget et flux de dépenses | Pas une app de budget | Fort | Fort | Pas une app de budget | Manuel |
 | Dividendes, FIRE & rééquilibrage | Intégrés | Objectifs / retraite basiques | Investissements basiques | Axé patrimoine & TRI | Formules personnalisées |
-| IA locale / Serveur MCP | Serveur MCP local intégré (Mac & LAN iOS) | Pas de MCP local | Pas de MCP local | Pas de MCP local | Configuration manuelle |
+| Connexion MCP | MCP local sur l’appareil (boucle locale sur Mac, réseau privé sur iPhone et iPad) | MCP distant hébergé dans le cloud (lecture et modifications autorisées) | MCP distant hébergé dans le cloud (lecture seule) | MCP distant hébergé dans le cloud (connecteur Claude personnalisé) | Configuration manuelle |
 | Modèle tarifaire | Gratuit (10 éléments, tout inclus) ; 2,99 $/m, 19,99 $/an ou 49,99 $ à vie | Abonnement seul (~99,99 $/an) | Abonnement seul (~95 $/an) | Abonnement seul (~199+ $/an) | Gratuit / suite bureautique |
 | Plateformes | iPhone, iPad, Mac | Web, iOS, Android | iOS, Mac, Web | Web, iOS, Android | Multiplateforme |
 
@@ -78,4 +78,4 @@ Comment WorthTrail se positionne face aux outils populaires en France, en Allema
 Commencez gratuitement avec toutes les fonctionnalités jusqu’à 10 éléments — sans inscription et sans connexion bancaire.
 [Télécharger sur l’App Store](https://apps.apple.com/app/id6777620163) [Lire la FAQ](https://worthtrail.app/fr/faq/)
 
-Mis à jour le 2026-12-11
+Mis à jour le 2026-12-12

@@ -152,8 +152,8 @@ Tuloskentät (soveltuvin osin) · `underlying` · `expirations` · `contracts`
 
 - [MCP-työkalujen viiteopas](https://worthtrail.app/fi/mcp/tools/)
 - [Tarkista varallisuus ja kirjaa sijoitustapahtumat](https://worthtrail.app/fi/mcp/)
-- [Salkun ja MCP:n versiohistoria](https://worthtrail.app/fi/changelog/)
+- [Versiohistoria](https://worthtrail.app/fi/changelog/)
 
 [Lataa App Storesta](https://apps.apple.com/app/id6777620163)
 
-Päivitetty 2026-12-11
+Päivitetty 2026-12-12

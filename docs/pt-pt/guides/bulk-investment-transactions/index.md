@@ -42,8 +42,8 @@ Os lotes de transações nativas chegaram ao Mac em 1.4.64. As sessões LAN iPho
 - [Dividendos e reconciliação de extratos](https://worthtrail.app/pt-pt/mcp/tools/income/)
 - [Consultar a carteira e registar operações com o Claude Code](https://worthtrail.app/pt-pt/guides/claude-mcp-net-worth-tracker/)
 - [Registar operações sobre ações e fundos com o Codex](https://worthtrail.app/pt-pt/guides/codex-investment-tracking/)
-- [Histórico de versões da carteira e do MCP](https://worthtrail.app/pt-pt/changelog/)
+- [Histórico de versões](https://worthtrail.app/pt-pt/changelog/)
 
 [Descarregar na App Store](https://apps.apple.com/app/id6777620163)
 
-Atualizado em 2026-12-11
+Atualizado em 2026-12-12

@@ -36,8 +36,8 @@ Native transactiebatches zijn in 1.4.64 op de Mac aangekomen. iPhone en iPad LAN
 - [Transacties uit een rekeningoverzicht in één keer invoeren](https://worthtrail.app/nl/guides/bulk-investment-transactions/)
 - [Veranderingen in posities en rendement verklaren](https://worthtrail.app/nl/guides/investment-performance/)
 - [Beleggingstransacties en geldmutaties](https://worthtrail.app/nl/mcp/tools/transactions/)
-- [Versiegeschiedenis van de portefeuille en MCP](https://worthtrail.app/nl/changelog/)
+- [Versiegeschiedenis](https://worthtrail.app/nl/changelog/)
 
 [Download in de App Store](https://apps.apple.com/app/id6777620163)
 
-Bijgewerkt op 2026-12-11
+Bijgewerkt op 2026-12-12

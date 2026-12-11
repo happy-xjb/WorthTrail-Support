@@ -13,7 +13,7 @@ Portfolio Performance is the gold-standard free, open-source desktop accounting 
 
 - A fast, native Apple experience across iPhone, iPad, and Mac with automatic private iCloud sync instead of managing desktop XML files.
 - Quick on-device CSV or broker screenshot OCR import, fixed-term deposits with maturity reminders, liabilities/mortgages, and Home Screen privacy widgets.
-- Built-in FIRE progress & sustainability estimates, dividend calendar, rebalancing calculator, and a local MCP server (Mac & iOS LAN) for Claude Code or Codex.
+- Built-in FIRE progress & sustainability estimates, dividend calendar, rebalancing calculator, and a local MCP server (Mac loopback or iPhone/iPad on a private LAN) for Claude Code or Codex.
 
 ### Choose Portfolio Performance if you want…
 
@@ -29,7 +29,7 @@ Portfolio Performance is the gold-standard free, open-source desktop accounting 
 | Bank Login | None | None (manual / PDF & CSV import) |
 | iPhone, iPad & Mac Sync | Native iOS, iPadOS & macOS with iCloud sync | Desktop-first (Java); companion mobile app |
 | Full Net Worth & FIRE | Stocks, ETFs, crypto, term deposits, property, debts & FIRE planner | Deep investment accounting (stocks, ETFs, cash) |
-| Local AI / MCP | Built-in local MCP server (Mac & iOS LAN) | No built-in MCP server |
+| MCP connection | Local MCP on your device (Mac loopback or iPhone/iPad over a private LAN) | Experimental Local MCP on desktop (loopback) |
 | Pricing | Free (10 items); $19.99/yr or $49.99 Lifetime | Free open-source desktop (paid mobile sync) |
 
 Both tools respect user privacy and avoid third-party cloud lock-in; choose based on whether you prefer desktop-first open-source accounting or a native Apple workflow.
@@ -59,4 +59,4 @@ No. WorthTrail is native to iPhone, iPad, and Mac. If you need Windows or Linux 
 - [No-Bank-Login Net Worth Tracker Guide](https://worthtrail.app/guides/no-bank-login-net-worth-tracker/)
 - [Local MCP Server Guide](https://worthtrail.app/mcp/)
 
-Updated 2026-12-11
+Updated 2026-12-12

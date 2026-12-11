@@ -493,8 +493,8 @@
 
 - [MCP 工具參考](https://worthtrail.app/zh-hant/mcp/tools/)
 - [用 AI 查詢資產並確認投資交易](https://worthtrail.app/zh-hant/mcp/)
-- [投資記帳與 MCP 更新記錄](https://worthtrail.app/zh-hant/changelog/)
+- [版本更新紀錄](https://worthtrail.app/zh-hant/changelog/)
 
 [前往 App Store 下載](https://apps.apple.com/app/id6777620163)
 
-最後更新 2026-12-11
+最後更新 2026-12-12

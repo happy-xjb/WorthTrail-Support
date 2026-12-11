@@ -93,8 +93,8 @@ AED · AFN · ALL · AMD · AOA · ARS · AUD · AZN · BAM · BBD · BDT · BHD
 
 - [Bestände abfragen und Wertpapiergeschäfte erfassen](https://worthtrail.app/de/mcp/)
 - [Historische Wertpapiergeschäfte aus einer Abrechnung gesammelt erfassen](https://worthtrail.app/de/guides/bulk-investment-transactions/)
-- [Versionsverlauf für Portfolio und MCP](https://worthtrail.app/de/changelog/)
+- [Versionsverlauf](https://worthtrail.app/de/changelog/)
 
 [Im App Store laden](https://apps.apple.com/app/id6777620163)
 
-Aktualisiert am 2026-12-11
+Aktualisiert am 2026-12-12

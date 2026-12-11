@@ -315,14 +315,7 @@
         "Fokus Nettovermögen &amp; IRR",
         "Eigene Formeln"
       ],
-      [
-        "Lokale KI / MCP-Server",
-        "<strong>Integrierter lokaler MCP (Mac &amp; iOS-LAN)</strong>",
-        "Kein lokaler MCP",
-        "Kein lokaler MCP",
-        "Kein lokaler MCP",
-        "Eigenbau erforderlich"
-      ],
+      "mcp_comparison",
       [
         "Preismodell",
         "<strong>Gratis (10 Positionen, alle Funktionen); $2,99/Mo., $19,99/J. oder $49,99 einmalig</strong>",
@@ -462,7 +455,17 @@
         "Freemium; Finary Plus (~149+ €/Jahr)",
         "Freemium; Abos (~150–300+ $/Jahr)"
       ]
-    ]
+    ],
+    "mcp_comparison": {
+      "label": "MCP-Verbindung",
+      "products": {
+        "WorthTrail": "<strong>Lokaler MCP auf dem Gerät (Mac-Loopback oder iPhone/iPad im privaten LAN)</strong>",
+        "Monarch Money": "Cloudbasierter Remote-MCP (Lesen und freigegebene Änderungen)",
+        "Copilot Money": "Cloudbasierter Remote-MCP (nur Lesezugriff)",
+        "Kubera": "Cloudbasierter Remote-MCP (benutzerdefinierter Claude-Connector)",
+        "Tabellen": "Eigenbau erforderlich"
+      }
+    }
   },
   "mcp": {
     "title": "Bestände abfragen und Wertpapiergeschäfte erfassen | WorthTrail MCP",

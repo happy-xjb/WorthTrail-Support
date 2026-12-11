@@ -31,8 +31,8 @@ Verifisert med WorthTrail 1.4.69 for iOS/iPadOS 17+ og macOS 14+.
 - [Se beholdninger, kontosaldoer og gjeld på tvers av kontoer](https://worthtrail.app/no/guides/multi-account-portfolio/)
 - [Registrer aksje- og fondshandler med en KI-assistent](https://worthtrail.app/no/guides/ai-investment-tracker/)
 - [Portefølje, avkastning og øyeblikksbilder](https://worthtrail.app/no/mcp/tools/portfolio/)
-- [Versjonshistorikk for porteføljen og MCP](https://worthtrail.app/no/changelog/)
+- [Versjonshistorikk](https://worthtrail.app/no/changelog/)
 
 [Last ned i App Store](https://apps.apple.com/app/id6777620163)
 
-Oppdatert 2026-12-11
+Oppdatert 2026-12-12

@@ -15,7 +15,7 @@ Olika verktyg löser olika behov. Här är en rak jämförelse av WorthTrail mot
 | Flera valutor & globala börser | Inbyggd multivaluta; globala aktier, ETF:er, krypto, bundet | Främst USA / Kanada | Främst USA | Stark globalt & multivaluta | Manuellt / egna formler |
 | Budget & bankutgifter | Ingen budgetapp | Stark | Stark | Ingen budgetapp | Manuellt |
 | Utdelningar, FIRE & ombalansering | Inbyggt | Enkla mål | Enkla investeringar | Fokus förmögenhet & IRR | Egna formler |
-| Lokal AI / MCP-server | Inbyggd lokal MCP (Mac & iOS-LAN) | Ingen lokal MCP | Ingen lokal MCP | Ingen lokal MCP | Egen konfigurering |
+| MCP-anslutning | Lokal MCP på enheten (loopback på Mac eller privat nätverk på iPhone och iPad) | Molnbaserad fjärr-MCP (läsning och godkända ändringar) | Molnbaserad fjärr-MCP (endast läsning) | Molnbaserad fjärr-MCP (anpassad Claude-anslutning) | Egen konfigurering |
 | Prismodell | Gratis (10 poster, allt); $2,99/m, $19,99/år eller $49,99 livstid | Endast prenumeration (~$99,99/år) | Endast prenumeration (~$95/år) | Endast prenumeration (~$199+/år) | Gratis / kontorspaket |
 | Plattformar | iPhone, iPad, Mac | Webb, iOS, Android | iOS, Mac, Webb | Webb, iOS, Android | Plattformsoberoende |
 
@@ -78,4 +78,4 @@ Så står sig WorthTrail mot populära europeiska och internationella investerin
 Börja gratis med alla funktioner upp till 10 poster — utan konto och utan bankinloggning.
 [Ladda ner på App Store](https://apps.apple.com/app/id6777620163) [Läs FAQ](https://worthtrail.app/sv/faq/)
 
-Uppdaterad 2026-12-11
+Uppdaterad 2026-12-12

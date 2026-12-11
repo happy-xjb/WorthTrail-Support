@@ -93,8 +93,8 @@ AED · AFN · ALL · AMD · AOA · ARS · AUD · AZN · BAM · BBD · BDT · BHD
 
 - [Tarkista varallisuus ja kirjaa sijoitustapahtumat](https://worthtrail.app/fi/mcp/)
 - [Kirjaa tiliotteen kaupat yhtenä eränä](https://worthtrail.app/fi/guides/bulk-investment-transactions/)
-- [Salkun ja MCP:n versiohistoria](https://worthtrail.app/fi/changelog/)
+- [Versiohistoria](https://worthtrail.app/fi/changelog/)
 
 [Lataa App Storesta](https://apps.apple.com/app/id6777620163)
 
-Päivitetty 2026-12-11
+Päivitetty 2026-12-12

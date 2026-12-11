@@ -76,7 +76,7 @@ Yes. WorthTrail includes a dividend calendar with ex-date booking and tax-adjust
 
 ### How does the local MCP server work on Mac, iPhone, and iPad?
 
-WorthTrail includes an optional local Streamable HTTP MCP server secured with an Apple Keychain Bearer token for Claude Code or Codex. On Mac it listens on localhost (http://127.0.0.1:47821/mcp); on iPhone and iPad it runs as a foreground local-network session over private Wi-Fi or Personal Hotspot (http://<local-ip>:47821/mcp) so AI agents on a nearby Windows or Mac computer can connect directly without installing anything extra. Write actions are disabled by default and always require a two-step preview and confirmation code. See the Local MCP guide.
+WorthTrail has an optional Local MCP server for Claude Code, Codex and other compatible clients. On Mac, it uses loopback on the same Mac at http://127.0.0.1:47821/mcp by default. On iPhone and iPad, it hosts a foreground LAN session that a Windows PC or Mac can reach on the same trusted Wi-Fi or Personal Hotspot. The connection uses a Bearer token stored in Apple Keychain and needs no WorthTrail cloud relay. Agent Access is off by default. Recording is enabled separately and requires a preview and confirmation. See the Local MCP guide.
 
 ### Can I export my data or back it up locally?
 
@@ -87,6 +87,14 @@ Yes. You can export password-encrypted local backups (and restore them anytime),
 WorthTrail is available on iPhone, iPad, and Mac via the Apple App Store. It is localized in 45+ languages. Android and web versions are not currently available.
 
 ## [WorthTrail vs Popular Net Worth Trackers](https://worthtrail.app/vs/)
+
+### MCP connection
+
+- WorthTrail: Local MCP on your device (Mac loopback or iPhone/iPad over a private LAN)
+- Monarch Money: Cloud-hosted Remote MCP (reads and approved updates)
+- Copilot Money: Cloud-hosted Remote MCP (read-only)
+- Kubera: Cloud-hosted Remote MCP (custom Claude connector)
+- Spreadsheets: Requires custom setup
 
 ## [How can we help?](https://worthtrail.app/support/)
 
@@ -197,7 +205,7 @@ Holdings without a recorded cost can still have a market value. The cost report 
 
 ## [Use Claude Code to read your portfolio and record a trade](https://worthtrail.app/guides/claude-mcp-net-worth-tracker/)
 
-Use Claude Code on the computer that can reach WorthTrail. Start with a read such as “What are my total assets and liabilities?” Enable recording when you want Claude to draft and apply ledger entries.
+Run Claude Code on the Mac that hosts WorthTrail, or use a nearby Windows PC or Mac on the same trusted Wi-Fi or Personal Hotspot as your iPhone or iPad. Keep WorthTrail in the foreground for the mobile session. Start with a read such as “What are my total assets and liabilities?” Enable recording when you want Claude Code to draft and apply ledger entries.
 
 ### Connect from the terminal
 
@@ -330,35 +338,60 @@ On success, check status and change_id, then call list_transactions with the sam
 
 AED · AFN · ALL · AMD · AOA · ARS · AUD · AZN · BAM · BBD · BDT · BHD · BMD · BND · BOB · BRL · BSD · BTN · BWP · BYN · BZD · CAD · CDF · CHF · CLP · CNY · COP · CRC · CVE · CZK · DKK · DOP · DZD · EGP · EUR · FJD · GBP · GEL · GHS · GMD · GTQ · GYD · HKD · HNL · HUF · IDR · ILS · INR · IQD · ISK · JMD · JOD · JPY · KES · KGS · KHR · KRW · KWD · KYD · KZT · LAK · LBP · LKR · LRD · LYD · MAD · MDL · MGA · MKD · MMK · MNT · MOP · MRU · MUR · MVR · MWK · MXN · MYR · MZN · NAD · NGN · NIO · NOK · NPR · NZD · OMR · PAB · PEN · PGK · PHP · PKR · PLN · PYG · QAR · RON · RSD · RUB · RWF · SAR · SBD · SCR · SEK · SGD · SLE · SRD · STN · SZL · THB · TJS · TMT · TND · TOP · TRY · TTD · TWD · TZS · UAH · UGX · USD · UYU · UZS · VES · VND · VUV · XAF · XCD · XOF · YER · ZAR · ZMW · ZWG
 
-## [Investment tracking and MCP release history](https://worthtrail.app/changelog/)
+## [Release history](https://worthtrail.app/changelog/)
 
-These milestones identify the platform that shipped each capability. Recent entries use UTC dates from Apple’s version history. The first Mac release uses the date shown on the German storefront. Apple version history.
+Browse recent releases and earlier milestones. Each entry shows the platforms and date listed in the App Store. Apple version history.
 
-### 1.4.69 · December 10, 2026 · iPhone and iPad
+### 1.4.69 · 2026-12-10 · iPhone and iPad
 
-Performance has a simpler scope selector and module ordering. The CSV example uses the regional currency and import previews use local number formats.
+Simplified the scope selector on the Performance page.
+Reorder Performance modules from the bottom of the page.
+Polished German, Korean, Norwegian, Danish, Swedish, and Dutch translations.
+CSV import examples now use your region’s currency.
+Import previews follow local number and currency formats.
+Percentages and percentage points follow local formats.
+Fixed duplicate currency codes in liability details.
+Fixed the units label in recurring investment details.
 
-### 1.4.68 · December 9, 2026 · iPhone and iPad
+### 1.4.68 · 2026-12-09 · iPhone and iPad
 
-Explore composition over time by currency and filter assets, performance and history by currency. Read the performance guide.
+View asset allocation and its history by currency.
+Filter by currency across Assets, Performance, and transaction history.
+Improved translations and financial terminology across several languages.
+Fixed a brief reload of manually priced asset history at launch.
+Read the performance guide.
 
-### 1.4.65 · December 4, 2026 · iPhone, iPad and Mac
+### 1.4.67 · 2026-12-07 · iPhone, iPad and Mac
+
+Record rewards received as additional units in your holdings.
+Record fees when closing positions, including batch closes and option expirations.
+AI agents can edit closing records and record option expiration fees.
+Encrypted backup dialogs work again and show export and restore progress.
+Fixed unnecessary history rebuilds at startup.
+
+### 1.4.66 · 2026-12-04 · iPhone, iPad and Mac
+
+Faster startup when opening the app.
+Smoother entrance animations on the Dashboard.
+The app stays more responsive while loading and saving data.
+
+### 1.4.65 · 2026-12-04 · iPhone, iPad and Mac
 
 Foreground local-network Agent Access arrived on iPhone and iPad. Batch Import gained an AI Agent entry point. Mac retains its loopback connection. Compare device setup and permissions.
 
-### 1.4.64 · December 3, 2026 · Mac
+### 1.4.64 · 2026-12-03 · Mac
 
 The released tool set includes native mixed transaction batches with one preview and confirmation. Trade and FX fees and option lifecycle records are supported. See the batch transaction schema.
 
-### 1.4.57 · November 18, 2026 · iPhone and iPad
+### 1.4.57 · 2026-11-18 · iPhone and iPad
 
 On-device screenshot recognition and column-mapped CSV import added opening holdings in bulk. Choose the workflow for your file.
 
-### 1.4.46 · November 3, 2026 · Mac
+### 1.4.46 · 2026-11-03 · Mac
 
 A cumulative earnings curve was added. Local agents gained access to daily history, holdings and transaction records.
 
-### 1.4.31 · October 10, 2026 · First Mac MCP release
+### 1.4.31 · 2026-10-10 · Mac
 
 The first Mac release shipped local portfolio queries and authorized ledger writes together. Recording required a separate switch, preview and confirmation code. The contemporary iPhone screen explained Mac setup. The mobile server followed in 1.4.65. Read about access and confirmation.
 The October 6, 2026 iPhone release notes introduced the Mac feature to iPhone users. That date identifies the iPhone release.

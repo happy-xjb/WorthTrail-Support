@@ -15,7 +15,7 @@ Verschiedene Finanz-Tools lösen unterschiedliche Aufgaben. Hier finden Sie eine
 | Multi-Währung & globale Märkte | Nativ mehrwährungsfähig; weltweite Aktien, ETFs, Krypto, Festgeld | Vorwiegend USA / Kanada | Vorwiegend USA | Stark global & Multi-Währung | Manuell / eigene Formeln |
 | Haushaltsbuch & Bank-Ausgaben | Kein Haushaltsbuch | Stark | Stark | Kein Haushaltsbuch | Manuell |
 | Dividenden, FIRE & Rebalancing | Integriert | Basisziele / Rente | Basis-Investments | Fokus Nettovermögen & IRR | Eigene Formeln |
-| Lokale KI / MCP-Server | Integrierter lokaler MCP (Mac & iOS-LAN) | Kein lokaler MCP | Kein lokaler MCP | Kein lokaler MCP | Eigenbau erforderlich |
+| MCP-Verbindung | Lokaler MCP auf dem Gerät (Mac-Loopback oder iPhone/iPad im privaten LAN) | Cloudbasierter Remote-MCP (Lesen und freigegebene Änderungen) | Cloudbasierter Remote-MCP (nur Lesezugriff) | Cloudbasierter Remote-MCP (benutzerdefinierter Claude-Connector) | Eigenbau erforderlich |
 | Preismodell | Gratis (10 Positionen, alle Funktionen); $2,99/Mo., $19,99/J. oder $49,99 einmalig | Nur Abo (~$99,99/Jahr) | Nur Abo (~$95/Jahr) | Nur Abo (~$199+/Jahr) | Kostenlos / Office-Paket |
 | Plattformen | iPhone, iPad, Mac | Web, iOS, Android | iOS, Mac, Web | Web, iOS, Android | Plattformübergreifend |
 
@@ -78,4 +78,4 @@ Direkter Vergleich mit beliebten Depot- und Vermögens-Trackern im DACH-Raum, in
 Starten Sie kostenlos mit allen Funktionen für bis zu 10 Positionen – ohne Kontoerstellung und ohne Bank-Login.
 [Im App Store laden](https://apps.apple.com/app/id6777620163) [FAQ lesen](https://worthtrail.app/de/faq/)
 
-Aktualisiert am 2026-12-11
+Aktualisiert am 2026-12-12

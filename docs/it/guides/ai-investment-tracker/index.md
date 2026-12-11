@@ -36,8 +36,8 @@ I batch di transazioni native sono arrivati su Mac in 1.4.64. Le sessioni LAN iP
 - [Registrare insieme le operazioni di un estratto conto](https://worthtrail.app/it/guides/bulk-investment-transactions/)
 - [Capire come cambiano le posizioni e il rendimento](https://worthtrail.app/it/guides/investment-performance/)
 - [Operazioni di investimento e movimenti di liquidità](https://worthtrail.app/it/mcp/tools/transactions/)
-- [Cronologia delle versioni per il portafoglio e MCP](https://worthtrail.app/it/changelog/)
+- [Cronologia delle versioni](https://worthtrail.app/it/changelog/)
 
 [Scarica su App Store](https://apps.apple.com/app/id6777620163)
 
-Aggiornato il 2026-12-11
+Aggiornato il 2026-12-12

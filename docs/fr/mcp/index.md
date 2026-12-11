@@ -88,7 +88,7 @@ bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"
 - [Consulter son portefeuille et saisir une opération avec Claude Code](https://worthtrail.app/fr/guides/claude-mcp-net-worth-tracker/)
 - [Enregistrer des opérations sur actions et fonds avec Codex](https://worthtrail.app/fr/guides/codex-investment-tracking/)
 - [Politique de confidentialité](https://worthtrail.app/fr/privacy/)
-- [Historique des versions du portefeuille et de MCP](https://worthtrail.app/fr/changelog/)
+- [Historique des versions](https://worthtrail.app/fr/changelog/)
 - [Modèle de sécurité](https://worthtrail.app/fr/mcp/#security)
 
-Mis à jour le 2026-12-11
+Mis à jour le 2026-12-12

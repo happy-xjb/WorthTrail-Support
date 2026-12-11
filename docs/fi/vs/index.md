@@ -15,7 +15,7 @@ Eri työkalut ratkaisevat eri tarpeita. Alla on suora vertailu WorthTrailin, yhd
 | Useat valuutat & markkinat | Natiivi monivaluutta; globaalit osakkeet, ETF:t, krypto, talletukset | Lähinnä USA / Kanada | Lähinnä USA | Vahva globaali & monivaluutta | Manuaalinen / omat kaavat |
 | Budjetointi & pankkimenot | Ei budjettisovellus | Vahva | Vahva | Ei budjettisovellus | Manuaalinen |
 | Osingot, FIRE & tasapainotus | Sisäänrakennettu | Perustavoitteet | Perussijoitukset | Painopiste varallisuus & IRR | Omat kaavat |
-| Paikallinen tekoäly / MCP | Sisäänrakennettu paikallinen MCP (Mac & iOS-LAN) | Ei paikallista MCP:tä | Ei paikallista MCP:tä | Ei paikallista MCP:tä | Vaatii oman virityksen |
+| MCP-yhteys | Paikallinen MCP laitteessa (Macissa loopback-yhteys, iPhonessa ja iPadissa yksityinen lähiverkko) | Pilvessä toimiva MCP-etäyhteys (luku ja hyväksytyt muutokset) | Pilvessä toimiva MCP-etäyhteys (vain luku) | Pilvessä toimiva MCP-etäyhteys (mukautettu Claude-liitin) | Vaatii oman virityksen |
 | Hinnoittelu | Ilmainen (10 kohdetta, kaikki); $2,99/kk, $19,99/v tai $49,99 kertaosto | Vain tilaus (~$99,99/v) | Vain tilaus (~$95/v) | Vain tilaus (~$199+/v) | Ilmainen / toimisto-ohjelma |
 | Alustat | iPhone, iPad, Mac | Verkko, iOS, Android | iOS, Mac, Verkko | Verkko, iOS, Android | Monialustainen |
 
@@ -78,4 +78,4 @@ Näin WorthTrail vertautuu Euroopassa ja kansainvälisesti suosittuihin sijoitus
 Aloita ilmaiseksi kaikilla ominaisuuksilla 10 kohteeseen asti — ilman tiliä ja ilman pankkikirjautumista.
 [Lataa App Storesta](https://apps.apple.com/app/id6777620163) [Lue UKK](https://worthtrail.app/fi/faq/)
 
-Päivitetty 2026-12-11
+Päivitetty 2026-12-12

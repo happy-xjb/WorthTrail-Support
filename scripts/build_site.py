@@ -16,6 +16,7 @@ import urllib.parse
 from editions import PageEditions, add_dates
 from public_docs import (
     breadcrumb_html,
+    comparison_rows,
     load_articles,
     plain_text,
     related_section,
@@ -121,8 +122,12 @@ def render_header(lang_cfg: dict, data: dict, current_page: str) -> str:
         ("support", "support", "support"), ("privacy", "privacy", "privacy_long"),
     ]
     available = [(page, short, long) for page, short, long in nav_items if page in lang_cfg["pages"]]
-    desktop_nav = "\n        ".join(nav_link(page, nav[short]) for page, short, _ in available)
-    mobile_nav = "\n          ".join(nav_link(page, nav[long]) for page, _, long in available)
+    links = [(page, nav[short], nav[long]) for page, short, long in available]
+    if "changelog" in lang_cfg["pages"]:
+        release_label = data["reference"]["labels"]["release"]
+        links.append(("changelog", release_label, release_label))
+    desktop_nav = "\n        ".join(nav_link(page, short) for page, short, _ in links)
+    mobile_nav = "\n          ".join(nav_link(page, long) for page, _, long in links)
 
     desktop_langs = []
     mobile_langs = []
@@ -292,7 +297,7 @@ def render_home(lang_cfg: dict, data: dict) -> str:
                 "@type": "SoftwareApplication",
                 "@id": PRODUCT_ID,
                 **({"alternateName": RELEASE["names"][lang_cfg["id"]]} if lang_cfg["id"] in RELEASE["names"] else {}),
-                "softwareVersion": RELEASE["ios_version"],
+                "releaseNotes": page_url(lang_cfg, "changelog"),
                 "publisher": {"@id": PUBLISHER_ID},
                 "name": "WorthTrail",
                 "inLanguage": lang_cfg["html_lang"],
@@ -613,7 +618,7 @@ def render_vs(lang_cfg: dict, data: dict) -> str:
   <div class="page-sections container">
     <section class="section-compact">
       <h2>{e(v['table_h2'])}</h2>
-{render_table(v['table_headers'], v['table_rows'])}
+{render_table(v['table_headers'], comparison_rows(v, v.get('mcp_comparison')))}
       <p><em>{e(v['table_note'])}</em></p>
     </section>
 {eu_section_html}
@@ -997,7 +1002,7 @@ def render_longtail(
 
     headers = "".join(f"<th>{e(col)}</th>" for col in item["table_headers"])
     rows_html = []
-    for row in item["table_rows"]:
+    for row in comparison_rows(item, data["vs"].get("mcp_comparison")):
         cells = [f"<td><strong>{row[0]}</strong></td>"] + [f"<td>{c}</td>" for c in row[1:]]
         rows_html.append(f"            <tr>\n              {''.join(cells)}\n            </tr>")
 

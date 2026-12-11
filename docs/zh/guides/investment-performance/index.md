@@ -31,8 +31,8 @@
 - [把不同券商和基金平台的资产汇总到一处](https://worthtrail.app/zh/guides/multi-account-portfolio/)
 - [让 AI 帮你记一笔股票或基金交易](https://worthtrail.app/zh/guides/ai-investment-tracker/)
 - [资产、收益与历史快照](https://worthtrail.app/zh/mcp/tools/portfolio/)
-- [投资记账与 MCP 更新记录](https://worthtrail.app/zh/changelog/)
+- [版本更新](https://worthtrail.app/zh/changelog/)
 
 [前往 App Store 下载](https://apps.apple.com/cn/app/id6777620163)
 
-最后更新 2026-12-11
+最后更新 2026-12-12

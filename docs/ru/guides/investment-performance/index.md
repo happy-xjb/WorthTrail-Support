@@ -31,8 +31,8 @@ WorthTrail показывает, чем вы владеете сегодня и 
 - [Как учитывать позиции, деньги и долги на разных счетах](https://worthtrail.app/ru/guides/multi-account-portfolio/)
 - [Как записать сделки с акциями и фондами с помощью ИИ](https://worthtrail.app/ru/guides/ai-investment-tracker/)
 - [Портфель, доходность и снимки](https://worthtrail.app/ru/mcp/tools/portfolio/)
-- [История версий портфеля и MCP](https://worthtrail.app/ru/changelog/)
+- [История версий](https://worthtrail.app/ru/changelog/)
 
 [Скачать в App Store](https://apps.apple.com/app/id6777620163)
 
-Обновлено 2026-12-11
+Обновлено 2026-12-12

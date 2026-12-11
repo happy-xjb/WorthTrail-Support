@@ -164,7 +164,7 @@
           "name": "本地 MCP 服务在 Mac 和 iPhone / iPad 上怎么用？安全吗？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "WorthTrail 在 Mac、iPhone 与 iPad 上均内置本地 Streamable HTTP MCP 服务，使用 Apple 钥匙串存储的 Bearer Token 鉴权，支持 Claude Code、Codex 等客户端自然语言查询净资产、持仓、阶段收益、分红与 FIRE 进度。Mac 端监听本机回环（http://127.0.0.1:47821/mcp）；iPhone / iPad 端支持前台局域网会话模式（http://\u003c局域网IP>:47821/mcp），让同一私人 Wi-Fi 或个人热点下的 Windows / Mac 电脑免安装直连，切后台或锁屏自动停止。该服务默认关闭、读写权限分离，任何写入都必须先返回预览与确认码、经你同意后才会执行。详情见 本地 MCP 接入指南。"
+            "text": "WorthTrail 内置可选的本地 MCP 服务，可连接 Claude Code、Codex 等兼容客户端。Mac 端通过同一台 Mac 的本机回环连接，默认地址为 http://127.0.0.1:47821/mcp。iPhone 和 iPad 支持前台局域网会话，同一可信 Wi-Fi 或个人热点内的 Windows 或 Mac 电脑可直接连接。服务使用 Apple 钥匙串存储的 Bearer Token 鉴权，无需 WorthTrail 云端中转。「Agent 访问」默认关闭，写入需单独授权并预览确认。详情见本地 MCP 接入指南。"
           }
         },
         {
@@ -195,7 +195,7 @@
         "@id": "https://worthtrail.app/#application"
       },
       "datePublished": "2026-11-27",
-      "dateModified": "2026-12-11"
+      "dateModified": "2026-12-12"
     }
   ]
 }</script>
@@ -214,6 +214,7 @@
         <a href="/zh/mcp/">本地 MCP</a>
         <a href="/zh/support/">支持</a>
         <a href="/zh/privacy/">隐私政策</a>
+        <a href="/zh/changelog/">版本更新</a>
         <details class="lang-menu">
           <summary aria-label="语言">简中 &#9662;</summary>
           <div class="lang-menu-panel">
@@ -244,6 +245,7 @@
           <a href="/zh/mcp/">本地 MCP 服务</a>
           <a href="/zh/support/">支持</a>
           <a href="/zh/privacy/">隐私政策</a>
+          <a href="/zh/changelog/">版本更新</a>
           <details class="mobile-lang">
             <summary>语言 · 简体中文</summary>
             <div class="mobile-lang-grid">
@@ -352,7 +354,7 @@
 
       <div class="faq-item">
         <h2>本地 MCP 服务在 Mac 和 iPhone / iPad 上怎么用？安全吗？</h2>
-        <p>WorthTrail 在 <strong>Mac、iPhone 与 iPad</strong> 上均内置本地 Streamable HTTP MCP 服务，使用 Apple 钥匙串存储的 Bearer Token 鉴权，支持 Claude Code、Codex 等客户端自然语言查询净资产、持仓、阶段收益、分红与 FIRE 进度。<strong>Mac 端</strong>监听本机回环（<code>http://127.0.0.1:47821/mcp</code>）；<strong>iPhone / iPad 端</strong>支持前台局域网会话模式（<code>http://&lt;局域网IP&gt;:47821/mcp</code>），让同一私人 Wi-Fi 或个人热点下的 Windows / Mac 电脑免安装直连，切后台或锁屏自动停止。该服务默认关闭、读写权限分离，任何写入都必须先返回预览与确认码、经你同意后才会执行。详情见 <a href="/zh/mcp/">本地 MCP 接入指南</a>。</p>
+        <p>WorthTrail 内置可选的<strong>本地 MCP</strong> 服务，可连接 Claude Code、Codex 等兼容客户端。<strong>Mac</strong> 端通过同一台 Mac 的本机回环连接，默认地址为 <code>http://127.0.0.1:47821/mcp</code>。<strong>iPhone 和 iPad</strong> 支持前台局域网会话，同一可信 Wi-Fi 或个人热点内的 Windows 或 Mac 电脑可直接连接。服务使用 Apple 钥匙串存储的 Bearer Token 鉴权，无需 WorthTrail 云端中转。「Agent 访问」默认关闭，写入需单独授权并预览确认。详情见<a href="/zh/mcp/">本地 MCP 接入指南</a>。</p>
       </div>
 
       <div class="faq-item">
@@ -366,7 +368,7 @@
       </div>
     </section>
   </div>
-  <p class="page-updated container-narrow">最后更新 <time datetime="2026-12-11">2026-12-11</time></p>
+  <p class="page-updated container-narrow">最后更新 <time datetime="2026-12-12">2026-12-12</time></p>
 </main>
 
   <footer class="site-footer">

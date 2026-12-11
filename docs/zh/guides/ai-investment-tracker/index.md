@@ -36,8 +36,8 @@ Mac 从 1.4.64 起支持原生交易批次，iPhone 和 iPad 从 1.4.65 起支�
 - [把历史交割单整理成一批投资交易](https://worthtrail.app/zh/guides/bulk-investment-transactions/)
 - [看清股票基金持仓、成本与交易盈亏](https://worthtrail.app/zh/guides/investment-performance/)
 - [投资交易与现金流水](https://worthtrail.app/zh/mcp/tools/transactions/)
-- [投资记账与 MCP 更新记录](https://worthtrail.app/zh/changelog/)
+- [版本更新](https://worthtrail.app/zh/changelog/)
 
 [前往 App Store 下载](https://apps.apple.com/cn/app/id6777620163)
 
-最后更新 2026-12-11
+最后更新 2026-12-12

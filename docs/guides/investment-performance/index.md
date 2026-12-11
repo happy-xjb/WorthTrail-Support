@@ -31,8 +31,8 @@ Verified with WorthTrail 1.4.69 for iOS/iPadOS 17+ and macOS 14+.
 - [See holdings across brokers alongside cash and debt](https://worthtrail.app/guides/multi-account-portfolio/)
 - [Record stock and fund trades with an AI assistant](https://worthtrail.app/guides/ai-investment-tracker/)
 - [Portfolio, performance and snapshots](https://worthtrail.app/mcp/tools/portfolio/)
-- [Investment tracking and MCP release history](https://worthtrail.app/changelog/)
+- [Release history](https://worthtrail.app/changelog/)
 
 [Download on the App Store](https://apps.apple.com/app/id6777620163)
 
-Updated 2026-12-11
+Updated 2026-12-12

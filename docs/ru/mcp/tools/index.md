@@ -93,8 +93,8 @@ AED · AFN · ALL · AMD · AOA · ARS · AUD · AZN · BAM · BBD · BDT · BHD
 
 - [Просмотр активов и учёт инвестиционных сделок](https://worthtrail.app/ru/mcp/)
 - [Как внести сделки из брокерского отчёта одним пакетом](https://worthtrail.app/ru/guides/bulk-investment-transactions/)
-- [История версий портфеля и MCP](https://worthtrail.app/ru/changelog/)
+- [История версий](https://worthtrail.app/ru/changelog/)
 
 [Скачать в App Store](https://apps.apple.com/app/id6777620163)
 
-Обновлено 2026-12-11
+Обновлено 2026-12-12

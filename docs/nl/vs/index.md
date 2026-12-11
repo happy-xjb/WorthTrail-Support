@@ -15,7 +15,7 @@ Elke tool lost een ander probleem op. Hieronder vindt u een nuchtere vergelijkin
 | Meerdere valuta's & beurzen | Ingebouwd multivaluta; wereldwijde aandelen, ETF's, crypto, deposito's | Vooral VS / Canada | Vooral VS | Sterk globaal & multivaluta | Handmatig / eigen formules |
 | Budgetteren & bankuitgaven | Geen huishoudboekje | Sterk | Sterk | Geen huishoudboekje | Handmatig |
 | Dividenden, FIRE & herbalanceren | Ingebouwd | Basisdoelen | Basisbeleggingen | Focus vermogen & IRR | Eigen formules |
-| Lokale AI / MCP-server | Ingebouwde lokale MCP (Mac & iOS-LAN) | Geen lokale MCP | Geen lokale MCP | Geen lokale MCP | Zelf opzetten |
+| MCP-verbinding | Lokale MCP op het apparaat (loopback op Mac of privénetwerk op iPhone en iPad) | MCP op afstand via de cloud (lezen en goedgekeurde wijzigingen) | MCP op afstand via de cloud (alleen lezen) | MCP op afstand via de cloud (aangepaste Claude-connector) | Zelf opzetten |
 | Prijsmodel | Gratis (10 items, alles); $2,99/m, $19,99/j of $49,99 eenmalig | Alleen abonnement (~$99,99/jr) | Alleen abonnement (~$95/jr) | Alleen abonnement (~$199+/jr) | Gratis / Office-pakket |
 | Platformen | iPhone, iPad, Mac | Web, iOS, Android | iOS, Mac, Web | Web, iOS, Android | Platformonafhankelijk |
 
@@ -78,4 +78,4 @@ Hoe WorthTrail zich verhoudt tot populaire Europese en internationale beleggings
 Begin gratis met alle functies tot 10 items — zonder account en zonder bankkoppeling.
 [Download in de App Store](https://apps.apple.com/app/id6777620163) [Lees de FAQ](https://worthtrail.app/nl/faq/)
 
-Bijgewerkt op 2026-12-11
+Bijgewerkt op 2026-12-12

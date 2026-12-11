@@ -93,8 +93,8 @@ AED · AFN · ALL · AMD · AOA · ARS · AUD · AZN · BAM · BBD · BDT · BHD
 
 - [用 MCP 查询资产、预览并录入投资交易](https://worthtrail.app/zh/mcp/)
 - [把历史交割单整理成一批投资交易](https://worthtrail.app/zh/guides/bulk-investment-transactions/)
-- [投资记账与 MCP 更新记录](https://worthtrail.app/zh/changelog/)
+- [版本更新](https://worthtrail.app/zh/changelog/)
 
 [前往 App Store 下载](https://apps.apple.com/cn/app/id6777620163)
 
-最后更新 2026-12-11
+最后更新 2026-12-12

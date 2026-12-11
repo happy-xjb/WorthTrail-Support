@@ -2,7 +2,7 @@
 
 # 用 Claude Code 查询资产并记一笔交易
 
-在能连接 WorthTrail 的电脑上运行 Claude Code。先问「我的总资产和负债各是多少」，确认读到了自己的账本，再按需开启记录变动。
+WorthTrail 在 Mac 上通过本机回环连接。若账本在 iPhone 或 iPad 上，请让运行 Claude Code 的 Windows 或 Mac 电脑与移动设备连到同一可信 Wi-Fi 或个人热点，并让 WorthTrail 保持在前台。先问「我的总资产和负债各是多少」，确认读到了自己的账本，再按需开启记录变动。
 
 ## 在电脑上建立连接
 
@@ -39,4 +39,4 @@ Mac 从 1.4.64 起支持原生交易批次，iPhone 和 iPad 从 1.4.65 起支�
 
 [前往 App Store 下载](https://apps.apple.com/cn/app/id6777620163)
 
-最后更新 2026-12-11
+最后更新 2026-12-12

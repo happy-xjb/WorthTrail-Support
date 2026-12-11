@@ -42,8 +42,8 @@ Native Transaktionsstapel kamen im Jahr 1.4.64 auf dem Mac an. iPhone und iPad L
 - [Dividenden und Abgleich mit der Abrechnung](https://worthtrail.app/de/mcp/tools/income/)
 - [Portfolio mit Claude Code abfragen und Geschäfte erfassen](https://worthtrail.app/de/guides/claude-mcp-net-worth-tracker/)
 - [Aktien- und Fondsgeschäfte mit Codex erfassen](https://worthtrail.app/de/guides/codex-investment-tracking/)
-- [Versionsverlauf für Portfolio und MCP](https://worthtrail.app/de/changelog/)
+- [Versionsverlauf](https://worthtrail.app/de/changelog/)
 
 [Im App Store laden](https://apps.apple.com/app/id6777620163)
 
-Aktualisiert am 2026-12-11
+Aktualisiert am 2026-12-12

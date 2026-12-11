@@ -42,8 +42,8 @@ Natiivitapahtumaerät saapuivat Macille vuonna 1.4.64. iPhone ja iPad LAN-istunn
 - [Osingot ja tiliotteiden täsmäytys](https://worthtrail.app/fi/mcp/tools/income/)
 - [Tarkastele salkkua ja kirjaa kauppa Claude Codella](https://worthtrail.app/fi/guides/claude-mcp-net-worth-tracker/)
 - [Kirjaa osake- ja rahastokaupat Codexilla](https://worthtrail.app/fi/guides/codex-investment-tracking/)
-- [Salkun ja MCP:n versiohistoria](https://worthtrail.app/fi/changelog/)
+- [Versiohistoria](https://worthtrail.app/fi/changelog/)
 
 [Lataa App Storesta](https://apps.apple.com/app/id6777620163)
 
-Päivitetty 2026-12-11
+Päivitetty 2026-12-12

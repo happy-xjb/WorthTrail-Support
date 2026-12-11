@@ -2,7 +2,7 @@
 
 # Use Claude Code to read your portfolio and record a trade
 
-Use Claude Code on the computer that can reach WorthTrail. Start with a read such as “What are my total assets and liabilities?” Enable recording when you want Claude to draft and apply ledger entries.
+Run Claude Code on the Mac that hosts WorthTrail, or use a nearby Windows PC or Mac on the same trusted Wi-Fi or Personal Hotspot as your iPhone or iPad. Keep WorthTrail in the foreground for the mobile session. Start with a read such as “What are my total assets and liabilities?” Enable recording when you want Claude Code to draft and apply ledger entries.
 
 ## Connect from the terminal
 
@@ -39,4 +39,4 @@ Native transaction batches arrived on Mac in 1.4.64. iPhone and iPad LAN session
 
 [Download on the App Store](https://apps.apple.com/app/id6777620163)
 
-Updated 2026-12-11
+Updated 2026-12-12

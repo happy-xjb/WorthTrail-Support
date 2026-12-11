@@ -59,7 +59,7 @@
         "@id": "https://worthtrail.app/#application"
       },
       "datePublished": "2026-12-11",
-      "dateModified": "2026-12-11"
+      "dateModified": "2026-12-12"
     },
     {
       "@type": "BreadcrumbList",
@@ -114,7 +114,7 @@
         "@id": "https://worthtrail.app/da/guides/ai-investment-tracker/#breadcrumbs"
       },
       "datePublished": "2026-12-11",
-      "dateModified": "2026-12-11"
+      "dateModified": "2026-12-12"
     }
   ]
 }</script>
@@ -133,6 +133,7 @@
         <a href="/da/mcp/">Lokal MCP</a>
         <a href="/da/support/">Support</a>
         <a href="/da/privacy/">Privatliv</a>
+        <a href="/da/changelog/">Versionshistorik</a>
         <details class="lang-menu">
           <summary aria-label="Sprog">DA &#9662;</summary>
           <div class="lang-menu-panel">
@@ -163,6 +164,7 @@
           <a href="/da/mcp/">Lokal MCP-server</a>
           <a href="/da/support/">Support</a>
           <a href="/da/privacy/">Privatlivspolitik</a>
+          <a href="/da/changelog/">Versionshistorik</a>
           <details class="mobile-lang">
             <summary>Sprog · Dansk</summary>
             <div class="mobile-lang-grid">
@@ -195,10 +197,10 @@
   </div></header>
   <div class="page-sections container-narrow"><section><h2>Start med handelsbekræftelsen</h2><p>For et aktiekøb skal du bruge investeringspositionen, handelsdatoen og antallet af aktier. Inkluder påfyldningsprisen og kommission for at spore omkostningerne. For en investeringsforening skal du bruge de bekræftede andele og handel NAV på bekræftelsen. Et beløb, der debiteres fra din bank alene, kan inkludere et gebyr eller dække en ordre, der stadig afventer tildeling.</p></section>
 <section><h2>Fra en sætning til en registreret handel</h2><ol><li>Aktiver Agentadgang i WorthTrail og tilslut din klient. Bed den om at liste stillinger. Match symbolet, valutaen og kontomærket. Hvis dette er en ny bedrift, skal du først etablere dens åbningsposition.</li><li>For en eksisterende USD-position, prøv "Optag mit køb på 2 i juni af 10-aktier til $125, med en $1-kommission. Vis mig forhåndsvisningen først." Agenten bruger <code>record_buy</code> med dit beholdnings-id, mængde, pris, gebyr og dato. En tilknyttet kontantkonto skal være i USD.</li><li>Tjek stigningen på 10-andelen og gebyret. Med ordinære aktier og tilknyttet afvikling er pengeudstrømningen $1,251. Godkend i samtalen. Klientapplikationen gentager opkaldet med bekræftelseskoden. Tjek posten med <code>list_transactions</code>.</li></ol></section>
-<section><h2>Et køb af fondsandele og indløsning</h2><p>For en eksisterende CNY fond, "Abonner på 800 bekræftede enheder på NAV 1.25, med et ¥2 gebyr" kort til <code>record_buy</code>. "Indløs 300 enheder på NAV 1.30, gebyr ¥1" kort til <code>record_sell</code>. Angiv de faktiske udførelsesdatoer. Gennemgå disse separat, eller bed om en batch-forhåndsvisning. Salg kræver tilstrækkelige enheder på handelsdatoen.</p></section><section><h2>Ofte stillede spørgsmål</h2><h3>Kan min assistent læse et skærmbillede?</h3><p>Det afhænger af klientapplikationen og filformatet. Bed den om at udtrække et udkast til tabel og markere ulæselige felter. WorthTrail MCP modtager strukturerede argumenter. Appens separate skærmbilledeimportør på enheden opretter beholdninger.</p><h3>Afgiver den en live ordre?</h3><p>Nej. Ændringen opdaterer din personlige hovedbog. Citater kan opdateres uafhængigt. Et mægler-login og ordre-routing-forbindelse er uden for denne arbejdsgang.</p></section><p class="availability">Native transaktionspartier ankom til Mac i 1.4.64. iPhone og iPad LAN-sessioner ankom i 1.4.65. Regler kontrolleret mod 1.4.69.</p><section><h2>Relaterede vejledninger</h2><ul><li><a href="/da/mcp/">Se din formue og registrer handler</a></li><li><a href="/da/guides/bulk-investment-transactions/">Registrer handlerne fra et kontoudtog samlet</a></li><li><a href="/da/guides/investment-performance/">Forstå ændringer i beholdninger og afkast</a></li><li><a href="/da/mcp/tools/transactions/">Værdipapirhandler og kontobevægelser</a></li><li><a href="/da/changelog/">Versionshistorik for porteføljen og MCP</a></li></ul></section>
+<section><h2>Et køb af fondsandele og indløsning</h2><p>For en eksisterende CNY fond, "Abonner på 800 bekræftede enheder på NAV 1.25, med et ¥2 gebyr" kort til <code>record_buy</code>. "Indløs 300 enheder på NAV 1.30, gebyr ¥1" kort til <code>record_sell</code>. Angiv de faktiske udførelsesdatoer. Gennemgå disse separat, eller bed om en batch-forhåndsvisning. Salg kræver tilstrækkelige enheder på handelsdatoen.</p></section><section><h2>Ofte stillede spørgsmål</h2><h3>Kan min assistent læse et skærmbillede?</h3><p>Det afhænger af klientapplikationen og filformatet. Bed den om at udtrække et udkast til tabel og markere ulæselige felter. WorthTrail MCP modtager strukturerede argumenter. Appens separate skærmbilledeimportør på enheden opretter beholdninger.</p><h3>Afgiver den en live ordre?</h3><p>Nej. Ændringen opdaterer din personlige hovedbog. Citater kan opdateres uafhængigt. Et mægler-login og ordre-routing-forbindelse er uden for denne arbejdsgang.</p></section><p class="availability">Native transaktionspartier ankom til Mac i 1.4.64. iPhone og iPad LAN-sessioner ankom i 1.4.65. Regler kontrolleret mod 1.4.69.</p><section><h2>Relaterede vejledninger</h2><ul><li><a href="/da/mcp/">Se din formue og registrer handler</a></li><li><a href="/da/guides/bulk-investment-transactions/">Registrer handlerne fra et kontoudtog samlet</a></li><li><a href="/da/guides/investment-performance/">Forstå ændringer i beholdninger og afkast</a></li><li><a href="/da/mcp/tools/transactions/">Værdipapirhandler og kontobevægelser</a></li><li><a href="/da/changelog/">Udgivelseshistorik</a></li></ul></section>
     <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163">Hent i App Store</a></p>
   </div>
-<p class="page-updated container-narrow">Opdateret <time datetime="2026-12-11">2026-12-11</time></p>
+<p class="page-updated container-narrow">Opdateret <time datetime="2026-12-12">2026-12-12</time></p>
 </main>
   <footer class="site-footer">
     <div class="container">

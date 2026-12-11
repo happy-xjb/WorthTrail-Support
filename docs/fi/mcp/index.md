@@ -88,7 +88,7 @@ bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"
 - [Tarkastele salkkua ja kirjaa kauppa Claude Codella](https://worthtrail.app/fi/guides/claude-mcp-net-worth-tracker/)
 - [Kirjaa osake- ja rahastokaupat Codexilla](https://worthtrail.app/fi/guides/codex-investment-tracking/)
 - [Tietosuojakäytäntö](https://worthtrail.app/fi/privacy/)
-- [Salkun ja MCP:n versiohistoria](https://worthtrail.app/fi/changelog/)
+- [Versiohistoria](https://worthtrail.app/fi/changelog/)
 - [Tietoturvamalli](https://worthtrail.app/fi/mcp/#security)
 
-Päivitetty 2026-12-11
+Päivitetty 2026-12-12

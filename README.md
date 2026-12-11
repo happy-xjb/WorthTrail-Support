@@ -49,6 +49,7 @@ This repository hosts the static website and public support documentation for **
 - `/faq/` — FAQ & Product Facts (`FAQPage` JSON-LD)
 - `/vs/` — Investment tracker comparisons. The Simplified Chinese edition compares 有知有行、雪球、随手记、钱迹、Excel and fund holding views from 支付宝 and 天天基金.
 - `/mcp/` — Local MCP server guide for iPhone, iPad & Mac (`TechArticle` JSON-LD)
+- `/changelog/` — Published versions and changes by platform
 - `/support/` — Support hub, topic mailto cards, encrypted diagnostics (`.wtdiag`), and troubleshooting
 - `/privacy/` — Privacy Policy with data-flow overview and structured legal sections
 
@@ -89,6 +90,8 @@ python3 scripts/sync_tool_catalog.py /tmp/worthtrail-verify/catalog-release.xcre
 ```
 
 The last command compares the public snapshot with the real JSON-RPC `tools/list` test attachment. Use `--write` for a reviewed release update, update examples and field translations, then rebuild. Use a fresh result-bundle path on a repeat run. [Directory materials, search checks and release checklist](maintenance/discovery-operations.md).
+
+For each App Store release, update the changelog after confirming the public version and release date for that platform. Release facts in `content/release.json` are shared by all localized changelogs. [Changelog workflow](maintenance/discovery-operations.md#每次-app-store-发版同步更新日志).
 
 ### IndexNow Auto-Submission
 

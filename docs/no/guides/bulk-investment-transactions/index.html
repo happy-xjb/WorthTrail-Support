@@ -59,7 +59,7 @@
         "@id": "https://worthtrail.app/#application"
       },
       "datePublished": "2026-12-11",
-      "dateModified": "2026-12-11"
+      "dateModified": "2026-12-12"
     },
     {
       "@type": "BreadcrumbList",
@@ -114,7 +114,7 @@
         "@id": "https://worthtrail.app/no/guides/bulk-investment-transactions/#breadcrumbs"
       },
       "datePublished": "2026-12-11",
-      "dateModified": "2026-12-11"
+      "dateModified": "2026-12-12"
     }
   ]
 }</script>
@@ -133,6 +133,7 @@
         <a href="/no/mcp/">Lokal MCP</a>
         <a href="/no/support/">Støtte</a>
         <a href="/no/privacy/">Personvern</a>
+        <a href="/no/changelog/">Versjonshistorikk</a>
         <details class="lang-menu">
           <summary aria-label="Språk">NO &#9662;</summary>
           <div class="lang-menu-panel">
@@ -163,6 +164,7 @@
           <a href="/no/mcp/">Lokal MCP-server</a>
           <a href="/no/support/">Støtte</a>
           <a href="/no/privacy/">Personvernerklæring</a>
+          <a href="/no/changelog/">Versjonshistorikk</a>
           <details class="mobile-lang">
             <summary>Språk · Norsk</summary>
             <div class="mobile-lang-grid">
@@ -196,10 +198,10 @@
   <div class="page-sections container-narrow"><section><h2>Velg riktig utgangspunkt</h2><p>En beholdning CSV eller skjermbilde gir deg posisjoner, mengder og kostnader på ett tidspunkt. Bruk Masseimport for å kartlegge kolonner eller gjennomgå lokalt anerkjente beholdninger. En handelsbekreftelse eller meglererklæring har utført handler med datoer og kontantbevegelser. Gi den filen til et klientprogram som kan lese den og be om en datert tabell. WorthTrail MCP godtar transaksjonsobjekter. Den har ingen argument for opplasting av setningsfil.</p></section>
 <section><h2>Bygg reskontroen på nytt i datorekkefølge</h2><ol><li>Start med åpningsbeholdningen og kontanter som faktisk ble holdt før den første raden. Match valutaer og kontokoder. Sjekk eksisterende historikk for rader som allerede er lagt inn. Et øyeblikksbilde av gjeldende beholdning pluss de samme historiske kjøpene ville dobbelttelle enheter.</li><li>La klientapplikasjonen sortere etter handelstid og vise enheter, utførelsespris, gebyrer, valuta og oppgjørskonto. Hold ukjente linjer til side. Utelat en egen provisjonsrad hvis samme gebyr allerede er på en handel.</li><li>Send opptil 100 rader til <code>record_batch_transactions</code>. Den forstår <code>buy</code>, <code>sell</code>, <code>cash_change</code>, <code>cash_fee</code>, <code>cash_interest</code> og <code>cash_transfer</code>. Utbytte bruker separate utbytte- eller avstemmingsverktøy.</li><li>Sammenlign forhåndsvisningen med kontoutskriften, godkjenn hele partiet og sjekk beholdning og avsluttende kontanter. Mer enn 100 rader trenger flere godkjenninger. Bruk mindre påfølgende batcher hvis en rad er avhengig av en tidligere endring som ennå ikke er registrert.</li></ol></section>
 <section><h2>Fungert eksempel</h2><p>En erklæring viser et kjøp av fem ETF enheter til $80, et separat $2 depotgebyr og $4 kontantrenter. På en eksisterende holding og matchende kontantkonto blir disse et kjøp avgjort for $400, et kontantgebyr og kontantrenter. Forventet kontantendring er −$398. Klientapplikasjonen sender inn radene i den rekkefølgen du sjekket.</p></section>
-<section><h2>Feil og trygge gjenforsøk</h2><p>En avvist forhåndsvisning identifiserer radindekser og returnerer ingen kode. Korriger radene og forhåndsvis på nytt. Ved en commit-feil gjenoppretter batchbehandleren den tidligere porteføljetilstanden. En akseptert batch har én endrings-ID for angre. En timeout kan skjule en vellykket forpliktelse. Sjekk agentendringer og transaksjonshistorikk før du sender inn på nytt. Dette verktøyet har ingen generell duplikatnøkkel eller krasj-holdbarhetsgaranti på tvers av separate batcher.</p></section><section><h2>Ofte stilte spørsmål</h2><h3>Kan jeg gå inn i handler fra flere år siden?</h3><p>Ja, innenfor reskontroens datoregler. En handel kan ikke gå foran investeringsposisjonens åpningsdato. Rekonstruer åpningsposisjonen, sjekk datoer og avstem hver erklæringsperiode før du fortsetter.</p><h3>Dekker én bekreftelse hele filen?</h3><p>Den dekker nøyaktig én innsendt batch med de samme argumentene. En fil kan kreve flere grupper eller andre verktøy, hver med sin egen forhåndsvisning.</p></section><p class="availability">Innfødte transaksjonsgrupper kom på Mac i 1.4.64. iPhone og iPad LAN-økter ankom i 1.4.65. Regler sjekket mot 1.4.69.</p><section><h2>Relaterte veiledninger</h2><ul><li><a href="/no/guides/ai-investment-tracker/">Registrer aksje- og fondshandler med en KI-assistent</a></li><li><a href="/no/mcp/tools/transactions/">Verdipapirhandler og kontobevegelser</a></li><li><a href="/no/mcp/tools/income/">Utbytte og avstemming av kontoutskrifter</a></li><li><a href="/no/guides/claude-mcp-net-worth-tracker/">Les porteføljen og bokfør en handel med Claude Code</a></li><li><a href="/no/guides/codex-investment-tracking/">Registrer aksje- og fondshandler med Codex</a></li><li><a href="/no/changelog/">Versjonshistorikk for porteføljen og MCP</a></li></ul></section>
+<section><h2>Feil og trygge gjenforsøk</h2><p>En avvist forhåndsvisning identifiserer radindekser og returnerer ingen kode. Korriger radene og forhåndsvis på nytt. Ved en commit-feil gjenoppretter batchbehandleren den tidligere porteføljetilstanden. En akseptert batch har én endrings-ID for angre. En timeout kan skjule en vellykket forpliktelse. Sjekk agentendringer og transaksjonshistorikk før du sender inn på nytt. Dette verktøyet har ingen generell duplikatnøkkel eller krasj-holdbarhetsgaranti på tvers av separate batcher.</p></section><section><h2>Ofte stilte spørsmål</h2><h3>Kan jeg gå inn i handler fra flere år siden?</h3><p>Ja, innenfor reskontroens datoregler. En handel kan ikke gå foran investeringsposisjonens åpningsdato. Rekonstruer åpningsposisjonen, sjekk datoer og avstem hver erklæringsperiode før du fortsetter.</p><h3>Dekker én bekreftelse hele filen?</h3><p>Den dekker nøyaktig én innsendt batch med de samme argumentene. En fil kan kreve flere grupper eller andre verktøy, hver med sin egen forhåndsvisning.</p></section><p class="availability">Innfødte transaksjonsgrupper kom på Mac i 1.4.64. iPhone og iPad LAN-økter ankom i 1.4.65. Regler sjekket mot 1.4.69.</p><section><h2>Relaterte veiledninger</h2><ul><li><a href="/no/guides/ai-investment-tracker/">Registrer aksje- og fondshandler med en KI-assistent</a></li><li><a href="/no/mcp/tools/transactions/">Verdipapirhandler og kontobevegelser</a></li><li><a href="/no/mcp/tools/income/">Utbytte og avstemming av kontoutskrifter</a></li><li><a href="/no/guides/claude-mcp-net-worth-tracker/">Les porteføljen og bokfør en handel med Claude Code</a></li><li><a href="/no/guides/codex-investment-tracking/">Registrer aksje- og fondshandler med Codex</a></li><li><a href="/no/changelog/">Versjonshistorikk</a></li></ul></section>
     <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163">Last ned i App Store</a></p>
   </div>
-<p class="page-updated container-narrow">Oppdatert <time datetime="2026-12-11">2026-12-11</time></p>
+<p class="page-updated container-narrow">Oppdatert <time datetime="2026-12-12">2026-12-12</time></p>
 </main>
   <footer class="site-footer">
     <div class="container">

@@ -93,3 +93,22 @@ Start with a holdings CSV or an on-device screenshot import. For historical fill
 - [ ] 上线后核对生产响应，再做 Search Console/Bing 检查、目录复核与非品牌词复测。记录证据和下一次比较基线。
 
 构建与 Schema 导出命令见[项目说明](../README.md)。
+
+## 每次 App Store 发版同步更新日志
+
+1. 提审时先核对官网是否覆盖各平台当前公开版本。新版本的更新说明按该平台的上一公开 tag 核对，提审期间保存在 App 发版工作记录里。
+2. 上架后，用 App Store Connect 确认该平台已可分发，并在 App Store 版本历史核对版本与公开日期。iOS/iPadOS 和 Mac 各自确认。待审核、在审或待开发者发布的版本不写入站点生成源。现有近期记录按中国大陆公开商品页日期核对。[iPhone/iPad 版本历史](https://apps.apple.com/cn/app/id6777620163) · [Mac 版本历史](https://apps.apple.com/cn/app/worthtrail-%E5%87%80%E8%B5%84%E4%BA%A7%E7%AE%A1%E7%90%86-%E6%8A%95%E8%B5%84%E6%8C%81%E4%BB%93%E4%B8%8E%E6%94%B6%E7%9B%8A%E8%AE%B0%E8%B4%A6/id6777620163?platform=mac)
+3. 在 `content/release.json` 的 `published_releases` 按公开日期倒序写入版本、日期、平台和稳定锚点。各平台的公开日期和说明相同时可合并。分批上架时分别写入，后一条可用 `vX-Y-Z-mac` 或 `vX-Y-Z-ios` 锚点，保留原锚点。iOS/iPadOS 有新公开版本时更新 `ios_version`。在 14 个 `content/articles/<lang>.json` 的 `changelog.sections` 给同一锚点填写当地 App Store 发布说明或经核对的摘要。构建会核对每种语言的条目、锚点、顺序及首页使用的 iOS 版本。
+4. 执行 README 中的构建与全站检查。部署后打开两种中文及英文更新日志和新版本锚点，再核对 sitemap 和 `llms-full.txt`。
+
+## MCP 对比事实来源
+
+2026-12-12 核对。WorthTrail 的 MCP 服务器运行在装有 App 的设备上。Mac 用本机回环，iPhone/iPad 用可信私人网络的前台会话，同网 Windows 或 Mac 可直连。服务无需 WorthTrail 云端中转。传给 AI 模型的数据仍受所用客户端和服务的条款及设置约束。
+
+- Kubera 的云端 Remote MCP 可在 Claude 作为自定义连接器使用，可读并在用户批准后执行受支持的更新。[Kubera Claude 连接说明](https://www.kubera.com/claude)
+- Monarch Money 的云端 Remote MCP 可授权读取和编辑。[Monarch MCP 帮助](https://help.monarch.com/hc/en-us/articles/50207234679956-Monarch-MCP-Connector)
+- Copilot Money 的云端 Remote MCP 提供只读访问。[Copilot Money 官方说明](https://www.copilot.money/connector)
+- Parqet 提供云端 Remote MCP 供 Claude 连接。Parqet 的说明仅适用于 Parqet。[Parqet 开发者文档](https://developer.parqet.com/docs/connect-parqet-mcp-to-claude)
+- Portfolio Performance 从 0.89.0 起已有实验性的桌面本机回环 MCP。[发布说明](https://forum.portfolio-performance.info/t/new-noteworthy/17945?page=6)
+
+总表与单项对比共用 `content/<lang>.json` 的 `vs.mcp_comparison`。复核时同步检查部署方式、权限和接入客户端。

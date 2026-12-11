@@ -15,7 +15,7 @@ Different wealth and portfolio tools solve different problems. Below is a straig
 | Multi-Currency & Global Markets | Native multi-currency; US/HK/CN/TW/global stocks, crypto, deposits | Primarily US / Canada | Primarily US | Strong global & multi-currency | Manual / custom formulas |
 | Budgeting & Bank Expense Feeds | Not a budgeting app | Strong | Strong | Not a budgeting app | Manual |
 | Dividends, FIRE & Rebalancing | Built-in | Basic goals / retirement | Basic investments | Net worth & IRR focus | Custom formulas |
-| Local AI / MCP Server | Built-in local MCP (Mac & iOS LAN) | No local MCP | No local MCP | No local MCP | Requires custom setup |
+| MCP connection | Local MCP on your device (Mac loopback or iPhone/iPad over a private LAN) | Cloud-hosted Remote MCP (reads and approved updates) | Cloud-hosted Remote MCP (read-only) | Cloud-hosted Remote MCP (custom Claude connector) | Requires custom setup |
 | Pricing Model | Free (10 items, all features); $2.99/mo, $19.99/yr, or $49.99 Lifetime | Subscription only (~$99.99/yr) | Subscription only (~$95/yr) | Subscription only (~$199+/yr) | Free / Office suite |
 | Platforms | iPhone, iPad, Mac | Web, iOS, Android | iOS, Mac, Web | Web, iOS, Android | Cross-platform |
 
@@ -48,7 +48,8 @@ How WorthTrail compares with popular European and international investment track
 ## WorthTrail vs Kubera
 
 - Choose Kubera if you want a web-based global wealth tracker with automated brokerage/bank aggregation and estate beneficiary features, and you are comfortable with an annual cloud subscription.
-- Choose WorthTrail if you prefer a native iPhone/iPad/Mac app where your portfolio never touches a vendor server, with automatic market quotes, P&L calendar, dividend calendar, FIRE planning, and a fraction of the cost ($19.99/yr or $49.99 lifetime).
+- Choose WorthTrail if you want a native iPhone, iPad and Mac app that stores your portfolio on your device with optional private iCloud sync. It also offers automatic market quotes, a P&L calendar, dividend tracking and FIRE planning ($19.99/yr or $49.99 lifetime).
+- Kubera’s Claude connector runs on Kubera’s cloud. WorthTrail’s [Local MCP](https://worthtrail.app/mcp/) runs on your device and connects directly to a compatible client, with no WorthTrail cloud relay.
 
 [Read full WorthTrail vs Kubera comparison →](https://worthtrail.app/vs/kubera/)
 
@@ -86,4 +87,4 @@ How WorthTrail compares with popular European and international investment track
 Start free with all features unlocked for up to 10 items—no account sign-up and no bank login required.
 [Download on the App Store](https://apps.apple.com/app/id6777620163) [Read FAQ](https://worthtrail.app/faq/)
 
-Updated 2026-12-11
+Updated 2026-12-12

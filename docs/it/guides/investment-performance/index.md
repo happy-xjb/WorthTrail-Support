@@ -31,8 +31,8 @@ Verificato con WorthTrail 1.4.69 per iOS/iPadOS 17+ e macOS 14+.
 - [Seguire posizioni, liquidità e debiti su più conti](https://worthtrail.app/it/guides/multi-account-portfolio/)
 - [Registrare operazioni su azioni e fondi con un assistente IA](https://worthtrail.app/it/guides/ai-investment-tracker/)
 - [Portafoglio, rendimento e istantanee](https://worthtrail.app/it/mcp/tools/portfolio/)
-- [Cronologia delle versioni per il portafoglio e MCP](https://worthtrail.app/it/changelog/)
+- [Cronologia delle versioni](https://worthtrail.app/it/changelog/)
 
 [Scarica su App Store](https://apps.apple.com/app/id6777620163)
 
-Aggiornato il 2026-12-11
+Aggiornato il 2026-12-12

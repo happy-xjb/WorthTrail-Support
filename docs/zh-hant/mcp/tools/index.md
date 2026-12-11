@@ -93,8 +93,8 @@ AED · AFN · ALL · AMD · AOA · ARS · AUD · AZN · BAM · BBD · BDT · BHD
 
 - [用 AI 查詢資產並確認投資交易](https://worthtrail.app/zh-hant/mcp/)
 - [把歷史交割單整理成一批投資交易](https://worthtrail.app/zh-hant/guides/bulk-investment-transactions/)
-- [投資記帳與 MCP 更新記錄](https://worthtrail.app/zh-hant/changelog/)
+- [版本更新紀錄](https://worthtrail.app/zh-hant/changelog/)
 
 [前往 App Store 下載](https://apps.apple.com/app/id6777620163)
 
-最後更新 2026-12-11
+最後更新 2026-12-12

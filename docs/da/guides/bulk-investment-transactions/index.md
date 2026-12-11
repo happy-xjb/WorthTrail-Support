@@ -42,8 +42,8 @@ Native transaktionspartier ankom til Mac i 1.4.64. iPhone og iPad LAN-sessioner 
 - [Udbytte og afstemning af kontoudtog](https://worthtrail.app/da/mcp/tools/income/)
 - [Se porteføljen og registrer handler med Claude Code](https://worthtrail.app/da/guides/claude-mcp-net-worth-tracker/)
 - [Registrer aktie- og fondshandler med Codex](https://worthtrail.app/da/guides/codex-investment-tracking/)
-- [Versionshistorik for porteføljen og MCP](https://worthtrail.app/da/changelog/)
+- [Udgivelseshistorik](https://worthtrail.app/da/changelog/)
 
 [Hent i App Store](https://apps.apple.com/app/id6777620163)
 
-Opdateret 2026-12-11
+Opdateret 2026-12-12

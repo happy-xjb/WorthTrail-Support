@@ -31,7 +31,7 @@ Monarch Money is one of the best household budgeting apps in the US and Canada. 
 | Data Storage | Local SwiftData + optional private iCloud | Vendor cloud |
 | Global & Multi-Currency | Native multi-currency across global markets | Primarily US & Canada |
 | Dividend Calendar & Rebalancing | Built-in | Basic investment overview |
-| Local AI / MCP | Built-in local MCP server (Mac & iOS LAN) | No local MCP server |
+| MCP connection | Local MCP on your device (Mac loopback or iPhone/iPad over a private LAN) | Cloud-hosted Remote MCP (reads and approved updates) |
 | Pricing | Free (10 items); $2.99/mo, $19.99/yr, or $49.99 Lifetime | Subscription only (~$99.99/yr) |
 
 Third-party pricing and features are approximate and may change; verify current details on Monarch Money’s website.
@@ -63,4 +63,4 @@ Yes. WorthTrail supports 45+ languages, automatic multi-currency conversion, and
 - [No-Bank-Login Net Worth Tracker Guide](https://worthtrail.app/guides/no-bank-login-net-worth-tracker/)
 - [FAQ & Product Facts](https://worthtrail.app/faq/)
 
-Updated 2026-12-11
+Updated 2026-12-12

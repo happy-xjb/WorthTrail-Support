@@ -269,7 +269,7 @@
       {
         "href": "/changelog/",
         "title": "Investment tracking and MCP release history",
-        "desc": "Find the releases that introduced Mac MCP reads and writes, transaction batches, iPhone and iPad local sessions and changes to portfolio performance."
+        "desc": "See recent releases and earlier milestones for iPhone, iPad and Mac."
       }
     ]
   },
@@ -352,8 +352,8 @@
       },
       {
         "q": "How does the local MCP server work on Mac, iPhone, and iPad?",
-        "a_plain": "WorthTrail includes an optional local Streamable HTTP MCP server secured with a Keychain Bearer token for Claude Code and Codex. On Mac it listens on localhost (http://127.0.0.1:47821/mcp). On iPhone and iPad it runs as a foreground local-network session over private Wi-Fi or Personal Hotspot (http://<local-ip>:47821/mcp) so agents on a nearby Windows or Mac computer can connect directly. Write actions are disabled by default and require two-step preview confirmation.",
-        "a_html": "WorthTrail includes an optional local Streamable HTTP MCP server secured with an Apple Keychain Bearer token for Claude Code or Codex. On <strong>Mac</strong> it listens on localhost (<code>http://127.0.0.1:47821/mcp</code>); on <strong>iPhone and iPad</strong> it runs as a foreground local-network session over private Wi-Fi or Personal Hotspot (<code>http://&lt;local-ip&gt;:47821/mcp</code>) so AI agents on a nearby Windows or Mac computer can connect directly without installing anything extra. Write actions are disabled by default and always require a two-step preview and confirmation code. See the <a href=\"__MCP_URL__\">Local MCP guide</a>."
+        "a_plain": "WorthTrail has an optional Local MCP server for Claude Code, Codex and other compatible clients. On Mac, it uses loopback on the same Mac at http://127.0.0.1:47821/mcp by default. On iPhone and iPad, it hosts a foreground LAN session that a Windows PC or Mac can reach on the same trusted Wi-Fi or Personal Hotspot. The connection uses a Bearer token stored in Apple Keychain and needs no WorthTrail cloud relay. Agent Access is off by default. Recording is enabled separately and requires a preview and confirmation.",
+        "a_html": "WorthTrail has an optional <strong>Local MCP</strong> server for Claude Code, Codex and other compatible clients. On <strong>Mac</strong>, it uses loopback on the same Mac at <code>http://127.0.0.1:47821/mcp</code> by default. On <strong>iPhone and iPad</strong>, it hosts a foreground LAN session that a Windows PC or Mac can reach on the same trusted Wi-Fi or Personal Hotspot. The connection uses a Bearer token stored in Apple Keychain and needs no WorthTrail cloud relay. Agent Access is off by default. Recording is enabled separately and requires a preview and confirmation. See the <a href=\"__MCP_URL__\">Local MCP guide</a>."
       },
       {
         "q": "Can I export my data or back it up locally?",
@@ -423,14 +423,7 @@
         "Net worth &amp; IRR focus",
         "Custom formulas"
       ],
-      [
-        "Local AI / MCP Server",
-        "<strong>Built-in local MCP (Mac &amp; iOS LAN)</strong>",
-        "No local MCP",
-        "No local MCP",
-        "No local MCP",
-        "Requires custom setup"
-      ],
+      "mcp_comparison",
       [
         "Pricing Model",
         "<strong>Free (10 items, all features); $2.99/mo, $19.99/yr, or $49.99 Lifetime</strong>",
@@ -471,7 +464,8 @@
         "h2": "WorthTrail vs Kubera",
         "bullets_html": [
           "<strong>Choose Kubera</strong> if you want a web-based global wealth tracker with automated brokerage/bank aggregation and estate beneficiary features, and you are comfortable with an annual cloud subscription.",
-          "<strong>Choose WorthTrail</strong> if you prefer a native iPhone/iPad/Mac app where your portfolio never touches a vendor server, with automatic market quotes, P&amp;L calendar, dividend calendar, FIRE planning, and a fraction of the cost ($19.99/yr or $49.99 lifetime)."
+          "<strong>Choose WorthTrail</strong> if you want a native iPhone, iPad and Mac app that stores your portfolio on your device with optional private iCloud sync. It also offers automatic market quotes, a P&amp;L calendar, dividend tracking and FIRE planning ($19.99/yr or $49.99 lifetime).",
+          "Kubera’s Claude connector runs on Kubera’s cloud. WorthTrail’s <a href=\"/mcp/\">Local MCP</a> runs on your device and connects directly to a compatible client, with no WorthTrail cloud relay."
         ]
       },
       {
@@ -570,7 +564,19 @@
         "Freemium; Finary Plus (~€149+/yr)",
         "Freemium; paid tiers (~$150–$300+/yr)"
       ]
-    ]
+    ],
+    "mcp_comparison": {
+      "label": "MCP connection",
+      "products": {
+        "WorthTrail": "<strong>Local MCP on your device (Mac loopback or iPhone/iPad over a private LAN)</strong>",
+        "Monarch Money": "Cloud-hosted Remote MCP (reads and approved updates)",
+        "Copilot Money": "Cloud-hosted Remote MCP (read-only)",
+        "Kubera": "Cloud-hosted Remote MCP (custom Claude connector)",
+        "Spreadsheets": "Requires custom setup",
+        "Parqet / getquin": "Parqet: cloud-hosted Remote MCP for Claude",
+        "Portfolio Performance": "Experimental Local MCP on desktop (loopback)"
+      }
+    }
   },
   "mcp": {
     "title": "WorthTrail MCP | Investment tracking with read and write access",

@@ -315,14 +315,7 @@
         "Painopiste varallisuus &amp; IRR",
         "Omat kaavat"
       ],
-      [
-        "Paikallinen tekoäly / MCP",
-        "<strong>Sisäänrakennettu paikallinen MCP (Mac &amp; iOS-LAN)</strong>",
-        "Ei paikallista MCP:tä",
-        "Ei paikallista MCP:tä",
-        "Ei paikallista MCP:tä",
-        "Vaatii oman virityksen"
-      ],
+      "mcp_comparison",
       [
         "Hinnoittelu",
         "<strong>Ilmainen (10 kohdetta, kaikki); $2,99/kk, $19,99/v tai $49,99 kertaosto</strong>",
@@ -462,7 +455,17 @@
         "Freemium; Finary Plus (~149+ €/v)",
         "Freemium; tilaukset (~150–300+ $/v)"
       ]
-    ]
+    ],
+    "mcp_comparison": {
+      "label": "MCP-yhteys",
+      "products": {
+        "WorthTrail": "<strong>Paikallinen MCP laitteessa (Macissa loopback-yhteys, iPhonessa ja iPadissa yksityinen lähiverkko)</strong>",
+        "Monarch Money": "Pilvessä toimiva MCP-etäyhteys (luku ja hyväksytyt muutokset)",
+        "Copilot Money": "Pilvessä toimiva MCP-etäyhteys (vain luku)",
+        "Kubera": "Pilvessä toimiva MCP-etäyhteys (mukautettu Claude-liitin)",
+        "Taulukkolaskenta": "Vaatii oman virityksen"
+      }
+    }
   },
   "mcp": {
     "title": "Tarkista varallisuus ja kirjaa sijoitustapahtumat | WorthTrail MCP",

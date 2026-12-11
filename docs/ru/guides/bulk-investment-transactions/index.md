@@ -42,8 +42,8 @@
 - [Дивиденды и сверка с выпиской](https://worthtrail.app/ru/mcp/tools/income/)
 - [Как посмотреть портфель и записать сделку через Claude Code](https://worthtrail.app/ru/guides/claude-mcp-net-worth-tracker/)
 - [Как записать сделки с акциями и фондами через Codex](https://worthtrail.app/ru/guides/codex-investment-tracking/)
-- [История версий портфеля и MCP](https://worthtrail.app/ru/changelog/)
+- [История версий](https://worthtrail.app/ru/changelog/)
 
 [Скачать в App Store](https://apps.apple.com/app/id6777620163)
 
-Обновлено 2026-12-11
+Обновлено 2026-12-12

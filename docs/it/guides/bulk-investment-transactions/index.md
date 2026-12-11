@@ -42,8 +42,8 @@ I batch di transazioni native sono arrivati su Mac in 1.4.64. Le sessioni LAN iP
 - [Dividendi e riconciliazione degli estratti conto](https://worthtrail.app/it/mcp/tools/income/)
 - [Consultare il portafoglio e registrare operazioni con Claude Code](https://worthtrail.app/it/guides/claude-mcp-net-worth-tracker/)
 - [Registrare operazioni su azioni e fondi con Codex](https://worthtrail.app/it/guides/codex-investment-tracking/)
-- [Cronologia delle versioni per il portafoglio e MCP](https://worthtrail.app/it/changelog/)
+- [Cronologia delle versioni](https://worthtrail.app/it/changelog/)
 
 [Scarica su App Store](https://apps.apple.com/app/id6777620163)
 
-Aggiornato il 2026-12-11
+Aggiornato il 2026-12-12

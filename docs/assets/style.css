@@ -122,8 +122,9 @@ a:hover {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 14px;
   font-size: 14px;
+  white-space: nowrap;
 }
 
 .nav-links a {
@@ -1012,14 +1013,17 @@ pre code {
   margin: 0;
 }
 
-/* Responsive / Mobile Perfection */
-@media (max-width: 900px) {
+@media (max-width: 1050px) {
   .nav-links {
     display: none;
   }
   .mobile-nav {
     display: block;
   }
+}
+
+/* Responsive / Mobile Perfection */
+@media (max-width: 900px) {
   .hero-grid,
   .split-feature {
     grid-template-columns: 1fr;

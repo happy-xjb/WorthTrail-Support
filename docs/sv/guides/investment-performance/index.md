@@ -31,8 +31,8 @@ Verifierad med WorthTrail 1.4.69 för iOS/iPadOS 17+ och macOS 14+.
 - [Se innehav, likvida medel och skulder på flera konton](https://worthtrail.app/sv/guides/multi-account-portfolio/)
 - [Registrera aktie- och fondaffärer med en AI-assistent](https://worthtrail.app/sv/guides/ai-investment-tracker/)
 - [Portfölj, avkastning och snapshots](https://worthtrail.app/sv/mcp/tools/portfolio/)
-- [Versionshistorik för portföljen och MCP](https://worthtrail.app/sv/changelog/)
+- [Versionshistorik](https://worthtrail.app/sv/changelog/)
 
 [Ladda ner på App Store](https://apps.apple.com/app/id6777620163)
 
-Uppdaterad 2026-12-11
+Uppdaterad 2026-12-12

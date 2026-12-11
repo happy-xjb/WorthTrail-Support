@@ -150,7 +150,7 @@
     "title": "Track investments with Claude Code and local MCP | WorthTrail",
     "h1": "Use Claude Code to read your portfolio and record a trade",
     "description": "Connect Claude Code to WorthTrail on Mac or to a foreground iPhone or iPad. Check net worth first, then preview a stock or fund entry.",
-    "lead": "Use Claude Code on the computer that can reach WorthTrail. Start with a read such as “What are my total assets and liabilities?” Enable recording when you want Claude to draft and apply ledger entries.",
+    "lead": "Run Claude Code on the Mac that hosts WorthTrail, or use a nearby Windows PC or Mac on the same trusted Wi-Fi or Personal Hotspot as your iPhone or iPad. Keep WorthTrail in the foreground for the mobile session. Start with a read such as “What are my total assets and liabilities?” Enable recording when you want Claude Code to draft and apply ledger entries.",
     "sections": [
       {
         "heading": "Connect from the terminal",
@@ -278,45 +278,46 @@
     ]
   },
   "changelog": {
-    "title": "WorthTrail release history | MCP, batch entries and performance",
-    "h1": "Investment tracking and MCP release history",
-    "description": "Find the releases that introduced Mac MCP reads and writes, transaction batches, iPhone and iPad local sessions and changes to portfolio performance.",
-    "lead": "These milestones identify the platform that shipped each capability. Recent entries use UTC dates from Apple’s version history. The first Mac release uses the date shown on the German storefront. <a href=\"https://apps.apple.com/app/id6777620163\">Apple version history</a>.",
+    "title": "Release history | WorthTrail",
+    "h1": "Release history",
+    "description": "See what changed in released WorthTrail versions for iPhone, iPad and Mac.",
+    "lead": "Browse recent releases and earlier milestones. Each entry shows the platforms and date listed in the App Store. <a href=\"https://apps.apple.com/app/id6777620163\">Apple version history</a>.",
     "sections": [
       {
-        "heading": "1.4.69 · December 10, 2026 · iPhone and iPad",
-        "body": "<p>Performance has a simpler scope selector and module ordering. The CSV example uses the regional currency and import previews use local number formats.</p>",
-        "id": "v1-4-69"
+        "id": "v1-4-69",
+        "body": "<ul><li>Simplified the scope selector on the Performance page.</li><li>Reorder Performance modules from the bottom of the page.</li><li>Polished German, Korean, Norwegian, Danish, Swedish, and Dutch translations.</li><li>CSV import examples now use your region’s currency.</li><li>Import previews follow local number and currency formats.</li><li>Percentages and percentage points follow local formats.</li><li>Fixed duplicate currency codes in liability details.</li><li>Fixed the units label in recurring investment details.</li></ul>"
       },
       {
-        "heading": "1.4.68 · December 9, 2026 · iPhone and iPad",
-        "body": "<p>Explore composition over time by currency and filter assets, performance and history by currency. <a href=\"/guides/investment-performance/\">Read the performance guide</a>.</p>",
-        "id": "v1-4-68"
+        "id": "v1-4-68",
+        "body": "<ul><li>View asset allocation and its history by currency.</li><li>Filter by currency across Assets, Performance, and transaction history.</li><li>Improved translations and financial terminology across several languages.</li><li>Fixed a brief reload of manually priced asset history at launch.</li></ul><p><a href=\"/guides/investment-performance/\">Read the performance guide</a>.</p>"
       },
       {
-        "heading": "1.4.65 · December 4, 2026 · iPhone, iPad and Mac",
-        "body": "<p>Foreground local-network Agent Access arrived on iPhone and iPad. Batch Import gained an AI Agent entry point. Mac retains its loopback connection. <a href=\"/mcp/\">Compare device setup and permissions</a>.</p>",
-        "id": "v1-4-65"
+        "id": "v1-4-67",
+        "body": "<ul><li>Record rewards received as additional units in your holdings.</li><li>Record fees when closing positions, including batch closes and option expirations.</li><li>AI agents can edit closing records and record option expiration fees.</li><li>Encrypted backup dialogs work again and show export and restore progress.</li><li>Fixed unnecessary history rebuilds at startup.</li></ul>"
       },
       {
-        "heading": "1.4.64 · December 3, 2026 · Mac",
-        "body": "<p>The released tool set includes native mixed transaction batches with one preview and confirmation. Trade and FX fees and option lifecycle records are supported. <a href=\"/mcp/tools/transactions/#record_batch_transactions\">See the batch transaction schema</a>.</p>",
-        "id": "v1-4-64"
+        "id": "v1-4-66",
+        "body": "<ul><li>Faster startup when opening the app.</li><li>Smoother entrance animations on the Dashboard.</li><li>The app stays more responsive while loading and saving data.</li></ul>"
       },
       {
-        "heading": "1.4.57 · November 18, 2026 · iPhone and iPad",
-        "body": "<p>On-device screenshot recognition and column-mapped CSV import added opening holdings in bulk. <a href=\"/guides/bulk-investment-transactions/\">Choose the workflow for your file</a>.</p>",
-        "id": "v1-4-57"
+        "id": "v1-4-65",
+        "body": "<p>Foreground local-network Agent Access arrived on iPhone and iPad. Batch Import gained an AI Agent entry point. Mac retains its loopback connection. <a href=\"/mcp/\">Compare device setup and permissions</a>.</p>"
       },
       {
-        "heading": "1.4.46 · November 3, 2026 · Mac",
-        "body": "<p>A cumulative earnings curve was added. Local agents gained access to daily history, holdings and transaction records.</p>",
-        "id": "v1-4-46"
+        "id": "v1-4-64",
+        "body": "<p>The released tool set includes native mixed transaction batches with one preview and confirmation. Trade and FX fees and option lifecycle records are supported. <a href=\"/mcp/tools/transactions/#record_batch_transactions\">See the batch transaction schema</a>.</p>"
       },
       {
-        "heading": "1.4.31 · October 10, 2026 · First Mac MCP release",
-        "body": "<p>The first Mac release shipped local portfolio queries and authorized ledger writes together. Recording required a separate switch, preview and confirmation code. The contemporary iPhone screen explained Mac setup. The mobile server followed in 1.4.65. <a href=\"/mcp/#security\">Read about access and confirmation</a>.</p><p>The October 6, 2026 iPhone release notes introduced the Mac feature to iPhone users. That date identifies the iPhone release.</p><p><a href=\"https://apps.apple.com/de/app/worthtrail-verm%C3%B6gen-schulden/id6777620163?platform=mac\">German Mac App Store version history</a></p>",
-        "id": "v1-4-31"
+        "id": "v1-4-57",
+        "body": "<p>On-device screenshot recognition and column-mapped CSV import added opening holdings in bulk. <a href=\"/guides/bulk-investment-transactions/\">Choose the workflow for your file</a>.</p>"
+      },
+      {
+        "id": "v1-4-46",
+        "body": "<p>A cumulative earnings curve was added. Local agents gained access to daily history, holdings and transaction records.</p>"
+      },
+      {
+        "id": "v1-4-31",
+        "body": "<p>The first Mac release shipped local portfolio queries and authorized ledger writes together. Recording required a separate switch, preview and confirmation code. The contemporary iPhone screen explained Mac setup. The mobile server followed in 1.4.65. <a href=\"/mcp/#security\">Read about access and confirmation</a>.</p><p>The October 6, 2026 iPhone release notes introduced the Mac feature to iPhone users. That date identifies the iPhone release.</p><p><a href=\"https://apps.apple.com/de/app/worthtrail-verm%C3%B6gen-schulden/id6777620163?platform=mac\">German Mac App Store version history</a></p>"
       }
     ],
     "faq": [],
@@ -325,7 +326,12 @@
       "mcp/tools",
       "guides/bulk-investment-transactions"
     ],
-    "type": "Article"
+    "type": "Article",
+    "platforms": {
+      "ios": "iPhone and iPad",
+      "ios+mac": "iPhone, iPad and Mac",
+      "mac": "Mac"
+    }
   },
   "guides/dividend-tracker": {
     "title": "Dividend tracker and payment calendar | WorthTrail",

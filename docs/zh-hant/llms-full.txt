@@ -88,6 +88,14 @@ WorthTrail 支援 iPhone、iPad 與 Mac，可於 Apple App Store 下載，內建
 
 ## [WorthTrail 與主流淨資產及投資組合工具比較](https://worthtrail.app/zh-hant/vs/)
 
+### MCP 連線方式
+
+- WorthTrail: 裝置內建本機 MCP（Mac 本機回送，或 iPhone／iPad 私人區域網路）
+- Monarch Money: 雲端代管的遠端 MCP (可讀取與授權更新)
+- Copilot Money: 雲端代管的遠端 MCP (唯讀)
+- Kubera: 雲端代管的遠端 MCP (Claude 自訂連接器)
+- 試算表: 需自行架設
+
 ## [我們能為您提供什麼協助？](https://worthtrail.app/zh-hant/support/)
 
 ## [隱私權政策](https://worthtrail.app/zh-hant/privacy/)
@@ -330,17 +338,42 @@ record_batch_transactions 接收 1–100 個物件，每行有 type 及對應單
 
 AED · AFN · ALL · AMD · AOA · ARS · AUD · AZN · BAM · BBD · BDT · BHD · BMD · BND · BOB · BRL · BSD · BTN · BWP · BYN · BZD · CAD · CDF · CHF · CLP · CNY · COP · CRC · CVE · CZK · DKK · DOP · DZD · EGP · EUR · FJD · GBP · GEL · GHS · GMD · GTQ · GYD · HKD · HNL · HUF · IDR · ILS · INR · IQD · ISK · JMD · JOD · JPY · KES · KGS · KHR · KRW · KWD · KYD · KZT · LAK · LBP · LKR · LRD · LYD · MAD · MDL · MGA · MKD · MMK · MNT · MOP · MRU · MUR · MVR · MWK · MXN · MYR · MZN · NAD · NGN · NIO · NOK · NPR · NZD · OMR · PAB · PEN · PGK · PHP · PKR · PLN · PYG · QAR · RON · RSD · RUB · RWF · SAR · SBD · SCR · SEK · SGD · SLE · SRD · STN · SZL · THB · TJS · TMT · TND · TOP · TRY · TTD · TWD · TZS · UAH · UGX · USD · UYU · UZS · VES · VND · VUV · XAF · XCD · XOF · YER · ZAR · ZMW · ZWG
 
-## [投資記帳與 MCP 更新記錄](https://worthtrail.app/zh-hant/changelog/)
+## [版本更新紀錄](https://worthtrail.app/zh-hant/changelog/)
 
-以下里程碑註明適用平台。近期條目採用 Apple 版本歷史的 UTC 日期；Mac 首版標註德國區歷史頁顯示的日期。 Apple 版本紀錄。
+這裡收錄近期版本與較早的重要更新。各筆記錄依 App Store 標示發布日期與適用平台。 Apple 版本紀錄。
 
 ### 1.4.69 · 2026-12-10 · iPhone 與 iPad
 
-損益表現頁簡化統計範圍選擇，可在頁底調整模組順序；CSV 示例使用地區幣別，匯入預覽按地區格式顯示金額。
+簡化損益表現頁的統計範圍選擇。
+可在頁面底部調整損益表現模組順序。
+改善德文、韓文、挪威文、丹麥文、瑞典文及荷蘭文翻譯。
+CSV 匯入範例使用所在地區的幣別。
+匯入預覽依地區格式顯示數字與金額。
+百分比和百分點依地區格式顯示。
+修正負債明細重複顯示幣別的問題。
+修正定期投資明細的單位標籤。
 
 ### 1.4.68 · 2026-12-09 · iPhone 與 iPad
 
-可按幣別檢視資產構成和歷史變化，並篩選資產、業績和交易記錄。參閱持倉與收益核對指南。
+按幣別查看資產組成與歷史變化。
+資產、績效和交易紀錄支援按幣別篩選。
+改善多種語言的翻譯與金融術語。
+修正手動定價資產的歷史紀錄在啟動時短暫重新載入的問題。
+持倉與收益核對指南。
+
+### 1.4.67 · 2026-12-07 · iPhone、iPad 與 Mac
+
+支援記錄以新增持倉份額入帳的收益。
+平倉、批次平倉與選擇權到期時可記錄手續費。
+AI 助理可編輯平倉紀錄及登錄選擇權到期手續費。
+修復加密備份視窗，匯出與還原時會顯示進度。
+修復啟動時重複重建歷史紀錄的問題。
+
+### 1.4.66 · 2026-12-04 · iPhone、iPad 與 Mac
+
+縮短 App 啟動時間。
+總覽進場動畫更流暢。
+載入和儲存資料時，操作反應更流暢。
 
 ### 1.4.65 · 2026-12-04 · iPhone、iPad 與 Mac
 
@@ -358,7 +391,7 @@ iPhone 和 iPad 可在可信區域網內提供 MCP 前臺會話。批次匯入�
 
 新增累計損益曲線。本機 Agent 可查詢每日曆史、持倉和交易記錄。
 
-### 1.4.31 · 2026-10-10 · Mac 首版 MCP
+### 1.4.31 · 2026-10-10 · Mac
 
 Mac 首版即提供內建 MCP 查詢和授權後的交易寫入。獨立寫入開關、預覽和確認碼一併提供。同期 iPhone 的頁面介紹 Mac 配置；手機本機會話在 1.4.65 推出。檢視安全與權限說明。
 2026-10-06 的 iPhone 1.4.31 釋出記錄介紹了 Mac 端功能。此日期對應 iPhone 版本。

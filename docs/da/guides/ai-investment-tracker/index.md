@@ -36,8 +36,8 @@ Native transaktionspartier ankom til Mac i 1.4.64. iPhone og iPad LAN-sessioner 
 - [Registrer handlerne fra et kontoudtog samlet](https://worthtrail.app/da/guides/bulk-investment-transactions/)
 - [Forstå ændringer i beholdninger og afkast](https://worthtrail.app/da/guides/investment-performance/)
 - [Værdipapirhandler og kontobevægelser](https://worthtrail.app/da/mcp/tools/transactions/)
-- [Versionshistorik for porteføljen og MCP](https://worthtrail.app/da/changelog/)
+- [Udgivelseshistorik](https://worthtrail.app/da/changelog/)
 
 [Hent i App Store](https://apps.apple.com/app/id6777620163)
 
-Opdateret 2026-12-11
+Opdateret 2026-12-12

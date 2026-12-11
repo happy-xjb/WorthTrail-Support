@@ -42,8 +42,8 @@ Inbyggda transaktionsbatcher kom till Mac i 1.4.64. iPhone och iPad LAN-sessione
 - [Utdelningar och avstämning av kontoutdrag](https://worthtrail.app/sv/mcp/tools/income/)
 - [Granska portföljen och registrera affärer med Claude Code](https://worthtrail.app/sv/guides/claude-mcp-net-worth-tracker/)
 - [Registrera aktie- och fondaffärer med Codex](https://worthtrail.app/sv/guides/codex-investment-tracking/)
-- [Versionshistorik för portföljen och MCP](https://worthtrail.app/sv/changelog/)
+- [Versionshistorik](https://worthtrail.app/sv/changelog/)
 
 [Ladda ner på App Store](https://apps.apple.com/app/id6777620163)
 
-Uppdaterad 2026-12-11
+Uppdaterad 2026-12-12

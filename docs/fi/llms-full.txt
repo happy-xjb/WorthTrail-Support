@@ -88,6 +88,14 @@ WorthTrail on saatavilla iPhonelle, iPadille ja Macille Apple App Storesta yli 4
 
 ## [WorthTrail verrattuna suosittuihin varallisuussovelluksiin](https://worthtrail.app/fi/vs/)
 
+### MCP-yhteys
+
+- WorthTrail: Paikallinen MCP laitteessa (Macissa loopback-yhteys, iPhonessa ja iPadissa yksityinen lähiverkko)
+- Monarch Money: Pilvessä toimiva MCP-etäyhteys (luku ja hyväksytyt muutokset)
+- Copilot Money: Pilvessä toimiva MCP-etäyhteys (vain luku)
+- Kubera: Pilvessä toimiva MCP-etäyhteys (mukautettu Claude-liitin)
+- Taulukkolaskenta: Vaatii oman virityksen
+
 ## [Miten voimme auttaa?](https://worthtrail.app/fi/support/)
 
 ## [Tietosuojakäytäntö](https://worthtrail.app/fi/privacy/)
@@ -330,35 +338,60 @@ Jos onnistut, tarkista tila ja change_id ja soita sitten list_transactions samal
 
 AED · AFN · ALL · AMD · AOA · ARS · AUD · AZN · BAM · BBD · BDT · BHD · BMD · BND · BOB · BRL · BSD · BTN · BWP · BYN · BZD · CAD · CDF · CHF · CLP · CNY · COP · CRC · CVE · CZK · DKK · DOP · DZD · EGP · EUR · FJD · GBP · GEL · GHS · GMD · GTQ · GYD · HKD · HNL · HUF · IDR · ILS · INR · IQD · ISK · JMD · JOD · JPY · KES · KGS · KHR · KRW · KWD · KYD · KZT · LAK · LBP · LKR · LRD · LYD · MAD · MDL · MGA · MKD · MMK · MNT · MOP · MRU · MUR · MVR · MWK · MXN · MYR · MZN · NAD · NGN · NIO · NOK · NPR · NZD · OMR · PAB · PEN · PGK · PHP · PKR · PLN · PYG · QAR · RON · RSD · RUB · RWF · SAR · SBD · SCR · SEK · SGD · SLE · SRD · STN · SZL · THB · TJS · TMT · TND · TOP · TRY · TTD · TWD · TZS · UAH · UGX · USD · UYU · UZS · VES · VND · VUV · XAF · XCD · XOF · YER · ZAR · ZMW · ZWG
 
-## [Salkun ja MCP:n versiohistoria](https://worthtrail.app/fi/changelog/)
+## [Versiohistoria](https://worthtrail.app/fi/changelog/)
 
-Nämä virstanpylväät tunnistavat alustan, joka toimitti kunkin ominaisuuden. Viimeaikaiset merkinnät käyttävät UTC-päiviä Applen versiohistoriasta. Ensimmäisessä Mac-julkaisussa käytetään Saksan myymälässä näkyvää päivämäärää. Applen versiohistoria.
+Katso uusimmat julkaisut ja aiemmat merkittävät päivitykset. Päivämäärät ja alustat ovat App Storen mukaiset. Applen versiohistoria.
 
-### 1.4.69 · joulukuu 10, 2026 · iPhone ja iPad
+### 1.4.69 · 2026-12-10 · iPhone ja iPad
 
-Performancessa on yksinkertaisempi laajennusvalitsin ja moduulien järjestys. Esimerkki CSV käyttää alueellista valuuttaa ja tuonnin esikatselut paikallisia numeromuotoja.
+Kehitysnäkymässä on helpompi valita analyysin laajuus.
+Vaihda kehitysosion moduulien järjestystä sivun alareunassa.
+Saksan, korean, norjan, tanskan, ruotsin ja hollannin käännöksiä on parannettu.
+CSV-tuonnin esimerkit käyttävät alueesi valuuttaa.
+Tuonnin esikatselu käyttää paikallisia luku- ja valuuttamuotoja.
+Prosentit ja prosenttiyksiköt näkyvät paikallisessa muodossa.
+Velan tiedoissa ei enää näy kahta valuuttakoodia.
+Säännöllisten sijoitusten yksikkömerkintä on korjattu.
 
-### 1.4.68 · joulukuu 9, 2026 · iPhone ja iPad
+### 1.4.68 · 2026-12-09 · iPhone ja iPad
 
-Tutustu koostumukseen ajan mittaan valuutan mukaan ja suodata omaisuutta, tehokkuutta ja historiaa valuutan mukaan. Lue suorituskykyopas.
+Katso varojen jakauma ja sen kehitys valuutoittain.
+Suodata varoja, tuottoja ja tapahtumia valuutan mukaan.
+Käännöksiä ja rahoitustermejä parannettu useilla kielillä.
+Korjattu manuaalisesti hinnoiteltujen varojen historian hetkellinen uudelleenlataus käynnistyessä.
+Lue suorituskykyopas.
 
-### 1.4.65 · joulukuu 4, 2026 · iPhone, iPad ja Mac
+### 1.4.67 · 2026-12-07 · iPhone, iPad ja Mac
+
+Kirjaa omistuksiisi kertyvät tuotot, jotka maksetaan lisäyksikköinä.
+Kirjaa palkkiot positioiden sulkemisesta, joukkosulkemisesta ja optioiden erääntymisestä.
+Tekoälyagentit voivat muokata sulkemistietoja ja kirjata optioiden erääntymispalkkioita.
+Salatun varmuuskopion valintaikkunat on korjattu, ja viennin sekä palautuksen edistyminen näkyy.
+Korjattu historian tarpeeton uudelleenlaskenta käynnistyessä.
+
+### 1.4.66 · 2026-12-04 · iPhone, iPad ja Mac
+
+Sovellus käynnistyy nopeammin.
+Sulavammat animaatiot yhteenvetoa avattaessa.
+Sovellus reagoi paremmin tietoja ladattaessa ja tallennettaessa.
+
+### 1.4.65 · 2026-12-04 · iPhone, iPad ja Mac
 
 Etualan paikallinen verkko Agenttien käyttöoikeus saapui iPhone ja iPad. Erätuonti sai tekoälyagentin sisääntulopisteen. Mac säilyttää silmukkayhteyden. Vertaa laitteen asetuksia ja käyttöoikeuksia.
 
-### 1.4.64 · Joulukuu 3, 2026 · Mac
+### 1.4.64 · 2026-12-03 · Mac
 
 Julkaistu työkalusarja sisältää alkuperäiset sekatapahtumaerät yhdellä esikatselulla ja vahvistuksella. Kauppa- ja FX-palkkiot ja optioiden elinkaaritietueet ovat tuettuja. Katso erätapahtumakaavio.
 
-### 1.4.57 · marraskuuta 18, 2026 · iPhone ja iPad
+### 1.4.57 · 2026-11-18 · iPhone ja iPad
 
 Laitteen kuvakaappauksen tunnistus ja sarakekartoitettu CSV tuonti lisätyt avausvarastot kerralla. Valitse tiedostosi työnkulku.
 
-### 1.4.46 · marraskuuta 3, 2026 · Mac
+### 1.4.46 · 2026-11-03 · Mac
 
 Kumulatiivinen ansiokäyrä lisättiin. Paikalliset edustajat pääsivät päivittäiseen historiaan, omistuksiin ja tapahtumatietoihin.
 
-### 1.4.31 · lokakuu 10, 2026 · Ensimmäinen Mac MCP -julkaisu
+### 1.4.31 · 2026-10-10 · Mac
 
 Ensimmäinen Mac-julkaisu toimitti paikalliset portfoliokyselyt ja valtuutetut pääkirjakirjoitukset yhdessä. Tallennus vaati erillisen kytkimen, esikatselun ja vahvistuskoodin. Nykyaikainen iPhone-näyttö selitti Macin asennuksen. Mobiilipalvelin seurasi kohdassa 1.4.65. Lue pääsystä ja vahvistuksesta.
 Lokakuun 6, 2026 iPhone julkaisutiedot esittelivät Mac-ominaisuuden iPhone-käyttäjille. Tämä päivämäärä ilmaisee julkaisun iPhone.

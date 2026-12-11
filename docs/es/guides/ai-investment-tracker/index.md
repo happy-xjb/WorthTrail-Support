@@ -36,8 +36,8 @@ Los lotes de transacciones nativas llegaron a Mac en 1.4.64. Las sesiones LAN iP
 - [Registrar por lotes las operaciones de un extracto del bróker](https://worthtrail.app/es/guides/bulk-investment-transactions/)
 - [Entender la evolución de las posiciones y su rentabilidad](https://worthtrail.app/es/guides/investment-performance/)
 - [Operaciones de inversión y movimientos de efectivo](https://worthtrail.app/es/mcp/tools/transactions/)
-- [Historial de versiones de cartera y MCP](https://worthtrail.app/es/changelog/)
+- [Historial de versiones](https://worthtrail.app/es/changelog/)
 
 [Descargar en el App Store](https://apps.apple.com/app/id6777620163)
 
-Actualizado el 2026-12-11
+Actualizado el 2026-12-12

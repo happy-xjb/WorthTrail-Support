@@ -42,8 +42,8 @@ Mac 從 1.4.64 起支援原生交易批次，iPhone 和 iPad 從 1.4.65 起支�
 - [股息與對帳單核對](https://worthtrail.app/zh-hant/mcp/tools/income/)
 - [用 Claude Code 查詢資產並記一筆交易](https://worthtrail.app/zh-hant/guides/claude-mcp-net-worth-tracker/)
 - [用 Codex 核對持倉、輸入股票基金交易](https://worthtrail.app/zh-hant/guides/codex-investment-tracking/)
-- [投資記帳與 MCP 更新記錄](https://worthtrail.app/zh-hant/changelog/)
+- [版本更新紀錄](https://worthtrail.app/zh-hant/changelog/)
 
 [前往 App Store 下載](https://apps.apple.com/app/id6777620163)
 
-最後更新 2026-12-11
+最後更新 2026-12-12

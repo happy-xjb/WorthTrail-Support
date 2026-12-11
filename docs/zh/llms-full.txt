@@ -76,7 +76,7 @@
 
 ### 本地 MCP 服务在 Mac 和 iPhone / iPad 上怎么用？安全吗？
 
-WorthTrail 在 Mac、iPhone 与 iPad 上均内置本地 Streamable HTTP MCP 服务，使用 Apple 钥匙串存储的 Bearer Token 鉴权，支持 Claude Code、Codex 等客户端自然语言查询净资产、持仓、阶段收益、分红与 FIRE 进度。Mac 端监听本机回环（http://127.0.0.1:47821/mcp）；iPhone / iPad 端支持前台局域网会话模式（http://<局域网IP>:47821/mcp），让同一私人 Wi-Fi 或个人热点下的 Windows / Mac 电脑免安装直连，切后台或锁屏自动停止。该服务默认关闭、读写权限分离，任何写入都必须先返回预览与确认码、经你同意后才会执行。详情见 本地 MCP 接入指南。
+WorthTrail 内置可选的本地 MCP 服务，可连接 Claude Code、Codex 等兼容客户端。Mac 端通过同一台 Mac 的本机回环连接，默认地址为 http://127.0.0.1:47821/mcp。iPhone 和 iPad 支持前台局域网会话，同一可信 Wi-Fi 或个人热点内的 Windows 或 Mac 电脑可直接连接。服务使用 Apple 钥匙串存储的 Bearer Token 鉴权，无需 WorthTrail 云端中转。「Agent 访问」默认关闭，写入需单独授权并预览确认。详情见本地 MCP 接入指南。
 
 ### 支持导出和备份吗？
 
@@ -197,7 +197,7 @@ WorthTrail 在 Mac、iPhone 与 iPad 上均内置本地 Streamable HTTP MCP 服�
 
 ## [用 Claude Code 查询资产并记一笔交易](https://worthtrail.app/zh/guides/claude-mcp-net-worth-tracker/)
 
-在能连接 WorthTrail 的电脑上运行 Claude Code。先问「我的总资产和负债各是多少」，确认读到了自己的账本，再按需开启记录变动。
+WorthTrail 在 Mac 上通过本机回环连接。若账本在 iPhone 或 iPad 上，请让运行 Claude Code 的 Windows 或 Mac 电脑与移动设备连到同一可信 Wi-Fi 或个人热点，并让 WorthTrail 保持在前台。先问「我的总资产和负债各是多少」，确认读到了自己的账本，再按需开启记录变动。
 
 ### 在电脑上建立连接
 
@@ -330,17 +330,42 @@ record_batch_transactions 接收 1–100 个对象，每行有 type 及对应单
 
 AED · AFN · ALL · AMD · AOA · ARS · AUD · AZN · BAM · BBD · BDT · BHD · BMD · BND · BOB · BRL · BSD · BTN · BWP · BYN · BZD · CAD · CDF · CHF · CLP · CNY · COP · CRC · CVE · CZK · DKK · DOP · DZD · EGP · EUR · FJD · GBP · GEL · GHS · GMD · GTQ · GYD · HKD · HNL · HUF · IDR · ILS · INR · IQD · ISK · JMD · JOD · JPY · KES · KGS · KHR · KRW · KWD · KYD · KZT · LAK · LBP · LKR · LRD · LYD · MAD · MDL · MGA · MKD · MMK · MNT · MOP · MRU · MUR · MVR · MWK · MXN · MYR · MZN · NAD · NGN · NIO · NOK · NPR · NZD · OMR · PAB · PEN · PGK · PHP · PKR · PLN · PYG · QAR · RON · RSD · RUB · RWF · SAR · SBD · SCR · SEK · SGD · SLE · SRD · STN · SZL · THB · TJS · TMT · TND · TOP · TRY · TTD · TWD · TZS · UAH · UGX · USD · UYU · UZS · VES · VND · VUV · XAF · XCD · XOF · YER · ZAR · ZMW · ZWG
 
-## [投资记账与 MCP 更新记录](https://worthtrail.app/zh/changelog/)
+## [版本更新](https://worthtrail.app/zh/changelog/)
 
-以下里程碑注明适用平台。近期条目采用 Apple 版本历史的 UTC 日期；Mac 首版标注德国区历史页显示的日期。 Apple 版本历史.
+这里收录近期版本和较早的重要更新。每条记录按 App Store 标注发布日期和适用平台。 Apple 版本历史.
 
 ### 1.4.69 · 2026-12-10 · iPhone 与 iPad
 
-盈亏表现页简化统计范围选择，可在页底调整模块顺序；CSV 示例使用地区币种，导入预览按地区格式显示金额。
+简化盈亏表现页的统计范围选择。
+移至页底调整盈亏表现模块顺序。
+优化德语、韩语、挪威语、丹麦语、瑞典语和荷兰语翻译。
+CSV 导入示例使用所在地区的币种。
+导入预览按地区格式显示数字和金额。
+百分比和百分点按地区格式显示。
+修复负债详情重复显示币种的问题。
+修复定投详情的份额单位标签。
 
 ### 1.4.68 · 2026-12-09 · iPhone 与 iPad
 
-可按币种查看资产构成和历史变化，并筛选资产、业绩和交易记录。参阅持仓与收益核对指南。
+按币种查看资产构成和历史变化。
+资产、业绩和交易记录支持按币种筛选。
+完善多种语言的翻译和金融术语。
+修复手动定价资产的历史记录在启动时短暂刷新的问题。
+持仓与收益核对指南。
+
+### 1.4.67 · 2026-12-07 · iPhone、iPad 与 Mac
+
+支持记录以新增持仓份额到账的收益。
+平仓、批量平仓和期权到期时可记录手续费。
+AI 助手可编辑平仓记录和登记期权到期手续费。
+修复加密备份弹窗，导出和恢复时显示进度。
+修复启动时重复重建历史记录的问题。
+
+### 1.4.66 · 2026-12-04 · iPhone、iPad 与 Mac
+
+缩短应用启动时间。
+总览入场动画更流畅。
+加载和保存数据时，操作响应更流畅。
 
 ### 1.4.65 · 2026-12-04 · iPhone、iPad 与 Mac
 
@@ -358,7 +383,7 @@ iPhone 和 iPad 可在可信局域网内提供 MCP 前台会话。批量导入�
 
 新增累计盈亏曲线。本地 Agent 可查询每日历史、持仓和交易记录。
 
-### 1.4.31 · 2026-10-10 · Mac 首版 MCP
+### 1.4.31 · 2026-10-10 · Mac
 
 Mac 首版即提供内置 MCP 查询和授权后的交易写入。独立写入开关、预览和确认码一并提供。同期 iPhone 的页面介绍 Mac 配置；手机本地会话在 1.4.65 推出。查看安全与权限说明。
 2026-10-06 的 iPhone 1.4.31 发布记录介绍了 Mac 端功能。此日期对应 iPhone 版本。

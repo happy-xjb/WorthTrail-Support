@@ -493,8 +493,8 @@ Campos de resultados (según corresponda) · `status` · `preview` · `change_id
 
 - [Referencia de herramientas MCP](https://worthtrail.app/es/mcp/tools/)
 - [Consultar el patrimonio y registrar operaciones de inversión](https://worthtrail.app/es/mcp/)
-- [Historial de versiones de cartera y MCP](https://worthtrail.app/es/changelog/)
+- [Historial de versiones](https://worthtrail.app/es/changelog/)
 
 [Descargar en el App Store](https://apps.apple.com/app/id6777620163)
 
-Actualizado el 2026-12-11
+Actualizado el 2026-12-12

@@ -59,7 +59,7 @@
         "@id": "https://worthtrail.app/#application"
       },
       "datePublished": "2026-12-11",
-      "dateModified": "2026-12-11"
+      "dateModified": "2026-12-12"
     },
     {
       "@type": "BreadcrumbList",
@@ -114,7 +114,7 @@
         "@id": "https://worthtrail.app/no/guides/ai-investment-tracker/#breadcrumbs"
       },
       "datePublished": "2026-12-11",
-      "dateModified": "2026-12-11"
+      "dateModified": "2026-12-12"
     }
   ]
 }</script>
@@ -133,6 +133,7 @@
         <a href="/no/mcp/">Lokal MCP</a>
         <a href="/no/support/">Støtte</a>
         <a href="/no/privacy/">Personvern</a>
+        <a href="/no/changelog/">Versjonshistorikk</a>
         <details class="lang-menu">
           <summary aria-label="Språk">NO &#9662;</summary>
           <div class="lang-menu-panel">
@@ -163,6 +164,7 @@
           <a href="/no/mcp/">Lokal MCP-server</a>
           <a href="/no/support/">Støtte</a>
           <a href="/no/privacy/">Personvernerklæring</a>
+          <a href="/no/changelog/">Versjonshistorikk</a>
           <details class="mobile-lang">
             <summary>Språk · Norsk</summary>
             <div class="mobile-lang-grid">
@@ -195,10 +197,10 @@
   </div></header>
   <div class="page-sections container-narrow"><section><h2>Start med handelsbekreftelsen</h2><p>For et aksjekjøp trenger du investeringsposisjon, handelsdato og antall aksjer. Ta med fyllprisen og provisjonen for å spore kostnadene. For et aksjefond, bruk de bekreftede andelene og handelen NAV på bekreftelsen. Et beløp som debiteres fra banken din alene kan inkludere et gebyr eller dekke en ordre som fortsatt venter på tildeling.</p></section>
 <section><h2>Fra en setning til en registrert handel</h2><ol><li>Aktiver Agenttilgang i WorthTrail og koble til klienten din. Be den liste opp posisjoner. Match symbolet, valutaen og kontokoden. Hvis dette er en ny beholdning, etablere åpningsposisjonen først.</li><li>For en eksisterende USD-posisjon, prøv «Ta opp mitt kjøp på 2 i juni av 10-aksjer til $125, med en provisjon på $1. Vis meg forhåndsvisningen først.» Agenten bruker <code>record_buy</code> med beholdnings-ID, mengde, pris, gebyr og dato. En tilknyttet kontantkonto må være i USD.</li><li>Sjekk 10-andelsøkningen og gebyret. Med ordinære aksjer og knyttet oppgjør er kontantutbetalingen $1,251. Godkjenne i samtalen. Klientapplikasjonen gjentar samtalen med bekreftelseskoden. Sjekk oppføringen med <code>list_transactions</code>.</li></ol></section>
-<section><h2>Et kjøp av fondsandeler og innløsning</h2><p>For et eksisterende CNY-fond, "Abonner på 800 bekreftede enheter på NAV 1.25, med en ¥2-avgift" kart til <code>record_buy</code>. «Løs inn 300 enheter på NAV 1.30, avgift ¥1» kart til <code>record_sell</code>. Oppgi de faktiske utførelsesdatoene. Se gjennom disse separat eller be om én batch-forhåndsvisning. Salg krever tilstrekkelige enheter på handelsdatoen.</p></section><section><h2>Ofte stilte spørsmål</h2><h3>Kan assistenten min lese et skjermbilde?</h3><p>Det avhenger av klientapplikasjonen og filformatet. Be den trekke ut et utkast til tabell og flagge uleselige felt. WorthTrail MCP mottar strukturerte argumenter. Appens separate skjermdumpimportør på enheten oppretter beholdninger.</p><h3>Legger den inn en direktebestilling?</h3><p>Nei. Endringen oppdaterer din personlige reskontro. Sitater kan oppdateres uavhengig. En meglerpålogging og ordrerutingsforbindelse er utenfor denne arbeidsflyten.</p></section><p class="availability">Innfødte transaksjonsgrupper kom på Mac i 1.4.64. iPhone og iPad LAN-økter ankom i 1.4.65. Regler sjekket mot 1.4.69.</p><section><h2>Relaterte veiledninger</h2><ul><li><a href="/no/mcp/">Se formuen og registrer handler</a></li><li><a href="/no/guides/bulk-investment-transactions/">Registrer handlene fra en kontoutskrift samlet</a></li><li><a href="/no/guides/investment-performance/">Forstå endringer i beholdning og avkastning</a></li><li><a href="/no/mcp/tools/transactions/">Verdipapirhandler og kontobevegelser</a></li><li><a href="/no/changelog/">Versjonshistorikk for porteføljen og MCP</a></li></ul></section>
+<section><h2>Et kjøp av fondsandeler og innløsning</h2><p>For et eksisterende CNY-fond, "Abonner på 800 bekreftede enheter på NAV 1.25, med en ¥2-avgift" kart til <code>record_buy</code>. «Løs inn 300 enheter på NAV 1.30, avgift ¥1» kart til <code>record_sell</code>. Oppgi de faktiske utførelsesdatoene. Se gjennom disse separat eller be om én batch-forhåndsvisning. Salg krever tilstrekkelige enheter på handelsdatoen.</p></section><section><h2>Ofte stilte spørsmål</h2><h3>Kan assistenten min lese et skjermbilde?</h3><p>Det avhenger av klientapplikasjonen og filformatet. Be den trekke ut et utkast til tabell og flagge uleselige felt. WorthTrail MCP mottar strukturerte argumenter. Appens separate skjermdumpimportør på enheten oppretter beholdninger.</p><h3>Legger den inn en direktebestilling?</h3><p>Nei. Endringen oppdaterer din personlige reskontro. Sitater kan oppdateres uavhengig. En meglerpålogging og ordrerutingsforbindelse er utenfor denne arbeidsflyten.</p></section><p class="availability">Innfødte transaksjonsgrupper kom på Mac i 1.4.64. iPhone og iPad LAN-økter ankom i 1.4.65. Regler sjekket mot 1.4.69.</p><section><h2>Relaterte veiledninger</h2><ul><li><a href="/no/mcp/">Se formuen og registrer handler</a></li><li><a href="/no/guides/bulk-investment-transactions/">Registrer handlene fra en kontoutskrift samlet</a></li><li><a href="/no/guides/investment-performance/">Forstå endringer i beholdning og avkastning</a></li><li><a href="/no/mcp/tools/transactions/">Verdipapirhandler og kontobevegelser</a></li><li><a href="/no/changelog/">Versjonshistorikk</a></li></ul></section>
     <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163">Last ned i App Store</a></p>
   </div>
-<p class="page-updated container-narrow">Oppdatert <time datetime="2026-12-11">2026-12-11</time></p>
+<p class="page-updated container-narrow">Oppdatert <time datetime="2026-12-12">2026-12-12</time></p>
 </main>
   <footer class="site-footer">
     <div class="container">

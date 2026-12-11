@@ -36,8 +36,8 @@ Native transaction batches arrived on Mac in 1.4.64. iPhone and iPad LAN session
 - [Enter a statement of historical trades in one reviewed batch](https://worthtrail.app/guides/bulk-investment-transactions/)
 - [Understand what changed your holdings and your returns](https://worthtrail.app/guides/investment-performance/)
 - [Investment transactions and cash](https://worthtrail.app/mcp/tools/transactions/)
-- [Investment tracking and MCP release history](https://worthtrail.app/changelog/)
+- [Release history](https://worthtrail.app/changelog/)
 
 [Download on the App Store](https://apps.apple.com/app/id6777620163)
 
-Updated 2026-12-11
+Updated 2026-12-12

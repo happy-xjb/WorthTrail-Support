@@ -36,8 +36,8 @@ Natiivitapahtumaerät saapuivat Macille vuonna 1.4.64. iPhone ja iPad LAN-istunn
 - [Kirjaa tiliotteen kaupat yhtenä eränä](https://worthtrail.app/fi/guides/bulk-investment-transactions/)
 - [Selvitä, miten omistukset ja tuotto ovat muuttuneet](https://worthtrail.app/fi/guides/investment-performance/)
 - [Arvopaperikaupat ja käteistapahtumat](https://worthtrail.app/fi/mcp/tools/transactions/)
-- [Salkun ja MCP:n versiohistoria](https://worthtrail.app/fi/changelog/)
+- [Versiohistoria](https://worthtrail.app/fi/changelog/)
 
 [Lataa App Storesta](https://apps.apple.com/app/id6777620163)
 
-Päivitetty 2026-12-11
+Päivitetty 2026-12-12

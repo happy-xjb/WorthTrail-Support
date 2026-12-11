@@ -42,8 +42,8 @@ Native transaction batches arrived on Mac in 1.4.64. iPhone and iPad LAN session
 - [Dividends and statement reconciliation](https://worthtrail.app/mcp/tools/income/)
 - [Use Claude Code to read your portfolio and record a trade](https://worthtrail.app/guides/claude-mcp-net-worth-tracker/)
 - [Record stock and fund transactions with Codex](https://worthtrail.app/guides/codex-investment-tracking/)
-- [Investment tracking and MCP release history](https://worthtrail.app/changelog/)
+- [Release history](https://worthtrail.app/changelog/)
 
 [Download on the App Store](https://apps.apple.com/app/id6777620163)
 
-Updated 2026-12-11
+Updated 2026-12-12

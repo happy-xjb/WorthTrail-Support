@@ -493,8 +493,8 @@ Result fields (as applicable) · `status` · `preview` · `change_id` · `can_un
 
 - [WorthTrail MCP tool reference](https://worthtrail.app/mcp/tools/)
 - [Read your portfolio and record investment transactions with MCP](https://worthtrail.app/mcp/)
-- [Investment tracking and MCP release history](https://worthtrail.app/changelog/)
+- [Release history](https://worthtrail.app/changelog/)
 
 [Download on the App Store](https://apps.apple.com/app/id6777620163)
 
-Updated 2026-12-11
+Updated 2026-12-12

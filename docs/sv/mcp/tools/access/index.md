@@ -102,8 +102,8 @@ Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `
 
 - [Referens för MCP-verktyg](https://worthtrail.app/sv/mcp/tools/)
 - [Se ditt innehav och registrera affärer](https://worthtrail.app/sv/mcp/)
-- [Versionshistorik för portföljen och MCP](https://worthtrail.app/sv/changelog/)
+- [Versionshistorik](https://worthtrail.app/sv/changelog/)
 
 [Ladda ner på App Store](https://apps.apple.com/app/id6777620163)
 
-Uppdaterad 2026-12-11
+Uppdaterad 2026-12-12

@@ -86,6 +86,6 @@ One-time purchase for unlimited assets forever (mainland China: ¥328). Regional
 - [Use Claude Code to read your portfolio and record a trade](https://worthtrail.app/guides/claude-mcp-net-worth-tracker/) — Connect Claude Code to WorthTrail on Mac or to a foreground iPhone or iPad. Check net worth first, then preview a stock or fund entry.
 - [Record stock and fund transactions with Codex](https://worthtrail.app/guides/codex-investment-tracking/) — Configure a local Codex MCP connection, check your portfolio and review a historical fund transaction before it is recorded.
 - [WorthTrail MCP tool reference](https://worthtrail.app/mcp/tools/) — Look up the published tool schemas, permissions, results and examples. Check batch size, confirmation scope, transaction rollback and retry behavior.
-- [Investment tracking and MCP release history](https://worthtrail.app/changelog/) — Find the releases that introduced Mac MCP reads and writes, transaction batches, iPhone and iPad local sessions and changes to portfolio performance.
+- [Investment tracking and MCP release history](https://worthtrail.app/changelog/) — See recent releases and earlier milestones for iPhone, iPad and Mac.
 
 Updated 2026-12-12

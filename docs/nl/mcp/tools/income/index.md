@@ -393,8 +393,8 @@ Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` 
 
 - [Overzicht van MCP-tools](https://worthtrail.app/nl/mcp/tools/)
 - [Vermogen opvragen en beleggingstransacties vastleggen](https://worthtrail.app/nl/mcp/)
-- [Versiegeschiedenis van de portefeuille en MCP](https://worthtrail.app/nl/changelog/)
+- [Versiegeschiedenis](https://worthtrail.app/nl/changelog/)
 
 [Download in de App Store](https://apps.apple.com/app/id6777620163)
 
-Bijgewerkt op 2026-12-11
+Bijgewerkt op 2026-12-12

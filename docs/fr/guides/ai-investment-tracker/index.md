@@ -36,8 +36,8 @@ Les lots de transactions natifs sont arrivés sur Mac en 1.4.64. Les sessions LA
 - [Saisir en lot les opérations d’un relevé de courtier](https://worthtrail.app/fr/guides/bulk-investment-transactions/)
 - [Comprendre l’évolution des positions et du rendement](https://worthtrail.app/fr/guides/investment-performance/)
 - [Opérations sur titres et mouvements d’espèces](https://worthtrail.app/fr/mcp/tools/transactions/)
-- [Historique des versions du portefeuille et de MCP](https://worthtrail.app/fr/changelog/)
+- [Historique des versions](https://worthtrail.app/fr/changelog/)
 
 [Télécharger sur l’App Store](https://apps.apple.com/app/id6777620163)
 
-Mis à jour le 2026-12-11
+Mis à jour le 2026-12-12

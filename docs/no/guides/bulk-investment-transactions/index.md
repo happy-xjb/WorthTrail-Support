@@ -42,8 +42,8 @@ Innfødte transaksjonsgrupper kom på Mac i 1.4.64. iPhone og iPad LAN-økter an
 - [Utbytte og avstemming av kontoutskrifter](https://worthtrail.app/no/mcp/tools/income/)
 - [Les porteføljen og bokfør en handel med Claude Code](https://worthtrail.app/no/guides/claude-mcp-net-worth-tracker/)
 - [Registrer aksje- og fondshandler med Codex](https://worthtrail.app/no/guides/codex-investment-tracking/)
-- [Versjonshistorikk for porteføljen og MCP](https://worthtrail.app/no/changelog/)
+- [Versjonshistorikk](https://worthtrail.app/no/changelog/)
 
 [Last ned i App Store](https://apps.apple.com/app/id6777620163)
 
-Oppdatert 2026-12-11
+Oppdatert 2026-12-12
