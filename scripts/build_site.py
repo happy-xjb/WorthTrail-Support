@@ -550,6 +550,26 @@ def render_faq(lang_cfg: dict, data: dict) -> str:
 """
 
 
+def render_sources(page: dict) -> str:
+    sources = page.get("sources")
+    if not sources:
+        return ""
+    links = "\n".join(
+        f'          <li><a href="{e(link["url"])}">{e(link["title"])}</a></li>'
+        for link in sources["links"]
+    )
+    return f"""
+    <section>
+      <details class="source-links">
+        <summary>{e(sources["label"])}</summary>
+        <ul>
+{links}
+        </ul>
+      </details>
+    </section>
+"""
+
+
 def render_vs(lang_cfg: dict, data: dict) -> str:
     v = data["vs"]
 
@@ -635,7 +655,7 @@ def render_vs(lang_cfg: dict, data: dict) -> str:
         <a class="btn btn-primary" href="{store_url(lang_cfg)}" rel="noopener">{e(v['cta_primary'])}</a>
         <a class="btn btn-secondary" href="{page_path(lang_cfg, 'faq')}">{e(v['cta_secondary'])}</a>
       </div>
-    </section>
+    </section>{render_sources(v)}
   </div>
   </main>
 
@@ -1173,7 +1193,7 @@ def render_article(cfg: dict, data: dict, page: str, article: dict) -> str:
   </div></header>
   <div class="page-sections container-narrow">{body}{related}
     <p class="cta-row"><a class="btn btn-primary" href="{store_url(cfg)}">{e(data["nav"]["download_cta"])}</a></p>
-  </div>
+{render_sources(article)}  </div>
 </main>
 {render_footer(cfg, data, page)}
 </body></html>

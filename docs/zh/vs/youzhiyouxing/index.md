@@ -10,7 +10,7 @@
 
 ## 如何迁入期初记录
 
-如果只有账户市值，可以先按同一天登记期初资产与现金。若还要追踪每项持仓的交易盈亏，则从券商单据补录数量、成本和实际日期。参考 [有知有行记账使用指南](https://youzhiyouxing.cn/n/materials/1408)。
+如果只有账户市值，可以先按同一天登记期初资产与现金。若还要追踪每项持仓的交易盈亏，则从券商单据补录数量、成本和实际日期。
 
 ## 延伸阅读
 
@@ -18,5 +18,9 @@
 - [看清股票基金持仓、成本与交易盈亏](https://worthtrail.app/zh/guides/investment-performance/)
 
 [前往 App Store 下载](https://apps.apple.com/cn/app/id6777620163)
+
+查看比较依据
+
+- [有知有行记账使用指南](https://youzhiyouxing.cn/n/materials/1408)
 
 最后更新 2026-12-12
