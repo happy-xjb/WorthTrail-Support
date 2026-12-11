@@ -82,4 +82,4 @@ Hoe WorthTrail zich verhoudt tot populaire Europese en internationale beleggings
 Begin gratis met alle functies tot 10 items — zonder account en zonder bankkoppeling.
 [Download in de App Store](https://apps.apple.com/app/id6777620163) [Lees de FAQ](https://worthtrail.app/nl/faq/)
 
-Bijgewerkt op 2026-12-12
+Bijgewerkt op 2026-12-11

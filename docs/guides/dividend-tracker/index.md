@@ -19,4 +19,4 @@ Record the cash payment and withholding where applicable so you can compare afte
 
 [Download on the App Store](https://apps.apple.com/app/id6777620163)
 
-Updated 2026-12-12
+Updated 2026-12-11

@@ -82,4 +82,4 @@ Sådan klarer WorthTrail sig mod populære europæiske og internationale investe
 Start gratis med alle funktioner op til 10 poster — uden kontooprettelse og uden banklogin.
 [Hent i App Store](https://apps.apple.com/app/id6777620163) [Læs FAQ](https://worthtrail.app/da/faq/)
 
-Opdateret 2026-12-12
+Opdateret 2026-12-11

@@ -50,6 +50,136 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "SoftwareApplication",
+      "@id": "https://worthtrail.app/#application",
+      "alternateName": "WorthTrail: Net Worth Tracker",
+      "releaseNotes": "https://worthtrail.app/changelog/",
+      "publisher": {
+        "@id": "https://worthtrail.app/#publisher"
+      },
+      "name": "WorthTrail",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "iOS, iPadOS, macOS",
+      "softwareVersion": "1.4.69",
+      "isAccessibleForFree": true,
+      "url": "https://worthtrail.app/",
+      "downloadUrl": "https://apps.apple.com/app/id6777620163",
+      "installUrl": "https://apps.apple.com/kr/app/id6777620163",
+      "softwareHelp": {
+        "@type": "CreativeWork",
+        "url": "https://worthtrail.app/support/"
+      },
+      "sameAs": [
+        "https://apps.apple.com/app/id6777620163"
+      ],
+      "image": "https://worthtrail.app/assets/screens/en-overview.webp",
+      "screenshot": [
+        "https://worthtrail.app/assets/screens/en-overview.webp",
+        "https://worthtrail.app/assets/screens/en-returns.webp",
+        "https://worthtrail.app/assets/screens/en-dividends.webp",
+        "https://worthtrail.app/assets/screens/en-composition.webp",
+        "https://worthtrail.app/assets/screens/en-ai.webp"
+      ],
+      "description": "여러 계좌의 주식, ETF, 펀드, 현금, 예금, 부채를 모아 평가손익과 실현 손익, 배당금을 확인하세요. iPhone, iPad, Mac 지원.",
+      "featureList": [
+        "On-device storage and private iCloud sync: Stored on your device with Apple SwiftData and synced exclusively through your personal CloudKit database. No developer server, no bank logins, no ads, and no third-party analytics SDKs.",
+        "Global markets and term deposits: Track stocks (US, HK, CN, TW, global), ETFs, funds, crypto, options, CDs/GICs/term deposits, bank wealth products, cash, property, and loans with configurable quote providers.",
+        "FIRE, dividends, and rebalancing: Project your FIRE date and portfolio sustainability, monitor after-tax dividend and deposit interest income, run DCA plans, adjust stock splits, and export Excel or PDF reports.",
+        "Returns and P&L calendar: Daily, weekly, monthly, and yearly earnings, cost basis, and drawdowns on one timeline.",
+        "Dividends and passive income: Ex-date tracking, after-tax passive income, yield concentration, and FIRE coverage.",
+        "Allocation and rebalancing: Group by account, family member, sector, or region—and calculate target rebalancing.",
+        "Connect AI assistants with MCP: Read holdings, preview a trade and approve its entry through MCP."
+      ],
+      "offers": [
+        {
+          "@type": "Offer",
+          "@id": "https://worthtrail.app/#offer-us-free",
+          "name": "Free Plan (All features, up to 10 assets & liabilities)",
+          "price": "0",
+          "priceCurrency": "USD",
+          "eligibleRegion": {
+            "@type": "Country",
+            "name": "US"
+          },
+          "url": "https://apps.apple.com/us/app/id6777620163"
+        },
+        {
+          "@type": "Offer",
+          "@id": "https://worthtrail.app/#offer-us-monthly",
+          "name": "WorthTrail Pro Monthly (Unlimited assets)",
+          "price": "2.99",
+          "priceCurrency": "USD",
+          "eligibleRegion": {
+            "@type": "Country",
+            "name": "US"
+          },
+          "url": "https://apps.apple.com/us/app/id6777620163",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "2.99",
+            "priceCurrency": "USD",
+            "billingDuration": "P1M"
+          }
+        },
+        {
+          "@type": "Offer",
+          "@id": "https://worthtrail.app/#offer-us-yearly",
+          "name": "WorthTrail Pro Annual (Unlimited assets)",
+          "price": "19.99",
+          "priceCurrency": "USD",
+          "eligibleRegion": {
+            "@type": "Country",
+            "name": "US"
+          },
+          "url": "https://apps.apple.com/us/app/id6777620163",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "19.99",
+            "priceCurrency": "USD",
+            "billingDuration": "P1Y"
+          }
+        },
+        {
+          "@type": "Offer",
+          "@id": "https://worthtrail.app/#offer-us-lifetime",
+          "name": "WorthTrail Pro Lifetime (One-time purchase, unlimited assets)",
+          "price": "49.99",
+          "priceCurrency": "USD",
+          "eligibleRegion": {
+            "@type": "Country",
+            "name": "US"
+          },
+          "url": "https://apps.apple.com/us/app/id6777620163"
+        }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://worthtrail.app/#website",
+      "name": "WorthTrail",
+      "url": "https://worthtrail.app/",
+      "publisher": {
+        "@id": "https://worthtrail.app/#publisher"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://worthtrail.app/#publisher",
+      "name": "WorthTrail",
+      "url": "https://worthtrail.app/",
+      "logo": "https://worthtrail.app/assets/icon-192.png",
+      "email": "support@worthtrail.app",
+      "sameAs": [
+        "https://apps.apple.com/app/id6777620163"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "email": "support@worthtrail.app",
+        "url": "https://worthtrail.app/support/"
+      }
+    },
+    {
       "@type": "FAQPage",
       "mainEntity": [
         {
@@ -88,8 +218,8 @@
       "about": {
         "@id": "https://worthtrail.app/#application"
       },
-      "datePublished": "2026-12-12",
-      "dateModified": "2026-12-12"
+      "datePublished": "2026-12-11",
+      "dateModified": "2026-12-11"
     }
   ]
 }</script>
@@ -169,7 +299,7 @@
 <section><h2>자세한 안내는 영어로 제공됩니다</h2><p><a href="/privacy/" hreflang="en" lang="en">Privacy Policy</a> · <a href="/support/" hreflang="en" lang="en">Support</a> · <a href="/mcp/" hreflang="en" lang="en">MCP guide</a></p></section><section><h2>자주 묻는 질문</h2><div class="faq-item"><h3>장부는 어디에 저장되나요?</h3><p>장부는 기기에 저장되며, 필요한 경우 개인 iCloud로 동기화할 수 있습니다.</p></div><div class="faq-item"><h3>여러 종목을 한꺼번에 가져올 수 있나요?</h3><p>보유 내역 CSV나 스크린샷을 가져올 수 있습니다. 이미지는 기기에서 인식되며 저장 전에 종목, 수량, 매입금액을 확인할 수 있습니다.</p></div><div class="faq-item"><h3>어떤 기기에서 사용할 수 있나요?</h3><p>iPhone, iPad, Mac에서 사용할 수 있습니다. 필요한 운영체제 버전은 App Store에서 확인하세요.</p></div></section>
     <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/kr/app/id6777620163">App Store에서 보기</a></p>
   </div>
-<p class="page-updated container-narrow">업데이트 <time datetime="2026-12-12">2026-12-12</time></p>
+<p class="page-updated container-narrow">업데이트 <time datetime="2026-12-11">2026-12-11</time></p>
 </main>
   <footer class="site-footer">
     <div class="container">

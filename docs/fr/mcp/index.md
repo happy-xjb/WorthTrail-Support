@@ -93,4 +93,4 @@ bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"
 - [Historique des versions](https://worthtrail.app/fr/changelog/)
 - [Modèle de sécurité](https://worthtrail.app/fr/mcp/#security)
 
-Mis à jour le 2026-12-12
+Mis à jour le 2026-12-11

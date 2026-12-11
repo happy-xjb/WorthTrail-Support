@@ -72,4 +72,4 @@ Preços de referência nos EUA. O preço pode variar por região consoante o câ
 - [Suporte e resolução de problemas](https://worthtrail.app/pt-pt/support/) — contacto rápido, diagnóstico encriptado e guias práticos.
 - [llms.txt](https://worthtrail.app/pt-pt/llms.txt) — resumo estruturado para ferramentas de IA e motores de busca.
 
-Atualizado em 2026-12-12
+Atualizado em 2026-12-11

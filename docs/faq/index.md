@@ -78,4 +78,4 @@ WorthTrail is available on iPhone, iPad, and Mac via the [Apple App Store](https
 
 WorthTrail suits Apple users who want to track investments across markets and currencies without sharing bank or brokerage credentials, or prefer an optional one-time purchase. If automatic Plaid transaction feeds, daily expense budgeting, Android, or web access are essential, WorthTrail does not offer them.
 
-Updated 2026-12-12
+Updated 2026-12-11

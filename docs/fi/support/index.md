@@ -70,4 +70,4 @@ Tietosuojalukko, widgetit & Paikallinen MCP
 - [Paikallisen MCP-palvelimen opas](https://worthtrail.app/fi/mcp/)
 - [Tietosuojakäytäntö](https://worthtrail.app/fi/privacy/)
 
-Päivitetty 2026-12-12
+Päivitetty 2026-12-11

@@ -82,4 +82,4 @@ Näin WorthTrail vertautuu Euroopassa ja kansainvälisesti suosittuihin sijoitus
 Aloita ilmaiseksi kaikilla ominaisuuksilla 10 kohteeseen asti — ilman tiliä ja ilman pankkikirjautumista.
 [Lataa App Storesta](https://apps.apple.com/app/id6777620163) [Lue UKK](https://worthtrail.app/fi/faq/)
 
-Päivitetty 2026-12-12
+Päivitetty 2026-12-11

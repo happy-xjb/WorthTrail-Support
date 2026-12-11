@@ -43,4 +43,4 @@
 先选定同一个估值日期，把股票、基金、现金与负债分开登记，再按需要补录交易。
 [下载 WorthTrail](https://apps.apple.com/cn/app/id6777620163) [查看常见问题](https://worthtrail.app/zh/faq/)
 
-最后更新 2026-12-12
+最后更新 2026-12-11

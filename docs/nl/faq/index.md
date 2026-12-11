@@ -74,4 +74,4 @@ Ja. U kunt met een wachtwoord versleutelde lokale back-ups exporteren (en altijd
 
 WorthTrail is beschikbaar op iPhone, iPad en Mac via de [Apple App Store](https://apps.apple.com/app/id6777620163) in meer dan 45 talen. Een Android- of webversie is momenteel niet beschikbaar.
 
-Bijgewerkt op 2026-12-12
+Bijgewerkt op 2026-12-11

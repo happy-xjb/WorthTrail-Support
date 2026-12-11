@@ -82,4 +82,4 @@ Så står sig WorthTrail mot populära europeiska och internationella investerin
 Börja gratis med alla funktioner upp till 10 poster — utan konto och utan bankinloggning.
 [Ladda ner på App Store](https://apps.apple.com/app/id6777620163) [Läs FAQ](https://worthtrail.app/sv/faq/)
 
-Uppdaterad 2026-12-12
+Uppdaterad 2026-12-11

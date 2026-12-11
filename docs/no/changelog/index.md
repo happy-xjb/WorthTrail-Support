@@ -70,4 +70,4 @@ Utgivelsesnotatene 6, 2026 iPhone introduserte Mac-funksjonen for iPhone-brukere
 
 [Last ned i App Store](https://apps.apple.com/app/id6777620163)
 
-Oppdatert 2026-12-12
+Oppdatert 2026-12-11

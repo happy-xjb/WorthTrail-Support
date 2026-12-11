@@ -71,4 +71,4 @@ Lokale Daten entfernen Sie jederzeit durch Löschen der App. Synchronisierte Dat
 
 Diese Richtlinie kann bei Funktionsänderungen aktualisiert werden. Bei Fragen erreichen Sie uns über die [Support-Seite](https://worthtrail.app/de/support/) oder per E-Mail an [support@worthtrail.app](mailto:support@worthtrail.app).
 
-Aktualisiert am 2026-12-12
+Aktualisiert am 2026-12-11

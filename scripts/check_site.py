@@ -1,6 +1,5 @@
 """Validate published HTML, language clusters, local links and the tool catalog (offline)."""
 import argparse
-from datetime import date
 import json
 import re
 import xml.etree.ElementTree as ET
@@ -13,8 +12,9 @@ from unicodedata import east_asian_width
 from urllib.parse import unquote, urljoin, urlsplit
 from urllib.robotparser import RobotFileParser
 
-from build_site import DOCS_DIR, LANGUAGES, OG_LOCALES, ROOT, SITE_ORIGIN
-from site_facts import APP_STORE_URL, FACTS, SAME_AS, STOREFRONTS, offer_region, price
+from build_site import DOCS_DIR, LANGUAGES, OG_LOCALES, RELEASE, ROOT, SITE_ORIGIN
+from editions import main_content, utc_content_date
+from site_facts import APP_STORE_URL, FACTS, SAME_AS_URLS, STOREFRONTS, offer_region, price
 
 CRAWLERS = ("Googlebot", "Bingbot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "PerplexityBot")
 STALE_FACTS = re.compile(r"(?<!\d)(?:0[.,]99|5[.,]99|12[.,]99|24[.,]99)(?!\d)|[¥￥]\s*(?:8|38|88)(?!\d)|45\s*[+＋]")
@@ -162,8 +162,9 @@ def check_structured_data(graph, page, canonical, entries):
     assert bool(faq) == bool(page.faq_items), canonical
 
     crumbs = next((node for node in graph if node["@type"] == "BreadcrumbList"), None)
-    prefix = next(cfg["prefix"] for cfg in LANGUAGES if cfg["id"] == page.lang)
-    if canonical != f"{SITE_ORIGIN}{prefix}/":
+    cfg = next(cfg for cfg in LANGUAGES if cfg["id"] == page.lang)
+    is_home = canonical == f"{SITE_ORIGIN}{cfg['prefix']}/"
+    if not is_home:
         assert crumbs, canonical
     if crumbs:
         items = crumbs["itemListElement"]
@@ -172,10 +173,23 @@ def check_structured_data(graph, page, canonical, entries):
                    for index, item in enumerate(items, 1)), canonical
 
     app = next((node for node in graph if node["@type"] == "SoftwareApplication"), None)
+    if is_home:
+        assert app, canonical
     if app:
         assert app["operatingSystem"] == ", ".join(FACTS["platforms"])
-        assert app["downloadUrl"] == APP_STORE_URL and app["sameAs"] == SAME_AS
+        assert app["downloadUrl"] == APP_STORE_URL and app["sameAs"] == SAME_AS_URLS
+        assert app["softwareVersion"] == RELEASE["ios_version"] and app["isAccessibleForFree"] is True
+        assert app["featureList"] and app["screenshot"], canonical
+        assert all((DOCS_DIR / urlsplit(url).path.lstrip("/")).is_file() for url in app["screenshot"]), canonical
+        assert app["releaseNotes"] in entries and app["softwareHelp"]["url"] in entries, canonical
         assert app["applicationCategory"] == "FinanceApplication" and app["alternateName"]
+        publisher = next(node for node in graph if node["@type"] == "Organization")
+        assert app["publisher"]["@id"] == publisher["@id"] == SITE_ORIGIN + "/#publisher", canonical
+        assert publisher["sameAs"] == SAME_AS_URLS
+        assert publisher["contactPoint"] == {
+            "@type": "ContactPoint", "contactType": "customer support",
+            "email": "support@worthtrail.app", "url": SITE_ORIGIN + "/support/",
+        }
         region = offer_region(page.lang)
         storefront = STOREFRONTS[region]
         for (plan, amount), offer in zip(storefront["prices"].items(), app["offers"], strict=True):
@@ -191,6 +205,10 @@ def paid_prices(region):
 
 def check(strict: bool = False):
     html5 = import_module("html5lib").HTMLParser(strict=True) if strict else None
+    assert APP_STORE_URL in SAME_AS_URLS and len(SAME_AS_URLS) == len(set(SAME_AS_URLS))
+    for url in SAME_AS_URLS:
+        profile = urlsplit(url)
+        assert profile.scheme == "https" and profile.hostname and profile.username is None, url
     pages = {}
     for path in sorted(DOCS_DIR.rglob("index.html")):
         route = "/" + path.relative_to(DOCS_DIR).as_posix().removesuffix("index.html")
@@ -202,7 +220,14 @@ def check(strict: bool = False):
     sitemap = ET.parse(DOCS_DIR / "sitemap.xml")
     entries = {row.findtext("{*}loc"): {alt.attrib["hreflang"]: alt.attrib["href"] for alt in row.findall("{*}link")}
                for row in sitemap.findall("{*}url")}
-    dates = {row.findtext("{*}loc"): row.findtext("{*}lastmod") for row in sitemap.findall("{*}url")}
+    dates = {}
+    for row in sitemap.findall("{*}url"):
+        canonical = row.findtext("{*}loc")
+        lastmods = row.findall("{*}lastmod")
+        assert len(lastmods) <= 1, canonical
+        modified = lastmods[0].text if lastmods else None
+        assert not lastmods or (modified and utc_content_date(modified) == modified), canonical
+        dates[canonical] = modified
     assert len(entries) == len(sitemap.findall("{*}url")), "Duplicate sitemap entries"
     assert set(entries) == {SITE_ORIGIN + route for route in pages}, "Sitemap and emitted routes differ"
     robots = RobotFileParser()
@@ -251,22 +276,32 @@ def check(strict: bool = False):
         graph = page.structured[0]["@graph"]
         check_structured_data(graph, page, canonical, entries)
         assert any(n.get("@id") == canonical + "#page" for n in graph), route
-        assert page.updated == [dates[canonical]], route
-        modified = date.fromisoformat(dates[canonical])
-        page_key = route.removeprefix(next(cfg["prefix"] for cfg in LANGUAGES if cfg["id"] == page.lang))
+        modified = dates[canonical]
+        assert page.updated == ([modified] if modified else []), route
+        cfg = next(cfg for cfg in LANGUAGES if cfg["id"] == page.lang)
+        page_key = route.removeprefix(cfg["prefix"])
+        if page_key == "/" and not cfg.get("landing"):
+            source = (DOCS_DIR / route.lstrip("/") / "index.html").read_text(encoding="utf-8")
+            assert f"WorthTrail {RELEASE['ios_version']} (iOS)" in main_content(source), route
         if page_key.startswith("/vs/"):
-            assert page.comparison_months == [modified.isoformat()[:7]], route
+            assert page.comparison_months == ([modified[:7]] if modified else []), route
         for node in graph:
             if node["@type"] in ("Article", "TechArticle", "FAQPage", "WebPage"):
-                assert node["dateModified"] == modified.isoformat(), route
-                assert date.fromisoformat(node["datePublished"]) <= modified, route
+                if modified is None:
+                    assert "dateModified" not in node, route
+                else:
+                    assert node["dateModified"] == modified, route
+                if "datePublished" in node:
+                    published = node["datePublished"]
+                    assert published and utc_content_date(published) == published, route
+                    assert not modified or published <= modified, route
         markdown_url = canonical + "index.md"
         assert page.markdown == [markdown_url], route
         markdown = (DOCS_DIR / route.lstrip("/") / "index.md").read_text(encoding="utf-8")
         check_facts(Path(route) / "index.md", markdown)
         check_text_links(markdown, canonical, pages)
         assert f"[HTML]({canonical})" in markdown and f'# {page.values["h1"][0]}' in markdown, route
-        assert page.updated[0] in markdown, route
+        assert not modified or modified in markdown, route
         if page.lang != "zh-Hans":
             assert not any(amount in markdown for amount in paid_prices("CN")), route
         if page.lang.startswith("zh-"):

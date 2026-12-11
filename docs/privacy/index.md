@@ -71,4 +71,4 @@ You can remove all local data at any time by deleting WorthTrail from your devic
 
 This privacy policy may be updated when app capabilities change. If you have any privacy questions, please reach out via the [Support page](https://worthtrail.app/support/) or email [support@worthtrail.app](mailto:support@worthtrail.app).
 
-Updated 2026-12-12
+Updated 2026-12-11

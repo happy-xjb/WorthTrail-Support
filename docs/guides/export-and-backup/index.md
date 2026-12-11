@@ -19,4 +19,4 @@ Use the app’s backup and restore flow for a ledger you can recover. Keep the b
 
 [Download on the App Store](https://apps.apple.com/app/id6777620163)
 
-Updated 2026-12-12
+Updated 2026-12-11

@@ -91,4 +91,4 @@ How WorthTrail compares with popular European and international investment track
 Start free with all features unlocked for up to 10 items—no account sign-up and no bank login required.
 [Download on the App Store](https://apps.apple.com/app/id6777620163) [Read the FAQ](https://worthtrail.app/faq/)
 
-Updated 2026-12-12
+Updated 2026-12-11

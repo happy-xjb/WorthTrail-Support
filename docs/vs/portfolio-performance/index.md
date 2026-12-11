@@ -63,4 +63,4 @@ No. WorthTrail is native to iPhone, iPad, and Mac. If you need Windows or Linux 
 - [No-Bank-Login Net Worth Tracker Guide](https://worthtrail.app/guides/no-bank-login-net-worth-tracker/)
 - [Local MCP Server Guide](https://worthtrail.app/mcp/)
 
-Updated 2026-12-12
+Updated 2026-12-11

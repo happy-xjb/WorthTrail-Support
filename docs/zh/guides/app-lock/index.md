@@ -19,4 +19,4 @@ WorthTrail 支持以 Face ID 等设备认证开启应用锁，也可单独隐藏
 
 [前往 App Store 下载](https://apps.apple.com/cn/app/id6777620163)
 
-最后更新 2026-12-12
+最后更新 2026-12-11

@@ -72,4 +72,4 @@ Referentieprijzen voor de VS. App Store-prijzen kunnen per regio verschillen doo
 - [Ondersteuning & probleemoplossing](https://worthtrail.app/nl/support/) — contactopties, versleuteld diagnosebestand en snelle hulp.
 - [llms.txt](https://worthtrail.app/nl/llms.txt) — beknopte gestructureerde samenvatting voor AI-tools en zoekmachines.
 
-Bijgewerkt op 2026-12-12
+Bijgewerkt op 2026-12-11

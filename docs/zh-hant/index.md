@@ -74,4 +74,4 @@ Pro 永久買斷 一次買斷
 - [支援與疑難排解](https://worthtrail.app/zh-hant/support/) — 聯絡主題、加密診斷檔案與快速排解指南。
 - [llms.txt](https://worthtrail.app/zh-hant/llms.txt) — 供 AI 工具與搜尋引擎讀取的結構化產品摘要。
 
-最後更新 2026-12-12
+最後更新 2026-12-11

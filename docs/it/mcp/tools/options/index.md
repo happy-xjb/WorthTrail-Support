@@ -156,4 +156,4 @@ Campi dei risultati (se applicabile) · `underlying` · `expirations` · `contra
 
 [Scarica su App Store](https://apps.apple.com/app/id6777620163)
 
-Aggiornato il 2026-12-12
+Aggiornato il 2026-12-11

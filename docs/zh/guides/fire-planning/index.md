@@ -19,4 +19,4 @@ WorthTrail 的 FIRE 页面按年支出和提取率计算目标金额，用你选
 
 [前往 App Store 下载](https://apps.apple.com/cn/app/id6777620163)
 
-最后更新 2026-12-12
+最后更新 2026-12-11

@@ -72,4 +72,4 @@ Tarifs de référence aux États-Unis. Les prix varient selon la région, le tau
 - [Assistance et dépannage](https://worthtrail.app/fr/support/) — contact rapide, diagnostic chiffré et guides pratiques.
 - [llms.txt](https://worthtrail.app/fr/llms.txt) — résumé structuré pour les outils d’IA et moteurs de recherche.
 
-Mis à jour le 2026-12-12
+Mis à jour le 2026-12-11

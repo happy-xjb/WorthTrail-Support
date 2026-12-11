@@ -82,4 +82,4 @@
 免費版開放全部功能（最多 10 項），無需註冊帳號，無需連結銀行。
 [前往 App Store 下載](https://apps.apple.com/app/id6777620163) [查看常見問題](https://worthtrail.app/zh-hant/faq/)
 
-最後更新 2026-12-12
+最後更新 2026-12-11

@@ -10,7 +10,9 @@ APP_STORE_URL = FACTS["appStoreUrl"]
 STOREFRONTS = FACTS["storefronts"]
 MCP = FACTS["mcp"]
 MAC_ENDPOINT = f'http://{MCP["macHost"]}:{MCP["port"]}{MCP["path"]}'
-SAME_AS = [APP_STORE_URL, *FACTS["officialProfiles"]]
+# Add official GitHub, Product Hunt, AlternativeTo or X URLs to officialProfiles
+# in content/site-facts.json after confirming that each page is public and live.
+SAME_AS_URLS = [APP_STORE_URL, *FACTS["officialProfiles"]]
 FACT_TOKEN = re.compile(r"__FACT_([A-Za-z0-9]+(?:_[A-Za-z0-9]+)*)__")
 
 

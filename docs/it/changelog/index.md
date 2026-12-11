@@ -70,4 +70,4 @@ Le note di rilascio di ottobre 6, 2026 iPhone hanno introdotto la funzionalità 
 
 [Scarica su App Store](https://apps.apple.com/app/id6777620163)
 
-Aggiornato il 2026-12-12
+Aggiornato il 2026-12-11

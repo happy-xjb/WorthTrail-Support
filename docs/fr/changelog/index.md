@@ -70,4 +70,4 @@ Les notes de version des 6, 2026 iPhone d'octobre ont présenté la fonctionnali
 
 [Télécharger sur l’App Store](https://apps.apple.com/app/id6777620163)
 
-Mis à jour le 2026-12-12
+Mis à jour le 2026-12-11

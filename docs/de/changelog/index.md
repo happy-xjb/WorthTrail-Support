@@ -70,4 +70,4 @@ In den Versionshinweisen vom 6, 2026 iPhone Oktober wurde die Mac-Funktion iPhon
 
 [Im App Store laden](https://apps.apple.com/app/id6777620163)
 
-Aktualisiert am 2026-12-12
+Aktualisiert am 2026-12-11

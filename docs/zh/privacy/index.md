@@ -71,4 +71,4 @@ WorthTrail 不包含任何广告、跨应用追踪代码或第三方分析 SDK�
 
 当 App 行为发生变化时，本隐私政策可能会相应更新。如有任何隐私问题，请通过[支持页面](https://worthtrail.app/zh/support/)联系我们，或发送邮件至 [support@worthtrail.app](mailto:support@worthtrail.app)。
 
-最后更新 2026-12-12
+最后更新 2026-12-11

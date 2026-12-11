@@ -74,4 +74,4 @@ WorthTrail 在 Mac、iPhone 與 iPad 皆內建本機 Streamable HTTP MCP 服務�
 
 WorthTrail 支援 iPhone、iPad 與 Mac，可於 [Apple App Store](https://apps.apple.com/app/id6777620163) 下載，內建 44 種語言。目前暫不提供 Android 或網頁版。
 
-最後更新 2026-12-12
+最後更新 2026-12-11

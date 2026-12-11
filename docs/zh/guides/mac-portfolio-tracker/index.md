@@ -20,4 +20,4 @@ Mac 可以为支持 MCP 的客户端启动内置本地服务。在「Agent 访�
 
 [前往 App Store 下载](https://apps.apple.com/cn/app/id6777620163)
 
-最后更新 2026-12-12
+最后更新 2026-12-11

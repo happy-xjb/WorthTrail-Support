@@ -71,4 +71,4 @@ Puoi rimuovere tutti i dati locali eliminando WorthTrail dal dispositivo. Puoi g
 
 Questa informativa può essere aggiornata al variare delle funzioni dell’app. Per domande sulla privacy visita la pagina [Supporto](https://worthtrail.app/it/support/) o scrivi a [support@worthtrail.app](mailto:support@worthtrail.app).
 
-Aggiornato il 2026-12-12
+Aggiornato il 2026-12-11

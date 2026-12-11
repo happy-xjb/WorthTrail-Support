@@ -19,4 +19,4 @@ Review the plan’s activity and any items that need attention. If the date or e
 
 [Download on the App Store](https://apps.apple.com/app/id6777620163)
 
-Updated 2026-12-12
+Updated 2026-12-11

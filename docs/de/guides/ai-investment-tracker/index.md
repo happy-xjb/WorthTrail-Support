@@ -40,4 +40,4 @@ Native Transaktionsstapel kamen im Jahr 1.4.64 auf dem Mac an. iPhone und iPad L
 
 [Im App Store laden](https://apps.apple.com/app/id6777620163)
 
-Aktualisiert am 2026-12-12
+Aktualisiert am 2026-12-11

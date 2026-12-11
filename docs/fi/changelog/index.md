@@ -70,4 +70,4 @@ Lokakuun 6, 2026 iPhone julkaisutiedot esittelivät Mac-ominaisuuden iPhone-käy
 
 [Lataa App Storesta](https://apps.apple.com/app/id6777620163)
 
-Päivitetty 2026-12-12
+Päivitetty 2026-12-11

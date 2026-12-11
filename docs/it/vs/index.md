@@ -82,4 +82,4 @@ Come si confronta WorthTrail con le piattaforme di portafoglio più diffuse in E
 Inizia gratis con tutte le funzioni fino a 10 voci, senza registrazione e senza collegare banche.
 [Scarica su App Store](https://apps.apple.com/app/id6777620163) [Leggi le FAQ](https://worthtrail.app/it/faq/)
 
-Aggiornato il 2026-12-12
+Aggiornato il 2026-12-11

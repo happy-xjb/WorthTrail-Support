@@ -73,4 +73,4 @@ Yes. WorthTrail supports 44 languages, automatic multi-currency conversion, and 
 - [No-Bank-Login Net Worth Tracker Guide](https://worthtrail.app/guides/no-bank-login-net-worth-tracker/)
 - [FAQ & Product Facts](https://worthtrail.app/faq/)
 
-Updated 2026-12-12
+Updated 2026-12-11

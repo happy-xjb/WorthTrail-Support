@@ -74,4 +74,4 @@ Trade entry and reconciliation
 - [Local MCP setup guide](https://worthtrail.app/mcp/)
 - [Privacy Policy](https://worthtrail.app/privacy/)
 
-Updated 2026-12-12
+Updated 2026-12-11

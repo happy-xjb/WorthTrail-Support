@@ -35,4 +35,4 @@ Vahvistettu arvoilla WorthTrail 1.4.69 iOS/iPadOS 17+ ja macOS 14+.
 
 [Lataa App Storesta](https://apps.apple.com/app/id6777620163)
 
-Päivitetty 2026-12-12
+Päivitetty 2026-12-11

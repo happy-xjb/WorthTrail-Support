@@ -74,4 +74,4 @@ Kyllä. Voit viedä salasanalla salattuja paikallisia varmuuskopioita (ja palaut
 
 WorthTrail on saatavilla iPhonelle, iPadille ja Macille [Apple App Storesta](https://apps.apple.com/app/id6777620163) yli 45 kielellä. Android- tai verkkoversiota ei ole tällä hetkellä saatavilla.
 
-Päivitetty 2026-12-12
+Päivitetty 2026-12-11

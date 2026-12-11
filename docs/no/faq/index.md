@@ -74,4 +74,4 @@ Ja. Du kan eksportere passordbeskyttede, krypterte lokale sikkerhetskopier (og g
 
 WorthTrail er tilgjengelig på iPhone, iPad og Mac via [Apple App Store](https://apps.apple.com/app/id6777620163) på over 45 språk. Android- og nettversjon er foreløpig ikke tilgjengelig.
 
-Oppdatert 2026-12-12
+Oppdatert 2026-12-11

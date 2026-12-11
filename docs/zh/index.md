@@ -93,4 +93,4 @@ Pro 永久买断 ¥328 一次买断
 - [WorthTrail MCP 工具参考](https://worthtrail.app/zh/mcp/tools/) — 按任务查阅已发布 MCP 工具的输入 Schema、读写权限、返回值、调用示例与校验规则，了解批量交易的确认、回滚和重试。
 - [投资记账与 MCP 更新记录](https://worthtrail.app/zh/changelog/) — 查看 iPhone、iPad 和 Mac 的近期版本更新与较早的重要更新。
 
-最后更新 2026-12-12
+最后更新 2026-12-11

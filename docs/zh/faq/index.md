@@ -78,4 +78,4 @@ WorthTrail 内置可选的本地 MCP 服务，可连接 Claude Code、Codex 等�
 
 如果你用 iPhone、iPad 或 Mac，想在不交出银行或券商登录凭据的情况下汇总跨市场、多币种资产，或希望保留一次买断的选择，WorthTrail 适合你。如果你依赖 Plaid 自动同步流水、需要日常预算管理，或必须使用 Android 或网页版，WorthTrail 暂不提供这些能力。
 
-最后更新 2026-12-12
+最后更新 2026-12-11

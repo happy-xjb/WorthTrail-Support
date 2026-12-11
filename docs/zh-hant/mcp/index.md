@@ -93,4 +93,4 @@ bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"
 - [版本更新紀錄](https://worthtrail.app/zh-hant/changelog/)
 - [安全模型](https://worthtrail.app/zh-hant/mcp/#security)
 
-最後更新 2026-12-12
+最後更新 2026-12-11

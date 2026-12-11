@@ -24,4 +24,4 @@ Katso, miten kirjaat sijoitukset, tarkistat tuotot ja yhdistät tekoälysovelluk
 
 [Lataa App Storesta](https://apps.apple.com/app/id6777620163)
 
-Päivitetty 2026-12-12
+Päivitetty 2026-12-11

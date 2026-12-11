@@ -19,4 +19,4 @@ Set up an automatic repayment record with the relevant debt and cash account. Re
 
 [Download on the App Store](https://apps.apple.com/app/id6777620163)
 
-Updated 2026-12-12
+Updated 2026-12-11

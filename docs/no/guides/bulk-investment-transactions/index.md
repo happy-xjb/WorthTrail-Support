@@ -46,4 +46,4 @@ Innfødte transaksjonsgrupper kom på Mac i 1.4.64. iPhone og iPad LAN-økter an
 
 [Last ned i App Store](https://apps.apple.com/app/id6777620163)
 
-Oppdatert 2026-12-12
+Oppdatert 2026-12-11

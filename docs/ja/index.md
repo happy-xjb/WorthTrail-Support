@@ -32,4 +32,4 @@ iPhone、iPad、Macに対応しています。必要なOSバージョンはApp S
 
 [App Storeで見る](https://apps.apple.com/jp/app/id6777620163)
 
-更新日 2026-12-12
+更新日 2026-12-11

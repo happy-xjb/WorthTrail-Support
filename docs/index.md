@@ -92,4 +92,4 @@ U.S. reference prices. Prices vary by region due to App Store exchange rates and
 - [WorthTrail MCP tool reference](https://worthtrail.app/mcp/tools/) — Look up the published tool schemas, permissions, results and examples. Check batch size, confirmation scope, transaction rollback and retry behavior.
 - [Investment tracking and MCP release history](https://worthtrail.app/changelog/) — See recent releases and earlier milestones for iPhone, iPad and Mac.
 
-Updated 2026-12-12
+Updated 2026-12-11

@@ -123,4 +123,4 @@ Four safeguards
 - [Release History](https://worthtrail.app/changelog/)
 - [Security safeguards](https://worthtrail.app/mcp/#security)
 
-Updated 2026-12-12
+Updated 2026-12-11

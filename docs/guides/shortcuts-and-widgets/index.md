@@ -20,4 +20,4 @@ Add a WorthTrail widget from the system widget picker on supported devices. Choo
 
 [Download on the App Store](https://apps.apple.com/app/id6777620163)
 
-Updated 2026-12-12
+Updated 2026-12-11

@@ -32,4 +32,4 @@ iPhone, iPad, Mac에서 사용할 수 있습니다. 필요한 운영체제 버�
 
 [App Store에서 보기](https://apps.apple.com/kr/app/id6777620163)
 
-업데이트 2026-12-12
+업데이트 2026-12-11

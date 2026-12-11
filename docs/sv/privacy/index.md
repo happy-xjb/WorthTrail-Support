@@ -71,4 +71,4 @@ Du tar bort all lokal data genom att radera WorthTrail från enheten. Synkad dat
 
 Denna policy kan uppdateras när appens funktioner ändras. Vid frågor, besök vår [Supportsida](https://worthtrail.app/sv/support/) eller mejla [support@worthtrail.app](mailto:support@worthtrail.app).
 
-Uppdaterad 2026-12-12
+Uppdaterad 2026-12-11

@@ -71,4 +71,4 @@ Du fjerner alle lokale data ved at slette WorthTrail fra din enhed. Synkronisere
 
 Denne politik kan blive opdateret, når appens funktioner ændres. Ved spørgsmål om privatliv kan du bruge [Supportsiden](https://worthtrail.app/da/support/) eller skrive til [support@worthtrail.app](mailto:support@worthtrail.app).
 
-Opdateret 2026-12-12
+Opdateret 2026-12-11

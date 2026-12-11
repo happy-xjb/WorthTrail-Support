@@ -70,4 +70,4 @@ Privatsphäre-Sperre, Widgets & Lokaler MCP
 - [Anleitung: Lokaler MCP-Server](https://worthtrail.app/de/mcp/)
 - [Datenschutzrichtlinie](https://worthtrail.app/de/privacy/)
 
-Aktualisiert am 2026-12-12
+Aktualisiert am 2026-12-11

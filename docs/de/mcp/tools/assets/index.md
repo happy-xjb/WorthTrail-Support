@@ -510,4 +510,4 @@ Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `c
 
 [Im App Store laden](https://apps.apple.com/app/id6777620163)
 
-Aktualisiert am 2026-12-12
+Aktualisiert am 2026-12-11

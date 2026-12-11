@@ -26,16 +26,21 @@ from public_docs import (
     sections_html,
 )
 from site_facts import (
-    APP_STORE_URL, FACTS, MAC_ENDPOINT, MCP, SAME_AS, SITE_ORIGIN,
+    APP_STORE_URL, FACTS, MAC_ENDPOINT, MCP, SAME_AS_URLS, SITE_ORIGIN,
     offer_region, price, resolve_facts, software_offers,
 )
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CONTENT_DIR = ROOT / "content"
 LONGTAIL_FILE = CONTENT_DIR / "longtail.json"
+RELEASE_FILE = CONTENT_DIR / "release.json"
+FACTS_FILE = CONTENT_DIR / "site-facts.json"
+CATALOG_FILE = CONTENT_DIR / "mcp-tools.json"
+TOOL_NOTES_FILE = CONTENT_DIR / "tool-notes.json"
 DOCS_DIR = ROOT / "docs"
 SUPPORT_EMAIL = "support@worthtrail.app"
-RELEASE = json.loads((CONTENT_DIR / "release.json").read_text())
+SUPPORT_URL = SITE_ORIGIN + "/support/"
+RELEASE = json.loads(RELEASE_FILE.read_text())
 PRODUCT_ID = SITE_ORIGIN + "/#application"
 PUBLISHER_ID = SITE_ORIGIN + "/#publisher"
 SHARE_IMAGE = SITE_ORIGIN + "/assets/share.png"
@@ -318,62 +323,66 @@ def comparison_notes(note, data):
     return f'<p class="comparison-updated">{label}: <time datetime="__EDITION_MONTH__">__EDITION_MONTH__</time></p>\n      <p><em>{e(note)}</em></p>\n      {pricing_note(data)}'
 
 
+def home_entities(lang_cfg: dict, full_home: dict, description: str) -> list[dict]:
+    reference_cfg = LANGUAGES[0] if lang_cfg.get("landing") else lang_cfg
+    sc = reference_cfg["screen"]
+    region = offer_region(lang_cfg["id"])
+    overview_img = f"{SITE_ORIGIN}/assets/screens/{sc}-overview.webp"
+    feature_list = [
+        f"{item['title']}: {item['desc']}" for item in (*full_home["pillars"], *full_home["screens"])
+    ]
+
+    return [
+        {
+            "@type": "SoftwareApplication",
+            "@id": PRODUCT_ID,
+            "alternateName": RELEASE["names"].get(lang_cfg["id"], RELEASE["names"]["en"]),
+            "releaseNotes": page_url(reference_cfg, "changelog"),
+            "publisher": {"@id": PUBLISHER_ID},
+            "name": "WorthTrail",
+            "applicationCategory": "FinanceApplication",
+            "operatingSystem": ", ".join(FACTS["platforms"]),
+            "softwareVersion": RELEASE["ios_version"],
+            "isAccessibleForFree": True,
+            "url": SITE_ORIGIN + "/",
+            "downloadUrl": APP_STORE_URL,
+            "installUrl": store_url(lang_cfg),
+            "softwareHelp": {
+                "@type": "CreativeWork",
+                "url": page_url(reference_cfg, "support"),
+            },
+            "sameAs": SAME_AS_URLS,
+            "image": overview_img,
+            "screenshot": [f"{SITE_ORIGIN}/assets/screens/{sc}-{name}.webp"
+                           for name in ("overview", "returns", "dividends", "composition", "ai")],
+            "description": description,
+            "featureList": feature_list,
+            "offers": software_offers(full_home["offers"], region),
+        },
+        {"@type": "WebSite", "@id": SITE_ORIGIN + "/#website", "name": "WorthTrail",
+         "url": SITE_ORIGIN + "/", "publisher": {"@id": PUBLISHER_ID}},
+        {
+            "@type": "Organization", "@id": PUBLISHER_ID,
+            "name": "WorthTrail",
+            "url": f"{SITE_ORIGIN}/",
+            "logo": f"{SITE_ORIGIN}/assets/icon-192.png",
+            "email": SUPPORT_EMAIL,
+            "sameAs": SAME_AS_URLS,
+            "contactPoint": {
+                "@type": "ContactPoint",
+                "contactType": "customer support",
+                "email": SUPPORT_EMAIL,
+                "url": SUPPORT_URL,
+            },
+        },
+    ]
+
+
 def render_home(lang_cfg: dict, data: dict) -> str:
     h = data["home"]
     sc = lang_cfg["screen"]
     region = offer_region(lang_cfg["id"])
-    overview_img = f"{SITE_ORIGIN}/assets/screens/{sc}-overview.webp"
-
-    feature_list = [
-        f"{item['title']}: {item['desc']}" for item in h["pillars"]
-    ] + [
-        f"{item['title']}: {item['desc']}" for item in h["screens"]
-    ]
-
-    json_ld = {
-        "@context": "https://schema.org",
-        "@graph": [
-            {
-                "@type": "SoftwareApplication",
-                "@id": PRODUCT_ID,
-                "alternateName": RELEASE["names"].get(lang_cfg["id"],
-                                                       "WorthTrail: Net Worth Tracker"),
-                "releaseNotes": page_url(lang_cfg, "changelog"),
-                "publisher": {"@id": PUBLISHER_ID},
-                "name": "WorthTrail",
-                "applicationCategory": "FinanceApplication",
-                "operatingSystem": ", ".join(FACTS["platforms"]),
-                "url": SITE_ORIGIN + "/",
-                "downloadUrl": APP_STORE_URL,
-                "installUrl": store_url(lang_cfg),
-                "softwareHelp": {
-                    "@type": "CreativeWork",
-                    "url": page_url(lang_cfg, "support"),
-                },
-                "sameAs": SAME_AS,
-                "image": overview_img,
-                "screenshot": [
-                    f"{SITE_ORIGIN}/assets/screens/{sc}-overview.webp",
-                    f"{SITE_ORIGIN}/assets/screens/{sc}-returns.webp",
-                    f"{SITE_ORIGIN}/assets/screens/{sc}-dividends.webp",
-                    f"{SITE_ORIGIN}/assets/screens/{sc}-composition.webp",
-                    f"{SITE_ORIGIN}/assets/screens/{sc}-ai.webp",
-                ],
-                "description": h["meta_description"],
-                "featureList": feature_list,
-                "offers": software_offers(h["offers"], region),
-            },
-            {"@type": "WebSite", "@id": SITE_ORIGIN + "/#website", "name": "WorthTrail",
-             "url": SITE_ORIGIN + "/", "publisher": {"@id": PUBLISHER_ID}},
-            {
-                "@type": "Organization", "@id": PUBLISHER_ID,
-                "name": "WorthTrail",
-                "url": f"{SITE_ORIGIN}/",
-                "logo": f"{SITE_ORIGIN}/assets/icon-192.png",
-                "email": SUPPORT_EMAIL,
-            },
-        ],
-    }
+    json_ld = {"@graph": home_entities(lang_cfg, h, h["meta_description"])}
 
     trust_html = "\n          ".join(f"<span>{e(item)}</span>" for item in h["hero_trust"])
     kpi_html = "\n      ".join(
@@ -1154,14 +1163,15 @@ def render_robots() -> str:
     return "\n\n".join(blocks) + f"\n\nSitemap: {SITE_ORIGIN}/sitemap.xml\n"
 
 
-def render_sitemap(routes: list[tuple[dict, str]], editions: PageEditions) -> str:
+def render_sitemap(routes: list[tuple[dict, str, str | None]]) -> str:
     rows = []
-    for cfg, page in routes:
+    for cfg, page, modified in routes:
         links = [f'    <xhtml:link rel="alternate" hreflang="{lang}" href="{url}"/>'
                  for lang, url in alternates(page).items()]
-        modified = editions.current[page_path(cfg, page)]["modified"]
-        rows.extend(["  <url>", f"    <loc>{page_url(cfg, page)}</loc>",
-                     f"    <lastmod>{modified}</lastmod>", *links, "  </url>"])
+        rows.extend(["  <url>", f"    <loc>{page_url(cfg, page)}</loc>"])
+        if modified:
+            rows.append(f"    <lastmod>{modified}</lastmod>")
+        rows.extend([*links, "  </url>"])
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
             'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(rows) + "\n</urlset>\n")
@@ -1169,7 +1179,7 @@ def render_sitemap(routes: list[tuple[dict, str]], editions: PageEditions) -> st
 
 def render_redirects(routes):
     redirects = {"/index": "/", "/index.html": "/"}
-    for cfg, page in routes:
+    for cfg, page, _ in routes:
         canonical = page_path(cfg, page)
         if canonical == "/":
             continue
@@ -1181,10 +1191,10 @@ def render_redirects(routes):
     )
 
 
-def render_article(cfg: dict, data: dict, page: str, article: dict) -> str:
+def render_article(cfg: dict, data: dict, page: str, article: dict, *, entities=()) -> str:
     labels = data["reference"]["labels"]
     crumbs = breadcrumbs(cfg, data, page, article["h1"]) if page != "home" else None
-    graph = []
+    graph = list(entities)
     kind = article.get("type", "TechArticle")
     if kind in ("Article", "TechArticle"):
         graph.append({"@type": kind, "headline": article["h1"],
@@ -1225,6 +1235,32 @@ RENDERERS = {
 }
 
 
+def content_sources(cfg, page, *, longtail=False, availability=False):
+    """List the page's source data and shared inputs used in its main content."""
+    locale = CONTENT_DIR / f"{cfg['id']}.json"
+    articles = CONTENT_DIR / "articles" / locale.name
+    reference = CONTENT_DIR / "reference" / locale.name
+    if longtail:
+        return (LONGTAIL_FILE, locale, FACTS_FILE)
+    if page == "home":
+        sources = (locale, RELEASE_FILE, FACTS_FILE)
+        return (*sources, CONTENT_DIR / "en.json") if cfg.get("landing") else sources
+    if page == "mcp":
+        return (locale, articles, reference, FACTS_FILE)
+    if page in PAGES:
+        return (locale, FACTS_FILE)
+    if page == "guides":
+        return (locale, articles)
+    if page == "changelog":
+        return (articles, RELEASE_FILE)
+    if page == "mcp/tools" or page.startswith("mcp/tools/"):
+        tool_sources = (reference, CATALOG_FILE, TOOL_NOTES_FILE, RELEASE_FILE)
+        return (articles, *tool_sources) if page == "mcp/tools" else tool_sources
+    if page.startswith("vs/"):
+        return (articles, locale, FACTS_FILE)
+    return (articles, RELEASE_FILE, FACTS_FILE) if availability else (articles, FACTS_FILE)
+
+
 def build(refresh_on=None) -> int:
     editions = PageEditions(ROOT, refresh_on)
     loaded = {}
@@ -1240,8 +1276,8 @@ def build(refresh_on=None) -> int:
             data["reference"] = json.loads((CONTENT_DIR / "reference" / path.name).read_text(encoding="utf-8"))
         loaded[cfg["id"]] = data
 
-    catalog = json.loads((CONTENT_DIR / "mcp-tools.json").read_text())
-    notes = json.loads((CONTENT_DIR / "tool-notes.json").read_text())
+    catalog = json.loads(CATALOG_FILE.read_text())
+    notes = json.loads(TOOL_NOTES_FILE.read_text())
     full_languages = [cfg for cfg in LANGUAGES if not cfg.get("landing")]
     articles = load_articles(CONTENT_DIR, catalog, notes, RELEASE, full_languages, loaded)
     longtail = [resolve_facts(item, loaded[item["lang"]]["site"], item["lang"])
@@ -1255,35 +1291,39 @@ def build(refresh_on=None) -> int:
     routes = []
     documents = []
 
-    def collect(cfg, page, source):
+    def collect(cfg, page, source, metadata, **source_options):
         out = output_file(cfg, page)
-        edition = editions.page(page_path(cfg, page), out, source)
-        label = UPDATED_LABELS[cfg["id"]]
-        documents.append((out, add_dates(source, edition, label), page_url(cfg, page)))
-        routes.append((cfg, page))
+        lang = cfg["id"]
+        files = content_sources(cfg, page, **source_options)
+        published, modified = editions.page(page_path(cfg, page), source, files, metadata)
+        documents.append((out, add_dates(source, published, modified, UPDATED_LABELS[lang]), page_url(cfg, page)))
+        routes.append((cfg, page, modified))
 
     for cfg in LANGUAGES:
         data = loaded[cfg["id"]]
         if cfg.get("landing"):
-            collect(cfg, "home", render_article(cfg, data, "home", data["home"]))
+            home = data["home"]
+            entities = home_entities(cfg, loaded["en"]["home"], home["description"])
+            collect(cfg, "home", render_article(cfg, data, "home", home, entities=entities), home)
         else:
             for page in PAGES:
-                collect(cfg, page, RENDERERS[page](cfg, data))
+                collect(cfg, page, RENDERERS[page](cfg, data), data[page])
     for item in longtail:
         cfg = lang_map[item["lang"]]
         page = item["slug"]
-        collect(cfg, page, render_longtail(item, cfg, loaded[cfg["id"]]))
+        collect(cfg, page, render_longtail(item, cfg, loaded[cfg["id"]]), item, longtail=True)
     for lang, pages in articles.items():
         cfg = lang_map[lang]
         for page, article in pages.items():
-            collect(cfg, page, render_article(cfg, loaded[lang], page, article))
+            collect(cfg, page, render_article(cfg, loaded[lang], page, article), article,
+                    availability=bool(article.get("availability")))
     editions.save()
     for out, source, canonical in documents:
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(source, encoding="utf-8")
         out.with_suffix(".md").write_text(render_markdown(source, canonical), encoding="utf-8")
     (DOCS_DIR / "robots.txt").write_text(render_robots(), encoding="utf-8")
-    (DOCS_DIR / "sitemap.xml").write_text(render_sitemap(routes, editions), encoding="utf-8")
+    (DOCS_DIR / "sitemap.xml").write_text(render_sitemap(routes), encoding="utf-8")
     (DOCS_DIR / "_redirects").write_text(render_redirects(routes), encoding="utf-8")
     render_llms(DOCS_DIR, SITE_ORIGIN, loaded, articles, catalog, notes, longtail, LANGUAGES, store_url)
     print(f"Generated {len(routes)} HTML/Markdown page pairs, sitemap, robots and localized LLM indexes.")

@@ -70,4 +70,4 @@ iCloud 同步、加密備份與回復 Pro
 - [本機 MCP 服務設定指南](https://worthtrail.app/zh-hant/mcp/)
 - [隱私權政策](https://worthtrail.app/zh-hant/privacy/)
 
-最後更新 2026-12-11
+最後更新 2026-12-09

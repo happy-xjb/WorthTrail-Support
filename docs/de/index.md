@@ -72,4 +72,4 @@ US-Referenzpreise. Die App-Store-Preise können je nach Region, Wechselkurs und 
 - [Support & Fehlerbehebung](https://worthtrail.app/de/support/) — Kontaktoptionen, verschlüsselte Diagnosedatei und Kurzhilfen.
 - [llms.txt](https://worthtrail.app/de/llms.txt) — Strukturierte Kurzübersicht für KI-Tools und Suchmaschinen.
 
-Aktualisiert am 2026-12-12
+Aktualisiert am 2026-12-11

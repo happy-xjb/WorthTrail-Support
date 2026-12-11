@@ -82,4 +82,4 @@ C√≥mo se compara WorthTrail con las plataformas de seguimiento de inversiones m√
 Empieza gratis con todas las funciones hasta 10 elementos, sin crear cuenta ni conectar bancos.
 [Descargar en el App Store](https://apps.apple.com/app/id6777620163) [Leer preguntas frecuentes](https://worthtrail.app/es/faq/)
 
-Actualizado el 2026-12-12
+Actualizado el 2026-12-11

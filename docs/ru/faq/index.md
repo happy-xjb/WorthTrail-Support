@@ -74,4 +74,4 @@ WorthTrail на Mac, iPhone и iPad включает опциональный л
 
 WorthTrail доступен для iPhone, iPad и Mac в [Apple App Store](https://apps.apple.com/app/id6777620163) и локализован на 44 языках. Версии для Android и веб сейчас не выпускаются.
 
-Обновлено 2026-12-12
+Обновлено 2026-12-11

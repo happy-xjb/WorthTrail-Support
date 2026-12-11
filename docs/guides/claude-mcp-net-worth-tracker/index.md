@@ -39,4 +39,4 @@ Native transaction batches arrived on Mac in 1.4.64. iPhone and iPad LAN session
 
 [Download on the App Store](https://apps.apple.com/app/id6777620163)
 
-Updated 2026-12-12
+Updated 2026-12-11

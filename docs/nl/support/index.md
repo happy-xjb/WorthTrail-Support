@@ -70,4 +70,4 @@ Privacyvergrendeling, widgets & Lokale MCP
 - [Handleiding lokale MCP-server](https://worthtrail.app/nl/mcp/)
 - [Privacybeleid](https://worthtrail.app/nl/privacy/)
 
-Bijgewerkt op 2026-12-12
+Bijgewerkt op 2026-12-11

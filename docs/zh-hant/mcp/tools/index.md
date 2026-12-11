@@ -97,4 +97,4 @@ AED · AFN · ALL · AMD · AOA · ARS · AUD · AZN · BAM · BBD · BDT · BHD
 
 [前往 App Store 下載](https://apps.apple.com/app/id6777620163)
 
-最後更新 2026-12-12
+最後更新 2026-12-11

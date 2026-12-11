@@ -70,4 +70,4 @@ The October 6, 2026 iPhone release notes introduced the Mac feature to iPhone us
 
 [Download on the App Store](https://apps.apple.com/app/id6777620163)
 
-Updated 2026-12-12
+Updated 2026-12-11

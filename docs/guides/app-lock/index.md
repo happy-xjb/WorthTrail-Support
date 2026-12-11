@@ -19,4 +19,4 @@ Use Hide Amounts when you need to show the structure of your portfolio while mas
 
 [Download on the App Store](https://apps.apple.com/app/id6777620163)
 
-Updated 2026-12-12
+Updated 2026-12-11

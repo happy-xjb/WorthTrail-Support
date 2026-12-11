@@ -40,4 +40,4 @@ Native transactiebatches zijn in 1.4.64 op de Mac aangekomen. iPhone en iPad LAN
 
 [Download in de App Store](https://apps.apple.com/app/id6777620163)
 
-Bijgewerkt op 2026-12-12
+Bijgewerkt op 2026-12-11

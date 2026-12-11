@@ -19,4 +19,4 @@ A holdings import starts from the positions on the statement date. Dated purchas
 
 [Download on the App Store](https://apps.apple.com/app/id6777620163)
 
-Updated 2026-12-12
+Updated 2026-12-11

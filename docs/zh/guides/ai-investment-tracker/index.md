@@ -40,4 +40,4 @@ Mac 从 1.4.64 起支持原生交易批次，iPhone 和 iPad 从 1.4.65 起支�
 
 [前往 App Store 下载](https://apps.apple.com/cn/app/id6777620163)
 
-最后更新 2026-12-12
+最后更新 2026-12-11

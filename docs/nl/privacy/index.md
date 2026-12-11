@@ -71,4 +71,4 @@ U verwijdert alle lokale gegevens door WorthTrail van uw apparaat te verwijderen
 
 Dit beleid kan worden bijgewerkt bij functiewijzigingen. Voor privacyvragen kunt u terecht op de [Ondersteuningspagina](https://worthtrail.app/nl/support/) of mailen naar [support@worthtrail.app](mailto:support@worthtrail.app).
 
-Bijgewerkt op 2026-12-12
+Bijgewerkt op 2026-12-11

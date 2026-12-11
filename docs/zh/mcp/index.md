@@ -123,4 +123,4 @@ http_headers = { Authorization = "Bearer YOUR_KEYCHAIN_TOKEN" }
 - [版本更新](https://worthtrail.app/zh/changelog/)
 - [安全模型](https://worthtrail.app/zh/mcp/#security)
 
-最后更新 2026-12-12
+最后更新 2026-12-11

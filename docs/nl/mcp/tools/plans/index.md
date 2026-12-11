@@ -497,4 +497,4 @@ Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` 
 
 [Download in de App Store](https://apps.apple.com/app/id6777620163)
 
-Bijgewerkt op 2026-12-12
+Bijgewerkt op 2026-12-11

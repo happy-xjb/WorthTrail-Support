@@ -63,4 +63,4 @@ Yes. WorthTrail is localized in 44 languages including German, French, Spanish, 
 - [No-Bank-Login Net Worth Tracker Guide](https://worthtrail.app/guides/no-bank-login-net-worth-tracker/)
 - [Local MCP Server Guide](https://worthtrail.app/mcp/)
 
-Updated 2026-12-12
+Updated 2026-12-11

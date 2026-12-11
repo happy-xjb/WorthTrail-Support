@@ -70,4 +70,4 @@ Sekretesslås, widgetar & Lokal MCP
 - [Guide för lokal MCP-server](https://worthtrail.app/sv/mcp/)
 - [Integritetspolicy](https://worthtrail.app/sv/privacy/)
 
-Uppdaterad 2026-12-11
+Uppdaterad 2026-12-09

@@ -97,4 +97,4 @@ AED · AFN · ALL · AMD · AOA · ARS · AUD · AZN · BAM · BBD · BDT · BHD
 
 [Descargar en el App Store](https://apps.apple.com/app/id6777620163)
 
-Actualizado el 2026-12-12
+Actualizado el 2026-12-11

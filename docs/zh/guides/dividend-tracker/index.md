@@ -19,4 +19,4 @@ WorthTrail 可集中追踪不同券商的股票和 ETF 分红。股息日历区�
 
 [前往 App Store 下载](https://apps.apple.com/cn/app/id6777620163)
 
-最后更新 2026-12-12
+最后更新 2026-12-11

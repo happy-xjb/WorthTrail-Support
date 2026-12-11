@@ -20,4 +20,4 @@ Mac can run the built-in local MCP server for supported clients. Set permissions
 
 [Download on the App Store](https://apps.apple.com/app/id6777620163)
 
-Updated 2026-12-12
+Updated 2026-12-11

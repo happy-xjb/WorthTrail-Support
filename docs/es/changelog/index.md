@@ -70,4 +70,4 @@ Las notas de la versión 6, 2026 iPhone de octubre introdujeron la función Mac 
 
 [Descargar en el App Store](https://apps.apple.com/app/id6777620163)
 
-Actualizado el 2026-12-12
+Actualizado el 2026-12-11

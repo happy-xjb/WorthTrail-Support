@@ -43,4 +43,4 @@ Native transaktionspartier ankom til Mac i 1.4.64. iPhone og iPad LAN-sessioner 
 
 [Hent i App Store](https://apps.apple.com/app/id6777620163)
 
-Opdateret 2026-12-12
+Opdateret 2026-12-11

@@ -156,4 +156,4 @@ Resultatfelter (hvis relevant) · `underlying` · `expirations` · `contracts`
 
 [Hent i App Store](https://apps.apple.com/app/id6777620163)
 
-Opdateret 2026-12-12
+Opdateret 2026-12-11

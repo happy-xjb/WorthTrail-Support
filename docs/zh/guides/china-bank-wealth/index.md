@@ -24,4 +24,4 @@ WorthTrail 可按具体产品和份额跟踪银行理财持仓，利用公开数
 
 [前往 App Store 下载](https://apps.apple.com/cn/app/id6777620163)
 
-最后更新 2026-12-12
+最后更新 2026-12-11

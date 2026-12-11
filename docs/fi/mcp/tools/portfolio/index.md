@@ -513,4 +513,4 @@ Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_u
 
 [Lataa App Storesta](https://apps.apple.com/app/id6777620163)
 
-Päivitetty 2026-12-12
+Päivitetty 2026-12-11

@@ -82,4 +82,4 @@ Comment WorthTrail se positionne face aux outils populaires en France, en Allema
 Commencez gratuitement avec toutes les fonctionnalités jusqu’à 10 éléments — sans inscription et sans connexion bancaire.
 [Télécharger sur l’App Store](https://apps.apple.com/app/id6777620163) [Lire la FAQ](https://worthtrail.app/fr/faq/)
 
-Mis à jour le 2026-12-12
+Mis à jour le 2026-12-11

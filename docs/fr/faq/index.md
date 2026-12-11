@@ -74,4 +74,4 @@ Oui. Vous pouvez exporter des sauvegardes locales chiffrées par mot de passe (e
 
 WorthTrail est disponible sur iPhone, iPad et Mac sur l’[Apple App Store](https://apps.apple.com/app/id6777620163), traduit dans plus de 45 langues. Aucune version Android ou web n’est proposée pour l’instant.
 
-Mis à jour le 2026-12-12
+Mis à jour le 2026-12-11

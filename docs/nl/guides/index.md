@@ -24,4 +24,4 @@ Lees hoe je beleggingen vastlegt, resultaten controleert en een AI-client met Wo
 
 [Download in de App Store](https://apps.apple.com/app/id6777620163)
 
-Bijgewerkt op 2026-12-12
+Bijgewerkt op 2026-12-11

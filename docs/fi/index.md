@@ -72,4 +72,4 @@ Yhdysvaltain viitehinnat. App Storen hinnat voivat vaihdella alueittain valuutta
 - [Tuki & vianmääritys](https://worthtrail.app/fi/support/) — yhteydenotto, salattu diagnostiikkatiedosto ja pikaohjeet.
 - [llms.txt](https://worthtrail.app/fi/llms.txt) — tiivis rakenteinen yhteenveto tekoälytyökaluille ja hakukoneille.
 
-Päivitetty 2026-12-12
+Päivitetty 2026-12-11

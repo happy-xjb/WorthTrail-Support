@@ -71,4 +71,4 @@ Supprimez l’app pour effacer toutes les données locales. Gérez ou supprimez 
 
 Cette politique peut être mise à jour lors d’évolutions de l’app. Pour toute question, consultez la page [Assistance](https://worthtrail.app/fr/support/) ou écrivez à [support@worthtrail.app](mailto:support@worthtrail.app).
 
-Mis à jour le 2026-12-12
+Mis à jour le 2026-12-11

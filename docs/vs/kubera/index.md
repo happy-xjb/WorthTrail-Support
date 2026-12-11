@@ -80,4 +80,4 @@ WorthTrail includes all features free for up to 10 items. Pro removes that limit
 - [No-Bank-Login Net Worth Tracker Guide](https://worthtrail.app/guides/no-bank-login-net-worth-tracker/)
 - [Local MCP Server Guide](https://worthtrail.app/mcp/)
 
-Updated 2026-12-12
+Updated 2026-12-11

@@ -70,4 +70,4 @@ In de releaseopmerkingen van 6, 2026 iPhone van oktober werd de Mac-functie geï
 
 [Download in de App Store](https://apps.apple.com/app/id6777620163)
 
-Bijgewerkt op 2026-12-12
+Bijgewerkt op 2026-12-11

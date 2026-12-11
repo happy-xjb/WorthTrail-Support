@@ -71,4 +71,4 @@ App 內購買與訂閱全數由 Apple StoreKit 處理。Face ID 與 Touch ID 由
 
 當 App 行為有所變更時，本政策可能隨之更新。如有任何隱私疑問，請透過[支援頁面](https://worthtrail.app/zh-hant/support/)聯絡我們，或寄信至 [support@worthtrail.app](mailto:support@worthtrail.app)。
 
-最後更新 2026-12-12
+最後更新 2026-12-11

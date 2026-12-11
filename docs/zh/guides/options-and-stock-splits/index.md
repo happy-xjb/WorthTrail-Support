@@ -19,4 +19,4 @@ WorthTrail 能把期权和股票一起纳入持仓。对数据源支持的股票
 
 [前往 App Store 下载](https://apps.apple.com/cn/app/id6777620163)
 
-最后更新 2026-12-12
+最后更新 2026-12-11

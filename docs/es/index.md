@@ -72,4 +72,4 @@ Precios de referencia en EE. UU. El precio varía según la región, el tipo de 
 - [Soporte y solución de problemas](https://worthtrail.app/es/support/) — contacto directo, diagnóstico cifrado y guías rápidas.
 - [llms.txt](https://worthtrail.app/es/llms.txt) — resumen estructurado para herramientas de IA y buscadores.
 
-Actualizado el 2026-12-12
+Actualizado el 2026-12-11

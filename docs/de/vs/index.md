@@ -82,4 +82,4 @@ Direkter Vergleich mit beliebten Depot- und Vermögens-Trackern im DACH-Raum, in
 Starten Sie kostenlos mit allen Funktionen für bis zu 10 Positionen – ohne Kontoerstellung und ohne Bank-Login.
 [Im App Store laden](https://apps.apple.com/app/id6777620163) [FAQ lesen](https://worthtrail.app/de/faq/)
 
-Aktualisiert am 2026-12-12
+Aktualisiert am 2026-12-11

@@ -71,4 +71,4 @@ Voit poistaa kaikki paikalliset tiedot poistamalla WorthTrailin laitteeltasi. Sy
 
 Tätä käytäntöä voidaan päivittää sovelluksen ominaisuuksien muuttuessa. Tietosuojakysymyksissä ota yhteyttä [Tukisivun](https://worthtrail.app/fi/support/) kautta tai sähköpostitse osoitteeseen [support@worthtrail.app](mailto:support@worthtrail.app).
 
-Päivitetty 2026-12-12
+Päivitetty 2026-12-11

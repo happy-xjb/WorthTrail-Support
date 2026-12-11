@@ -35,4 +35,4 @@ WorthTrail 支援直接記錄資產，不需要銀行卡或券商登入憑據。
 
 [前往 App Store 下載](https://apps.apple.com/app/id6777620163)
 
-最後更新 2026-12-12
+最後更新 2026-12-11

@@ -72,4 +72,4 @@ Amerikanske referansepriser. App Store-prisene kan variere mellom regioner på g
 - [Støtte & feilsøking](https://worthtrail.app/no/support/) — kontaktvalg, kryptert diagnostikkfil og raske guider.
 - [llms.txt](https://worthtrail.app/no/llms.txt) — strukturert sammendrag for AI-verktøy og søkemotorer.
 
-Oppdatert 2026-12-12
+Oppdatert 2026-12-11

@@ -106,4 +106,4 @@ Campos de resultado (conforme aplicável) · `status` · `preview` · `change_id
 
 [Descarregar na App Store](https://apps.apple.com/app/id6777620163)
 
-Atualizado em 2026-12-12
+Atualizado em 2026-12-11

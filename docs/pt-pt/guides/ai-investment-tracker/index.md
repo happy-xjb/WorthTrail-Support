@@ -40,4 +40,4 @@ Os lotes de transações nativas chegaram ao Mac em 1.4.64. As sessões LAN iPho
 
 [Descarregar na App Store](https://apps.apple.com/app/id6777620163)
 
-Atualizado em 2026-12-12
+Atualizado em 2026-12-11
