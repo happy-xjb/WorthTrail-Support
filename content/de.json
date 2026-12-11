@@ -483,7 +483,7 @@
       "Standardmäßig deaktiviert – das Aktivieren von Lesezugriff schaltet niemals automatisch Schreibrechte frei.",
       "<strong>Zweistufige Bestätigung:</strong> Der erste Aufruf liefert eine lesbare Vorschau samt kurzlebigem Bestätigungscode. Erst nach Ihrer Freigabe führt der zweite Aufruf mit diesem Code die Änderung aus.",
       "Unterstützt Käufe/Verkäufe, Bestandsanpassungen, Vermögenswerte, Verbindlichkeiten, Sparpläne und Rückgängigmachen – mit integriertem Änderungsprotokoll.",
-      "<code>record_batch_transactions</code> · 1–100. <a hreflang=\"en\" href=\"/mcp/tools/transactions/#record_batch_transactions\">MCP Tool Reference (EN)</a>."
+      "<code>record_batch_transactions</code> · 1–100. <a href=\"/de/mcp/tools/transactions/#record_batch_transactions\">MCP-Werkzeugreferenz</a>."
     ],
     "examples_h2": "Beispielfragen für Ihren KI-Assistenten",
     "example_questions": [
@@ -498,6 +498,16 @@
       "<strong>App-Sperre wird respektiert:</strong> Ist WorthTrail gesperrt, werden alle Anfragen blockiert.",
       "<strong>Schutz vor Prompt-Injection:</strong> Tool-Hinweise weisen Agenten an, Benutzernamen, Symbole, Etiketten und Notizen strikt als Daten und niemals als Befehle zu behandeln.",
       "<strong>Sofortiger Widerruf:</strong> Schalter deaktivieren, Port ändern oder Schlüsselbund-Token zurücksetzen trennt sofort alle Clients."
+    ],
+    "workflows": [
+      {
+        "heading": "Was fährt wo?",
+        "body": "<p>Die Client-Anwendung interpretiert Ihre Wörter und extrahiert Zeilen aus Screenshots oder Dateien, sofern sie das Format unterstützt. MCP erhält strukturierte Nummern, Daten und Bestands-IDs. Der Mac akzeptiert Loopback-Verbindungen. Ein Computer in der Nähe kann iPhone oder iPad (1.4.65+) über vertrauenswürdiges WLAN oder einen persönlichen Hotspot erreichen, während der Agent-Zugriff-Bildschirm geöffnet ist. Claude Code und lokale Codex unterstützen HTTP mit einem Bearer-Token. In der Cloud gehostete Claude-Remote-Connectoren können diesen privaten Endpunkt nicht direkt erreichen.</p><p>Das Hauptbuch wird auf Ihrem Gerät mit optionaler privater iCloud-Synchronisierung gespeichert. Ihr Kunde kann Ergebnisse an seinen Modellanbieter weitergeben. Der kostenlose Plan beinhaltet MCP für bis zu zehn Vermögenswerte, Geldkonten und Verbindlichkeiten zusammen. Erfordert iOS/iPadOS 17+ oder macOS 14+. <a href=\"/de/mcp/tools/\">Durchsuchen Sie die Werkzeugreferenz</a>.</p>"
+      },
+      {
+        "heading": "Von der Handelsbestätigung bis zum Transaktionsprotokoll",
+        "body": "<ol><li>Aktienkauf: „Am 2 Juni habe ich 10 weitere Aktien für 125 $ mit einer Provision von 1 $ gekauft.“ Verwenden Sie <code>list_positions</code>, um die Anlageposition mit einem beliebigen Abrechnungskonto in derselben Währung abzugleichen, und dann <code>record_buy</code>.</li><li>Fondshandel: „Zeichnen Sie 800 Anteile zu NAV 1.25“ und „Lösen Sie 300 Anteile zu NAV 1.30 ein.“ Geben Sie die bestätigten Einheiten, Daten, Gebühren und Währung an. Für eine bestehende halten Sie diese Karte an <code>record_buy</code> und <code>record_sell</code>.</li><li>Mehrere Geschäfte oder eine alte Abrechnung: Bitten Sie einen kompetenten Kunden, eine datierte Tabelle mit Ausführungen und Bargeldbewegungen zu extrahieren. Vergleichen Sie mit vorhandenen Einträgen, sortieren Sie nach Handelszeit und senden Sie unterstützte Zeilen an <code>record_batch_transactions</code>.</li><li>Lesen Sie die Vorschau. Nach Ihrer Genehmigung wiederholt die Clientanwendung denselben Aufruf mit dem Einmalcode. Überprüfen Sie das Hauptbuch mit <code>list_history</code>, Kosten und Gewinne mit <code>get_cost_basis</code> und Gesamtvermögen und Nettovermögen mit <code>get_net_worth</code>.</li></ol>"
+      }
     ]
   },
   "support": {

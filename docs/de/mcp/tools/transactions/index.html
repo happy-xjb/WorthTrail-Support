@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wertpapiergeschäfte und Kontobuchungen | WorthTrail · MCP-Werkzeugreferenz</title>
+  <meta name="description" content="Wertpapiergeschäfte und Kontobuchungen – Berechtigungen, Parameter, Ergebnisse und Beispielaufrufe.">
+  <link rel="canonical" href="https://worthtrail.app/de/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="en" href="https://worthtrail.app/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://worthtrail.app/zh-hant/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="de" href="https://worthtrail.app/de/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="fr" href="https://worthtrail.app/fr/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="es" href="https://worthtrail.app/es/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="it" href="https://worthtrail.app/it/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="pt-PT" href="https://worthtrail.app/pt-pt/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="nl" href="https://worthtrail.app/nl/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="sv" href="https://worthtrail.app/sv/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="da" href="https://worthtrail.app/da/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="no" href="https://worthtrail.app/no/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="fi" href="https://worthtrail.app/fi/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="ru" href="https://worthtrail.app/ru/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="x-default" href="https://worthtrail.app/mcp/tools/transactions/">
+  <link rel="icon" type="image/png" href="/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:title" content="Wertpapiergeschäfte und Kontobuchungen | WorthTrail · MCP-Werkzeugreferenz">
+  <meta property="og:description" content="Wertpapiergeschäfte und Kontobuchungen – Berechtigungen, Parameter, Ergebnisse und Beispielaufrufe.">
+  <meta property="og:url" content="https://worthtrail.app/de/mcp/tools/transactions/">
+  <meta property="og:image" content="https://worthtrail.app/assets/screens/de-overview.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Wertpapiergeschäfte und Kontobuchungen | WorthTrail · MCP-Werkzeugreferenz">
+  <meta name="twitter:description" content="Wertpapiergeschäfte und Kontobuchungen – Berechtigungen, Parameter, Ergebnisse und Beispielaufrufe.">
+  <meta name="twitter:image" content="https://worthtrail.app/assets/screens/de-overview.webp">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Wertpapiergeschäfte und Kontobuchungen",
+      "description": "Wertpapiergeschäfte und Kontobuchungen – Berechtigungen, Parameter, Ergebnisse und Beispielaufrufe.",
+      "inLanguage": "de",
+      "@id": "https://worthtrail.app/de/mcp/tools/transactions/#article",
+      "mainEntityOfPage": {
+        "@id": "https://worthtrail.app/de/mcp/tools/transactions/#page"
+      },
+      "author": {
+        "@id": "https://worthtrail.app/#publisher"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Übersicht",
+          "item": "https://worthtrail.app/de/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Lokaler MCP",
+          "item": "https://worthtrail.app/de/mcp/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "MCP-Werkzeugreferenz",
+          "item": "https://worthtrail.app/de/mcp/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Wertpapiergeschäfte und Kontobuchungen",
+          "item": "https://worthtrail.app/de/mcp/tools/transactions/"
+        }
+      ],
+      "@id": "https://worthtrail.app/de/mcp/tools/transactions/#breadcrumbs"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://worthtrail.app/de/mcp/tools/transactions/#page",
+      "url": "https://worthtrail.app/de/mcp/tools/transactions/",
+      "name": "Wertpapiergeschäfte und Kontobuchungen | WorthTrail · MCP-Werkzeugreferenz",
+      "description": "Wertpapiergeschäfte und Kontobuchungen – Berechtigungen, Parameter, Ergebnisse und Beispielaufrufe.",
+      "inLanguage": "de",
+      "isPartOf": {
+        "@id": "https://worthtrail.app/#website"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      },
+      "breadcrumb": {
+        "@id": "https://worthtrail.app/de/mcp/tools/transactions/#breadcrumbs"
+      }
+    }
+  ]
+}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="/de/">
+        <img src="/assets/icon-192.png" alt="WorthTrail-Symbol" width="28" height="28">
+        <span>WorthTrail</span>
+      </a>
+      <nav class="nav-links" aria-label="Hauptnavigation">
+        <a href="/de/">Übersicht</a>
+        <a href="/de/faq/">FAQ</a>
+        <a href="/de/vs/">Vergleich</a>
+        <a href="/de/mcp/">Lokaler MCP</a>
+        <a href="/de/support/">Support</a>
+        <a href="/de/privacy/">Datenschutz</a>
+        <details class="lang-menu">
+          <summary aria-label="Sprache">DE &#9662;</summary>
+          <div class="lang-menu-panel">
+            <a href="/mcp/tools/transactions/"><span>English</span><span class="lang-code">EN</span></a>
+            <a href="/zh/mcp/tools/transactions/"><span>简体中文</span><span class="lang-code">简中</span></a>
+            <a href="/zh-hant/mcp/tools/transactions/"><span>繁體中文</span><span class="lang-code">繁中</span></a>
+            <a href="/de/mcp/tools/transactions/" aria-current="true"><span>Deutsch</span><span class="lang-code">DE</span></a>
+            <a href="/fr/mcp/tools/transactions/"><span>Français</span><span class="lang-code">FR</span></a>
+            <a href="/es/mcp/tools/transactions/"><span>Español</span><span class="lang-code">ES</span></a>
+            <a href="/it/mcp/tools/transactions/"><span>Italiano</span><span class="lang-code">IT</span></a>
+            <a href="/pt-pt/mcp/tools/transactions/"><span>Português</span><span class="lang-code">PT</span></a>
+            <a href="/nl/mcp/tools/transactions/"><span>Nederlands</span><span class="lang-code">NL</span></a>
+            <a href="/sv/mcp/tools/transactions/"><span>Svenska</span><span class="lang-code">SV</span></a>
+            <a href="/da/mcp/tools/transactions/"><span>Dansk</span><span class="lang-code">DA</span></a>
+            <a href="/no/mcp/tools/transactions/"><span>Norsk</span><span class="lang-code">NO</span></a>
+            <a href="/fi/mcp/tools/transactions/"><span>Suomi</span><span class="lang-code">FI</span></a>
+            <a href="/ru/mcp/tools/transactions/"><span>Русский</span><span class="lang-code">RU</span></a>
+          </div>
+        </details>
+        <a class="nav-cta" href="https://apps.apple.com/app/id6777620163" rel="noopener">App Store</a>
+      </nav>
+      <details class="mobile-nav">
+        <summary>Menü</summary>
+        <div class="mobile-menu-panel">
+          <a href="/de/">Übersicht</a>
+          <a href="/de/faq/">FAQ &amp; Fakten</a>
+          <a href="/de/vs/">Alternativen im Vergleich</a>
+          <a href="/de/mcp/">Lokaler MCP-Server</a>
+          <a href="/de/support/">Support</a>
+          <a href="/de/privacy/">Datenschutzrichtlinie</a>
+          <details class="mobile-lang">
+            <summary>Sprache · Deutsch</summary>
+            <div class="mobile-lang-grid">
+              <a href="/mcp/tools/transactions/">English</a>
+              <a href="/zh/mcp/tools/transactions/">简体中文</a>
+              <a href="/zh-hant/mcp/tools/transactions/">繁體中文</a>
+              <a href="/de/mcp/tools/transactions/" aria-current="true">Deutsch</a>
+              <a href="/fr/mcp/tools/transactions/">Français</a>
+              <a href="/es/mcp/tools/transactions/">Español</a>
+              <a href="/it/mcp/tools/transactions/">Italiano</a>
+              <a href="/pt-pt/mcp/tools/transactions/">Português</a>
+              <a href="/nl/mcp/tools/transactions/">Nederlands</a>
+              <a href="/sv/mcp/tools/transactions/">Svenska</a>
+              <a href="/da/mcp/tools/transactions/">Dansk</a>
+              <a href="/no/mcp/tools/transactions/">Norsk</a>
+              <a href="/fi/mcp/tools/transactions/">Suomi</a>
+              <a href="/ru/mcp/tools/transactions/">Русский</a>
+            </div>
+          </details>
+          <a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163" rel="noopener">Im App Store laden</a>
+        </div>
+      </details>
+    </div>
+  </header>
+<div class="container-narrow crumbs"><a href="/de/">Übersicht</a> / <a href="/de/mcp/">Lokaler MCP</a> / <a href="/de/mcp/tools/">MCP-Werkzeugreferenz</a> / <span aria-current="page">Wertpapiergeschäfte und Kontobuchungen</span></div>
+<main>
+  <header class="hero"><div class="hero-compact">
+    <h1>Wertpapiergeschäfte und Kontobuchungen</h1>
+    <p class="lead">Wertpapiergeschäfte und Kontobuchungen – Berechtigungen, Parameter, Ergebnisse und Beispielaufrufe. Geprüft für v1.4.69. Beachten Sie die <a href="/de/mcp/tools/#protocol">Regeln zu Berechtigungen, Antworten, Fehlern und erneuten Aufrufen</a>.</p>
+  </div></header>
+  <div class="page-sections container-narrow"><section><h2>Werkzeuge auf dieser Seite</h2><ul class="tool-index"><li><a href="#correct_holding"><code>correct_holding</code></a></li><li><a href="#delete_transaction"><code>delete_transaction</code></a></li><li><a href="#list_history"><code>list_history</code></a></li><li><a href="#list_transactions"><code>list_transactions</code></a></li><li><a href="#record_batch_transactions"><code>record_batch_transactions</code></a></li><li><a href="#record_buy"><code>record_buy</code></a></li><li><a href="#record_cash_change"><code>record_cash_change</code></a></li><li><a href="#record_cash_fee"><code>record_cash_fee</code></a></li><li><a href="#record_cash_interest"><code>record_cash_interest</code></a></li><li><a href="#record_cash_transfer"><code>record_cash_transfer</code></a></li><li><a href="#record_corporate_action"><code>record_corporate_action</code></a></li><li><a href="#record_sell"><code>record_sell</code></a></li><li><a href="#record_unit_yield"><code>record_unit_yield</code></a></li><li><a href="#update_cash_transaction"><code>update_cash_transaction</code></a></li><li><a href="#update_transaction"><code>update_transaction</code></a></li></ul></section><section id="correct_holding" class="tool"><h2><code>correct_holding</code></h2><p>Schreiben · Erfassung erlauben und Vorschau bestätigen</p><p>Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung aufzeichnet: eine datierte Korrektur der tatsächlichen Bestandsmenge oder der vom Makler gemeldeten Kosten.</p><p>Ergebnisfelder (sofern zutreffend) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parameter</th><th scope="col">Typ und Pflichtangabe</th><th scope="col">Bedeutung, Vorgaben und Einschränkungen</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>Erforderlich</td><td>Ein Bestand, ab list_positions.</td></tr><tr><th scope="row"><code>average_cost</code></th><td>number<br>Optional</td><td>Durchschnittliche Kosten pro Einheit in der Währung des Vermögenswerts.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>date</code></th><td>string<br>Optional</td><td>Als es passierte: ISO 8601 (Ortszeit, wenn kein Versatz) oder YYYY-MM-DD für Mittag an diesem Tag. Der Standardwert ist „jetzt“. Kann nicht in der Zukunft liegen.</td></tr><tr><th scope="row"><code>diluted_cost</code></th><td>number<br>Optional</td><td>Verwässerte Kosten pro Einheit in der Währung des Vermögenswerts statt average_cost.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>note</code></th><td>string<br>Optional</td><td>Optionaler Hinweis in WorthTrail.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>quantity</code></th><td>number<br>Optional</td><td>Gesamtzahl der Einheiten, die zum angegebenen Datum tatsächlich gehalten wurden. Wenn es weggelassen wird, bleibt die Menge unverändert und nur die Kosten werden korrigiert.</td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Optional</td><td>Der Code aus der Vorschau dieses Tools. Lassen Sie es weg, um die Vorschau zu erhalten.</td></tr></tbody></table></div><h3>Beispielaufruf · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;correct_holding&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;,
+    &quot;quantity&quot;: 20,
+    &quot;average_cost&quot;: 125
+  }
+}</code></pre></section>
+<section id="delete_transaction" class="tool"><h2><code>delete_transaction</code></h2><p>Schreiben · Erfassung erlauben und Vorschau bestätigen</p><p>Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung aufzeichnet: Entfernung eines berechtigten Bestands-, Bargeld- oder Verbindlichkeitsdatensatzes und Neuberechnung seines Saldos. Dieser Löschvorgang kann nicht rückgängig gemacht werden.</p><p>Ergebnisfelder (sofern zutreffend) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parameter</th><th scope="col">Typ und Pflichtangabe</th><th scope="col">Bedeutung, Vorgaben und Einschränkungen</th></tr></thead><tbody><tr><th scope="row"><code>transaction_id</code></th><td>string<br>Erforderlich</td><td>Ab list_transactions oder list_liability_transactions.</td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Optional</td><td>Der Code aus der Vorschau dieses Tools. Lassen Sie es weg, um die Vorschau zu erhalten.</td></tr></tbody></table></div><h3>Beispielaufruf · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;delete_transaction&quot;,
+  &quot;arguments&quot;: {
+    &quot;transaction_id&quot;: &quot;00000000-0000-4000-8000-000000000004&quot;
+  }
+}</code></pre></section>
+<section id="list_history" class="tool"><h2><code>list_history</code></h2><p>Lesen · Agent-Zugriff aktivieren und App entsperren</p><p>Die Antwort enthält eine seitenweise Portfolio-weite Zeitleiste, gefiltert nach Datum, Bestand, Verbindlichkeit, Kategorie oder Art.</p><p>Ergebnisfelder (sofern zutreffend) · <code>records</code> · <code>next_offset</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parameter</th><th scope="col">Typ und Pflichtangabe</th><th scope="col">Bedeutung, Vorgaben und Einschränkungen</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>Optional</td><td>Nur Datensätze, die diesen Vermögenswert betreffen, offen oder geschlossen.</td></tr><tr><th scope="row"><code>category</code></th><td>string<br>Optional</td><td><div class="parameter-rule">trades · corporateActions · cash · income · liabilities · termDeposits</div></td></tr><tr><th scope="row"><code>end_date</code></th><td>string<br>Optional</td><td>An oder vor diesem Tag.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>kind</code></th><td>string<br>Optional</td><td><div class="parameter-rule">buy · sell · closePosition · setQuantity · cashIn · cashOut · transfer · openingBalance · dividend · interest · unitYield · liabilityRepayment · liabilityIncrease · liabilityAdjustment · liabilityOpening · depositOpening · depositTopUp · depositInterest · depositWithdrawal · depositMaturity · depositSale · depositRenewal · split · reverseSplit · bonusIssue</div></td></tr><tr><th scope="row"><code>liability_id</code></th><td>string<br>Optional</td><td>Nur Aufzeichnungen, die diese Haftung betreffen.</td></tr><tr><th scope="row"><code>limit</code></th><td>integer<br>Optional</td><td>Standardmäßig ist 200.<div class="parameter-rule">maximum = 5000 / minimum = 1</div></td></tr><tr><th scope="row"><code>offset</code></th><td>integer<br>Optional</td><td>Zu überspringende Zeilen für die nächste Seite. Standardmäßig ist 0.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>start_date</code></th><td>string<br>Optional</td><td>An oder nach diesem Tag.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr></tbody></table></div><h3>Beispielaufruf · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;list_history&quot;,
+  &quot;arguments&quot;: {
+    &quot;start_date&quot;: &quot;2026-06-01&quot;,
+    &quot;end_date&quot;: &quot;2026-06-30&quot;
+  }
+}</code></pre></section>
+<section id="list_transactions" class="tool"><h2><code>list_transactions</code></h2><p>Lesen · Agent-Zugriff aktivieren und App entsperren</p><p>Die Antwort enthält Transaktionen und Korrekturen für einen Bestand oder Einträge für ein Geldkonto, einschließlich Datensatz-IDs.</p><p>Ergebnisfelder (sofern zutreffend) · <code>asset</code> · <code>cash_account</code> · <code>currency</code> · <code>trades</code> · <code>entries</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parameter</th><th scope="col">Typ und Pflichtangabe</th><th scope="col">Bedeutung, Vorgaben und Einschränkungen</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>Erforderlich</td><td>Ein offenes oder geschlossenes Bestands- oder Geldkonto, ab list_positions oder list_closed_positions.</td></tr><tr><th scope="row"><code>limit</code></th><td>integer<br>Optional</td><td>Standardmäßig ist 50.<div class="parameter-rule">maximum = 500 / minimum = 1</div></td></tr></tbody></table></div><h3>Beispielaufruf · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;list_transactions&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;
+  }
+}</code></pre></section>
+<section id="record_batch_transactions" class="tool"><h2><code>record_batch_transactions</code></h2><p>Schreiben · Erfassung erlauben und Vorschau bestätigen</p><p>Überprüft 1–100 Transaktionen in der angegebenen Reihenfolge. Das Ergebnis enthält eine Vorschau für jede Zeile, oder validation_failed. Der gesamte Stapel verwendet eine Bestätigung und erzeugt einen Eintrag im Agentenänderungsprotokoll.</p><p>Ergebnisfelder (sofern zutreffend) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parameter</th><th scope="col">Typ und Pflichtangabe</th><th scope="col">Bedeutung, Vorgaben und Einschränkungen</th></tr></thead><tbody><tr><th scope="row"><code>items</code></th><td>array[object]<br>Erforderlich</td><td>Liste der Transaktionen in Ausführungsreihenfolge. Jede Zeile erfordert type (cash_change, cash_interest, cash_fee, cash_transfer, buy oder sell) und die Parameter des entsprechenden Einzelwerkzeugs. Lassen Sie confirmation in jeder Zeile weg.<div class="parameter-rule">maxItems = 100 / minItems = 1</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Optional</td><td>Der Code aus der Vorschau dieses Tools. Lassen Sie es weg, um die Vorschau zu erhalten.</td></tr></tbody></table></div><h3>Beispielaufruf · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_batch_transactions&quot;,
+  &quot;arguments&quot;: {
+    &quot;items&quot;: [
+      {
+        &quot;type&quot;: &quot;buy&quot;,
+        &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;,
+        &quot;quantity&quot;: 5,
+        &quot;price&quot;: 80,
+        &quot;cash_account_id&quot;: &quot;00000000-0000-4000-8000-000000000002&quot;,
+        &quot;date&quot;: &quot;2026-06-02&quot;
+      },
+      {
+        &quot;type&quot;: &quot;cash_fee&quot;,
+        &quot;cash_account_id&quot;: &quot;00000000-0000-4000-8000-000000000002&quot;,
+        &quot;amount&quot;: 2,
+        &quot;date&quot;: &quot;2026-06-03&quot;
+      },
+      {
+        &quot;type&quot;: &quot;cash_interest&quot;,
+        &quot;cash_account_id&quot;: &quot;00000000-0000-4000-8000-000000000002&quot;,
+        &quot;amount&quot;: 4,
+        &quot;date&quot;: &quot;2026-06-04&quot;
+      }
+    ]
+  }
+}</code></pre></section>
+<section id="record_buy" class="tool"><h2><code>record_buy</code></h2><p>Schreiben · Erfassung erlauben und Vorschau bestätigen</p><p>Zeigt eine Vorschau eines Aktienkaufs oder einer bestätigten Zeichnung von Fondsanteilen in einem bestehenden Bestand. Geben Sie den Ausführungspreis an, wenn Sie Gebühren erfassen oder über ein Geldkonto in derselben Währung abrechnen.</p><p>Ergebnisfelder (sofern zutreffend) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parameter</th><th scope="col">Typ und Pflichtangabe</th><th scope="col">Bedeutung, Vorgaben und Einschränkungen</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>Erforderlich</td><td>Der Bestand, ab list_positions.</td></tr><tr><th scope="row"><code>quantity</code></th><td>number<br>Erforderlich</td><td>Gehandelte Einheiten.<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>cash_account_id</code></th><td>string<br>Optional</td><td>Optionales Geldkonto in derselben Währung, mit der ein Kauf bezahlt oder ein Verkauf entgegengenommen wird.</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>Optional</td><td>Als es passierte: ISO 8601 (Ortszeit, wenn kein Versatz) oder YYYY-MM-DD für Mittag an diesem Tag. Der Standardwert ist „jetzt“. Kann nicht in der Zukunft liegen.</td></tr><tr><th scope="row"><code>fee</code></th><td>number<br>Optional</td><td>Optionale Transaktionsgebühr (Provision/Steuer) in der Währung der Anlageposition. Addiert die Kaufkostenbasis und den Mittelabfluss; subtrahiert vom Verkaufserlös den realisierten Gewinn und den Barerlös. Preis erforderlich.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>note</code></th><td>string<br>Optional</td><td>Optionaler Hinweis in WorthTrail.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>price</code></th><td>number<br>Optional</td><td>Optionaler Preis pro Anteil in der Währung der Anlageposition. Ohne sie ändert sich die Investitionsposition, nicht aber die durchschnittlichen Kosten, und bei einem Verkauf wird kein realisierter Gewinn erzielt. Erforderlich mit cash_account_id.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Optional</td><td>Der Code aus der Vorschau dieses Tools. Lassen Sie es weg, um die Vorschau zu erhalten.</td></tr></tbody></table></div><h3>Beispielaufruf · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_buy&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;,
+    &quot;quantity&quot;: 10,
+    &quot;price&quot;: 125,
+    &quot;fee&quot;: 1,
+    &quot;cash_account_id&quot;: &quot;00000000-0000-4000-8000-000000000002&quot;,
+    &quot;date&quot;: &quot;2026-06-02T10:30:00-04:00&quot;
+  }
+}</code></pre></section>
+<section id="record_cash_change" class="tool"><h2><code>record_cash_change</code></h2><p>Schreiben · Erfassung erlauben und Vorschau bestätigen</p><p>Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung erfasst: eine Bareinzahlung oder -abhebung in der Kontowährung. Verwenden Sie einen unterschriebenen Betrag.</p><p>Ergebnisfelder (sofern zutreffend) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parameter</th><th scope="col">Typ und Pflichtangabe</th><th scope="col">Bedeutung, Vorgaben und Einschränkungen</th></tr></thead><tbody><tr><th scope="row"><code>amount</code></th><td>number<br>Erforderlich</td><td>Unterzeichneter Betrag in der Währung des Kontos.</td></tr><tr><th scope="row"><code>cash_account_id</code></th><td>string<br>Erforderlich</td><td>ID des Geldkontos. Benutzen Sie list_positions und wählen Sie mit kind = cash einen Datensatz aus.</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>Optional</td><td>Als es passierte: ISO 8601 (Ortszeit, wenn kein Versatz) oder YYYY-MM-DD für Mittag an diesem Tag. Der Standardwert ist „jetzt“. Kann nicht in der Zukunft liegen.</td></tr><tr><th scope="row"><code>note</code></th><td>string<br>Optional</td><td>Optionaler Hinweis in WorthTrail.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Optional</td><td>Der Code aus der Vorschau dieses Tools. Lassen Sie es weg, um die Vorschau zu erhalten.</td></tr></tbody></table></div><h3>Beispielaufruf · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_cash_change&quot;,
+  &quot;arguments&quot;: {
+    &quot;cash_account_id&quot;: &quot;00000000-0000-4000-8000-000000000002&quot;,
+    &quot;amount&quot;: 500
+  }
+}</code></pre></section>
+<section id="record_cash_fee" class="tool"><h2><code>record_cash_fee</code></h2><p>Schreiben · Erfassung erlauben und Vorschau bestätigen</p><p>Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung aufzeichnet: einen eigenständigen Investitionsaufwand, der vom Bargeld abgezogen wird. Geben Sie einen positiven Gebührenbetrag an.</p><p>Ergebnisfelder (sofern zutreffend) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parameter</th><th scope="col">Typ und Pflichtangabe</th><th scope="col">Bedeutung, Vorgaben und Einschränkungen</th></tr></thead><tbody><tr><th scope="row"><code>amount</code></th><td>number<br>Erforderlich</td><td>Positiver Gebührenbetrag in der Währung des Kontos.<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>cash_account_id</code></th><td>string<br>Erforderlich</td><td>ID des Kontos, von dem die Gebühr abgebucht wird. Benutzen Sie list_positions und wählen Sie mit kind = cash einen Datensatz aus.</td></tr><tr><th scope="row"><code>asset_id</code></th><td>string<br>Optional</td><td>Auf das optionale Halten bezieht sich diese Gebühr (z. B. eine ADR-Verwahrungsgebühr).</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>Optional</td><td>Als es passierte: ISO 8601 (Ortszeit, wenn kein Versatz) oder YYYY-MM-DD für Mittag an diesem Tag. Der Standardwert ist „jetzt“. Kann nicht in der Zukunft liegen.</td></tr><tr><th scope="row"><code>note</code></th><td>string<br>Optional</td><td>Optionaler Hinweis in WorthTrail.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Optional</td><td>Der Code aus der Vorschau dieses Tools. Lassen Sie es weg, um die Vorschau zu erhalten.</td></tr></tbody></table></div><h3>Beispielaufruf · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_cash_fee&quot;,
+  &quot;arguments&quot;: {
+    &quot;cash_account_id&quot;: &quot;00000000-0000-4000-8000-000000000002&quot;,
+    &quot;amount&quot;: 2
+  }
+}</code></pre></section>
+<section id="record_cash_interest" class="tool"><h2><code>record_cash_interest</code></h2><p>Schreiben · Erfassung erlauben und Vorschau bestätigen</p><p>Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung erfasst: positive Zinsen, die dem Bargeld gutgeschrieben und in den Kapitalerträgen enthalten sind.</p><p>Ergebnisfelder (sofern zutreffend) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parameter</th><th scope="col">Typ und Pflichtangabe</th><th scope="col">Bedeutung, Vorgaben und Einschränkungen</th></tr></thead><tbody><tr><th scope="row"><code>amount</code></th><td>number<br>Erforderlich</td><td>Positiver Zinsbetrag in der Währung des Kontos.<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>cash_account_id</code></th><td>string<br>Erforderlich</td><td>ID des Kontos, auf dem Zinsen gutgeschrieben werden. Benutzen Sie list_positions und wählen Sie mit kind = cash einen Datensatz aus.</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>Optional</td><td>Als es passierte: ISO 8601 (Ortszeit, wenn kein Versatz) oder YYYY-MM-DD für Mittag an diesem Tag. Der Standardwert ist „jetzt“. Kann nicht in der Zukunft liegen.</td></tr><tr><th scope="row"><code>note</code></th><td>string<br>Optional</td><td>Optionaler Hinweis in WorthTrail.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Optional</td><td>Der Code aus der Vorschau dieses Tools. Lassen Sie es weg, um die Vorschau zu erhalten.</td></tr></tbody></table></div><h3>Beispielaufruf · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_cash_interest&quot;,
+  &quot;arguments&quot;: {
+    &quot;cash_account_id&quot;: &quot;00000000-0000-4000-8000-000000000002&quot;,
+    &quot;amount&quot;: 4
+  }
+}</code></pre></section>
+<section id="record_cash_transfer" class="tool"><h2><code>record_cash_transfer</code></h2><p>Schreiben · Erfassung erlauben und Vorschau bestätigen</p><p>Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung aufzeichnet: verknüpfter Geldtransfer oder FX Beine und Provision. Lieferziel läuft für FX.</p><p>Ergebnisfelder (sofern zutreffend) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parameter</th><th scope="col">Typ und Pflichtangabe</th><th scope="col">Bedeutung, Vorgaben und Einschränkungen</th></tr></thead><tbody><tr><th scope="row"><code>amount</code></th><td>number<br>Erforderlich</td><td>Betrag, der das Quellkonto verlässt, in der Quellwährung.<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>from_cash_account_id</code></th><td>string<br>Erforderlich</td><td>Das Konto, das das Geld hinterlässt.</td></tr><tr><th scope="row"><code>to_cash_account_id</code></th><td>string<br>Erforderlich</td><td>Das Konto, auf dem das Geld eingeht.</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>Optional</td><td>Als es passierte: ISO 8601 (Ortszeit, wenn kein Versatz) oder YYYY-MM-DD für Mittag an diesem Tag. Der Standardwert ist „jetzt“. Kann nicht in der Zukunft liegen.</td></tr><tr><th scope="row"><code>fee</code></th><td>number<br>Optional</td><td>Optionale Überweisung oder FX Provision in der Währung des Gebührenkontos. Zählt als Investitionsaufwand und wird mit der Übertragung automatisch rückgängig gemacht.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>fee_account</code></th><td>string<br>Optional</td><td>Das Konto hat die Gebühr erhoben. Für die Währungsumrechnung ist der Standardwert destination. Für Überweisungen in derselben Währung ist der Standardwert source.<div class="parameter-rule">source · destination</div></td></tr><tr><th scope="row"><code>fee_cash_account_id</code></th><td>string<br>Optional</td><td>Optionales Bargeldkonto eines Drittanbieters, auf dem die Gebühr gezahlt wird (z. B. USD Provision bei einer HKD→CNY-Börse). Überschreibt fee_account.</td></tr><tr><th scope="row"><code>note</code></th><td>string<br>Optional</td><td>Optionaler Hinweis in WorthTrail.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>received_amount</code></th><td>number<br>Optional</td><td>Auf dem Zielkonto eingegangener Betrag in seiner Währung. Erforderlich für den währungsübergreifenden Austausch; Lassen Sie den Betrag bei Überweisungen in derselben Währung weg (oder passen Sie den Betrag an).<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Optional</td><td>Der Code aus der Vorschau dieses Tools. Lassen Sie es weg, um die Vorschau zu erhalten.</td></tr></tbody></table></div><h3>Beispielaufruf · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_cash_transfer&quot;,
+  &quot;arguments&quot;: {
+    &quot;from_cash_account_id&quot;: &quot;00000000-0000-4000-8000-000000000002&quot;,
+    &quot;to_cash_account_id&quot;: &quot;00000000-0000-4000-8000-000000000003&quot;,
+    &quot;amount&quot;: 100,
+    &quot;received_amount&quot;: 720
+  }
+}</code></pre></section>
+<section id="record_corporate_action" class="tool"><h2><code>record_corporate_action</code></h2><p>Schreiben · Erfassung erlauben und Vorschau bestätigen</p><p>Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung aufzeichnet: einen Split, einen umgekehrten Split oder eine Bonusemission für einen berechtigten Bestand unter Verwendung des Ex-Datums und des Verhältnisses.</p><p>Ergebnisfelder (sofern zutreffend) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parameter</th><th scope="col">Typ und Pflichtangabe</th><th scope="col">Bedeutung, Vorgaben und Einschränkungen</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>Erforderlich</td><td>Ein börsennotierter Betrieb, ab list_positions.</td></tr><tr><th scope="row"><code>denominator</code></th><td>integer<br>Erforderlich</td><td>Anzahl der Aktien vor der Kapitalmaßnahme: 1 für einen 3-für-1-Split, 5 für einen 1-für-5-Reverse-Split oder 10 für 2 Bonusaktien pro gehaltenen 10. Muss sich von numerator unterscheiden.<div class="parameter-rule">minimum = 1</div></td></tr><tr><th scope="row"><code>ex_date</code></th><td>string<br>Erforderlich</td><td>Das Ex-Datum (YYYY-MM-DD), an dem die Split- oder Bonusausgabe wirksam wird.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>numerator</code></th><td>integer<br>Erforderlich</td><td>Post-Action-Aktien (z. B. 3 für einen 3-für-1-Split, 1 für einen 1-für-5-Reverse-Split, 12 für einen 10-für-2-Bonus).<div class="parameter-rule">minimum = 1</div></td></tr><tr><th scope="row"><code>kind</code></th><td>string<br>Optional</td><td>Optionaler Kapitalmaßnahmentyp. Der Standardwert ist split, wenn numerator &gt; denominator, andernfalls reverse_split.<div class="parameter-rule">split · reverse_split · bonus_issue</div></td></tr><tr><th scope="row"><code>note</code></th><td>string<br>Optional</td><td>Optionaler Hinweis in WorthTrail.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Optional</td><td>Der Code aus der Vorschau dieses Tools. Lassen Sie es weg, um die Vorschau zu erhalten.</td></tr></tbody></table></div><h3>Beispielaufruf · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_corporate_action&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;,
+    &quot;ex_date&quot;: &quot;2026-06-02&quot;,
+    &quot;numerator&quot;: 3,
+    &quot;denominator&quot;: 1
+  }
+}</code></pre></section>
+<section id="record_sell" class="tool"><h2><code>record_sell</code></h2><p>Schreiben · Erfassung erlauben und Vorschau bestätigen</p><p>Zeigt eine Vorschau eines Verkaufs von Anteilen oder einer Rücknahme von Fondsanteilen. Die Menge darf die Anzahl der gehaltenen Einheiten nicht überschreiten. Wenn Sie den Ausführungspreis angeben und die Kosten bekannt sind, berechnet das Tool den realisierten Gewinn oder Verlust.</p><p>Ergebnisfelder (sofern zutreffend) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parameter</th><th scope="col">Typ und Pflichtangabe</th><th scope="col">Bedeutung, Vorgaben und Einschränkungen</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>Erforderlich</td><td>Der Bestand, ab list_positions.</td></tr><tr><th scope="row"><code>quantity</code></th><td>number<br>Erforderlich</td><td>Gehandelte Einheiten.<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>cash_account_id</code></th><td>string<br>Optional</td><td>Optionales Geldkonto in derselben Währung, mit der ein Kauf bezahlt oder ein Verkauf entgegengenommen wird.</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>Optional</td><td>Als es passierte: ISO 8601 (Ortszeit, wenn kein Versatz) oder YYYY-MM-DD für Mittag an diesem Tag. Der Standardwert ist „jetzt“. Kann nicht in der Zukunft liegen.</td></tr><tr><th scope="row"><code>fee</code></th><td>number<br>Optional</td><td>Optionale Transaktionsgebühr (Provision/Steuer) in der Währung der Anlageposition. Addiert die Kaufkostenbasis und den Mittelabfluss; subtrahiert vom Verkaufserlös den realisierten Gewinn und den Barerlös. Preis erforderlich.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>note</code></th><td>string<br>Optional</td><td>Optionaler Hinweis in WorthTrail.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>price</code></th><td>number<br>Optional</td><td>Optionaler Preis pro Anteil in der Währung der Anlageposition. Ohne sie ändert sich die Investitionsposition, nicht aber die durchschnittlichen Kosten, und bei einem Verkauf wird kein realisierter Gewinn erzielt. Erforderlich mit cash_account_id.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Optional</td><td>Der Code aus der Vorschau dieses Tools. Lassen Sie es weg, um die Vorschau zu erhalten.</td></tr></tbody></table></div><h3>Beispielaufruf · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_sell&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;,
+    &quot;quantity&quot;: 3,
+    &quot;price&quot;: 130,
+    &quot;fee&quot;: 1
+  }
+}</code></pre></section>
+<section id="record_unit_yield" class="tool"><h2><code>record_unit_yield</code></h2><p>Schreiben · Erfassung erlauben und Vorschau bestätigen</p><p>Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung aufzeichnet: Einnahmen, die als zusätzliche Holdingeinheiten erhalten wurden.</p><p>Ergebnisfelder (sofern zutreffend) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parameter</th><th scope="col">Typ und Pflichtangabe</th><th scope="col">Bedeutung, Vorgaben und Einschränkungen</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>Erforderlich</td><td>Ein Bestand, ab list_positions.</td></tr><tr><th scope="row"><code>quantity</code></th><td>number<br>Erforderlich</td><td>Erhaltene Einheiten.<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>date</code></th><td>string<br>Optional</td><td>Als es passierte: ISO 8601 (Ortszeit, wenn kein Versatz) oder YYYY-MM-DD für Mittag an diesem Tag. Der Standardwert ist „jetzt“. Kann nicht in der Zukunft liegen.</td></tr><tr><th scope="row"><code>note</code></th><td>string<br>Optional</td><td>Optionaler Hinweis in WorthTrail.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Optional</td><td>Der Code aus der Vorschau dieses Tools. Lassen Sie es weg, um die Vorschau zu erhalten.</td></tr></tbody></table></div><h3>Beispielaufruf · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_unit_yield&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;,
+    &quot;quantity&quot;: 0.5
+  }
+}</code></pre></section>
+<section id="update_cash_transaction" class="tool"><h2><code>update_cash_transaction</code></h2><p>Schreiben · Erfassung erlauben und Vorschau bestätigen</p><p>Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung aufzeichnet: Bearbeiten eines unterstützten Bargeldeintrags oder einer verknüpften FX-Überweisung. Gültige Felder hängen von ihrer Art ab.</p><p>Ergebnisfelder (sofern zutreffend) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parameter</th><th scope="col">Typ und Pflichtangabe</th><th scope="col">Bedeutung, Vorgaben und Einschränkungen</th></tr></thead><tbody><tr><th scope="row"><code>transaction_id</code></th><td>string<br>Erforderlich</td><td>Eine Bargeldeintrags-ID von list_transactions.</td></tr><tr><th scope="row"><code>amount</code></th><td>number<br>Optional</td><td>Neuer Betrag in der Währung des Eintrags. Verwenden Sie für manualAdjustment einen vorzeichenbehafteten Betrag. Verwenden Sie für openingBalance Null oder einen positiven Betrag. Für Überweisungen und Währungsumtausch ist ein positiver Betrag erforderlich.</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>Optional</td><td>Als es passierte: ISO 8601 (Ortszeit, wenn kein Versatz) oder YYYY-MM-DD für Mittag an diesem Tag. Der Standardwert ist „jetzt“. Kann nicht in der Zukunft liegen.</td></tr><tr><th scope="row"><code>fee</code></th><td>number | null<br>Optional</td><td>Nur für Überweisungen oder FX Umtausch: neuer Gebührenbetrag in der Währung des Gebührenkontos; null oder 0 entfernt die angehängte Gebühr.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>note</code></th><td>string<br>Optional</td><td>Optionaler Hinweis in WorthTrail.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>received_amount</code></th><td>number<br>Optional</td><td>Nur für währungsübergreifende FX-Umtausche: Neuer Betrag in der Zielwährung erhalten.<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>sent_amount</code></th><td>number<br>Optional</td><td>Nur für währungsübergreifende FX-Umtausche: Neuer Betrag wird in der Quellwährung gesendet.<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Optional</td><td>Der Code aus der Vorschau dieses Tools. Lassen Sie es weg, um die Vorschau zu erhalten.</td></tr></tbody></table></div><h3>Beispielaufruf · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;update_cash_transaction&quot;,
+  &quot;arguments&quot;: {
+    &quot;transaction_id&quot;: &quot;00000000-0000-4000-8000-000000000004&quot;,
+    &quot;amount&quot;: 480
+  }
+}</code></pre></section>
+<section id="update_transaction" class="tool"><h2><code>update_transaction</code></h2><p>Schreiben · Erfassung erlauben und Vorschau bestätigen</p><p>Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung aufzeichnet: Bearbeiten eines Handels, Haltekorrektur oder Einheitsrendite. Bearbeitbare Felder hängen von der Datensatzart ab.</p><p>Ergebnisfelder (sofern zutreffend) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parameter</th><th scope="col">Typ und Pflichtangabe</th><th scope="col">Bedeutung, Vorgaben und Einschränkungen</th></tr></thead><tbody><tr><th scope="row"><code>transaction_id</code></th><td>string<br>Erforderlich</td><td>Eine Kauf-, Verkaufs- oder Haltekorrektur ab list_transactions.</td></tr><tr><th scope="row"><code>action</code></th><td>string<br>Optional</td><td>Wenn es weggelassen wird, bleibt die bestehende Handelsrichtung erhalten. Lassen Sie dieses Feld für eine Positionskorrektur weg.<div class="parameter-rule">buy · sell</div></td></tr><tr><th scope="row"><code>average_cost</code></th><td>number | null<br>Optional</td><td>Die durchschnittlichen Kosten pro Einheit einer Bestandskorrektur; null lässt die Berechnung zum Marktpreis zu. Nur für eine Korrektur der Anlageposition.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>date</code></th><td>string<br>Optional</td><td>Als es passierte: ISO 8601 (Ortszeit, wenn kein Versatz) oder YYYY-MM-DD für Mittag an diesem Tag. Der Standardwert ist „jetzt“. Kann nicht in der Zukunft liegen.</td></tr><tr><th scope="row"><code>fee</code></th><td>number | null<br>Optional</td><td>Transaktionsgebühr in der Währung des Vermögenswerts; null oder 0 löscht es. Standardmäßig wird die aktuelle Gebühr verwendet. Nicht für eine Korrektur der Anlageposition.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>note</code></th><td>string<br>Optional</td><td>Optionaler Hinweis in WorthTrail.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>price</code></th><td>number | null<br>Optional</td><td>Preis pro Einheit in der Währung des Vermögenswerts; null löscht es. Standardmäßig wird der aktuelle Preis verwendet. Nicht für eine Korrektur der Anlageposition.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>quantity</code></th><td>number<br>Optional</td><td>Die Einheiten eines Handels (über Null) oder die Investitionsposition, die durch eine Korrektur festgelegt wird. Standardmäßig wird die aktuelle verwendet.</td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Optional</td><td>Der Code aus der Vorschau dieses Tools. Lassen Sie es weg, um die Vorschau zu erhalten.</td></tr></tbody></table></div><h3>Beispielaufruf · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;update_transaction&quot;,
+  &quot;arguments&quot;: {
+    &quot;transaction_id&quot;: &quot;00000000-0000-4000-8000-000000000004&quot;,
+    &quot;quantity&quot;: 4,
+    &quot;price&quot;: 120
+  }
+}</code></pre></section><section><h2>Weiterführende Anleitungen</h2><ul><li><a href="/de/mcp/tools/">MCP-Werkzeugreferenz</a></li><li><a href="/de/mcp/">Bestände abfragen und Wertpapiergeschäfte erfassen</a></li><li><a href="/de/changelog/">Versionsverlauf für Portfolio und MCP</a></li></ul></section>
+    <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163">Im App Store laden</a></p>
+  </div>
+</main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://apps.apple.com/app/id6777620163" rel="noopener">App Store</a>
+        <a href="/de/">Übersicht</a>
+        <a href="/de/faq/">FAQ</a>
+        <a href="/de/vs/">Vergleich</a>
+        <a href="/de/mcp/">Lokaler MCP</a>
+        <a href="/de/privacy/">Datenschutzrichtlinie</a>
+        <a href="/de/support/">Support</a>
+        <a href="/de/mcp/tools/">MCP-Werkzeugreferenz</a>
+        <a href="/de/changelog/">Versionsverlauf</a>
+        <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
+      </div>
+      <p class="disclaimer">WorthTrail dient ausschließlich der persönlichen Vermögensaufzeichnung und -analyse und stellt keine Anlageberatung dar. Marktdaten können verzögert, unvollständig oder ungenau sein. Maßgeblich sind stets Ihre tatsächlichen Konten und offiziellen Abrechnungen.</p>
+    </div>
+  </footer>
+</body></html>

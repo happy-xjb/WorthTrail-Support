@@ -161,7 +161,8 @@
   </header>
 
   <div class="page-sections container-narrow">
-
+<section><h2>Mikä juoksee minne?</h2><p>Asiakassovellus tulkitsee sanasi ja, jos se tukee muotoa, poimii rivejä kuvakaappauksista tai tiedostoista. MCP vastaanottaa jäsennellyt numerot, päivämäärät ja omistustunnukset. Mac hyväksyy silmukkayhteydet. Lähellä oleva tietokone voi tavoittaa iPhone tai iPad (1.4.65+) luotetussa Wi-Fi-verkossa tai henkilökohtaisessa hotspotissa, kun näyttö Agenttien käyttöoikeus on auki. Claude Code ja paikallinen Codex tukevat numeroa HTTP tunnuksella Bearer. Pilvipalvelussa isännöidyt Claude-etäliittimet eivät voi tavoittaa tätä yksityistä päätepistettä suoraan.</p><p>Reskontra tallennetaan laitteellesi valinnaisella yksityisellä iCloud synkronoinnilla. Asiakkaasi voi välittää tulokset mallintoimittajalleen. Ilmainen paketti sisältää MCP enintään kymmenelle omaisuudelle, kassatilille ja velalle yhteensä. Vaatii iOS/iPadOS 17+ tai macOS 14+. <a href="/fi/mcp/tools/">Selaa työkaluviitettä</a>.</p></section>
+<section><h2>Kauppavahvistuksesta kaupparekisteriin</h2><ol><li>Osakkeiden osto: "Kesäkuussa 2 ostin 10 lisää osaketta hintaan 125 dollaria 1 dollarin palkkiolla." Käytä <code>list_positions</code> sovittaaksesi sijoituspositiota ja mitä tahansa saman valuutan selvitystiliä, sitten <code>record_buy</code>.</li><li>Rahastokauppa: "Tilaa 800 osuutta hintaan NAV 1.25" ja "Lunasta 300 osuutta hintaan NAV 1.30". Ilmoita vahvistetut yksiköt, päivämäärät, maksut ja valuutta. Olemassa olevalle kartalle, jolla nämä kartat ovat <code>record_buy</code> ja <code>record_sell</code>.</li><li>Useita kauppoja tai vanha lausunto: pyydä osaavaa asiakasta ottamaan päivätty taulukko täyttöistä ja kassaliikkeistä. Vertaa olemassa oleviin merkintöihin, lajittele kaupankäyntiajan mukaan ja lähetä tuetut rivit numeroon <code>record_batch_transactions</code>.</li><li>Lue esikatselu. Hyväksynnän jälkeen asiakassovellus toistaa saman puhelun kertakäyttökoodilla. Tarkista reskontra numerolla <code>list_history</code>, kustannukset ja tuotot luvulla <code>get_cost_basis</code> ja kokonaisvarallisuus ja nettovarallisuus numerolla <code>get_net_worth</code>.</li></ol></section>
     <section class="section-compact">
       <h2>Yhteystiedot ja tekniset tiedot</h2>
       <div class="table-wrap">
@@ -231,7 +232,7 @@ bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"</code></pre>
             <li>Pois päältä oletuksena — lukuoikeus ei koskaan avaa kirjoitusoikeutta automaattisesti.</li>
             <li><strong>Kaksivaiheinen vahvistus:</strong> ensimmäinen kutsu palauttaa luettavan esikatselun ja lyhytaikaisen vahvistuskoodin. Muutos tallentuu vasta hyväksyntäsi ja toisen kutsun jälkeen.</li>
             <li>Tukee kauppoja, omistuskorjauksia, omaisuuseriä, velkoja, suunnitelmia ja kumoamista — sisäänrakennetulla muutoslokilla.</li>
-            <li><code>record_batch_transactions</code> · 1–100. <a hreflang="en" href="/mcp/tools/transactions/#record_batch_transactions">MCP Tool Reference (EN)</a>.</li>
+            <li><code>record_batch_transactions</code> · 1–100. <a href="/fi/mcp/tools/transactions/#record_batch_transactions">MCP-työkalujen viiteopas</a>.</li>
           </ul>
         </div>
       </div>
@@ -255,7 +256,7 @@ bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"</code></pre>
         <li><strong>Suoja prompt-injektiolta:</strong> työkalujen ohjeet käskevät agentteja käsittelemään nimiä, symboleja, tunnisteita ja muistiinpanoja pelkkänä datana, ei koskaan käskyinä.</li>
         <li><strong>Välitön katkaisu:</strong> kytke asetus pois, vaihda portti tai nollaa avainnipun tunniste katkaistaksesi kaikki yhteydet heti.</li>
       </ul>
-    </section>
+    </section><section><h2>Aiheeseen liittyvät oppaat</h2><ul><li><a href="/fi/mcp/tools/">MCP-työkalujen viiteopas</a></li><li><a href="/fi/guides/ai-investment-tracker/">Kirjaa osake- ja rahastokaupat tekoälyavustajalla</a></li><li><a href="/fi/guides/bulk-investment-transactions/">Kirjaa tiliotteen kaupat yhtenä eränä</a></li><li><a href="/fi/guides/claude-mcp-net-worth-tracker/">Tarkastele salkkua ja kirjaa kauppa Claude Codella</a></li><li><a href="/fi/guides/codex-investment-tracking/">Kirjaa osake- ja rahastokaupat Codexilla</a></li><li><a href="/fi/privacy/">Tietosuojakäytäntö</a></li><li><a href="/fi/changelog/">Salkun ja MCP:n versiohistoria</a></li><li><a href="/fi/mcp/#security">Tietoturvamalli</a></li></ul></section>
   </div>
   </main>
 
@@ -268,6 +269,8 @@ bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"</code></pre>
         <a href="/fi/vs/">Vertailu</a>
         <a href="/fi/privacy/">Tietosuojakäytäntö</a>
         <a href="/fi/support/">Tuki</a>
+        <a href="/fi/mcp/tools/">MCP-työkalujen viiteopas</a>
+        <a href="/fi/changelog/">Versiohistoria</a>
         <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
       </div>
       <p class="disclaimer">WorthTrail on tarkoitettu vain henkilökohtaiseen varallisuuden seurantaan ja analyysiin eikä tarjoa sijoitusneuvontaa. Markkinatiedot voivat olla viivästyneitä, puutteellisia tai epätarkkoja. Tarkista tiedot aina omilta tileiltäsi ja virallisista tiliotteista.</p>

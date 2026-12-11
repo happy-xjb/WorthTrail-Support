@@ -42,7 +42,7 @@ This repository hosts the static website and public support documentation for **
 - **Chinese**: Simplified Chinese (`/zh/`, `zh-Hans`) & Traditional Chinese (`/zh-hant/`, `zh-Hant`)
 - **European & Russian markets**: German (`/de/`), French (`/fr/`), Spanish (`/es/`), Italian (`/it/`), European Portuguese (`/pt-pt/`), Dutch (`/nl/`), Swedish (`/sv/`), Danish (`/da/`), Norwegian (`/no/`), Finnish (`/fi/`), Russian (`/ru/`)
 
-### Pages per Language (6 × 14 = 84 pages)
+### Pages per language
 
 - `/` (or `/<lang>/`) — Overview (`SoftwareApplication` with `featureList` & `Organization` JSON-LD)
 - `/faq/` — FAQ & Product Facts (`FAQPage` JSON-LD)
@@ -50,6 +50,8 @@ This repository hosts the static website and public support documentation for **
 - `/mcp/` — Local MCP server guide for iPhone, iPad & Mac (`TechArticle` JSON-LD)
 - `/support/` — Support hub, topic mailto cards, encrypted diagnostics (`.wtdiag`), and troubleshooting
 - `/privacy/` — Privacy Policy with data-flow overview and structured legal sections
+
+Each language also includes the MCP tool directory and seven tool families, seven investment and MCP guides, and the release history.
 
 ### Editing & Building
 
@@ -62,7 +64,7 @@ Do not hand-edit generated HTML files under `docs/`. Instead:
 python3 scripts/build_site.py
 ```
 
-The build reads the 14 locale files, comparison pages, bilingual guides and a checked-in release catalog. It generates static pages, the language-aware sitemap, robots file, Markdown indexes and public input schemas without requiring an app checkout or third-party Python dependencies.
+The build reads the 14 locale files, comparison pages, localized guides and tool references (`content/articles/<lang>.json` and `content/reference/<lang>.json`) and a checked-in release catalog. It generates static pages, the language-aware sitemap, robots file, Markdown indexes and public input schemas without requiring an app checkout or third-party Python dependencies.
 
 The read-only pull request check rebuilds and compares the published files and page inventory. To run the checks locally:
 

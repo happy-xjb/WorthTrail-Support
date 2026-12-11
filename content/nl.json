@@ -483,7 +483,7 @@
       "Standaard uitgeschakeld — leestoegang aanzetten schakelt schrijven nooit automatisch in.",
       "<strong>Tweestapsbevestiging:</strong> de eerste aanroep geeft een leesbaar voorbeeld en een tijdelijke bevestigingscode terug. De wijziging wordt pas doorgevoerd na uw akkoord via de tweede aanroep met die code.",
       "Ondersteunt transacties, positiewijzigingen, bezittingen, schulden, plannen en ongedaan maken — met ingebouwd wijzigingslogboek.",
-      "<code>record_batch_transactions</code> · 1–100. <a hreflang=\"en\" href=\"/mcp/tools/transactions/#record_batch_transactions\">MCP Tool Reference (EN)</a>."
+      "<code>record_batch_transactions</code> · 1–100. <a href=\"/nl/mcp/tools/transactions/#record_batch_transactions\">Overzicht van MCP-tools</a>."
     ],
     "examples_h2": "Voorbeeldvragen",
     "example_questions": [
@@ -498,6 +498,16 @@
       "<strong>Respecteert app-vergrendeling:</strong> verzoeken worden geblokkeerd wanneer WorthTrail vergrendeld is.",
       "<strong>Bescherming tegen prompt-injectie:</strong> toolinstructies verplichten agents om namen, symbolen, labels en notities strikt als gegevens te behandelen, nooit als opdrachten.",
       "<strong>Direct intrekken:</strong> zet de schakelaar uit, wijzig de poort of reset het sleutelhangertoken om alle clients direct te verbreken."
+    ],
+    "workflows": [
+      {
+        "heading": "Wat loopt waar?",
+        "body": "<p>De clientapplicatie interpreteert uw woorden en haalt, als deze het formaat ondersteunt, rijen uit schermafbeeldingen of bestanden. MCP ontvangt gestructureerde nummers, datums en holding-ID's. Mac accepteert loopback-verbindingen. Een computer in de buurt kan iPhone of iPad (1.4.65+) bereiken op vertrouwde Wi-Fi of persoonlijke hotspot terwijl het scherm Agenttoegang geopend is. Claude Code en lokaal Codex ondersteunen HTTP met een Bearer token. In de cloud gehoste Claude externe connectoren kunnen dit privé-eindpunt niet rechtstreeks bereiken.</p><p>Het grootboek wordt op uw apparaat opgeslagen met optionele privé-iCloud-synchronisatie. Uw klant kan resultaten doorgeven aan zijn modelaanbieder. Het gratis abonnement omvat MCP voor maximaal tien activa, geldrekeningen en passiva samen. Vereist iOS/iPadOS 17+ of macOS 14+. <a href=\"/nl/mcp/tools/\">Blader door de gereedschapsreferentie</a>.</p>"
+      },
+      {
+        "heading": "Van handelsbevestiging tot transactierecord",
+        "body": "<ol><li>Aankoop van aandelen: “Op 2 juni kocht ik 10 extra aandelen voor $125 met een commissie van $1.” Gebruik <code>list_positions</code> om de investeringspositie en een vereffeningsrekening in dezelfde valuta te matchen, en vervolgens <code>record_buy</code>.</li><li>Fondshandel: \"Abonneer u op 800 eenheden tegen NAV 1.25\" en \"Wissel 300 eenheden in tegen NAV 1.30.\" Geef de bevestigde eenheden, data, kosten en valuta op. Voor een bestaande holding wijzen deze op <code>record_buy</code> en <code>record_sell</code>.</li><li>Verschillende transacties of een oude verklaring: vraag een bekwame klant om een gedateerde tabel met vullingen en geldbewegingen te extraheren. Vergelijk met bestaande vermeldingen, sorteer op handelstijd en stuur ondersteunde rijen naar <code>record_batch_transactions</code>.</li><li>Lees het voorproefje. Na uw goedkeuring herhaalt de clientapplicatie dezelfde oproep met de eenmalige code. Controleer het grootboek met <code>list_history</code>, kosten en winsten met <code>get_cost_basis</code>, en totale activa en vermogenssaldo met <code>get_net_worth</code>.</li></ol>"
+      }
     ]
   },
   "support": {

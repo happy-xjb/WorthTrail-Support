@@ -170,11 +170,21 @@ def check(strict: bool = False):
     notes = json.loads((ROOT / "content/tool-notes.json").read_text())
     if strict:
         check_examples(catalog, notes)
+    for cfg in LANGUAGES:
+        prefix = cfg["prefix"]
+        for route in pages:
+            if route.startswith(("/guides/", "/mcp/", "/changelog/")):
+                local = pages[prefix + route]
+                assert set(local.alternates) == {c["hreflang"] for c in LANGUAGES} | {"x-default"}, route
+                for link in local.content_links:
+                    if link.startswith("/") and not urlsplit(link).path.endswith("/schema.json"):
+                        assert pages[urlsplit(link).path].lang == cfg["html_lang"], (route, link)
     for tool in catalog:
         name = tool["name"]
         note = notes[name]
-        for prefix in ("/", "/zh/"):
-            assert name in pages[f'{prefix}mcp/tools/{note["group"]}/'].ids, name
+        for cfg in LANGUAGES:
+            route = f'{cfg["prefix"]}/mcp/tools/{note["group"]}/'
+            assert name in pages[route].ids, (route, name)
         schema = tool["inputSchema"]
         example = note["example"]
         assert set(schema.get("required", [])) <= example.keys() <= schema["properties"].keys(), name

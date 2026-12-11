@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MCP 工具參考 | WorthTrail</title>
+  <meta name="description" content="按任務查閱已釋出 MCP 工具的輸入 Schema、讀寫權限、傳回值、呼叫範例與校驗規則，瞭解批次交易的確認、還原和重試。">
+  <link rel="canonical" href="https://worthtrail.app/zh-hant/mcp/tools/">
+  <link rel="alternate" hreflang="en" href="https://worthtrail.app/mcp/tools/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/mcp/tools/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://worthtrail.app/zh-hant/mcp/tools/">
+  <link rel="alternate" hreflang="de" href="https://worthtrail.app/de/mcp/tools/">
+  <link rel="alternate" hreflang="fr" href="https://worthtrail.app/fr/mcp/tools/">
+  <link rel="alternate" hreflang="es" href="https://worthtrail.app/es/mcp/tools/">
+  <link rel="alternate" hreflang="it" href="https://worthtrail.app/it/mcp/tools/">
+  <link rel="alternate" hreflang="pt-PT" href="https://worthtrail.app/pt-pt/mcp/tools/">
+  <link rel="alternate" hreflang="nl" href="https://worthtrail.app/nl/mcp/tools/">
+  <link rel="alternate" hreflang="sv" href="https://worthtrail.app/sv/mcp/tools/">
+  <link rel="alternate" hreflang="da" href="https://worthtrail.app/da/mcp/tools/">
+  <link rel="alternate" hreflang="no" href="https://worthtrail.app/no/mcp/tools/">
+  <link rel="alternate" hreflang="fi" href="https://worthtrail.app/fi/mcp/tools/">
+  <link rel="alternate" hreflang="ru" href="https://worthtrail.app/ru/mcp/tools/">
+  <link rel="alternate" hreflang="x-default" href="https://worthtrail.app/mcp/tools/">
+  <link rel="icon" type="image/png" href="/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:title" content="MCP 工具參考 | WorthTrail">
+  <meta property="og:description" content="按任務查閱已釋出 MCP 工具的輸入 Schema、讀寫權限、傳回值、呼叫範例與校驗規則，瞭解批次交易的確認、還原和重試。">
+  <meta property="og:url" content="https://worthtrail.app/zh-hant/mcp/tools/">
+  <meta property="og:image" content="https://worthtrail.app/assets/screens/zh-hant-overview.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MCP 工具參考 | WorthTrail">
+  <meta name="twitter:description" content="按任務查閱已釋出 MCP 工具的輸入 Schema、讀寫權限、傳回值、呼叫範例與校驗規則，瞭解批次交易的確認、還原和重試。">
+  <meta name="twitter:image" content="https://worthtrail.app/assets/screens/zh-hant-overview.webp">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "MCP 工具參考",
+      "description": "按任務查閱已釋出 MCP 工具的輸入 Schema、讀寫權限、傳回值、呼叫範例與校驗規則，瞭解批次交易的確認、還原和重試。",
+      "inLanguage": "zh-Hant",
+      "@id": "https://worthtrail.app/zh-hant/mcp/tools/#article",
+      "mainEntityOfPage": {
+        "@id": "https://worthtrail.app/zh-hant/mcp/tools/#page"
+      },
+      "author": {
+        "@id": "https://worthtrail.app/#publisher"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "概覽",
+          "item": "https://worthtrail.app/zh-hant/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "本機 MCP",
+          "item": "https://worthtrail.app/zh-hant/mcp/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "MCP 工具參考",
+          "item": "https://worthtrail.app/zh-hant/mcp/tools/"
+        }
+      ],
+      "@id": "https://worthtrail.app/zh-hant/mcp/tools/#breadcrumbs"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://worthtrail.app/zh-hant/mcp/tools/#page",
+      "url": "https://worthtrail.app/zh-hant/mcp/tools/",
+      "name": "MCP 工具參考 | WorthTrail",
+      "description": "按任務查閱已釋出 MCP 工具的輸入 Schema、讀寫權限、傳回值、呼叫範例與校驗規則，瞭解批次交易的確認、還原和重試。",
+      "inLanguage": "zh-Hant",
+      "isPartOf": {
+        "@id": "https://worthtrail.app/#website"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      },
+      "breadcrumb": {
+        "@id": "https://worthtrail.app/zh-hant/mcp/tools/#breadcrumbs"
+      }
+    }
+  ]
+}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="/zh-hant/">
+        <img src="/assets/icon-192.png" alt="WorthTrail 圖示" width="28" height="28">
+        <span>WorthTrail</span>
+      </a>
+      <nav class="nav-links" aria-label="主導覽">
+        <a href="/zh-hant/">概覽</a>
+        <a href="/zh-hant/faq/">常見問題</a>
+        <a href="/zh-hant/vs/">產品比較</a>
+        <a href="/zh-hant/mcp/">本機 MCP</a>
+        <a href="/zh-hant/support/">支援</a>
+        <a href="/zh-hant/privacy/">隱私權</a>
+        <details class="lang-menu">
+          <summary aria-label="語言">繁中 &#9662;</summary>
+          <div class="lang-menu-panel">
+            <a href="/mcp/tools/"><span>English</span><span class="lang-code">EN</span></a>
+            <a href="/zh/mcp/tools/"><span>简体中文</span><span class="lang-code">简中</span></a>
+            <a href="/zh-hant/mcp/tools/" aria-current="true"><span>繁體中文</span><span class="lang-code">繁中</span></a>
+            <a href="/de/mcp/tools/"><span>Deutsch</span><span class="lang-code">DE</span></a>
+            <a href="/fr/mcp/tools/"><span>Français</span><span class="lang-code">FR</span></a>
+            <a href="/es/mcp/tools/"><span>Español</span><span class="lang-code">ES</span></a>
+            <a href="/it/mcp/tools/"><span>Italiano</span><span class="lang-code">IT</span></a>
+            <a href="/pt-pt/mcp/tools/"><span>Português</span><span class="lang-code">PT</span></a>
+            <a href="/nl/mcp/tools/"><span>Nederlands</span><span class="lang-code">NL</span></a>
+            <a href="/sv/mcp/tools/"><span>Svenska</span><span class="lang-code">SV</span></a>
+            <a href="/da/mcp/tools/"><span>Dansk</span><span class="lang-code">DA</span></a>
+            <a href="/no/mcp/tools/"><span>Norsk</span><span class="lang-code">NO</span></a>
+            <a href="/fi/mcp/tools/"><span>Suomi</span><span class="lang-code">FI</span></a>
+            <a href="/ru/mcp/tools/"><span>Русский</span><span class="lang-code">RU</span></a>
+          </div>
+        </details>
+        <a class="nav-cta" href="https://apps.apple.com/app/id6777620163" rel="noopener">App Store</a>
+      </nav>
+      <details class="mobile-nav">
+        <summary>選單</summary>
+        <div class="mobile-menu-panel">
+          <a href="/zh-hant/">概覽</a>
+          <a href="/zh-hant/faq/">常見問題</a>
+          <a href="/zh-hant/vs/">比較替代方案</a>
+          <a href="/zh-hant/mcp/">本機 MCP 服務</a>
+          <a href="/zh-hant/support/">支援</a>
+          <a href="/zh-hant/privacy/">隱私權政策</a>
+          <details class="mobile-lang">
+            <summary>語言 · 繁體中文</summary>
+            <div class="mobile-lang-grid">
+              <a href="/mcp/tools/">English</a>
+              <a href="/zh/mcp/tools/">简体中文</a>
+              <a href="/zh-hant/mcp/tools/" aria-current="true">繁體中文</a>
+              <a href="/de/mcp/tools/">Deutsch</a>
+              <a href="/fr/mcp/tools/">Français</a>
+              <a href="/es/mcp/tools/">Español</a>
+              <a href="/it/mcp/tools/">Italiano</a>
+              <a href="/pt-pt/mcp/tools/">Português</a>
+              <a href="/nl/mcp/tools/">Nederlands</a>
+              <a href="/sv/mcp/tools/">Svenska</a>
+              <a href="/da/mcp/tools/">Dansk</a>
+              <a href="/no/mcp/tools/">Norsk</a>
+              <a href="/fi/mcp/tools/">Suomi</a>
+              <a href="/ru/mcp/tools/">Русский</a>
+            </div>
+          </details>
+          <a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163" rel="noopener">前往 App Store 下載</a>
+        </div>
+      </details>
+    </div>
+  </header>
+<div class="container-narrow crumbs"><a href="/zh-hant/">概覽</a> / <a href="/zh-hant/mcp/">本機 MCP</a> / <span aria-current="page">MCP 工具參考</span></div>
+<main>
+  <header class="hero"><div class="hero-compact">
+    <h1>MCP 工具參考</h1>
+    <p class="lead">本參考依據 WorthTrail 1.4.69 的 <code>tools/list</code> 生成。按任務選擇工具；先從查詢結果取得本帳本的持倉或現金帳戶 ID，再構造寫入請求。</p>
+  </div></header>
+  <div class="page-sections container-narrow"><section><h2>依任務尋找工具</h2><ul class="tool-index"><li><a href="/zh-hant/mcp/tools/portfolio/">資產、損益與歷史快照</a> (19)<br><a href="/zh-hant/mcp/tools/portfolio/#create_snapshot"><code>create_snapshot</code></a>, <a href="/zh-hant/mcp/tools/portfolio/#delete_snapshots"><code>delete_snapshots</code></a>, <a href="/zh-hant/mcp/tools/portfolio/#get_allocation"><code>get_allocation</code></a>, <a href="/zh-hant/mcp/tools/portfolio/#get_asset_history"><code>get_asset_history</code></a>, <a href="/zh-hant/mcp/tools/portfolio/#get_cost_basis"><code>get_cost_basis</code></a>, <a href="/zh-hant/mcp/tools/portfolio/#get_daily_earnings"><code>get_daily_earnings</code></a>, <a href="/zh-hant/mcp/tools/portfolio/#get_data_status"><code>get_data_status</code></a>, <a href="/zh-hant/mcp/tools/portfolio/#get_drawdown"><code>get_drawdown</code></a>, <a href="/zh-hant/mcp/tools/portfolio/#get_exchange_rates"><code>get_exchange_rates</code></a>, <a href="/zh-hant/mcp/tools/portfolio/#get_fire"><code>get_fire</code></a>, <a href="/zh-hant/mcp/tools/portfolio/#get_net_worth"><code>get_net_worth</code></a>, <a href="/zh-hant/mcp/tools/portfolio/#get_performance"><code>get_performance</code></a>, <a href="/zh-hant/mcp/tools/portfolio/#get_snapshot_detail"><code>get_snapshot_detail</code></a>, <a href="/zh-hant/mcp/tools/portfolio/#get_snapshots"><code>get_snapshots</code></a>, <a href="/zh-hant/mcp/tools/portfolio/#list_liabilities"><code>list_liabilities</code></a>, <a href="/zh-hant/mcp/tools/portfolio/#list_positions"><code>list_positions</code></a>, <a href="/zh-hant/mcp/tools/portfolio/#list_snapshot_records"><code>list_snapshot_records</code></a>, <a href="/zh-hant/mcp/tools/portfolio/#set_base_currency"><code>set_base_currency</code></a>, <a href="/zh-hant/mcp/tools/portfolio/#update_fire_settings"><code>update_fire_settings</code></a></li><li><a href="/zh-hant/mcp/tools/transactions/">投資交易與現金明細</a> (15)<br><a href="/zh-hant/mcp/tools/transactions/#correct_holding"><code>correct_holding</code></a>, <a href="/zh-hant/mcp/tools/transactions/#delete_transaction"><code>delete_transaction</code></a>, <a href="/zh-hant/mcp/tools/transactions/#list_history"><code>list_history</code></a>, <a href="/zh-hant/mcp/tools/transactions/#list_transactions"><code>list_transactions</code></a>, <a href="/zh-hant/mcp/tools/transactions/#record_batch_transactions"><code>record_batch_transactions</code></a>, <a href="/zh-hant/mcp/tools/transactions/#record_buy"><code>record_buy</code></a>, <a href="/zh-hant/mcp/tools/transactions/#record_cash_change"><code>record_cash_change</code></a>, <a href="/zh-hant/mcp/tools/transactions/#record_cash_fee"><code>record_cash_fee</code></a>, <a href="/zh-hant/mcp/tools/transactions/#record_cash_interest"><code>record_cash_interest</code></a>, <a href="/zh-hant/mcp/tools/transactions/#record_cash_transfer"><code>record_cash_transfer</code></a>, <a href="/zh-hant/mcp/tools/transactions/#record_corporate_action"><code>record_corporate_action</code></a>, <a href="/zh-hant/mcp/tools/transactions/#record_sell"><code>record_sell</code></a>, <a href="/zh-hant/mcp/tools/transactions/#record_unit_yield"><code>record_unit_yield</code></a>, <a href="/zh-hant/mcp/tools/transactions/#update_cash_transaction"><code>update_cash_transaction</code></a>, <a href="/zh-hant/mcp/tools/transactions/#update_transaction"><code>update_transaction</code></a></li><li><a href="/zh-hant/mcp/tools/assets/">持倉、現金帳戶與標籤</a> (17)<br><a href="/zh-hant/mcp/tools/assets/#add_cash_account"><code>add_cash_account</code></a>, <a href="/zh-hant/mcp/tools/assets/#add_manual_asset"><code>add_manual_asset</code></a>, <a href="/zh-hant/mcp/tools/assets/#add_market_asset"><code>add_market_asset</code></a>, <a href="/zh-hant/mcp/tools/assets/#add_market_assets"><code>add_market_assets</code></a>, <a href="/zh-hant/mcp/tools/assets/#close_position"><code>close_position</code></a>, <a href="/zh-hant/mcp/tools/assets/#delete_asset"><code>delete_asset</code></a>, <a href="/zh-hant/mcp/tools/assets/#delete_asset_price"><code>delete_asset_price</code></a>, <a href="/zh-hant/mcp/tools/assets/#delete_tag_group"><code>delete_tag_group</code></a>, <a href="/zh-hant/mcp/tools/assets/#list_asset_prices"><code>list_asset_prices</code></a>, <a href="/zh-hant/mcp/tools/assets/#list_closed_positions"><code>list_closed_positions</code></a>, <a href="/zh-hant/mcp/tools/assets/#list_deleted_records"><code>list_deleted_records</code></a>, <a href="/zh-hant/mcp/tools/assets/#list_tags"><code>list_tags</code></a>, <a href="/zh-hant/mcp/tools/assets/#record_asset_price"><code>record_asset_price</code></a>, <a href="/zh-hant/mcp/tools/assets/#save_tag_group"><code>save_tag_group</code></a>, <a href="/zh-hant/mcp/tools/assets/#search_assets"><code>search_assets</code></a>, <a href="/zh-hant/mcp/tools/assets/#update_asset"><code>update_asset</code></a>, <a href="/zh-hant/mcp/tools/assets/#update_closing_record"><code>update_closing_record</code></a></li><li><a href="/zh-hant/mcp/tools/income/">股息與對帳單核對</a> (12)<br><a href="/zh-hant/mcp/tools/income/#get_dividend_forecast"><code>get_dividend_forecast</code></a>, <a href="/zh-hant/mcp/tools/income/#get_dividend_settings"><code>get_dividend_settings</code></a>, <a href="/zh-hant/mcp/tools/income/#get_reconciliation"><code>get_reconciliation</code></a>, <a href="/zh-hant/mcp/tools/income/#list_dividend_events"><code>list_dividend_events</code></a>, <a href="/zh-hant/mcp/tools/income/#list_dividends"><code>list_dividends</code></a>, <a href="/zh-hant/mcp/tools/income/#record_reconciliation"><code>record_reconciliation</code></a>, <a href="/zh-hant/mcp/tools/income/#record_statement_dividend"><code>record_statement_dividend</code></a>, <a href="/zh-hant/mcp/tools/income/#set_dividend_basis_tag_group"><code>set_dividend_basis_tag_group</code></a>, <a href="/zh-hant/mcp/tools/income/#set_dividend_ignored"><code>set_dividend_ignored</code></a>, <a href="/zh-hant/mcp/tools/income/#update_dividend_default"><code>update_dividend_default</code></a>, <a href="/zh-hant/mcp/tools/income/#update_dividend_record"><code>update_dividend_record</code></a>, <a href="/zh-hant/mcp/tools/income/#update_dividend_setting"><code>update_dividend_setting</code></a></li><li><a href="/zh-hant/mcp/tools/plans/">負債、定存與定期計畫</a> (16)<br><a href="/zh-hant/mcp/tools/plans/#add_liability"><code>add_liability</code></a>, <a href="/zh-hant/mcp/tools/plans/#delete_liability"><code>delete_liability</code></a>, <a href="/zh-hant/mcp/tools/plans/#list_liability_transactions"><code>list_liability_transactions</code></a>, <a href="/zh-hant/mcp/tools/plans/#list_plan_occurrences"><code>list_plan_occurrences</code></a>, <a href="/zh-hant/mcp/tools/plans/#list_recurring_plans"><code>list_recurring_plans</code></a>, <a href="/zh-hant/mcp/tools/plans/#list_term_deposit_events"><code>list_term_deposit_events</code></a>, <a href="/zh-hant/mcp/tools/plans/#list_term_deposits"><code>list_term_deposits</code></a>, <a href="/zh-hant/mcp/tools/plans/#open_term_deposit"><code>open_term_deposit</code></a>, <a href="/zh-hant/mcp/tools/plans/#record_liability_increase"><code>record_liability_increase</code></a>, <a href="/zh-hant/mcp/tools/plans/#record_liability_repayment"><code>record_liability_repayment</code></a>, <a href="/zh-hant/mcp/tools/plans/#save_investment_plan"><code>save_investment_plan</code></a>, <a href="/zh-hant/mcp/tools/plans/#save_repayment_plan"><code>save_repayment_plan</code></a>, <a href="/zh-hant/mcp/tools/plans/#set_liability_balance"><code>set_liability_balance</code></a>, <a href="/zh-hant/mcp/tools/plans/#set_plan_state"><code>set_plan_state</code></a>, <a href="/zh-hant/mcp/tools/plans/#settle_term_deposit"><code>settle_term_deposit</code></a>, <a href="/zh-hant/mcp/tools/plans/#update_liability"><code>update_liability</code></a></li><li><a href="/zh-hant/mcp/tools/options/">選擇權合約與交割</a> (4)<br><a href="/zh-hant/mcp/tools/options/#add_option_position"><code>add_option_position</code></a>, <a href="/zh-hant/mcp/tools/options/#record_option_assignment"><code>record_option_assignment</code></a>, <a href="/zh-hant/mcp/tools/options/#record_option_expiration"><code>record_option_expiration</code></a>, <a href="/zh-hant/mcp/tools/options/#search_option_chain"><code>search_option_chain</code></a></li><li><a href="/zh-hant/mcp/tools/access/">Agent 變更紀錄與備份</a> (4)<br><a href="/zh-hant/mcp/tools/access/#get_backup_status"><code>get_backup_status</code></a>, <a href="/zh-hant/mcp/tools/access/#list_agent_changes"><code>list_agent_changes</code></a>, <a href="/zh-hant/mcp/tools/access/#undo_agent_change"><code>undo_agent_change</code></a>, <a href="/zh-hant/mcp/tools/access/#upload_backup"><code>upload_backup</code></a></li></ul></section>
+<section id="protocol"><h2>連線、權限與傳回結果</h2><p>開啟 Agent 存取，解鎖 App，等待資料載入。Mac 使用迴路位址，iPhone 或 iPad 使用設定頁顯示的前景連線的區域網路位址。每次 POST 到 <code>/mcp</code> 均需目前的 Bearer 權杖，寫入另需「允許 Agent 記錄變動」。<code>tools/list</code> 可列出全部定義，寫入權限決定能否執行。免費版的 10 項上限對新建資產、現金和負債生效，已有持倉上的交易筆數不佔此額度。</p><p>呼叫範例展示 JSON-RPC <code>tools/call</code> 的 <code>params</code>。範例 UUID、日期和金額為範例值，請替換成自己查詢的物件和真實成交資訊。成功查詢的 JSON 在 <code>result.structuredContent</code>，同時提供 <code>content</code> 文字。讀工具的用途說明列出所傳回的資料。可翻頁的工具用 <code>next_offset</code> 繼續查詢，直至為空。</p><p>寫工具第一次傳回 <code>status: needs_confirmation</code>、<code>preview</code>、<code>confirmation</code>、<code>expires_in_seconds</code>。用戶端展示預覽，等你同意後，用相同工具、相同參數附上一次性碼。預設 10 分鐘，可設 2、5、10、30 或 60 分鐘。確認由用戶端向使用者取得，伺服器會驗證權杖、開關、參數和確認碼，不彈出獨立的券商或裝置授權單。成功通常傳回 <code>status: recorded</code>、預覽、<code>change_id</code> 和 <code>can_undo</code>；撤銷本身沒有新的變更 ID。</p><p>無效權杖會收到 HTTP 401，被拒絕的來源或 Host 會收到 403。工具參數或鎖定錯誤在 <code>result.isError</code> 與文字訊息中，未註冊的工具名是 JSON-RPC −32602。批次預檢失敗還須檢查結構化的 <code>status</code>。修正參數後重新預覽，過期或已使用的碼不可重用。</p><p>HTTP 請求體上限為 1 MiB，超出時傳回 413。交易的行數上限還會單獨校驗。</p></section>
+<section><h2>日期、幣別與條件參數</h2><p>交易金額、單價、數量和費用用 JSON 數字，不附幣別符號。幣別使用支援的 ISO 程式碼；讀取彙總預設用主幣別。買賣使用持倉原幣，現金結算須為同幣別。交易日期可用帶偏移的 ISO 8601；省略偏移按裝置本機時間解釋；僅給 YYYY-MM-DD 按當天當地中午。查詢的起止日用 YYYY-MM-DD。帳單對帳支援 IANA 時區。百分比按小數填寫，0.05 表示 5%。</p><p>表格標出頂層必填項、巢狀物件和 Schema 宣告的限制。省略欄位時，表格說明的預設值或該工具的業務規則生效。例如新建計劃須指定頻率，CUSTOM 區間須同時提供兩端，定存期限三選一。各工具適用資產見用途與參數說明。裝置實際版本可在 <code>initialize</code> 的 <code>serverInfo.version</code> 中核對。<a href="/mcp/tools/schema.json">機器可讀的全部輸入 Schema 與權限標記</a>。</p><p>原始 Schema 的 currency 通用說明有兩處需按工具理解。search_assets 的 currency 是可選的搜尋篩選，省略時不限定幣別。帳單股息省略 currency 時使用該持倉的幣別，包含對帳批次內的股息。參數列按處理器行為說明，下載的 Schema 保留服務實際傳回的欄位定義。</p></section>
+<section><h2>批次交易失敗與重試</h2><p><code>record_batch_transactions</code> 接收 1–100 個物件，每行有 <code>type</code> 及對應單筆工具的參數。支援 <code>buy</code>、<code>sell</code>、<code>cash_change</code>、<code>cash_interest</code>、<code>cash_fee</code>、<code>cash_transfer</code>。順序由呼叫者提供，不自動按日期排序。一行失敗會傳回 <code>validation_failed</code>、從 0 起的行號、明細與錯誤，無確認碼。整批確認後順序提交；處理中拋錯會恢復之前的組合狀態。一個成功批次對應一個可整體撤銷的變更。不能據此推斷跨檔案、跨批次或程序崩潰時的資料庫原子性。</p><p>普通買賣和批次流水沒有通用的外部交易 ID、去重或冪等鍵。確認碼防止同碼重放；重新預覽同一流水仍可能重複入帳。響應丟失時先查紀錄與流水。股息帳單的 <code>reference</code> 和對帳工具的 <code>batch_id</code> 有專用重試語義：相同內容可傳回 <code>already_recorded</code> 和 <code>operation_id</code>，內容不同會拒絕。對帳的每個明細陣列最多 1,000 行。批次建倉 <code>add_market_assets</code> 每次最多 50 筆，使用獨立的同程式碼檢查。</p></section>
+<section id="confirm-a-trade"><h2>一筆買入的完整確認流程</h2><p>前提是該示例 ID 已替換為實際持倉 ID，建倉早於成交日。先發預覽請求。</p><pre><code>{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "tools/call",
+  "params": {
+    "name": "record_buy",
+    "arguments": {
+      "asset_id": "00000000-0000-4000-8000-000000000001",
+      "quantity": 10,
+      "price": 125,
+      "fee": 1,
+      "date": "2026-06-02T10:30:00-04:00"
+    }
+  }
+}</code></pre><p>檢視 structuredContent.preview 中的數量、價格、費用、成交時間和持倉變化。使用者同意後，把 CODE_FROM_PREVIEW 替換為上次響應中尚有效的 confirmation 值。資產 ID 和交易參數保持一致。</p><pre><code>{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "method": "tools/call",
+  "params": {
+    "name": "record_buy",
+    "arguments": {
+      "asset_id": "00000000-0000-4000-8000-000000000001",
+      "quantity": 10,
+      "price": 125,
+      "fee": 1,
+      "date": "2026-06-02T10:30:00-04:00",
+      "confirmation": "CODE_FROM_PREVIEW"
+    }
+  }
+}</code></pre><p>成功後核對 status 與 change_id，再用 list_transactions 查詢同一 asset_id。批次呼叫採用同樣的兩步流程，items 陣列與行順序也須一致。</p></section>
+<section><h2>支援的幣別代碼</h2><p>AED · AFN · ALL · AMD · AOA · ARS · AUD · AZN · BAM · BBD · BDT · BHD · BMD · BND · BOB · BRL · BSD · BTN · BWP · BYN · BZD · CAD · CDF · CHF · CLP · CNY · COP · CRC · CVE · CZK · DKK · DOP · DZD · EGP · EUR · FJD · GBP · GEL · GHS · GMD · GTQ · GYD · HKD · HNL · HUF · IDR · ILS · INR · IQD · ISK · JMD · JOD · JPY · KES · KGS · KHR · KRW · KWD · KYD · KZT · LAK · LBP · LKR · LRD · LYD · MAD · MDL · MGA · MKD · MMK · MNT · MOP · MRU · MUR · MVR · MWK · MXN · MYR · MZN · NAD · NGN · NIO · NOK · NPR · NZD · OMR · PAB · PEN · PGK · PHP · PKR · PLN · PYG · QAR · RON · RSD · RUB · RWF · SAR · SBD · SCR · SEK · SGD · SLE · SRD · STN · SZL · THB · TJS · TMT · TND · TOP · TRY · TTD · TWD · TZS · UAH · UGX · USD · UYU · UZS · VES · VND · VUV · XAF · XCD · XOF · YER · ZAR · ZMW · ZWG</p></section><section><h2>延伸閱讀</h2><ul><li><a href="/zh-hant/mcp/">用 AI 查詢資產並確認投資交易</a></li><li><a href="/zh-hant/guides/bulk-investment-transactions/">把歷史交割單整理成一批投資交易</a></li><li><a href="/zh-hant/changelog/">投資記帳與 MCP 更新記錄</a></li></ul></section>
+    <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163">前往 App Store 下載</a></p>
+  </div>
+</main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://apps.apple.com/app/id6777620163" rel="noopener">App Store</a>
+        <a href="/zh-hant/">概覽</a>
+        <a href="/zh-hant/faq/">常見問題</a>
+        <a href="/zh-hant/vs/">產品比較</a>
+        <a href="/zh-hant/mcp/">本機 MCP</a>
+        <a href="/zh-hant/privacy/">隱私權政策</a>
+        <a href="/zh-hant/support/">支援</a>
+        <a href="/zh-hant/changelog/">版本紀錄</a>
+        <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
+      </div>
+      <p class="disclaimer">WorthTrail 僅供個人資產記錄與分析使用，不提供任何投資建議。市場資料可能存在延遲、不完整或不準確之情形，請以您的實際帳戶及官方對帳單為準。</p>
+    </div>
+  </footer>
+</body></html>

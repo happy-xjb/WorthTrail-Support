@@ -1,0 +1,330 @@
+{
+  "guides/ai-investment-tracker": {
+    "title": "Registrer aksje- og fondshandler med en KI-assistent | WorthTrail",
+    "h1": "Registrer aksje- og fondshandler med en KI-assistent",
+    "description": "Gjør en handel med dine egne ord til en porteføljeoppføring. Match investeringsposisjonen, sjekk enheter, gebyrer og kontantoppgjør, og godkjenn deretter skrivingen i MCP-klienten din.",
+    "lead": "Fortell en tilkoblet assistent hva du har kjøpt eller solgt. WorthTrail finner effekten på investeringsjournalen din og returnerer en forhåndsvisning. Du bestemmer selv om du vil ta det opp. Den resulterende beholdningen ligger ved siden av kontanter, innskudd og gjeld i nettoformue.",
+    "sections": [
+      {
+        "heading": "Start med handelsbekreftelsen",
+        "body": "<p>For et aksjekjøp trenger du investeringsposisjon, handelsdato og antall aksjer. Ta med fyllprisen og provisjonen for å spore kostnadene. For et aksjefond, bruk de bekreftede andelene og handelen NAV på bekreftelsen. Et beløp som debiteres fra banken din alene kan inkludere et gebyr eller dekke en ordre som fortsatt venter på tildeling.</p>"
+      },
+      {
+        "heading": "Fra en setning til en registrert handel",
+        "body": "<ol><li>Aktiver Agenttilgang i WorthTrail og koble til klienten din. Be den liste opp posisjoner. Match symbolet, valutaen og kontokoden. Hvis dette er en ny beholdning, etablere åpningsposisjonen først.</li><li>For en eksisterende USD-posisjon, prøv «Ta opp mitt kjøp på 2 i juni av 10-aksjer til $125, med en provisjon på $1. Vis meg forhåndsvisningen først.» Agenten bruker <code>record_buy</code> med beholdnings-ID, mengde, pris, gebyr og dato. En tilknyttet kontantkonto må være i USD.</li><li>Sjekk 10-andelsøkningen og gebyret. Med ordinære aksjer og knyttet oppgjør er kontantutbetalingen $1,251. Godkjenne i samtalen. Klientapplikasjonen gjentar samtalen med bekreftelseskoden. Sjekk oppføringen med <code>list_transactions</code>.</li></ol>"
+      },
+      {
+        "heading": "Et kjøp av fondsandeler og innløsning",
+        "body": "<p>For et eksisterende CNY-fond, \"Abonner på 800 bekreftede enheter på NAV 1.25, med en ¥2-avgift\" kart til <code>record_buy</code>. «Løs inn 300 enheter på NAV 1.30, avgift ¥1» kart til <code>record_sell</code>. Oppgi de faktiske utførelsesdatoene. Se gjennom disse separat eller be om én batch-forhåndsvisning. Salg krever tilstrekkelige enheter på handelsdatoen.</p>"
+      }
+    ],
+    "faq": [
+      [
+        "Kan assistenten min lese et skjermbilde?",
+        "Det avhenger av klientapplikasjonen og filformatet. Be den trekke ut et utkast til tabell og flagge uleselige felt. WorthTrail MCP mottar strukturerte argumenter. Appens separate skjermdumpimportør på enheten oppretter beholdninger."
+      ],
+      [
+        "Legger den inn en direktebestilling?",
+        "Nei. Endringen oppdaterer din personlige reskontro. Sitater kan oppdateres uavhengig. En meglerpålogging og ordrerutingsforbindelse er utenfor denne arbeidsflyten."
+      ]
+    ],
+    "related": [
+      "mcp",
+      "guides/bulk-investment-transactions",
+      "guides/investment-performance",
+      "mcp/tools/transactions",
+      "changelog"
+    ],
+    "availability": "Innfødte transaksjonsgrupper kom på Mac i 1.4.64. iPhone og iPad LAN-økter ankom i 1.4.65. Regler sjekket mot {version}."
+  },
+  "guides/bulk-investment-transactions": {
+    "title": "Registrer handlene fra en kontoutskrift samlet | WorthTrail",
+    "h1": "Registrer handlene fra en kontoutskrift samlet",
+    "description": "Importer aksje- og fondstransaksjonshistorikk gjennom en AI-klient. Se de seks støttede radtypene, 100-radgrensen, feilhåndtering og duplikatsjekker.",
+    "lead": "En assistent kan lese en uttalelse du deler, forberede rader og ringe WorthTrails opprinnelige batchverktøy. Én godkjenning dekker 1–100 rader. Bruk CSV og skjermdumpimportører på enheten når du har en liste over gjeldende beholdninger.",
+    "sections": [
+      {
+        "heading": "Velg riktig utgangspunkt",
+        "body": "<p>En beholdning CSV eller skjermbilde gir deg posisjoner, mengder og kostnader på ett tidspunkt. Bruk Masseimport for å kartlegge kolonner eller gjennomgå lokalt anerkjente beholdninger. En handelsbekreftelse eller meglererklæring har utført handler med datoer og kontantbevegelser. Gi den filen til et klientprogram som kan lese den og be om en datert tabell. WorthTrail MCP godtar transaksjonsobjekter. Den har ingen argument for opplasting av setningsfil.</p>"
+      },
+      {
+        "heading": "Bygg reskontroen på nytt i datorekkefølge",
+        "body": "<ol><li>Start med åpningsbeholdningen og kontanter som faktisk ble holdt før den første raden. Match valutaer og kontokoder. Sjekk eksisterende historikk for rader som allerede er lagt inn. Et øyeblikksbilde av gjeldende beholdning pluss de samme historiske kjøpene ville dobbelttelle enheter.</li><li>La klientapplikasjonen sortere etter handelstid og vise enheter, utførelsespris, gebyrer, valuta og oppgjørskonto. Hold ukjente linjer til side. Utelat en egen provisjonsrad hvis samme gebyr allerede er på en handel.</li><li>Send opptil 100 rader til <code>record_batch_transactions</code>. Den forstår <code>buy</code>, <code>sell</code>, <code>cash_change</code>, <code>cash_fee</code>, <code>cash_interest</code> og <code>cash_transfer</code>. Utbytte bruker separate utbytte- eller avstemmingsverktøy.</li><li>Sammenlign forhåndsvisningen med kontoutskriften, godkjenn hele partiet og sjekk beholdning og avsluttende kontanter. Mer enn 100 rader trenger flere godkjenninger. Bruk mindre påfølgende batcher hvis en rad er avhengig av en tidligere endring som ennå ikke er registrert.</li></ol>"
+      },
+      {
+        "heading": "Fungert eksempel",
+        "body": "<p>En erklæring viser et kjøp av fem ETF enheter til $80, et separat $2 depotgebyr og $4 kontantrenter. På en eksisterende holding og matchende kontantkonto blir disse et kjøp avgjort for $400, et kontantgebyr og kontantrenter. Forventet kontantendring er −$398. Klientapplikasjonen sender inn radene i den rekkefølgen du sjekket.</p>"
+      },
+      {
+        "heading": "Feil og trygge gjenforsøk",
+        "body": "<p>En avvist forhåndsvisning identifiserer radindekser og returnerer ingen kode. Korriger radene og forhåndsvis på nytt. Ved en commit-feil gjenoppretter batchbehandleren den tidligere porteføljetilstanden. En akseptert batch har én endrings-ID for angre. En timeout kan skjule en vellykket forpliktelse. Sjekk agentendringer og transaksjonshistorikk før du sender inn på nytt. Dette verktøyet har ingen generell duplikatnøkkel eller krasj-holdbarhetsgaranti på tvers av separate batcher.</p>"
+      }
+    ],
+    "faq": [
+      [
+        "Kan jeg gå inn i handler fra flere år siden?",
+        "Ja, innenfor reskontroens datoregler. En handel kan ikke gå foran investeringsposisjonens åpningsdato. Rekonstruer åpningsposisjonen, sjekk datoer og avstem hver erklæringsperiode før du fortsetter."
+      ],
+      [
+        "Dekker én bekreftelse hele filen?",
+        "Den dekker nøyaktig én innsendt batch med de samme argumentene. En fil kan kreve flere grupper eller andre verktøy, hver med sin egen forhåndsvisning."
+      ]
+    ],
+    "related": [
+      "guides/ai-investment-tracker",
+      "mcp/tools/transactions",
+      "mcp/tools/income",
+      "guides/claude-mcp-net-worth-tracker",
+      "guides/codex-investment-tracking",
+      "changelog"
+    ],
+    "availability": "Innfødte transaksjonsgrupper kom på Mac i 1.4.64. iPhone og iPad LAN-økter ankom i 1.4.65. Regler sjekket mot {version}."
+  },
+  "guides/multi-account-portfolio": {
+    "title": "Se beholdninger, kontosaldoer og gjeld på tvers av kontoer | WorthTrail",
+    "h1": "Se beholdninger, kontosaldoer og gjeld på tvers av kontoer",
+    "description": "Grupper aksjer, fond og kontanter etter konto, sammenlign posisjoner på tvers av plattformer og konverter dem til en basisvaluta for en konsolidert nettoverdi.",
+    "lead": "Du kan spore flere meglere, en fondsplattform, innskudd og et boliglån sammen uten å koble til noen av disse kontoene. Kontokoder bevarer hvor hver posisjon hører hjemme. Markedskurser og FX-kurser verdsetter investeringsposisjonene du registrerer.",
+    "sections": [
+      {
+        "heading": "Sett opp en kontovisning",
+        "body": "<ol><li>Lag en tagggruppe for kontoer og en tag for hver megler-, bank- eller fondsplattform. Registrer hver beholdning og oppgjørssaldo én gang. Legg til gjeld separat.</li><li>Merk posisjoner og kontanter med tilsvarende konto. Hvis samme ETF holdes hos to meglere med forskjellige kostnader, behold to merkede posisjoner. I MCP, sjekk eksisterende treff før du velger å tillate et duplikatsymbol.</li><li>Velg rapporteringsvaluta. Gjennomgå eiendeler og gjeld i oversikten, og sammenlign deretter kontogrupper. Overføringer mellom dine sporede kontantkontoer kan registreres som én koblet overføring.</li></ol>"
+      },
+      {
+        "heading": "Eksempel med to meglere",
+        "body": "<p>Plasser en USD ETF og dens USD-saldo under megler A. Merk et CNY-fond og dets kontanter under megler B. Porteføljen verdsetter begge i din basisvaluta. Legg til innskudd og utestående lån for å se husholdningens nettoverdi. Bruk <code>list_tags</code> og <code>get_allocation</code> med kontoetikettgruppen for å lese hver gruppes eiendeler, gjeld og nettoverdi.</p>"
+      }
+    ],
+    "faq": [
+      [
+        "Vil meglerens nye handler vises automatisk?",
+        "Du registrerer eller importerer handlene. Automatiske prisoppdateringer endrer verdivurderinger. Valgfri privat iCloud-synkronisering bærer WorthTrail-dataene dine på tvers av enhetene dine."
+      ],
+      [
+        "Er det et eget verktøy for tilkobling av meglerkonto?",
+        "Bruk kontokoder og ID-er for beholdninger og kontantkontoer. MCP kan liste disse og deres tildeling. Den logger ikke på meglere."
+      ]
+    ],
+    "related": [
+      "guides/investment-performance",
+      "guides/no-bank-login-net-worth-tracker",
+      "guides/ai-investment-tracker",
+      "mcp/tools/portfolio"
+    ],
+    "availability": "Verifisert med WorthTrail {version} for iOS/iPadOS 17+ og macOS 14+."
+  },
+  "guides/investment-performance": {
+    "title": "Forstå endringer i beholdning og avkastning | WorthTrail",
+    "h1": "Forstå endringer i beholdning og avkastning",
+    "description": "Følg kostnadsgrunnlag, gevinster ved salg og urealiserte gevinster på åpne aksje- og fondsposisjoner. Sammenlign periodeinntjening med nettoformue og kontantstrømmer.",
+    "lead": "WorthTrail viser hva du eier i dag og hvordan det presterte over tid. Åpningskostnad og prissatte handler støtter kostnadsbasert rapportering. Daglige poster og kontantstrømmer støtter inntjeningskalenderen og resultatkurven.",
+    "sections": [
+      {
+        "heading": "Les et salg mot den gjenværende beholdningen",
+        "body": "<p>Start med 10 aksjer til en registrert pris på $100 hver. Selg fire for $110 hver med en $2 salgsavgift. Uten andre justeringer er den realiserte gevinsten $38. Seks aksjer gjenstår. Ved en kurs på $110 er deres urealiserte gevinst $60. Senere kursendringer påvirker de seks åpne aksjene.</p>"
+      },
+      {
+        "heading": "Finn figurene",
+        "body": "<ol><li>Angi åpningsenhetene og kostnadene, og registrer deretter kjøp og salg med de faktiske prisene og gebyrene. Et mengdesalg kan ikke etablere en realisert gevinst.</li><li>Åpne Ytelse for å se kostnadsoversikten, kalenderen eller periodekurven. Sjekk at datoperioden og omfanget samsvarer med spørsmålet.</li><li>Gjennom MCP be om <code>get_cost_basis</code> for kostnadsberegnet beholdning og lukkede resultater, eller <code>get_daily_earnings</code> for kalender P&amp;L. Bruk <code>get_performance</code> med <code>range: 1M</code> for en månedlig visning.</li></ol>"
+      },
+      {
+        "heading": "Separat investeringsavkastning fra penger lagt til",
+        "body": "<p>Et innskudd øker kontosaldoen. Inntjeningsberegningen justerer for kapitalstrømmer. En endring i nettoformuen kan også inkludere forpliktelser og valutakursbevegelser. Sjekk basisvaluta, prishistorikk og rapporteringsperiode ved avstemming av tall.</p>"
+      }
+    ],
+    "faq": [
+      [
+        "Hvorfor mangler en gevinst?",
+        "Beholdninger uten bokført kostnad kan fortsatt ha markedsverdi. Kostnadsrapporten identifiserer posisjoner med kostnad. En periodeendring kan være utilgjengelig når det ikke er tilstrekkelig historikk."
+      ]
+    ],
+    "related": [
+      "guides/multi-account-portfolio",
+      "guides/ai-investment-tracker",
+      "mcp/tools/portfolio",
+      "changelog"
+    ],
+    "availability": "Verifisert med WorthTrail {version} for iOS/iPadOS 17+ og macOS 14+."
+  },
+  "guides/claude-mcp-net-worth-tracker": {
+    "title": "Les porteføljen og bokfør en handel med Claude Code | WorthTrail",
+    "h1": "Les porteføljen og bokfør en handel med Claude Code",
+    "description": "Koble Claude Code til WorthTrail på Mac eller til en forgrunn iPhone eller iPad. Sjekk nettoformuen først, og forhåndsvis deretter en aksje- eller fondsoppføring.",
+    "lead": "Bruk Claude Code på datamaskinen som kan nå WorthTrail. Start med en lesning som \"Hva er mine totale eiendeler og gjeld?\" Aktiver opptak når du vil at Claude skal utarbeide og bruke hovedbokoppføringer.",
+    "sections": [
+      {
+        "heading": "Koble til fra terminalen",
+        "body": "<ol><li>På Mac åpner du Agenttilgang. På iPhone eller iPad, start økten, tillat tilgang til lokalt nettverk og forbli på Agenttilgang-skjermen på klarert Wi-Fi eller personlig hotspot.</li><li>På datamaskinen bruker du URL-en og tokenet som vises med WorthTrail. For standard Mac-port registrerer kommandoen nedenfor en brukerdefinert server. Bytt ut telefonens viste URL med en LAN-økt.</li><li>I Claude Code åpne <code>/mcp</code> for å inspisere forbindelsen. Be om <code>get_net_worth</code> og <code>list_positions</code> før du aktiverer skriving.</li></ol><pre><code>claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/mcp --header \"Authorization: Bearer YOUR_TOKEN\"</code></pre>"
+      },
+      {
+        "heading": "Fra første lesing til bekreftet oppføring",
+        "body": "<p>Prøv \"Hvilke av mine midler har en registrert kostnad?\" Aktiver deretter La agenter registrere endringer og spør \"Forhåndsvis et kjøp av 12 flere enheter i denne beholdningen til 8.50 i sin egen valuta.\" Sjekk investeringsposisjon, utførelsesdato, pris og kontantkonto. Etter godkjenning sender Claude de samme argumentene med koden. Be om investeringsposisjonens transaksjonsliste for å sjekke resultatet.</p>"
+      },
+      {
+        "heading": "Claude Desktop og eksterne kontakter",
+        "body": "<p>Terminalkommandoen konfigurerer Claude Code. Anthropics eksterne tilpassede koblinger kobles fra skyen, inkludert når de legges til i Desktop-chat. Et enhetslokalt HTTP-endepunkt krever en klientkjøringstid med en lokal rute. Sjekk hvilken Claude overflate som kjører servertilkoblingen før du bruker en oppsettoppskrift. <a href=\"https://code.claude.com/docs/en/mcp\">Claude Code MCP dokumentasjon</a> · <a href=\"https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp\">Antropiske koblingskrav</a>.</p>"
+      }
+    ],
+    "faq": [
+      [
+        "Telefonen min viser en adresse, men Claude kan ikke koble til. Hva bør jeg sjekke?",
+        "Bruk den viste LAN-adressen og porten, hold skjermen åpen og bruk gjeldende token. På en datamaskin peker 127.0.0.1 på selve datamaskinen."
+      ]
+    ],
+    "related": [
+      "mcp",
+      "guides/bulk-investment-transactions",
+      "guides/codex-investment-tracking",
+      "mcp/tools/transactions"
+    ],
+    "availability": "Innfødte transaksjonsgrupper kom på Mac i 1.4.64. iPhone og iPad LAN-økter ankom i 1.4.65. Regler sjekket mot {version}."
+  },
+  "guides/codex-investment-tracking": {
+    "title": "Registrer aksje- og fondshandler med Codex | WorthTrail",
+    "h1": "Registrer aksje- og fondshandler med Codex",
+    "description": "Konfigurer en lokal Codex MCP-tilkobling, sjekk porteføljen din og se gjennom en historisk fondstransaksjon før den registreres.",
+    "lead": "En lokal Codex-klient kan lese WorthTrail over Streamable HTTP og forberede transaksjonsoppføringer. Bruk en datamaskin med tilgang til Mac loopback-endepunktet eller til iPhone eller iPads aktive private nettverksøkt.",
+    "sections": [
+      {
+        "heading": "Konfigurer Codex på datamaskinen",
+        "body": "<ol><li>Åpne Agenttilgang i WorthTrail. Kopier endepunktet og plasser dets token i miljøvariabelen <code>WORTHTRAIL_MCP_TOKEN</code> som er tilgjengelig for Codex-prosessen din.</li><li>Legg til følgende til Codex brukerkonfigurasjon (<code>~/.codex/config.toml</code>). For en iPhone eller iPad, bruk dens viste adresse i stedet for localhost. Behold legitimasjonen på datamaskinen.</li><li>Åpne en lokal Codex-økt og sjekk <code>codex mcp list</code>. Be den om å liste posisjoner og deres valutaer før du registrerer noe.</li></ol><pre><code>[mcp_servers.worthtrail]\nurl = \"http://127.0.0.1:47821/mcp\"\nbearer_token_env_var = \"WORTHTRAIL_MCP_TOKEN\"</code></pre>"
+      },
+      {
+        "heading": "Forhåndsvis en fondsinnløsning",
+        "body": "<p>Spør \"Match denne erklæringen til mitt fond under megler B. Forhåndsvis innløsning av 50-enheter til 1.20, gebyr 0.50, i fondets valuta.\" Codex leverer den matchede ID-en til <code>record_sell</code>. Sjekk utførelsesdatoen og gjenværende enheter. Med opptak aktivert, godkjenne forhåndsvisningen og be Codex om å bekrefte den lagrede raden.</p><p>For en lokal erklæringsfil, gi klientapplikasjonen tilgang bare til den relevante filen. Be om et utkast til tvetydige rader før du sender noen skriveanrop. <a href=\"https://developers.openai.com/codex/mcp/\">Codex MCP konfigurasjon</a>.</p>"
+      }
+    ],
+    "faq": [
+      [
+        "Gir tilkobling av Codex den handelsautoritet?",
+        "Den kan spørre og, med opptak aktivert, oppdatere WorthTrail hovedbok. Tjenesten har ingen legitimasjon for meglerhandel."
+      ],
+      [
+        "Hvorfor utløp en bekreftet samtale?",
+        "Sjekk gjeldende økt og token. Be om en ny forhåndsvisning, se gjennom radene på nytt og send den nye koden med uendrede argumenter."
+      ]
+    ],
+    "related": [
+      "mcp",
+      "guides/ai-investment-tracker",
+      "guides/bulk-investment-transactions",
+      "mcp/tools/transactions"
+    ],
+    "availability": "Innfødte transaksjonsgrupper kom på Mac i 1.4.64. iPhone og iPad LAN-økter ankom i 1.4.65. Regler sjekket mot {version}."
+  },
+  "guides/no-bank-login-net-worth-tracker": {
+    "title": "Før oversikt over investeringer uten banktilkobling | WorthTrail",
+    "h1": "Før oversikt over investeringer uten banktilkobling",
+    "description": "Spor investeringer, innskudd og gjeld på enheten din. Se hva som forblir lokalt, hvilke valgfrie iCloud synkroniseringsandeler og hva en tilkoblet AI-klient kan se.",
+    "lead": "Du kan bruke WorthTrail uten bank- eller meglerinformasjon. Porteføljen din lagres lokalt med SwiftData. Du velger om du vil synkronisere gjennom din private iCloud-database eller gi en AI-klient tilgang.",
+    "sections": [
+      {
+        "heading": "Bygg en lokal balanse",
+        "body": "<ol><li>Legg til en kontantsaldo, en aksje eller et fond og en forpliktelse. Bruk en investeringsposisjon CSV eller skjermdumpimportøren på enheten for en større startportefølje.</li><li>Angi rapporteringsvaluta og se gjennom oversikten. Støttede symboler og valutaer kan oppdateres fra leverandører av markedsdata. For eiendom eller andre manuelt verdsatte eiendeler, skriv inn en verdivurdering selv.</li><li>Bruk en passordkryptert lokal sikkerhetskopi for en bærbar kopi. Aktiver privat iCloud-synkronisering når du vil at dine egne Apple-enheter skal dele hovedboken.</li></ol>"
+      },
+      {
+        "heading": "Velg hva AI-klienten din mottar",
+        "body": "<p>Agenttilgang er valgfritt. En lokal tilkobling leverer forespurte verktøyresultater til klientapplikasjonen du autoriserer. En vertsbasert modell kan motta disse resultatene eller en hvilken som helst fil du gir klientapplikasjonen under sine egne vilkår. For utvinning av uttalelser, fjern irrelevante personopplysninger før deling. Bruk lesetilgang for en saldosjekk og aktiver registrering kun for endringer du har tenkt å gjennomgå.</p>"
+      }
+    ],
+    "faq": [
+      [
+        "Kan jeg spore priser uten bankpålogging?",
+        "Ja. Offentlige tilbud og FX-oppdateringer verdsetter investeringsposisjonene du leverer. En prisfeed importerer ikke saldoer, handler eller kontantbevegelser fra en bank."
+      ],
+      [
+        "Hvilke enheter og begrensninger gjelder?",
+        "Bruk iOS eller iPadOS 17 eller nyere, eller macOS 14 eller senere. Alle funksjoner er tilgjengelige for opptil ti kombinerte eiendeler, kontantkontoer og forpliktelser. Pro løfter varegrensen."
+      ]
+    ],
+    "related": [
+      "privacy",
+      "guides/multi-account-portfolio",
+      "mcp",
+      "guides/claude-mcp-net-worth-tracker"
+    ],
+    "availability": "Verifisert med WorthTrail {version} for iOS/iPadOS 17+ og macOS 14+."
+  },
+  "mcp/tools": {
+    "title": "Oversikt over MCP-verktøy | WorthTrail",
+    "h1": "Oversikt over MCP-verktøy",
+    "description": "Slå opp de publiserte verktøyskjemaene, tillatelsene, resultatene og eksemplene. Sjekk batchstørrelse, bekreftelsesomfang, tilbakeføring av transaksjoner og prøv på nytt.",
+    "lead": "Oversikten bygger på katalogen <code>tools/list</code> i WorthTrail {version}. Velg verktøy etter oppgave, og bruk ID-er fra din egen portefølje i kallet.",
+    "sections": [
+      {
+        "heading": "Tilkobling, tillatelser og svar",
+        "body": "<p>Slå på Agenttilgang, lås opp WorthTrail og vent på at hovedboken skal lastes. Send autentiserte forespørsler til Mac loopback-endepunktet eller det aktive iPhone eller iPad LAN-endepunktet. Hver POST til <code>/mcp</code> krever gjeldende Bearer-token. Skriving krever også La agenter registrere endringer. Discovery viser alle verktøydefinisjoner selv med opptak av. Gratisgodtgjørelsen dekker ti samlede eiendeler, kontantkonti og gjeld. Transaksjoner på eksisterende posisjoner forbruker ikke en vare.</p><p>Eksempler viser <code>params</code> av en JSON-RPC <code>tools/call</code>. Erstatt illustrative UUID-er, datoer og beløp med oppsøkte ID-er og faktiske kontodetaljer. Vellykkede lesinger returnerer JSON i <code>result.structuredContent</code> og en tekstgjengivelse i <code>content</code>. Hver verktøyoppføring beskriver resultatet. For sidelesinger, send <code>next_offset</code> som neste forskyvning til null.</p><p>En skriveforhåndsvisning returnerer <code>status: needs_confirmation</code>, <code>preview</code>, <code>confirmation</code> og <code>expires_in_seconds</code>. Klientapplikasjonen viser forhåndsvisningen, får din godkjenning og sender det samme verktøyet og argumentene pluss engangskoden. Koder er som standard ti minutter, med 2, 5, 10, 30 og 60 minutter tilgjengelig. Serveren sjekker token, innstillinger, argumenter og kode. Menneskelig godkjenning skjer i klientsøknaden. En vellykket endring returnerer normalt <code>status: recorded</code>, forhåndsvisningen, <code>change_id</code> og <code>can_undo</code>. Angre i seg selv oppretter ikke en ny endrings-ID.</p><p>Et ugyldig token returnerer HTTP 401. En avvist opprinnelse eller vert returnerer 403. Verktøyargument og låsefeil returnerer <code>result.isError</code> og en melding. Et ukjent verktøynavn er JSON-RPC −32602. Inspiser den strukturerte statusen for batchvalideringsfeil også. Fiks inndata og forhåndsvisning igjen etter en utløpt eller brukt kode.</p><p>Forespørselsteksten HTTP er begrenset til 1 MiB. Større forespørsler returnerer 413. Transaksjonsradgrensen kontrolleres separat.</p>",
+        "id": "protocol"
+      },
+      {
+        "heading": "Dato, valuta og argumentkonvensjoner",
+        "body": "<p>Bruk JSON tall for beløp, priser, mengder og gebyrer. Bruk støttede ISO-valutakoder. Rapportering er standard til basisvalutaen. Handler bruker investeringsposisjonsvalutaen og valgfritt kontantoppgjør krever en matchende kontovaluta. Bruk ISO 8601 med en offset for et handelstidsstempel. Uten forskyvning gjelder lokal enhetstid. En bar YYYY-MM-DD på en handel betyr lokal middag. Datoperiodefiltre godtar YYYY-MM-DD. Uttalelsesavstemming godtar også en IANA tidssone. Prosentandeler er brøker, så 0.05 betyr 5%.</p><p>Tabeller inkluderer obligatoriske og valgfrie felt, nestede typer og annonserte begrensninger. Utelatte verdier følger de angitte standardinnstillingene eller behandlerens betingede regler. Nye planer trenger en frekvens, CUSTOM-intervaller trenger to datoer, og et innskudd trenger nøyaktig én termin- eller forfallsspesifikasjon. Sjekk formålet med verktøyet for den aktuelle eiendelen eller posttypen. På enheten din returnerer <code>initialize</code> <code>serverInfo.version</code>. <a href=\"/mcp/tools/schema.json\">Last ned inputskjemaene og merknadene</a>.</p><p>To behandlere spesialiserer den delte valutafeltbeskrivelsen i råskjemaet. På search_assets filtrerer den resultater, uten valutabegrensninger når den utelates. Et erklæringsutbytte bruker investeringsposisjonens valuta som standard, inkludert i en avstemmingsbatch. Tabellene dokumenterer disse behandlerreglene. De nedlastbare skjemaene beholder de annonserte definisjonene.</p>"
+      },
+      {
+        "heading": "Transaksjonsbatcher, feil og gjenforsøk",
+        "body": "<p><code>record_batch_transactions</code> godtar 1–100 objekter. Hver har en <code>type</code> og de tilsvarende enkeltverktøysargumentene. Støttede typer er <code>buy</code>, <code>sell</code>, <code>cash_change</code>, <code>cash_interest</code>, <code>cash_fee</code> og <code>cash_transfer</code>. Den som ringer leverer bestillingen. Enhver ugyldig rad returnerer <code>validation_failed</code>, nullbaserte radindekser og feil uten kode. Bekreftelse forplikter radene i rekkefølge. En kastet commit-feil gjenoppretter den tidligere porteføljetilstanden. En vellykket batch logges og kan angres som en enhet. Tverrbatch-atomitet og gjenoppretting etter prosessavslutning er utenfor denne garantien.</p><p>Vanlige handler og transaksjonspartier har ingen generell ekstern handels-ID, duplikatfilter eller idempotensnøkkel. Bekreftelseskoden forhindrer avspilling av den koden. En ny forhåndsvisning kan registrere de samme handlene to ganger. Sjekk loggen og reskontro etter tapt svar. Uttalelsesutbytte og avstemming har spesifikke prøvesemantikk for <code>reference</code> og <code>batch_id</code>. Et matchende nytt forsøk kan returnere <code>already_recorded</code> med <code>operation_id</code>. Motstridende argumenter avvises. Hver avstemmingsradmatrise godtar maksimalt 1,000 oppføringer. <code>add_market_assets</code> åpner for 50 noterte beholdninger med sine egne duplikatsymbolsjekker.</p>"
+      },
+      {
+        "heading": "Ett kjøp, fra forhåndsvisning til bekreftelse",
+        "id": "confirm-a-trade",
+        "body": "<p>Erstatt prøve-UUID med en faktisk beholdning åpnet før handelsdatoen. Send forhåndsvisningsforespørselen først.</p><pre><code>{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"record_buy\",\n    \"arguments\": {\n      \"asset_id\": \"00000000-0000-4000-8000-000000000001\",\n      \"quantity\": 10,\n      \"price\": 125,\n      \"fee\": 1,\n      \"date\": \"2026-06-02T10:30:00-04:00\"\n    }\n  }\n}</code></pre><p>Sjekk enheter, pris, gebyrer, tid og investeringsposisjonen endres i structuredContent.preview. Etter godkjenning erstatter du CODE_FROM_PREVIEW med den uutløpte bekreftelsen fra det svaret. Hold investeringsposisjons-ID og alle handelsargumenter identiske.</p><pre><code>{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 2,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"record_buy\",\n    \"arguments\": {\n      \"asset_id\": \"00000000-0000-4000-8000-000000000001\",\n      \"quantity\": 10,\n      \"price\": 125,\n      \"fee\": 1,\n      \"date\": \"2026-06-02T10:30:00-04:00\",\n      \"confirmation\": \"CODE_FROM_PREVIEW\"\n    }\n  }\n}</code></pre><p>Ved suksess, sjekk status og change_id, ring deretter list_transactions med samme asset_id. For batchregistrering gjelder de samme to trinnene for hele varearrayet, inkludert rekkefølgen.</p>"
+      }
+    ],
+    "faq": [],
+    "related": [
+      "mcp",
+      "guides/bulk-investment-transactions",
+      "changelog"
+    ]
+  },
+  "changelog": {
+    "title": "Versjonshistorikk for porteføljen og MCP | WorthTrail",
+    "h1": "Versjonshistorikk for porteføljen og MCP",
+    "description": "Finn utgivelsene som introduserte Mac MCP lesing og skriving, transaksjonsbatcher, iPhone og iPad lokale økter og endringer i porteføljeytelse.",
+    "lead": "Disse milepælene identifiserer plattformen som sendte hver funksjon. Nylige oppføringer bruker UTC-datoer fra Apples versjonshistorikk. Den første Mac-utgivelsen bruker datoen som vises på den tyske butikkfronten. <a href=\"https://apps.apple.com/app/id6777620163\">Apple versjonshistorikk</a>.",
+    "sections": [
+      {
+        "heading": "1.4.69 · desember 10, 2026 · iPhone og iPad",
+        "body": "<p>Ytelse har en enklere omfangsvelger og modulbestilling. CSV-eksemplet bruker den regionale valutaen og importforhåndsvisninger bruker lokale tallformater.</p>",
+        "id": "v1-4-69"
+      },
+      {
+        "heading": "1.4.68 · desember 9, 2026 · iPhone og iPad",
+        "body": "<p>Utforsk sammensetning over tid etter valuta og filtrer aktiva, ytelse og historikk etter valuta. <a href=\"/no/guides/investment-performance/\">Les ytelsesguiden</a>.</p>",
+        "id": "v1-4-68"
+      },
+      {
+        "heading": "1.4.65 · desember 4, 2026 · iPhone, iPad og Mac",
+        "body": "<p>Forgrunns lokalnettverk Agenttilgang ankom iPhone og iPad. Masseimport fikk et AI Agent-inngangspunkt. Mac beholder loopback-tilkoblingen. <a href=\"/no/mcp/\">Sammenlign enhetsoppsett og tillatelser</a>.</p>",
+        "id": "v1-4-65"
+      },
+      {
+        "heading": "1.4.64 · desember 3, 2026 · Mac",
+        "body": "<p>Det utgitte verktøysettet inkluderer innfødte blandede transaksjonsgrupper med én forhåndsvisning og bekreftelse. Handels- og FX-gebyrer og livssyklusposter for opsjoner støttes. <a href=\"/no/mcp/tools/transactions/#record_batch_transactions\">Se batchtransaksjonsskjemaet</a>.</p>",
+        "id": "v1-4-64"
+      },
+      {
+        "heading": "1.4.57 · november 18, 2026 · iPhone og iPad",
+        "body": "<p>Skjermbildegjenkjenning på enheten og kolonnetilordnet CSV importer ekstra åpningsbeholdninger i bulk. <a href=\"/no/guides/bulk-investment-transactions/\">Velg arbeidsflyten for filen din</a>.</p>",
+        "id": "v1-4-57"
+      },
+      {
+        "heading": "1.4.46 · november 3, 2026 · Mac",
+        "body": "<p>En kumulativ inntjeningskurve ble lagt til. Lokale agenter fikk tilgang til daglig historie, beholdninger og transaksjonsposter.</p>",
+        "id": "v1-4-46"
+      },
+      {
+        "heading": "1.4.31 · oktober 10, 2026 · Første Mac MCP-utgivelse",
+        "body": "<p>Den første Mac-utgivelsen sendte lokale porteføljeforespørsler og autorisert hovedbok skriver sammen. Opptak krevde en separat bryter, forhåndsvisning og bekreftelseskode. Den moderne iPhone-skjermen forklarte Mac-oppsettet. Mobilserveren fulgte etter 1.4.65. <a href=\"/no/mcp/#security\">Les om tilgang og bekreftelse</a>.</p><p>Utgivelsesnotatene 6, 2026 iPhone introduserte Mac-funksjonen for iPhone-brukere. Den datoen identifiserer iPhone-utgivelsen.</p><p><a href=\"https://apps.apple.com/de/app/worthtrail-verm%C3%B6gen-schulden/id6777620163?platform=mac\">Tysk Mac App Store versjonslogg</a></p>",
+        "id": "v1-4-31"
+      }
+    ],
+    "faq": [],
+    "related": [
+      "mcp",
+      "mcp/tools",
+      "guides/bulk-investment-transactions"
+    ],
+    "type": "Article"
+  }
+}

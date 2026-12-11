@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dividend en controle van rekeningoverzichten | WorthTrail · Overzicht van MCP-tools</title>
+  <meta name="description" content="Dividend en controle van rekeningoverzichten. Machtigingen, invoerparameters, resultaten en voorbeeldaanroepen.">
+  <link rel="canonical" href="https://worthtrail.app/nl/mcp/tools/income/">
+  <link rel="alternate" hreflang="en" href="https://worthtrail.app/mcp/tools/income/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/mcp/tools/income/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://worthtrail.app/zh-hant/mcp/tools/income/">
+  <link rel="alternate" hreflang="de" href="https://worthtrail.app/de/mcp/tools/income/">
+  <link rel="alternate" hreflang="fr" href="https://worthtrail.app/fr/mcp/tools/income/">
+  <link rel="alternate" hreflang="es" href="https://worthtrail.app/es/mcp/tools/income/">
+  <link rel="alternate" hreflang="it" href="https://worthtrail.app/it/mcp/tools/income/">
+  <link rel="alternate" hreflang="pt-PT" href="https://worthtrail.app/pt-pt/mcp/tools/income/">
+  <link rel="alternate" hreflang="nl" href="https://worthtrail.app/nl/mcp/tools/income/">
+  <link rel="alternate" hreflang="sv" href="https://worthtrail.app/sv/mcp/tools/income/">
+  <link rel="alternate" hreflang="da" href="https://worthtrail.app/da/mcp/tools/income/">
+  <link rel="alternate" hreflang="no" href="https://worthtrail.app/no/mcp/tools/income/">
+  <link rel="alternate" hreflang="fi" href="https://worthtrail.app/fi/mcp/tools/income/">
+  <link rel="alternate" hreflang="ru" href="https://worthtrail.app/ru/mcp/tools/income/">
+  <link rel="alternate" hreflang="x-default" href="https://worthtrail.app/mcp/tools/income/">
+  <link rel="icon" type="image/png" href="/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:title" content="Dividend en controle van rekeningoverzichten | WorthTrail · Overzicht van MCP-tools">
+  <meta property="og:description" content="Dividend en controle van rekeningoverzichten. Machtigingen, invoerparameters, resultaten en voorbeeldaanroepen.">
+  <meta property="og:url" content="https://worthtrail.app/nl/mcp/tools/income/">
+  <meta property="og:image" content="https://worthtrail.app/assets/screens/nl-overview.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dividend en controle van rekeningoverzichten | WorthTrail · Overzicht van MCP-tools">
+  <meta name="twitter:description" content="Dividend en controle van rekeningoverzichten. Machtigingen, invoerparameters, resultaten en voorbeeldaanroepen.">
+  <meta name="twitter:image" content="https://worthtrail.app/assets/screens/nl-overview.webp">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Dividend en controle van rekeningoverzichten",
+      "description": "Dividend en controle van rekeningoverzichten. Machtigingen, invoerparameters, resultaten en voorbeeldaanroepen.",
+      "inLanguage": "nl",
+      "@id": "https://worthtrail.app/nl/mcp/tools/income/#article",
+      "mainEntityOfPage": {
+        "@id": "https://worthtrail.app/nl/mcp/tools/income/#page"
+      },
+      "author": {
+        "@id": "https://worthtrail.app/#publisher"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Overzicht",
+          "item": "https://worthtrail.app/nl/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Lokale MCP",
+          "item": "https://worthtrail.app/nl/mcp/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Overzicht van MCP-tools",
+          "item": "https://worthtrail.app/nl/mcp/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Dividend en controle van rekeningoverzichten",
+          "item": "https://worthtrail.app/nl/mcp/tools/income/"
+        }
+      ],
+      "@id": "https://worthtrail.app/nl/mcp/tools/income/#breadcrumbs"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://worthtrail.app/nl/mcp/tools/income/#page",
+      "url": "https://worthtrail.app/nl/mcp/tools/income/",
+      "name": "Dividend en controle van rekeningoverzichten | WorthTrail · Overzicht van MCP-tools",
+      "description": "Dividend en controle van rekeningoverzichten. Machtigingen, invoerparameters, resultaten en voorbeeldaanroepen.",
+      "inLanguage": "nl",
+      "isPartOf": {
+        "@id": "https://worthtrail.app/#website"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      },
+      "breadcrumb": {
+        "@id": "https://worthtrail.app/nl/mcp/tools/income/#breadcrumbs"
+      }
+    }
+  ]
+}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="/nl/">
+        <img src="/assets/icon-192.png" alt="WorthTrail-icoon" width="28" height="28">
+        <span>WorthTrail</span>
+      </a>
+      <nav class="nav-links" aria-label="Hoofdnavigatie">
+        <a href="/nl/">Overzicht</a>
+        <a href="/nl/faq/">FAQ</a>
+        <a href="/nl/vs/">Vergelijk</a>
+        <a href="/nl/mcp/">Lokale MCP</a>
+        <a href="/nl/support/">Ondersteuning</a>
+        <a href="/nl/privacy/">Privacy</a>
+        <details class="lang-menu">
+          <summary aria-label="Taal">NL &#9662;</summary>
+          <div class="lang-menu-panel">
+            <a href="/mcp/tools/income/"><span>English</span><span class="lang-code">EN</span></a>
+            <a href="/zh/mcp/tools/income/"><span>简体中文</span><span class="lang-code">简中</span></a>
+            <a href="/zh-hant/mcp/tools/income/"><span>繁體中文</span><span class="lang-code">繁中</span></a>
+            <a href="/de/mcp/tools/income/"><span>Deutsch</span><span class="lang-code">DE</span></a>
+            <a href="/fr/mcp/tools/income/"><span>Français</span><span class="lang-code">FR</span></a>
+            <a href="/es/mcp/tools/income/"><span>Español</span><span class="lang-code">ES</span></a>
+            <a href="/it/mcp/tools/income/"><span>Italiano</span><span class="lang-code">IT</span></a>
+            <a href="/pt-pt/mcp/tools/income/"><span>Português</span><span class="lang-code">PT</span></a>
+            <a href="/nl/mcp/tools/income/" aria-current="true"><span>Nederlands</span><span class="lang-code">NL</span></a>
+            <a href="/sv/mcp/tools/income/"><span>Svenska</span><span class="lang-code">SV</span></a>
+            <a href="/da/mcp/tools/income/"><span>Dansk</span><span class="lang-code">DA</span></a>
+            <a href="/no/mcp/tools/income/"><span>Norsk</span><span class="lang-code">NO</span></a>
+            <a href="/fi/mcp/tools/income/"><span>Suomi</span><span class="lang-code">FI</span></a>
+            <a href="/ru/mcp/tools/income/"><span>Русский</span><span class="lang-code">RU</span></a>
+          </div>
+        </details>
+        <a class="nav-cta" href="https://apps.apple.com/app/id6777620163" rel="noopener">App Store</a>
+      </nav>
+      <details class="mobile-nav">
+        <summary>Menu</summary>
+        <div class="mobile-menu-panel">
+          <a href="/nl/">Overzicht</a>
+          <a href="/nl/faq/">Veelgestelde vragen</a>
+          <a href="/nl/vs/">Alternatieven vergelijken</a>
+          <a href="/nl/mcp/">Lokale MCP-server</a>
+          <a href="/nl/support/">Ondersteuning</a>
+          <a href="/nl/privacy/">Privacybeleid</a>
+          <details class="mobile-lang">
+            <summary>Taal · Nederlands</summary>
+            <div class="mobile-lang-grid">
+              <a href="/mcp/tools/income/">English</a>
+              <a href="/zh/mcp/tools/income/">简体中文</a>
+              <a href="/zh-hant/mcp/tools/income/">繁體中文</a>
+              <a href="/de/mcp/tools/income/">Deutsch</a>
+              <a href="/fr/mcp/tools/income/">Français</a>
+              <a href="/es/mcp/tools/income/">Español</a>
+              <a href="/it/mcp/tools/income/">Italiano</a>
+              <a href="/pt-pt/mcp/tools/income/">Português</a>
+              <a href="/nl/mcp/tools/income/" aria-current="true">Nederlands</a>
+              <a href="/sv/mcp/tools/income/">Svenska</a>
+              <a href="/da/mcp/tools/income/">Dansk</a>
+              <a href="/no/mcp/tools/income/">Norsk</a>
+              <a href="/fi/mcp/tools/income/">Suomi</a>
+              <a href="/ru/mcp/tools/income/">Русский</a>
+            </div>
+          </details>
+          <a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163" rel="noopener">Download in de App Store</a>
+        </div>
+      </details>
+    </div>
+  </header>
+<div class="container-narrow crumbs"><a href="/nl/">Overzicht</a> / <a href="/nl/mcp/">Lokale MCP</a> / <a href="/nl/mcp/tools/">Overzicht van MCP-tools</a> / <span aria-current="page">Dividend en controle van rekeningoverzichten</span></div>
+<main>
+  <header class="hero"><div class="hero-compact">
+    <h1>Dividend en controle van rekeningoverzichten</h1>
+    <p class="lead">Dividend en controle van rekeningoverzichten. Machtigingen, invoerparameters, resultaten en voorbeeldaanroepen. Gecontroleerd voor v1.4.69. Lees de <a href="/nl/mcp/tools/#protocol">regels voor machtigingen, antwoorden, fouten en herhaalde verzoeken</a>.</p>
+  </div></header>
+  <div class="page-sections container-narrow"><section><h2>Tools op deze pagina</h2><ul class="tool-index"><li><a href="#get_dividend_forecast"><code>get_dividend_forecast</code></a></li><li><a href="#get_dividend_settings"><code>get_dividend_settings</code></a></li><li><a href="#get_reconciliation"><code>get_reconciliation</code></a></li><li><a href="#list_dividend_events"><code>list_dividend_events</code></a></li><li><a href="#list_dividends"><code>list_dividends</code></a></li><li><a href="#record_reconciliation"><code>record_reconciliation</code></a></li><li><a href="#record_statement_dividend"><code>record_statement_dividend</code></a></li><li><a href="#set_dividend_basis_tag_group"><code>set_dividend_basis_tag_group</code></a></li><li><a href="#set_dividend_ignored"><code>set_dividend_ignored</code></a></li><li><a href="#update_dividend_default"><code>update_dividend_default</code></a></li><li><a href="#update_dividend_record"><code>update_dividend_record</code></a></li><li><a href="#update_dividend_setting"><code>update_dividend_setting</code></a></li></ul></section><section id="get_dividend_forecast" class="tool"><h2><code>get_dividend_forecast</code></h2><p>Lezen · agenttoegang inschakelen en de app ontgrendelen</p><p>Het antwoord bevat aangekondigde en geschatte dividenden voor de komende twaalf maanden per maand, betaling en holding.</p><p>Resultaatvelden (indien van toepassing) · <code>currency</code> · <code>next_twelve_months</code> · <code>months</code> · <code>payments</code> · <code>holdings</code></p><p>Deze tool gebruikt geen invoerparameters.</p><h3>Voorbeeldaanroep · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;get_dividend_forecast&quot;,
+  &quot;arguments&quot;: {}
+}</code></pre></section>
+<section id="get_dividend_settings" class="tool"><h2><code>get_dividend_settings</code></h2><p>Lezen · agenttoegang inschakelen en de app ontgrendelen</p><p>Het antwoord bevat instellingen voor dividendboeking op holdingniveau en standaard op tagniveau.</p><p>Resultaatvelden (indien van toepassing) · <code>basis_tag_group</code> · <code>defaults</code> · <code>holdings</code></p><p>Deze tool gebruikt geen invoerparameters.</p><h3>Voorbeeldaanroep · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;get_dividend_settings&quot;,
+  &quot;arguments&quot;: {}
+}</code></pre></section>
+<section id="get_reconciliation" class="tool"><h2><code>get_reconciliation</code></h2><p>Lezen · agenttoegang inschakelen en de app ontgrendelen</p><p>Het antwoord bevat hoeveelheden en contant geld bij het afsluiten van het afschrift en verschillen ten opzichte van de opgegeven verwachtingen.</p><p>Resultaatvelden (indien van toepassing) · <code>time_zone</code> · <code>cutoff_exclusive</code> · <code>positions</code> · <code>cash_accounts</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parameter</th><th scope="col">Type en verplichting</th><th scope="col">Betekenis, standaardwaarden en beperkingen</th></tr></thead><tbody><tr><th scope="row"><code>date</code></th><td>string<br>Vereist</td><td>Afrekening sluitingsdag, inclusief.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>cash_account_id</code></th><td>string<br>Optioneel</td><td>Beperk contant geld op deze rekening; zonder tag, inclusief effecten die via deze tag zijn afgewikkeld.</td></tr><tr><th scope="row"><code>expected_cash</code></th><td>object<br>Optioneel</td><td>Account-ID van het verwachte eindsaldo.<div class="parameter-rule">additionalProperties = {&quot;type&quot;: &quot;number&quot;}</div></td></tr><tr><th scope="row"><code>expected_quantities</code></th><td>object<br>Optioneel</td><td>Item-ID voor verwachte eindeenheden. Weggelaten posities blijven onvergelijkbaar.<div class="parameter-rule">additionalProperties = {&quot;type&quot;: &quot;number&quot;}</div></td></tr><tr><th scope="row"><code>limit</code></th><td>integer<br>Optioneel</td><td>Standaard ingesteld op 200.<div class="parameter-rule">maximum = 2000 / minimum = 1</div></td></tr><tr><th scope="row"><code>offset</code></th><td>integer<br>Optioneel</td><td>Rijen om over te slaan, voor de volgende pagina. Standaard ingesteld op 0.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>start_date</code></th><td>string<br>Optioneel</td><td>Eerste dag van ondersteunende grootboekposten, inclusief.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>tag_id</code></th><td>string<br>Optioneel</td><td>Taggen van list_tags.</td></tr><tr><th scope="row"><code>time_zone</code></th><td>string<br>Optioneel</td><td>IANA tijdzone, zoals America/New_York. Standaard ingesteld op de tijdzone voor portfoliorapportage.</td></tr></tbody></table></div><h3>Voorbeeldaanroep · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;get_reconciliation&quot;,
+  &quot;arguments&quot;: {
+    &quot;date&quot;: &quot;2026-06-30&quot;,
+    &quot;time_zone&quot;: &quot;America/New_York&quot;,
+    &quot;expected_cash&quot;: {
+      &quot;00000000-0000-4000-8000-000000000002&quot;: 500
+    }
+  }
+}</code></pre></section>
+<section id="list_dividend_events" class="tool"><h2><code>list_dividend_events</code></h2><p>Lezen · agenttoegang inschakelen en de app ontgrendelen</p><p>Het antwoord bevat dividendgebeurtenissen van de aanbieder en bedragen per eenheid voor holdings.</p><p>Resultaatvelden (indien van toepassing) · <code>holdings</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parameter</th><th scope="col">Type en verplichting</th><th scope="col">Betekenis, standaardwaarden en beperkingen</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>Optioneel</td><td>Alleen de gebeurtenissen van dit item.</td></tr></tbody></table></div><h3>Voorbeeldaanroep · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;list_dividend_events&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;
+  }
+}</code></pre></section>
+<section id="list_dividends" class="tool"><h2><code>list_dividends</code></h2><p>Lezen · agenttoegang inschakelen en de app ontgrendelen</p><p>Het antwoord bevat gepagineerde dividendrecords op ex-datum, inclusief bedragen en boekingsstatus.</p><p>Resultaatvelden (indien van toepassing) · <code>records</code> · <code>next_offset</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parameter</th><th scope="col">Type en verplichting</th><th scope="col">Betekenis, standaardwaarden en beperkingen</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>Optioneel</td><td>Alleen de dividenden van dit actief.</td></tr><tr><th scope="row"><code>end_date</code></th><td>string<br>Optioneel</td><td>Ex-dividend op of vóór deze dag.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>limit</code></th><td>integer<br>Optioneel</td><td>Standaard ingesteld op 200.<div class="parameter-rule">maximum = 5000 / minimum = 1</div></td></tr><tr><th scope="row"><code>offset</code></th><td>integer<br>Optioneel</td><td>Rijen om over te slaan, voor de volgende pagina. Standaard ingesteld op 0.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>start_date</code></th><td>string<br>Optioneel</td><td>Ex-dividend op of na deze dag.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>state</code></th><td>string<br>Optioneel</td><td><div class="parameter-rule">pending · paid · ignored</div></td></tr></tbody></table></div><h3>Voorbeeldaanroep · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;list_dividends&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;,
+    &quot;limit&quot;: 20
+  }
+}</code></pre></section>
+<section id="record_reconciliation" class="tool"><h2><code>record_reconciliation</code></h2><p>Schrijven · registratie toestaan en voorbeeld bevestigen</p><p>Deze tool toont een voorbeeld voordat hij de volgende wijziging registreert: afschriftcorrecties samen. Een stabiele batch_id maakt een passende nieuwe poging mogelijk. Hergebruik ervan met andere argumenten mislukt.</p><p>Resultaatvelden (indien van toepassing) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parameter</th><th scope="col">Type en verplichting</th><th scope="col">Betekenis, standaardwaarden en beperkingen</th></tr></thead><tbody><tr><th scope="row"><code>batch_id</code></th><td>string<br>Vereist</td><td>Uniek, stabiel afschrift- of correctie-ID.</td></tr><tr><th scope="row"><code>cash_entries</code></th><td>array[object]<br>Optioneel</td><td>—</td></tr><tr><th scope="row"><code>cash_entries[].amount</code></th><td>number<br>Vereist</td><td>—</td></tr><tr><th scope="row"><code>cash_entries[].date</code></th><td>string<br>Vereist</td><td>Wanneer het gebeurde: ISO 8601 (lokale tijd als er geen tijdsverschil is), of YYYY-MM-DD voor de middag van die dag. Standaard ingesteld op nu. Kan niet in de toekomst.</td></tr><tr><th scope="row"><code>cash_entries[].cash_account_id</code></th><td>string<br>Optioneel</td><td>Geldrekening voor een nieuwe aanpassing.</td></tr><tr><th scope="row"><code>cash_entries[].cash_entry_id</code></th><td>string<br>Optioneel</td><td>Bestaande handmatige contante aanpassing om te bewerken.</td></tr><tr><th scope="row"><code>cash_entries[].note</code></th><td>string<br>Optioneel</td><td>Optionele opmerking weergegeven in WorthTrail.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>cash_entries[].reference</code></th><td>string<br>Optioneel</td><td>Unieke, stabiele ID voor een nieuwe aanpassing.</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>Optioneel</td><td>Afsluitdatum voor het overzicht van de contanten.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>dividend_edits</code></th><td>array[object]<br>Optioneel</td><td><div class="parameter-rule">Cash-dividendargumenten vanaf update_dividend_record, zonder bevestiging of accept_provider_revision.</div></td></tr><tr><th scope="row"><code>dividends</code></th><td>array[object]<br>Optioneel</td><td>—</td></tr><tr><th scope="row"><code>dividends[].asset_id</code></th><td>string<br>Vereist</td><td>Open of gesloten holding.</td></tr><tr><th scope="row"><code>dividends[].ex_dividend_date</code></th><td>string<br>Vereist</td><td>Ex-dividenddatum zoals weergegeven op het overzicht.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>dividends[].gross_amount</code></th><td>number<br>Vereist</td><td><div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>dividends[].payment_date</code></th><td>string<br>Vereist</td><td>Betaaldatum zoals vermeld op het afschrift.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>dividends[].reference</code></th><td>string<br>Vereist</td><td>Unieke, stabiele dividend-ID.</td></tr><tr><th scope="row"><code>dividends[].withholding_amount</code></th><td>number<br>Vereist</td><td><div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>dividends[].cash_account_id</code></th><td>string<br>Optioneel</td><td>Geldontvangstrekening. Alleen weglaten voor inkomen.</td></tr><tr><th scope="row"><code>dividends[].currency</code></th><td>string<br>Optioneel</td><td>Valuta van het dividend. Standaard wordt de valuta van de positie gebruikt.</td></tr><tr><th scope="row"><code>dividends[].eligible_quantity</code></th><td>number<br>Optioneel</td><td><div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>dividends[].existing_cash_entry_ids</code></th><td>array[string]<br>Optioneel</td><td>Bestaande handmatige aanpassingen voor bruto, inhoudingen en kosten, in die volgorde. Laat nul poten weg.</td></tr><tr><th scope="row"><code>dividends[].fees</code></th><td>number<br>Optioneel</td><td><div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>dividends[].kind</code></th><td>string<br>Optioneel</td><td><div class="parameter-rule">regular · special</div></td></tr><tr><th scope="row"><code>dividends[].record_id</code></th><td>string<br>Optioneel</td><td>Bestaand providerrecord om indien nodig te vervangen.</td></tr><tr><th scope="row"><code>expected_cash</code></th><td>object<br>Optioneel</td><td>Geldrekening-ID van het verwachte eindsaldo.<div class="parameter-rule">additionalProperties = {&quot;type&quot;: &quot;number&quot;}</div></td></tr><tr><th scope="row"><code>repair_closed_dividends</code></th><td>boolean<br>Optioneel</td><td>Negeer onbewerkte providerrecords waarvan de ex-dag na de sluiting ligt. Geldt voor alle bedrijven, tenzij tag_id wordt opgegeven.</td></tr><tr><th scope="row"><code>tag_id</code></th><td>string<br>Optioneel</td><td>Beperk de getroffen activa en accounts tot deze tag vanaf list_tags.</td></tr><tr><th scope="row"><code>time_zone</code></th><td>string<br>Optioneel</td><td>Verklaring IANA tijdzone, zoals America/New_York.</td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Optioneel</td><td>De code uit de preview van deze tool. Laat het weg om het voorbeeld te krijgen.</td></tr></tbody></table></div><h3>Voorbeeldaanroep · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_reconciliation&quot;,
+  &quot;arguments&quot;: {
+    &quot;batch_id&quot;: &quot;example-june-cash&quot;,
+    &quot;cash_entries&quot;: [
+      {
+        &quot;cash_account_id&quot;: &quot;00000000-0000-4000-8000-000000000002&quot;,
+        &quot;amount&quot;: 5,
+        &quot;date&quot;: &quot;2026-06-02&quot;,
+        &quot;reference&quot;: &quot;example-cash-01&quot;
+      }
+    ]
+  }
+}</code></pre></section>
+<section id="record_statement_dividend" class="tool"><h2><code>record_statement_dividend</code></h2><p>Schrijven · registratie toestaan en voorbeeld bevestigen</p><p>Deze tool toont een voorbeeld voordat de volgende wijziging wordt vastgelegd: een exact overzicht van het dividend met brutobedrag, inhoudingen en kosten, eventueel ter vervanging van een gekoppeld leveranciersrecord.</p><p>Resultaatvelden (indien van toepassing) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parameter</th><th scope="col">Type en verplichting</th><th scope="col">Betekenis, standaardwaarden en beperkingen</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>Vereist</td><td>Open of gesloten holding.</td></tr><tr><th scope="row"><code>ex_dividend_date</code></th><td>string<br>Vereist</td><td>Ex-dividenddatum zoals weergegeven op het overzicht.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>gross_amount</code></th><td>number<br>Vereist</td><td><div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>payment_date</code></th><td>string<br>Vereist</td><td>Betaaldatum zoals vermeld op het afschrift.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>reference</code></th><td>string<br>Vereist</td><td>Unieke, stabiele dividend-ID.</td></tr><tr><th scope="row"><code>withholding_amount</code></th><td>number<br>Vereist</td><td><div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>cash_account_id</code></th><td>string<br>Optioneel</td><td>Geldontvangstrekening. Alleen weglaten voor inkomen.</td></tr><tr><th scope="row"><code>currency</code></th><td>string<br>Optioneel</td><td>Valuta van het dividend. Standaard wordt de valuta van de positie gebruikt.</td></tr><tr><th scope="row"><code>eligible_quantity</code></th><td>number<br>Optioneel</td><td><div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>existing_cash_entry_ids</code></th><td>array[string]<br>Optioneel</td><td>Bestaande handmatige aanpassingen voor bruto, inhoudingen en kosten, in die volgorde. Laat nul poten weg.</td></tr><tr><th scope="row"><code>fees</code></th><td>number<br>Optioneel</td><td><div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>kind</code></th><td>string<br>Optioneel</td><td><div class="parameter-rule">regular · special</div></td></tr><tr><th scope="row"><code>record_id</code></th><td>string<br>Optioneel</td><td>Bestaand providerrecord om indien nodig te vervangen.</td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Optioneel</td><td>De code uit de preview van deze tool. Laat het weg om het voorbeeld te krijgen.</td></tr></tbody></table></div><h3>Voorbeeldaanroep · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_statement_dividend&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;,
+    &quot;reference&quot;: &quot;example-dividend-01&quot;,
+    &quot;ex_dividend_date&quot;: &quot;2026-05-15&quot;,
+    &quot;payment_date&quot;: &quot;2026-06-02&quot;,
+    &quot;gross_amount&quot;: 20,
+    &quot;withholding_amount&quot;: 3,
+    &quot;cash_account_id&quot;: &quot;00000000-0000-4000-8000-000000000002&quot;
+  }
+}</code></pre></section>
+<section id="set_dividend_basis_tag_group" class="tool"><h2><code>set_dividend_basis_tag_group</code></h2><p>Schrijven · registratie toestaan en voorbeeld bevestigen</p><p>Deze tool toont een voorbeeld voordat de volgende wijziging wordt vastgelegd: het selecteren van de taggroep die de standaarddividendwaarden bepaalt.</p><p>Resultaatvelden (indien van toepassing) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parameter</th><th scope="col">Type en verplichting</th><th scope="col">Betekenis, standaardwaarden en beperkingen</th></tr></thead><tbody><tr><th scope="row"><code>tag_group_id</code></th><td>string | null<br>Vereist</td><td>Vanaf list_tags; null voor geen.</td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Optioneel</td><td>De code uit de preview van deze tool. Laat het weg om het voorbeeld te krijgen.</td></tr></tbody></table></div><h3>Voorbeeldaanroep · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;set_dividend_basis_tag_group&quot;,
+  &quot;arguments&quot;: {
+    &quot;tag_group_id&quot;: &quot;00000000-0000-4000-8000-000000000006&quot;
+  }
+}</code></pre></section>
+<section id="set_dividend_ignored" class="tool"><h2><code>set_dividend_ignored</code></h2><p>Schrijven · registratie toestaan en voorbeeld bevestigen</p><p>Deze tool toont een voorbeeld voordat het de volgende wijziging vastlegt: het negeren of herstellen van een dividendrecord.</p><p>Resultaatvelden (indien van toepassing) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parameter</th><th scope="col">Type en verplichting</th><th scope="col">Betekenis, standaardwaarden en beperkingen</th></tr></thead><tbody><tr><th scope="row"><code>ignored</code></th><td>boolean<br>Vereist</td><td>—</td></tr><tr><th scope="row"><code>record_id</code></th><td>string<br>Vereist</td><td>Vanaf list_dividends.</td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Optioneel</td><td>De code uit de preview van deze tool. Laat het weg om het voorbeeld te krijgen.</td></tr></tbody></table></div><h3>Voorbeeldaanroep · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;set_dividend_ignored&quot;,
+  &quot;arguments&quot;: {
+    &quot;record_id&quot;: &quot;00000000-0000-4000-8000-000000000004&quot;,
+    &quot;ignored&quot;: true
+  }
+}</code></pre></section>
+<section id="update_dividend_default" class="tool"><h2><code>update_dividend_default</code></h2><p>Schrijven · registratie toestaan en voorbeeld bevestigen</p><p>Deze tool toont een voorbeeld voordat de volgende wijziging wordt vastgelegd: het wijzigen van de standaarddividendinstellingen voor een tag of niet-getagde holdings.</p><p>Resultaatvelden (indien van toepassing) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parameter</th><th scope="col">Type en verplichting</th><th scope="col">Betekenis, standaardwaarden en beperkingen</th></tr></thead><tbody><tr><th scope="row"><code>default_id</code></th><td>string<br>Vereist</td><td>Gebruik een tag-ID uit de groep die de dividendinstellingen bepaalt, of de letterlijke untagged. Zie get_dividend_settings.</td></tr><tr><th scope="row"><code>cash_accounts</code></th><td>object<br>Optioneel</td><td>Valutacode → contantrekening-ID in die valuta, of null om deze te wissen. Valuta&#x27;s die zijn weggelaten, behouden die van hen.<div class="parameter-rule">additionalProperties = {&quot;type&quot;: [&quot;string&quot;, &quot;null&quot;]}</div></td></tr><tr><th scope="row"><code>receipt_method</code></th><td>string<br>Optioneel</td><td><div class="parameter-rule">cash · reinvested</div></td></tr><tr><th scope="row"><code>update_existing_records</code></th><td>boolean<br>Optioneel</td><td>Herbereken ook bestaande records tegen het vorige tarief. Standaard ingesteld op false.</td></tr><tr><th scope="row"><code>withholding_rate</code></th><td>number | null<br>Optioneel</td><td>Bronbelastingtarief als decimaal. Gebruik null voor geen bronbelasting.<div class="parameter-rule">maximum = 1 / minimum = 0</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Optioneel</td><td>De code uit de preview van deze tool. Laat het weg om het voorbeeld te krijgen.</td></tr></tbody></table></div><h3>Voorbeeldaanroep · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;update_dividend_default&quot;,
+  &quot;arguments&quot;: {
+    &quot;default_id&quot;: &quot;untagged&quot;,
+    &quot;withholding_rate&quot;: 0.15
+  }
+}</code></pre></section>
+<section id="update_dividend_record" class="tool"><h2><code>update_dividend_record</code></h2><p>Schrijven · registratie toestaan en voorbeeld bevestigen</p><p>Deze tool toont een voorbeeld voordat de volgende wijziging wordt doorgevoerd: het bewerken van de datums, boekingen of bedragen van een dividend. Verklaringsrecords accepteren ook exacte bruto-inhoud, inhoudingen en kosten.</p><p>Resultaatvelden (indien van toepassing) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parameter</th><th scope="col">Type en verplichting</th><th scope="col">Betekenis, standaardwaarden en beperkingen</th></tr></thead><tbody><tr><th scope="row"><code>record_id</code></th><td>string<br>Vereist</td><td>Vanaf list_dividends.</td></tr><tr><th scope="row"><code>accept_provider_revision</code></th><td>boolean<br>Optioneel</td><td>Neem in plaats daarvan de nieuwere waarden van de gegevensbron; niets anders voorbij.</td></tr><tr><th scope="row"><code>amount_per_unit</code></th><td>number<br>Optioneel</td><td>Dividend per eenheid vóór belastingen, in de valuta van het record.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>cash_account_id</code></th><td>string | null<br>Optioneel</td><td>Met contant geld: de geldrekening waarop het wordt gestort, in de valuta van het record; null registreert het alleen als inkomen. Een ontvangstbewijs dat afwijkt van de instelling van de investeringspositie geldt alleen voor dit record.</td></tr><tr><th scope="row"><code>eligible_quantity</code></th><td>number<br>Optioneel</td><td>Participaties die in aanmerking kwamen op de ex-dividenddag.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>fees</code></th><td>number<br>Optioneel</td><td>Exacte kosten op een overzichtsdividend.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>gross_amount</code></th><td>number<br>Optioneel</td><td>Totaal brutodividend vóór aftrek, precies zoals weergegeven op de makelaarsverklaring.<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>payment_date</code></th><td>string<br>Optioneel</td><td>De betaaldag.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>receipt_method</code></th><td>string<br>Optioneel</td><td><div class="parameter-rule">cash · reinvested</div></td></tr><tr><th scope="row"><code>reinvested_quantity</code></th><td>number | null<br>Optioneel</td><td>Geef voor reinvested op hoeveel eenheden er met het dividend zijn gekocht. Gebruik null om het aantal te berekenen op basis van de slotkoers op de betaaldatum.<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>withholding_amount</code></th><td>number<br>Optioneel</td><td>Het exacte bedrag aan ingehouden belasting op het dividend, zoals weergegeven op de makelaarsverklaring.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>withholding_rate</code></th><td>number<br>Optioneel</td><td>Bronbelastingtarief als decimaal, b.v. 0.1 voor 10%.<div class="parameter-rule">maximum = 1 / minimum = 0</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Optioneel</td><td>De code uit de preview van deze tool. Laat het weg om het voorbeeld te krijgen.</td></tr></tbody></table></div><h3>Voorbeeldaanroep · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;update_dividend_record&quot;,
+  &quot;arguments&quot;: {
+    &quot;record_id&quot;: &quot;00000000-0000-4000-8000-000000000004&quot;,
+    &quot;payment_date&quot;: &quot;2026-06-03&quot;
+  }
+}</code></pre></section>
+<section id="update_dividend_setting" class="tool"><h2><code>update_dividend_setting</code></h2><p>Schrijven · registratie toestaan en voorbeeld bevestigen</p><p>Deze tool toont een voorbeeld voordat de volgende wijziging wordt vastgelegd: het wijzigen van de dividendbehandeling of het inhouden van een beleggingspositie.</p><p>Resultaatvelden (indien van toepassing) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parameter</th><th scope="col">Type en verplichting</th><th scope="col">Betekenis, standaardwaarden en beperkingen</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>Vereist</td><td>Een holding met dividenden, vanaf get_dividend_settings.</td></tr><tr><th scope="row"><code>cash_account_id</code></th><td>string | null<br>Optioneel</td><td>Met contant geld: de rekening in de valuta van de beleggingspositie; null registreert dividenden alleen als inkomen.</td></tr><tr><th scope="row"><code>receipt_method</code></th><td>string<br>Optioneel</td><td><div class="parameter-rule">cash · reinvested</div></td></tr><tr><th scope="row"><code>update_existing_records</code></th><td>boolean<br>Optioneel</td><td>Herbereken ook bestaande records tegen het vorige tarief. Standaard ingesteld op false (alleen toekomstige dividenden).</td></tr><tr><th scope="row"><code>withholding_rate</code></th><td>number | null<br>Optioneel</td><td>Bronbelastingtarief als decimaal. Gebruik null voor geen bronbelasting.<div class="parameter-rule">maximum = 1 / minimum = 0</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Optioneel</td><td>De code uit de preview van deze tool. Laat het weg om het voorbeeld te krijgen.</td></tr></tbody></table></div><h3>Voorbeeldaanroep · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;update_dividend_setting&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;,
+    &quot;withholding_rate&quot;: 0.15
+  }
+}</code></pre></section><section><h2>Gerelateerde handleidingen</h2><ul><li><a href="/nl/mcp/tools/">Overzicht van MCP-tools</a></li><li><a href="/nl/mcp/">Vermogen opvragen en beleggingstransacties vastleggen</a></li><li><a href="/nl/changelog/">Versiegeschiedenis van de portefeuille en MCP</a></li></ul></section>
+    <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163">Download in de App Store</a></p>
+  </div>
+</main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://apps.apple.com/app/id6777620163" rel="noopener">App Store</a>
+        <a href="/nl/">Overzicht</a>
+        <a href="/nl/faq/">FAQ</a>
+        <a href="/nl/vs/">Vergelijk</a>
+        <a href="/nl/mcp/">Lokale MCP</a>
+        <a href="/nl/privacy/">Privacybeleid</a>
+        <a href="/nl/support/">Ondersteuning</a>
+        <a href="/nl/mcp/tools/">Overzicht van MCP-tools</a>
+        <a href="/nl/changelog/">Versiegeschiedenis</a>
+        <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
+      </div>
+      <p class="disclaimer">WorthTrail is uitsluitend bedoeld voor persoonlijke vermogensregistratie en -analyse en geeft geen beleggingsadvies. Koersgegevens kunnen vertraagd, onvolledig of onnauwkeurig zijn. Raadpleeg altijd uw eigen rekeningen en officiële afschriften.</p>
+    </div>
+  </footer>
+</body></html>

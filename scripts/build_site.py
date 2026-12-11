@@ -80,9 +80,7 @@ def output_file(lang_cfg: dict, page: str) -> pathlib.Path:
 
 
 def translations(page: str) -> list[dict]:
-    if page in PAGES:
-        return LANGUAGES
-    return LANGUAGES[:1] if page.startswith("vs/") else LANGUAGES[:2]
+    return LANGUAGES[:1] if page.startswith("vs/") else LANGUAGES
 
 
 def alternates(page: str) -> dict[str, str]:
@@ -173,12 +171,10 @@ def render_footer(lang_cfg: dict, data: dict, current_page: str) -> str:
     ]:
         if page != current_page:
             links.append(f'<a href="{page_path(lang_cfg, page)}">{e(nav[key])}</a>')
-    if lang_cfg["id"] in ("en", "zh-Hans"):
-        zh = lang_cfg["id"] == "zh-Hans"
-        for route, label in (("mcp/tools", "MCP 工具参考" if zh else "MCP tool reference"),
-                             ("changelog", "版本更新" if zh else "Release history")):
-            if route != current_page:
-                links.append(f'<a href="{page_path(lang_cfg, route)}">{label}</a>')
+    labels = data["reference"]["labels"]
+    for route, label in (("mcp/tools", labels["directory"]), ("changelog", labels["release"])):
+        if route != current_page:
+            links.append(f'<a href="{page_path(lang_cfg, route)}">{e(label)}</a>')
     links.append(f'<a href="mailto:{SUPPORT_EMAIL}">{SUPPORT_EMAIL}</a>')
 
     return f"""  <footer class="site-footer">
@@ -641,7 +637,7 @@ def render_mcp(lang_cfg: dict, data: dict) -> str:
     examples = "\n        ".join(f"<li><em>{e(q)}</em></li>" for q in m["example_questions"])
     security = "\n        ".join(f"<li>{item}</li>" for item in m["security_items_html"])
 
-    guide_callout = related_section(m.get("related", []), lang_cfg["id"] == "zh-Hans")
+    guide_callout = related_section(m["related"], data["reference"]["labels"]["related"])
     workflows = sections_html(m.get("workflows", []))
     head = render_head(lang_cfg, "mcp", m["title"], m["meta_description"], json_ld=json_ld)
     return f"""{head}
@@ -1108,12 +1104,12 @@ def render_sitemap(routes: list[tuple[dict, str]]) -> str:
 
 
 def render_article(cfg: dict, data: dict, page: str, article: dict) -> str:
-    zh = cfg["id"] == "zh-Hans"
+    labels = data["reference"]["labels"]
     crumbs = [{"name": data["nav"]["overview"], "path": page_path(cfg, "home")}]
     if page.startswith("mcp/"):
         crumbs.append({"name": data["nav"]["mcp"], "path": page_path(cfg, "mcp")})
         if page.startswith("mcp/tools/"):
-            crumbs.append({"name": "工具参考" if zh else "Tool reference", "path": page_path(cfg, "mcp/tools")})
+            crumbs.append({"name": labels["directory"], "path": page_path(cfg, "mcp/tools")})
     crumbs.append({"name": article["h1"], "path": page_path(cfg, page)})
     graph = [{"@type": article.get("type", "TechArticle"), "headline": article["h1"],
               "description": article["description"], "inLanguage": cfg["html_lang"]},
@@ -1121,8 +1117,8 @@ def render_article(cfg: dict, data: dict, page: str, article: dict) -> str:
                  {"@type": "ListItem", "position": i, "name": c["name"], "item": SITE_ORIGIN + c["path"]}
                  for i, c in enumerate(crumbs, 1)]}]
     head = render_head(cfg, page, article["title"], article["description"], json_ld={"@graph": graph})
-    body = render_body(article, zh)
-    related = related_section(article.get("related", []), zh)
+    body = render_body(article, labels["faq"])
+    related = related_section(article.get("related", []), labels["related"])
     return f"""{head}
 <body>
 {render_header(cfg, data, page)}
@@ -1159,10 +1155,12 @@ def build() -> int:
         if not path.exists():
             print(f"ERROR: missing content file {path}", file=sys.stderr)
             return 1
-        loaded[cfg["id"]] = json.loads(path.read_text(encoding="utf-8"))
+        data = json.loads(path.read_text(encoding="utf-8"))
+        data["reference"] = json.loads((CONTENT_DIR / "reference" / path.name).read_text(encoding="utf-8"))
+        loaded[cfg["id"]] = data
 
     catalog = json.loads((CONTENT_DIR / "mcp-tools.json").read_text())
-    articles = load_articles(CONTENT_DIR, catalog, RELEASE)
+    articles = load_articles(CONTENT_DIR, catalog, RELEASE, LANGUAGES, loaded)
     routes = []
     for cfg in LANGUAGES:
         data = loaded[cfg["id"]]
@@ -1187,7 +1185,7 @@ def build() -> int:
             routes.append((cfg, page))
     (DOCS_DIR / "robots.txt").write_text(render_robots(), encoding="utf-8")
     (DOCS_DIR / "sitemap.xml").write_text(render_sitemap(routes), encoding="utf-8")
-    render_llms(DOCS_DIR, SITE_ORIGIN, APP_STORE_URL, loaded, articles, catalog)
+    render_llms(DOCS_DIR, SITE_ORIGIN, APP_STORE_URL, loaded, articles, catalog, LANGUAGES)
     print(f"Generated {len(routes)} static pages, sitemap, robots and both Markdown indexes.")
     return 0
 

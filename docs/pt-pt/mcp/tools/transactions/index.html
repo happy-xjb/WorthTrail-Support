@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Operações de investimento e movimentos de numerário | WorthTrail · Referência das ferramentas MCP</title>
+  <meta name="description" content="Operações de investimento e movimentos de numerário. Permissões, parâmetros, resultados e exemplos de chamadas.">
+  <link rel="canonical" href="https://worthtrail.app/pt-pt/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="en" href="https://worthtrail.app/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://worthtrail.app/zh-hant/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="de" href="https://worthtrail.app/de/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="fr" href="https://worthtrail.app/fr/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="es" href="https://worthtrail.app/es/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="it" href="https://worthtrail.app/it/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="pt-PT" href="https://worthtrail.app/pt-pt/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="nl" href="https://worthtrail.app/nl/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="sv" href="https://worthtrail.app/sv/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="da" href="https://worthtrail.app/da/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="no" href="https://worthtrail.app/no/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="fi" href="https://worthtrail.app/fi/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="ru" href="https://worthtrail.app/ru/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="x-default" href="https://worthtrail.app/mcp/tools/transactions/">
+  <link rel="icon" type="image/png" href="/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:title" content="Operações de investimento e movimentos de numerário | WorthTrail · Referência das ferramentas MCP">
+  <meta property="og:description" content="Operações de investimento e movimentos de numerário. Permissões, parâmetros, resultados e exemplos de chamadas.">
+  <meta property="og:url" content="https://worthtrail.app/pt-pt/mcp/tools/transactions/">
+  <meta property="og:image" content="https://worthtrail.app/assets/screens/pt-pt-overview.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Operações de investimento e movimentos de numerário | WorthTrail · Referência das ferramentas MCP">
+  <meta name="twitter:description" content="Operações de investimento e movimentos de numerário. Permissões, parâmetros, resultados e exemplos de chamadas.">
+  <meta name="twitter:image" content="https://worthtrail.app/assets/screens/pt-pt-overview.webp">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Operações de investimento e movimentos de numerário",
+      "description": "Operações de investimento e movimentos de numerário. Permissões, parâmetros, resultados e exemplos de chamadas.",
+      "inLanguage": "pt-PT",
+      "@id": "https://worthtrail.app/pt-pt/mcp/tools/transactions/#article",
+      "mainEntityOfPage": {
+        "@id": "https://worthtrail.app/pt-pt/mcp/tools/transactions/#page"
+      },
+      "author": {
+        "@id": "https://worthtrail.app/#publisher"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Visão geral",
+          "item": "https://worthtrail.app/pt-pt/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "MCP local",
+          "item": "https://worthtrail.app/pt-pt/mcp/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Referência das ferramentas MCP",
+          "item": "https://worthtrail.app/pt-pt/mcp/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Operações de investimento e movimentos de numerário",
+          "item": "https://worthtrail.app/pt-pt/mcp/tools/transactions/"
+        }
+      ],
+      "@id": "https://worthtrail.app/pt-pt/mcp/tools/transactions/#breadcrumbs"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://worthtrail.app/pt-pt/mcp/tools/transactions/#page",
+      "url": "https://worthtrail.app/pt-pt/mcp/tools/transactions/",
+      "name": "Operações de investimento e movimentos de numerário | WorthTrail · Referência das ferramentas MCP",
+      "description": "Operações de investimento e movimentos de numerário. Permissões, parâmetros, resultados e exemplos de chamadas.",
+      "inLanguage": "pt-PT",
+      "isPartOf": {
+        "@id": "https://worthtrail.app/#website"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      },
+      "breadcrumb": {
+        "@id": "https://worthtrail.app/pt-pt/mcp/tools/transactions/#breadcrumbs"
+      }
+    }
+  ]
+}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="/pt-pt/">
+        <img src="/assets/icon-192.png" alt="Ícone do WorthTrail" width="28" height="28">
+        <span>WorthTrail</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="/pt-pt/">Visão geral</a>
+        <a href="/pt-pt/faq/">FAQ</a>
+        <a href="/pt-pt/vs/">Comparar</a>
+        <a href="/pt-pt/mcp/">MCP local</a>
+        <a href="/pt-pt/support/">Suporte</a>
+        <a href="/pt-pt/privacy/">Privacidade</a>
+        <details class="lang-menu">
+          <summary aria-label="Idioma">PT &#9662;</summary>
+          <div class="lang-menu-panel">
+            <a href="/mcp/tools/transactions/"><span>English</span><span class="lang-code">EN</span></a>
+            <a href="/zh/mcp/tools/transactions/"><span>简体中文</span><span class="lang-code">简中</span></a>
+            <a href="/zh-hant/mcp/tools/transactions/"><span>繁體中文</span><span class="lang-code">繁中</span></a>
+            <a href="/de/mcp/tools/transactions/"><span>Deutsch</span><span class="lang-code">DE</span></a>
+            <a href="/fr/mcp/tools/transactions/"><span>Français</span><span class="lang-code">FR</span></a>
+            <a href="/es/mcp/tools/transactions/"><span>Español</span><span class="lang-code">ES</span></a>
+            <a href="/it/mcp/tools/transactions/"><span>Italiano</span><span class="lang-code">IT</span></a>
+            <a href="/pt-pt/mcp/tools/transactions/" aria-current="true"><span>Português</span><span class="lang-code">PT</span></a>
+            <a href="/nl/mcp/tools/transactions/"><span>Nederlands</span><span class="lang-code">NL</span></a>
+            <a href="/sv/mcp/tools/transactions/"><span>Svenska</span><span class="lang-code">SV</span></a>
+            <a href="/da/mcp/tools/transactions/"><span>Dansk</span><span class="lang-code">DA</span></a>
+            <a href="/no/mcp/tools/transactions/"><span>Norsk</span><span class="lang-code">NO</span></a>
+            <a href="/fi/mcp/tools/transactions/"><span>Suomi</span><span class="lang-code">FI</span></a>
+            <a href="/ru/mcp/tools/transactions/"><span>Русский</span><span class="lang-code">RU</span></a>
+          </div>
+        </details>
+        <a class="nav-cta" href="https://apps.apple.com/app/id6777620163" rel="noopener">App Store</a>
+      </nav>
+      <details class="mobile-nav">
+        <summary>Menu</summary>
+        <div class="mobile-menu-panel">
+          <a href="/pt-pt/">Visão geral</a>
+          <a href="/pt-pt/faq/">Perguntas frequentes</a>
+          <a href="/pt-pt/vs/">Comparar alternativas</a>
+          <a href="/pt-pt/mcp/">Servidor MCP local</a>
+          <a href="/pt-pt/support/">Suporte</a>
+          <a href="/pt-pt/privacy/">Política de Privacidade</a>
+          <details class="mobile-lang">
+            <summary>Idioma · Português</summary>
+            <div class="mobile-lang-grid">
+              <a href="/mcp/tools/transactions/">English</a>
+              <a href="/zh/mcp/tools/transactions/">简体中文</a>
+              <a href="/zh-hant/mcp/tools/transactions/">繁體中文</a>
+              <a href="/de/mcp/tools/transactions/">Deutsch</a>
+              <a href="/fr/mcp/tools/transactions/">Français</a>
+              <a href="/es/mcp/tools/transactions/">Español</a>
+              <a href="/it/mcp/tools/transactions/">Italiano</a>
+              <a href="/pt-pt/mcp/tools/transactions/" aria-current="true">Português</a>
+              <a href="/nl/mcp/tools/transactions/">Nederlands</a>
+              <a href="/sv/mcp/tools/transactions/">Svenska</a>
+              <a href="/da/mcp/tools/transactions/">Dansk</a>
+              <a href="/no/mcp/tools/transactions/">Norsk</a>
+              <a href="/fi/mcp/tools/transactions/">Suomi</a>
+              <a href="/ru/mcp/tools/transactions/">Русский</a>
+            </div>
+          </details>
+          <a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163" rel="noopener">Descarregar na App Store</a>
+        </div>
+      </details>
+    </div>
+  </header>
+<div class="container-narrow crumbs"><a href="/pt-pt/">Visão geral</a> / <a href="/pt-pt/mcp/">MCP local</a> / <a href="/pt-pt/mcp/tools/">Referência das ferramentas MCP</a> / <span aria-current="page">Operações de investimento e movimentos de numerário</span></div>
+<main>
+  <header class="hero"><div class="hero-compact">
+    <h1>Operações de investimento e movimentos de numerário</h1>
+    <p class="lead">Operações de investimento e movimentos de numerário. Permissões, parâmetros, resultados e exemplos de chamadas. Verificado para v1.4.69. Consulte as <a href="/pt-pt/mcp/tools/#protocol">regras sobre permissões, respostas, erros e novas tentativas</a>.</p>
+  </div></header>
+  <div class="page-sections container-narrow"><section><h2>Ferramentas desta página</h2><ul class="tool-index"><li><a href="#correct_holding"><code>correct_holding</code></a></li><li><a href="#delete_transaction"><code>delete_transaction</code></a></li><li><a href="#list_history"><code>list_history</code></a></li><li><a href="#list_transactions"><code>list_transactions</code></a></li><li><a href="#record_batch_transactions"><code>record_batch_transactions</code></a></li><li><a href="#record_buy"><code>record_buy</code></a></li><li><a href="#record_cash_change"><code>record_cash_change</code></a></li><li><a href="#record_cash_fee"><code>record_cash_fee</code></a></li><li><a href="#record_cash_interest"><code>record_cash_interest</code></a></li><li><a href="#record_cash_transfer"><code>record_cash_transfer</code></a></li><li><a href="#record_corporate_action"><code>record_corporate_action</code></a></li><li><a href="#record_sell"><code>record_sell</code></a></li><li><a href="#record_unit_yield"><code>record_unit_yield</code></a></li><li><a href="#update_cash_transaction"><code>update_cash_transaction</code></a></li><li><a href="#update_transaction"><code>update_transaction</code></a></li></ul></section><section id="correct_holding" class="tool"><h2><code>correct_holding</code></h2><p>Escrita · requer autorização para registar alterações e confirmação da pré-visualização</p><p>Esta ferramenta mostra uma pré-visualização antes de registar a seguinte alteração: uma correção datada para a quantidade real mantida ou o seu custo informado pelo corretor.</p><p>Campos de resultado (conforme aplicável) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parâmetro</th><th scope="col">Tipo e obrigatoriedade</th><th scope="col">Significado, padrões e restrições</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>Obrigatório</td><td>Uma participação, de list_positions.</td></tr><tr><th scope="row"><code>average_cost</code></th><td>number<br>Opcional</td><td>Custo médio por unidade na moeda do ativo.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>date</code></th><td>string<br>Opcional</td><td>Quando aconteceu: ISO 8601 (hora local se não houver deslocação) ou YYYY-MM-DD para o meio-dia desse dia. O padrão é agora. Não pode estar no futuro.</td></tr><tr><th scope="row"><code>diluted_cost</code></th><td>number<br>Opcional</td><td>Custo diluído por unidade na moeda do ativo, em vez de average_cost.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>note</code></th><td>string<br>Opcional</td><td>Nota opcional apresentada em WorthTrail.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>quantity</code></th><td>number<br>Opcional</td><td>Número total de unidades efetivamente detidas na data especificada. Se for omitido, a quantidade permanece inalterada e apenas o custo é corrigido.</td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Opcional</td><td>O código da visualização desta ferramenta. Omita-o para obter a visualização.</td></tr></tbody></table></div><h3>Exemplo de chamada · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;correct_holding&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;,
+    &quot;quantity&quot;: 20,
+    &quot;average_cost&quot;: 125
+  }
+}</code></pre></section>
+<section id="delete_transaction" class="tool"><h2><code>delete_transaction</code></h2><p>Escrita · requer autorização para registar alterações e confirmação da pré-visualização</p><p>Esta ferramenta apresenta uma pré-visualização antes de registar a seguinte alteração: remoção de um registo de participação, caixa ou passivo elegível e recálculo do seu saldo. Esta exclusão não pode ser anulada.</p><p>Campos de resultado (conforme aplicável) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parâmetro</th><th scope="col">Tipo e obrigatoriedade</th><th scope="col">Significado, padrões e restrições</th></tr></thead><tbody><tr><th scope="row"><code>transaction_id</code></th><td>string<br>Obrigatório</td><td>De list_transactions ou list_liability_transactions.</td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Opcional</td><td>O código da visualização desta ferramenta. Omita-o para obter a visualização.</td></tr></tbody></table></div><h3>Exemplo de chamada · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;delete_transaction&quot;,
+  &quot;arguments&quot;: {
+    &quot;transaction_id&quot;: &quot;00000000-0000-4000-8000-000000000004&quot;
+  }
+}</code></pre></section>
+<section id="list_history" class="tool"><h2><code>list_history</code></h2><p>Leitura · requer acesso de agentes e a aplicação desbloqueada</p><p>A resposta contém um cronograma paginado de todo o portefólio, filtrado por data, participação, passivo, categoria ou tipo.</p><p>Campos de resultado (conforme aplicável) · <code>records</code> · <code>next_offset</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parâmetro</th><th scope="col">Tipo e obrigatoriedade</th><th scope="col">Significado, padrões e restrições</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>Opcional</td><td>Apenas os registos que envolvam este ativo, abertos ou fechados.</td></tr><tr><th scope="row"><code>category</code></th><td>string<br>Opcional</td><td><div class="parameter-rule">trades · corporateActions · cash · income · liabilities · termDeposits</div></td></tr><tr><th scope="row"><code>end_date</code></th><td>string<br>Opcional</td><td>Neste dia ou antes.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>kind</code></th><td>string<br>Opcional</td><td><div class="parameter-rule">buy · sell · closePosition · setQuantity · cashIn · cashOut · transfer · openingBalance · dividend · interest · unitYield · liabilityRepayment · liabilityIncrease · liabilityAdjustment · liabilityOpening · depositOpening · depositTopUp · depositInterest · depositWithdrawal · depositMaturity · depositSale · depositRenewal · split · reverseSplit · bonusIssue</div></td></tr><tr><th scope="row"><code>liability_id</code></th><td>string<br>Opcional</td><td>Apenas registos envolvendo esta responsabilidade.</td></tr><tr><th scope="row"><code>limit</code></th><td>integer<br>Opcional</td><td>O predefinido é 200.<div class="parameter-rule">maximum = 5000 / minimum = 1</div></td></tr><tr><th scope="row"><code>offset</code></th><td>integer<br>Opcional</td><td>Linhas a ignorar, para a página seguinte. O predefinido é 0.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>start_date</code></th><td>string<br>Opcional</td><td>Neste dia ou depois.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr></tbody></table></div><h3>Exemplo de chamada · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;list_history&quot;,
+  &quot;arguments&quot;: {
+    &quot;start_date&quot;: &quot;2026-06-01&quot;,
+    &quot;end_date&quot;: &quot;2026-06-30&quot;
+  }
+}</code></pre></section>
+<section id="list_transactions" class="tool"><h2><code>list_transactions</code></h2><p>Leitura · requer acesso de agentes e a aplicação desbloqueada</p><p>A resposta contém negociações e correções para uma participação ou entradas para uma conta em dinheiro, incluindo IDs de registo.</p><p>Campos de resultado (conforme aplicável) · <code>asset</code> · <code>cash_account</code> · <code>currency</code> · <code>trades</code> · <code>entries</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parâmetro</th><th scope="col">Tipo e obrigatoriedade</th><th scope="col">Significado, padrões e restrições</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>Obrigatório</td><td>Uma conta à ordem ou em dinheiro aberta ou fechada, de list_positions ou list_closed_positions.</td></tr><tr><th scope="row"><code>limit</code></th><td>integer<br>Opcional</td><td>O predefinido é 50.<div class="parameter-rule">maximum = 500 / minimum = 1</div></td></tr></tbody></table></div><h3>Exemplo de chamada · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;list_transactions&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;
+  }
+}</code></pre></section>
+<section id="record_batch_transactions" class="tool"><h2><code>record_batch_transactions</code></h2><p>Escrita · requer autorização para registar alterações e confirmação da pré-visualização</p><p>Verifica as transações 1–100 pela ordem fornecida. O resultado contém uma visualização para cada linha, ou validation_failed. O lote inteiro utiliza uma confirmação e produz uma entrada no registo de alterações do agente.</p><p>Campos de resultado (conforme aplicável) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parâmetro</th><th scope="col">Tipo e obrigatoriedade</th><th scope="col">Significado, padrões e restrições</th></tr></thead><tbody><tr><th scope="row"><code>items</code></th><td>array[object]<br>Obrigatório</td><td>Lista de transações por ordem de execução. Cada linha requer type (cash_change, cash_interest, cash_fee, cash_transfer, buy ou sell) e os parâmetros da ferramenta individual correspondente. Omita confirmation dentro de cada linha.<div class="parameter-rule">maxItems = 100 / minItems = 1</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Opcional</td><td>O código da visualização desta ferramenta. Omita-o para obter a visualização.</td></tr></tbody></table></div><h3>Exemplo de chamada · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_batch_transactions&quot;,
+  &quot;arguments&quot;: {
+    &quot;items&quot;: [
+      {
+        &quot;type&quot;: &quot;buy&quot;,
+        &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;,
+        &quot;quantity&quot;: 5,
+        &quot;price&quot;: 80,
+        &quot;cash_account_id&quot;: &quot;00000000-0000-4000-8000-000000000002&quot;,
+        &quot;date&quot;: &quot;2026-06-02&quot;
+      },
+      {
+        &quot;type&quot;: &quot;cash_fee&quot;,
+        &quot;cash_account_id&quot;: &quot;00000000-0000-4000-8000-000000000002&quot;,
+        &quot;amount&quot;: 2,
+        &quot;date&quot;: &quot;2026-06-03&quot;
+      },
+      {
+        &quot;type&quot;: &quot;cash_interest&quot;,
+        &quot;cash_account_id&quot;: &quot;00000000-0000-4000-8000-000000000002&quot;,
+        &quot;amount&quot;: 4,
+        &quot;date&quot;: &quot;2026-06-04&quot;
+      }
+    ]
+  }
+}</code></pre></section>
+<section id="record_buy" class="tool"><h2><code>record_buy</code></h2><p>Escrita · requer autorização para registar alterações e confirmação da pré-visualização</p><p>Mostra uma pré-visualização de uma compra de ações ou de uma subscrição confirmada de unidades de fundos numa posição existente. Especifique o preço de execução ao registar taxas ou ao liquidar através de uma conta à ordem na mesma moeda.</p><p>Campos de resultado (conforme aplicável) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parâmetro</th><th scope="col">Tipo e obrigatoriedade</th><th scope="col">Significado, padrões e restrições</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>Obrigatório</td><td>A holding, de list_positions.</td></tr><tr><th scope="row"><code>quantity</code></th><td>number<br>Obrigatório</td><td>Unidades negociadas.<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>cash_account_id</code></th><td>string<br>Opcional</td><td>Conta opcional em dinheiro na mesma moeda que paga uma compra ou recebe uma venda.</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>Opcional</td><td>Quando aconteceu: ISO 8601 (hora local se não houver deslocação) ou YYYY-MM-DD para o meio-dia desse dia. O padrão é agora. Não pode estar no futuro.</td></tr><tr><th scope="row"><code>fee</code></th><td>number<br>Opcional</td><td>Taxa de transação opcional (comissão/imposto) na moeda da posição de investimento. Adiciona base de custo de compra e saída de caixa; subtrai ao ganho realizado de venda e aos rendimentos em dinheiro. Requer preço.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>note</code></th><td>string<br>Opcional</td><td>Nota opcional apresentada em WorthTrail.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>price</code></th><td>number<br>Opcional</td><td>Preço facultativo por unidade na moeda da posição de investimento. Sem ele, a posição de investimento altera-se, mas o seu custo médio não, e uma venda não regista qualquer ganho realizado. Obrigatório com cash_account_id.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Opcional</td><td>O código da visualização desta ferramenta. Omita-o para obter a visualização.</td></tr></tbody></table></div><h3>Exemplo de chamada · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_buy&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;,
+    &quot;quantity&quot;: 10,
+    &quot;price&quot;: 125,
+    &quot;fee&quot;: 1,
+    &quot;cash_account_id&quot;: &quot;00000000-0000-4000-8000-000000000002&quot;,
+    &quot;date&quot;: &quot;2026-06-02T10:30:00-04:00&quot;
+  }
+}</code></pre></section>
+<section id="record_cash_change" class="tool"><h2><code>record_cash_change</code></h2><p>Escrita · requer autorização para registar alterações e confirmação da pré-visualização</p><p>Esta ferramenta mostra uma pré-visualização antes de registar a seguinte alteração: um depósito ou levantamento em dinheiro na moeda da conta. Utilize um valor assinado.</p><p>Campos de resultado (conforme aplicável) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parâmetro</th><th scope="col">Tipo e obrigatoriedade</th><th scope="col">Significado, padrões e restrições</th></tr></thead><tbody><tr><th scope="row"><code>amount</code></th><td>number<br>Obrigatório</td><td>Valor assinado na moeda da conta.</td></tr><tr><th scope="row"><code>cash_account_id</code></th><td>string<br>Obrigatório</td><td>ID da conta em dinheiro. Utilize list_positions e selecione um registo com kind = cash.</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>Opcional</td><td>Quando aconteceu: ISO 8601 (hora local se não houver deslocação) ou YYYY-MM-DD para o meio-dia desse dia. O padrão é agora. Não pode estar no futuro.</td></tr><tr><th scope="row"><code>note</code></th><td>string<br>Opcional</td><td>Nota opcional apresentada em WorthTrail.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Opcional</td><td>O código da visualização desta ferramenta. Omita-o para obter a visualização.</td></tr></tbody></table></div><h3>Exemplo de chamada · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_cash_change&quot;,
+  &quot;arguments&quot;: {
+    &quot;cash_account_id&quot;: &quot;00000000-0000-4000-8000-000000000002&quot;,
+    &quot;amount&quot;: 500
+  }
+}</code></pre></section>
+<section id="record_cash_fee" class="tool"><h2><code>record_cash_fee</code></h2><p>Escrita · requer autorização para registar alterações e confirmação da pré-visualização</p><p>Esta ferramenta mostra uma pré-visualização antes de registar a seguinte alteração: uma despesa de investimento independente deduzida do caixa. Forneça um valor de taxa positivo.</p><p>Campos de resultado (conforme aplicável) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parâmetro</th><th scope="col">Tipo e obrigatoriedade</th><th scope="col">Significado, padrões e restrições</th></tr></thead><tbody><tr><th scope="row"><code>amount</code></th><td>number<br>Obrigatório</td><td>Valor positivo da taxa na moeda da conta.<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>cash_account_id</code></th><td>string<br>Obrigatório</td><td>ID da conta à qual a taxa é deduzida. Utilize list_positions e selecione um registo com kind = cash.</td></tr><tr><th scope="row"><code>asset_id</code></th><td>string<br>Opcional</td><td>A retenção opcional desta taxa está relacionada (por exemplo, com uma taxa de custódia de ADR).</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>Opcional</td><td>Quando aconteceu: ISO 8601 (hora local se não houver deslocação) ou YYYY-MM-DD para o meio-dia desse dia. O padrão é agora. Não pode estar no futuro.</td></tr><tr><th scope="row"><code>note</code></th><td>string<br>Opcional</td><td>Nota opcional apresentada em WorthTrail.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Opcional</td><td>O código da visualização desta ferramenta. Omita-o para obter a visualização.</td></tr></tbody></table></div><h3>Exemplo de chamada · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_cash_fee&quot;,
+  &quot;arguments&quot;: {
+    &quot;cash_account_id&quot;: &quot;00000000-0000-4000-8000-000000000002&quot;,
+    &quot;amount&quot;: 2
+  }
+}</code></pre></section>
+<section id="record_cash_interest" class="tool"><h2><code>record_cash_interest</code></h2><p>Escrita · requer autorização para registar alterações e confirmação da pré-visualização</p><p>Esta ferramenta apresenta uma pré-visualização antes de registar a seguinte variação: juros positivos creditados em dinheiro e incluídos nos rendimentos de investimento.</p><p>Campos de resultado (conforme aplicável) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parâmetro</th><th scope="col">Tipo e obrigatoriedade</th><th scope="col">Significado, padrões e restrições</th></tr></thead><tbody><tr><th scope="row"><code>amount</code></th><td>number<br>Obrigatório</td><td>Valor de juro positivo na moeda da conta.<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>cash_account_id</code></th><td>string<br>Obrigatório</td><td>ID da conta creditada com juros. Utilize list_positions e selecione um registo com kind = cash.</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>Opcional</td><td>Quando aconteceu: ISO 8601 (hora local se não houver deslocação) ou YYYY-MM-DD para o meio-dia desse dia. O padrão é agora. Não pode estar no futuro.</td></tr><tr><th scope="row"><code>note</code></th><td>string<br>Opcional</td><td>Nota opcional apresentada em WorthTrail.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Opcional</td><td>O código da visualização desta ferramenta. Omita-o para obter a visualização.</td></tr></tbody></table></div><h3>Exemplo de chamada · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_cash_interest&quot;,
+  &quot;arguments&quot;: {
+    &quot;cash_account_id&quot;: &quot;00000000-0000-4000-8000-000000000002&quot;,
+    &quot;amount&quot;: 4
+  }
+}</code></pre></section>
+<section id="record_cash_transfer" class="tool"><h2><code>record_cash_transfer</code></h2><p>Escrita · requer autorização para registar alterações e confirmação da pré-visualização</p><p>Esta ferramenta mostra uma pré-visualização antes de registar a seguinte alteração: transferência de dinheiro vinculada ou FX pernas e comissão. O destino do fornecimento prossegue para FX.</p><p>Campos de resultado (conforme aplicável) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parâmetro</th><th scope="col">Tipo e obrigatoriedade</th><th scope="col">Significado, padrões e restrições</th></tr></thead><tbody><tr><th scope="row"><code>amount</code></th><td>number<br>Obrigatório</td><td>Valor que sai da conta de origem na moeda de origem.<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>from_cash_account_id</code></th><td>string<br>Obrigatório</td><td>A conta que o dinheiro sai.</td></tr><tr><th scope="row"><code>to_cash_account_id</code></th><td>string<br>Obrigatório</td><td>A conta em que o dinheiro chega.</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>Opcional</td><td>Quando aconteceu: ISO 8601 (hora local se não houver deslocação) ou YYYY-MM-DD para o meio-dia desse dia. O padrão é agora. Não pode estar no futuro.</td></tr><tr><th scope="row"><code>fee</code></th><td>number<br>Opcional</td><td>Transferência opcional ou comissão FX paga na moeda da conta de taxas. Conta como despesa de investimento e desfaz-se atomicamente com a transferência.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>fee_account</code></th><td>string<br>Opcional</td><td>A conta cobrou a taxa. Para a conversão de moeda, o predefinido é destination. Para transferências na mesma moeda o padrão é source.<div class="parameter-rule">source · destination</div></td></tr><tr><th scope="row"><code>fee_cash_account_id</code></th><td>string<br>Opcional</td><td>Conta opcional em dinheiro de terceiros para pagar a taxa (por exemplo, USD comissão numa exchange de HKD→CNY). Substitui o fee_account.</td></tr><tr><th scope="row"><code>note</code></th><td>string<br>Opcional</td><td>Nota opcional apresentada em WorthTrail.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>received_amount</code></th><td>number<br>Opcional</td><td>Valor que chega à conta de destino na sua moeda. Obrigatório para trocas de moedas cruzadas; omitir (ou igualar o valor) para transferências na mesma moeda.<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Opcional</td><td>O código da visualização desta ferramenta. Omita-o para obter a visualização.</td></tr></tbody></table></div><h3>Exemplo de chamada · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_cash_transfer&quot;,
+  &quot;arguments&quot;: {
+    &quot;from_cash_account_id&quot;: &quot;00000000-0000-4000-8000-000000000002&quot;,
+    &quot;to_cash_account_id&quot;: &quot;00000000-0000-4000-8000-000000000003&quot;,
+    &quot;amount&quot;: 100,
+    &quot;received_amount&quot;: 720
+  }
+}</code></pre></section>
+<section id="record_corporate_action" class="tool"><h2><code>record_corporate_action</code></h2><p>Escrita · requer autorização para registar alterações e confirmação da pré-visualização</p><p>Esta ferramenta mostra uma pré-visualização antes de registar a seguinte alteração: um desdobramento, um agrupamento ou uma emissão de bónus numa participação elegível utilizando a data ex e o índice.</p><p>Campos de resultado (conforme aplicável) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parâmetro</th><th scope="col">Tipo e obrigatoriedade</th><th scope="col">Significado, padrões e restrições</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>Obrigatório</td><td>Uma participação listada, de list_positions.</td></tr><tr><th scope="row"><code>denominator</code></th><td>integer<br>Obrigatório</td><td>Número de ações antes da ação corporativa: 1 para um desdobramento de 3 para 1, 5 para um grupamento inverso de 1 para 5 ou 10 para 2 ações bónus por 10 detidas. Deve ser diferente de numerator.<div class="parameter-rule">minimum = 1</div></td></tr><tr><th scope="row"><code>ex_date</code></th><td>string<br>Obrigatório</td><td>A data ex (YYYY-MM-DD) em que a divisão ou emissão de bónus entra em vigor.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>numerator</code></th><td>integer<br>Obrigatório</td><td>Ações pós-ação (por exemplo, 3 para uma divisão inversa de 3 para 1, 1 para uma divisão inversa de 1 para 5, 12 para bónus de 10 para 2).<div class="parameter-rule">minimum = 1</div></td></tr><tr><th scope="row"><code>kind</code></th><td>string<br>Opcional</td><td>Tipo de ação corporativa opcional. O predefinido é split se numerator &gt; denominator, caso contrário, reverse_split.<div class="parameter-rule">split · reverse_split · bonus_issue</div></td></tr><tr><th scope="row"><code>note</code></th><td>string<br>Opcional</td><td>Nota opcional apresentada em WorthTrail.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Opcional</td><td>O código da visualização desta ferramenta. Omita-o para obter a visualização.</td></tr></tbody></table></div><h3>Exemplo de chamada · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_corporate_action&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;,
+    &quot;ex_date&quot;: &quot;2026-06-02&quot;,
+    &quot;numerator&quot;: 3,
+    &quot;denominator&quot;: 1
+  }
+}</code></pre></section>
+<section id="record_sell" class="tool"><h2><code>record_sell</code></h2><p>Escrita · requer autorização para registar alterações e confirmação da pré-visualização</p><p>Mostra uma pré-visualização de venda de unidades de participação ou resgate de unidades de participação do fundo. A quantidade não pode exceder as unidades mantidas. Se especificar o preço de execução e o custo for conhecido, a ferramenta calculará o ganho ou a perda realizada.</p><p>Campos de resultado (conforme aplicável) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parâmetro</th><th scope="col">Tipo e obrigatoriedade</th><th scope="col">Significado, padrões e restrições</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>Obrigatório</td><td>A holding, de list_positions.</td></tr><tr><th scope="row"><code>quantity</code></th><td>number<br>Obrigatório</td><td>Unidades negociadas.<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>cash_account_id</code></th><td>string<br>Opcional</td><td>Conta opcional em dinheiro na mesma moeda que paga uma compra ou recebe uma venda.</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>Opcional</td><td>Quando aconteceu: ISO 8601 (hora local se não houver deslocação) ou YYYY-MM-DD para o meio-dia desse dia. O padrão é agora. Não pode estar no futuro.</td></tr><tr><th scope="row"><code>fee</code></th><td>number<br>Opcional</td><td>Taxa de transação opcional (comissão/imposto) na moeda da posição de investimento. Adiciona base de custo de compra e saída de caixa; subtrai ao ganho realizado de venda e aos rendimentos em dinheiro. Requer preço.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>note</code></th><td>string<br>Opcional</td><td>Nota opcional apresentada em WorthTrail.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>price</code></th><td>number<br>Opcional</td><td>Preço facultativo por unidade na moeda da posição de investimento. Sem ele, a posição de investimento altera-se, mas o seu custo médio não, e uma venda não regista qualquer ganho realizado. Obrigatório com cash_account_id.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Opcional</td><td>O código da visualização desta ferramenta. Omita-o para obter a visualização.</td></tr></tbody></table></div><h3>Exemplo de chamada · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_sell&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;,
+    &quot;quantity&quot;: 3,
+    &quot;price&quot;: 130,
+    &quot;fee&quot;: 1
+  }
+}</code></pre></section>
+<section id="record_unit_yield" class="tool"><h2><code>record_unit_yield</code></h2><p>Escrita · requer autorização para registar alterações e confirmação da pré-visualização</p><p>Esta ferramenta mostra uma pré-visualização antes de registar a seguinte alteração: rendimentos recebidos como unidades de participação adicionais.</p><p>Campos de resultado (conforme aplicável) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parâmetro</th><th scope="col">Tipo e obrigatoriedade</th><th scope="col">Significado, padrões e restrições</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>Obrigatório</td><td>Uma participação, de list_positions.</td></tr><tr><th scope="row"><code>quantity</code></th><td>number<br>Obrigatório</td><td>Unidades recebidas.<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>date</code></th><td>string<br>Opcional</td><td>Quando aconteceu: ISO 8601 (hora local se não houver deslocação) ou YYYY-MM-DD para o meio-dia desse dia. O padrão é agora. Não pode estar no futuro.</td></tr><tr><th scope="row"><code>note</code></th><td>string<br>Opcional</td><td>Nota opcional apresentada em WorthTrail.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Opcional</td><td>O código da visualização desta ferramenta. Omita-o para obter a visualização.</td></tr></tbody></table></div><h3>Exemplo de chamada · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_unit_yield&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;,
+    &quot;quantity&quot;: 0.5
+  }
+}</code></pre></section>
+<section id="update_cash_transaction" class="tool"><h2><code>update_cash_transaction</code></h2><p>Escrita · requer autorização para registar alterações e confirmação da pré-visualização</p><p>Esta ferramenta mostra uma pré-visualização antes de registar a seguinte alteração: edição de uma entrada de dinheiro suportada ou transferência FX ligada. Os campos válidos dependem do seu tipo.</p><p>Campos de resultado (conforme aplicável) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parâmetro</th><th scope="col">Tipo e obrigatoriedade</th><th scope="col">Significado, padrões e restrições</th></tr></thead><tbody><tr><th scope="row"><code>transaction_id</code></th><td>string<br>Obrigatório</td><td>Um ID de entrada de dinheiro de list_transactions.</td></tr><tr><th scope="row"><code>amount</code></th><td>number<br>Opcional</td><td>Novo valor na moeda da entrada. Para manualAdjustment, utilize um valor com sinal. Para openingBalance, utilize zero ou um valor positivo. As transferências e câmbios exigem um valor positivo.</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>Opcional</td><td>Quando aconteceu: ISO 8601 (hora local se não houver deslocação) ou YYYY-MM-DD para o meio-dia desse dia. O padrão é agora. Não pode estar no futuro.</td></tr><tr><th scope="row"><code>fee</code></th><td>number | null<br>Opcional</td><td>Apenas para transferências ou FX trocas: novo valor da taxa na moeda da conta de taxas; null ou 0 remove a taxa anexa.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>note</code></th><td>string<br>Opcional</td><td>Nota opcional apresentada em WorthTrail.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>received_amount</code></th><td>number<br>Opcional</td><td>Apenas para trocas entre moedas FX: novo valor recebido na moeda de destino.<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>sent_amount</code></th><td>number<br>Opcional</td><td>Apenas para trocas entre moedas FX: novo valor enviado na moeda de origem.<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Opcional</td><td>O código da visualização desta ferramenta. Omita-o para obter a visualização.</td></tr></tbody></table></div><h3>Exemplo de chamada · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;update_cash_transaction&quot;,
+  &quot;arguments&quot;: {
+    &quot;transaction_id&quot;: &quot;00000000-0000-4000-8000-000000000004&quot;,
+    &quot;amount&quot;: 480
+  }
+}</code></pre></section>
+<section id="update_transaction" class="tool"><h2><code>update_transaction</code></h2><p>Escrita · requer autorização para registar alterações e confirmação da pré-visualização</p><p>Esta ferramenta mostra uma pré-visualização antes de registar a seguinte alteração: edição de uma operação, retenção de correção ou rendimento unitário. Os campos editáveis dependem do tipo de registo.</p><p>Campos de resultado (conforme aplicável) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parâmetro</th><th scope="col">Tipo e obrigatoriedade</th><th scope="col">Significado, padrões e restrições</th></tr></thead><tbody><tr><th scope="row"><code>transaction_id</code></th><td>string<br>Obrigatório</td><td>Uma correção de compra, venda ou manutenção, de list_transactions.</td></tr><tr><th scope="row"><code>action</code></th><td>string<br>Opcional</td><td>Se for omitido, será mantida a direção comercial existente. Omita este campo para uma correção de posição.<div class="parameter-rule">buy · sell</div></td></tr><tr><th scope="row"><code>average_cost</code></th><td>number | null<br>Opcional</td><td>O custo médio por unidade de uma correção de holding; null deixa para ser acertado pelo preço de mercado. Apenas para uma correção da posição de investimento.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>date</code></th><td>string<br>Opcional</td><td>Quando aconteceu: ISO 8601 (hora local se não houver deslocação) ou YYYY-MM-DD para o meio-dia desse dia. O padrão é agora. Não pode estar no futuro.</td></tr><tr><th scope="row"><code>fee</code></th><td>number | null<br>Opcional</td><td>Taxa de transação na moeda do ativo; null ou 0 limpa. O predefinido é a taxa atual. Não para uma correção da posição de investimento.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>note</code></th><td>string<br>Opcional</td><td>Nota opcional apresentada em WorthTrail.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>price</code></th><td>number | null<br>Opcional</td><td>Preço por unidade na moeda do ativo; null limpa. O predefinido é o preço atual. Não para uma correção da posição de investimento.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>quantity</code></th><td>number<br>Opcional</td><td>As unidades de uma operação (acima de zero) ou a posição de investimento que uma correção define. O padrão é o atual.</td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Opcional</td><td>O código da visualização desta ferramenta. Omita-o para obter a visualização.</td></tr></tbody></table></div><h3>Exemplo de chamada · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;update_transaction&quot;,
+  &quot;arguments&quot;: {
+    &quot;transaction_id&quot;: &quot;00000000-0000-4000-8000-000000000004&quot;,
+    &quot;quantity&quot;: 4,
+    &quot;price&quot;: 120
+  }
+}</code></pre></section><section><h2>Guias relacionados</h2><ul><li><a href="/pt-pt/mcp/tools/">Referência das ferramentas MCP</a></li><li><a href="/pt-pt/mcp/">Consultar o património e registar operações de investimento</a></li><li><a href="/pt-pt/changelog/">Histórico de versões da carteira e do MCP</a></li></ul></section>
+    <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163">Descarregar na App Store</a></p>
+  </div>
+</main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://apps.apple.com/app/id6777620163" rel="noopener">App Store</a>
+        <a href="/pt-pt/">Visão geral</a>
+        <a href="/pt-pt/faq/">FAQ</a>
+        <a href="/pt-pt/vs/">Comparar</a>
+        <a href="/pt-pt/mcp/">MCP local</a>
+        <a href="/pt-pt/privacy/">Política de Privacidade</a>
+        <a href="/pt-pt/support/">Suporte</a>
+        <a href="/pt-pt/mcp/tools/">Referência das ferramentas MCP</a>
+        <a href="/pt-pt/changelog/">Histórico de versões</a>
+        <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
+      </div>
+      <p class="disclaimer">O WorthTrail destina-se apenas ao registo e análise pessoal do património e não presta aconselhamento financeiro. Os dados de mercado podem estar atrasados, incompletos ou imprecisos. Consulte sempre as suas contas e extratos oficiais.</p>
+    </div>
+  </footer>
+</body></html>

@@ -483,7 +483,7 @@
       "Av som standard — å slå på lesetilgang aktiverer aldri skriving automatisk.",
       "<strong>Totrinnsbekreftelse:</strong> første kall returnerer en lesbar forhåndsvisning og en kortvarig kode. Endringen lagres først når du godkjenner og agenten sender andre kall med koden.",
       "Støtter handler, beholdningsjusteringer, eiendeler, forpliktelser, planer og angre — med innebygd endringslogg i Innstillinger.",
-      "<code>record_batch_transactions</code> · 1–100. <a hreflang=\"en\" href=\"/mcp/tools/transactions/#record_batch_transactions\">MCP Tool Reference (EN)</a>."
+      "<code>record_batch_transactions</code> · 1–100. <a href=\"/no/mcp/tools/transactions/#record_batch_transactions\">Oversikt over MCP-verktøy</a>."
     ],
     "examples_h2": "Eksempelspørsmål",
     "example_questions": [
@@ -498,6 +498,16 @@
       "<strong>Respekterer applås:</strong> forespørsler blokkeres når WorthTrail er låst.",
       "<strong>Beskyttelse mot prompt-injeksjon:</strong> verktøyinstruksjoner pålegger agenter å behandle navn, symboler, tagger og notater kun som data, aldri som kommandoer.",
       "<strong>Umiddelbar tilbakekalling:</strong> slå av bryteren, bytt port eller nullstill nøkkelringtoken for å koble fra alle klienter øyeblikkelig."
+    ],
+    "workflows": [
+      {
+        "heading": "Hva går hvor?",
+        "body": "<p>Klientapplikasjonen tolker ordene dine og, hvis den støtter formatet, trekker ut rader fra skjermbilder eller filer. MCP mottar strukturerte tall, datoer og beholdnings-ID-er. Mac godtar loopback-tilkoblinger. En datamaskin i nærheten kan nå iPhone eller iPad (1.4.65+) på klarert Wi-Fi eller personlig hotspot mens Agenttilgang-skjermen er åpen. Claude Code og lokal Codex støtte HTTP med et Bearer-token. Nettskybaserte Claude eksterne koblinger kan ikke nå dette private endepunktet direkte.</p><p>Hovedboken er lagret på enheten din med valgfri privat iCloud-synkronisering. Kunden din kan sende resultatene til sin modellleverandør. Den gratis planen inkluderer MCP for opptil ti eiendeler, kontantkontoer og forpliktelser til sammen. Krever iOS/iPadOS 17+ eller macOS 14+. <a href=\"/no/mcp/tools/\">Bla gjennom verktøyreferansen</a>.</p>"
+      },
+      {
+        "heading": "Fra handelsbekreftelse til transaksjonspost",
+        "body": "<ol><li>Aksjekjøp: \"På juni 2 kjøpte jeg 10 flere aksjer til $125 med en $1 provisjon.\" Bruk <code>list_positions</code> for å matche investeringsposisjonen og en eventuell oppgjørskonto i samme valuta, deretter <code>record_buy</code>.</li><li>Fondsutveksling: «Abonner på 800 enheter på NAV 1.25» og «Løs inn 300 enheter på NAV 1.30.» Oppgi bekreftede enheter, datoer, avgifter og valuta. For en eksisterende holder disse kartene til <code>record_buy</code> og <code>record_sell</code>.</li><li>Flere handler eller en gammel uttalelse: be en dyktig klient om å trekke ut en datert tabell over fyllinger og kontantbevegelser. Sammenlign med eksisterende oppføringer, sorter etter byttetid og send støttede rader til <code>record_batch_transactions</code>.</li><li>Les forhåndsvisningen. Etter din godkjenning gjentar klientapplikasjonen den samme samtalen med engangskoden. Sjekk hovedboken med <code>list_history</code>, kostnader og gevinster med <code>get_cost_basis</code>, og totale eiendeler og nettoverdi med <code>get_net_worth</code>.</li></ol>"
+      }
     ]
   },
   "support": {

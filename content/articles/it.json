@@ -1,0 +1,330 @@
+{
+  "guides/ai-investment-tracker": {
+    "title": "Registrare operazioni su azioni e fondi con un assistente IA | WorthTrail",
+    "h1": "Registrare operazioni su azioni e fondi con un assistente IA",
+    "description": "Trasforma un'operazione con parole tue in una voce di portafoglio. Abbina la posizione di investimento, controlla le unità, le commissioni e il regolamento in contanti, quindi approva la scrittura nel tuo cliente MCP.",
+    "lead": "Racconta a un assistente connesso cosa hai comprato o venduto. WorthTrail trova l'effetto sul tuo diario degli investimenti e restituisce un'anteprima. Decidi tu se registrarlo. La partecipazione risultante si affianca alla liquidità, ai depositi e ai debiti nel patrimonio netto.",
+    "sections": [
+      {
+        "heading": "Inizia con la conferma dell'operazione",
+        "body": "<p>Per un acquisto di azioni sono necessari la posizione di investimento, la data di negoziazione e il numero di azioni. Includi il prezzo di riempimento e la commissione per tenere traccia dei costi. Per un fondo comune, utilizzare le quote confermate e la negoziazione NAV sulla conferma. Un importo addebitato esclusivamente alla tua banca può includere una commissione o coprire un ordine ancora in attesa di assegnazione.</p>"
+      },
+      {
+        "heading": "Dalla sentenza allo scambio registrato",
+        "body": "<ol><li>Abilita Accesso agenti in WorthTrail e connetti il tuo client. Chiedigli di elencare le posizioni. Abbina il simbolo, la valuta e il tag dell'account. Se si tratta di una nuova partecipazione, stabilisci prima la sua posizione di apertura.</li><li>Per una posizione USD esistente, prova \"Registra il mio acquisto di 2 di giugno di 10 azioni a $ 125, con una commissione di $ 1. Mostrami prima l'anteprima. \" L'agente utilizza <code>record_buy</code> con l'ID della tua azienda, la quantità, il prezzo, la commissione e la data. Un conto in contanti collegato deve essere in USD.</li><li>Controlla l'aumento della quota di 10 e la commissione. Con le azioni ordinarie e il regolamento collegato, il deflusso di cassa è di $ 1,251. Approva nella conversazione. L'applicazione client ripete la chiamata con il codice di conferma. Controlla la voce con <code>list_transactions</code>.</li></ol>"
+      },
+      {
+        "heading": "Acquisto di quote di fondi e riscatto",
+        "body": "<p>Per un fondo esistente da CNY, “Sottoscrivi per 800 unità confermate a NAV 1.25, con una commissione di ¥2” corrisponde a <code>record_buy</code>. \"Riscatta 300 unità a NAV 1.30, tariffa ¥1\" mappata su <code>record_sell</code>. Fornire le date di esecuzione effettive. Esaminateli separatamente o richiedete un'anteprima batch. La vendita richiede unità sufficienti alla data di negoziazione.</p>"
+      }
+    ],
+    "faq": [
+      [
+        "Il mio assistente può leggere uno screenshot?",
+        "Dipende dall'applicazione client e dal formato del file. Chiedigli di estrarre una bozza di tabella e contrassegnare i campi illeggibili. WorthTrail MCP riceve argomenti strutturati. L'importatore di screenshot separato sul dispositivo dell'app crea partecipazioni."
+      ],
+      [
+        "Effettua un ordine in tempo reale?",
+        "No. La modifica aggiorna il tuo registro personale. Le quotazioni possono essere aggiornate in modo indipendente. L'accesso al broker e la connessione per l'instradamento degli ordini sono esterni a questo flusso di lavoro."
+      ]
+    ],
+    "related": [
+      "mcp",
+      "guides/bulk-investment-transactions",
+      "guides/investment-performance",
+      "mcp/tools/transactions",
+      "changelog"
+    ],
+    "availability": "I batch di transazioni native sono arrivati su Mac in 1.4.64. Le sessioni LAN iPhone e iPad sono arrivate in 1.4.65. Regole controllate rispetto a {version}."
+  },
+  "guides/bulk-investment-transactions": {
+    "title": "Registrare insieme le operazioni di un estratto conto | WorthTrail",
+    "h1": "Registrare insieme le operazioni di un estratto conto",
+    "description": "Importa la cronologia delle transazioni di azioni e fondi tramite un client AI. Visualizza i sei tipi di righe supportati, il limite di 100 righe, la gestione degli errori e i controlli duplicati.",
+    "lead": "Un assistente può leggere una dichiarazione che condividi, preparare righe e chiamare lo strumento batch nativo di WorthTrail. Un'approvazione copre 1–100 righe. Utilizza CSV e gli importatori di screenshot sul dispositivo quando hai un elenco delle partecipazioni attuali.",
+    "sections": [
+      {
+        "heading": "Scegli il giusto punto di partenza",
+        "body": "<p>Una partecipazione CSV o uno screenshot ti fornisce posizioni, quantità e costi in un determinato momento. Utilizzare Importazione multipla per mappare le colonne o rivedere le partecipazioni riconosciute a livello locale. Una conferma dell'operazione o un estratto conto del broker ha eseguito operazioni con date e movimenti di cassa. Fornisci quel file a un'applicazione client in grado di leggerlo e chiedi una tabella datata. WorthTrail MCP accetta oggetti di transazione. Non ha argomenti di caricamento del file di istruzioni.</p>"
+      },
+      {
+        "heading": "Ricostruisci il registro in ordine di data",
+        "body": "<ol><li>Inizia con le partecipazioni iniziali e il contante effettivamente detenuto prima della prima riga. Abbina valute e tag dell'account. Controlla la cronologia esistente per le righe già inserite. Un’istantanea delle partecipazioni attuali più gli stessi acquisti storici conterebbero due volte le unità.</li><li>Ordina l'applicazione del cliente in base all'orario di negoziazione e mostra unità, prezzo di esecuzione, commissioni, valuta e conto di regolamento. Tieni da parte le linee non riconosciute. Ometti una riga separata della commissione se la stessa commissione è già presente su un'operazione.</li><li>Invia fino a 100 righe a <code>record_batch_transactions</code>. Comprende <code>buy</code>, <code>sell</code>, <code>cash_change</code>, <code>cash_fee</code>, <code>cash_interest</code> e <code>cash_transfer</code>. I dividendi utilizzano dividendi separati o strumenti di riconciliazione.</li><li>Confronta l'anteprima con l'estratto conto, approva l'intero lotto e verifica le giacenze e le chiusure di cassa. Più di 100 righe necessitano di più approvazioni. Utilizzare batch successivi più piccoli se una riga dipende da una modifica precedente che deve ancora essere registrata.</li></ol>"
+      },
+      {
+        "heading": "Esempio lavorato",
+        "body": "<p>Una dichiarazione elenca un acquisto di cinque unità ETF a $ 80, una commissione di custodia separata di $ 2 e $ 4 di interessi in contanti. Su un conto di deposito esistente e corrispondente in contanti, questi diventano un acquisto regolato per $ 400, una commissione in contanti e interessi in contanti. La variazione monetaria prevista è −$398. L'applicazione client invia le righe nell'ordine selezionato.</p>"
+      },
+      {
+        "heading": "Errori e tentativi sicuri",
+        "body": "<p>Un'anteprima rifiutata identifica gli indici di riga e non restituisce alcun codice. Correggere le righe e visualizzare di nuovo l'anteprima. In caso di errore di commit, il gestore batch ripristina lo stato precedente del portfolio. Un batch accettato ha un ID di modifica per l'annullamento. Un timeout può nascondere un commit riuscito. Controlla le modifiche dell'agente e la cronologia delle transazioni prima di inviare nuovamente. Questo strumento non offre chiavi duplicate generali o garanzie di durata in caso di arresto anomalo tra lotti separati.</p>"
+      }
+    ],
+    "faq": [
+      [
+        "Posso inserire operazioni di diversi anni fa?",
+        "Sì, entro le regole sulla data del registro. Una transazione non può precedere la data di apertura della posizione di investimento. Ricostruire la posizione di apertura, controllare le date e riconciliare ciascun periodo dell'estratto conto prima di procedere."
+      ],
+      [
+        "Una conferma copre l'intero file?",
+        "Copre esattamente un batch inviato con gli stessi argomenti. Un file può richiedere diversi batch o altri strumenti, ciascuno con la propria anteprima."
+      ]
+    ],
+    "related": [
+      "guides/ai-investment-tracker",
+      "mcp/tools/transactions",
+      "mcp/tools/income",
+      "guides/claude-mcp-net-worth-tracker",
+      "guides/codex-investment-tracking",
+      "changelog"
+    ],
+    "availability": "I batch di transazioni native sono arrivati su Mac in 1.4.64. Le sessioni LAN iPhone e iPad sono arrivate in 1.4.65. Regole controllate rispetto a {version}."
+  },
+  "guides/multi-account-portfolio": {
+    "title": "Seguire posizioni, liquidità e debiti su più conti | WorthTrail",
+    "h1": "Seguire posizioni, liquidità e debiti su più conti",
+    "description": "Raggruppa azioni, fondi e contanti per conto, confronta le posizioni su piattaforme e convertile in una valuta di base per un patrimonio netto consolidato.",
+    "lead": "Puoi monitorare insieme diversi broker, una piattaforma di fondi, depositi e un mutuo senza collegare nessuno di questi conti. I tag dell'account preservano l'appartenenza di ciascuna posizione. Le quotazioni di mercato e i tassi FX valutano le posizioni di investimento registrate.",
+    "sections": [
+      {
+        "heading": "Configura una visualizzazione dell'account",
+        "body": "<ol><li>Crea un gruppo di tag per i conti e un tag per ciascuna piattaforma di intermediazione, banca o fondo. Registrare ogni saldo di partecipazione e regolamento una volta. Aggiungi le passività separatamente.</li><li>Contrassegna posizioni e contanti con il conto corrispondente. Se lo stesso ETF viene mantenuto presso due broker con costi diversi, mantieni due posizioni contrassegnate. In MCP, controlla le corrispondenze esistenti prima di scegliere di consentire un simbolo duplicato.</li><li>Scegli la valuta dei tuoi rapporti. Esamina attività e passività nella panoramica, quindi confronta i gruppi di conti. I trasferimenti tra i tuoi conti di cassa monitorati possono essere registrati come un trasferimento collegato.</li></ol>"
+      },
+      {
+        "heading": "Esempio con due broker",
+        "body": "<p>Posiziona un fondo USD ETF e il suo saldo USD sotto il Broker A. Tagga un fondo CNY e la sua liquidità sotto il Broker B. Il portafoglio valuta entrambi nella tua valuta di base. Aggiungi il tuo deposito e il prestito in sospeso per visualizzare il patrimonio netto della famiglia. Utilizza <code>list_tags</code> e <code>get_allocation</code> con il gruppo di tag del conto per leggere le attività, le passività e il valore netto di ciascun gruppo.</p>"
+      }
+    ],
+    "faq": [
+      [
+        "Le nuove operazioni del mio broker verranno visualizzate automaticamente?",
+        "Registra o importa le transazioni. Gli aggiornamenti automatici dei prezzi modificano le valutazioni. La sincronizzazione privata iCloud opzionale trasporta i tuoi dati WorthTrail su tutti i tuoi dispositivi."
+      ],
+      [
+        "Esiste uno strumento separato per la connessione del conto di intermediazione?",
+        "Utilizza i tag dei conti e gli ID delle partecipazioni e dei conti in contanti. MCP può elencarli e la loro assegnazione. Non accede ai broker."
+      ]
+    ],
+    "related": [
+      "guides/investment-performance",
+      "guides/no-bank-login-net-worth-tracker",
+      "guides/ai-investment-tracker",
+      "mcp/tools/portfolio"
+    ],
+    "availability": "Verificato con WorthTrail {version} per iOS/iPadOS 17+ e macOS 14+."
+  },
+  "guides/investment-performance": {
+    "title": "Capire come cambiano le posizioni e il rendimento | WorthTrail",
+    "h1": "Capire come cambiano le posizioni e il rendimento",
+    "description": "Segui la base dei costi, gli utili sulle vendite e gli utili non realizzati su azioni aperte e posizioni di fondi. Confronta gli utili periodici con il patrimonio netto e i flussi di cassa.",
+    "lead": "WorthTrail mostra ciò che possiedi oggi e come si è comportato nel tempo. I costi di apertura e le operazioni prezzate supportano il reporting basato sui costi. Le registrazioni giornaliere e i flussi di cassa supportano il calendario degli utili e la curva delle prestazioni.",
+    "sections": [
+      {
+        "heading": "Leggi una vendita rispetto alla partecipazione rimanente",
+        "body": "<p>Inizia con 10 azioni al costo registrato di $100 ciascuna. Vendine quattro per $110 ciascuno con una commissione di vendita di $2. Senza altri aggiustamenti, il guadagno realizzato è $ 38. Rimangono sei azioni. Ad una quotazione di $110 il loro guadagno non realizzato è $60. Le successive modifiche alle quotazioni influiscono sulle sei azioni aperte.</p>"
+      },
+      {
+        "heading": "Trova le cifre",
+        "body": "<ol><li>Inserisci le unità di apertura e il costo, quindi registra gli acquisti e le vendite con i prezzi e le commissioni effettivi. Una vendita di sola quantità non può stabilire un guadagno realizzato.</li><li>Apri Prestazioni per rivedere la ripartizione dei costi, il calendario o la curva del periodo. Verifica che l'intervallo di date e l'ambito corrispondano alla domanda.</li><li>Attraverso MCP chiedi <code>get_cost_basis</code> per partecipazioni costate e risultati chiusi, o <code>get_daily_earnings</code> per calendario P&amp;L. Utilizza <code>get_performance</code> con <code>range: 1M</code> per una visualizzazione mensile.</li></ol>"
+      },
+      {
+        "heading": "Separare il rendimento dell'investimento dal denaro aggiunto",
+        "body": "<p>Un deposito aumenta il saldo del conto. Il calcolo degli utili si adegua ai flussi di capitale. Una variazione del patrimonio netto può includere anche passività e movimenti dei tassi di cambio. Controlla la valuta di base, la cronologia dei prezzi e il periodo di riferimento durante la riconciliazione delle cifre.</p>"
+      }
+    ],
+    "faq": [
+      [
+        "Perché manca un guadagno?",
+        "Le partecipazioni senza costo registrato possono comunque avere un valore di mercato. Il report sui costi identifica le posizioni con costo. Una modifica del periodo può non essere disponibile quando la cronologia non è sufficiente."
+      ]
+    ],
+    "related": [
+      "guides/multi-account-portfolio",
+      "guides/ai-investment-tracker",
+      "mcp/tools/portfolio",
+      "changelog"
+    ],
+    "availability": "Verificato con WorthTrail {version} per iOS/iPadOS 17+ e macOS 14+."
+  },
+  "guides/claude-mcp-net-worth-tracker": {
+    "title": "Consultare il portafoglio e registrare operazioni con Claude Code | WorthTrail",
+    "h1": "Consultare il portafoglio e registrare operazioni con Claude Code",
+    "description": "Collega Claude Code a WorthTrail su Mac o a un iPhone o iPad in primo piano. Controlla prima il patrimonio netto, quindi visualizza l'anteprima di un'azione o di un fondo.",
+    "lead": "Usa Claude Code sul computer che può raggiungere WorthTrail. Inizia con una lettura del tipo “Quali sono le mie attività e passività totali?” Abilita la registrazione quando desideri Claude redigere e applicare le voci del libro mastro.",
+    "sections": [
+      {
+        "heading": "Connettiti dal terminale",
+        "body": "<ol><li>Su Mac, apri Accesso agenti. Su iPhone o iPad, avvia la sessione, consenti l'accesso alla rete locale e rimani sullo schermo Accesso agenti su Wi-Fi attendibile o Hotspot personale.</li><li>Sul computer utilizza l'URL e il token visualizzati da WorthTrail. Per la porta Mac predefinita, il comando seguente registra un server con ambito utente. Sostituisci l'URL visualizzato del telefono con una sessione LAN.</li><li>In Claude Code apri <code>/mcp</code> per ispezionare la connessione. Richiedi <code>get_net_worth</code> e <code>list_positions</code> prima di abilitare le scritture.</li></ol><pre><code>claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/mcp --header \"Authorization: Bearer YOUR_TOKEN\"</code></pre>"
+      },
+      {
+        "heading": "Dalla prima lettura a una voce confermata",
+        "body": "<p>Prova \"Quale dei miei fondi ha un costo registrato?\" Quindi abilita Consenti agli agenti di registrare modifiche e chiedi \"Anteprima di un acquisto di 12 unità in più in questa azienda a 8.50 nella propria valuta\". Controlla la posizione dell'investimento, la data di esecuzione, il prezzo e il conto liquidità. Dopo l'approvazione, Claude invia gli stessi argomenti con il codice. Richiedi l'elenco delle transazioni della posizione di investimento per verificare il risultato.</p>"
+      },
+      {
+        "heading": "Claude Connettori desktop e remoti",
+        "body": "<p>Il comando del terminale configura Claude Code. I connettori personalizzati remoti di Anthropic si connettono dal suo cloud, anche quando aggiunti nella chat del desktop. Un endpoint HTTP locale del dispositivo richiede un runtime client con una route locale. Controlla su quale superficie Claude è in esecuzione la connessione al server prima di utilizzare una ricetta di configurazione. <a href=\"https://code.claude.com/docs/en/mcp\">Claude Code MCP documentazione</a> · <a href=\"https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp\">Requisiti del connettore antropico</a>.</p>"
+      }
+    ],
+    "faq": [
+      [
+        "Il mio telefono mostra un indirizzo ma Claude non riesce a connettersi. Cosa devo controllare?",
+        "Utilizza l'indirizzo LAN e la porta visualizzati, mantieni lo schermo aperto e utilizza il token corrente. Su un computer, 127.0.0.1 punta al computer stesso."
+      ]
+    ],
+    "related": [
+      "mcp",
+      "guides/bulk-investment-transactions",
+      "guides/codex-investment-tracking",
+      "mcp/tools/transactions"
+    ],
+    "availability": "I batch di transazioni native sono arrivati su Mac in 1.4.64. Le sessioni LAN iPhone e iPad sono arrivate in 1.4.65. Regole controllate rispetto a {version}."
+  },
+  "guides/codex-investment-tracking": {
+    "title": "Registrare operazioni su azioni e fondi con Codex | WorthTrail",
+    "h1": "Registrare operazioni su azioni e fondi con Codex",
+    "description": "Configura una connessione locale Codex MCP, controlla il tuo portafoglio e rivedi una transazione storica del fondo prima che venga registrata.",
+    "lead": "Un client Codex locale può leggere WorthTrail su Streamable HTTP e preparare le voci delle transazioni. Utilizza un computer con accesso all'endpoint di loopback del Mac o alla sessione di rete privata attiva di iPhone o iPad.",
+    "sections": [
+      {
+        "heading": "Configura Codex sul tuo computer",
+        "body": "<ol><li>Apri Accesso agenti in WorthTrail. Copia l'endpoint e posiziona il suo token nella variabile di ambiente <code>WORTHTRAIL_MCP_TOKEN</code> disponibile per il tuo processo Codex.</li><li>Aggiungi quanto segue alla tua configurazione utente Codex (<code>~/.codex/config.toml</code>). Per un iPhone o iPad, usa l'indirizzo visualizzato invece di localhost. Conserva le credenziali sul tuo computer.</li><li>Apri una sessione Codex locale e seleziona <code>codex mcp list</code>. Chiedigli di elencare le posizioni e le relative valute prima di registrare qualsiasi cosa.</li></ol><pre><code>[mcp_servers.worthtrail]\nurl = \"http://127.0.0.1:47821/mcp\"\nbearer_token_env_var = \"WORTHTRAIL_MCP_TOKEN\"</code></pre>"
+      },
+      {
+        "heading": "Anteprima del riscatto di un fondo",
+        "body": "<p>Chiedi \"Abbina questa dichiarazione al mio fondo sotto il Broker B. Anteprima del riscatto di 50 unità a 1.20, commissione 0.50, nella valuta del fondo\". Codex fornisce l'ID corrispondente a <code>record_sell</code>. Controlla la data di esecuzione e le unità rimanenti. Con la registrazione abilitata, approva l'anteprima e chiedi a Codex di verificare la riga memorizzata.</p><p>Per un file di istruzioni locale, concedere all'applicazione client l'accesso solo al file rilevante. Richiedi una bozza di righe ambigue prima di inviare qualsiasi chiamata di scrittura. <a href=\"https://developers.openai.com/codex/mcp/\">Codex MCP configurazione</a>.</p>"
+      }
+    ],
+    "faq": [
+      [
+        "Il collegamento di Codex gli conferisce autorità commerciale?",
+        "Può interrogare e, con la registrazione abilitata, aggiornare il tuo registro WorthTrail. Il servizio non possiede credenziali di trading di intermediazione."
+      ],
+      [
+        "Perché una chiamata confermata è scaduta?",
+        "Controlla la sessione e il token correnti. Richiedi una nuova anteprima, rivedi nuovamente le righe e invia il nuovo codice con argomenti invariati."
+      ]
+    ],
+    "related": [
+      "mcp",
+      "guides/ai-investment-tracker",
+      "guides/bulk-investment-transactions",
+      "mcp/tools/transactions"
+    ],
+    "availability": "I batch di transazioni native sono arrivati su Mac in 1.4.64. Le sessioni LAN iPhone e iPad sono arrivate in 1.4.65. Regole controllate rispetto a {version}."
+  },
+  "guides/no-bank-login-net-worth-tracker": {
+    "title": "Tenere un registro degli investimenti senza collegare la banca | WorthTrail",
+    "h1": "Tenere un registro degli investimenti senza collegare la banca",
+    "description": "Tieni traccia di investimenti, depositi e debiti sul tuo dispositivo. Scopri cosa rimane locale, quali condivisioni di sincronizzazione iCloud opzionali e cosa può vedere un client AI connesso.",
+    "lead": "Puoi utilizzare WorthTrail senza credenziali bancarie o di intermediazione. Il tuo portafoglio è archiviato localmente con SwiftData. Scegli se sincronizzarti tramite il tuo database iCloud privato o concedere l'accesso a un client AI.",
+    "sections": [
+      {
+        "heading": "Costruisci un bilancio locale",
+        "body": "<ol><li>Aggiungi un saldo di cassa, un'azione o un fondo e una passività. Utilizza una posizione di investimento CSV o l'importatore di screenshot sul dispositivo per un portafoglio iniziale più ampio.</li><li>Imposta la valuta dei rapporti ed esamina la panoramica. I simboli e le valute supportati possono essere aggiornati dai fornitori di dati di mercato. Per proprietà o altri beni valutati manualmente, inserisci tu stesso una valutazione.</li><li>Utilizza un backup locale crittografato con password per una copia portatile. Abilita la sincronizzazione privata iCloud quando desideri che i tuoi dispositivi Apple condividano il registro.</li></ol>"
+      },
+      {
+        "heading": "Scegli cosa riceverà il tuo cliente AI",
+        "body": "<p>Accesso agenti è facoltativo. Una connessione locale fornisce i risultati dello strumento richiesto all'applicazione client autorizzata. Un modello ospitato può ricevere tali risultati o qualsiasi file fornito all'applicazione client secondo i propri termini. Per l'estrazione dell'estratto conto, rimuovere i dettagli personali non rilevanti prima della condivisione. Utilizza l'accesso in lettura per un controllo del saldo e abilita la registrazione solo per le modifiche che intendi rivedere.</p>"
+      }
+    ],
+    "faq": [
+      [
+        "Posso monitorare i prezzi senza accedere alla banca?",
+        "SÌ. La quotazione pubblica e gli aggiornamenti FX valutano le posizioni di investimento fornite. Un feed di prezzo non importa saldi, operazioni o movimenti di contanti da una banca."
+      ],
+      [
+        "Quali dispositivi e limiti si applicano?",
+        "Utilizza iOS o iPadOS 17 o successivo, oppure macOS 14 o successivo. Tutte le funzionalità sono disponibili per un massimo di dieci attività, conti di cassa e passività combinati. Pro aumenta il limite degli articoli."
+      ]
+    ],
+    "related": [
+      "privacy",
+      "guides/multi-account-portfolio",
+      "mcp",
+      "guides/claude-mcp-net-worth-tracker"
+    ],
+    "availability": "Verificato con WorthTrail {version} per iOS/iPadOS 17+ e macOS 14+."
+  },
+  "mcp/tools": {
+    "title": "Guida agli strumenti MCP | WorthTrail",
+    "h1": "Guida agli strumenti MCP",
+    "description": "Consulta gli schemi degli strumenti pubblicati, le autorizzazioni, i risultati e gli esempi. Controlla la dimensione del batch, l'ambito della conferma, il rollback delle transazioni e il comportamento dei nuovi tentativi.",
+    "lead": "Questa guida si basa sul catalogo <code>tools/list</code> di WorthTrail {version}. Scegli lo strumento in base all’operazione e prepara la chiamata con gli ID del tuo portafoglio.",
+    "sections": [
+      {
+        "heading": "Connessione, permessi e risposte",
+        "body": "<p>Attiva Accesso agenti, sblocca WorthTrail e attendi il caricamento del registro. Invia richieste autenticate all'endpoint di loopback Mac o all'endpoint LAN iPhone o iPad attivo. Ogni POST su <code>/mcp</code> richiede l'attuale token Bearer. Le scritture richiedono anche Consenti agli agenti di registrare modifiche. Il rilevamento elenca tutte le definizioni degli utensili anche con la registrazione disattivata. L'indennità gratuita copre dieci attività, conti di cassa e passività combinate. Le transazioni su posizioni esistenti non consumano un articolo.</p><p>Gli esempi mostrano il <code>params</code> di un JSON-RPC <code>tools/call</code>. Sostituisci gli UUID illustrativi, le date e gli importi con gli ID cercati e i dettagli effettivi dell'estratto conto. Le letture riuscite restituiscono JSON in <code>result.structuredContent</code> e un rendering del testo in <code>content</code>. Ogni voce dello strumento descrive il suo risultato. Per le letture impaginate, passa <code>next_offset</code> come offset successivo fino a null.</p><p>Un'anteprima di scrittura restituisce <code>status: needs_confirmation</code>, <code>preview</code>, <code>confirmation</code> e <code>expires_in_seconds</code>. L'applicazione client mostra l'anteprima, ottiene la tua approvazione e invia lo stesso strumento e gli stessi argomenti più il codice monouso. Per impostazione predefinita i codici sono dieci minuti, con 2, 5, 10, 30 e 60 minuti disponibili. Il server controlla il token, le impostazioni, gli argomenti e il codice. L'approvazione umana avviene nell'applicazione client. Una modifica riuscita normalmente restituisce <code>status: recorded</code>, la sua anteprima, <code>change_id</code> e <code>can_undo</code>. L'annullamento stesso non crea un nuovo ID di modifica.</p><p>Un token non valido restituisce HTTP 401. Un'origine o un host rifiutato restituisce 403. L'argomento dello strumento e gli errori di blocco restituiscono <code>result.isError</code> e un messaggio. Il nome di uno strumento sconosciuto è JSON-RPC −32602. Ispeziona anche lo stato strutturato per individuare eventuali errori di convalida batch. Correggi l'input e visualizza nuovamente l'anteprima dopo un codice scaduto o utilizzato.</p><p>Il corpo della richiesta HTTP è limitato a 1 MiB. Le richieste più grandi restituiscono 413. Il limite della riga della transazione viene controllato separatamente.</p>",
+        "id": "protocol"
+      },
+      {
+        "heading": "Convenzioni su data, valuta e argomento",
+        "body": "<p>Utilizza i numeri JSON per importi, prezzi, quantità e commissioni. Utilizza i codici valuta ISO supportati. Per impostazione predefinita, la segnalazione viene effettuata nella valuta di base. Le transazioni utilizzano la valuta della posizione di investimento e il regolamento in contanti opzionale richiede una valuta del conto corrispondente. Utilizza ISO 8601 con un offset per un timestamp commerciale. Senza un offset, si applica l'ora del dispositivo locale. Un semplice YYYY-MM-DD su uno scambio significa mezzogiorno locale. I filtri dell'intervallo di date accettano YYYY-MM-DD. La riconciliazione dell'estratto conto accetta anche il fuso orario IANA. Le percentuali sono frazioni, quindi 0.05 significa 5%.</p><p>Le tabelle includono campi obbligatori e facoltativi, tipi nidificati e vincoli pubblicizzati. I valori omessi seguono i valori predefiniti indicati o le regole condizionali del gestore. I nuovi piani richiedono una frequenza, gli intervalli CUSTOM richiedono due date e un deposito richiede esattamente un termine o una specifica di scadenza. Controlla lo scopo dello strumento per la risorsa o il tipo di record pertinente. Sul tuo dispositivo, <code>initialize</code> restituisce <code>serverInfo.version</code>. <a href=\"/mcp/tools/schema.json\">Scarica gli schemi di input e le annotazioni</a>.</p><p>Due gestori specializzano la descrizione del campo valuta condiviso nello schema non elaborato. Su search_assets filtra i risultati, senza restrizioni valutarie quando omesso. Per impostazione predefinita, un dividendo dell'estratto conto utilizza la valuta della posizione di investimento, anche all'interno di un batch di riconciliazione. Le tabelle documentano queste regole del gestore. Gli schemi scaricabili preservano le definizioni pubblicizzate.</p>"
+      },
+      {
+        "heading": "Batch di transazioni, errori e tentativi",
+        "body": "<p><code>record_batch_transactions</code> accetta 1–100 oggetti. Ognuno ha un <code>type</code> e i corrispondenti argomenti a strumento singolo. I tipi supportati sono <code>buy</code>, <code>sell</code>, <code>cash_change</code>, <code>cash_interest</code>, <code>cash_fee</code> e <code>cash_transfer</code>. Il chiamante fornisce l'ordine. Qualsiasi riga non valida restituisce <code>validation_failed</code>, indici di riga in base zero ed errori senza codice. La conferma conferma le righe in ordine. Un errore di commit generato ripristina lo stato precedente del portfolio. Un batch riuscito viene registrato e può essere annullato come unità. L'atomicità tra batch e il recupero dalla conclusione del processo non rientrano in questa garanzia.</p><p>Le transazioni ordinarie e i batch di transazioni non hanno un ID commerciale estero generale, un filtro duplicato o una chiave di idempotenza. Il codice di conferma impedisce la riproduzione di quel codice. Una nuova anteprima può registrare le stesse operazioni due volte. Controlla il registro e il registro dopo una risposta persa. I dividendi e la riconciliazione delle dichiarazioni hanno una semantica di ripetizione specifica per <code>reference</code> e <code>batch_id</code>. Un nuovo tentativo corrispondente può restituire <code>already_recorded</code> con <code>operation_id</code>. Le argomentazioni contrastanti vengono respinte. Ciascun array di righe di riconciliazione accetta al massimo 1,000 voci. <code>add_market_assets</code> apre fino a 50 partecipazioni quotate con i propri controlli di simboli duplicati.</p>"
+      },
+      {
+        "heading": "Un solo acquisto, dall'anteprima alla conferma",
+        "id": "confirm-a-trade",
+        "body": "<p>Sostituisci l'UUID di esempio con una posizione effettiva aperta prima della data di negoziazione. Invia prima la richiesta di anteprima.</p><pre><code>{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"record_buy\",\n    \"arguments\": {\n      \"asset_id\": \"00000000-0000-4000-8000-000000000001\",\n      \"quantity\": 10,\n      \"price\": 125,\n      \"fee\": 1,\n      \"date\": \"2026-06-02T10:30:00-04:00\"\n    }\n  }\n}</code></pre><p>Controlla le unità, il prezzo, le commissioni, il tempo e la variazione della posizione di investimento in structuredContent.preview. Dopo l'approvazione, sostituisci CODE_FROM_PREVIEW con la conferma non scaduta di quella risposta. Mantieni identici l'ID della posizione di investimento e tutti gli argomenti commerciali.</p><pre><code>{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 2,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"record_buy\",\n    \"arguments\": {\n      \"asset_id\": \"00000000-0000-4000-8000-000000000001\",\n      \"quantity\": 10,\n      \"price\": 125,\n      \"fee\": 1,\n      \"date\": \"2026-06-02T10:30:00-04:00\",\n      \"confirmation\": \"CODE_FROM_PREVIEW\"\n    }\n  }\n}</code></pre><p>In caso di successo, controlla lo stato e change_id, quindi chiama list_transactions con lo stesso asset_id. Per l'immissione in batch gli stessi due passaggi si applicano all'intero array di articoli, compreso il relativo ordine.</p>"
+      }
+    ],
+    "faq": [],
+    "related": [
+      "mcp",
+      "guides/bulk-investment-transactions",
+      "changelog"
+    ]
+  },
+  "changelog": {
+    "title": "Cronologia delle versioni per il portafoglio e MCP | WorthTrail",
+    "h1": "Cronologia delle versioni per il portafoglio e MCP",
+    "description": "Trova le versioni che hanno introdotto le letture e le scritture per Mac MCP, i batch di transazioni, le sessioni locali iPhone e iPad e le modifiche alle prestazioni del portafoglio.",
+    "lead": "Questi traguardi identificano la piattaforma che ha fornito ciascuna funzionalità. Le voci recenti utilizzano le date UTC della cronologia delle versioni di Apple. La prima versione del Mac utilizza la data mostrata sullo storefront tedesco. <a href=\"https://apps.apple.com/app/id6777620163\">Cronologia versioni Apple</a>.",
+    "sections": [
+      {
+        "heading": "1.4.69 · Dicembre 10, 2026 · iPhone e iPad",
+        "body": "<p>Le prestazioni hanno un selettore dell'ambito e un ordine dei moduli più semplici. L'esempio CSV utilizza la valuta regionale e le anteprime di importazione utilizzano i formati numerici locali.</p>",
+        "id": "v1-4-69"
+      },
+      {
+        "heading": "1.4.68 · Dicembre 9, 2026 · iPhone e iPad",
+        "body": "<p>Esplora la composizione nel tempo per valuta e filtra asset, performance e cronologia per valuta. <a href=\"/it/guides/investment-performance/\">Leggi la guida alle prestazioni</a>.</p>",
+        "id": "v1-4-68"
+      },
+      {
+        "heading": "1.4.65 · Dicembre 4, 2026 · iPhone, iPad e Mac",
+        "body": "<p>La rete locale in primo piano Accesso agenti è arrivata il iPhone e iPad. Importazione multipla ha ottenuto un punto di ingresso per l'agente AI. Il Mac mantiene la connessione di loopback. <a href=\"/it/mcp/\">Confronta la configurazione e le autorizzazioni del dispositivo</a>.</p>",
+        "id": "v1-4-65"
+      },
+      {
+        "heading": "1.4.64 · Dicembre 3, 2026 · Mac",
+        "body": "<p>Il set di strumenti rilasciato include batch di transazioni miste native con un'anteprima e una conferma. Sono supportate le commissioni commerciali e FX e i record del ciclo di vita delle opzioni. <a href=\"/it/mcp/tools/transactions/#record_batch_transactions\">Vedi lo schema delle transazioni batch</a>.</p>",
+        "id": "v1-4-64"
+      },
+      {
+        "heading": "1.4.57 · Novembre 18, 2026 · iPhone e iPad",
+        "body": "<p>Riconoscimento degli screenshot sul dispositivo e importazione CSV con mappatura delle colonne aggiunte in blocco. <a href=\"/it/guides/bulk-investment-transactions/\">Scegli il flusso di lavoro per il tuo file</a>.</p>",
+        "id": "v1-4-57"
+      },
+      {
+        "heading": "1.4.46 · Novembre 3, 2026 · Mac",
+        "body": "<p>È stata aggiunta una curva dei guadagni cumulativi. Gli agenti locali hanno avuto accesso alla cronologia quotidiana, alle partecipazioni e ai registri delle transazioni.</p>",
+        "id": "v1-4-46"
+      },
+      {
+        "heading": "1.4.31 · Ottobre 10, 2026 · Primo rilascio per Mac MCP",
+        "body": "<p>La prima versione per Mac includeva query sul portafoglio locale e scritture contabili autorizzate insieme. La registrazione richiedeva un codice di commutazione, anteprima e conferma separato. La schermata contemporanea iPhone spiegava la configurazione del Mac. Il server mobile è seguito in 1.4.65. <a href=\"/it/mcp/#security\">Leggi informazioni su accesso e conferma</a>.</p><p>Le note di rilascio di ottobre 6, 2026 iPhone hanno introdotto la funzionalità Mac agli utenti iPhone. Quella data identifica la versione iPhone.</p><p><a href=\"https://apps.apple.com/de/app/worthtrail-verm%C3%B6gen-schulden/id6777620163?platform=mac\">Cronologia versioni del Mac App Store tedesco</a></p>",
+        "id": "v1-4-31"
+      }
+    ],
+    "faq": [],
+    "related": [
+      "mcp",
+      "mcp/tools",
+      "guides/bulk-investment-transactions"
+    ],
+    "type": "Article"
+  }
+}

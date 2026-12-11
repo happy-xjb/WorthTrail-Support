@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Optionskontrakt och avveckling | WorthTrail · Referens för MCP-verktyg</title>
+  <meta name="description" content="Optionskontrakt och avveckling. Behörigheter, parametrar, resultat och exempel på anrop.">
+  <link rel="canonical" href="https://worthtrail.app/sv/mcp/tools/options/">
+  <link rel="alternate" hreflang="en" href="https://worthtrail.app/mcp/tools/options/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/mcp/tools/options/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://worthtrail.app/zh-hant/mcp/tools/options/">
+  <link rel="alternate" hreflang="de" href="https://worthtrail.app/de/mcp/tools/options/">
+  <link rel="alternate" hreflang="fr" href="https://worthtrail.app/fr/mcp/tools/options/">
+  <link rel="alternate" hreflang="es" href="https://worthtrail.app/es/mcp/tools/options/">
+  <link rel="alternate" hreflang="it" href="https://worthtrail.app/it/mcp/tools/options/">
+  <link rel="alternate" hreflang="pt-PT" href="https://worthtrail.app/pt-pt/mcp/tools/options/">
+  <link rel="alternate" hreflang="nl" href="https://worthtrail.app/nl/mcp/tools/options/">
+  <link rel="alternate" hreflang="sv" href="https://worthtrail.app/sv/mcp/tools/options/">
+  <link rel="alternate" hreflang="da" href="https://worthtrail.app/da/mcp/tools/options/">
+  <link rel="alternate" hreflang="no" href="https://worthtrail.app/no/mcp/tools/options/">
+  <link rel="alternate" hreflang="fi" href="https://worthtrail.app/fi/mcp/tools/options/">
+  <link rel="alternate" hreflang="ru" href="https://worthtrail.app/ru/mcp/tools/options/">
+  <link rel="alternate" hreflang="x-default" href="https://worthtrail.app/mcp/tools/options/">
+  <link rel="icon" type="image/png" href="/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:title" content="Optionskontrakt och avveckling | WorthTrail · Referens för MCP-verktyg">
+  <meta property="og:description" content="Optionskontrakt och avveckling. Behörigheter, parametrar, resultat och exempel på anrop.">
+  <meta property="og:url" content="https://worthtrail.app/sv/mcp/tools/options/">
+  <meta property="og:image" content="https://worthtrail.app/assets/screens/sv-overview.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Optionskontrakt och avveckling | WorthTrail · Referens för MCP-verktyg">
+  <meta name="twitter:description" content="Optionskontrakt och avveckling. Behörigheter, parametrar, resultat och exempel på anrop.">
+  <meta name="twitter:image" content="https://worthtrail.app/assets/screens/sv-overview.webp">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Optionskontrakt och avveckling",
+      "description": "Optionskontrakt och avveckling. Behörigheter, parametrar, resultat och exempel på anrop.",
+      "inLanguage": "sv",
+      "@id": "https://worthtrail.app/sv/mcp/tools/options/#article",
+      "mainEntityOfPage": {
+        "@id": "https://worthtrail.app/sv/mcp/tools/options/#page"
+      },
+      "author": {
+        "@id": "https://worthtrail.app/#publisher"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Översikt",
+          "item": "https://worthtrail.app/sv/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Lokal MCP",
+          "item": "https://worthtrail.app/sv/mcp/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Referens för MCP-verktyg",
+          "item": "https://worthtrail.app/sv/mcp/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Optionskontrakt och avveckling",
+          "item": "https://worthtrail.app/sv/mcp/tools/options/"
+        }
+      ],
+      "@id": "https://worthtrail.app/sv/mcp/tools/options/#breadcrumbs"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://worthtrail.app/sv/mcp/tools/options/#page",
+      "url": "https://worthtrail.app/sv/mcp/tools/options/",
+      "name": "Optionskontrakt och avveckling | WorthTrail · Referens för MCP-verktyg",
+      "description": "Optionskontrakt och avveckling. Behörigheter, parametrar, resultat och exempel på anrop.",
+      "inLanguage": "sv",
+      "isPartOf": {
+        "@id": "https://worthtrail.app/#website"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      },
+      "breadcrumb": {
+        "@id": "https://worthtrail.app/sv/mcp/tools/options/#breadcrumbs"
+      }
+    }
+  ]
+}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="/sv/">
+        <img src="/assets/icon-192.png" alt="WorthTrail-ikon" width="28" height="28">
+        <span>WorthTrail</span>
+      </a>
+      <nav class="nav-links" aria-label="Huvudnavigering">
+        <a href="/sv/">Översikt</a>
+        <a href="/sv/faq/">FAQ</a>
+        <a href="/sv/vs/">Jämför</a>
+        <a href="/sv/mcp/">Lokal MCP</a>
+        <a href="/sv/support/">Support</a>
+        <a href="/sv/privacy/">Integritet</a>
+        <details class="lang-menu">
+          <summary aria-label="Språk">SV &#9662;</summary>
+          <div class="lang-menu-panel">
+            <a href="/mcp/tools/options/"><span>English</span><span class="lang-code">EN</span></a>
+            <a href="/zh/mcp/tools/options/"><span>简体中文</span><span class="lang-code">简中</span></a>
+            <a href="/zh-hant/mcp/tools/options/"><span>繁體中文</span><span class="lang-code">繁中</span></a>
+            <a href="/de/mcp/tools/options/"><span>Deutsch</span><span class="lang-code">DE</span></a>
+            <a href="/fr/mcp/tools/options/"><span>Français</span><span class="lang-code">FR</span></a>
+            <a href="/es/mcp/tools/options/"><span>Español</span><span class="lang-code">ES</span></a>
+            <a href="/it/mcp/tools/options/"><span>Italiano</span><span class="lang-code">IT</span></a>
+            <a href="/pt-pt/mcp/tools/options/"><span>Português</span><span class="lang-code">PT</span></a>
+            <a href="/nl/mcp/tools/options/"><span>Nederlands</span><span class="lang-code">NL</span></a>
+            <a href="/sv/mcp/tools/options/" aria-current="true"><span>Svenska</span><span class="lang-code">SV</span></a>
+            <a href="/da/mcp/tools/options/"><span>Dansk</span><span class="lang-code">DA</span></a>
+            <a href="/no/mcp/tools/options/"><span>Norsk</span><span class="lang-code">NO</span></a>
+            <a href="/fi/mcp/tools/options/"><span>Suomi</span><span class="lang-code">FI</span></a>
+            <a href="/ru/mcp/tools/options/"><span>Русский</span><span class="lang-code">RU</span></a>
+          </div>
+        </details>
+        <a class="nav-cta" href="https://apps.apple.com/app/id6777620163" rel="noopener">App Store</a>
+      </nav>
+      <details class="mobile-nav">
+        <summary>Meny</summary>
+        <div class="mobile-menu-panel">
+          <a href="/sv/">Översikt</a>
+          <a href="/sv/faq/">Vanliga frågor</a>
+          <a href="/sv/vs/">Jämför alternativ</a>
+          <a href="/sv/mcp/">Lokal MCP-server</a>
+          <a href="/sv/support/">Support</a>
+          <a href="/sv/privacy/">Integritetspolicy</a>
+          <details class="mobile-lang">
+            <summary>Språk · Svenska</summary>
+            <div class="mobile-lang-grid">
+              <a href="/mcp/tools/options/">English</a>
+              <a href="/zh/mcp/tools/options/">简体中文</a>
+              <a href="/zh-hant/mcp/tools/options/">繁體中文</a>
+              <a href="/de/mcp/tools/options/">Deutsch</a>
+              <a href="/fr/mcp/tools/options/">Français</a>
+              <a href="/es/mcp/tools/options/">Español</a>
+              <a href="/it/mcp/tools/options/">Italiano</a>
+              <a href="/pt-pt/mcp/tools/options/">Português</a>
+              <a href="/nl/mcp/tools/options/">Nederlands</a>
+              <a href="/sv/mcp/tools/options/" aria-current="true">Svenska</a>
+              <a href="/da/mcp/tools/options/">Dansk</a>
+              <a href="/no/mcp/tools/options/">Norsk</a>
+              <a href="/fi/mcp/tools/options/">Suomi</a>
+              <a href="/ru/mcp/tools/options/">Русский</a>
+            </div>
+          </details>
+          <a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163" rel="noopener">Ladda ner på App Store</a>
+        </div>
+      </details>
+    </div>
+  </header>
+<div class="container-narrow crumbs"><a href="/sv/">Översikt</a> / <a href="/sv/mcp/">Lokal MCP</a> / <a href="/sv/mcp/tools/">Referens för MCP-verktyg</a> / <span aria-current="page">Optionskontrakt och avveckling</span></div>
+<main>
+  <header class="hero"><div class="hero-compact">
+    <h1>Optionskontrakt och avveckling</h1>
+    <p class="lead">Optionskontrakt och avveckling. Behörigheter, parametrar, resultat och exempel på anrop. Kontrollerat för v1.4.69. Läs om <a href="/sv/mcp/tools/#protocol">behörigheter, svar, fel och nya försök</a>.</p>
+  </div></header>
+  <div class="page-sections container-narrow"><section><h2>Verktyg på den här sidan</h2><ul class="tool-index"><li><a href="#add_option_position"><code>add_option_position</code></a></li><li><a href="#record_option_assignment"><code>record_option_assignment</code></a></li><li><a href="#record_option_expiration"><code>record_option_expiration</code></a></li><li><a href="#search_option_chain"><code>search_option_chain</code></a></li></ul></section><section id="add_option_position" class="tool"><h2><code>add_option_position</code></h2><p>Skrivning · tillåt registrering och bekräfta förhandsvisningen</p><p>Det här verktyget visar en förhandsgranskning innan det registrerar följande förändring: en lång eller kort position från ett sökresultat eller tillhandahållna avtalsvillkor. Svaret innehåller asset_id.</p><p>Resultatfält (i tillämpliga fall) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code> · <code>asset_id</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parameter</th><th scope="col">Typ och krav</th><th scope="col">Mening, standardvärden och begränsningar</th></tr></thead><tbody><tr><th scope="row"><code>premium</code></th><td>number<br>Obligatoriskt</td><td>Exekutivpremie per aktie i kontraktsvalutan.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>quantity</code></th><td>integer<br>Obligatoriskt</td><td>Hela antalet kontrakt som inte är noll. Positiv = lång (köp för att öppna), negativ = kort (sälj för att öppna).</td></tr><tr><th scope="row"><code>cash_account_id</code></th><td>string<br>Valfritt</td><td>Valfritt kontantkonto i samma valuta. Långa löner (antal × premium × multiplikator + avgift); korta mottagar (|kvant| × premium × multiplikator − avgift).</td></tr><tr><th scope="row"><code>currency</code></th><td>string<br>Valfritt</td><td>Avtalsvaluta ISO-kod vid manuell inmatning. Standard är USD.</td></tr><tr><th scope="row"><code>current_price</code></th><td>number<br>Valfritt</td><td>Valfri aktuell optionspremie per aktie för kontrakt som ingås manuellt eller i efterhand. Som standard använder verktyget värdet premium.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>date</code></th><td>string<br>Valfritt</td><td>När det hände: ISO 8601 (lokal tid om ingen offset), eller YYYY-MM-DD för middag den dagen. Standard till nu. Kan inte vara i framtiden.</td></tr><tr><th scope="row"><code>expiration</code></th><td>string<br>Valfritt</td><td>Utgångsdatum YYYY-MM-DD (krävs när result_id utelämnas). Tidigare datum är tillåtna för historisk återfyllning.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>fee</code></th><td>number<br>Valfritt</td><td>Valfri öppningsprovision/avgift i kontraktsvalutan.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>multiplier</code></th><td>number<br>Valfritt</td><td>Kontraktsmultiplikator (andelar per kontrakt) vid manuell inmatning. Standard är 100.<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>name</code></th><td>string<br>Valfritt</td><td>Valfri åsidosättande av visningsnamn.<div class="parameter-rule">maxLength = 100</div></td></tr><tr><th scope="row"><code>notes</code></th><td>string<br>Valfritt</td><td>Valfria anteckningar visas i WorthTrail.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>result_id</code></th><td>string<br>Valfritt</td><td>Från search_option_chain för direktspårade kontrakt. Uteslut när du anger kontraktsfält manuellt.</td></tr><tr><th scope="row"><code>side</code></th><td>string<br>Valfritt</td><td>Använd call för en köpoption eller put för en säljoption. Krävs om du utelämnar result_id.<div class="parameter-rule">call · put</div></td></tr><tr><th scope="row"><code>strike</code></th><td>number<br>Valfritt</td><td>Lösenpris per aktie (krävs när result_id utelämnas).<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>tags</code></th><td>object<br>Valfritt</td><td>Valfria taggar som {&quot;tag group&quot;: &quot;tag&quot;}, efter namn eller id från list_tags; null rensar en grupp och utelämnade grupper behåller sin tagg. En grupp eller tagg som inte finns ännu skapas först med save_tag_group.<div class="parameter-rule">additionalProperties = {&quot;type&quot;: [&quot;string&quot;, &quot;null&quot;]}</div></td></tr><tr><th scope="row"><code>underlying</code></th><td>string<br>Valfritt</td><td>Underliggande symbol (krävs när result_id utelämnas), t.ex. AMD.<div class="parameter-rule">maxLength = 30 / minLength = 1</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Valfritt</td><td>Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen.</td></tr></tbody></table></div><h3>Anropsexempel · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;add_option_position&quot;,
+  &quot;arguments&quot;: {
+    &quot;underlying&quot;: &quot;AAPL&quot;,
+    &quot;expiration&quot;: &quot;2027-01-15&quot;,
+    &quot;side&quot;: &quot;put&quot;,
+    &quot;strike&quot;: 100,
+    &quot;currency&quot;: &quot;USD&quot;,
+    &quot;quantity&quot;: -1,
+    &quot;premium&quot;: 2
+  }
+}</code></pre></section>
+<section id="record_option_assignment" class="tool"><h2><code>record_option_assignment</code></h2><p>Skrivning · tillåt registrering och bekräfta förhandsvisningen</p><p>Det här verktyget visar en förhandsgranskning innan det registrerar följande förändring: tilldelning eller övning, underliggande leverans och valfri kontantavräkning. Matcha den underliggande och kontraktsriktningen.</p><p>Resultatfält (i tillämpliga fall) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parameter</th><th scope="col">Typ och krav</th><th scope="col">Mening, standardvärden och begränsningar</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>Obligatoriskt</td><td>Den öppna alternativpositionen, från list_positions.</td></tr><tr><th scope="row"><code>adjust_stock_cost_by_premium</code></th><td>boolean<br>Valfritt</td><td>När du köper aktier, rulla optionens nettopremie in i aktiens kostnadsbas (IBKR-konvention) och ställ in realiserad P&amp;L för option till 0. Standard är true.</td></tr><tr><th scope="row"><code>cash_account_id</code></th><td>string<br>Valfritt</td><td>Valfritt kontantkonto i samma valuta som betalar för förvärvade aktier eller erhåller försäljningslikvid.</td></tr><tr><th scope="row"><code>create_manual_underlying</code></th><td>boolean<br>Valfritt</td><td>Ställ in på true för att skapa ett manuellt värderat aktieinnehav (ingen marknadsdatakälla) vid köp av aktier utan underlying_asset_id eller underlying_result_id. Standard är false.</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>Valfritt</td><td>När det hände: ISO 8601 (lokal tid om ingen offset), eller YYYY-MM-DD för middag den dagen. Standard till nu. Kan inte vara i framtiden.</td></tr><tr><th scope="row"><code>kind</code></th><td>string<br>Valfritt</td><td>Standard är assignment för korta optioner och exercise för långa optioner.<div class="parameter-rule">assignment · exercise</div></td></tr><tr><th scope="row"><code>note</code></th><td>string<br>Valfritt</td><td>Valfri anteckning visas i WorthTrail.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>stock_fee</code></th><td>number<br>Valfritt</td><td>Valfri provision på lagerleveransbenet.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>underlying_asset_id</code></th><td>string<br>Valfritt</td><td>Befintligt öppet innehav av den underliggande aktien att lägga till aktier till eller sälja aktier från. Krävs vid försäljning av aktier; när du köper aktier, passera en av underlying_asset_id, underlying_result_id eller create_manual_underlying: true.</td></tr><tr><th scope="row"><code>underlying_result_id</code></th><td>string<br>Valfritt</td><td>Från search_assets, används vid köp av aktier skapar en ny marknadsföljd aktieposition (exakt utbyte och datakälla).</td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Valfritt</td><td>Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen.</td></tr></tbody></table></div><h3>Anropsexempel · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_option_assignment&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000008&quot;,
+    &quot;kind&quot;: &quot;assignment&quot;,
+    &quot;underlying_asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;
+  }
+}</code></pre></section>
+<section id="record_option_expiration" class="tool"><h2><code>record_option_expiration</code></h2><p>Skrivning · tillåt registrering och bekräfta förhandsvisningen</p><p>Det här verktyget visar en förhandsgranskning innan det registrerar följande ändring: att stänga ett utgånget alternativ värdelöst, eventuellt med en avgift.</p><p>Resultatfält (i tillämpliga fall) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parameter</th><th scope="col">Typ och krav</th><th scope="col">Mening, standardvärden och begränsningar</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>Obligatoriskt</td><td>Den öppna alternativpositionen, från list_positions.</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>Valfritt</td><td>När det hände: ISO 8601 (lokal tid om ingen offset), eller YYYY-MM-DD för middag den dagen. Standard till nu. Kan inte vara i framtiden.</td></tr><tr><th scope="row"><code>fee</code></th><td>number<br>Valfritt</td><td>Valfri utgångs-/avvecklingsavgift i kontraktsvalutan.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>note</code></th><td>string<br>Valfritt</td><td>Valfri anteckning visas i WorthTrail.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Valfritt</td><td>Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen.</td></tr></tbody></table></div><h3>Anropsexempel · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_option_expiration&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000008&quot;,
+    &quot;fee&quot;: 1
+  }
+}</code></pre></section>
+<section id="search_option_chain" class="tool"><h2><code>search_option_chain</code></h2><p>Läsning · aktivera agentåtkomst och lås upp appen</p><p>Svaret innehåller optionsförfall och matchande kontrakt för en underliggande, med sökresultat-ID.</p><p>Resultatfält (i tillämpliga fall) · <code>underlying</code> · <code>expirations</code> · <code>contracts</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parameter</th><th scope="col">Typ och krav</th><th scope="col">Mening, standardvärden och begränsningar</th></tr></thead><tbody><tr><th scope="row"><code>underlying</code></th><td>string<br>Obligatoriskt</td><td>Underliggande ticker-symbol, såsom AMD, KO, META eller AAPL.<div class="parameter-rule">maxLength = 30 / minLength = 1</div></td></tr><tr><th scope="row"><code>expiration</code></th><td>string<br>Valfritt</td><td>Valfritt utgångsdatum (YYYY-MM-DD). Uteslut för att lista tillgängliga utgångsdatum och närmaste kedja.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>max_strike</code></th><td>number<br>Valfritt</td><td>Valfritt maximalt lösenprisfilter.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>min_strike</code></th><td>number<br>Valfritt</td><td>Valfritt lägsta lösenprisfilter.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>side</code></th><td>string<br>Valfritt</td><td>För att filtrera optionskontrakt, använd call eller put.<div class="parameter-rule">call · put</div></td></tr><tr><th scope="row"><code>source</code></th><td>string<br>Valfritt</td><td>Alternativ datakälla. Standard är yahooFinance.<div class="parameter-rule">yahooFinance · webull</div></td></tr></tbody></table></div><h3>Anropsexempel · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;search_option_chain&quot;,
+  &quot;arguments&quot;: {
+    &quot;underlying&quot;: &quot;AAPL&quot;,
+    &quot;side&quot;: &quot;put&quot;
+  }
+}</code></pre></section><section><h2>Relaterade guider</h2><ul><li><a href="/sv/mcp/tools/">Referens för MCP-verktyg</a></li><li><a href="/sv/mcp/">Se ditt innehav och registrera affärer</a></li><li><a href="/sv/changelog/">Versionshistorik för portföljen och MCP</a></li></ul></section>
+    <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163">Ladda ner på App Store</a></p>
+  </div>
+</main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://apps.apple.com/app/id6777620163" rel="noopener">App Store</a>
+        <a href="/sv/">Översikt</a>
+        <a href="/sv/faq/">FAQ</a>
+        <a href="/sv/vs/">Jämför</a>
+        <a href="/sv/mcp/">Lokal MCP</a>
+        <a href="/sv/privacy/">Integritetspolicy</a>
+        <a href="/sv/support/">Support</a>
+        <a href="/sv/mcp/tools/">Referens för MCP-verktyg</a>
+        <a href="/sv/changelog/">Versionshistorik</a>
+        <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
+      </div>
+      <p class="disclaimer">WorthTrail är endast avsett för personlig bokföring och analys av tillgångar och utgör inte investeringsrådgivning. Marknadsdata kan vara fördröjda, ofullständiga eller felaktiga. Kontrollera alltid dina faktiska konton och officiella kontoutdrag.</p>
+    </div>
+  </footer>
+</body></html>

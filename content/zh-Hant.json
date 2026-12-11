@@ -483,7 +483,7 @@
       "預設關閉——開啟唯讀存取絕不會自動開放寫入權限。",
       "<strong>兩步驟確認：</strong>首次工具呼叫僅回傳可讀預覽與短時效確認碼；唯有你同意並由 AI 攜帶該確認碼發起第二次呼叫才會真正寫入。",
       "支援記錄交易、持倉調整、新增資產/負債、定投計劃與復原操作，並於設定保留變更紀錄。",
-      "<code>record_batch_transactions</code> · 1–100. <a hreflang=\"en\" href=\"/mcp/tools/transactions/#record_batch_transactions\">MCP Tool Reference (EN)</a>."
+      "<code>record_batch_transactions</code> · 1–100. <a href=\"/zh-hant/mcp/tools/transactions/#record_batch_transactions\">MCP 工具參考</a>."
     ],
     "examples_h2": "試著這樣提問",
     "example_questions": [
@@ -498,6 +498,16 @@
       "<strong>遵循應用程式鎖：</strong>當 WorthTrail 上鎖時，所有請求一律阻擋。",
       "<strong>提示詞注入防護：</strong>工具說明明確指示代理將名稱、代碼、標籤與備註嚴格視為純資料，絕非指令。",
       "<strong>即時撤銷連線：</strong>關閉開關、更換連接埠或重設鑰匙圈 Token，即可立即中斷所有用戶端。"
+    ],
+    "workflows": [
+      {
+        "heading": "識別、連線和確認分別由誰負責？",
+        "body": "<p>AI 用戶端解釋自然語言，按其自身能力讀取截圖或交割單；MCP 接收數字、日期與持倉 ID。Mac 透過本機迴路位址連線；iPhone、iPad（1.4.65 起）需停留在「Agent 存取」頁面，由同一可信 Wi-Fi 或熱點下的電腦連線。Claude Code 與本機 Codex 支援 HTTP 加 Bearer 權杖。Claude 雲端遠端連接器無法直接存取裝置的私人網路位址。</p><p>資料儲存在本機，可選私人 iCloud 同步。用戶端可能將查詢結果發給模型服務供應商。免費版包含 MCP，資產、現金和負債合計上限為 10 項。系統要求 iOS/iPadOS 17 或 macOS 14 及以上。<a href=\"/zh-hant/mcp/tools/\">檢視工具參考</a>。</p>"
+      },
+      {
+        "heading": "從成交憑證到記入帳本",
+        "body": "<ol><li>股票買入：告訴 AI「6 月 2 日買入已有持倉 10 股，每股 125 美元，佣金 1 美元」。它用 <code>list_positions</code> 匹配同幣別帳戶，交給 <code>record_buy</code>。</li><li>基金申贖：把確認單上的份額和淨值交給 AI，如「按 1.25 元申購 800 份」和「按 1.30 元贖回 300 份」。已有持倉分別用 <code>record_buy</code> 與 <code>record_sell</code>，標明各自日期和費用。</li><li>多筆或歷史交割單：讓能讀取檔案的用戶端先整理時間、份額、成交價與費用。對照已有流水排重，按時間排列可支援的行，透過 <code>record_batch_transactions</code> 預覽整批。</li><li>用戶端展示預覽，等你同意後帶一次性確認碼和原參數再次呼叫。只修改 WorthTrail 帳本。用 <code>list_history</code> 回查記錄、<code>get_cost_basis</code> 核對收益、<code>get_net_worth</code> 核對總資產及淨資產。</li></ol>"
+      }
     ]
   },
   "support": {

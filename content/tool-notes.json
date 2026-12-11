@@ -1,8 +1,6 @@
 {
   "get_net_worth": {
     "group": "portfolio",
-    "zh": "返回报告币种的净资产、总资产、总负债、持仓数量与有成本部分的浮动盈亏。",
-    "en": "Returns net worth, assets, liabilities, counts and gains on positions with a recorded cost.",
     "example": {
       "currency": "USD"
     },
@@ -17,8 +15,6 @@
   },
   "list_positions": {
     "group": "portfolio",
-    "zh": "返回未平仓持仓和现金的 ID、原币、数量、市值、成本、标签与权重。报告币种用于估值，category 可筛选品类。",
-    "en": "Returns open positions and cash with IDs, native currency, units, values, costs, weights and tags. Currency controls reporting values.",
     "example": {
       "currency": "CNY"
     },
@@ -30,8 +26,6 @@
   },
   "list_liabilities": {
     "group": "portfolio",
-    "zh": "返回负债合计及各项负债的余额、状态和标签。",
-    "en": "Returns the total liability balance in the reporting currency and individual liability records.",
     "example": {},
     "result_fields": [
       "currency",
@@ -41,8 +35,6 @@
   },
   "get_performance": {
     "group": "portfolio",
-    "zh": "返回所选范围的起止价值、变化及收益率；历史不足时相关字段可为空。CUSTOM 需起止日期。",
-    "en": "Returns start and end values, change and investment return. Insufficient history can yield nulls. CUSTOM requires both dates.",
     "example": {
       "range": "1M",
       "include_points": true
@@ -58,8 +50,6 @@
   },
   "get_cost_basis": {
     "group": "portfolio",
-    "zh": "返回有成本持仓的成本、市值、已实现及浮动盈亏和已平仓结果。",
-    "en": "Returns costed positions, their cost, value and realized and unrealized results, plus closed-position gains.",
     "example": {},
     "result_fields": [
       "holdings",
@@ -70,8 +60,6 @@
   },
   "get_daily_earnings": {
     "group": "portfolio",
-    "zh": "返回各期盈亏、收益率和期末价值；可按持仓拆分收益贡献。",
-    "en": "Returns calendar periods with earnings, return and ending value, optionally including contributions.",
     "example": {
       "period": "month",
       "include_contributions": true,
@@ -86,8 +74,6 @@
   },
   "get_drawdown": {
     "group": "portfolio",
-    "zh": "返回当前与最大回撤以及各段高点、低点、恢复日。",
-    "en": "Returns current and maximum drawdown and decline episodes with peak, trough and recovery dates.",
     "example": {
       "range": "1Y"
     },
@@ -99,8 +85,6 @@
   },
   "get_allocation": {
     "group": "portfolio",
-    "zh": "按标签组汇总成员、资产、负债、净额与占比，包含未标记项。",
-    "en": "Returns member assets and liabilities, net value and weights for each tag in a group, including untagged items.",
     "example": {
       "tag_group_id": "00000000-0000-4000-8000-000000000006"
     },
@@ -112,8 +96,6 @@
   },
   "get_snapshots": {
     "group": "portfolio",
-    "zh": "返回净资产与资产负债历史点及日期数。max_points 控制抽样。",
-    "en": "Returns dated net worth, asset and liability values and the source day count. max_points controls sampling.",
     "example": {
       "max_points": 30
     },
@@ -125,8 +107,6 @@
   },
   "get_snapshot_detail": {
     "group": "portfolio",
-    "zh": "返回一份历史记录的资产、负债、汇率、数量、价格来源和完整性。",
-    "en": "Returns one snapshot’s holdings, debt, rates, price provenance and completeness.",
     "example": {
       "date": "2026-06-02"
     },
@@ -140,8 +120,6 @@
   },
   "get_asset_history": {
     "group": "portfolio",
-    "zh": "返回某资产在已记录日期的份额、价格、成本、市值与待派股息，支持翻页。",
-    "en": "Returns dated quantities, prices, cost, value and pending dividends for an open, closed or deleted asset.",
     "example": {
       "asset_id": "00000000-0000-4000-8000-000000000001",
       "limit": 30
@@ -154,8 +132,6 @@
   },
   "get_exchange_rates": {
     "group": "portfolio",
-    "zh": "返回相对美元与主币种的汇率及来源；指定日期时使用该日历史记录。",
-    "en": "Returns rates per USD and in the base currency with source information. A date selects stored rates.",
     "example": {},
     "result_fields": [
       "units_per_usd",
@@ -165,8 +141,6 @@
   },
   "get_data_status": {
     "group": "portfolio",
-    "zh": "返回报价刷新状态、行情源、历史缺口以及回填进度。",
-    "en": "Returns quote status, enabled sources, historical gaps and backfill progress.",
     "example": {},
     "result_fields": [
       "quotes",
@@ -176,8 +150,6 @@
   },
   "get_fire": {
     "group": "portfolio",
-    "zh": "返回 FIRE 设置、统计范围、目标、被动收入与达成时间估算。",
-    "en": "Returns FIRE assumptions, scope, target, passive income and progress estimates.",
     "example": {},
     "result_fields": [
       "settings",
@@ -188,8 +160,6 @@
   },
   "update_fire_settings": {
     "group": "portfolio",
-    "zh": "调整 FIRE 支出和收益率等假设，预览修改后的设置。",
-    "en": "Previews a change to FIRE assumptions. Use annual spending in base currency and rates as fractions.",
     "example": {
       "annual_spending": 36000,
       "withdrawal_rate": 0.04
@@ -197,8 +167,6 @@
   },
   "list_snapshot_records": {
     "group": "portfolio",
-    "zh": "返回可按 ID 查阅的历史记录、日期和来源。",
-    "en": "Returns dated record identifiers and sources for snapshot detail or deletion.",
     "example": {
       "limit": 10
     },
@@ -209,14 +177,10 @@
   },
   "create_snapshot": {
     "group": "portfolio",
-    "zh": "预览并保存今天的手动快照，可替换今日已有手动快照。",
-    "en": "Previews saving today’s manual snapshot, replacing an earlier manual record for today.",
     "example": {}
   },
   "delete_snapshots": {
     "group": "portfolio",
-    "zh": "预览按 ID 删除历史记录。此操作不可撤销，自动历史可能再次补齐。",
-    "en": "Previews deletion by snapshot IDs. It cannot be undone. Automatic history can refill.",
     "example": {
       "snapshot_ids": [
         "00000000-0000-4000-8000-000000000004"
@@ -225,16 +189,12 @@
   },
   "set_base_currency": {
     "group": "portfolio",
-    "zh": "预览并修改组合的主币种，影响汇总展示。",
-    "en": "Previews switching the portfolio’s reporting currency.",
     "example": {
       "currency": "USD"
     }
   },
   "list_history": {
     "group": "transactions",
-    "zh": "分页返回跨资产的交易时间线，可筛选日期、持仓、负债、类别或操作。",
-    "en": "Returns a paged portfolio-wide timeline filtered by date, holding, liability, category or kind.",
     "example": {
       "start_date": "2026-06-01",
       "end_date": "2026-06-30"
@@ -246,8 +206,6 @@
   },
   "list_transactions": {
     "group": "transactions",
-    "zh": "返回指定持仓的买卖与校正，或现金账户的流水及记录 ID。",
-    "en": "Returns trades and corrections for one holding or entries for one cash account, including record IDs.",
     "example": {
       "asset_id": "00000000-0000-4000-8000-000000000001"
     },
@@ -261,8 +219,6 @@
   },
   "record_buy": {
     "group": "transactions",
-    "zh": "预览增加已有持仓份额，随后记录买入或已确认的基金申购。费用需有成交价，结算账户须同币种。",
-    "en": "Previews a purchase or confirmed fund subscription on an existing holding. A price is required with fees or same-currency cash settlement.",
     "example": {
       "asset_id": "00000000-0000-4000-8000-000000000001",
       "quantity": 10,
@@ -274,8 +230,6 @@
   },
   "record_sell": {
     "group": "transactions",
-    "zh": "预览卖出或基金赎回；数量需在可卖份额内。有成交价和成本时可计算已实现盈亏。",
-    "en": "Previews a sale or fund redemption within available units. A priced sale can calculate realized gain when cost is known.",
     "example": {
       "asset_id": "00000000-0000-4000-8000-000000000001",
       "quantity": 3,
@@ -285,8 +239,6 @@
   },
   "record_batch_transactions": {
     "group": "transactions",
-    "zh": "按提交顺序预检 1–100 行，返回逐行预览或 validation_failed。整批一个确认码、一个变更 ID。",
-    "en": "Preflights 1–100 rows in supplied order, returning per-row previews or validation_failed. One confirmation and one logged change cover the batch.",
     "example": {
       "items": [
         {
@@ -314,8 +266,6 @@
   },
   "record_cash_change": {
     "group": "transactions",
-    "zh": "预览现金存取与余额。存入为正，支出为负。",
-    "en": "Previews a cash deposit or withdrawal in the account currency. Use a signed amount.",
     "example": {
       "cash_account_id": "00000000-0000-4000-8000-000000000002",
       "amount": 500
@@ -323,8 +273,6 @@
   },
   "record_cash_interest": {
     "group": "transactions",
-    "zh": "记录正数现金利息，计入投资收入并预览余额。",
-    "en": "Previews positive interest credited to cash and included in investment income.",
     "example": {
       "cash_account_id": "00000000-0000-4000-8000-000000000002",
       "amount": 4
@@ -332,8 +280,6 @@
   },
   "record_cash_fee": {
     "group": "transactions",
-    "zh": "记录独立现金费用，金额为正数，作为投资费用扣减余额。",
-    "en": "Previews a standalone investment expense deducted from cash. Supply a positive fee amount.",
     "example": {
       "cash_account_id": "00000000-0000-4000-8000-000000000002",
       "amount": 2
@@ -341,8 +287,6 @@
   },
   "record_cash_transfer": {
     "group": "transactions",
-    "zh": "预览同币种划转或跨币种兑换，可关联佣金；跨币种需提供目标账户实收金额。",
-    "en": "Previews linked cash transfer or FX legs and commission. Supply destination proceeds for FX.",
     "example": {
       "from_cash_account_id": "00000000-0000-4000-8000-000000000002",
       "to_cash_account_id": "00000000-0000-4000-8000-000000000003",
@@ -352,8 +296,6 @@
   },
   "record_corporate_action": {
     "group": "transactions",
-    "zh": "针对支持的股票或 ETF，按除权日与比例预览拆股、合股或送转。",
-    "en": "Previews a split, reverse split or bonus issue on an eligible holding using the ex-date and ratio.",
     "example": {
       "asset_id": "00000000-0000-4000-8000-000000000001",
       "ex_date": "2026-06-02",
@@ -363,8 +305,6 @@
   },
   "record_unit_yield": {
     "group": "transactions",
-    "zh": "预览以新增份额到账的收益及对持仓的影响。",
-    "en": "Previews income received as additional holding units.",
     "example": {
       "asset_id": "00000000-0000-4000-8000-000000000001",
       "quantity": 0.5
@@ -372,8 +312,6 @@
   },
   "correct_holding": {
     "group": "transactions",
-    "zh": "按日期设置实有数量或成本，预览校正值。",
-    "en": "Previews a dated correction to the actual holding quantity or its broker-reported cost.",
     "example": {
       "asset_id": "00000000-0000-4000-8000-000000000001",
       "quantity": 20,
@@ -382,8 +320,6 @@
   },
   "update_transaction": {
     "group": "transactions",
-    "zh": "按流水 ID 修改可编辑的持仓变动。普通买卖、持仓校正和份额收益各自接受的字段不同。",
-    "en": "Previews editing a trade, holding correction or unit yield. Editable fields depend on record kind.",
     "example": {
       "transaction_id": "00000000-0000-4000-8000-000000000004",
       "quantity": 4,
@@ -392,8 +328,6 @@
   },
   "update_cash_transaction": {
     "group": "transactions",
-    "zh": "预览修改现金流水或换汇关联金额，按类型更新相应记录。",
-    "en": "Previews editing a supported cash entry or linked FX transfer. Valid fields depend on its kind.",
     "example": {
       "transaction_id": "00000000-0000-4000-8000-000000000004",
       "amount": 480
@@ -401,16 +335,12 @@
   },
   "delete_transaction": {
     "group": "transactions",
-    "zh": "按流水 ID 预览删除支持的持仓、现金或负债流水，重新计算余额。删除不能用变更日志撤销。",
-    "en": "Previews removal of an eligible holding, cash or liability record and recalculation of its balance. This deletion cannot be undone.",
     "example": {
       "transaction_id": "00000000-0000-4000-8000-000000000004"
     }
   },
   "search_assets": {
     "group": "assets",
-    "zh": "返回行情源中的候选标的及 result_id，按代码精确匹配排序，可筛选来源、币种。",
-    "en": "Returns matched market instruments and result IDs. Source and currency narrow the search.",
     "example": {
       "query": "AAPL",
       "currency": "USD"
@@ -421,8 +351,6 @@
   },
   "list_tags": {
     "group": "assets",
-    "zh": "返回标签组与标签的名称和 ID，用于按券商或账户分组。",
-    "en": "Returns tag groups, tag names and IDs for account or other grouping.",
     "example": {},
     "result_fields": [
       "groups"
@@ -430,8 +358,6 @@
   },
   "save_tag_group": {
     "group": "assets",
-    "zh": "预览创建或修改标签组及其有序标签列表。",
-    "en": "Previews creating or changing a tag group and its ordered tags.",
     "example": {
       "name": "Broker",
       "tags": [
@@ -442,16 +368,12 @@
   },
   "delete_tag_group": {
     "group": "assets",
-    "zh": "预览删除标签组及其在资产和负债上的标签关联，不可撤销。",
-    "en": "Previews deleting a group and removing its tags from holdings and liabilities. This cannot be undone.",
     "example": {
       "group_id": "00000000-0000-4000-8000-000000000006"
     }
   },
   "add_market_asset": {
     "group": "assets",
-    "zh": "使用 search_assets 的结果建仓，可预览同代码已有持仓和含费成本；提交成功返回 asset_id。",
-    "en": "Previews opening a quoted position from a search result, including existing symbol matches. Returns asset_id on commit.",
     "example": {
       "result_id": "yahooFinance-ETN",
       "quantity": 5,
@@ -460,8 +382,6 @@
   },
   "add_market_assets": {
     "group": "assets",
-    "zh": "一次预检并添加最多 50 笔行情持仓，成功返回 asset_ids。交易流水另用交易批量工具。明细未通过时返回 rejected 和逐行结果，不发确认码。",
-    "en": "Preflights up to 50 quoted opening positions. A successful commit returns asset_ids. A rejected preview returns status rejected with item details and no code.",
     "example": {
       "items": [
         {
@@ -474,8 +394,6 @@
   },
   "add_cash_account": {
     "group": "assets",
-    "zh": "预览按币种和期初余额建立现金账户，成功返回 asset_id。",
-    "en": "Previews a cash account with a starting balance and currency. A commit returns asset_id.",
     "example": {
       "name": "Broker A cash",
       "currency": "USD",
@@ -484,8 +402,6 @@
   },
   "add_manual_asset": {
     "group": "assets",
-    "zh": "预览建立手动估值资产，成功返回 asset_id。",
-    "en": "Previews creating a manually valued asset. Returns asset_id on commit.",
     "example": {
       "name": "Property",
       "currency": "USD",
@@ -495,8 +411,6 @@
   },
   "update_asset": {
     "group": "assets",
-    "zh": "预览调整持仓名称、标签、备注或开始日期。",
-    "en": "Previews changing a holding’s name, tags, note or date added.",
     "example": {
       "asset_id": "00000000-0000-4000-8000-000000000001",
       "name": "Broker A holding"
@@ -504,8 +418,6 @@
   },
   "close_position": {
     "group": "assets",
-    "zh": "预览平掉整笔持仓及可选现金结算，成交日期不可早于最近一次交易。",
-    "en": "Previews closing the whole position, optionally settling cash. Its closing date must accommodate prior trades.",
     "example": {
       "asset_id": "00000000-0000-4000-8000-000000000001",
       "price": 130
@@ -513,8 +425,6 @@
   },
   "update_closing_record": {
     "group": "assets",
-    "zh": "编辑已平仓持仓的价格、手续费、日期或备注，预览已实现盈亏和关联现金的变化。",
-    "en": "Previews editing a closed position and recalculating realized gain and linked cash.",
     "example": {
       "asset_id": "00000000-0000-4000-8000-000000000001",
       "fee": 2
@@ -522,8 +432,6 @@
   },
   "list_closed_positions": {
     "group": "assets",
-    "zh": "分页返回已平仓持仓与已结清定存，含结算日期和可用的已实现盈亏。",
-    "en": "Returns closed positions and settled deposits with closing dates and available realized results.",
     "example": {
       "limit": 10
     },
@@ -534,16 +442,12 @@
   },
   "delete_asset": {
     "group": "assets",
-    "zh": "预览删除持仓、现金或定存及其历史记录。不可撤销。",
-    "en": "Previews permanent deletion of a holding, cash account or deposit and its history.",
     "example": {
       "asset_id": "00000000-0000-4000-8000-000000000001"
     }
   },
   "list_deleted_records": {
     "group": "assets",
-    "zh": "分页返回已删除资产与负债及关联记录。",
-    "en": "Returns a paged history of deleted assets and liabilities and associated records.",
     "example": {
       "limit": 10
     },
@@ -554,8 +458,6 @@
   },
   "list_asset_prices": {
     "group": "assets",
-    "zh": "返回手动估值记录的价格、日期和 ID。",
-    "en": "Returns price history and record IDs for a manually valued asset.",
     "example": {
       "asset_id": "00000000-0000-4000-8000-000000000001"
     },
@@ -568,8 +470,6 @@
   },
   "record_asset_price": {
     "group": "assets",
-    "zh": "预览指定日期的手动估值。最新日期的估值可成为当前价格。",
-    "en": "Previews a manual unit price on a date. The latest valuation can set the current price.",
     "example": {
       "asset_id": "00000000-0000-4000-8000-000000000001",
       "price": 205000
@@ -577,8 +477,6 @@
   },
   "delete_asset_price": {
     "group": "assets",
-    "zh": "预览删除指定资产的一笔手动估值。",
-    "en": "Previews deleting one manual price identified by its asset and record ID.",
     "example": {
       "asset_id": "00000000-0000-4000-8000-000000000001",
       "record_id": "00000000-0000-4000-8000-000000000004"
@@ -586,8 +484,6 @@
   },
   "get_reconciliation": {
     "group": "income",
-    "zh": "按账单日与时区重建证券数量和现金，可与预期余额比较并返回差额。",
-    "en": "Returns quantities and cash at statement cutoff and differences against supplied expectations.",
     "example": {
       "date": "2026-06-30",
       "time_zone": "America/New_York",
@@ -604,8 +500,6 @@
   },
   "record_reconciliation": {
     "group": "income",
-    "zh": "一次预览对账调整。batch_id 可安全重试；同一 ID 用于不同参数会报错。",
-    "en": "Previews statement corrections together. A stable batch_id permits a matching retry. Reusing it with different arguments fails.",
     "example": {
       "batch_id": "example-june-cash",
       "cash_entries": [
@@ -620,8 +514,6 @@
   },
   "record_statement_dividend": {
     "group": "income",
-    "zh": "按稳定 reference 录入账单股息、预扣税和费用，或替换对应的行情源记录。",
-    "en": "Previews an exact statement dividend with gross amount, withholding and fees, optionally replacing a matched provider record.",
     "example": {
       "asset_id": "00000000-0000-4000-8000-000000000001",
       "reference": "example-dividend-01",
@@ -634,8 +526,6 @@
   },
   "list_dividends": {
     "group": "income",
-    "zh": "按除息日分页返回股息、税费和入账状态。",
-    "en": "Returns paged dividend records by ex-date, including amounts and booking state.",
     "example": {
       "asset_id": "00000000-0000-4000-8000-000000000001",
       "limit": 20
@@ -647,8 +537,6 @@
   },
   "get_dividend_forecast": {
     "group": "income",
-    "zh": "返回未来十二个月的预计股息、分月金额与每项持仓的支付信息。",
-    "en": "Returns announced and estimated dividends over the next twelve months by month, payment and holding.",
     "example": {},
     "result_fields": [
       "currency",
@@ -660,8 +548,6 @@
   },
   "get_dividend_settings": {
     "group": "income",
-    "zh": "返回持仓的股息入账方式、税率、现金账户及标签默认值。",
-    "en": "Returns holding-level and tag-default dividend booking settings.",
     "example": {},
     "result_fields": [
       "basis_tag_group",
@@ -671,8 +557,6 @@
   },
   "list_dividend_events": {
     "group": "income",
-    "zh": "返回行情源提供的除息事件和每单位派息金额。",
-    "en": "Returns provider dividend events and per-unit amounts for holdings.",
     "example": {
       "asset_id": "00000000-0000-4000-8000-000000000001"
     },
@@ -682,8 +566,6 @@
   },
   "update_dividend_record": {
     "group": "income",
-    "zh": "预览修正指定股息的派息日、金额、税费或入账方式。",
-    "en": "Previews editing a dividend’s dates, booking or amounts. Statement records also accept exact gross, withholding and fees.",
     "example": {
       "record_id": "00000000-0000-4000-8000-000000000004",
       "payment_date": "2026-06-03"
@@ -691,8 +573,6 @@
   },
   "set_dividend_ignored": {
     "group": "income",
-    "zh": "预览忽略或恢复一条股息记录。",
-    "en": "Previews ignoring or restoring a dividend record.",
     "example": {
       "record_id": "00000000-0000-4000-8000-000000000004",
       "ignored": true
@@ -700,8 +580,6 @@
   },
   "update_dividend_setting": {
     "group": "income",
-    "zh": "为持仓预览新的股息税率、收取方式或现金账户。",
-    "en": "Previews changing dividend treatment or withholding for a holding.",
     "example": {
       "asset_id": "00000000-0000-4000-8000-000000000001",
       "withholding_rate": 0.15
@@ -709,8 +587,6 @@
   },
   "update_dividend_default": {
     "group": "income",
-    "zh": "设置标签或未分组持仓的股息默认值。",
-    "en": "Previews changing default dividend settings for a tag or untagged holdings.",
     "example": {
       "default_id": "untagged",
       "withholding_rate": 0.15
@@ -718,16 +594,12 @@
   },
   "set_dividend_basis_tag_group": {
     "group": "income",
-    "zh": "选择股息默认规则所依据的标签组。",
-    "en": "Previews selecting the tag group that determines dividend defaults.",
     "example": {
       "tag_group_id": "00000000-0000-4000-8000-000000000006"
     }
   },
   "list_liability_transactions": {
     "group": "plans",
-    "zh": "返回指定负债的还款、增加及余额校正流水。",
-    "en": "Returns the liability balance and records for repayments, increases and corrections.",
     "example": {
       "liability_id": "00000000-0000-4000-8000-000000000005"
     },
@@ -740,8 +612,6 @@
   },
   "add_liability": {
     "group": "plans",
-    "zh": "预览按余额、名称和币种新建负债。",
-    "en": "Previews creating a liability at its opening balance and currency.",
     "example": {
       "name": "Loan",
       "currency": "USD",
@@ -750,8 +620,6 @@
   },
   "update_liability": {
     "group": "plans",
-    "zh": "预览更改负债名称、开始日期、备注或标签。",
-    "en": "Previews editing a liability’s name, start date, notes or tags.",
     "example": {
       "liability_id": "00000000-0000-4000-8000-000000000005",
       "name": "Home loan"
@@ -759,8 +627,6 @@
   },
   "record_liability_repayment": {
     "group": "plans",
-    "zh": "预览一笔还款对负债及可选现金账户的影响。",
-    "en": "Previews a repayment and optional funding from a cash account.",
     "example": {
       "liability_id": "00000000-0000-4000-8000-000000000005",
       "amount": 200
@@ -768,8 +634,6 @@
   },
   "record_liability_increase": {
     "group": "plans",
-    "zh": "预览新增借款或其他负债增加额。",
-    "en": "Previews increasing an existing liability by a positive amount.",
     "example": {
       "liability_id": "00000000-0000-4000-8000-000000000005",
       "amount": 250
@@ -777,8 +641,6 @@
   },
   "set_liability_balance": {
     "group": "plans",
-    "zh": "按实际欠款金额预览一次余额校正。",
-    "en": "Previews a correction to the balance actually owed.",
     "example": {
       "liability_id": "00000000-0000-4000-8000-000000000005",
       "balance": 8500
@@ -786,16 +648,12 @@
   },
   "delete_liability": {
     "group": "plans",
-    "zh": "预览删除负债及其流水和还款计划，不可撤销。",
-    "en": "Previews permanent deletion of a liability, its ledger and automatic repayment plan.",
     "example": {
       "liability_id": "00000000-0000-4000-8000-000000000005"
     }
   },
   "list_recurring_plans": {
     "group": "plans",
-    "zh": "返回定投和还款计划，可包含已结束计划。",
-    "en": "Returns investment and repayment plans, optionally including ended plans.",
     "example": {
       "include_ended": true
     },
@@ -805,8 +663,6 @@
   },
   "save_investment_plan": {
     "group": "plans",
-    "zh": "预览创建或编辑定投计划。新建时提供目标持仓及每期金额或数量。",
-    "en": "Previews a new or updated investment plan. New plans require the holding and an amount or quantity.",
     "example": {
       "asset_id": "00000000-0000-4000-8000-000000000001",
       "amount": 100,
@@ -815,8 +671,6 @@
   },
   "save_repayment_plan": {
     "group": "plans",
-    "zh": "预览创建或编辑还款计划，新计划需提供负债与还款金额。",
-    "en": "Previews a new or updated repayment plan. New plans require a liability and amount.",
     "example": {
       "liability_id": "00000000-0000-4000-8000-000000000005",
       "amount": 200,
@@ -825,8 +679,6 @@
   },
   "set_plan_state": {
     "group": "plans",
-    "zh": "预览暂停、继续或结束指定计划。",
-    "en": "Previews pausing, resuming or ending a recurring plan.",
     "example": {
       "plan_id": "00000000-0000-4000-8000-000000000007",
       "state": "paused"
@@ -834,8 +686,6 @@
   },
   "list_plan_occurrences": {
     "group": "plans",
-    "zh": "分页返回定投或还款计划的执行记录。",
-    "en": "Returns paged occurrences of investment and repayment plans.",
     "example": {
       "limit": 20
     },
@@ -846,8 +696,6 @@
   },
   "list_term_deposits": {
     "group": "plans",
-    "zh": "返回定存本金、利率、到期日与结算设置。",
-    "en": "Returns term deposits, principal, rates, maturity and settlement details.",
     "example": {},
     "result_fields": [
       "term_deposits"
@@ -855,8 +703,6 @@
   },
   "open_term_deposit": {
     "group": "plans",
-    "zh": "预览建立定存；指定存期或到期日，年利率按小数填写。",
-    "en": "Previews opening a term deposit. Supply a term or maturity date and a fractional annual rate.",
     "example": {
       "name": "Six-month deposit",
       "currency": "USD",
@@ -867,8 +713,6 @@
   },
   "settle_term_deposit": {
     "group": "plans",
-    "zh": "预览到期兑付、全部或部分提前支取；部分支取需填写本金。",
-    "en": "Previews maturity or early withdrawal. A partial withdrawal requires principal.",
     "example": {
       "asset_id": "00000000-0000-4000-8000-000000000001",
       "kind": "partial_withdrawal",
@@ -877,8 +721,6 @@
   },
   "list_term_deposit_events": {
     "group": "plans",
-    "zh": "分页返回定存的存入、付息、续存或支取记录。",
-    "en": "Returns paged deposit lifecycle events including interest and settlement.",
     "example": {
       "asset_id": "00000000-0000-4000-8000-000000000001"
     },
@@ -889,8 +731,6 @@
   },
   "search_option_chain": {
     "group": "options",
-    "zh": "按标的筛选到期日、认购或认沽及行权价，返回可用合约与 result_id。",
-    "en": "Returns option expirations and matching contracts for an underlying, with search result IDs.",
     "example": {
       "underlying": "AAPL",
       "side": "put"
@@ -903,8 +743,6 @@
   },
   "add_option_position": {
     "group": "options",
-    "zh": "预览建立多头或空头合约。可传查询结果或手动输入完整合约条款。",
-    "en": "Previews a long or short position from a search result or supplied contract terms. Returns asset_id.",
     "example": {
       "underlying": "AAPL",
       "expiration": "2027-01-15",
@@ -917,8 +755,6 @@
   },
   "record_option_expiration": {
     "group": "options",
-    "zh": "预览无价值到期平仓与可选费用。",
-    "en": "Previews closing an expired option worthless, optionally with a fee.",
     "example": {
       "asset_id": "00000000-0000-4000-8000-000000000008",
       "fee": 1
@@ -926,8 +762,6 @@
   },
   "record_option_assignment": {
     "group": "options",
-    "zh": "预览指派或行权、标的交割及可选现金结算。根据合约方向选对标的持仓。",
-    "en": "Previews assignment or exercise, underlying delivery and optional cash settlement. Match the underlying and contract direction.",
     "example": {
       "asset_id": "00000000-0000-4000-8000-000000000008",
       "kind": "assignment",
@@ -936,8 +770,6 @@
   },
   "list_agent_changes": {
     "group": "access",
-    "zh": "返回本设备的 Agent 变更日志和能否撤销的标志。",
-    "en": "Returns recent local agent changes and their undo eligibility.",
     "example": {
       "limit": 10
     },
@@ -947,16 +779,12 @@
   },
   "undo_agent_change": {
     "group": "access",
-    "zh": "预览撤销一条仍可撤销的变更。成功后不会为撤销再建立一条可撤销记录。",
-    "en": "Previews undoing an eligible change. The undo itself does not create a new reversible log entry.",
     "example": {
       "change_id": "00000000-0000-4000-8000-000000000004"
     }
   },
   "get_backup_status": {
     "group": "access",
-    "zh": "返回 iCloud 可用性、备份时间、本地修改状态，适用于手动备份检查。",
-    "en": "Returns iCloud availability, backup timestamps and local change status for the explicit backup action.",
     "example": {},
     "result_fields": [
       "icloud_account",
@@ -966,8 +794,6 @@
   },
   "upload_backup": {
     "group": "access",
-    "zh": "预览将本地组合备份到私人 iCloud，检查可用性及较新的云端备份。",
-    "en": "Previews submitting a backup to the private iCloud database. A newer cloud backup can prevent upload.",
     "example": {}
   }
 }

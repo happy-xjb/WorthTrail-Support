@@ -161,7 +161,8 @@
   </header>
 
   <div class="page-sections container-narrow">
-
+<section><h2>Qu&#x27;est-ce qui va où ?</h2><p>L'application client interprète vos mots et, si elle prend en charge le format, extrait les lignes des captures d'écran ou des fichiers. MCP reçoit des numéros structurés, des dates et des identifiants de détention. Mac accepte les connexions en boucle. Un ordinateur à proximité peut atteindre iPhone ou iPad (1.4.65+) sur un réseau Wi-Fi de confiance ou un point d'accès personnel lorsque l'écran Accès des agents est ouvert. Claude Code et local Codex prennent en charge HTTP avec un jeton Bearer. Les connecteurs distants Claude hébergés dans le cloud ne peuvent pas atteindre directement ce point de terminaison privé.</p><p>Le grand livre est stocké sur votre appareil avec une synchronisation privée iCloud en option. Votre client peut transmettre les résultats à son fournisseur de modèles. Le plan gratuit comprend MCP pour un maximum de dix actifs, comptes de trésorerie et passifs combinés. Nécessite iOS/iPadOS 17+ ou macOS 14+. <a href="/fr/mcp/tools/">Parcourir la référence de l'outil</a>.</p></section>
+<section><h2>De la confirmation de transaction à l&#x27;enregistrement de la transaction</h2><ol><li>Achat d'actions : "Le 2 juin, j'ai acheté 10 actions supplémentaires à 125 $ avec une commission de 1 $." Utilisez <code>list_positions</code> pour faire correspondre la position d'investissement et tout compte de règlement dans la même devise, puis <code>record_buy</code>.</li><li>Négociation de fonds : « Souscrivez pour 800 parts à NAV 1.25 » et « Rachetez 300 parts à NAV 1.30 ». Fournissez les unités, les dates, les frais et la devise confirmés. Pour un existant détenant ces cartes à <code>record_buy</code> et <code>record_sell</code>.</li><li>Plusieurs transactions ou un ancien relevé : demandez à un client compétent d'extraire un tableau daté des exécutions et des mouvements de trésorerie. Comparez avec les entrées existantes, triez par heure d'échange et envoyez les lignes prises en charge à <code>record_batch_transactions</code>.</li><li>Lisez l'aperçu. Après votre approbation, l'application client renouvelle le même appel avec le code à usage unique. Vérifiez le grand livre avec <code>list_history</code>, le coût et les gains avec <code>get_cost_basis</code>, et le total de l'actif et la valeur nette avec <code>get_net_worth</code>.</li></ol></section>
     <section class="section-compact">
       <h2>Spécifications de connexion</h2>
       <div class="table-wrap">
@@ -231,7 +232,7 @@ bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"</code></pre>
             <li>Désactivés par défaut — activer la lecture n’active jamais l’écriture automatiquement.</li>
             <li><strong>Confirmation en deux étapes :</strong> le premier appel renvoie un aperçu lisible et un code temporaire. La modification n’est appliquée qu’après votre validation via un second appel portant ce code.</li>
             <li>Permet d’enregistrer opérations, ajustements de position, actifs, dettes, plans et annulations — avec journal intégré dans Réglages.</li>
-            <li><code>record_batch_transactions</code> · 1–100. <a hreflang="en" href="/mcp/tools/transactions/#record_batch_transactions">MCP Tool Reference (EN)</a>.</li>
+            <li><code>record_batch_transactions</code> · 1–100. <a href="/fr/mcp/tools/transactions/#record_batch_transactions">Référence des outils MCP</a>.</li>
           </ul>
         </div>
       </div>
@@ -255,7 +256,7 @@ bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"</code></pre>
         <li><strong>Protection contre l’injection de prompt :</strong> les outils indiquent explicitement aux agents de traiter noms, symboles, étiquettes et notes comme des données pures, jamais comme des instructions.</li>
         <li><strong>Révocation instantanée :</strong> coupez l’interrupteur, changez le port ou réinitialisez le jeton du Trousseau pour déconnecter immédiatement tous les clients.</li>
       </ul>
-    </section>
+    </section><section><h2>Guides associés</h2><ul><li><a href="/fr/mcp/tools/">Référence des outils MCP</a></li><li><a href="/fr/guides/ai-investment-tracker/">Enregistrer des opérations sur actions et fonds avec un assistant IA</a></li><li><a href="/fr/guides/bulk-investment-transactions/">Saisir en lot les opérations d’un relevé de courtier</a></li><li><a href="/fr/guides/claude-mcp-net-worth-tracker/">Consulter son portefeuille et saisir une opération avec Claude Code</a></li><li><a href="/fr/guides/codex-investment-tracking/">Enregistrer des opérations sur actions et fonds avec Codex</a></li><li><a href="/fr/privacy/">Politique de confidentialité</a></li><li><a href="/fr/changelog/">Historique des versions du portefeuille et de MCP</a></li><li><a href="/fr/mcp/#security">Modèle de sécurité</a></li></ul></section>
   </div>
   </main>
 
@@ -268,6 +269,8 @@ bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"</code></pre>
         <a href="/fr/vs/">Comparer</a>
         <a href="/fr/privacy/">Politique de confidentialité</a>
         <a href="/fr/support/">Assistance</a>
+        <a href="/fr/mcp/tools/">Référence des outils MCP</a>
+        <a href="/fr/changelog/">Historique des versions</a>
         <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
       </div>
       <p class="disclaimer">WorthTrail est destiné uniquement au suivi et à l’analyse personnelle de votre patrimoine et ne fournit aucun conseil en investissement. Les données de marché peuvent être différées, incomplètes ou inexactes. Référez-vous toujours à vos comptes et relevés officiels.</p>

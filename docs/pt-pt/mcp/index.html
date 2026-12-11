@@ -161,7 +161,8 @@
   </header>
 
   <div class="page-sections container-narrow">
-
+<section><h2>O que funciona onde?</h2><p>A aplicação cliente interpreta as suas palavras e, se suportar o formato, extrai linhas de capturas de ecrã ou ficheiros. MCP recebe números estruturados, datas e IDs de retenção. O Mac aceita ligações de loopback. Um computador próximo pode aceder a iPhone ou iPad (1.4.65+) numa rede Wi-Fi fiável ou ponto de acesso pessoal enquanto o ecrã Acesso de agentes estiver aberto. Claude Code e suporte local Codex HTTP com um token Bearer. Os conectores remotos Claude alojados na nuvem não podem chegar a este terminal privado diretamente.</p><p>O livro-razão é armazenado no seu dispositivo com sincronização iCloud privada opcional. O seu cliente pode passar os resultados para o seu fornecedor de modelos. O plano gratuito inclui MCP para até dez ativos, contas em dinheiro e passivos combinados. Requer iOS/iPadOS 17+ ou macOS 14+. <a href="/pt-pt/mcp/tools/">Navegar pela referência da ferramenta</a>.</p></section>
+<section><h2>Da confirmação da negociação ao registo da transação</h2><ol><li>Compra de ações: “No dia 2 de junho, comprei 10 mais ações por $125 com uma comissão de $1.” Utilize <code>list_positions</code> para combinar a posição de investimento e qualquer conta de liquidação na mesma moeda e, em seguida, <code>record_buy</code>.</li><li>Negociação de fundos: “Subscrever 800 unidades em NAV 1.25” e “Resgate 300 unidades em NAV 1.30.” Forneça as unidades, datas, taxas e moeda confirmadas. Para uma propriedade existente, estes são mapeados para <code>record_buy</code> e <code>record_sell</code>.</li><li>Várias negociações ou um extrato antigo: peça a um cliente capaz para extrair uma tabela datada de preenchimentos e movimentos de caixa. Compare com as entradas existentes, classifique por horário de negociação e envie as linhas suportadas para <code>record_batch_transactions</code>.</li><li>Leia a antevisão. Após a sua aprovação, a aplicação cliente repete a mesma chamada com o código de utilização única. Verifique o rácio com <code>list_history</code>, o custo e os ganhos com <code>get_cost_basis</code> e o ativo total e o capital próprio com <code>get_net_worth</code>.</li></ol></section>
     <section class="section-compact">
       <h2>Especificações de ligação</h2>
       <div class="table-wrap">
@@ -231,7 +232,7 @@ bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"</code></pre>
             <li>Desativadas por predefinição — ativar a leitura nunca ativa automaticamente a escrita.</li>
             <li><strong>Confirmação em dois passos:</strong> a primeira chamada devolve uma pré-visualização legível e um código temporário. A alteração só se aplica quando aprova e o agente envia a segunda chamada com esse código.</li>
             <li>Permite registar operações, ajustes de posição, ativos, passivos, planos e anulações, com registo integrado em Definições.</li>
-            <li><code>record_batch_transactions</code> · 1–100. <a hreflang="en" href="/mcp/tools/transactions/#record_batch_transactions">MCP Tool Reference (EN)</a>.</li>
+            <li><code>record_batch_transactions</code> · 1–100. <a href="/pt-pt/mcp/tools/transactions/#record_batch_transactions">Referência das ferramentas MCP</a>.</li>
           </ul>
         </div>
       </div>
@@ -255,7 +256,7 @@ bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"</code></pre>
         <li><strong>Proteção contra injeção de prompts:</strong> as instruções indicam aos agentes que tratem nomes, símbolos, etiquetas e notas estritamente como dados e nunca como comandos.</li>
         <li><strong>Revogação instantânea:</strong> desligue o interruptor, altere a porta ou redefina o token no Porta-chaves para desligar imediatamente todos os clientes.</li>
       </ul>
-    </section>
+    </section><section><h2>Guias relacionados</h2><ul><li><a href="/pt-pt/mcp/tools/">Referência das ferramentas MCP</a></li><li><a href="/pt-pt/guides/ai-investment-tracker/">Registar operações sobre ações e fundos com um assistente de IA</a></li><li><a href="/pt-pt/guides/bulk-investment-transactions/">Registar em lote as operações de um extrato da corretora</a></li><li><a href="/pt-pt/guides/claude-mcp-net-worth-tracker/">Consultar a carteira e registar operações com o Claude Code</a></li><li><a href="/pt-pt/guides/codex-investment-tracking/">Registar operações sobre ações e fundos com o Codex</a></li><li><a href="/pt-pt/privacy/">Política de Privacidade</a></li><li><a href="/pt-pt/changelog/">Histórico de versões da carteira e do MCP</a></li><li><a href="/pt-pt/mcp/#security">Modelo de segurança</a></li></ul></section>
   </div>
   </main>
 
@@ -268,6 +269,8 @@ bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"</code></pre>
         <a href="/pt-pt/vs/">Comparar</a>
         <a href="/pt-pt/privacy/">Política de Privacidade</a>
         <a href="/pt-pt/support/">Suporte</a>
+        <a href="/pt-pt/mcp/tools/">Referência das ferramentas MCP</a>
+        <a href="/pt-pt/changelog/">Histórico de versões</a>
         <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
       </div>
       <p class="disclaimer">O WorthTrail destina-se apenas ao registo e análise pessoal do património e não presta aconselhamento financeiro. Os dados de mercado podem estar atrasados, incompletos ou imprecisos. Consulte sempre as suas contas e extratos oficiais.</p>

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Värdepappersaffärer och kontotransaktioner | WorthTrail · Referens för MCP-verktyg</title>
+  <meta name="description" content="Värdepappersaffärer och kontotransaktioner. Behörigheter, parametrar, resultat och exempel på anrop.">
+  <link rel="canonical" href="https://worthtrail.app/sv/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="en" href="https://worthtrail.app/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://worthtrail.app/zh-hant/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="de" href="https://worthtrail.app/de/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="fr" href="https://worthtrail.app/fr/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="es" href="https://worthtrail.app/es/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="it" href="https://worthtrail.app/it/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="pt-PT" href="https://worthtrail.app/pt-pt/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="nl" href="https://worthtrail.app/nl/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="sv" href="https://worthtrail.app/sv/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="da" href="https://worthtrail.app/da/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="no" href="https://worthtrail.app/no/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="fi" href="https://worthtrail.app/fi/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="ru" href="https://worthtrail.app/ru/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="x-default" href="https://worthtrail.app/mcp/tools/transactions/">
+  <link rel="icon" type="image/png" href="/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:title" content="Värdepappersaffärer och kontotransaktioner | WorthTrail · Referens för MCP-verktyg">
+  <meta property="og:description" content="Värdepappersaffärer och kontotransaktioner. Behörigheter, parametrar, resultat och exempel på anrop.">
+  <meta property="og:url" content="https://worthtrail.app/sv/mcp/tools/transactions/">
+  <meta property="og:image" content="https://worthtrail.app/assets/screens/sv-overview.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Värdepappersaffärer och kontotransaktioner | WorthTrail · Referens för MCP-verktyg">
+  <meta name="twitter:description" content="Värdepappersaffärer och kontotransaktioner. Behörigheter, parametrar, resultat och exempel på anrop.">
+  <meta name="twitter:image" content="https://worthtrail.app/assets/screens/sv-overview.webp">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Värdepappersaffärer och kontotransaktioner",
+      "description": "Värdepappersaffärer och kontotransaktioner. Behörigheter, parametrar, resultat och exempel på anrop.",
+      "inLanguage": "sv",
+      "@id": "https://worthtrail.app/sv/mcp/tools/transactions/#article",
+      "mainEntityOfPage": {
+        "@id": "https://worthtrail.app/sv/mcp/tools/transactions/#page"
+      },
+      "author": {
+        "@id": "https://worthtrail.app/#publisher"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Översikt",
+          "item": "https://worthtrail.app/sv/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Lokal MCP",
+          "item": "https://worthtrail.app/sv/mcp/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Referens för MCP-verktyg",
+          "item": "https://worthtrail.app/sv/mcp/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Värdepappersaffärer och kontotransaktioner",
+          "item": "https://worthtrail.app/sv/mcp/tools/transactions/"
+        }
+      ],
+      "@id": "https://worthtrail.app/sv/mcp/tools/transactions/#breadcrumbs"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://worthtrail.app/sv/mcp/tools/transactions/#page",
+      "url": "https://worthtrail.app/sv/mcp/tools/transactions/",
+      "name": "Värdepappersaffärer och kontotransaktioner | WorthTrail · Referens för MCP-verktyg",
+      "description": "Värdepappersaffärer och kontotransaktioner. Behörigheter, parametrar, resultat och exempel på anrop.",
+      "inLanguage": "sv",
+      "isPartOf": {
+        "@id": "https://worthtrail.app/#website"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      },
+      "breadcrumb": {
+        "@id": "https://worthtrail.app/sv/mcp/tools/transactions/#breadcrumbs"
+      }
+    }
+  ]
+}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="/sv/">
+        <img src="/assets/icon-192.png" alt="WorthTrail-ikon" width="28" height="28">
+        <span>WorthTrail</span>
+      </a>
+      <nav class="nav-links" aria-label="Huvudnavigering">
+        <a href="/sv/">Översikt</a>
+        <a href="/sv/faq/">FAQ</a>
+        <a href="/sv/vs/">Jämför</a>
+        <a href="/sv/mcp/">Lokal MCP</a>
+        <a href="/sv/support/">Support</a>
+        <a href="/sv/privacy/">Integritet</a>
+        <details class="lang-menu">
+          <summary aria-label="Språk">SV &#9662;</summary>
+          <div class="lang-menu-panel">
+            <a href="/mcp/tools/transactions/"><span>English</span><span class="lang-code">EN</span></a>
+            <a href="/zh/mcp/tools/transactions/"><span>简体中文</span><span class="lang-code">简中</span></a>
+            <a href="/zh-hant/mcp/tools/transactions/"><span>繁體中文</span><span class="lang-code">繁中</span></a>
+            <a href="/de/mcp/tools/transactions/"><span>Deutsch</span><span class="lang-code">DE</span></a>
+            <a href="/fr/mcp/tools/transactions/"><span>Français</span><span class="lang-code">FR</span></a>
+            <a href="/es/mcp/tools/transactions/"><span>Español</span><span class="lang-code">ES</span></a>
+            <a href="/it/mcp/tools/transactions/"><span>Italiano</span><span class="lang-code">IT</span></a>
+            <a href="/pt-pt/mcp/tools/transactions/"><span>Português</span><span class="lang-code">PT</span></a>
+            <a href="/nl/mcp/tools/transactions/"><span>Nederlands</span><span class="lang-code">NL</span></a>
+            <a href="/sv/mcp/tools/transactions/" aria-current="true"><span>Svenska</span><span class="lang-code">SV</span></a>
+            <a href="/da/mcp/tools/transactions/"><span>Dansk</span><span class="lang-code">DA</span></a>
+            <a href="/no/mcp/tools/transactions/"><span>Norsk</span><span class="lang-code">NO</span></a>
+            <a href="/fi/mcp/tools/transactions/"><span>Suomi</span><span class="lang-code">FI</span></a>
+            <a href="/ru/mcp/tools/transactions/"><span>Русский</span><span class="lang-code">RU</span></a>
+          </div>
+        </details>
+        <a class="nav-cta" href="https://apps.apple.com/app/id6777620163" rel="noopener">App Store</a>
+      </nav>
+      <details class="mobile-nav">
+        <summary>Meny</summary>
+        <div class="mobile-menu-panel">
+          <a href="/sv/">Översikt</a>
+          <a href="/sv/faq/">Vanliga frågor</a>
+          <a href="/sv/vs/">Jämför alternativ</a>
+          <a href="/sv/mcp/">Lokal MCP-server</a>
+          <a href="/sv/support/">Support</a>
+          <a href="/sv/privacy/">Integritetspolicy</a>
+          <details class="mobile-lang">
+            <summary>Språk · Svenska</summary>
+            <div class="mobile-lang-grid">
+              <a href="/mcp/tools/transactions/">English</a>
+              <a href="/zh/mcp/tools/transactions/">简体中文</a>
+              <a href="/zh-hant/mcp/tools/transactions/">繁體中文</a>
+              <a href="/de/mcp/tools/transactions/">Deutsch</a>
+              <a href="/fr/mcp/tools/transactions/">Français</a>
+              <a href="/es/mcp/tools/transactions/">Español</a>
+              <a href="/it/mcp/tools/transactions/">Italiano</a>
+              <a href="/pt-pt/mcp/tools/transactions/">Português</a>
+              <a href="/nl/mcp/tools/transactions/">Nederlands</a>
+              <a href="/sv/mcp/tools/transactions/" aria-current="true">Svenska</a>
+              <a href="/da/mcp/tools/transactions/">Dansk</a>
+              <a href="/no/mcp/tools/transactions/">Norsk</a>
+              <a href="/fi/mcp/tools/transactions/">Suomi</a>
+              <a href="/ru/mcp/tools/transactions/">Русский</a>
+            </div>
+          </details>
+          <a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163" rel="noopener">Ladda ner på App Store</a>
+        </div>
+      </details>
+    </div>
+  </header>
+<div class="container-narrow crumbs"><a href="/sv/">Översikt</a> / <a href="/sv/mcp/">Lokal MCP</a> / <a href="/sv/mcp/tools/">Referens för MCP-verktyg</a> / <span aria-current="page">Värdepappersaffärer och kontotransaktioner</span></div>
+<main>
+  <header class="hero"><div class="hero-compact">
+    <h1>Värdepappersaffärer och kontotransaktioner</h1>
+    <p class="lead">Värdepappersaffärer och kontotransaktioner. Behörigheter, parametrar, resultat och exempel på anrop. Kontrollerat för v1.4.69. Läs om <a href="/sv/mcp/tools/#protocol">behörigheter, svar, fel och nya försök</a>.</p>
+  </div></header>
+  <div class="page-sections container-narrow"><section><h2>Verktyg på den här sidan</h2><ul class="tool-index"><li><a href="#correct_holding"><code>correct_holding</code></a></li><li><a href="#delete_transaction"><code>delete_transaction</code></a></li><li><a href="#list_history"><code>list_history</code></a></li><li><a href="#list_transactions"><code>list_transactions</code></a></li><li><a href="#record_batch_transactions"><code>record_batch_transactions</code></a></li><li><a href="#record_buy"><code>record_buy</code></a></li><li><a href="#record_cash_change"><code>record_cash_change</code></a></li><li><a href="#record_cash_fee"><code>record_cash_fee</code></a></li><li><a href="#record_cash_interest"><code>record_cash_interest</code></a></li><li><a href="#record_cash_transfer"><code>record_cash_transfer</code></a></li><li><a href="#record_corporate_action"><code>record_corporate_action</code></a></li><li><a href="#record_sell"><code>record_sell</code></a></li><li><a href="#record_unit_yield"><code>record_unit_yield</code></a></li><li><a href="#update_cash_transaction"><code>update_cash_transaction</code></a></li><li><a href="#update_transaction"><code>update_transaction</code></a></li></ul></section><section id="correct_holding" class="tool"><h2><code>correct_holding</code></h2><p>Skrivning · tillåt registrering och bekräfta förhandsvisningen</p><p>Det här verktyget visar en förhandsgranskning innan det registrerar följande förändring: en daterad korrigering av den faktiska innehavskvantiteten eller dess mäklarrapporterade kostnad.</p><p>Resultatfält (i tillämpliga fall) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parameter</th><th scope="col">Typ och krav</th><th scope="col">Mening, standardvärden och begränsningar</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>Obligatoriskt</td><td>Ett innehav, från list_positions.</td></tr><tr><th scope="row"><code>average_cost</code></th><td>number<br>Valfritt</td><td>Genomsnittlig kostnad per enhet i tillgångens valuta.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>date</code></th><td>string<br>Valfritt</td><td>När det hände: ISO 8601 (lokal tid om ingen offset), eller YYYY-MM-DD för middag den dagen. Standard till nu. Kan inte vara i framtiden.</td></tr><tr><th scope="row"><code>diluted_cost</code></th><td>number<br>Valfritt</td><td>Utspädd kostnad per enhet i tillgångens valuta istället för average_cost.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>note</code></th><td>string<br>Valfritt</td><td>Valfri anteckning visas i WorthTrail.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>quantity</code></th><td>number<br>Valfritt</td><td>Totalt antal enheter som faktiskt innehas på det angivna datumet. Om den utelämnas förblir kvantiteten oförändrad och endast kostnaden korrigeras.</td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Valfritt</td><td>Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen.</td></tr></tbody></table></div><h3>Anropsexempel · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;correct_holding&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;,
+    &quot;quantity&quot;: 20,
+    &quot;average_cost&quot;: 125
+  }
+}</code></pre></section>
+<section id="delete_transaction" class="tool"><h2><code>delete_transaction</code></h2><p>Skrivning · tillåt registrering och bekräfta förhandsvisningen</p><p>Det här verktyget visar en förhandsgranskning innan det registrerar följande förändring: borttagning av ett berättigat innehav, kassa- eller skuldpost och omräkning av dess saldo. Denna borttagning kan inte ångras.</p><p>Resultatfält (i tillämpliga fall) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parameter</th><th scope="col">Typ och krav</th><th scope="col">Mening, standardvärden och begränsningar</th></tr></thead><tbody><tr><th scope="row"><code>transaction_id</code></th><td>string<br>Obligatoriskt</td><td>Från list_transactions eller list_liability_transactions.</td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Valfritt</td><td>Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen.</td></tr></tbody></table></div><h3>Anropsexempel · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;delete_transaction&quot;,
+  &quot;arguments&quot;: {
+    &quot;transaction_id&quot;: &quot;00000000-0000-4000-8000-000000000004&quot;
+  }
+}</code></pre></section>
+<section id="list_history" class="tool"><h2><code>list_history</code></h2><p>Läsning · aktivera agentåtkomst och lås upp appen</p><p>Svaret innehåller en portföljövergripande tidslinje filtrerad efter datum, innehav, ansvar, kategori eller typ.</p><p>Resultatfält (i tillämpliga fall) · <code>records</code> · <code>next_offset</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parameter</th><th scope="col">Typ och krav</th><th scope="col">Mening, standardvärden och begränsningar</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>Valfritt</td><td>Endast poster som involverar denna tillgång, öppna eller stängda.</td></tr><tr><th scope="row"><code>category</code></th><td>string<br>Valfritt</td><td><div class="parameter-rule">trades · corporateActions · cash · income · liabilities · termDeposits</div></td></tr><tr><th scope="row"><code>end_date</code></th><td>string<br>Valfritt</td><td>På eller före denna dag.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>kind</code></th><td>string<br>Valfritt</td><td><div class="parameter-rule">buy · sell · closePosition · setQuantity · cashIn · cashOut · transfer · openingBalance · dividend · interest · unitYield · liabilityRepayment · liabilityIncrease · liabilityAdjustment · liabilityOpening · depositOpening · depositTopUp · depositInterest · depositWithdrawal · depositMaturity · depositSale · depositRenewal · split · reverseSplit · bonusIssue</div></td></tr><tr><th scope="row"><code>liability_id</code></th><td>string<br>Valfritt</td><td>Endast register som involverar detta ansvar.</td></tr><tr><th scope="row"><code>limit</code></th><td>integer<br>Valfritt</td><td>Standard är 200.<div class="parameter-rule">maximum = 5000 / minimum = 1</div></td></tr><tr><th scope="row"><code>offset</code></th><td>integer<br>Valfritt</td><td>Rader att hoppa över, för nästa sida. Standard är 0.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>start_date</code></th><td>string<br>Valfritt</td><td>På eller efter denna dag.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr></tbody></table></div><h3>Anropsexempel · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;list_history&quot;,
+  &quot;arguments&quot;: {
+    &quot;start_date&quot;: &quot;2026-06-01&quot;,
+    &quot;end_date&quot;: &quot;2026-06-30&quot;
+  }
+}</code></pre></section>
+<section id="list_transactions" class="tool"><h2><code>list_transactions</code></h2><p>Läsning · aktivera agentåtkomst och lås upp appen</p><p>Svaret innehåller affärer och korrigeringar för ett innehav eller poster för ett kontantkonto, inklusive post-ID.</p><p>Resultatfält (i tillämpliga fall) · <code>asset</code> · <code>cash_account</code> · <code>currency</code> · <code>trades</code> · <code>entries</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parameter</th><th scope="col">Typ och krav</th><th scope="col">Mening, standardvärden och begränsningar</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>Obligatoriskt</td><td>Ett öppet eller stängt depå eller kontantkonto, från list_positions eller list_closed_positions.</td></tr><tr><th scope="row"><code>limit</code></th><td>integer<br>Valfritt</td><td>Standard är 50.<div class="parameter-rule">maximum = 500 / minimum = 1</div></td></tr></tbody></table></div><h3>Anropsexempel · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;list_transactions&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;
+  }
+}</code></pre></section>
+<section id="record_batch_transactions" class="tool"><h2><code>record_batch_transactions</code></h2><p>Skrivning · tillåt registrering och bekräfta förhandsvisningen</p><p>Kontrollerar 1–100 transaktioner i den angivna beställningen. Resultatet innehåller en förhandsvisning för varje rad, eller validation_failed. Hela batchen använder en bekräftelse och producerar en post i agentändringsloggen.</p><p>Resultatfält (i tillämpliga fall) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parameter</th><th scope="col">Typ och krav</th><th scope="col">Mening, standardvärden och begränsningar</th></tr></thead><tbody><tr><th scope="row"><code>items</code></th><td>array[object]<br>Obligatoriskt</td><td>Lista över transaktioner i exekutionsorder. Varje rad kräver type (cash_change, cash_interest, cash_fee, cash_transfer, buy eller sell) och parametrarna för motsvarande individuella verktyg. Utelämna confirmation inuti varje rad.<div class="parameter-rule">maxItems = 100 / minItems = 1</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Valfritt</td><td>Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen.</td></tr></tbody></table></div><h3>Anropsexempel · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_batch_transactions&quot;,
+  &quot;arguments&quot;: {
+    &quot;items&quot;: [
+      {
+        &quot;type&quot;: &quot;buy&quot;,
+        &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;,
+        &quot;quantity&quot;: 5,
+        &quot;price&quot;: 80,
+        &quot;cash_account_id&quot;: &quot;00000000-0000-4000-8000-000000000002&quot;,
+        &quot;date&quot;: &quot;2026-06-02&quot;
+      },
+      {
+        &quot;type&quot;: &quot;cash_fee&quot;,
+        &quot;cash_account_id&quot;: &quot;00000000-0000-4000-8000-000000000002&quot;,
+        &quot;amount&quot;: 2,
+        &quot;date&quot;: &quot;2026-06-03&quot;
+      },
+      {
+        &quot;type&quot;: &quot;cash_interest&quot;,
+        &quot;cash_account_id&quot;: &quot;00000000-0000-4000-8000-000000000002&quot;,
+        &quot;amount&quot;: 4,
+        &quot;date&quot;: &quot;2026-06-04&quot;
+      }
+    ]
+  }
+}</code></pre></section>
+<section id="record_buy" class="tool"><h2><code>record_buy</code></h2><p>Skrivning · tillåt registrering och bekräfta förhandsvisningen</p><p>Visar en förhandsvisning av ett aktieköp eller en bekräftad teckning av fondandelar i en befintlig position. Ange exekveringspriset vid registrering av avgifter eller avräkning via ett kontantkonto i samma valuta.</p><p>Resultatfält (i tillämpliga fall) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parameter</th><th scope="col">Typ och krav</th><th scope="col">Mening, standardvärden och begränsningar</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>Obligatoriskt</td><td>Innehavet, från list_positions.</td></tr><tr><th scope="row"><code>quantity</code></th><td>number<br>Obligatoriskt</td><td>Handlade andelar.<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>cash_account_id</code></th><td>string<br>Valfritt</td><td>Valfritt kontantkonto i samma valuta som betalar för ett köp eller tar emot en försäljning.</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>Valfritt</td><td>När det hände: ISO 8601 (lokal tid om ingen offset), eller YYYY-MM-DD för middag den dagen. Standard till nu. Kan inte vara i framtiden.</td></tr><tr><th scope="row"><code>fee</code></th><td>number<br>Valfritt</td><td>Valfri transaktionsavgift (provision/skatt) i placeringspositionens valuta. Lägger till köpkostnadsbas och kassautflöde; subtraherar från realiserad försäljningsvinst och kontanta intäkter. Kräver pris.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>note</code></th><td>string<br>Valfritt</td><td>Valfri anteckning visas i WorthTrail.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>price</code></th><td>number<br>Valfritt</td><td>Valfritt pris per enhet i placeringspositionens valuta. Utan den förändras investeringspositionen men dess genomsnittliga kostnad inte, och en försäljning noterar ingen realiserad vinst. Krävs med cash_account_id.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Valfritt</td><td>Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen.</td></tr></tbody></table></div><h3>Anropsexempel · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_buy&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;,
+    &quot;quantity&quot;: 10,
+    &quot;price&quot;: 125,
+    &quot;fee&quot;: 1,
+    &quot;cash_account_id&quot;: &quot;00000000-0000-4000-8000-000000000002&quot;,
+    &quot;date&quot;: &quot;2026-06-02T10:30:00-04:00&quot;
+  }
+}</code></pre></section>
+<section id="record_cash_change" class="tool"><h2><code>record_cash_change</code></h2><p>Skrivning · tillåt registrering och bekräfta förhandsvisningen</p><p>Det här verktyget visar en förhandsgranskning innan det registrerar följande förändring: en kontantinsättning eller ett uttag i kontovalutan. Använd ett signerat belopp.</p><p>Resultatfält (i tillämpliga fall) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parameter</th><th scope="col">Typ och krav</th><th scope="col">Mening, standardvärden och begränsningar</th></tr></thead><tbody><tr><th scope="row"><code>amount</code></th><td>number<br>Obligatoriskt</td><td>Signerat belopp i kontots valuta.</td></tr><tr><th scope="row"><code>cash_account_id</code></th><td>string<br>Obligatoriskt</td><td>ID för kontantkontot. Använd list_positions och välj en post med kind = cash.</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>Valfritt</td><td>När det hände: ISO 8601 (lokal tid om ingen offset), eller YYYY-MM-DD för middag den dagen. Standard till nu. Kan inte vara i framtiden.</td></tr><tr><th scope="row"><code>note</code></th><td>string<br>Valfritt</td><td>Valfri anteckning visas i WorthTrail.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Valfritt</td><td>Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen.</td></tr></tbody></table></div><h3>Anropsexempel · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_cash_change&quot;,
+  &quot;arguments&quot;: {
+    &quot;cash_account_id&quot;: &quot;00000000-0000-4000-8000-000000000002&quot;,
+    &quot;amount&quot;: 500
+  }
+}</code></pre></section>
+<section id="record_cash_fee" class="tool"><h2><code>record_cash_fee</code></h2><p>Skrivning · tillåt registrering och bekräfta förhandsvisningen</p><p>Det här verktyget visar en förhandsgranskning innan det registrerar följande förändring: en fristående investeringskostnad som dras av från kontanter. Ange ett positivt avgiftsbelopp.</p><p>Resultatfält (i tillämpliga fall) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parameter</th><th scope="col">Typ och krav</th><th scope="col">Mening, standardvärden och begränsningar</th></tr></thead><tbody><tr><th scope="row"><code>amount</code></th><td>number<br>Obligatoriskt</td><td>Positivt avgiftsbelopp i kontots valuta.<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>cash_account_id</code></th><td>string<br>Obligatoriskt</td><td>ID för kontot från vilket avgiften dras. Använd list_positions och välj en post med kind = cash.</td></tr><tr><th scope="row"><code>asset_id</code></th><td>string<br>Valfritt</td><td>Valfri innehav av denna avgift avser (till exempel en ADR-vårdnadsavgift).</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>Valfritt</td><td>När det hände: ISO 8601 (lokal tid om ingen offset), eller YYYY-MM-DD för middag den dagen. Standard till nu. Kan inte vara i framtiden.</td></tr><tr><th scope="row"><code>note</code></th><td>string<br>Valfritt</td><td>Valfri anteckning visas i WorthTrail.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Valfritt</td><td>Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen.</td></tr></tbody></table></div><h3>Anropsexempel · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_cash_fee&quot;,
+  &quot;arguments&quot;: {
+    &quot;cash_account_id&quot;: &quot;00000000-0000-4000-8000-000000000002&quot;,
+    &quot;amount&quot;: 2
+  }
+}</code></pre></section>
+<section id="record_cash_interest" class="tool"><h2><code>record_cash_interest</code></h2><p>Skrivning · tillåt registrering och bekräfta förhandsvisningen</p><p>Det här verktyget visar en förhandsgranskning innan det registrerar följande förändring: positiv ränta krediteras kontant och ingår i investeringsintäkter.</p><p>Resultatfält (i tillämpliga fall) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parameter</th><th scope="col">Typ och krav</th><th scope="col">Mening, standardvärden och begränsningar</th></tr></thead><tbody><tr><th scope="row"><code>amount</code></th><td>number<br>Obligatoriskt</td><td>Positivt räntebelopp i kontots valuta.<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>cash_account_id</code></th><td>string<br>Obligatoriskt</td><td>ID för kontot krediterat med ränta. Använd list_positions och välj en post med kind = cash.</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>Valfritt</td><td>När det hände: ISO 8601 (lokal tid om ingen offset), eller YYYY-MM-DD för middag den dagen. Standard till nu. Kan inte vara i framtiden.</td></tr><tr><th scope="row"><code>note</code></th><td>string<br>Valfritt</td><td>Valfri anteckning visas i WorthTrail.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Valfritt</td><td>Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen.</td></tr></tbody></table></div><h3>Anropsexempel · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_cash_interest&quot;,
+  &quot;arguments&quot;: {
+    &quot;cash_account_id&quot;: &quot;00000000-0000-4000-8000-000000000002&quot;,
+    &quot;amount&quot;: 4
+  }
+}</code></pre></section>
+<section id="record_cash_transfer" class="tool"><h2><code>record_cash_transfer</code></h2><p>Skrivning · tillåt registrering och bekräfta förhandsvisningen</p><p>Det här verktyget visar en förhandsgranskning innan det registrerar följande ändring: länkad kontantöverföring eller FX ben och provision. Leveransdestinationen fortsätter för FX.</p><p>Resultatfält (i tillämpliga fall) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parameter</th><th scope="col">Typ och krav</th><th scope="col">Mening, standardvärden och begränsningar</th></tr></thead><tbody><tr><th scope="row"><code>amount</code></th><td>number<br>Obligatoriskt</td><td>Belopp som lämnar källkontot i källvalutan.<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>from_cash_account_id</code></th><td>string<br>Obligatoriskt</td><td>Kontot pengarna lämnar.</td></tr><tr><th scope="row"><code>to_cash_account_id</code></th><td>string<br>Obligatoriskt</td><td>Kontot pengarna kommer in på.</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>Valfritt</td><td>När det hände: ISO 8601 (lokal tid om ingen offset), eller YYYY-MM-DD för middag den dagen. Standard till nu. Kan inte vara i framtiden.</td></tr><tr><th scope="row"><code>fee</code></th><td>number<br>Valfritt</td><td>Valfri överföring eller FX provision betalad i avgiftskontots valuta. Räknas som en investeringskostnad och ångras atomärt i och med överföringen.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>fee_account</code></th><td>string<br>Valfritt</td><td>Kontot tog ut avgiften. För valutaomvandling är standardvärdet destination. För överföringar i samma valuta är standardvärdet source.<div class="parameter-rule">source · destination</div></td></tr><tr><th scope="row"><code>fee_cash_account_id</code></th><td>string<br>Valfritt</td><td>Valfritt tredje parts kontantkonto som betalar avgiften (t.ex. USD provision på en HKD→CNY-börs). Åsidosätter fee_account.</td></tr><tr><th scope="row"><code>note</code></th><td>string<br>Valfritt</td><td>Valfri anteckning visas i WorthTrail.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>received_amount</code></th><td>number<br>Valfritt</td><td>Belopp som kommer till destinationskontot i dess valuta. Krävs för utbyte över valutor; utelämna (eller matcha summan) för överföringar i samma valuta.<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Valfritt</td><td>Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen.</td></tr></tbody></table></div><h3>Anropsexempel · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_cash_transfer&quot;,
+  &quot;arguments&quot;: {
+    &quot;from_cash_account_id&quot;: &quot;00000000-0000-4000-8000-000000000002&quot;,
+    &quot;to_cash_account_id&quot;: &quot;00000000-0000-4000-8000-000000000003&quot;,
+    &quot;amount&quot;: 100,
+    &quot;received_amount&quot;: 720
+  }
+}</code></pre></section>
+<section id="record_corporate_action" class="tool"><h2><code>record_corporate_action</code></h2><p>Skrivning · tillåt registrering och bekräfta förhandsvisningen</p><p>Det här verktyget visar en förhandsgranskning innan det registrerar följande förändring: en split, omvänd split eller bonusemission på ett kvalificerat innehav med användning av ex-datum och ratio.</p><p>Resultatfält (i tillämpliga fall) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parameter</th><th scope="col">Typ och krav</th><th scope="col">Mening, standardvärden och begränsningar</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>Obligatoriskt</td><td>Ett börsnoterat innehav, från list_positions.</td></tr><tr><th scope="row"><code>denominator</code></th><td>integer<br>Obligatoriskt</td><td>Antal aktier före bolagsåtgärden: 1 för en 3-för-1 dela, 5 för en 1-för-5 omvänd split, eller 10 för 2 bonusaktier per 10 hölls. Måste skilja sig från numerator.<div class="parameter-rule">minimum = 1</div></td></tr><tr><th scope="row"><code>ex_date</code></th><td>string<br>Obligatoriskt</td><td>Ex-datumet (YYYY-MM-DD) när spliten eller bonusemissionen träder i kraft.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>numerator</code></th><td>integer<br>Obligatoriskt</td><td>Delar efter åtgärd (t.ex. 3 för en 3-för-1 dela, 1 för en 1-för-5 omvänd split, 12 för 10-för-2 bonus).<div class="parameter-rule">minimum = 1</div></td></tr><tr><th scope="row"><code>kind</code></th><td>string<br>Valfritt</td><td>Valfri företagsåtgärdstyp. Standard är split om numerator &gt; denominator, annars reverse_split.<div class="parameter-rule">split · reverse_split · bonus_issue</div></td></tr><tr><th scope="row"><code>note</code></th><td>string<br>Valfritt</td><td>Valfri anteckning visas i WorthTrail.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Valfritt</td><td>Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen.</td></tr></tbody></table></div><h3>Anropsexempel · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_corporate_action&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;,
+    &quot;ex_date&quot;: &quot;2026-06-02&quot;,
+    &quot;numerator&quot;: 3,
+    &quot;denominator&quot;: 1
+  }
+}</code></pre></section>
+<section id="record_sell" class="tool"><h2><code>record_sell</code></h2><p>Skrivning · tillåt registrering och bekräfta förhandsvisningen</p><p>Visar en förhandsvisning av en försäljning av aktier eller inlösen av fondandelar. Kvantiteten får inte överstiga de innehavda enheterna. Om du anger utförandepriset och kostnaden är känd, beräknar verktyget den realiserade vinsten eller förlusten.</p><p>Resultatfält (i tillämpliga fall) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parameter</th><th scope="col">Typ och krav</th><th scope="col">Mening, standardvärden och begränsningar</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>Obligatoriskt</td><td>Innehavet, från list_positions.</td></tr><tr><th scope="row"><code>quantity</code></th><td>number<br>Obligatoriskt</td><td>Handlade andelar.<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>cash_account_id</code></th><td>string<br>Valfritt</td><td>Valfritt kontantkonto i samma valuta som betalar för ett köp eller tar emot en försäljning.</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>Valfritt</td><td>När det hände: ISO 8601 (lokal tid om ingen offset), eller YYYY-MM-DD för middag den dagen. Standard till nu. Kan inte vara i framtiden.</td></tr><tr><th scope="row"><code>fee</code></th><td>number<br>Valfritt</td><td>Valfri transaktionsavgift (provision/skatt) i placeringspositionens valuta. Lägger till köpkostnadsbas och kassautflöde; subtraherar från realiserad försäljningsvinst och kontanta intäkter. Kräver pris.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>note</code></th><td>string<br>Valfritt</td><td>Valfri anteckning visas i WorthTrail.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>price</code></th><td>number<br>Valfritt</td><td>Valfritt pris per enhet i placeringspositionens valuta. Utan den förändras investeringspositionen men dess genomsnittliga kostnad inte, och en försäljning noterar ingen realiserad vinst. Krävs med cash_account_id.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Valfritt</td><td>Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen.</td></tr></tbody></table></div><h3>Anropsexempel · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_sell&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;,
+    &quot;quantity&quot;: 3,
+    &quot;price&quot;: 130,
+    &quot;fee&quot;: 1
+  }
+}</code></pre></section>
+<section id="record_unit_yield" class="tool"><h2><code>record_unit_yield</code></h2><p>Skrivning · tillåt registrering och bekräfta förhandsvisningen</p><p>Det här verktyget visar en förhandsgranskning innan det registrerar följande förändring: inkomst mottagen som ytterligare innehavsenheter.</p><p>Resultatfält (i tillämpliga fall) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parameter</th><th scope="col">Typ och krav</th><th scope="col">Mening, standardvärden och begränsningar</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>Obligatoriskt</td><td>Ett innehav, från list_positions.</td></tr><tr><th scope="row"><code>quantity</code></th><td>number<br>Obligatoriskt</td><td>Mottagna enheter.<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>date</code></th><td>string<br>Valfritt</td><td>När det hände: ISO 8601 (lokal tid om ingen offset), eller YYYY-MM-DD för middag den dagen. Standard till nu. Kan inte vara i framtiden.</td></tr><tr><th scope="row"><code>note</code></th><td>string<br>Valfritt</td><td>Valfri anteckning visas i WorthTrail.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Valfritt</td><td>Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen.</td></tr></tbody></table></div><h3>Anropsexempel · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_unit_yield&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;,
+    &quot;quantity&quot;: 0.5
+  }
+}</code></pre></section>
+<section id="update_cash_transaction" class="tool"><h2><code>update_cash_transaction</code></h2><p>Skrivning · tillåt registrering och bekräfta förhandsvisningen</p><p>Det här verktyget visar en förhandsgranskning innan det registrerar följande ändring: redigera en stödd kontantpost eller länkad FX-överföring. Giltiga fält beror på dess typ.</p><p>Resultatfält (i tillämpliga fall) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parameter</th><th scope="col">Typ och krav</th><th scope="col">Mening, standardvärden och begränsningar</th></tr></thead><tbody><tr><th scope="row"><code>transaction_id</code></th><td>string<br>Obligatoriskt</td><td>Ett kontantinmatnings-id från list_transactions.</td></tr><tr><th scope="row"><code>amount</code></th><td>number<br>Valfritt</td><td>Nytt belopp i postens valuta. För manualAdjustment, använd ett signerat belopp. För openingBalance, använd noll eller ett positivt belopp. Överföringar och valutaväxling kräver ett positivt belopp.</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>Valfritt</td><td>När det hände: ISO 8601 (lokal tid om ingen offset), eller YYYY-MM-DD för middag den dagen. Standard till nu. Kan inte vara i framtiden.</td></tr><tr><th scope="row"><code>fee</code></th><td>number | null<br>Valfritt</td><td>Endast för överföringar eller FX byten: nytt avgiftsbelopp i avgiftskontots valuta; null eller 0 tar bort den bifogade avgiften.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>note</code></th><td>string<br>Valfritt</td><td>Valfri anteckning visas i WorthTrail.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>received_amount</code></th><td>number<br>Valfritt</td><td>Endast för valutaväxlingar FX: nytt belopp som tas emot i destinationsvalutan.<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>sent_amount</code></th><td>number<br>Valfritt</td><td>Endast för växlingar mellan FX: nytt belopp skickat i källvalutan.<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Valfritt</td><td>Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen.</td></tr></tbody></table></div><h3>Anropsexempel · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;update_cash_transaction&quot;,
+  &quot;arguments&quot;: {
+    &quot;transaction_id&quot;: &quot;00000000-0000-4000-8000-000000000004&quot;,
+    &quot;amount&quot;: 480
+  }
+}</code></pre></section>
+<section id="update_transaction" class="tool"><h2><code>update_transaction</code></h2><p>Skrivning · tillåt registrering och bekräfta förhandsvisningen</p><p>Det här verktyget visar en förhandsgranskning innan det registrerar följande förändring: redigera en handel, hålla korrigering eller enhetsavkastning. Redigerbara fält beror på posttyp.</p><p>Resultatfält (i tillämpliga fall) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parameter</th><th scope="col">Typ och krav</th><th scope="col">Mening, standardvärden och begränsningar</th></tr></thead><tbody><tr><th scope="row"><code>transaction_id</code></th><td>string<br>Obligatoriskt</td><td>En köp-, sälj- eller innehavskorrigering, från list_transactions.</td></tr><tr><th scope="row"><code>action</code></th><td>string<br>Valfritt</td><td>Om den utelämnas behålls den befintliga handelsriktningen. Utelämna detta fält för en positionskorrigering.<div class="parameter-rule">buy · sell</div></td></tr><tr><th scope="row"><code>average_cost</code></th><td>number | null<br>Valfritt</td><td>En innehavskorrektions genomsnittliga kostnad per enhet; null låter det utarbetas till marknadspriset. Endast för en placeringspositionskorrigering.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>date</code></th><td>string<br>Valfritt</td><td>När det hände: ISO 8601 (lokal tid om ingen offset), eller YYYY-MM-DD för middag den dagen. Standard till nu. Kan inte vara i framtiden.</td></tr><tr><th scope="row"><code>fee</code></th><td>number | null<br>Valfritt</td><td>Transaktionsavgift i tillgångens valuta; null eller 0 rensar det. Förinställer den aktuella avgiften. Inte för en placeringspositionskorrigering.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>note</code></th><td>string<br>Valfritt</td><td>Valfri anteckning visas i WorthTrail.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>price</code></th><td>number | null<br>Valfritt</td><td>Pris per enhet i tillgångens valuta; null rensar det. Förinställer det aktuella priset. Inte för en placeringspositionskorrigering.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>quantity</code></th><td>number<br>Valfritt</td><td>En handels enheter (över noll), eller investeringspositionen en korrigering sätter. Standard till den nuvarande.</td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Valfritt</td><td>Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen.</td></tr></tbody></table></div><h3>Anropsexempel · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;update_transaction&quot;,
+  &quot;arguments&quot;: {
+    &quot;transaction_id&quot;: &quot;00000000-0000-4000-8000-000000000004&quot;,
+    &quot;quantity&quot;: 4,
+    &quot;price&quot;: 120
+  }
+}</code></pre></section><section><h2>Relaterade guider</h2><ul><li><a href="/sv/mcp/tools/">Referens för MCP-verktyg</a></li><li><a href="/sv/mcp/">Se ditt innehav och registrera affärer</a></li><li><a href="/sv/changelog/">Versionshistorik för portföljen och MCP</a></li></ul></section>
+    <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163">Ladda ner på App Store</a></p>
+  </div>
+</main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://apps.apple.com/app/id6777620163" rel="noopener">App Store</a>
+        <a href="/sv/">Översikt</a>
+        <a href="/sv/faq/">FAQ</a>
+        <a href="/sv/vs/">Jämför</a>
+        <a href="/sv/mcp/">Lokal MCP</a>
+        <a href="/sv/privacy/">Integritetspolicy</a>
+        <a href="/sv/support/">Support</a>
+        <a href="/sv/mcp/tools/">Referens för MCP-verktyg</a>
+        <a href="/sv/changelog/">Versionshistorik</a>
+        <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
+      </div>
+      <p class="disclaimer">WorthTrail är endast avsett för personlig bokföring och analys av tillgångar och utgör inte investeringsrådgivning. Marknadsdata kan vara fördröjda, ofullständiga eller felaktiga. Kontrollera alltid dina faktiska konton och officiella kontoutdrag.</p>
+    </div>
+  </footer>
+</body></html>

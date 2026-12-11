@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Debiti, depositi vincolati e piani periodici | WorthTrail · Guida agli strumenti MCP</title>
+  <meta name="description" content="Debiti, depositi vincolati e piani periodici. Autorizzazioni, parametri, risultati ed esempi di chiamata.">
+  <link rel="canonical" href="https://worthtrail.app/it/mcp/tools/plans/">
+  <link rel="alternate" hreflang="en" href="https://worthtrail.app/mcp/tools/plans/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/mcp/tools/plans/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://worthtrail.app/zh-hant/mcp/tools/plans/">
+  <link rel="alternate" hreflang="de" href="https://worthtrail.app/de/mcp/tools/plans/">
+  <link rel="alternate" hreflang="fr" href="https://worthtrail.app/fr/mcp/tools/plans/">
+  <link rel="alternate" hreflang="es" href="https://worthtrail.app/es/mcp/tools/plans/">
+  <link rel="alternate" hreflang="it" href="https://worthtrail.app/it/mcp/tools/plans/">
+  <link rel="alternate" hreflang="pt-PT" href="https://worthtrail.app/pt-pt/mcp/tools/plans/">
+  <link rel="alternate" hreflang="nl" href="https://worthtrail.app/nl/mcp/tools/plans/">
+  <link rel="alternate" hreflang="sv" href="https://worthtrail.app/sv/mcp/tools/plans/">
+  <link rel="alternate" hreflang="da" href="https://worthtrail.app/da/mcp/tools/plans/">
+  <link rel="alternate" hreflang="no" href="https://worthtrail.app/no/mcp/tools/plans/">
+  <link rel="alternate" hreflang="fi" href="https://worthtrail.app/fi/mcp/tools/plans/">
+  <link rel="alternate" hreflang="ru" href="https://worthtrail.app/ru/mcp/tools/plans/">
+  <link rel="alternate" hreflang="x-default" href="https://worthtrail.app/mcp/tools/plans/">
+  <link rel="icon" type="image/png" href="/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:title" content="Debiti, depositi vincolati e piani periodici | WorthTrail · Guida agli strumenti MCP">
+  <meta property="og:description" content="Debiti, depositi vincolati e piani periodici. Autorizzazioni, parametri, risultati ed esempi di chiamata.">
+  <meta property="og:url" content="https://worthtrail.app/it/mcp/tools/plans/">
+  <meta property="og:image" content="https://worthtrail.app/assets/screens/it-overview.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Debiti, depositi vincolati e piani periodici | WorthTrail · Guida agli strumenti MCP">
+  <meta name="twitter:description" content="Debiti, depositi vincolati e piani periodici. Autorizzazioni, parametri, risultati ed esempi di chiamata.">
+  <meta name="twitter:image" content="https://worthtrail.app/assets/screens/it-overview.webp">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Debiti, depositi vincolati e piani periodici",
+      "description": "Debiti, depositi vincolati e piani periodici. Autorizzazioni, parametri, risultati ed esempi di chiamata.",
+      "inLanguage": "it",
+      "@id": "https://worthtrail.app/it/mcp/tools/plans/#article",
+      "mainEntityOfPage": {
+        "@id": "https://worthtrail.app/it/mcp/tools/plans/#page"
+      },
+      "author": {
+        "@id": "https://worthtrail.app/#publisher"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Panoramica",
+          "item": "https://worthtrail.app/it/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "MCP locale",
+          "item": "https://worthtrail.app/it/mcp/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Guida agli strumenti MCP",
+          "item": "https://worthtrail.app/it/mcp/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Debiti, depositi vincolati e piani periodici",
+          "item": "https://worthtrail.app/it/mcp/tools/plans/"
+        }
+      ],
+      "@id": "https://worthtrail.app/it/mcp/tools/plans/#breadcrumbs"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://worthtrail.app/it/mcp/tools/plans/#page",
+      "url": "https://worthtrail.app/it/mcp/tools/plans/",
+      "name": "Debiti, depositi vincolati e piani periodici | WorthTrail · Guida agli strumenti MCP",
+      "description": "Debiti, depositi vincolati e piani periodici. Autorizzazioni, parametri, risultati ed esempi di chiamata.",
+      "inLanguage": "it",
+      "isPartOf": {
+        "@id": "https://worthtrail.app/#website"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      },
+      "breadcrumb": {
+        "@id": "https://worthtrail.app/it/mcp/tools/plans/#breadcrumbs"
+      }
+    }
+  ]
+}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="/it/">
+        <img src="/assets/icon-192.png" alt="Icona WorthTrail" width="28" height="28">
+        <span>WorthTrail</span>
+      </a>
+      <nav class="nav-links" aria-label="Navigazione principale">
+        <a href="/it/">Panoramica</a>
+        <a href="/it/faq/">FAQ</a>
+        <a href="/it/vs/">Confronto</a>
+        <a href="/it/mcp/">MCP locale</a>
+        <a href="/it/support/">Supporto</a>
+        <a href="/it/privacy/">Privacy</a>
+        <details class="lang-menu">
+          <summary aria-label="Lingua">IT &#9662;</summary>
+          <div class="lang-menu-panel">
+            <a href="/mcp/tools/plans/"><span>English</span><span class="lang-code">EN</span></a>
+            <a href="/zh/mcp/tools/plans/"><span>简体中文</span><span class="lang-code">简中</span></a>
+            <a href="/zh-hant/mcp/tools/plans/"><span>繁體中文</span><span class="lang-code">繁中</span></a>
+            <a href="/de/mcp/tools/plans/"><span>Deutsch</span><span class="lang-code">DE</span></a>
+            <a href="/fr/mcp/tools/plans/"><span>Français</span><span class="lang-code">FR</span></a>
+            <a href="/es/mcp/tools/plans/"><span>Español</span><span class="lang-code">ES</span></a>
+            <a href="/it/mcp/tools/plans/" aria-current="true"><span>Italiano</span><span class="lang-code">IT</span></a>
+            <a href="/pt-pt/mcp/tools/plans/"><span>Português</span><span class="lang-code">PT</span></a>
+            <a href="/nl/mcp/tools/plans/"><span>Nederlands</span><span class="lang-code">NL</span></a>
+            <a href="/sv/mcp/tools/plans/"><span>Svenska</span><span class="lang-code">SV</span></a>
+            <a href="/da/mcp/tools/plans/"><span>Dansk</span><span class="lang-code">DA</span></a>
+            <a href="/no/mcp/tools/plans/"><span>Norsk</span><span class="lang-code">NO</span></a>
+            <a href="/fi/mcp/tools/plans/"><span>Suomi</span><span class="lang-code">FI</span></a>
+            <a href="/ru/mcp/tools/plans/"><span>Русский</span><span class="lang-code">RU</span></a>
+          </div>
+        </details>
+        <a class="nav-cta" href="https://apps.apple.com/app/id6777620163" rel="noopener">App Store</a>
+      </nav>
+      <details class="mobile-nav">
+        <summary>Menu</summary>
+        <div class="mobile-menu-panel">
+          <a href="/it/">Panoramica</a>
+          <a href="/it/faq/">FAQ e informazioni</a>
+          <a href="/it/vs/">Confronta alternative</a>
+          <a href="/it/mcp/">Server MCP locale</a>
+          <a href="/it/support/">Supporto</a>
+          <a href="/it/privacy/">Informativa sulla privacy</a>
+          <details class="mobile-lang">
+            <summary>Lingua · Italiano</summary>
+            <div class="mobile-lang-grid">
+              <a href="/mcp/tools/plans/">English</a>
+              <a href="/zh/mcp/tools/plans/">简体中文</a>
+              <a href="/zh-hant/mcp/tools/plans/">繁體中文</a>
+              <a href="/de/mcp/tools/plans/">Deutsch</a>
+              <a href="/fr/mcp/tools/plans/">Français</a>
+              <a href="/es/mcp/tools/plans/">Español</a>
+              <a href="/it/mcp/tools/plans/" aria-current="true">Italiano</a>
+              <a href="/pt-pt/mcp/tools/plans/">Português</a>
+              <a href="/nl/mcp/tools/plans/">Nederlands</a>
+              <a href="/sv/mcp/tools/plans/">Svenska</a>
+              <a href="/da/mcp/tools/plans/">Dansk</a>
+              <a href="/no/mcp/tools/plans/">Norsk</a>
+              <a href="/fi/mcp/tools/plans/">Suomi</a>
+              <a href="/ru/mcp/tools/plans/">Русский</a>
+            </div>
+          </details>
+          <a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163" rel="noopener">Scarica su App Store</a>
+        </div>
+      </details>
+    </div>
+  </header>
+<div class="container-narrow crumbs"><a href="/it/">Panoramica</a> / <a href="/it/mcp/">MCP locale</a> / <a href="/it/mcp/tools/">Guida agli strumenti MCP</a> / <span aria-current="page">Debiti, depositi vincolati e piani periodici</span></div>
+<main>
+  <header class="hero"><div class="hero-compact">
+    <h1>Debiti, depositi vincolati e piani periodici</h1>
+    <p class="lead">Debiti, depositi vincolati e piani periodici. Autorizzazioni, parametri, risultati ed esempi di chiamata. Verificato per v1.4.69. Consulta le <a href="/it/mcp/tools/#protocol">regole su autorizzazioni, risposte, errori e nuovi tentativi</a>.</p>
+  </div></header>
+  <div class="page-sections container-narrow"><section><h2>Strumenti in questa pagina</h2><ul class="tool-index"><li><a href="#add_liability"><code>add_liability</code></a></li><li><a href="#delete_liability"><code>delete_liability</code></a></li><li><a href="#list_liability_transactions"><code>list_liability_transactions</code></a></li><li><a href="#list_plan_occurrences"><code>list_plan_occurrences</code></a></li><li><a href="#list_recurring_plans"><code>list_recurring_plans</code></a></li><li><a href="#list_term_deposit_events"><code>list_term_deposit_events</code></a></li><li><a href="#list_term_deposits"><code>list_term_deposits</code></a></li><li><a href="#open_term_deposit"><code>open_term_deposit</code></a></li><li><a href="#record_liability_increase"><code>record_liability_increase</code></a></li><li><a href="#record_liability_repayment"><code>record_liability_repayment</code></a></li><li><a href="#save_investment_plan"><code>save_investment_plan</code></a></li><li><a href="#save_repayment_plan"><code>save_repayment_plan</code></a></li><li><a href="#set_liability_balance"><code>set_liability_balance</code></a></li><li><a href="#set_plan_state"><code>set_plan_state</code></a></li><li><a href="#settle_term_deposit"><code>settle_term_deposit</code></a></li><li><a href="#update_liability"><code>update_liability</code></a></li></ul></section><section id="add_liability" class="tool"><h2><code>add_liability</code></h2><p>Scrittura · occorre autorizzare la registrazione e confermare l’anteprima</p><p>Questo strumento mostra un&#x27;anteprima prima di registrare la seguente modifica: creazione di una passività nel saldo e nella valuta di apertura.</p><p>Campi dei risultati (se applicabile) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parametro</th><th scope="col">Tipo e obbligatorietà</th><th scope="col">Significato, default e vincoli</th></tr></thead><tbody><tr><th scope="row"><code>balance</code></th><td>number<br>Obbligatorio</td><td>Importo dovuto (0 è consentito per una carta di credito o una linea di credito pagata).<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>currency</code></th><td>string<br>Obbligatorio</td><td>Codice valuta ISO.</td></tr><tr><th scope="row"><code>name</code></th><td>string<br>Obbligatorio</td><td>Nome della responsabilità.<div class="parameter-rule">maxLength = 100 / minLength = 1</div></td></tr><tr><th scope="row"><code>date</code></th><td>string<br>Facoltativo</td><td>Quando è successo: ISO 8601 (ora locale se non c&#x27;è differenza), o YYYY-MM-DD per mezzogiorno di quel giorno. Impostazioni predefinite ad ora. Non può essere nel futuro.</td></tr><tr><th scope="row"><code>notes</code></th><td>string<br>Facoltativo</td><td>Note facoltative mostrate in WorthTrail.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>tags</code></th><td>object<br>Facoltativo</td><td>Tag opzionali come {&quot;tag group&quot;: &quot;tag&quot;}, per nome o ID da list_tags; null cancella un gruppo e i gruppi esclusi mantengono il proprio tag. Un gruppo o un tag che non esiste ancora viene creato prima con save_tag_group.<div class="parameter-rule">additionalProperties = {&quot;type&quot;: [&quot;string&quot;, &quot;null&quot;]}</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Facoltativo</td><td>Il codice dall&#x27;anteprima di questo strumento. Omettilo per ottenere l&#x27;anteprima.</td></tr></tbody></table></div><h3>Esempio di chiamata · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;add_liability&quot;,
+  &quot;arguments&quot;: {
+    &quot;name&quot;: &quot;Loan&quot;,
+    &quot;currency&quot;: &quot;USD&quot;,
+    &quot;balance&quot;: 10000
+  }
+}</code></pre></section>
+<section id="delete_liability" class="tool"><h2><code>delete_liability</code></h2><p>Scrittura · occorre autorizzare la registrazione e confermare l’anteprima</p><p>Questo strumento mostra un&#x27;anteprima prima di registrare la seguente modifica: cancellazione permanente di una passività, cronologia delle transazioni e piano di rimborso automatico.</p><p>Campi dei risultati (se applicabile) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parametro</th><th scope="col">Tipo e obbligatorietà</th><th scope="col">Significato, default e vincoli</th></tr></thead><tbody><tr><th scope="row"><code>liability_id</code></th><td>string<br>Obbligatorio</td><td>Da list_liabilities.</td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Facoltativo</td><td>Il codice dall&#x27;anteprima di questo strumento. Omettilo per ottenere l&#x27;anteprima.</td></tr></tbody></table></div><h3>Esempio di chiamata · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;delete_liability&quot;,
+  &quot;arguments&quot;: {
+    &quot;liability_id&quot;: &quot;00000000-0000-4000-8000-000000000005&quot;
+  }
+}</code></pre></section>
+<section id="list_liability_transactions" class="tool"><h2><code>list_liability_transactions</code></h2><p>Lettura · occorre abilitare l’accesso agenti e sbloccare l’app</p><p>La risposta contiene il saldo del passivo e le registrazioni dei rimborsi, degli aumenti e delle rettifiche.</p><p>Campi dei risultati (se applicabile) · <code>liability</code> · <code>balance</code> · <code>state</code> · <code>transactions</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parametro</th><th scope="col">Tipo e obbligatorietà</th><th scope="col">Significato, default e vincoli</th></tr></thead><tbody><tr><th scope="row"><code>liability_id</code></th><td>string<br>Obbligatorio</td><td>Da list_liabilities.</td></tr><tr><th scope="row"><code>limit</code></th><td>integer<br>Facoltativo</td><td>Il valore predefinito è 50.<div class="parameter-rule">maximum = 500 / minimum = 1</div></td></tr></tbody></table></div><h3>Esempio di chiamata · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;list_liability_transactions&quot;,
+  &quot;arguments&quot;: {
+    &quot;liability_id&quot;: &quot;00000000-0000-4000-8000-000000000005&quot;
+  }
+}</code></pre></section>
+<section id="list_plan_occurrences" class="tool"><h2><code>list_plan_occurrences</code></h2><p>Lettura · occorre abilitare l’accesso agenti e sbloccare l’app</p><p>La risposta contiene occorrenze paginate di piani di investimento e di rimborso.</p><p>Campi dei risultati (se applicabile) · <code>runs</code> · <code>next_offset</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parametro</th><th scope="col">Tipo e obbligatorietà</th><th scope="col">Significato, default e vincoli</th></tr></thead><tbody><tr><th scope="row"><code>end_date</code></th><td>string<br>Facoltativo</td><td>Scadenza entro questo giorno.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>limit</code></th><td>integer<br>Facoltativo</td><td>Il valore predefinito è 200.<div class="parameter-rule">maximum = 5000 / minimum = 1</div></td></tr><tr><th scope="row"><code>offset</code></th><td>integer<br>Facoltativo</td><td>Righe da saltare, per la pagina successiva. Il valore predefinito è 0.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>plan_id</code></th><td>string<br>Facoltativo</td><td>Viene eseguito solo questo piano, da list_recurring_plans.</td></tr><tr><th scope="row"><code>plan_kind</code></th><td>string<br>Facoltativo</td><td><div class="parameter-rule">investment · repayment</div></td></tr><tr><th scope="row"><code>start_date</code></th><td>string<br>Facoltativo</td><td>Scadenza a partire da questo giorno.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr></tbody></table></div><h3>Esempio di chiamata · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;list_plan_occurrences&quot;,
+  &quot;arguments&quot;: {
+    &quot;limit&quot;: 20
+  }
+}</code></pre></section>
+<section id="list_recurring_plans" class="tool"><h2><code>list_recurring_plans</code></h2><p>Lettura · occorre abilitare l’accesso agenti e sbloccare l’app</p><p>La risposta contiene piani di investimento e di rimborso, facoltativamente inclusi piani terminati.</p><p>Campi dei risultati (se applicabile) · <code>plans</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parametro</th><th scope="col">Tipo e obbligatorietà</th><th scope="col">Significato, default e vincoli</th></tr></thead><tbody><tr><th scope="row"><code>include_ended</code></th><td>boolean<br>Facoltativo</td><td>Elenca anche i piani terminati. Il valore predefinito è false.</td></tr></tbody></table></div><h3>Esempio di chiamata · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;list_recurring_plans&quot;,
+  &quot;arguments&quot;: {
+    &quot;include_ended&quot;: true
+  }
+}</code></pre></section>
+<section id="list_term_deposit_events" class="tool"><h2><code>list_term_deposit_events</code></h2><p>Lettura · occorre abilitare l’accesso agenti e sbloccare l’app</p><p>La risposta contiene eventi del ciclo di vita del deposito paginato, inclusi interessi e regolamento.</p><p>Campi dei risultati (se applicabile) · <code>events</code> · <code>next_offset</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parametro</th><th scope="col">Tipo e obbligatorietà</th><th scope="col">Significato, default e vincoli</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>Facoltativo</td><td>Solo gli eventi di questo deposito.</td></tr><tr><th scope="row"><code>limit</code></th><td>integer<br>Facoltativo</td><td>Il valore predefinito è 200.<div class="parameter-rule">maximum = 5000 / minimum = 1</div></td></tr><tr><th scope="row"><code>offset</code></th><td>integer<br>Facoltativo</td><td>Righe da saltare, per la pagina successiva. Il valore predefinito è 0.<div class="parameter-rule">minimum = 0</div></td></tr></tbody></table></div><h3>Esempio di chiamata · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;list_term_deposit_events&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;
+  }
+}</code></pre></section>
+<section id="list_term_deposits" class="tool"><h2><code>list_term_deposits</code></h2><p>Lettura · occorre abilitare l’accesso agenti e sbloccare l’app</p><p>La risposta contiene depositi a termine, capitale, tassi, scadenza e dettagli di regolamento.</p><p>Campi dei risultati (se applicabile) · <code>term_deposits</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parametro</th><th scope="col">Tipo e obbligatorietà</th><th scope="col">Significato, default e vincoli</th></tr></thead><tbody><tr><th scope="row"><code>include_closed</code></th><td>boolean<br>Facoltativo</td><td>Elenca anche i depositi scaduti, ritirati e rinnovati. Il valore predefinito è false.</td></tr></tbody></table></div><h3>Esempio di chiamata · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;list_term_deposits&quot;,
+  &quot;arguments&quot;: {}
+}</code></pre></section>
+<section id="open_term_deposit" class="tool"><h2><code>open_term_deposit</code></h2><p>Scrittura · occorre autorizzare la registrazione e confermare l’anteprima</p><p>Questo strumento mostra un&#x27;anteprima prima di registrare la seguente modifica: l&#x27;apertura di un deposito a termine. Fornire un termine o una data di scadenza e un tasso annuo frazionario.</p><p>Campi dei risultati (se applicabile) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parametro</th><th scope="col">Tipo e obbligatorietà</th><th scope="col">Significato, default e vincoli</th></tr></thead><tbody><tr><th scope="row"><code>annual_rate</code></th><td>number<br>Obbligatorio</td><td>Tasso annuo nominale come frazione: 0.0215 è 2.15%.<div class="parameter-rule">maximum = 1 / minimum = 0</div></td></tr><tr><th scope="row"><code>currency</code></th><td>string<br>Obbligatorio</td><td>Codice valuta ISO.</td></tr><tr><th scope="row"><code>name</code></th><td>string<br>Obbligatorio</td><td>Nome del prodotto.<div class="parameter-rule">maxLength = 100 / minLength = 1</div></td></tr><tr><th scope="row"><code>principal</code></th><td>number<br>Obbligatorio</td><td><div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>at_maturity</code></th><td>string<br>Facoltativo</td><td>Il valore predefinito è confirm_manually: WorthTrail chiede all&#x27;utente di confermare l&#x27;importo.<div class="parameter-rule">confirm_manually · pay_out_automatically · renew_automatically</div></td></tr><tr><th scope="row"><code>cash_account_id</code></th><td>string<br>Facoltativo</td><td>Conto cassa opzionale da cui proviene il capitale.</td></tr><tr><th scope="row"><code>institution</code></th><td>string<br>Facoltativo</td><td>Banca o fornitore facoltativo.<div class="parameter-rule">maxLength = 100</div></td></tr><tr><th scope="row"><code>interest_destination</code></th><td>string<br>Facoltativo</td><td>Scegli dove accreditare il pagamento degli interessi. Per cash_account, specificare payout_cash_account_id. Il valore predefinito è add_to_deposit.<div class="parameter-rule">add_to_deposit · cash_account · external</div></td></tr><tr><th scope="row"><code>interest_frequency</code></th><td>string<br>Facoltativo</td><td>Il valore predefinito è at_maturity.<div class="parameter-rule">at_maturity · monthly · quarterly · semiannual · annual</div></td></tr><tr><th scope="row"><code>maturity_date</code></th><td>string<br>Facoltativo</td><td><div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>notes</code></th><td>string<br>Facoltativo</td><td>Note facoltative mostrate in WorthTrail.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>payout_cash_account_id</code></th><td>string<br>Facoltativo</td><td>Conto in contanti che riceve interessi e il pagamento alla scadenza.</td></tr><tr><th scope="row"><code>start_date</code></th><td>string<br>Facoltativo</td><td>YYYY-MM-DD; il valore predefinito è oggi. Non può essere nel futuro.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>tags</code></th><td>object<br>Facoltativo</td><td>Tag opzionali come {&quot;tag group&quot;: &quot;tag&quot;}, per nome o ID da list_tags; null cancella un gruppo e i gruppi esclusi mantengono il proprio tag. Un gruppo o un tag che non esiste ancora viene creato prima con save_tag_group.<div class="parameter-rule">additionalProperties = {&quot;type&quot;: [&quot;string&quot;, &quot;null&quot;]}</div></td></tr><tr><th scope="row"><code>term_days</code></th><td>integer<br>Facoltativo</td><td><div class="parameter-rule">maximum = 18250 / minimum = 1</div></td></tr><tr><th scope="row"><code>term_months</code></th><td>integer<br>Facoltativo</td><td><div class="parameter-rule">maximum = 600 / minimum = 1</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Facoltativo</td><td>Il codice dall&#x27;anteprima di questo strumento. Omettilo per ottenere l&#x27;anteprima.</td></tr></tbody></table></div><h3>Esempio di chiamata · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;open_term_deposit&quot;,
+  &quot;arguments&quot;: {
+    &quot;name&quot;: &quot;Six-month deposit&quot;,
+    &quot;currency&quot;: &quot;USD&quot;,
+    &quot;principal&quot;: 1000,
+    &quot;annual_rate&quot;: 0.02,
+    &quot;term_months&quot;: 6
+  }
+}</code></pre></section>
+<section id="record_liability_increase" class="tool"><h2><code>record_liability_increase</code></h2><p>Scrittura · occorre autorizzare la registrazione e confermare l’anteprima</p><p>Questo strumento mostra un&#x27;anteprima prima di registrare la seguente modifica: aumento di una passività esistente di un importo positivo.</p><p>Campi dei risultati (se applicabile) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parametro</th><th scope="col">Tipo e obbligatorietà</th><th scope="col">Significato, default e vincoli</th></tr></thead><tbody><tr><th scope="row"><code>amount</code></th><td>number<br>Obbligatorio</td><td>Importo aggiunto al debito.<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>liability_id</code></th><td>string<br>Obbligatorio</td><td>Una passività attiva, da list_liabilities.</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>Facoltativo</td><td>Quando è successo: ISO 8601 (ora locale se non c&#x27;è differenza), o YYYY-MM-DD per mezzogiorno di quel giorno. Impostazioni predefinite ad ora. Non può essere nel futuro.</td></tr><tr><th scope="row"><code>note</code></th><td>string<br>Facoltativo</td><td>Nota facoltativa mostrata in WorthTrail.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Facoltativo</td><td>Il codice dall&#x27;anteprima di questo strumento. Omettilo per ottenere l&#x27;anteprima.</td></tr></tbody></table></div><h3>Esempio di chiamata · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_liability_increase&quot;,
+  &quot;arguments&quot;: {
+    &quot;liability_id&quot;: &quot;00000000-0000-4000-8000-000000000005&quot;,
+    &quot;amount&quot;: 250
+  }
+}</code></pre></section>
+<section id="record_liability_repayment" class="tool"><h2><code>record_liability_repayment</code></h2><p>Scrittura · occorre autorizzare la registrazione e confermare l’anteprima</p><p>Questo strumento mostra un&#x27;anteprima prima di registrare la seguente modifica: un rimborso e un finanziamento facoltativo da un conto cassa.</p><p>Campi dei risultati (se applicabile) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parametro</th><th scope="col">Tipo e obbligatorietà</th><th scope="col">Significato, default e vincoli</th></tr></thead><tbody><tr><th scope="row"><code>amount</code></th><td>number<br>Obbligatorio</td><td>Importo rimborsato; non più di quanto dovuto.<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>liability_id</code></th><td>string<br>Obbligatorio</td><td>Una passività attiva, da list_liabilities.</td></tr><tr><th scope="row"><code>cash_account_id</code></th><td>string<br>Facoltativo</td><td>Conto cassa opzionale da cui esce il rimborso.</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>Facoltativo</td><td>Quando è successo: ISO 8601 (ora locale se non c&#x27;è differenza), o YYYY-MM-DD per mezzogiorno di quel giorno. Impostazioni predefinite ad ora. Non può essere nel futuro.</td></tr><tr><th scope="row"><code>note</code></th><td>string<br>Facoltativo</td><td>Nota facoltativa mostrata in WorthTrail.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Facoltativo</td><td>Il codice dall&#x27;anteprima di questo strumento. Omettilo per ottenere l&#x27;anteprima.</td></tr></tbody></table></div><h3>Esempio di chiamata · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_liability_repayment&quot;,
+  &quot;arguments&quot;: {
+    &quot;liability_id&quot;: &quot;00000000-0000-4000-8000-000000000005&quot;,
+    &quot;amount&quot;: 200
+  }
+}</code></pre></section>
+<section id="save_investment_plan" class="tool"><h2><code>save_investment_plan</code></h2><p>Scrittura · occorre autorizzare la registrazione e confermare l’anteprima</p><p>Questo strumento mostra un&#x27;anteprima prima di registrare la seguente modifica: un piano di investimenti nuovo o aggiornato. I nuovi piani richiedono la posizione di investimento e un importo o quantità.</p><p>Campi dei risultati (se applicabile) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parametro</th><th scope="col">Tipo e obbligatorietà</th><th scope="col">Significato, default e vincoli</th></tr></thead><tbody><tr><th scope="row"><code>amount</code></th><td>number<br>Facoltativo</td><td>Denaro per acquisto o unità con fixed_quantity. Necessario per un nuovo piano.<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>amount_mode</code></th><td>string<br>Facoltativo</td><td>Investi un importo fisso di denaro (impostazione predefinita) o acquista un numero fisso di unità.<div class="parameter-rule">fixed_amount · fixed_quantity</div></td></tr><tr><th scope="row"><code>asset_id</code></th><td>string<br>Facoltativo</td><td>La posizione da acquistare, da list_positions. Necessario per un nuovo piano.</td></tr><tr><th scope="row"><code>cash_account_id</code></th><td>string<br>Facoltativo</td><td>Conto contanti opzionale nella stessa valuta che paga; null lo rimuove durante la modifica.</td></tr><tr><th scope="row"><code>day_of_month</code></th><td>integer<br>Facoltativo</td><td>Per mensile; un mese più breve utilizza il suo ultimo giorno. Il valore predefinito è il giorno della data di inizio.<div class="parameter-rule">maximum = 31 / minimum = 1</div></td></tr><tr><th scope="row"><code>end_date</code></th><td>string | null<br>Facoltativo</td><td>Ultimo giorno facoltativo, YYYY-MM-DD; null lo rimuove durante la modifica.</td></tr><tr><th scope="row"><code>fixed_price</code></th><td>number<br>Facoltativo</td><td>Acquista ogni volta a questo prezzo anziché al prezzo di mercato. Obbligatorio per gli asset valutati manualmente.<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>frequency</code></th><td>string<br>Facoltativo</td><td>Necessario per un nuovo piano.<div class="parameter-rule">daily · weekly · biweekly · monthly</div></td></tr><tr><th scope="row"><code>plan_id</code></th><td>string<br>Facoltativo</td><td>Piano opzionale da modificare, da list_recurring_plans.</td></tr><tr><th scope="row"><code>start_date</code></th><td>string<br>Facoltativo</td><td>Primo giorno, YYYY-MM-DD; oggi o più tardi. Impostazioni predefinite ad oggi per un nuovo piano.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>time</code></th><td>string<br>Facoltativo</td><td>Ora locale HH:mm. Il valore predefinito è 09:00.<div class="parameter-rule">pattern = &quot;^\\d{2}:\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>weekday</code></th><td>integer<br>Facoltativo</td><td>1 è domenica… 7 è sabato, per settimanale e bisettimanale. Il valore predefinito è il giorno della settimana della data di inizio.<div class="parameter-rule">maximum = 7 / minimum = 1</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Facoltativo</td><td>Il codice dall&#x27;anteprima di questo strumento. Omettilo per ottenere l&#x27;anteprima.</td></tr></tbody></table></div><h3>Esempio di chiamata · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;save_investment_plan&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;,
+    &quot;amount&quot;: 100,
+    &quot;frequency&quot;: &quot;monthly&quot;
+  }
+}</code></pre></section>
+<section id="save_repayment_plan" class="tool"><h2><code>save_repayment_plan</code></h2><p>Scrittura · occorre autorizzare la registrazione e confermare l’anteprima</p><p>Questo strumento mostra un&#x27;anteprima prima di registrare la seguente modifica: un piano di rimborso nuovo o aggiornato. I nuovi piani richiedono una responsabilità e un importo.</p><p>Campi dei risultati (se applicabile) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parametro</th><th scope="col">Tipo e obbligatorietà</th><th scope="col">Significato, default e vincoli</th></tr></thead><tbody><tr><th scope="row"><code>allows_negative_cash</code></th><td>boolean<br>Facoltativo</td><td>Continua a pagare quando il conto in contanti scende sotto lo zero. Il valore predefinito è false.</td></tr><tr><th scope="row"><code>amount</code></th><td>number<br>Facoltativo</td><td>Importo rimborsato ogni volta. Necessario per un nuovo piano.<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>cash_account_id</code></th><td>string<br>Facoltativo</td><td>Conto contanti opzionale nella stessa valuta che paga; null lo rimuove durante la modifica.</td></tr><tr><th scope="row"><code>day_of_month</code></th><td>integer<br>Facoltativo</td><td>Per mensile; un mese più breve utilizza il suo ultimo giorno. Il valore predefinito è il giorno della data di inizio.<div class="parameter-rule">maximum = 31 / minimum = 1</div></td></tr><tr><th scope="row"><code>end_date</code></th><td>string | null<br>Facoltativo</td><td>Ultimo giorno facoltativo, YYYY-MM-DD; null lo rimuove durante la modifica.</td></tr><tr><th scope="row"><code>frequency</code></th><td>string<br>Facoltativo</td><td>Necessario per un nuovo piano.<div class="parameter-rule">daily · weekly · biweekly · monthly</div></td></tr><tr><th scope="row"><code>liability_id</code></th><td>string<br>Facoltativo</td><td>Da list_liabilities. Necessario per un nuovo piano.</td></tr><tr><th scope="row"><code>plan_id</code></th><td>string<br>Facoltativo</td><td>Piano opzionale da modificare, da list_recurring_plans.</td></tr><tr><th scope="row"><code>start_date</code></th><td>string<br>Facoltativo</td><td>Primo giorno, YYYY-MM-DD; oggi o più tardi. Impostazioni predefinite ad oggi per un nuovo piano.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>time</code></th><td>string<br>Facoltativo</td><td>Ora locale HH:mm. Il valore predefinito è 09:00.<div class="parameter-rule">pattern = &quot;^\\d{2}:\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>weekday</code></th><td>integer<br>Facoltativo</td><td>1 è domenica… 7 è sabato, per settimanale e bisettimanale. Il valore predefinito è il giorno della settimana della data di inizio.<div class="parameter-rule">maximum = 7 / minimum = 1</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Facoltativo</td><td>Il codice dall&#x27;anteprima di questo strumento. Omettilo per ottenere l&#x27;anteprima.</td></tr></tbody></table></div><h3>Esempio di chiamata · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;save_repayment_plan&quot;,
+  &quot;arguments&quot;: {
+    &quot;liability_id&quot;: &quot;00000000-0000-4000-8000-000000000005&quot;,
+    &quot;amount&quot;: 200,
+    &quot;frequency&quot;: &quot;monthly&quot;
+  }
+}</code></pre></section>
+<section id="set_liability_balance" class="tool"><h2><code>set_liability_balance</code></h2><p>Scrittura · occorre autorizzare la registrazione e confermare l’anteprima</p><p>Questo strumento mostra un&#x27;anteprima prima di registrare la modifica successiva: una correzione al saldo effettivamente dovuto.</p><p>Campi dei risultati (se applicabile) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parametro</th><th scope="col">Tipo e obbligatorietà</th><th scope="col">Significato, default e vincoli</th></tr></thead><tbody><tr><th scope="row"><code>balance</code></th><td>number<br>Obbligatorio</td><td>L&#x27;importo dovuto in quella data.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>liability_id</code></th><td>string<br>Obbligatorio</td><td>Da list_liabilities.</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>Facoltativo</td><td>Quando è successo: ISO 8601 (ora locale se non c&#x27;è differenza), o YYYY-MM-DD per mezzogiorno di quel giorno. Impostazioni predefinite ad ora. Non può essere nel futuro.</td></tr><tr><th scope="row"><code>note</code></th><td>string<br>Facoltativo</td><td>Nota facoltativa mostrata in WorthTrail.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Facoltativo</td><td>Il codice dall&#x27;anteprima di questo strumento. Omettilo per ottenere l&#x27;anteprima.</td></tr></tbody></table></div><h3>Esempio di chiamata · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;set_liability_balance&quot;,
+  &quot;arguments&quot;: {
+    &quot;liability_id&quot;: &quot;00000000-0000-4000-8000-000000000005&quot;,
+    &quot;balance&quot;: 8500
+  }
+}</code></pre></section>
+<section id="set_plan_state" class="tool"><h2><code>set_plan_state</code></h2><p>Scrittura · occorre autorizzare la registrazione e confermare l’anteprima</p><p>Questo strumento mostra un&#x27;anteprima prima di registrare la seguente modifica: sospensione, ripresa o fine di un piano ricorrente.</p><p>Campi dei risultati (se applicabile) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parametro</th><th scope="col">Tipo e obbligatorietà</th><th scope="col">Significato, default e vincoli</th></tr></thead><tbody><tr><th scope="row"><code>plan_id</code></th><td>string<br>Obbligatorio</td><td>Da list_recurring_plans.</td></tr><tr><th scope="row"><code>state</code></th><td>string<br>Obbligatorio</td><td><div class="parameter-rule">paused · active · ended</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Facoltativo</td><td>Il codice dall&#x27;anteprima di questo strumento. Omettilo per ottenere l&#x27;anteprima.</td></tr></tbody></table></div><h3>Esempio di chiamata · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;set_plan_state&quot;,
+  &quot;arguments&quot;: {
+    &quot;plan_id&quot;: &quot;00000000-0000-4000-8000-000000000007&quot;,
+    &quot;state&quot;: &quot;paused&quot;
+  }
+}</code></pre></section>
+<section id="settle_term_deposit" class="tool"><h2><code>settle_term_deposit</code></h2><p>Scrittura · occorre autorizzare la registrazione e confermare l’anteprima</p><p>Questo strumento mostra un&#x27;anteprima prima di registrare la seguente variazione: scadenza o ritiro anticipato. Per un ritiro parziale, specificare l&#x27;importo del capitale da ritirare.</p><p>Campi dei risultati (se applicabile) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parametro</th><th scope="col">Tipo e obbligatorietà</th><th scope="col">Significato, default e vincoli</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>Obbligatorio</td><td>Il deposito è di asset_id, da list_term_deposits.</td></tr><tr><th scope="row"><code>kind</code></th><td>string<br>Obbligatorio</td><td><div class="parameter-rule">maturity · full_withdrawal · partial_withdrawal</div></td></tr><tr><th scope="row"><code>cash_account_id</code></th><td>string<br>Facoltativo</td><td>Conto contanti opzionale nella stessa valuta in cui riceve il denaro.</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>Facoltativo</td><td>Quando è successo: ISO 8601 (ora locale se non c&#x27;è differenza), o YYYY-MM-DD per mezzogiorno di quel giorno. Impostazioni predefinite ad ora. Non può essere nel futuro.</td></tr><tr><th scope="row"><code>fee</code></th><td>number<br>Facoltativo</td><td><div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>interest</code></th><td>number<br>Facoltativo</td><td>Importo degli interessi pagati al momento del regolamento del deposito a termine.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>note</code></th><td>string<br>Facoltativo</td><td>Nota facoltativa mostrata in WorthTrail.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>penalty</code></th><td>number<br>Facoltativo</td><td>Eventuale penalità per recesso anticipato.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>principal</code></th><td>number<br>Facoltativo</td><td>Il capitale viene eliminato; per impostazione predefinita è tutto. Richiesto per partial_withdrawal.<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Facoltativo</td><td>Il codice dall&#x27;anteprima di questo strumento. Omettilo per ottenere l&#x27;anteprima.</td></tr></tbody></table></div><h3>Esempio di chiamata · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;settle_term_deposit&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;,
+    &quot;kind&quot;: &quot;partial_withdrawal&quot;,
+    &quot;principal&quot;: 100
+  }
+}</code></pre></section>
+<section id="update_liability" class="tool"><h2><code>update_liability</code></h2><p>Scrittura · occorre autorizzare la registrazione e confermare l’anteprima</p><p>Questo strumento mostra un&#x27;anteprima prima di registrare la seguente modifica: modifica del nome, della data di inizio, delle note o dei tag di una responsabilità.</p><p>Campi dei risultati (se applicabile) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parametro</th><th scope="col">Tipo e obbligatorietà</th><th scope="col">Significato, default e vincoli</th></tr></thead><tbody><tr><th scope="row"><code>liability_id</code></th><td>string<br>Obbligatorio</td><td>Da list_liabilities.</td></tr><tr><th scope="row"><code>name</code></th><td>string<br>Facoltativo</td><td>Nuovo nome.<div class="parameter-rule">maxLength = 100 / minLength = 1</div></td></tr><tr><th scope="row"><code>notes</code></th><td>string<br>Facoltativo</td><td>Note facoltative mostrate in WorthTrail.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>start_date</code></th><td>string<br>Facoltativo</td><td>Orario di inizio saldo di apertura: ISO 8601 (ora locale senza offset) o YYYY-MM-DD per mezzogiorno. Omettere per mantenere l&#x27;inizio corrente. Non può essere successivo a questo momento, la prima iscrizione successiva o l&#x27;inizio di qualsiasi piano di rimborso automatico.</td></tr><tr><th scope="row"><code>tags</code></th><td>object<br>Facoltativo</td><td>Tag opzionali come {&quot;tag group&quot;: &quot;tag&quot;}, per nome o ID da list_tags; null cancella un gruppo e i gruppi esclusi mantengono il proprio tag. Un gruppo o un tag che non esiste ancora viene creato prima con save_tag_group.<div class="parameter-rule">additionalProperties = {&quot;type&quot;: [&quot;string&quot;, &quot;null&quot;]}</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Facoltativo</td><td>Il codice dall&#x27;anteprima di questo strumento. Omettilo per ottenere l&#x27;anteprima.</td></tr></tbody></table></div><h3>Esempio di chiamata · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;update_liability&quot;,
+  &quot;arguments&quot;: {
+    &quot;liability_id&quot;: &quot;00000000-0000-4000-8000-000000000005&quot;,
+    &quot;name&quot;: &quot;Home loan&quot;
+  }
+}</code></pre></section><section><h2>Guide correlate</h2><ul><li><a href="/it/mcp/tools/">Guida agli strumenti MCP</a></li><li><a href="/it/mcp/">Consultare il patrimonio e registrare le operazioni</a></li><li><a href="/it/changelog/">Cronologia delle versioni per il portafoglio e MCP</a></li></ul></section>
+    <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163">Scarica su App Store</a></p>
+  </div>
+</main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://apps.apple.com/app/id6777620163" rel="noopener">App Store</a>
+        <a href="/it/">Panoramica</a>
+        <a href="/it/faq/">FAQ</a>
+        <a href="/it/vs/">Confronto</a>
+        <a href="/it/mcp/">MCP locale</a>
+        <a href="/it/privacy/">Informativa sulla privacy</a>
+        <a href="/it/support/">Supporto</a>
+        <a href="/it/mcp/tools/">Guida agli strumenti MCP</a>
+        <a href="/it/changelog/">Cronologia delle versioni</a>
+        <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
+      </div>
+      <p class="disclaimer">WorthTrail è destinato esclusivamente alla registrazione e analisi personale del patrimonio e non fornisce consulenza finanziaria. I dati di mercato possono essere ritardati, incompleti o imprecisi. Fai sempre riferimento ai tuoi conti ed estratti conto ufficiali.</p>
+    </div>
+  </footer>
+</body></html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contratos de opções e liquidação | WorthTrail · Referência das ferramentas MCP</title>
+  <meta name="description" content="Contratos de opções e liquidação. Permissões, parâmetros, resultados e exemplos de chamadas.">
+  <link rel="canonical" href="https://worthtrail.app/pt-pt/mcp/tools/options/">
+  <link rel="alternate" hreflang="en" href="https://worthtrail.app/mcp/tools/options/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/mcp/tools/options/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://worthtrail.app/zh-hant/mcp/tools/options/">
+  <link rel="alternate" hreflang="de" href="https://worthtrail.app/de/mcp/tools/options/">
+  <link rel="alternate" hreflang="fr" href="https://worthtrail.app/fr/mcp/tools/options/">
+  <link rel="alternate" hreflang="es" href="https://worthtrail.app/es/mcp/tools/options/">
+  <link rel="alternate" hreflang="it" href="https://worthtrail.app/it/mcp/tools/options/">
+  <link rel="alternate" hreflang="pt-PT" href="https://worthtrail.app/pt-pt/mcp/tools/options/">
+  <link rel="alternate" hreflang="nl" href="https://worthtrail.app/nl/mcp/tools/options/">
+  <link rel="alternate" hreflang="sv" href="https://worthtrail.app/sv/mcp/tools/options/">
+  <link rel="alternate" hreflang="da" href="https://worthtrail.app/da/mcp/tools/options/">
+  <link rel="alternate" hreflang="no" href="https://worthtrail.app/no/mcp/tools/options/">
+  <link rel="alternate" hreflang="fi" href="https://worthtrail.app/fi/mcp/tools/options/">
+  <link rel="alternate" hreflang="ru" href="https://worthtrail.app/ru/mcp/tools/options/">
+  <link rel="alternate" hreflang="x-default" href="https://worthtrail.app/mcp/tools/options/">
+  <link rel="icon" type="image/png" href="/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:title" content="Contratos de opções e liquidação | WorthTrail · Referência das ferramentas MCP">
+  <meta property="og:description" content="Contratos de opções e liquidação. Permissões, parâmetros, resultados e exemplos de chamadas.">
+  <meta property="og:url" content="https://worthtrail.app/pt-pt/mcp/tools/options/">
+  <meta property="og:image" content="https://worthtrail.app/assets/screens/pt-pt-overview.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Contratos de opções e liquidação | WorthTrail · Referência das ferramentas MCP">
+  <meta name="twitter:description" content="Contratos de opções e liquidação. Permissões, parâmetros, resultados e exemplos de chamadas.">
+  <meta name="twitter:image" content="https://worthtrail.app/assets/screens/pt-pt-overview.webp">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Contratos de opções e liquidação",
+      "description": "Contratos de opções e liquidação. Permissões, parâmetros, resultados e exemplos de chamadas.",
+      "inLanguage": "pt-PT",
+      "@id": "https://worthtrail.app/pt-pt/mcp/tools/options/#article",
+      "mainEntityOfPage": {
+        "@id": "https://worthtrail.app/pt-pt/mcp/tools/options/#page"
+      },
+      "author": {
+        "@id": "https://worthtrail.app/#publisher"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Visão geral",
+          "item": "https://worthtrail.app/pt-pt/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "MCP local",
+          "item": "https://worthtrail.app/pt-pt/mcp/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Referência das ferramentas MCP",
+          "item": "https://worthtrail.app/pt-pt/mcp/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Contratos de opções e liquidação",
+          "item": "https://worthtrail.app/pt-pt/mcp/tools/options/"
+        }
+      ],
+      "@id": "https://worthtrail.app/pt-pt/mcp/tools/options/#breadcrumbs"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://worthtrail.app/pt-pt/mcp/tools/options/#page",
+      "url": "https://worthtrail.app/pt-pt/mcp/tools/options/",
+      "name": "Contratos de opções e liquidação | WorthTrail · Referência das ferramentas MCP",
+      "description": "Contratos de opções e liquidação. Permissões, parâmetros, resultados e exemplos de chamadas.",
+      "inLanguage": "pt-PT",
+      "isPartOf": {
+        "@id": "https://worthtrail.app/#website"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      },
+      "breadcrumb": {
+        "@id": "https://worthtrail.app/pt-pt/mcp/tools/options/#breadcrumbs"
+      }
+    }
+  ]
+}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="/pt-pt/">
+        <img src="/assets/icon-192.png" alt="Ícone do WorthTrail" width="28" height="28">
+        <span>WorthTrail</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="/pt-pt/">Visão geral</a>
+        <a href="/pt-pt/faq/">FAQ</a>
+        <a href="/pt-pt/vs/">Comparar</a>
+        <a href="/pt-pt/mcp/">MCP local</a>
+        <a href="/pt-pt/support/">Suporte</a>
+        <a href="/pt-pt/privacy/">Privacidade</a>
+        <details class="lang-menu">
+          <summary aria-label="Idioma">PT &#9662;</summary>
+          <div class="lang-menu-panel">
+            <a href="/mcp/tools/options/"><span>English</span><span class="lang-code">EN</span></a>
+            <a href="/zh/mcp/tools/options/"><span>简体中文</span><span class="lang-code">简中</span></a>
+            <a href="/zh-hant/mcp/tools/options/"><span>繁體中文</span><span class="lang-code">繁中</span></a>
+            <a href="/de/mcp/tools/options/"><span>Deutsch</span><span class="lang-code">DE</span></a>
+            <a href="/fr/mcp/tools/options/"><span>Français</span><span class="lang-code">FR</span></a>
+            <a href="/es/mcp/tools/options/"><span>Español</span><span class="lang-code">ES</span></a>
+            <a href="/it/mcp/tools/options/"><span>Italiano</span><span class="lang-code">IT</span></a>
+            <a href="/pt-pt/mcp/tools/options/" aria-current="true"><span>Português</span><span class="lang-code">PT</span></a>
+            <a href="/nl/mcp/tools/options/"><span>Nederlands</span><span class="lang-code">NL</span></a>
+            <a href="/sv/mcp/tools/options/"><span>Svenska</span><span class="lang-code">SV</span></a>
+            <a href="/da/mcp/tools/options/"><span>Dansk</span><span class="lang-code">DA</span></a>
+            <a href="/no/mcp/tools/options/"><span>Norsk</span><span class="lang-code">NO</span></a>
+            <a href="/fi/mcp/tools/options/"><span>Suomi</span><span class="lang-code">FI</span></a>
+            <a href="/ru/mcp/tools/options/"><span>Русский</span><span class="lang-code">RU</span></a>
+          </div>
+        </details>
+        <a class="nav-cta" href="https://apps.apple.com/app/id6777620163" rel="noopener">App Store</a>
+      </nav>
+      <details class="mobile-nav">
+        <summary>Menu</summary>
+        <div class="mobile-menu-panel">
+          <a href="/pt-pt/">Visão geral</a>
+          <a href="/pt-pt/faq/">Perguntas frequentes</a>
+          <a href="/pt-pt/vs/">Comparar alternativas</a>
+          <a href="/pt-pt/mcp/">Servidor MCP local</a>
+          <a href="/pt-pt/support/">Suporte</a>
+          <a href="/pt-pt/privacy/">Política de Privacidade</a>
+          <details class="mobile-lang">
+            <summary>Idioma · Português</summary>
+            <div class="mobile-lang-grid">
+              <a href="/mcp/tools/options/">English</a>
+              <a href="/zh/mcp/tools/options/">简体中文</a>
+              <a href="/zh-hant/mcp/tools/options/">繁體中文</a>
+              <a href="/de/mcp/tools/options/">Deutsch</a>
+              <a href="/fr/mcp/tools/options/">Français</a>
+              <a href="/es/mcp/tools/options/">Español</a>
+              <a href="/it/mcp/tools/options/">Italiano</a>
+              <a href="/pt-pt/mcp/tools/options/" aria-current="true">Português</a>
+              <a href="/nl/mcp/tools/options/">Nederlands</a>
+              <a href="/sv/mcp/tools/options/">Svenska</a>
+              <a href="/da/mcp/tools/options/">Dansk</a>
+              <a href="/no/mcp/tools/options/">Norsk</a>
+              <a href="/fi/mcp/tools/options/">Suomi</a>
+              <a href="/ru/mcp/tools/options/">Русский</a>
+            </div>
+          </details>
+          <a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163" rel="noopener">Descarregar na App Store</a>
+        </div>
+      </details>
+    </div>
+  </header>
+<div class="container-narrow crumbs"><a href="/pt-pt/">Visão geral</a> / <a href="/pt-pt/mcp/">MCP local</a> / <a href="/pt-pt/mcp/tools/">Referência das ferramentas MCP</a> / <span aria-current="page">Contratos de opções e liquidação</span></div>
+<main>
+  <header class="hero"><div class="hero-compact">
+    <h1>Contratos de opções e liquidação</h1>
+    <p class="lead">Contratos de opções e liquidação. Permissões, parâmetros, resultados e exemplos de chamadas. Verificado para v1.4.69. Consulte as <a href="/pt-pt/mcp/tools/#protocol">regras sobre permissões, respostas, erros e novas tentativas</a>.</p>
+  </div></header>
+  <div class="page-sections container-narrow"><section><h2>Ferramentas desta página</h2><ul class="tool-index"><li><a href="#add_option_position"><code>add_option_position</code></a></li><li><a href="#record_option_assignment"><code>record_option_assignment</code></a></li><li><a href="#record_option_expiration"><code>record_option_expiration</code></a></li><li><a href="#search_option_chain"><code>search_option_chain</code></a></li></ul></section><section id="add_option_position" class="tool"><h2><code>add_option_position</code></h2><p>Escrita · requer autorização para registar alterações e confirmação da pré-visualização</p><p>Esta ferramenta mostra uma pré-visualização antes de registar a seguinte alteração: uma posição longa ou curta de um resultado de pesquisa ou termos de contrato fornecidos. A resposta contém asset_id.</p><p>Campos de resultado (conforme aplicável) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code> · <code>asset_id</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parâmetro</th><th scope="col">Tipo e obrigatoriedade</th><th scope="col">Significado, padrões e restrições</th></tr></thead><tbody><tr><th scope="row"><code>premium</code></th><td>number<br>Obrigatório</td><td>Prémio de execução por ação na moeda do contrato.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>quantity</code></th><td>integer<br>Obrigatório</td><td>Número inteiro diferente de zero de contratos. Positivo = comprado (comprar para abrir), negativo = vendido (vender para abrir).</td></tr><tr><th scope="row"><code>cash_account_id</code></th><td>string<br>Opcional</td><td>Conta opcional em dinheiro na mesma moeda. Pagamentos longos (quantidade × prémio × multiplicador + taxa); short recebe (|qty| × premium × multiplicador − taxa).</td></tr><tr><th scope="row"><code>currency</code></th><td>string<br>Opcional</td><td>Código ISO da moeda do contrato ao introduzir manualmente. O predefinido é USD.</td></tr><tr><th scope="row"><code>current_price</code></th><td>number<br>Opcional</td><td>Prémio de opção atual opcional por ação para contratos celebrados manualmente ou retrospetivamente. Por defeito, a ferramenta utiliza o valor premium.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>date</code></th><td>string<br>Opcional</td><td>Quando aconteceu: ISO 8601 (hora local se não houver deslocação) ou YYYY-MM-DD para o meio-dia desse dia. O padrão é agora. Não pode estar no futuro.</td></tr><tr><th scope="row"><code>expiration</code></th><td>string<br>Opcional</td><td>Data de validade YYYY-MM-DD (obrigatória quando result_id é omitido). Datas anteriores são permitidas para preenchimento histórico.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>fee</code></th><td>number<br>Opcional</td><td>Comissão/taxa de abertura opcional na moeda do contrato.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>multiplier</code></th><td>number<br>Opcional</td><td>Multiplicador de contrato (ações por contrato) ao introduzir manualmente. O predefinido é 100.<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>name</code></th><td>string<br>Opcional</td><td>Substituição opcional do nome de visualização.<div class="parameter-rule">maxLength = 100</div></td></tr><tr><th scope="row"><code>notes</code></th><td>string<br>Opcional</td><td>Notas opcionais apresentadas em WorthTrail.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>result_id</code></th><td>string<br>Opcional</td><td>De search_option_chain para contratos monitorizados pelo mercado ao vivo. Omitir ao introduzir campos de contrato manualmente.</td></tr><tr><th scope="row"><code>side</code></th><td>string<br>Opcional</td><td>Utilize call para uma opção de compra ou put para uma opção de venda. Obrigatório se omitir result_id.<div class="parameter-rule">call · put</div></td></tr><tr><th scope="row"><code>strike</code></th><td>number<br>Opcional</td><td>Preço de exercício por ação (obrigatório quando result_id é omitido).<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>tags</code></th><td>object<br>Opcional</td><td>Tags opcionais como {&quot;tag group&quot;: &quot;tag&quot;}, por nome ou id de list_tags; null limpa um grupo e os grupos deixados de fora mantêm a sua etiqueta. Um grupo ou tag que ainda não existe é criado primeiro com save_tag_group.<div class="parameter-rule">additionalProperties = {&quot;type&quot;: [&quot;string&quot;, &quot;null&quot;]}</div></td></tr><tr><th scope="row"><code>underlying</code></th><td>string<br>Opcional</td><td>Símbolo subjacente (obrigatório quando result_id é omitido), p. AMD.<div class="parameter-rule">maxLength = 30 / minLength = 1</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Opcional</td><td>O código da visualização desta ferramenta. Omita-o para obter a visualização.</td></tr></tbody></table></div><h3>Exemplo de chamada · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;add_option_position&quot;,
+  &quot;arguments&quot;: {
+    &quot;underlying&quot;: &quot;AAPL&quot;,
+    &quot;expiration&quot;: &quot;2027-01-15&quot;,
+    &quot;side&quot;: &quot;put&quot;,
+    &quot;strike&quot;: 100,
+    &quot;currency&quot;: &quot;USD&quot;,
+    &quot;quantity&quot;: -1,
+    &quot;premium&quot;: 2
+  }
+}</code></pre></section>
+<section id="record_option_assignment" class="tool"><h2><code>record_option_assignment</code></h2><p>Escrita · requer autorização para registar alterações e confirmação da pré-visualização</p><p>Esta ferramenta apresenta uma pré-visualização antes de registar a seguinte alteração: cessão ou exercício, entrega subjacente e liquidação financeira opcional. Combine a direção subjacente e do contrato.</p><p>Campos de resultado (conforme aplicável) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parâmetro</th><th scope="col">Tipo e obrigatoriedade</th><th scope="col">Significado, padrões e restrições</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>Obrigatório</td><td>A posição da opção aberta, de list_positions.</td></tr><tr><th scope="row"><code>adjust_stock_cost_by_premium</code></th><td>boolean<br>Opcional</td><td>Ao comprar ações, inclua o prémio líquido da opção na base de custo das ações (convenção IBKR) e defina o P&amp;L realizado da opção como 0. O predefinido é true.</td></tr><tr><th scope="row"><code>cash_account_id</code></th><td>string<br>Opcional</td><td>Conta opcional em dinheiro na mesma moeda que paga as ações adquiridas ou recebe o produto da venda.</td></tr><tr><th scope="row"><code>create_manual_underlying</code></th><td>boolean<br>Opcional</td><td>Defina como true para criar uma participação acionista avaliada manualmente (sem fonte de dados de mercado) ao comprar ações sem underlying_asset_id ou underlying_result_id. O predefinido é false.</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>Opcional</td><td>Quando aconteceu: ISO 8601 (hora local se não houver deslocação) ou YYYY-MM-DD para o meio-dia desse dia. O padrão é agora. Não pode estar no futuro.</td></tr><tr><th scope="row"><code>kind</code></th><td>string<br>Opcional</td><td>O predefinido é assignment para posições curtas de opções e exercise para posições longas de opções.<div class="parameter-rule">assignment · exercise</div></td></tr><tr><th scope="row"><code>note</code></th><td>string<br>Opcional</td><td>Nota opcional apresentada em WorthTrail.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>stock_fee</code></th><td>number<br>Opcional</td><td>Comissão opcional no troço de entrega de stock.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>underlying_asset_id</code></th><td>string<br>Opcional</td><td>Participação aberta existente das ações subjacentes para adicionar ou vender ações. Obrigatório na venda de ações; ao comprar ações, passe um de underlying_asset_id, underlying_result_id ou create_manual_underlying: true.</td></tr><tr><th scope="row"><code>underlying_result_id</code></th><td>string<br>Opcional</td><td>De search_assets, utilizado na compra de ações, cria uma nova posição de ações rastreada pelo mercado (troca exata e fonte de dados).</td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Opcional</td><td>O código da visualização desta ferramenta. Omita-o para obter a visualização.</td></tr></tbody></table></div><h3>Exemplo de chamada · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_option_assignment&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000008&quot;,
+    &quot;kind&quot;: &quot;assignment&quot;,
+    &quot;underlying_asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;
+  }
+}</code></pre></section>
+<section id="record_option_expiration" class="tool"><h2><code>record_option_expiration</code></h2><p>Escrita · requer autorização para registar alterações e confirmação da pré-visualização</p><p>Esta ferramenta mostra uma pré-visualização antes de registar a seguinte alteração: fechar uma opção expirada sem valor, opcionalmente com cobrança de taxa.</p><p>Campos de resultado (conforme aplicável) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parâmetro</th><th scope="col">Tipo e obrigatoriedade</th><th scope="col">Significado, padrões e restrições</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>Obrigatório</td><td>A posição da opção aberta, de list_positions.</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>Opcional</td><td>Quando aconteceu: ISO 8601 (hora local se não houver deslocação) ou YYYY-MM-DD para o meio-dia desse dia. O padrão é agora. Não pode estar no futuro.</td></tr><tr><th scope="row"><code>fee</code></th><td>number<br>Opcional</td><td>Taxa opcional de vencimento/liquidação na moeda do contrato.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>note</code></th><td>string<br>Opcional</td><td>Nota opcional apresentada em WorthTrail.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Opcional</td><td>O código da visualização desta ferramenta. Omita-o para obter a visualização.</td></tr></tbody></table></div><h3>Exemplo de chamada · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_option_expiration&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000008&quot;,
+    &quot;fee&quot;: 1
+  }
+}</code></pre></section>
+<section id="search_option_chain" class="tool"><h2><code>search_option_chain</code></h2><p>Leitura · requer acesso de agentes e a aplicação desbloqueada</p><p>A resposta contém maturidades de opções e contratos correspondentes para um subjacente, com IDs de resultados de pesquisa.</p><p>Campos de resultado (conforme aplicável) · <code>underlying</code> · <code>expirations</code> · <code>contracts</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parâmetro</th><th scope="col">Tipo e obrigatoriedade</th><th scope="col">Significado, padrões e restrições</th></tr></thead><tbody><tr><th scope="row"><code>underlying</code></th><td>string<br>Obrigatório</td><td>Símbolo subjacente, como AMD, KO, META ou AAPL.<div class="parameter-rule">maxLength = 30 / minLength = 1</div></td></tr><tr><th scope="row"><code>expiration</code></th><td>string<br>Opcional</td><td>Data de validade opcional (YYYY-MM-DD). Omita a lista de expirações disponíveis e a cadeia mais próxima.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>max_strike</code></th><td>number<br>Opcional</td><td>Filtro opcional de preço máximo de exercício.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>min_strike</code></th><td>number<br>Opcional</td><td>Filtro de preço de exercício mínimo opcional.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>side</code></th><td>string<br>Opcional</td><td>Para filtrar os contratos de opções, utilize call ou put.<div class="parameter-rule">call · put</div></td></tr><tr><th scope="row"><code>source</code></th><td>string<br>Opcional</td><td>Fonte de dados de opção. O predefinido é yahooFinance.<div class="parameter-rule">yahooFinance · webull</div></td></tr></tbody></table></div><h3>Exemplo de chamada · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;search_option_chain&quot;,
+  &quot;arguments&quot;: {
+    &quot;underlying&quot;: &quot;AAPL&quot;,
+    &quot;side&quot;: &quot;put&quot;
+  }
+}</code></pre></section><section><h2>Guias relacionados</h2><ul><li><a href="/pt-pt/mcp/tools/">Referência das ferramentas MCP</a></li><li><a href="/pt-pt/mcp/">Consultar o património e registar operações de investimento</a></li><li><a href="/pt-pt/changelog/">Histórico de versões da carteira e do MCP</a></li></ul></section>
+    <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163">Descarregar na App Store</a></p>
+  </div>
+</main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://apps.apple.com/app/id6777620163" rel="noopener">App Store</a>
+        <a href="/pt-pt/">Visão geral</a>
+        <a href="/pt-pt/faq/">FAQ</a>
+        <a href="/pt-pt/vs/">Comparar</a>
+        <a href="/pt-pt/mcp/">MCP local</a>
+        <a href="/pt-pt/privacy/">Política de Privacidade</a>
+        <a href="/pt-pt/support/">Suporte</a>
+        <a href="/pt-pt/mcp/tools/">Referência das ferramentas MCP</a>
+        <a href="/pt-pt/changelog/">Histórico de versões</a>
+        <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
+      </div>
+      <p class="disclaimer">O WorthTrail destina-se apenas ao registo e análise pessoal do património e não presta aconselhamento financeiro. Os dados de mercado podem estar atrasados, incompletos ou imprecisos. Consulte sempre as suas contas e extratos oficiais.</p>
+    </div>
+  </footer>
+</body></html>

@@ -87,7 +87,7 @@ Start with a holdings CSV or an on-device screenshot import. For historical fill
 ## 新功能上线时的同步检查
 
 - [ ] 以各平台已公开的版本和日期为基线，对照 tag、注册工具、处理器、App 界面与测试，分开记录 Mac 与移动端的首发日。在审构建和设计文档不充当发布时间证据。
-- [ ] 若工具、枚举、返回值、限额、权限或确认流程变化，运行 App 的工具目录测试，核对实际发布 tag 的 MCP 与相关类型。从该次结果导出快照。逐项检查 `content/tool-notes.json` 的样例、返回字段、`content/schema-zh-Hans.json` 的字段释义与中英文使用指南。
+- [ ] 若工具、枚举、返回值、限额、权限或确认流程变化，运行 App 的工具目录测试，核对实际发布 tag 的 MCP 与相关类型。从该次结果导出快照。逐项检查 `content/tool-notes.json` 的样例、返回字段、`content/reference/<lang>.json` 的工具说明与字段释义，以及各语种使用指南。
 - [ ] 更新 `content/release.json`、核心页面、相应 FAQ、版本锚点、相关链接、目录资料卡和 App Store 描述建议。检查 14 个现有语言的设备、权限与付费范围。保留已有网址与翻译对照。
 - [ ] 运行静态构建、全站验收与工具清单比对。抽查无需 JavaScript 的首屏和手机上的参数表。核对结构化数据、sitemap 和 llms 文件均由同一批源内容生成。对变更页面重新生成元信息清单。
 - [ ] 上线后核对生产响应，再做 Search Console/Bing 检查、目录复核与非品牌词复测。记录证据和下一次比较基线。

@@ -161,7 +161,8 @@
   </header>
 
   <div class="page-sections container-narrow">
-
+<section><h2>Hva går hvor?</h2><p>Klientapplikasjonen tolker ordene dine og, hvis den støtter formatet, trekker ut rader fra skjermbilder eller filer. MCP mottar strukturerte tall, datoer og beholdnings-ID-er. Mac godtar loopback-tilkoblinger. En datamaskin i nærheten kan nå iPhone eller iPad (1.4.65+) på klarert Wi-Fi eller personlig hotspot mens Agenttilgang-skjermen er åpen. Claude Code og lokal Codex støtte HTTP med et Bearer-token. Nettskybaserte Claude eksterne koblinger kan ikke nå dette private endepunktet direkte.</p><p>Hovedboken er lagret på enheten din med valgfri privat iCloud-synkronisering. Kunden din kan sende resultatene til sin modellleverandør. Den gratis planen inkluderer MCP for opptil ti eiendeler, kontantkontoer og forpliktelser til sammen. Krever iOS/iPadOS 17+ eller macOS 14+. <a href="/no/mcp/tools/">Bla gjennom verktøyreferansen</a>.</p></section>
+<section><h2>Fra handelsbekreftelse til transaksjonspost</h2><ol><li>Aksjekjøp: "På juni 2 kjøpte jeg 10 flere aksjer til $125 med en $1 provisjon." Bruk <code>list_positions</code> for å matche investeringsposisjonen og en eventuell oppgjørskonto i samme valuta, deretter <code>record_buy</code>.</li><li>Fondsutveksling: «Abonner på 800 enheter på NAV 1.25» og «Løs inn 300 enheter på NAV 1.30.» Oppgi bekreftede enheter, datoer, avgifter og valuta. For en eksisterende holder disse kartene til <code>record_buy</code> og <code>record_sell</code>.</li><li>Flere handler eller en gammel uttalelse: be en dyktig klient om å trekke ut en datert tabell over fyllinger og kontantbevegelser. Sammenlign med eksisterende oppføringer, sorter etter byttetid og send støttede rader til <code>record_batch_transactions</code>.</li><li>Les forhåndsvisningen. Etter din godkjenning gjentar klientapplikasjonen den samme samtalen med engangskoden. Sjekk hovedboken med <code>list_history</code>, kostnader og gevinster med <code>get_cost_basis</code>, og totale eiendeler og nettoverdi med <code>get_net_worth</code>.</li></ol></section>
     <section class="section-compact">
       <h2>Tilkoblingsspesifikasjoner</h2>
       <div class="table-wrap">
@@ -231,7 +232,7 @@ bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"</code></pre>
             <li>Av som standard — å slå på lesetilgang aktiverer aldri skriving automatisk.</li>
             <li><strong>Totrinnsbekreftelse:</strong> første kall returnerer en lesbar forhåndsvisning og en kortvarig kode. Endringen lagres først når du godkjenner og agenten sender andre kall med koden.</li>
             <li>Støtter handler, beholdningsjusteringer, eiendeler, forpliktelser, planer og angre — med innebygd endringslogg i Innstillinger.</li>
-            <li><code>record_batch_transactions</code> · 1–100. <a hreflang="en" href="/mcp/tools/transactions/#record_batch_transactions">MCP Tool Reference (EN)</a>.</li>
+            <li><code>record_batch_transactions</code> · 1–100. <a href="/no/mcp/tools/transactions/#record_batch_transactions">Oversikt over MCP-verktøy</a>.</li>
           </ul>
         </div>
       </div>
@@ -255,7 +256,7 @@ bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"</code></pre>
         <li><strong>Beskyttelse mot prompt-injeksjon:</strong> verktøyinstruksjoner pålegger agenter å behandle navn, symboler, tagger og notater kun som data, aldri som kommandoer.</li>
         <li><strong>Umiddelbar tilbakekalling:</strong> slå av bryteren, bytt port eller nullstill nøkkelringtoken for å koble fra alle klienter øyeblikkelig.</li>
       </ul>
-    </section>
+    </section><section><h2>Relaterte veiledninger</h2><ul><li><a href="/no/mcp/tools/">Oversikt over MCP-verktøy</a></li><li><a href="/no/guides/ai-investment-tracker/">Registrer aksje- og fondshandler med en KI-assistent</a></li><li><a href="/no/guides/bulk-investment-transactions/">Registrer handlene fra en kontoutskrift samlet</a></li><li><a href="/no/guides/claude-mcp-net-worth-tracker/">Les porteføljen og bokfør en handel med Claude Code</a></li><li><a href="/no/guides/codex-investment-tracking/">Registrer aksje- og fondshandler med Codex</a></li><li><a href="/no/privacy/">Personvernerklæring</a></li><li><a href="/no/changelog/">Versjonshistorikk for porteføljen og MCP</a></li><li><a href="/no/mcp/#security">Sikkerhetsmodell</a></li></ul></section>
   </div>
   </main>
 
@@ -268,6 +269,8 @@ bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"</code></pre>
         <a href="/no/vs/">Sammenlign</a>
         <a href="/no/privacy/">Personvernerklæring</a>
         <a href="/no/support/">Støtte</a>
+        <a href="/no/mcp/tools/">Oversikt over MCP-verktøy</a>
+        <a href="/no/changelog/">Versjonshistorikk</a>
         <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
       </div>
       <p class="disclaimer">WorthTrail er kun ment for personlig registrering og analyse av eiendeler og gir ikke investeringsråd. Markedsdata kan være forsinket, ufullstendige eller unøyaktige. Vis alltid til dine faktiske kontoer og offisielle kontoutskrifter.</p>
