@@ -1,6 +1,6 @@
 [HTML](https://worthtrail.app/faq/)
 
-Facts & Answers
+Product FAQ
 
 # Net worth and investment tracking questions
 
@@ -32,7 +32,7 @@ Yes. Connect a local Claude Code or Codex client to the built-in MCP server. It 
 
 ## Does an AI write need my confirmation?
 
-Yes. Enable recording and have the client show the preview. After approval it submits unchanged arguments with the one-use code. The result indicates undo eligibility. [WorthTrail MCP tool reference](https://worthtrail.app/mcp/tools/).
+Yes. Enable recording and have the client show the preview. After approval it submits unchanged arguments with the one-time confirmation code. The result indicates undo eligibility. [WorthTrail MCP tool reference](https://worthtrail.app/mcp/tools/).
 
 ## Do I need to host a server?
 
@@ -48,7 +48,7 @@ Your data is stored locally on your device using Apple SwiftData. Optional multi
 
 ## How does pricing work? Is there a one-time purchase?
 
-Yes. The free tier includes all features for up to 10 items (assets, cash accounts, and liabilities combined). WorthTrail Pro removes the 10-item cap only: US$2.99/month, US$19.99/year, or US$49.99 one-time Lifetime. U.S. reference prices. Prices vary by region due to App Store exchange rates and taxes. Check the App Store for your actual price.
+Yes. The free tier includes all features for up to 10 items (assets, cash accounts, and liabilities combined). WorthTrail Pro removes the 10-item cap only: US$2.99/month, US$19.99/year, or a one-time payment of US$49.99 for lifetime access. U.S. reference prices. Prices vary by region due to App Store exchange rates and taxes. Check the App Store for your actual price.
 
 ## What asset types and markets are supported?
 
@@ -64,7 +64,7 @@ Yes. WorthTrail includes a dividend calendar with ex-date booking and tax-adjust
 
 ## How does the local MCP server work on Mac, iPhone, and iPad?
 
-WorthTrail has an optional Local MCP server for Claude Code, Codex and other compatible clients. On Mac, it uses loopback on the same Mac at `http://127.0.0.1:47821/mcp` by default. On iPhone and iPad, it hosts a foreground LAN session that a Windows PC or Mac can reach on the same trusted Wi-Fi or Personal Hotspot. The connection uses a Bearer token stored in Apple Keychain and needs no WorthTrail cloud relay. Agent Access is off by default. Recording is enabled separately and requires a preview and confirmation. See the [Local MCP guide](https://worthtrail.app/mcp/).
+WorthTrail has an optional local MCP server for Claude Code, Codex and other compatible clients. On Mac, it uses loopback on the same Mac at `http://127.0.0.1:47821/mcp` by default. On iPhone and iPad, it hosts a foreground LAN session that a Windows PC or Mac can reach on the same trusted Wi-Fi or Personal Hotspot. The connection uses a Bearer token stored in Apple Keychain and needs no WorthTrail cloud relay. Agent Access is off by default. Recording is enabled separately and requires a preview and confirmation. See the [local MCP guide](https://worthtrail.app/mcp/).
 
 ## Can I export my data or back it up locally?
 

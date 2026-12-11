@@ -31,10 +31,10 @@ Näin WorthTrail vertautuu Euroopassa ja kansainvälisesti suosittuihin sijoitus
 
 | Ominaisuus | WorthTrail | Portfolio Performance | Parqet / getquin | Finary | Sharesight / Snowball |
 | --- | --- | --- | --- | --- | --- |
-| Tili &amp; välittäjäsynkronointi | Ei tiliä, ei pankkikirjautumista | Manuaalinen / PDF- & CSV-tuonti (ei pilveä) | Pilvitili; PDF-tuonti / välittäjäsynkronointi | Pilvitili; EU-pankki- & välittäjäaggregaatio | Pilvitili; välittäjätuonti / synkronointi |
+| Tili & välittäjäsynkronointi | Ei tiliä, ei pankkikirjautumista | Manuaalinen / PDF- & CSV-tuonti (ei pilveä) | Pilvitili; PDF-tuonti / välittäjäsynkronointi | Pilvitili; EU-pankki- & välittäjäaggregaatio | Pilvitili; välittäjätuonti / synkronointi |
 | Tietojen tallennus | Paikallinen SwiftData + valinnainen yksityinen iCloud | Paikallinen XML-tiedosto tietokoneella | Palveluntarjoajan pilvi | Palveluntarjoajan pilvi | Palveluntarjoajan pilvi |
 | Varallisuuden laajuus | Koko nettovarallisuus: osakkeet, ETF:t, krypto, määräaikaistalletukset, käteinen, kiinteistöt & velat | Syvällinen sijoituskirjanpito | Lähinnä arvopaperisalkut & osingot | Koko varallisuus + kuluseulonta | Lähinnä osakkeet, ETF:t & osingot |
-| Mobiili- &amp; Mac-kokemus | Natiivi iPhone, iPad, Mac + paikallinen MCP | Työpöytä edellä (Java); mobiilisovellus tukena | Verkko + mobiilisovellukset | Verkko + mobiilisovellukset | Verkko edellä + mobiilisovellukset |
+| Mobiili- & Mac-kokemus | Natiivi iPhone, iPad, Mac + paikallinen MCP | Työpöytä edellä (Java); mobiilisovellus tukena | Verkko + mobiilisovellukset | Verkko + mobiilisovellukset | Verkko edellä + mobiilisovellukset |
 | Hinnoittelu | Ilmainen (10 kohdetta, kaikki); US$2.99/kk, US$19.99/v tai US$49.99 kertaosto | Ilmainen open-source työpöydällä (maksullinen mobiilisynk) | Freemium; tilaukset (~60–150+ €/v) | Freemium; Finary Plus (~149+ €/v) | Freemium; tilaukset (~150–300+ $/v) |
 
 ## WorthTrail vs Monarch Money

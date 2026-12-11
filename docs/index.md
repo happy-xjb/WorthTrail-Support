@@ -5,33 +5,33 @@ Net worth and investment tracking for Apple devices
 # Track net worth without linking a bank
 
 WorthTrail brings your holdings, cash, deposits and debt into a private ledger. See what drives investment gains, track dividends and plan for FIRE across accounts and currencies.
-[Download on the App Store](https://apps.apple.com/app/id6777620163) [Compare Alternatives](https://worthtrail.app/vs/) No bank login / no Plaid All features free (up to 10 items) US$49.99 lifetime option WorthTrail 1.4.69 (iOS) Zero Plaid No bank or brokerage credentials ever 44 Languages Multi-currency automatic FX conversion US$49.99 Once Optional one-time lifetime unlock Local MCP Built-in AI agent server (Mac & iOS LAN)
+[Download on the App Store](https://apps.apple.com/app/id6777620163) [Compare alternatives](https://worthtrail.app/vs/) No bank logins or Plaid All features free (up to 10 items) US$49.99 lifetime option WorthTrail 1.4.69 (iOS) Zero Plaid No bank or brokerage credentials ever 44 languages Automatic currency conversion US$49.99 once Optional one-time lifetime unlock Local MCP On-device server for Mac, iPhone, and iPad
 
 Inside WorthTrail
 
-## Designed for clarity across every asset class.
+## Designed for clarity across every asset class
 
 Real iOS screens from WorthTrail—built with calm typography, clean numbers, and zero ad clutter.
-Returns & P&L Calendar Daily, weekly, monthly, and yearly earnings, cost basis, and drawdowns on one timeline. Dividends & Passive Income Ex-date tracking, after-tax passive income, yield concentration, and FIRE coverage. Allocation & Rebalancing Group by account, family member, sector, or region—and calculate target rebalancing. Local AI Agents (MCP) Read holdings, preview a trade and approve its entry through MCP.
+Returns and P&L calendar Daily, weekly, monthly, and yearly earnings, cost basis, and drawdowns on one timeline. Dividends and passive income Ex-date tracking, after-tax passive income, yield concentration, and FIRE coverage. Allocation and rebalancing Group by account, family member, sector, or region—and calculate target rebalancing. Connect AI assistants with MCP Read holdings, preview a trade and approve its entry through MCP.
 
-Architecture of Clarity
+How WorthTrail works
 
-## Built for serious long-term wealth, not noisy expense feeds.
+## Built for long-term investing
 
 Every holding, currency, dividend, and liability is reconciled into one calm, verifiable record you control completely.
 01 / PRIVACY
 
-### Local-First & Private iCloud
+### On-device storage and private iCloud sync
 
 Stored on your device with Apple SwiftData and synced exclusively through your personal CloudKit database. No developer server, no bank logins, no ads, and no third-party analytics SDKs.
 02 / MULTI-ASSET
 
-### Global Markets & Fixed Deposits
+### Global markets and term deposits
 
 Track stocks (US, HK, CN, TW, global), ETFs, funds, crypto, options, CDs/GICs/term deposits, bank wealth products, cash, property, and loans with configurable quote providers.
 03 / PLANNING
 
-### FIRE, Dividends & Rebalancing
+### FIRE, dividends, and rebalancing
 
 Project your FIRE date and portfolio sustainability, monitor after-tax dividend and deposit interest income, run DCA plans, adjust stock splits, and export Excel or PDF reports.
 
@@ -45,7 +45,7 @@ Safety by design: Off by default, local-only (Mac loopback or private LAN on iOS
 
 [See MCP permissions and trade examples →](https://worthtrail.app/mcp/)
 
-Transparent Terms
+Pricing
 
 ## Every feature is free. Pay only if you hold more than 10 items.
 
@@ -66,9 +66,9 @@ U.S. reference prices. Prices vary by region due to App Store exchange rates and
 
 [Investment tracking and MCP guides](https://worthtrail.app/guides/)
 
-- [Frequently Asked Questions & Product Facts](https://worthtrail.app/faq/) — asset coverage, data sources, privacy, and pricing.
-- [WorthTrail vs Monarch Money, Copilot Money, Kubera & Spreadsheets](https://worthtrail.app/vs/) — honest side-by-side comparison.
-- [Support & Troubleshooting](https://worthtrail.app/support/) — contact options, encrypted diagnostics, and quick guides.
+- [Frequently asked questions](https://worthtrail.app/faq/) — asset coverage, data sources, privacy, and pricing.
+- [WorthTrail vs. Monarch Money, Copilot Money, Kubera, and spreadsheets](https://worthtrail.app/vs/) — compare features and approaches to tracking your finances.
+- [Support and troubleshooting](https://worthtrail.app/support/) — contact options, encrypted diagnostics, and quick guides.
 - [See holdings across brokers alongside cash and debt](https://worthtrail.app/guides/multi-account-portfolio/) — Group stocks, funds and cash by account, compare positions across platforms, and convert them to a base currency for a consolidated net worth.
 - [Understand what changed your holdings and your returns](https://worthtrail.app/guides/investment-performance/) — Follow cost basis, gains on sales and unrealized gains on open stock and fund positions. Compare period earnings with net worth and cash flows.
 - [Keep a personal investment ledger without linking your bank](https://worthtrail.app/guides/no-bank-login-net-worth-tracker/) — Track investments, deposits and debt on your device. See what stays local, what optional iCloud sync shares, and what a connected AI client can see.

@@ -616,10 +616,10 @@ def render_vs(lang_cfg: dict, data: dict) -> str:
     </section>"""
 
     vs_deep_links = {
-        "kubera": ("/vs/kubera/", "Read full WorthTrail vs Kubera comparison &rarr;"),
-        "monarch": ("/vs/monarch-money/", "Read full WorthTrail vs Monarch Money comparison &rarr;"),
-        "parqet-getquin": ("/vs/parqet/", "Read full WorthTrail vs Parqet &amp; getquin comparison &rarr;"),
-        "portfolio-performance": ("/vs/portfolio-performance/", "Read full WorthTrail vs Portfolio Performance comparison &rarr;"),
+        "kubera": ("/vs/kubera/", "Read the full WorthTrail vs. Kubera comparison"),
+        "monarch": ("/vs/monarch-money/", "Read the full WorthTrail vs. Monarch Money comparison"),
+        "parqet-getquin": ("/vs/parqet/", "Read the full WorthTrail vs. Parqet and getquin comparison"),
+        "portfolio-performance": ("/vs/portfolio-performance/", "Read the full WorthTrail vs. Portfolio Performance comparison"),
     }
 
     sections_html = []
@@ -628,7 +628,7 @@ def render_vs(lang_cfg: dict, data: dict) -> str:
         deep_link_html = ""
         if lang_cfg["id"] == "en" and sec["id"] in vs_deep_links:
             href, label = vs_deep_links[sec["id"]]
-            deep_link_html = f'\n      <p><a href="{href}">{label}</a></p>'
+            deep_link_html = f'\n      <p><a href="{href}">{e(label)} &rarr;</a></p>'
         sections_html.append(
             f"""    <section id="{e(sec['id'])}">
       <h2>{e(sec['h2'])}</h2>
@@ -1020,15 +1020,13 @@ def render_longtail(
     data: dict,
 ) -> str:
     page = item["slug"]
-    is_zh = lang_cfg["id"] == "zh-Hans"
-    faq_heading = "常见问题" if is_zh else "Frequently Asked Questions"
-    related_heading = "延伸阅读" if is_zh else "Explore Related Pages"
+    labels = data["reference"]["labels"]
     cta_primary = data["nav"]["download_cta"]
     cta_secondary = data["nav"]["compare"] if item["nav_active"] != "vs" else data["nav"]["faq"]
     cta_secondary_href = page_path(lang_cfg, "vs" if item["nav_active"] != "vs" else "faq")
 
     items = [(answer["q"], e(answer["a_plain"])) for answer in item["faq"]]
-    crumbs = breadcrumbs(lang_cfg, data, page, plain_text(item["h1"]))
+    crumbs = breadcrumbs(lang_cfg, data, page, item["h1"])
     head = render_head(lang_cfg, page, item["title"], item["meta_description"],
                        json_ld=faq_entity(items), crumbs=crumbs)
 
@@ -1038,7 +1036,7 @@ def render_longtail(
     headers = "".join(f'<th scope="col">{e(col)}</th>' for col in item["table_headers"])
     rows_html = []
     for row in comparison_rows(item, data["vs"].get("mcp_comparison")):
-        cells = [f'<th scope="row">{row[0]}</th>'] + [f"<td>{c}</td>" for c in row[1:]]
+        cells = [f'<th scope="row">{e(row[0])}</th>'] + [f"<td>{c}</td>" for c in row[1:]]
         rows_html.append(f"            <tr>\n              {''.join(cells)}\n            </tr>")
 
     extra_sections = []
@@ -1073,7 +1071,7 @@ def render_longtail(
   <div class="hero">
     <div class="hero-compact">
       <p class="eyebrow">{e(item['eyebrow'])}</p>
-      <h1>{item['h1']}</h1>
+      <h1>{e(item['h1'])}</h1>
       <p class="lead">{item['lead_html']}</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="{store_url(lang_cfg)}" rel="noopener">{e(cta_primary)}</a>
@@ -1119,12 +1117,12 @@ def render_longtail(
 {chr(10).join(extra_sections)}
 
     <section>
-      <h2>{e(faq_heading)}</h2>
+      <h2>{e(labels["faq"])}</h2>
       {faq_html}
     </section>
 
     <section>
-      <h2>{e(related_heading)}</h2>
+      <h2>{e(labels["related"])}</h2>
       <ul>
         {related_html}
       </ul>

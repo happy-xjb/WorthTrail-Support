@@ -31,10 +31,10 @@ Comment WorthTrail se positionne face aux outils populaires en France, en Allema
 
 | Critère | WorthTrail | Portfolio Performance | Parqet / getquin | Finary | Sharesight / Snowball |
 | --- | --- | --- | --- | --- | --- |
-| Compte &amp; synchro courtier | Aucun compte, aucune connexion bancaire | Manuel / import PDF & CSV (sans cloud) | Compte cloud ; import PDF / synchro courtier | Compte cloud ; agrégation banques & courtiers UE | Compte cloud ; import / synchro courtier |
+| Compte & synchro courtier | Aucun compte, aucune connexion bancaire | Manuel / import PDF & CSV (sans cloud) | Compte cloud ; import PDF / synchro courtier | Compte cloud ; agrégation banques & courtiers UE | Compte cloud ; import / synchro courtier |
 | Stockage des données | Local SwiftData + iCloud privé optionnel | Fichier XML local sur ordinateur | Cloud éditeur | Cloud éditeur | Cloud éditeur |
 | Périmètre patrimonial | Patrimoine complet : actions, ETF, crypto, dépôts à terme, espèces, immobilier & dettes | Comptabilité boursière avancée | Surtout portefeuilles boursiers & dividendes | Patrimoine complet + analyse des frais | Surtout actions, ETF & dividendes |
-| Expérience mobile &amp; Mac | Natif iPhone, iPad, Mac + serveur MCP local | Desktop d’abord (Java) ; app mobile compagnon | Web + apps mobiles | Web + apps mobiles | Web d’abord + apps mobiles |
+| Expérience mobile & Mac | Natif iPhone, iPad, Mac + serveur MCP local | Desktop d’abord (Java) ; app mobile compagnon | Web + apps mobiles | Web + apps mobiles | Web d’abord + apps mobiles |
 | Modèle tarifaire | Gratuit (10 éléments, tout inclus) ; US$2.99/m, US$19.99/an ou US$49.99 à vie | Open-source gratuit sur PC/Mac (synchro payante) | Freemium ; abonnements (~60–150+ €/an) | Freemium ; Finary Plus (~149+ €/an) | Freemium ; abonnements (~150–300+ $/an) |
 
 ## WorthTrail vs Monarch Money

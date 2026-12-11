@@ -30,7 +30,7 @@ Explore WorthTrail guides on tracking investments, reviewing returns, and connec
 
 - [Read your portfolio and record investment transactions with MCP](https://worthtrail.app/mcp/)
 - [Net worth and investment tracking questions](https://worthtrail.app/faq/)
-- [WorthTrail vs Popular Net Worth Trackers](https://worthtrail.app/vs/)
+- [WorthTrail vs. popular net worth trackers](https://worthtrail.app/vs/)
 - [Privacy Policy](https://worthtrail.app/privacy/)
 - [How can we help?](https://worthtrail.app/support/)
 

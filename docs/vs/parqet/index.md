@@ -2,12 +2,12 @@
 
 1-on-1 Comparison · European & Global Trackers
 
-# WorthTrail vs Parqet & getquin
+# WorthTrail vs. Parqet and getquin
 
 Parqet and getquin are popular European portfolio and dividend trackers with web dashboards, German/EU broker PDF imports, and (for getquin) Open Banking sync and social feeds. WorthTrail is built for Apple users who want zero cloud account, complete net worth beyond equities, and a one-time lifetime price.
 [Download on the App Store](https://apps.apple.com/app/id6777620163) [FAQ](https://worthtrail.app/faq/)
 
-## Quick Verdict: Which One Should You Choose?
+## Which tracker fits your needs?
 
 ### Choose WorthTrail if you want…
 
@@ -21,7 +21,7 @@ Parqet and getquin are popular European portfolio and dividend trackers with web
 - Automated German/European broker PDF statement parsing (Trade Republic, Scalable Capital, ING, Comdirect, etc.).
 - A browser-based web dashboard accessible on Windows/Linux/Android, Open Banking sync, or a social investor community (getquin).
 
-## Side-by-Side Comparison
+## Side-by-side comparison
 
 Last updated: 2026-12
 
@@ -31,18 +31,18 @@ U.S. reference prices. Prices vary by region due to App Store exchange rates and
 
 | Dimension | WorthTrail | Parqet / getquin |
 | --- | --- | --- |
-| Account & Cloud | No account; local SwiftData + private iCloud | Cloud account required |
-| Net Worth Scope | Full net worth: stocks, ETFs, crypto, term deposits, cash, property & debts | Parqet focuses on investment portfolios; getquin also offers a broader net worth overview |
-| Broker PDF / Open Banking | Manual, CSV & on-device screenshot OCR (no bank login) | Strong EU broker PDF import / Open Banking |
-| Dividends, FIRE & Rebalancing | Built-in (no feature paywall) | Strong dividends; advanced analytics gated by paid tiers |
+| Accounts and cloud storage | No account; local SwiftData + private iCloud | Cloud account required |
+| Net worth coverage | Full net worth: stocks, ETFs, crypto, term deposits, cash, property & debts | Parqet focuses on investment portfolios; getquin also offers a broader net worth overview |
+| Broker statements and open banking | Manual, CSV & on-device screenshot OCR (no bank login) | Strong EU broker PDF import / Open Banking |
+| Dividends, FIRE, and rebalancing | Built-in (no feature paywall) | Strong dividends; advanced analytics gated by paid tiers |
 | MCP connection | On-device MCP with no WorthTrail cloud relay (Mac loopback or foreground iPhone/iPad on a private LAN) | Parqet: cloud-hosted MCP for supported AI clients |
-| Pricing | Free: all features, up to 10 items. Pro: US$2.99/month, US$19.99/year, or US$49.99 one-time Lifetime. | Both offer free and paid plans |
+| Pricing | Free: all features, up to 10 items. Pro: US$2.99/month, US$19.99/year, or a one-time payment of US$49.99 for lifetime access. | Both offer free and paid plans |
 
-## Beyond Stock Portfolios: Full Household Net Worth
+## Track household net worth beyond stocks
 
 Many European investors hold more than just brokerage ETFs: overnight/fixed-term savings deposits, multi-currency cash, property, and mortgages make up a huge share of actual net worth. WorthTrail brings every asset class and liability onto one calm page with automatic FX conversion and tag-based grouping (by account, family member, sector, or region).
 
-## Frequently Asked Questions
+## Frequently asked questions
 
 ### Does WorthTrail require creating a cloud account like Parqet or getquin?
 
@@ -56,10 +56,10 @@ Yes. WorthTrail includes a dividend calendar with ex-date booking, after-tax pas
 
 Yes. WorthTrail is localized in 44 languages including German, French, Spanish, Italian, Dutch, Portuguese, Swedish, Danish, Norwegian, Finnish, and Russian.
 
-## Explore Related Pages
+## Related guides
 
 - [All Net Worth Tracker Comparisons](https://worthtrail.app/vs/)
-- [WorthTrail vs Portfolio Performance](https://worthtrail.app/vs/portfolio-performance/)
+- [WorthTrail vs. Portfolio Performance](https://worthtrail.app/vs/portfolio-performance/)
 - [No-Bank-Login Net Worth Tracker Guide](https://worthtrail.app/guides/no-bank-login-net-worth-tracker/)
 - [Local MCP Server Guide](https://worthtrail.app/mcp/)
 

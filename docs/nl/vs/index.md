@@ -31,10 +31,10 @@ Hoe WorthTrail zich verhoudt tot populaire Europese en internationale beleggings
 
 | Onderdeel | WorthTrail | Portfolio Performance | Parqet / getquin | Finary | Sharesight / Snowball |
 | --- | --- | --- | --- | --- | --- |
-| Account &amp; brokersync | Geen account, geen banklogin | Handmatig / PDF- & CSV-import (geen cloud) | Cloudaccount; PDF-import / brokersync | Cloudaccount; EU-bank- & brokerkoppeling | Cloudaccount; brokerimport / sync |
+| Account & brokersync | Geen account, geen banklogin | Handmatig / PDF- & CSV-import (geen cloud) | Cloudaccount; PDF-import / brokersync | Cloudaccount; EU-bank- & brokerkoppeling | Cloudaccount; brokerimport / sync |
 | Gegevensopslag | Lokaal SwiftData + optioneel privé iCloud | Lokaal XML-bestand op desktop | Cloud van aanbieder | Cloud van aanbieder | Cloud van aanbieder |
 | Vermogensbereik | Volledig nettovermogen: aandelen, ETF's, crypto, spaardeposito's, contanten, vastgoed & schulden | Diepgaande beleggingsboekhouding | Vooral aandelenportefeuilles & dividend | Volledig vermogen + kostenscanner | Vooral aandelen, ETF's & dividend |
-| Mobiel &amp; Mac-ervaring | Native iPhone, iPad, Mac + lokale MCP | Desktop-first (Java); bijbehorende mobiele app | Web + mobiele apps | Web + mobiele apps | Web-first + mobiele apps |
+| Mobiel & Mac-ervaring | Native iPhone, iPad, Mac + lokale MCP | Desktop-first (Java); bijbehorende mobiele app | Web + mobiele apps | Web + mobiele apps | Web-first + mobiele apps |
 | Prijsmodel | Gratis (10 items, alles); US$2.99/m, US$19.99/j of US$49.99 eenmalig | Gratis open-source desktop (betaalde sync mobiel) | Freemium; abonnementen (~€60–€150+/jr) | Freemium; Finary Plus (~€149+/jr) | Freemium; abonnementen (~$150–$300+/jr) |
 
 ## WorthTrail vs Monarch Money

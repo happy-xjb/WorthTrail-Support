@@ -31,10 +31,10 @@ Så står sig WorthTrail mot populära europeiska och internationella investerin
 
 | Dimension | WorthTrail | Portfolio Performance | Parqet / getquin | Finary | Sharesight / Snowball |
 | --- | --- | --- | --- | --- | --- |
-| Konto &amp; mäklarsynk | Inget konto, ingen bankinloggning | Manuellt / PDF- & CSV-import (inget moln) | Molnkonto; PDF-import / mäklarsynk | Molnkonto; EU-bank- & mäklaraggregering | Molnkonto; mäklarimport / synk |
+| Konto & mäklarsynk | Inget konto, ingen bankinloggning | Manuellt / PDF- & CSV-import (inget moln) | Molnkonto; PDF-import / mäklarsynk | Molnkonto; EU-bank- & mäklaraggregering | Molnkonto; mäklarimport / synk |
 | Datalagring | Lokal SwiftData + valfri privat iCloud | Lokal XML-fil på datorn | Leverantörens moln | Leverantörens moln | Leverantörens moln |
 | Förmögenhetsomfattning | Hel nettoförmögenhet: aktier, ETF:er, krypto, bundet sparande, kontanter, bostad & skulder | Detaljerad portföljbokföring | Främst aktieportföljer & utdelning | Hel förmögenhet + avgiftsskanner | Främst aktier, ETF:er & utdelning |
-| Mobil- &amp; Mac-upplevelse | Inbyggd iPhone, iPad, Mac + lokal MCP | Skrivbord först (Java); kompletterande mobilapp | Webb + mobilappar | Webb + mobilappar | Webb först + mobilappar |
+| Mobil- & Mac-upplevelse | Inbyggd iPhone, iPad, Mac + lokal MCP | Skrivbord först (Java); kompletterande mobilapp | Webb + mobilappar | Webb + mobilappar | Webb först + mobilappar |
 | Prismodell | Gratis (10 poster, allt); US$2.99/m, US$19.99/år eller US$49.99 livstid | Gratis open-source på dator (betald mobilsynk) | Freemium; prenumeration (~60–150+ €/år) | Freemium; Finary Plus (~149+ €/år) | Freemium; prenumeration (~150–300+ $/år) |
 
 ## WorthTrail vs Monarch Money

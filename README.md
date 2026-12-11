@@ -60,6 +60,8 @@ The 14 full editions also include the MCP tool directory, seven tool families, s
 
 Edit the content and templates to change the generated files under `docs/`. Update shared product facts and storefront prices in `content/site-facts.json`. Simplified Chinese pages use the China mainland storefront. Locale files supply the surrounding copy and regional price notices. Check storefront prices against the [U.S. listing](https://apps.apple.com/us/app/id6777620163) and [China mainland listing](https://apps.apple.com/cn/app/id6777620163).
 
+Use title case for English site navigation labels and sentence case for explanatory headings and action copy. Preserve official product names and the capitalization of labels quoted from the app.
+
 1. Edit `content/<lang>.json` (or `scripts/build_site.py` / `docs/assets/style.css`).
 2. When editing page content, record the editorial update date and rebuild. Use the date of the substantive change.
 

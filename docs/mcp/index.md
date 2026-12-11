@@ -1,11 +1,11 @@
 [HTML](https://worthtrail.app/mcp/)
 
-Model Context Protocol · iPhone, iPad & Mac · Local Only
+Model Context Protocol · iPhone, iPad, and Mac
 
 # Read your portfolio and record investment transactions with MCP
 
 WorthTrail has a built-in Model Context Protocol (MCP) server. Claude Code, Codex and other compatible clients can read net worth, positions and performance. With recording enabled, they can enter stock trades, fund subscriptions and redemptions, and cash movements. Review 1–100 entries in one batch preview. The app hosts the server on your device.
-[Download WorthTrail](https://apps.apple.com/app/id6777620163) [Read FAQ](https://worthtrail.app/faq/)
+[Download WorthTrail](https://apps.apple.com/app/id6777620163) [Read the FAQ](https://worthtrail.app/faq/)
 
 ## What runs where?
 
@@ -20,17 +20,17 @@ The ledger is stored on your device with optional private iCloud sync. Your clie
 - Several trades or an old statement: ask a capable client to extract a dated table of fills and cash movements. Compare against existing entries, sort by trade time and send supported rows to `record_batch_transactions`.
 - Read the preview. After your approval, the client repeats the same call with the one-use code. Check the ledger with `list_history`, cost and gains with `get_cost_basis`, and total assets and net worth with `get_net_worth`.
 
-## Connection Specifications
+## Connection details
 
 | Property | Value |
 | --- | --- |
 | Transport | Streamable HTTP — Mac: `127.0.0.1` loopback only; iPhone / iPad: local-network session (private Wi-Fi or Personal Hotspot only) |
-| Default Endpoint | Mac: `http://127.0.0.1:47821/mcp` · iPhone / iPad: `http://<local-ip>:47821/mcp` (port configurable in Settings, 1024–65535) |
-| Authentication | `Authorization: Bearer <token>` (stored in Apple Keychain; resettable anytime) |
+| Default endpoint | Mac: `http://127.0.0.1:47821/mcp` · iPhone / iPad: `http://<local-ip>:47821/mcp` (port configurable in Settings, 1024–65535) |
+| Authentication | `Authorization: Bearer <token>` (the token is stored in the Apple Keychain and can be reset) |
 | Availability | Mac: runs while WorthTrail is open and Agent Access is on · iPhone / iPad: foreground session while Agent Access is on (stops automatically when backgrounded or locked) |
 | Pricing | Included in the free plan (no paywall on MCP; same 10-item free limit applies to adding new assets) |
 
-## How to Connect
+## How to connect
 
 In WorthTrail, go to Settings → Agent Access and enable the connection. Use the address shown there. The examples below start with the Mac default `http://127.0.0.1:47821/mcp`. For iPhone or iPad, keep Agent Access on-screen and replace the full URL with the one shown on the device. The computer must use the same trusted Wi-Fi or Personal Hotspot. Replace `YOUR_KEYCHAIN_TOKEN` with the Bearer token shown in WorthTrail. Keep credentials in your local client configuration.
 
@@ -75,7 +75,7 @@ url = "http://127.0.0.1:47821/mcp"
 http_headers = { Authorization = "Bearer YOUR_KEYCHAIN_TOKEN" }
 ````
 
-## What AI Agents Can Query & Do
+## What AI assistants can read and record
 
 ### Read holdings and performance
 
@@ -98,7 +98,7 @@ http_headers = { Authorization = "Bearer YOUR_KEYCHAIN_TOKEN" }
 - “How much annual dividend and deposit interest income am I projected to receive, and what share of my FIRE spending does it cover?”
 - “Preview adding 10 shares of AAPL at $225 executed today, and wait for my approval before recording it.”
 
-## Security Model
+## Security safeguards
 
 Four safeguards
 | Off by default | Turn on Agent Access in WorthTrail before a client can connect. |
@@ -114,13 +114,13 @@ Four safeguards
 
 ## Related guides
 
-- [WorthTrail MCP tool reference](https://worthtrail.app/mcp/tools/)
+- [WorthTrail MCP Tool Reference](https://worthtrail.app/mcp/tools/)
 - [Record stock and fund trades with an AI assistant](https://worthtrail.app/guides/ai-investment-tracker/)
 - [Enter a statement of historical trades in one reviewed batch](https://worthtrail.app/guides/bulk-investment-transactions/)
 - [Use Claude Code to read your portfolio and record a trade](https://worthtrail.app/guides/claude-mcp-net-worth-tracker/)
 - [Record stock and fund transactions with Codex](https://worthtrail.app/guides/codex-investment-tracking/)
 - [Privacy Policy](https://worthtrail.app/privacy/)
-- [Release history](https://worthtrail.app/changelog/)
-- [Security Model](https://worthtrail.app/mcp/#security)
+- [Release History](https://worthtrail.app/changelog/)
+- [Security safeguards](https://worthtrail.app/mcp/#security)
 
 Updated 2026-12-12

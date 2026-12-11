@@ -1,6 +1,6 @@
 [HTML](https://worthtrail.app/changelog/)
 
-# Release history
+# Release History
 
 Browse recent releases and earlier milestones. Each entry shows the platforms and date listed in the App Store. [Apple version history](https://apps.apple.com/app/id6777620163).
 
@@ -65,7 +65,7 @@ The October 6, 2026 iPhone release notes introduced the Mac feature to iPhone us
 ## Related guides
 
 - [Read your portfolio and record investment transactions with MCP](https://worthtrail.app/mcp/)
-- [WorthTrail MCP tool reference](https://worthtrail.app/mcp/tools/)
+- [WorthTrail MCP Tool Reference](https://worthtrail.app/mcp/tools/)
 - [Enter a statement of historical trades in one reviewed batch](https://worthtrail.app/guides/bulk-investment-transactions/)
 
 [Download on the App Store](https://apps.apple.com/app/id6777620163)

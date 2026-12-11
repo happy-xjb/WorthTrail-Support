@@ -2,12 +2,12 @@
 
 1-on-1 Comparison · Local-First Trackers
 
-# WorthTrail vs Portfolio Performance
+# WorthTrail vs. Portfolio Performance
 
 Portfolio Performance is the gold-standard free, open-source desktop accounting tool for privacy-minded investors. WorthTrail shares the exact same local-first, no-bank-login philosophy—but is built from the ground up as a native iPhone, iPad, and Mac app with effortless private iCloud sync, FIRE planning, and a built-in local MCP server.
 [Download on the App Store](https://apps.apple.com/app/id6777620163) [FAQ](https://worthtrail.app/faq/)
 
-## Quick Verdict: Which One Should You Choose?
+## Which tracker fits your needs?
 
 ### Choose WorthTrail if you want…
 
@@ -21,7 +21,7 @@ Portfolio Performance is the gold-standard free, open-source desktop accounting 
 - Deep German/European broker PDF statement parsers and granular double-entry tax-lot accounting.
 - Complete customizability on desktop without paying for unlimited items.
 
-## Side-by-Side Comparison
+## Side-by-side comparison
 
 Last updated: 2026-12
 
@@ -31,18 +31,18 @@ U.S. reference prices. Prices vary by region due to App Store exchange rates and
 
 | Dimension | WorthTrail | Portfolio Performance |
 | --- | --- | --- |
-| Privacy & Storage | Local SwiftData + optional private iCloud | Local XML file on desktop |
-| Bank Login | None | None (manual / PDF & CSV import) |
-| iPhone, iPad & Mac Sync | Native iOS, iPadOS & macOS with iCloud sync | Desktop-first (Java); companion mobile app |
-| Full Net Worth & FIRE | Stocks, ETFs, crypto, term deposits, property, debts & FIRE planner | Deep investment accounting (stocks, ETFs, cash) |
+| Privacy and storage | Local SwiftData + optional private iCloud | Local XML file on desktop |
+| Bank logins | None | None (manual / PDF & CSV import) |
+| iPhone, iPad, and Mac sync | Native iOS, iPadOS & macOS with iCloud sync | Desktop-first (Java); companion mobile app |
+| Net worth and FIRE | Stocks, ETFs, crypto, term deposits, property, debts & FIRE planner | Deep investment accounting (stocks, ETFs, cash) |
 | MCP connection | On-device MCP with no WorthTrail cloud relay (Mac loopback or foreground iPhone/iPad on a private LAN) | Experimental Local MCP on desktop (loopback) |
-| Pricing | Free: all features, up to 10 items. Pro: US$2.99/month, US$19.99/year, or US$49.99 one-time Lifetime. | Free open-source desktop (paid mobile sync) |
+| Pricing | Free: all features, up to 10 items. Pro: US$2.99/month, US$19.99/year, or a one-time payment of US$49.99 for lifetime access. | Free open-source desktop (paid mobile sync) |
 
-## Same Privacy Principles, Different Daily Ergonomics
+## Local storage and everyday workflows
 
 If you love Portfolio Performance’s privacy stance—local files, zero bank credentials, zero vendor cloud—but find yourself rarely opening a Java desktop app to update holdings or check performance on your phone, WorthTrail bridges that gap on Apple hardware while keeping your portfolio just as private and exportable (Excel `.xlsx`, PDF, and encrypted local backups).
 
-## Frequently Asked Questions
+## Frequently asked questions
 
 ### Is WorthTrail as private as Portfolio Performance?
 
@@ -56,10 +56,10 @@ Yes. You can export password-encrypted local backups (and restore them anytime) 
 
 No. WorthTrail is native to iPhone, iPad, and Mac. If you need Windows or Linux support, Portfolio Performance is the better choice.
 
-## Explore Related Pages
+## Related guides
 
 - [All Net Worth Tracker Comparisons](https://worthtrail.app/vs/)
-- [WorthTrail vs Parqet & getquin](https://worthtrail.app/vs/parqet/)
+- [WorthTrail vs. Parqet and getquin](https://worthtrail.app/vs/parqet/)
 - [No-Bank-Login Net Worth Tracker Guide](https://worthtrail.app/guides/no-bank-login-net-worth-tracker/)
 - [Local MCP Server Guide](https://worthtrail.app/mcp/)
 

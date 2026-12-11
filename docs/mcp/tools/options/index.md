@@ -150,9 +150,9 @@ Result fields (as applicable) · `underlying` · `expirations` · `contracts`
 
 ## Related guides
 
-- [WorthTrail MCP tool reference](https://worthtrail.app/mcp/tools/)
+- [WorthTrail MCP Tool Reference](https://worthtrail.app/mcp/tools/)
 - [Read your portfolio and record investment transactions with MCP](https://worthtrail.app/mcp/)
-- [Release history](https://worthtrail.app/changelog/)
+- [Release History](https://worthtrail.app/changelog/)
 
 [Download on the App Store](https://apps.apple.com/app/id6777620163)
 

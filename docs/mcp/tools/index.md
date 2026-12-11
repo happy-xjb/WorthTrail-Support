@@ -1,6 +1,6 @@
 [HTML](https://worthtrail.app/mcp/tools/)
 
-# WorthTrail MCP tool reference
+# WorthTrail MCP Tool Reference
 
 This reference uses the `tools/list` catalog from WorthTrail 1.4.69. Find a tool by task, then use IDs from your own portfolio to build the call.
 
@@ -93,7 +93,7 @@ AED · AFN · ALL · AMD · AOA · ARS · AUD · AZN · BAM · BBD · BDT · BHD
 
 - [Read your portfolio and record investment transactions with MCP](https://worthtrail.app/mcp/)
 - [Enter a statement of historical trades in one reviewed batch](https://worthtrail.app/guides/bulk-investment-transactions/)
-- [Release history](https://worthtrail.app/changelog/)
+- [Release History](https://worthtrail.app/changelog/)
 
 [Download on the App Store](https://apps.apple.com/app/id6777620163)
 

@@ -31,10 +31,10 @@ Direkter Vergleich mit beliebten Depot- und Vermögens-Trackern im DACH-Raum, in
 
 | Kriterium | WorthTrail | Portfolio Performance | Parqet / getquin | Finary | Sharesight / Snowball |
 | --- | --- | --- | --- | --- | --- |
-| Konto &amp; Broker-Sync | Kein Konto, kein Bank-Login | Manuell / PDF- & CSV-Import (ohne Cloud-Konto) | Cloud-Konto; PDF-Import / Broker-Sync | Cloud-Konto; EU-Bank- & Broker-Anbindung | Cloud-Konto; Broker-Import / Sync |
+| Konto & Broker-Sync | Kein Konto, kein Bank-Login | Manuell / PDF- & CSV-Import (ohne Cloud-Konto) | Cloud-Konto; PDF-Import / Broker-Sync | Cloud-Konto; EU-Bank- & Broker-Anbindung | Cloud-Konto; Broker-Import / Sync |
 | Datenspeicherung | Lokal (SwiftData) + optionale private iCloud | Lokale XML-Datei auf dem Desktop | Anbieter-Cloud | Anbieter-Cloud | Anbieter-Cloud |
 | Vermögensumfang | Gesamtvermögen: Aktien, ETFs, Krypto, Festgeld, Bargeld, Immobilien & Kredite | Tiefe Depotbuchhaltung (Wertpapiere & Konten) | Fokus Wertpapierdepot & Dividenden | Gesamtvermögen + Gebührenscanner | Fokus Aktien-, ETF- & Dividendendepots |
-| Mobile- &amp; Mac-Erlebnis | Nativ für iPhone, iPad, Mac + lokaler MCP | Desktop-fokussiert (Java); Begleit-App | Web + Mobile-Apps | Web + Mobile-Apps | Web-fokussiert + Mobile-Apps |
+| Mobile- & Mac-Erlebnis | Nativ für iPhone, iPad, Mac + lokaler MCP | Desktop-fokussiert (Java); Begleit-App | Web + Mobile-Apps | Web + Mobile-Apps | Web-fokussiert + Mobile-Apps |
 | Preismodell | Gratis (10 Positionen, alle Funktionen); US$2.99/Mo., US$19.99/J. oder US$49.99 einmalig | Open-Source gratis am Desktop (Sync-Abo mobil) | Freemium; Abos (~60–150+ €/Jahr) | Freemium; Finary Plus (~149+ €/Jahr) | Freemium; Abos (~150–300+ $/Jahr) |
 
 ## WorthTrail vs. Monarch Money
