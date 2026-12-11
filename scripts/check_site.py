@@ -19,7 +19,11 @@ from build_site import (
 from editions import main_content, utc_content_date
 from site_facts import APP_STORE_URL, FACTS, SAME_AS_URLS, STOREFRONTS, offer_region, price
 
-CRAWLERS = ("Googlebot", "Bingbot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "PerplexityBot")
+CRAWLERS = (
+    "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot",
+    "PerplexityBot", "Google-Extended", "Googlebot", "Applebot-Extended", "Bingbot",
+    "Baiduspider", "Bytespider", "Sogou web spider", "YisouSpider", "360Spider",
+)
 STALE_FACTS = re.compile(r"(?<!\d)(?:0[.,]99|5[.,]99|12[.,]99|24[.,]99)(?!\d)|[¥￥]\s*(?:8|38|88)(?!\d)|45\s*[+＋]")
 METADATA_WIDTH = {"title": 72, "description": 165, "og:title": 72, "og:description": 165}
 
@@ -265,11 +269,12 @@ def check(strict: bool = False):
             html5.parse(source)
         pages[route] = Page(source)
     entries, dates = check_sitemaps(pages)
+    robot_source = (DOCS_DIR / "robots.txt").read_text(encoding="utf-8")
     robots = RobotFileParser()
-    robots.parse((DOCS_DIR / "robots.txt").read_text().splitlines())
+    robots.parse(robot_source.splitlines())
     assert robots.site_maps() == [SITE_ORIGIN + "/sitemap.xml"]
-    robot_source = (DOCS_DIR / "robots.txt").read_text()
-    assert all(f"User-agent: {bot}\nAllow: /" in robot_source for bot in CRAWLERS)
+    robot_groups = robot_source.strip().split("\n\n")
+    assert all(f"User-agent: {bot}\nAllow: /" in robot_groups for bot in ("*", *CRAWLERS))
     metadata = defaultdict(Counter)
     edges = defaultdict(set)
     external = set()

@@ -1161,6 +1161,11 @@ def render_robots() -> str:
         "Googlebot",
         "Applebot-Extended",
         "Bingbot",
+        "Baiduspider",
+        "Bytespider",
+        "Sogou web spider",
+        "YisouSpider",
+        "360Spider",
     ]
     blocks = [f"User-agent: {bot}\nAllow: /" for bot in bots]
     return "\n\n".join(blocks) + f"\n\nSitemap: {SITE_ORIGIN}/sitemap.xml\n"
