@@ -62,7 +62,7 @@ Esta herramienta muestra una vista previa antes de registrar el siguiente cambio
 Campos de resultados (según corresponda) · `status` · `preview`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `change_id` | string Requerido | Desde list_agent_changes. |
 | `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener la vista previa. |
 
@@ -86,7 +86,7 @@ Esta herramienta muestra una vista previa antes de registrar el siguiente cambio
 Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener la vista previa. |
 
 ### Ejemplo de llamada · tools/call

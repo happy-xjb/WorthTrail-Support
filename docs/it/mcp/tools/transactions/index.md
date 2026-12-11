@@ -62,7 +62,7 @@ Questo strumento mostra un'anteprima prima di registrare la seguente modifica: r
 Campi dei risultati (se applicabile) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `transaction_id` | string Obbligatorio | Da list_transactions o list_liability_transactions. |
 | `confirmation` | string Facoltativo | Il codice dall'anteprima di questo strumento. Omettilo per ottenere l'anteprima. |
 
@@ -86,7 +86,7 @@ La risposta contiene una cronologia paginata dell'intero portafoglio filtrata pe
 Campi dei risultati (se applicabile) · `records` · `next_offset`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Facoltativo | Solo i record che coinvolgono questa risorsa, aperti o chiusi. |
 | `category` | string Facoltativo |  trades · corporateActions · cash · income · liabilities · termDeposits |
 | `end_date` | string Facoltativo | Entro o prima di questo giorno. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -117,7 +117,7 @@ La risposta contiene operazioni e correzioni per un'azienda o registrazioni per 
 Campi dei risultati (se applicabile) · `asset` · `cash_account` · `currency` · `trades` · `entries`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obbligatorio | Un conto di deposito o di cassa aperto o chiuso, da list_positions o list_closed_positions. |
 | `limit` | integer Facoltativo | Il valore predefinito è 50. maximum = 500 / minimum = 1 |
 
@@ -141,7 +141,7 @@ Controlla le transazioni 1–100 nell'ordine fornito. Il risultato contiene un'a
 Campi dei risultati (se applicabile) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `items` | array[object] Obbligatorio | Elenco delle transazioni in ordine di esecuzione. Ogni riga richiede type (cash_change, cash_interest, cash_fee, cash_transfer, buy o sell) e i parametri dello strumento individuale corrispondente. Ometti confirmation all'interno di ogni riga. maxItems = 100 / minItems = 1 |
 | `confirmation` | string Facoltativo | Il codice dall'anteprima di questo strumento. Omettilo per ottenere l'anteprima. |
 
@@ -186,7 +186,7 @@ Mostra un'anteprima di un acquisto di azioni o di una sottoscrizione confermata 
 Campi dei risultati (se applicabile) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obbligatorio | L'azienda, da list_positions. |
 | `quantity` | number Obbligatorio | Unità scambiate. exclusiveMinimum = 0 |
 | `cash_account_id` | string Facoltativo | Conto di cassa opzionale nella stessa valuta che paga un acquisto o riceve una vendita. |
@@ -221,7 +221,7 @@ Questo strumento mostra un'anteprima prima di registrare la seguente modifica: u
 Campi dei risultati (se applicabile) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Obbligatorio | Importo firmato nella valuta del conto. |
 | `cash_account_id` | string Obbligatorio | ID del conto cassa. Usa list_positions e seleziona un record con kind = cash. |
 | `date` | string Facoltativo | Quando è successo: ISO 8601 (ora locale se non c'è differenza), o YYYY-MM-DD per mezzogiorno di quel giorno. Impostazioni predefinite ad ora. Non può essere nel futuro. |
@@ -249,7 +249,7 @@ Questo strumento mostra un'anteprima prima di registrare la seguente modifica: u
 Campi dei risultati (se applicabile) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Obbligatorio | Importo della commissione positivo nella valuta del conto. exclusiveMinimum = 0 |
 | `cash_account_id` | string Obbligatorio | ID del conto da cui viene detratta la commissione. Usa list_positions e seleziona un record con kind = cash. |
 | `asset_id` | string Facoltativo | La trattenuta facoltativa a cui si riferisce questa commissione (ad esempio, una commissione di custodia ADR). |
@@ -278,7 +278,7 @@ Questo strumento mostra un'anteprima prima di registrare la seguente variazione:
 Campi dei risultati (se applicabile) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Obbligatorio | Importo degli interessi positivi nella valuta del conto. exclusiveMinimum = 0 |
 | `cash_account_id` | string Obbligatorio | ID del conto accreditato con gli interessi. Usa list_positions e seleziona un record con kind = cash. |
 | `date` | string Facoltativo | Quando è successo: ISO 8601 (ora locale se non c'è differenza), o YYYY-MM-DD per mezzogiorno di quel giorno. Impostazioni predefinite ad ora. Non può essere nel futuro. |
@@ -306,7 +306,7 @@ Questo strumento mostra un'anteprima prima di registrare la seguente modifica: t
 Campi dei risultati (se applicabile) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Obbligatorio | Importo in uscita dal conto di origine nella valuta di origine. exclusiveMinimum = 0 |
 | `from_cash_account_id` | string Obbligatorio | Il conto che lasciano i soldi. |
 | `to_cash_account_id` | string Obbligatorio | Il conto in cui arrivano i soldi. |
@@ -341,7 +341,7 @@ Questo strumento mostra un'anteprima prima di registrare la seguente modifica: u
 Campi dei risultati (se applicabile) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obbligatorio | Una partecipazione quotata, da list_positions. |
 | `denominator` | integer Obbligatorio | Numero di azioni prima dell'operazione societaria: 1 per un frazionamento inverso di 3-per-1, 5 per un frazionamento inverso di 1-per-5 o 10 per 2 azioni bonus per 10 possedute. Deve differire da numerator. minimum = 1 |
 | `ex_date` | string Obbligatorio | La data ex (YYYY-MM-DD) in cui entra in vigore l'emissione frazionata o bonus. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -373,7 +373,7 @@ Mostra un'anteprima della vendita di azioni o del riscatto di quote di fondi. La
 Campi dei risultati (se applicabile) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obbligatorio | L'azienda, da list_positions. |
 | `quantity` | number Obbligatorio | Unità scambiate. exclusiveMinimum = 0 |
 | `cash_account_id` | string Facoltativo | Conto di cassa opzionale nella stessa valuta che paga un acquisto o riceve una vendita. |
@@ -406,7 +406,7 @@ Questo strumento mostra un'anteprima prima di registrare la seguente modifica: r
 Campi dei risultati (se applicabile) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obbligatorio | Un'azienda, da list_positions. |
 | `quantity` | number Obbligatorio | Unità ricevute. exclusiveMinimum = 0 |
 | `date` | string Facoltativo | Quando è successo: ISO 8601 (ora locale se non c'è differenza), o YYYY-MM-DD per mezzogiorno di quel giorno. Impostazioni predefinite ad ora. Non può essere nel futuro. |
@@ -434,7 +434,7 @@ Questo strumento mostra un'anteprima prima di registrare la seguente modifica: m
 Campi dei risultati (se applicabile) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `transaction_id` | string Obbligatorio | Un ID di ingresso cassa da list_transactions. |
 | `amount` | number Facoltativo | Nuovo importo nella valuta della voce. Per manualAdjustment, utilizza un importo firmato. Per openingBalance, utilizza zero o un importo positivo. I trasferimenti e i cambi di valuta richiedono un importo positivo. |
 | `date` | string Facoltativo | Quando è successo: ISO 8601 (ora locale se non c'è differenza), o YYYY-MM-DD per mezzogiorno di quel giorno. Impostazioni predefinite ad ora. Non può essere nel futuro. |
@@ -465,7 +465,7 @@ Questo strumento mostra un'anteprima prima di registrare la seguente modifica: m
 Campi dei risultati (se applicabile) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `transaction_id` | string Obbligatorio | Una correzione di acquisto, vendita o mantenimento, da list_transactions. |
 | `action` | string Facoltativo | Se omesso, viene mantenuta la direzione commerciale esistente. Omettere questo campo per una correzione di posizione. buy · sell |
 | `average_cost` | number | null Facoltativo | Il costo medio unitario di una correzione di mantenimento; null lascia che venga calcolato al prezzo di mercato. Solo per una correzione della posizione di investimento. minimum = 0 |

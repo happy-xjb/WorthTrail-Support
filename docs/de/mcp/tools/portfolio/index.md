@@ -56,7 +56,7 @@ Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung aufzeichnet:
 Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `snapshot_ids` | array[string] Erforderlich | IDs von list_snapshot_records. maxItems = 500 / minItems = 1 |
 | `confirmation` | string Optional | Der Code aus der Vorschau dieses Tools. Lassen Sie es weg, um die Vorschau zu erhalten. |
 
@@ -82,7 +82,7 @@ Die Antwort enthält die Vermögenswerte und Verbindlichkeiten der Mitglieder, d
 Ergebnisfelder (sofern zutreffend) · `tag_group` · `total_assets` · `groups`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `tag_group_id` | string Erforderlich | Ab list_tags. |
 | `currency` | string Optional | ISO-Währungscode zum Melden von Beträgen. Standardmäßig ist die Basiswährung des Benutzers. |
 
@@ -106,7 +106,7 @@ Die Antwort enthält datierte Mengen, Preise, Kosten, Wert und ausstehende Divid
 Ergebnisfelder (sofern zutreffend) · `asset_id` · `days` · `next_offset`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Erforderlich | Von list_positions, list_closed_positions oder einem Schnappschuss. |
 | `currency` | string Optional | ISO-Währungscode zum Melden von Beträgen. Standardmäßig ist die Basiswährung des Benutzers. |
 | `end_date` | string Optional | Letzter Tag, inklusive. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -135,7 +135,7 @@ Listet die Kosten und den Marktwert von Positionen mit erfassten Anschaffungskos
 Ergebnisfelder (sofern zutreffend) · `holdings` · `cost_basis` · `unrealized_gain` · `closed_positions_realized_gain`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string Optional | ISO-Währungscode zum Melden von Beträgen. Standardmäßig ist die Basiswährung des Benutzers. |
 
 ### Beispielaufruf · tools/call
@@ -156,7 +156,7 @@ Die Antwort enthält Kalenderperioden mit Einnahmen, Rendite und Endwert, option
 Ergebnisfelder (sofern zutreffend) · `period` · `scope` · `periods` · `next_offset`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Optional | Wird verwendet, wenn scope = asset. |
 | `currency` | string Optional | ISO-Währungscode zum Melden von Beträgen. Standardmäßig ist die Basiswährung des Benutzers. |
 | `end_date` | string Optional | Nur Zeiträume, die an oder vor diesem Tag beginnen. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -210,7 +210,7 @@ Zeigt den aktuellen und maximalen Rückgang sowie die Daten des Höchst-, Tiefst
 Ergebnisfelder (sofern zutreffend) · `current_drawdown` · `maximum_drawdown` · `declines`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `range` | string Erforderlich | 1W, 1M, 3M, 6M und 1Y enden jetzt; MTD und YTD beginnen mit dem Monat oder dem Jahr; ALL deckt die gesamte Geschichte ab; CUSTOM benötigt start_date und end_date. 1W · 1M · MTD · 3M · YTD · 6M · 1Y · ALL · CUSTOM |
 | `asset_id` | string Optional | Wird verwendet, wenn scope = asset. |
 | `currency` | string Optional | ISO-Währungscode zum Melden von Beträgen. Standardmäßig ist die Basiswährung des Benutzers. |
@@ -241,7 +241,7 @@ Zeigt Wechselkurse gegenüber dem US-Dollar und der Basiswährung und identifizi
 Ergebnisfelder (sofern zutreffend) · `units_per_usd` · `value_in_base_currency` · `base_currency`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `date` | string Optional | Ein vergangener Tag; die Kurse seines Tagesrekords. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 
 ### Beispielaufruf · tools/call
@@ -281,7 +281,7 @@ Zeigt Nettovermögen, Vermögenswerte, Verbindlichkeiten, die Anzahl der Positio
 Ergebnisfelder (sofern zutreffend) · `net_worth` · `total_assets` · `total_liabilities` · `positions_with_cost` · `unrealized_gain` · `today_change`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string Optional | ISO-Währungscode zum Melden von Beträgen. Standardmäßig ist die Basiswährung des Benutzers. |
 
 ### Beispielaufruf · tools/call
@@ -304,7 +304,7 @@ Zeigt die Anfangs- und Endbewertungen, die Wertveränderung und die Anlagerendit
 Ergebnisfelder (sofern zutreffend) · `scope` · `range` · `current_value` · `start_value` · `end_value` · `change`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `range` | string Erforderlich | 1W, 1M, 3M, 6M und 1Y enden jetzt; MTD und YTD beginnen mit dem Monat oder dem Jahr; ALL deckt die gesamte Geschichte ab; CUSTOM benötigt start_date und end_date. 1W · 1M · MTD · 3M · YTD · 6M · 1Y · ALL · CUSTOM |
 | `asset_id` | string Optional | Wird verwendet, wenn scope = asset. |
 | `currency` | string Optional | ISO-Währungscode zum Melden von Beträgen. Standardmäßig ist die Basiswährung des Benutzers. |
@@ -337,7 +337,7 @@ Zeigt die Positionen, ausstehenden Schulden und Wechselkurse im ausgewählten Sn
 Ergebnisfelder (sofern zutreffend) · `date` · `assets` · `liabilities` · `exchange_rates_to_usd` · `completeness`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string Optional | ISO-Währungscode zum Melden von Beträgen. Standardmäßig ist die Basiswährung des Benutzers. |
 | `date` | string Optional | Ein Tag; seine Tagesaufzeichnung wird verwendet. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `snapshot_id` | string Optional | Eine Aufnahme von list_snapshot_records. |
@@ -362,7 +362,7 @@ Die Antwort enthält datierte Nettovermögens-, Vermögens- und Verbindlichkeits
 Ergebnisfelder (sofern zutreffend) · `currency` · `day_count` · `points`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string Optional | ISO-Währungscode zum Melden von Beträgen. Standardmäßig ist die Basiswährung des Benutzers. |
 | `end_date` | string Optional | Letzter Tag, inklusive. Der Standardwert ist heute. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `max_points` | integer Optional | Standardmäßig ist 120. maximum = 20000 / minimum = 2 |
@@ -388,7 +388,7 @@ Die Antwort enthält den gesamten Verbindlichkeitssaldo in der Berichtswährung 
 Ergebnisfelder (sofern zutreffend) · `currency` · `total` · `liabilities`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
-| --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string Optional | ISO-Währungscode zum Melden von Beträgen. Standardmäßig ist die Basiswährung des Benutzers. |
 
 ### Beispielaufruf · tools/call
@@ -409,7 +409,7 @@ Listet offene Anlagepositionen und Geldkonten mit ihren IDs, Originalwährungen,
 Ergebnisfelder (sofern zutreffend) · `currency` · `as_of` · `positions`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `category` | string Optional | Nur Positionen dieser Kategorie. `custom` umfasst Bargeld, Einlagen und manuell bewertete Vermögenswerte. stock · bond · option · future · fund · crypto · custom |
 | `currency` | string Optional | ISO-Währungscode zum Melden von Beträgen. Standardmäßig ist die Basiswährung des Benutzers. |
 
@@ -433,7 +433,7 @@ Die Antwort enthält datierte Datensatzkennungen und Quellen für Snapshot-Detai
 Ergebnisfelder (sofern zutreffend) · `currency` · `records`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `end_date` | string Optional | Letzter Tag, YYYY-MM-DD. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `limit` | integer Optional | Standardmäßig ist 100. maximum = 500 / minimum = 1 |
 | `start_date` | string Optional | Erster Tag, YYYY-MM-DD. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -458,7 +458,7 @@ Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung aufzeichnet:
 Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string Erforderlich | ISO-Währungscode 4217, z. B. USD oder CNY. |
 | `confirmation` | string Optional | Der Code aus der Vorschau dieses Tools. Lassen Sie es weg, um die Vorschau zu erhalten. |
 
@@ -482,7 +482,7 @@ Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung aufzeichnet:
 Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `annual_contribution` | number | null Optional | Wird jedes Jahr in der Basiswährung hinzugefügt; null ist automatisch (was in den letzten zwölf Monaten von außen hereinkam). minimum = 0 |
 | `annual_spending` | number Optional | Jährliche Ausgaben in der Basiswährung. exclusiveMinimum = 0 |
 | `birth_year` | integer | null Optional | Planen Sie mit plan_to_age bis zu diesem Alter; beide null um allein anhand der Auszahlungsrate zu planen. |

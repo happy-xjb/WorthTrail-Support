@@ -62,7 +62,7 @@
 返回字段（按记录类型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `transaction_id` | string 必填 | 从 list_transactions 或 list_liability_transactions 获取。 |
 | `confirmation` | string 可选 | 本工具预览返回的确认码。首次请求预览时省略。 |
 
@@ -86,7 +86,7 @@
 返回字段（按记录类型） · `records` · `next_offset`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string 可选 | 仅查询涉及该资产的流水，支持未平仓和已平仓持仓。 |
 | `category` | string 可选 |  trades · corporateActions · cash · income · liabilities · termDeposits |
 | `end_date` | string 可选 | 当日或之前。 pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -117,7 +117,7 @@
 返回字段（按记录类型） · `asset` · `cash_account` · `currency` · `trades` · `entries`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string 必填 | 未平仓或已平仓持仓、现金账户，从 list_positions 或 list_closed_positions 获取。 |
 | `limit` | integer 可选 | 默认 50。 maximum = 500 / minimum = 1 |
 
@@ -141,7 +141,7 @@
 返回字段（按记录类型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `items` | array[object] 必填 | 按提交顺序排列的交易对象数组。每行含 type（cash_change、cash_interest、cash_fee、cash_transfer、buy、sell）及相应单笔工具的参数，行内省略 confirmation。 maxItems = 100 / minItems = 1 |
 | `confirmation` | string 可选 | 本工具预览返回的确认码。首次请求预览时省略。 |
 
@@ -186,7 +186,7 @@
 返回字段（按记录类型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string 必填 | 从 list_positions 获取的持仓。 |
 | `quantity` | number 必填 | 交易股数或份额。 exclusiveMinimum = 0 |
 | `cash_account_id` | string 可选 | 买入时付款或卖出时收款的同币种现金账户。 |
@@ -221,7 +221,7 @@
 返回字段（按记录类型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number 必填 | 账户币种的带符号金额。 |
 | `cash_account_id` | string 必填 | 来自 list_positions 的现金账户，kind 为 cash。 |
 | `date` | string 可选 | 发生时间。ISO 8601 未带偏移时按设备本地时间，YYYY-MM-DD 表示当地当天中午。默认当前时间，不可填未来日期。 |
@@ -249,7 +249,7 @@
 返回字段（按记录类型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number 必填 | 账户原币的正数费用。 exclusiveMinimum = 0 |
 | `cash_account_id` | string 必填 | 支付费用的现金账户，来自 list_positions。 |
 | `asset_id` | string 可选 | 费用关联的持仓，例如 ADR 托管费对应的股票。 |
@@ -278,7 +278,7 @@
 返回字段（按记录类型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number 必填 | 账户原币的正数利息。 exclusiveMinimum = 0 |
 | `cash_account_id` | string 必填 | 收到利息的现金账户，来自 list_positions。 |
 | `date` | string 可选 | 发生时间。ISO 8601 未带偏移时按设备本地时间，YYYY-MM-DD 表示当地当天中午。默认当前时间，不可填未来日期。 |
@@ -306,7 +306,7 @@
 返回字段（按记录类型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number 必填 | 源账户实际付出的金额，以源账户币种填写。 exclusiveMinimum = 0 |
 | `from_cash_account_id` | string 必填 | 转出资金的账户。 |
 | `to_cash_account_id` | string 必填 | 接收资金的账户。 |
@@ -341,7 +341,7 @@
 返回字段（按记录类型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string 必填 | 来自 list_positions 的上市证券持仓。 |
 | `denominator` | integer 必填 | 变动前份数。例如一拆三取 1，五合一取 5，十送二取 10。不得与 numerator 相同。 minimum = 1 |
 | `ex_date` | string 必填 | 拆股或送转生效的除权日，YYYY-MM-DD。 pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -373,7 +373,7 @@
 返回字段（按记录类型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string 必填 | 从 list_positions 获取的持仓。 |
 | `quantity` | number 必填 | 交易股数或份额。 exclusiveMinimum = 0 |
 | `cash_account_id` | string 可选 | 买入时付款或卖出时收款的同币种现金账户。 |
@@ -406,7 +406,7 @@
 返回字段（按记录类型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string 必填 | 来自 list_positions 的持仓。 |
 | `quantity` | number 必填 | 收到的份额。 exclusiveMinimum = 0 |
 | `date` | string 可选 | 发生时间。ISO 8601 未带偏移时按设备本地时间，YYYY-MM-DD 表示当地当天中午。默认当前时间，不可填未来日期。 |
@@ -434,7 +434,7 @@
 返回字段（按记录类型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `transaction_id` | string 必填 | list_transactions 返回的现金流水 ID。 |
 | `amount` | number 可选 | 流水原币的新金额。手动调整可正可负，期初余额须非负，划转和换汇须大于 0。 |
 | `date` | string 可选 | 发生时间。ISO 8601 未带偏移时按设备本地时间，YYYY-MM-DD 表示当地当天中午。默认当前时间，不可填未来日期。 |
@@ -465,7 +465,7 @@
 返回字段（按记录类型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `transaction_id` | string 必填 | list_transactions 返回的买入、卖出或持仓校正 ID。 |
 | `action` | string 可选 | 默认沿用现有买卖方向。持仓校正不接受该字段。 buy · sell |
 | `average_cost` | number | null 可选 | 持仓校正的单位平均成本；null 时按市价推算。仅用于持仓校正。 minimum = 0 |

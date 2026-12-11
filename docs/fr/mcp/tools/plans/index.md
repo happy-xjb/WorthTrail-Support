@@ -63,7 +63,7 @@ Cet outil affiche un aperçu avant d'enregistrer le changement suivant : suppres
 Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `liability_id` | string Obligatoire | À partir du list_liabilities. |
 | `confirmation` | string Facultatif | Le code de l'aperçu de cet outil. Omettez-le pour obtenir l’aperçu. |
 
@@ -87,7 +87,7 @@ La réponse contient le solde du passif et les enregistrements des remboursement
 Champs de résultat (le cas échéant) · `liability` · `balance` · `state` · `transactions`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `liability_id` | string Obligatoire | À partir du list_liabilities. |
 | `limit` | integer Facultatif | La valeur par défaut est 50. maximum = 500 / minimum = 1 |
 
@@ -111,7 +111,7 @@ La réponse contient des occurrences paginées de plans d'investissement et de r
 Champs de résultat (le cas échéant) · `runs` · `next_offset`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `end_date` | string Facultatif | À payer au plus tard ce jour. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `limit` | integer Facultatif | La valeur par défaut est 200. maximum = 5000 / minimum = 1 |
 | `offset` | integer Facultatif | Lignes à sauter, pour la page suivante. La valeur par défaut est 0. minimum = 0 |
@@ -139,7 +139,7 @@ La réponse contient des plans d'investissement et de remboursement, incluant é
 Champs de résultat (le cas échéant) · `plans`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `include_ended` | boolean Facultatif | Énumérez également les plans terminés. La valeur par défaut est false. |
 
 ### Exemple d’appel · tools/call
@@ -162,7 +162,7 @@ La réponse contient des événements paginés du cycle de vie du dépôt, notam
 Champs de résultat (le cas échéant) · `events` · `next_offset`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Facultatif | Uniquement les événements de ce dépôt. |
 | `limit` | integer Facultatif | La valeur par défaut est 200. maximum = 5000 / minimum = 1 |
 | `offset` | integer Facultatif | Lignes à sauter, pour la page suivante. La valeur par défaut est 0. minimum = 0 |
@@ -187,7 +187,7 @@ La réponse contient les dépôts à terme, le principal, les taux, les échéan
 Champs de résultat (le cas échéant) · `term_deposits`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `include_closed` | boolean Facultatif | Répertoriez également les dépôts arrivés à échéance, retirés et renouvelés. La valeur par défaut est false. |
 
 ### Exemple d’appel · tools/call
@@ -208,7 +208,7 @@ Cet outil affiche un aperçu avant d'enregistrer le changement suivant : l'ouver
 Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `annual_rate` | number Obligatoire | Taux annuel nominal en fraction : 0.0215 est 2.15%. maximum = 1 / minimum = 0 |
 | `currency` | string Obligatoire | Code de devise ISO. |
 | `name` | string Obligatoire | Nom du produit. maxLength = 100 / minLength = 1 |
@@ -251,7 +251,7 @@ Cet outil affiche un aperçu avant d'enregistrer le changement suivant : augment
 Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Obligatoire | Montant ajouté à la dette. exclusiveMinimum = 0 |
 | `liability_id` | string Obligatoire | Un passif actif, à partir du list_liabilities. |
 | `date` | string Facultatif | Quand cela s'est produit : ISO 8601 (heure locale s'il n'y a pas de décalage), ou YYYY-MM-DD pour midi ce jour-là. La valeur par défaut est maintenant. Cela ne peut pas être dans le futur. |
@@ -279,7 +279,7 @@ Cet outil affiche un aperçu avant d'enregistrer le changement suivant : un remb
 Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Obligatoire | Montant remboursé ; pas plus que ce qui est dû. exclusiveMinimum = 0 |
 | `liability_id` | string Obligatoire | Un passif actif, à partir du list_liabilities. |
 | `cash_account_id` | string Facultatif | Compte espèces facultatif d’où provient le remboursement. |
@@ -308,7 +308,7 @@ Cet outil affiche un aperçu avant d'enregistrer le changement suivant : un plan
 Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Facultatif | Argent par achat, ou unités avec fixed_quantity. Requis pour un nouveau plan. exclusiveMinimum = 0 |
 | `amount_mode` | string Facultatif | Investissez un montant fixe (par défaut) ou achetez un nombre fixe d’unités. fixed_amount · fixed_quantity |
 | `asset_id` | string Facultatif | La position pour acheter, à partir du list_positions. Requis pour un nouveau plan. |
@@ -345,7 +345,7 @@ Cet outil affiche un aperçu avant d'enregistrer le changement suivant : un plan
 Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `allows_negative_cash` | boolean Facultatif | Continuez à payer lorsque le compte de trésorerie descend en dessous de zéro. La valeur par défaut est false. |
 | `amount` | number Facultatif | Montant remboursé à chaque fois. Requis pour un nouveau plan. exclusiveMinimum = 0 |
 | `cash_account_id` | string Facultatif | Compte espèces facultatif dans la même devise que celle qui paie ; null le supprime lors de l'édition. |
@@ -381,7 +381,7 @@ Cet outil affiche un aperçu avant d'enregistrer le changement suivant : une cor
 Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `balance` | number Obligatoire | Le montant dû à cette date. minimum = 0 |
 | `liability_id` | string Obligatoire | À partir du list_liabilities. |
 | `date` | string Facultatif | Quand cela s'est produit : ISO 8601 (heure locale s'il n'y a pas de décalage), ou YYYY-MM-DD pour midi ce jour-là. La valeur par défaut est maintenant. Cela ne peut pas être dans le futur. |
@@ -409,7 +409,7 @@ Cet outil affiche un aperçu avant d'enregistrer la modification suivante : paus
 Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `plan_id` | string Obligatoire | À partir du list_recurring_plans. |
 | `state` | string Obligatoire |  paused · active · ended |
 | `confirmation` | string Facultatif | Le code de l'aperçu de cet outil. Omettez-le pour obtenir l’aperçu. |
@@ -435,7 +435,7 @@ Cet outil affiche un aperçu avant d'enregistrer le changement suivant : échéa
 Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obligatoire | Le dépôt est de asset_id, à partir de list_term_deposits. |
 | `kind` | string Obligatoire |  maturity · full_withdrawal · partial_withdrawal |
 | `cash_account_id` | string Facultatif | Compte espèces optionnel dans la même devise que celle qui reçoit l'argent. |
@@ -469,7 +469,7 @@ Cet outil affiche un aperçu avant d'enregistrer le changement suivant : modific
 Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `liability_id` | string Obligatoire | À partir du list_liabilities. |
 | `name` | string Facultatif | Nouveau nom. maxLength = 100 / minLength = 1 |
 | `notes` | string Facultatif | Notes facultatives affichées dans WorthTrail. maxLength = 500 |

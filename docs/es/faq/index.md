@@ -48,7 +48,7 @@ Tus datos se guardan en tu dispositivo con Apple SwiftData. La sincronización o
 
 ## ¿Cómo funcionan los precios? ¿Hay pago único?
 
-Sí. La versión gratuita incluye todas las funciones hasta 10 elementos (activos, efectivo y deudas en conjunto). WorthTrail Pro solo elimina el límite de 10: US$2,99/mes, US$19,99/año o US$49,99 pago único de por vida (equivalencia regional en el App Store).
+Sí. La versión gratuita incluye todas las funciones hasta 10 elementos (activos, efectivo y deudas en conjunto). WorthTrail Pro solo elimina el límite de 10: US$2.99/mes, US$19.99/año o US$49.99 pago único de por vida. Precios de referencia en EE. UU. El precio varía según la región, el tipo de cambio y los impuestos del App Store. Consulta el precio que muestra el App Store.
 
 ## ¿Qué tipos de activos y mercados son compatibles?
 

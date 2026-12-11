@@ -27,6 +27,7 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:locale" content="sv_SE">
   <meta property="og:title" content="Registrera aktie- och fondaffärer med Codex | WorthTrail">
   <meta property="og:description" content="Konfigurera en lokal Codex MCP-anslutning, kontrollera din portfölj och granska en historisk fondtransaktion innan den registreras.">
   <meta property="og:url" content="https://worthtrail.app/sv/guides/codex-investment-tracking/">
@@ -39,6 +40,7 @@
   <meta name="twitter:title" content="Registrera aktie- och fondaffärer med Codex | WorthTrail">
   <meta name="twitter:description" content="Konfigurera en lokal Codex MCP-anslutning, kontrollera din portfölj och granska en historisk fondtransaktion innan den registreras.">
   <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
+  <meta name="twitter:image:alt" content="WorthTrail">
   <link rel="stylesheet" href="/assets/style.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -59,25 +61,7 @@
         "@id": "https://worthtrail.app/#application"
       },
       "datePublished": "2026-12-11",
-      "dateModified": "2026-12-11"
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Översikt",
-          "item": "https://worthtrail.app/sv/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Registrera aktie- och fondaffärer med Codex",
-          "item": "https://worthtrail.app/sv/guides/codex-investment-tracking/"
-        }
-      ],
-      "@id": "https://worthtrail.app/sv/guides/codex-investment-tracking/#breadcrumbs"
+      "dateModified": "2026-12-12"
     },
     {
       "@type": "FAQPage",
@@ -114,7 +98,31 @@
         "@id": "https://worthtrail.app/sv/guides/codex-investment-tracking/#breadcrumbs"
       },
       "datePublished": "2026-12-11",
-      "dateModified": "2026-12-11"
+      "dateModified": "2026-12-12"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Översikt",
+          "item": "https://worthtrail.app/sv/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guider",
+          "item": "https://worthtrail.app/sv/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Registrera aktie- och fondaffärer med Codex",
+          "item": "https://worthtrail.app/sv/guides/codex-investment-tracking/"
+        }
+      ],
+      "@id": "https://worthtrail.app/sv/guides/codex-investment-tracking/#breadcrumbs"
     }
   ]
 }</script>
@@ -189,7 +197,7 @@
       </details>
     </div>
   </header>
-<div class="container-narrow crumbs"><a href="/sv/">Översikt</a> / <span aria-current="page">Registrera aktie- och fondaffärer med Codex</span></div>
+<div class="container-narrow crumbs"><a href="/sv/">Översikt</a> / <a href="/sv/guides/">Guider</a> / <span aria-current="page">Registrera aktie- och fondaffärer med Codex</span></div>
 <main>
   <header class="hero"><div class="hero-compact">
     <h1>Registrera aktie- och fondaffärer med Codex</h1>
@@ -198,10 +206,10 @@
   <div class="page-sections container-narrow"><section><h2>Konfigurera Codex på din dator</h2><ol><li>Öppna Agentåtkomst i WorthTrail. Kopiera slutpunkten och placera dess token i miljövariabeln <code>WORTHTRAIL_MCP_TOKEN</code> som är tillgänglig för din Codex-process.</li><li>Lägg till följande till din Codex användarkonfiguration (<code>~/.codex/config.toml</code>). För en iPhone eller iPad, använd dess visade adress istället för localhost. Spara referenser på din dator.</li><li>Öppna en lokal Codex-session och kontrollera <code>codex mcp list</code>. Be den att lista positioner och deras valutor innan du registrerar något.</li></ol><pre><code>[mcp_servers.worthtrail]
 url = "http://127.0.0.1:47821/mcp"
 bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"</code></pre></section>
-<section><h2>Förhandsgranska en fondinlösen</h2><p>Fråga "Mata detta uttalande till min fond under Mäklare B. Förhandsgranska inlösen av 50 andelar till 1.20, avgift 0.50, i fondens valuta." Codex tillhandahåller det matchade ID:t till <code>record_sell</code>. Kontrollera utförandedatum och återstående enheter. Med inspelning aktiverad, godkänn förhandsgranskningen och be Codex att verifiera den lagrade raden.</p><p>För en lokal uttalandefil, ge klientprogrammet åtkomst endast till den relevanta filen. Be om ett utkast till tvetydiga rader innan du skickar några skrivsamtal. <a href="https://developers.openai.com/codex/mcp/">Codex MCP konfiguration</a>.</p></section><section><h2>Vanliga frågor</h2><h3>Ger anslutning av Codex det handelsbehörighet?</h3><p>Den kan fråga och, med inspelning aktiverad, uppdatera din WorthTrail reskontra. Tjänsten har inga mäklaruppgifter.</p><h3>Varför upphörde ett bekräftat samtal?</h3><p>Kontrollera den aktuella sessionen och token. Begär en ny förhandsvisning, granska raderna igen och skicka den nya koden med oförändrade argument.</p></section><p class="availability">Inbyggda transaktionsbatcher kom till Mac i 1.4.64. iPhone och iPad LAN-sessioner anlände 1.4.65. Regler kontrollerade mot 1.4.69.</p><section><h2>Relaterade guider</h2><ul><li><a href="/sv/mcp/">Se ditt innehav och registrera affärer</a></li><li><a href="/sv/guides/ai-investment-tracker/">Registrera aktie- och fondaffärer med en AI-assistent</a></li><li><a href="/sv/guides/bulk-investment-transactions/">Registrera affärerna från ett kontoutdrag i en omgång</a></li><li><a href="/sv/mcp/tools/transactions/">Värdepappersaffärer och kontotransaktioner</a></li></ul></section>
+<section><h2>Förhandsgranska en fondinlösen</h2><p>Fråga "Mata detta uttalande till min fond under Mäklare B. Förhandsgranska inlösen av 50 andelar till 1.20, avgift 0.50, i fondens valuta." Codex tillhandahåller det matchade ID:t till <code>record_sell</code>. Kontrollera utförandedatum och återstående enheter. Med inspelning aktiverad, godkänn förhandsgranskningen och be Codex att verifiera den lagrade raden.</p><p>För en lokal uttalandefil, ge klientprogrammet åtkomst endast till den relevanta filen. Be om ett utkast till tvetydiga rader innan du skickar några skrivsamtal. <a href="https://developers.openai.com/codex/mcp/">Codex MCP konfiguration</a>.</p></section><section><h2>Vanliga frågor</h2><div class="faq-item"><h3>Ger anslutning av Codex det handelsbehörighet?</h3><p>Den kan fråga och, med inspelning aktiverad, uppdatera din WorthTrail reskontra. Tjänsten har inga mäklaruppgifter.</p></div><div class="faq-item"><h3>Varför upphörde ett bekräftat samtal?</h3><p>Kontrollera den aktuella sessionen och token. Begär en ny förhandsvisning, granska raderna igen och skicka den nya koden med oförändrade argument.</p></div></section><p class="availability">Inbyggda transaktionsbatcher kom till Mac i 1.4.64. iPhone och iPad LAN-sessioner anlände 1.4.65. Regler kontrollerade mot 1.4.69.</p><section><h2>Relaterade guider</h2><ul><li><a href="/sv/mcp/">Se ditt innehav och registrera affärer</a></li><li><a href="/sv/guides/ai-investment-tracker/">Registrera aktie- och fondaffärer med en AI-assistent</a></li><li><a href="/sv/guides/bulk-investment-transactions/">Registrera affärerna från ett kontoutdrag i en omgång</a></li><li><a href="/sv/mcp/tools/transactions/">Värdepappersaffärer och kontotransaktioner</a></li></ul></section>
     <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163">Ladda ner på App Store</a></p>
   </div>
-<p class="page-updated container-narrow">Uppdaterad <time datetime="2026-12-11">2026-12-11</time></p>
+<p class="page-updated container-narrow">Uppdaterad <time datetime="2026-12-12">2026-12-12</time></p>
 </main>
   <footer class="site-footer">
     <div class="container">
@@ -213,6 +221,7 @@ bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"</code></pre></section>
         <a href="/sv/mcp/">Lokal MCP</a>
         <a href="/sv/privacy/">Integritetspolicy</a>
         <a href="/sv/support/">Support</a>
+        <a href="/sv/guides/">Guider</a>
         <a href="/sv/mcp/tools/">Referens för MCP-verktyg</a>
         <a href="/sv/changelog/">Versionshistorik</a>
         <a href="/sv/llms.txt">llms.txt</a>

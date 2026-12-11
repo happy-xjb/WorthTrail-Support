@@ -101,7 +101,7 @@
 返回字段（按记录类型） · `holdings`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string 可选 | 只看此资产的事件。 |
 
 ### 调用示例 · tools/call
@@ -124,7 +124,7 @@
 返回字段（按记录类型） · `records` · `next_offset`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string 可选 | 只看此资产的股息。 |
 | `end_date` | string 可选 | 除息日不晚于此日期。 pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `limit` | integer 可选 | 默认 200。 maximum = 5000 / minimum = 1 |
@@ -153,7 +153,7 @@
 返回字段（按记录类型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `batch_id` | string 必填 | 账单或校正批次的唯一稳定标识。 |
 | `cash_entries` | array[object] 可选 | — |
 | `cash_entries[].amount` | number 必填 | — |
@@ -212,7 +212,7 @@
 返回字段（按记录类型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string 必填 | 未平仓或已平仓持仓。 |
 | `ex_dividend_date` | string 必填 | 账单上的除息日。 pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `gross_amount` | number 必填 |  exclusiveMinimum = 0 |
@@ -254,7 +254,7 @@
 返回字段（按记录类型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `tag_group_id` | string | null 必填 | 从 list_tags 获取；null 表示不使用标签组。 |
 | `confirmation` | string 可选 | 本工具预览返回的确认码。首次请求预览时省略。 |
 
@@ -278,7 +278,7 @@
 返回字段（按记录类型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `ignored` | boolean 必填 | — |
 | `record_id` | string 必填 | 从 list_dividends 获取。 |
 | `confirmation` | string 可选 | 本工具预览返回的确认码。首次请求预览时省略。 |
@@ -304,7 +304,7 @@
 返回字段（按记录类型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `default_id` | string 必填 | 用于默认规则的标签 ID，或 untagged。从 get_dividend_settings 获取。 |
 | `cash_accounts` | object 可选 | 币种代码对应同币种现金账户 ID。null 清除该币种关联，省略的币种保留原账户。 additionalProperties = {"type": ["string", "null"]} |
 | `receipt_method` | string 可选 |  cash · reinvested |
@@ -333,7 +333,7 @@
 返回字段（按记录类型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `record_id` | string 必填 | 从 list_dividends 获取。 |
 | `accept_provider_revision` | boolean 可选 | 采纳行情源修订数据，单独使用，不附其他变更字段。 |
 | `amount_per_unit` | number 可选 | 该记录币种的税前每单位股息。 minimum = 0 |
@@ -369,7 +369,7 @@
 返回字段（按记录类型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string 必填 | 从 get_dividend_settings 获取有股息设置的持仓。 |
 | `cash_account_id` | string | null 可选 | 现金派息时使用的同币种账户；null 表示仅记录收益。 |
 | `receipt_method` | string 可选 |  cash · reinvested |

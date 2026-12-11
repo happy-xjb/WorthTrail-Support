@@ -154,7 +154,7 @@
     "sections": [
       {
         "heading": "Connect from the terminal",
-        "body": "<ol><li>On Mac, open Agent Access. On iPhone or iPad, start the session, permit Local Network access and stay on the Agent Access screen on trusted Wi-Fi or Personal Hotspot.</li><li>On the computer use the URL and token displayed by WorthTrail. For the default Mac port the command below registers a user-scoped server. Substitute the phone’s displayed URL for a LAN session.</li><li>In Claude Code open <code>/mcp</code> to inspect the connection. Ask for <code>get_net_worth</code> and <code>list_positions</code> before enabling writes.</li></ol><pre><code>claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/mcp --header \"Authorization: Bearer YOUR_TOKEN\"</code></pre>"
+        "body": "<ol><li>On Mac, open Agent Access. On iPhone or iPad, start the session, permit Local Network access and stay on the Agent Access screen on trusted Wi-Fi or Personal Hotspot.</li><li>On the computer use the URL and token displayed by WorthTrail. For the default Mac port the command below registers a user-scoped server. Substitute the phone’s displayed URL for a LAN session.</li><li>In Claude Code open <code>/mcp</code> to inspect the connection. Ask for <code>get_net_worth</code> and <code>list_positions</code> before enabling writes.</li></ol><pre><code>claude mcp add --transport http --scope user worthtrail __FACT_MAC_ENDPOINT__ --header \"Authorization: Bearer YOUR_TOKEN\"</code></pre>"
       },
       {
         "heading": "From the first read to a confirmed entry",
@@ -168,7 +168,7 @@
     "faq": [
       [
         "My phone shows an address but Claude cannot connect. What should I check?",
-        "Use the displayed LAN address and port, keep the screen open and use the current token. On a computer, 127.0.0.1 points to the computer itself."
+        "Use the displayed LAN address and port, keep the screen open and use the current token. On a computer, __FACT_MAC_HOST__ points to the computer itself."
       ]
     ],
     "related": [
@@ -183,11 +183,11 @@
     "title": "Connect Codex to an investment ledger over MCP | WorthTrail",
     "h1": "Record stock and fund transactions with Codex",
     "description": "Configure a local Codex MCP connection, check your portfolio and review a historical fund transaction before it is recorded.",
-    "lead": "A local Codex client can read WorthTrail over Streamable HTTP and prepare transaction entries. Use a computer with access to the Mac loopback endpoint or to the iPhone or iPad’s active private-network session.",
+    "lead": "A local Codex client can read WorthTrail over __FACT_MCP_TRANSPORT__ and prepare transaction entries. Use a computer with access to the Mac loopback endpoint or to the iPhone or iPad’s active private-network session.",
     "sections": [
       {
         "heading": "Configure Codex on your computer",
-        "body": "<ol><li>Open Agent Access in WorthTrail. Copy the endpoint and place its token in the environment variable <code>WORTHTRAIL_MCP_TOKEN</code> available to your Codex process.</li><li>Add the following to your Codex user config (<code>~/.codex/config.toml</code>). For an iPhone or iPad, use its displayed address instead of localhost. Keep credentials on your computer.</li><li>Open a local Codex session and check <code>codex mcp list</code>. Ask it to list positions and their currencies before recording anything.</li></ol><pre><code>[mcp_servers.worthtrail]\nurl = \"http://127.0.0.1:47821/mcp\"\nbearer_token_env_var = \"WORTHTRAIL_MCP_TOKEN\"</code></pre>"
+        "body": "<ol><li>Open Agent Access in WorthTrail. Copy the endpoint and place its token in the environment variable <code>WORTHTRAIL_MCP_TOKEN</code> available to your Codex process.</li><li>Add the following to your Codex user config (<code>~/.codex/config.toml</code>). For an iPhone or iPad, use its displayed address instead of localhost. Keep credentials on your computer.</li><li>Open a local Codex session and check <code>codex mcp list</code>. Ask it to list positions and their currencies before recording anything.</li></ol><pre><code>[mcp_servers.worthtrail]\nurl = \"__FACT_MAC_ENDPOINT__\"\nbearer_token_env_var = \"WORTHTRAIL_MCP_TOKEN\"</code></pre>"
       },
       {
         "heading": "Preview a fund redemption",

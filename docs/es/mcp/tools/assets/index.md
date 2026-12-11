@@ -64,7 +64,7 @@ Esta herramienta muestra una vista previa antes de registrar el siguiente cambio
 Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo` · `asset_id`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string Requerido | Código de moneda ISO. |
 | `name` | string Requerido | Nombre del activo. maxLength = 100 / minLength = 1 |
 | `price` | number Requerido | Valor actual por unidad. exclusiveMinimum = 0 |
@@ -99,7 +99,7 @@ Esta herramienta muestra una vista previa antes de registrar el siguiente cambio
 Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo` · `asset_id`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `quantity` | number Requerido | Unidades retenidas. exclusiveMinimum = 0 |
 | `result_id` | string Requerido | Desde search_assets, como yahooFinance-ETN. |
 | `allow_duplicate` | boolean Opcional | El valor predeterminado es false, que rechaza una lista que ya se tiene. true agrega una posición separada del mismo listado, como una en otra cuenta. |
@@ -134,7 +134,7 @@ Verificaciones antes de registrar hasta 50 posiciones de apertura cotizadas. Una
 Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo` · `asset_ids`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `items` | array[object] Requerido |  maxItems = 50 / minItems = 1 |
 | `items[].quantity` | number Requerido | Unidades retenidas. exclusiveMinimum = 0 |
 | `items[].result_id` | string Requerido | Desde search_assets, como yahooFinance-ETN. |
@@ -174,7 +174,7 @@ Esta herramienta muestra una vista previa antes de registrar el siguiente cambio
 Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Requerido | Una posición abierta (ni efectivo ni depósito a plazo), desde list_positions. |
 | `cash_account_id` | string Opcional | Cuenta de efectivo opcional en la misma moneda que recibe los ingresos. |
 | `date` | string Opcional | Cuándo sucedió: ISO 8601 (hora local si no hay compensación), o YYYY-MM-DD para el mediodía de ese día. El valor predeterminado es ahora. No puede ser en el futuro. |
@@ -204,7 +204,7 @@ Esta herramienta muestra una vista previa antes de registrar el siguiente cambio
 Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Requerido | Desde list_positions. |
 | `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener la vista previa. |
 
@@ -228,7 +228,7 @@ Esta herramienta muestra una vista previa antes de registrar el siguiente cambio
 Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Requerido | El activo valorado manualmente. |
 | `record_id` | string Requerido | Desde list_asset_prices. |
 | `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener la vista previa. |
@@ -254,7 +254,7 @@ Esta herramienta muestra una vista previa antes de registrar el siguiente cambio
 Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `group_id` | string Requerido | Desde list_tags. |
 | `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener la vista previa. |
 
@@ -278,7 +278,7 @@ La respuesta contiene el historial de precios y los ID de registro de un activo 
 Campos de resultados (según corresponda) · `asset` · `currency` · `current_price` · `prices`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Requerido | Un activo valorado manualmente, desde list_positions. |
 
 ### Ejemplo de llamada · tools/call
@@ -301,7 +301,7 @@ La respuesta contiene posiciones cerradas y depósitos liquidados con fechas de 
 Campos de resultados (según corresponda) · `positions` · `next_offset`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `end_date` | string Opcional | Cerrado en o antes de este día. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `limit` | integer Opcional | El valor predeterminado es 200. maximum = 2000 / minimum = 1 |
 | `offset` | integer Opcional | Filas para saltar, para la página siguiente. El valor predeterminado es 0. minimum = 0 |
@@ -327,7 +327,7 @@ La respuesta contiene un historial paginado de activos y pasivos eliminados y re
 Campos de resultados (según corresponda) · `records` · `next_offset`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `limit` | integer Opcional | El valor predeterminado es 200. maximum = 2000 / minimum = 1 |
 | `offset` | integer Opcional | Filas para saltar, para la página siguiente. El valor predeterminado es 0. minimum = 0 |
 
@@ -370,7 +370,7 @@ Esta herramienta muestra una vista previa antes de registrar el siguiente cambio
 Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Requerido | Un activo valorado manualmente, desde list_positions. |
 | `price` | number Requerido | Valor por unidad en la moneda del activo. exclusiveMinimum = 0 |
 | `date` | string Opcional | El día, YYYY-MM-DD. Los valores predeterminados son hoy; no puede ser en el futuro o antes de que se agregara el activo. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -397,7 +397,7 @@ Esta herramienta muestra una vista previa antes de registrar el siguiente cambio
 Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `name` | string Requerido | Nombre del grupo, como Cuenta o Riesgo. maxLength = 50 / minLength = 1 |
 | `tags` | array[string] Requerido | Las etiquetas del grupo, en orden. maxItems = 50 / minItems = 1 |
 | `group_id` | string Opcional | Grupo opcional para editar, desde list_tags. |
@@ -427,7 +427,7 @@ La respuesta contiene instrumentos de mercado coincidentes e ID de resultados. L
 Campos de resultados (según corresponda) · `results`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `query` | string Requerido | Un símbolo o nombre, como AAPL, D o 贵州茅台. maxLength = 100 / minLength = 1 |
 | `currency` | string Opcional | Filtro de moneda opcional en los resultados de búsqueda. |
 | `source` | string Opcional | Filtro de fuente de datos opcional para buscar solo esa fuente. yahooFinance · webull · binance · okx · twse · sinaFinance · bankWealth |
@@ -453,7 +453,7 @@ Esta herramienta muestra una vista previa antes de registrar el siguiente cambio
 Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Requerido | Desde list_positions. |
 | `added_date` | string Opcional | Cuándo comenzó a mantener el activo (inicio del saldo de una cuenta de efectivo), ISO 8601 o YYYY-MM-DD (mediodía, hora local). Puede moverse antes o después sólo hasta su primera operación o entrada de efectivo. Moverlo no mueve la operación que abrió la posición; cambia eso con update_transaction. |
 | `name` | string Opcional | Nuevo nombre. Para un activo de mercado, una cadena vacía vuelve al nombre del mercado. maxLength = 100 |
@@ -482,7 +482,7 @@ Esta herramienta muestra una vista previa antes de registrar el siguiente cambio
 Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Requerido | Una posición cerrada, desde list_closed_positions. |
 | `date` | string Opcional | Cuándo sucedió: ISO 8601 (hora local si no hay compensación), o YYYY-MM-DD para el mediodía de ese día. El valor predeterminado es ahora. No puede ser en el futuro. |
 | `fee` | number | null Opcional | Tarifa de transacción de cierre actualizada en la moneda de la posición; pase null para borrar. Sólo se aplica cuando existe una operación de cierre. minimum = 0 |

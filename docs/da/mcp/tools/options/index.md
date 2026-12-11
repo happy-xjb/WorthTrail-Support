@@ -65,7 +65,7 @@ Dette værktøj viser et eksempel, før det registrerer følgende ændring: tild
 Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type og krav | Betydning, standarder og begrænsninger |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Påkrævet | Den åbne indstillingsposition fra list_positions. |
 | `adjust_stock_cost_by_premium` | boolean Valgfrit | Når du køber aktier, skal du rulle optionens nettopræmie ind i aktiens omkostningsgrundlag (IBKR-konventionen) og sætte option realiseret P&L til 0. Standard er true. |
 | `cash_account_id` | string Valgfrit | Valgfri kontantkonto i samme valuta, der betaler for erhvervede aktier eller modtager salgsprovenuet. |
@@ -100,7 +100,7 @@ Dette værktøj viser et eksempel, før det registrerer følgende ændring: lukn
 Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type og krav | Betydning, standarder og begrænsninger |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Påkrævet | Den åbne indstillingsposition fra list_positions. |
 | `date` | string Valgfrit | Hvornår det skete: ISO 8601 (lokal tid, hvis ingen forskydning) eller YYYY-MM-DD for middag den dag. Standard til nu. Kan ikke være i fremtiden. |
 | `fee` | number Valgfrit | Valgfrit udløbs-/afregningsgebyr i kontraktvalutaen. minimum = 0 |
@@ -128,7 +128,7 @@ Svaret indeholder optionudløb og matchende kontrakter for en underliggende, med
 Resultatfelter (hvis relevant) · `underlying` · `expirations` · `contracts`
 
 | Parameter | Type og krav | Betydning, standarder og begrænsninger |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `underlying` | string Påkrævet | Underliggende ticker-symbol, såsom AMD, KO, META eller AAPL. maxLength = 30 / minLength = 1 |
 | `expiration` | string Valgfrit | Valgfri udløbsdato (YYYY-MM-DD). Udelad for at angive tilgængelige udløb og den nærmeste kæde. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `max_strike` | number Valgfrit | Valgfrit maksimalt strikeprisfilter. minimum = 0 |

@@ -48,7 +48,7 @@ Your data is stored locally on your device using Apple SwiftData. Optional multi
 
 ## How does pricing work? Is there a one-time purchase?
 
-Yes. The free tier includes all features for up to 10 items (assets, cash accounts, and liabilities combined). WorthTrail Pro removes the 10-item cap only: US$2.99/month, US$19.99/year, or US$49.99 one-time Lifetime (equalized across 175 App Store storefronts, e.g., ¥22/month, ¥148/year, ¥328 Lifetime in mainland China).
+Yes. The free tier includes all features for up to 10 items (assets, cash accounts, and liabilities combined). WorthTrail Pro removes the 10-item cap only: US$2.99/month, US$19.99/year, or US$49.99 one-time Lifetime. U.S. reference prices. Prices vary by region due to App Store exchange rates and taxes. Check the App Store for your actual price.
 
 ## What asset types and markets are supported?
 
@@ -72,6 +72,10 @@ Yes. You can export password-encrypted local backups (and restore them anytime),
 
 ## Which platforms are supported?
 
-WorthTrail is available on iPhone, iPad, and Mac via the [Apple App Store](https://apps.apple.com/app/id6777620163). It is localized in 45+ languages. Android and web versions are not currently available.
+WorthTrail is available on iPhone, iPad, and Mac via the [Apple App Store](https://apps.apple.com/app/id6777620163). It is localized in 44 languages. Android and web versions are not currently available.
+
+## Who is WorthTrail for?
+
+WorthTrail suits Apple users who want to track investments across markets and currencies without sharing bank or brokerage credentials, or prefer an optional one-time purchase. If automatic Plaid transaction feeds, daily expense budgeting, Android, or web access are essential, WorthTrail does not offer them.
 
 Updated 2026-12-12

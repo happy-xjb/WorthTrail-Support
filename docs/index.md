@@ -5,7 +5,7 @@ Net worth and investment tracking for Apple devices
 # Track net worth without linking a bank
 
 WorthTrail brings your holdings, cash, deposits and debt into a private ledger. See what drives investment gains, track dividends and plan for FIRE across accounts and currencies.
-[Download on the App Store](https://apps.apple.com/app/id6777620163) [Compare Alternatives](https://worthtrail.app/vs/) No bank login / no Plaid All features free (up to 10 items) $49.99 lifetime option WorthTrail 1.4.69 (iOS) Zero Plaid No bank or brokerage credentials ever 45+ Languages Multi-currency automatic FX conversion $49.99 Once Optional one-time lifetime unlock Local MCP Built-in AI agent server (Mac & iOS LAN)
+[Download on the App Store](https://apps.apple.com/app/id6777620163) [Compare Alternatives](https://worthtrail.app/vs/) No bank login / no Plaid All features free (up to 10 items) US$49.99 lifetime option WorthTrail 1.4.69 (iOS) Zero Plaid No bank or brokerage credentials ever 44 Languages Multi-currency automatic FX conversion US$49.99 Once Optional one-time lifetime unlock Local MCP Built-in AI agent server (Mac & iOS LAN)
 
 Inside WorthTrail
 
@@ -39,7 +39,7 @@ Model Context Protocol · iPhone, iPad & Mac
 
 ## Read your holdings and record trades with AI
 
-Connect a local Claude Code or Codex client. Check account tags and holdings, then review individual fills or one batch of up to 100 supported transactions. The built-in MCP server runs on Mac loopback or in a foreground iPhone or iPad session on your private network.
+Connect a local Claude Code or Codex client. Check account tags and holdings, then review individual fills or one batch of up to 100 supported transactions. The built-in MCP server runs on Mac loopback or in a foreground iPhone or iPad session on your private network. WorthTrail does not relay MCP data through a cloud server.
 
 Safety by design: Off by default, local-only (Mac loopback or private LAN on iOS), read-only unless you explicitly enable writes, and every write requires a two-step preview and confirmation code.
 
@@ -49,18 +49,22 @@ Transparent Terms
 
 ## Every feature is free. Pay only if you hold more than 10 items.
 
-iCloud sync, dividends, FIRE, rebalancing, reports, widgets, and Local MCP are all included in the free tier. WorthTrail Pro only removes the 10-item cap.
-Free $0
+The free plan includes every feature. WorthTrail Pro only removes the 10-item limit.
+Free US$0
 
-Up to 10 items (assets, cash accounts & liabilities combined). Every feature unlocked with no trial traps.
-Pro Subscription $19.99 / year
+All features for up to 10 items (assets, cash accounts, and liabilities combined).
+Pro Subscription US$19.99 / year
 
-Unlimited assets & liabilities. Also available monthly at $2.99/mo (mainland China: ¥22/mo or ¥148/yr).
-Pro Lifetime $49.99 once
+Removes the item limit. Also available at US$2.99/month.
+Pro Lifetime US$49.99 once
 
-One-time purchase for unlimited assets forever (mainland China: ¥328). Regional prices equalized by Apple across 175 storefronts.
+One-time purchase that removes the item limit.
+
+U.S. reference prices. Prices vary by region due to App Store exchange rates and taxes. Check the App Store for your actual price.
 
 ## Portfolio guides and technical documentation
+
+[Investment tracking and MCP guides](https://worthtrail.app/guides/)
 
 - [Frequently Asked Questions & Product Facts](https://worthtrail.app/faq/) — asset coverage, data sources, privacy, and pricing.
 - [WorthTrail vs Monarch Money, Copilot Money, Kubera & Spreadsheets](https://worthtrail.app/vs/) — honest side-by-side comparison.

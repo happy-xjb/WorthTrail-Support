@@ -62,7 +62,7 @@ Det här verktyget visar en förhandsgranskning innan det registrerar följande 
 Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `transaction_id` | string Obligatoriskt | Från list_transactions eller list_liability_transactions. |
 | `confirmation` | string Valfritt | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
 
@@ -86,7 +86,7 @@ Svaret innehåller en portföljövergripande tidslinje filtrerad efter datum, in
 Resultatfält (i tillämpliga fall) · `records` · `next_offset`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Valfritt | Endast poster som involverar denna tillgång, öppna eller stängda. |
 | `category` | string Valfritt |  trades · corporateActions · cash · income · liabilities · termDeposits |
 | `end_date` | string Valfritt | På eller före denna dag. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -117,7 +117,7 @@ Svaret innehåller affärer och korrigeringar för ett innehav eller poster för
 Resultatfält (i tillämpliga fall) · `asset` · `cash_account` · `currency` · `trades` · `entries`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obligatoriskt | Ett öppet eller stängt depå eller kontantkonto, från list_positions eller list_closed_positions. |
 | `limit` | integer Valfritt | Standard är 50. maximum = 500 / minimum = 1 |
 
@@ -141,7 +141,7 @@ Kontrollerar 1–100 transaktioner i den angivna beställningen. Resultatet inne
 Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `items` | array[object] Obligatoriskt | Lista över transaktioner i exekutionsorder. Varje rad kräver type (cash_change, cash_interest, cash_fee, cash_transfer, buy eller sell) och parametrarna för motsvarande individuella verktyg. Utelämna confirmation inuti varje rad. maxItems = 100 / minItems = 1 |
 | `confirmation` | string Valfritt | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
 
@@ -186,7 +186,7 @@ Visar en förhandsvisning av ett aktieköp eller en bekräftad teckning av fonda
 Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obligatoriskt | Innehavet, från list_positions. |
 | `quantity` | number Obligatoriskt | Handlade andelar. exclusiveMinimum = 0 |
 | `cash_account_id` | string Valfritt | Valfritt kontantkonto i samma valuta som betalar för ett köp eller tar emot en försäljning. |
@@ -221,7 +221,7 @@ Det här verktyget visar en förhandsgranskning innan det registrerar följande 
 Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Obligatoriskt | Signerat belopp i kontots valuta. |
 | `cash_account_id` | string Obligatoriskt | ID för kontantkontot. Använd list_positions och välj en post med kind = cash. |
 | `date` | string Valfritt | När det hände: ISO 8601 (lokal tid om ingen offset), eller YYYY-MM-DD för middag den dagen. Standard till nu. Kan inte vara i framtiden. |
@@ -249,7 +249,7 @@ Det här verktyget visar en förhandsgranskning innan det registrerar följande 
 Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Obligatoriskt | Positivt avgiftsbelopp i kontots valuta. exclusiveMinimum = 0 |
 | `cash_account_id` | string Obligatoriskt | ID för kontot från vilket avgiften dras. Använd list_positions och välj en post med kind = cash. |
 | `asset_id` | string Valfritt | Valfri innehav av denna avgift avser (till exempel en ADR-vårdnadsavgift). |
@@ -278,7 +278,7 @@ Det här verktyget visar en förhandsgranskning innan det registrerar följande 
 Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Obligatoriskt | Positivt räntebelopp i kontots valuta. exclusiveMinimum = 0 |
 | `cash_account_id` | string Obligatoriskt | ID för kontot krediterat med ränta. Använd list_positions och välj en post med kind = cash. |
 | `date` | string Valfritt | När det hände: ISO 8601 (lokal tid om ingen offset), eller YYYY-MM-DD för middag den dagen. Standard till nu. Kan inte vara i framtiden. |
@@ -306,7 +306,7 @@ Det här verktyget visar en förhandsgranskning innan det registrerar följande 
 Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Obligatoriskt | Belopp som lämnar källkontot i källvalutan. exclusiveMinimum = 0 |
 | `from_cash_account_id` | string Obligatoriskt | Kontot pengarna lämnar. |
 | `to_cash_account_id` | string Obligatoriskt | Kontot pengarna kommer in på. |
@@ -341,7 +341,7 @@ Det här verktyget visar en förhandsgranskning innan det registrerar följande 
 Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obligatoriskt | Ett börsnoterat innehav, från list_positions. |
 | `denominator` | integer Obligatoriskt | Antal aktier före bolagsåtgärden: 1 för en 3-för-1 dela, 5 för en 1-för-5 omvänd split, eller 10 för 2 bonusaktier per 10 hölls. Måste skilja sig från numerator. minimum = 1 |
 | `ex_date` | string Obligatoriskt | Ex-datumet (YYYY-MM-DD) när spliten eller bonusemissionen träder i kraft. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -373,7 +373,7 @@ Visar en förhandsvisning av en försäljning av aktier eller inlösen av fondan
 Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obligatoriskt | Innehavet, från list_positions. |
 | `quantity` | number Obligatoriskt | Handlade andelar. exclusiveMinimum = 0 |
 | `cash_account_id` | string Valfritt | Valfritt kontantkonto i samma valuta som betalar för ett köp eller tar emot en försäljning. |
@@ -406,7 +406,7 @@ Det här verktyget visar en förhandsgranskning innan det registrerar följande 
 Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obligatoriskt | Ett innehav, från list_positions. |
 | `quantity` | number Obligatoriskt | Mottagna enheter. exclusiveMinimum = 0 |
 | `date` | string Valfritt | När det hände: ISO 8601 (lokal tid om ingen offset), eller YYYY-MM-DD för middag den dagen. Standard till nu. Kan inte vara i framtiden. |
@@ -434,7 +434,7 @@ Det här verktyget visar en förhandsgranskning innan det registrerar följande 
 Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `transaction_id` | string Obligatoriskt | Ett kontantinmatnings-id från list_transactions. |
 | `amount` | number Valfritt | Nytt belopp i postens valuta. För manualAdjustment, använd ett signerat belopp. För openingBalance, använd noll eller ett positivt belopp. Överföringar och valutaväxling kräver ett positivt belopp. |
 | `date` | string Valfritt | När det hände: ISO 8601 (lokal tid om ingen offset), eller YYYY-MM-DD för middag den dagen. Standard till nu. Kan inte vara i framtiden. |
@@ -465,7 +465,7 @@ Det här verktyget visar en förhandsgranskning innan det registrerar följande 
 Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `transaction_id` | string Obligatoriskt | En köp-, sälj- eller innehavskorrigering, från list_transactions. |
 | `action` | string Valfritt | Om den utelämnas behålls den befintliga handelsriktningen. Utelämna detta fält för en positionskorrigering. buy · sell |
 | `average_cost` | number | null Valfritt | En innehavskorrektions genomsnittliga kostnad per enhet; null låter det utarbetas till marknadspriset. Endast för en placeringspositionskorrigering. minimum = 0 |

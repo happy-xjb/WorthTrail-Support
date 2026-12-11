@@ -35,4 +35,4 @@ Verificado com WorthTrail 1.4.69 para iOS/iPadOS 17+ e macOS 14+.
 
 [Descarregar na App Store](https://apps.apple.com/app/id6777620163)
 
-Atualizado em 2026-12-11
+Atualizado em 2026-12-12

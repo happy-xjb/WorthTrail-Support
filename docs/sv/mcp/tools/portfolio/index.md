@@ -56,7 +56,7 @@ Det här verktyget visar en förhandsgranskning innan det registrerar följande 
 Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `snapshot_ids` | array[string] Obligatoriskt | Id från list_snapshot_records. maxItems = 500 / minItems = 1 |
 | `confirmation` | string Valfritt | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
 
@@ -82,7 +82,7 @@ Svaret innehåller medlemmarnas tillgångar och skulder, nettovärde och vikter 
 Resultatfält (i tillämpliga fall) · `tag_group` · `total_assets` · `groups`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `tag_group_id` | string Obligatoriskt | Från list_tags. |
 | `currency` | string Valfritt | ISO-valutakod att rapportera belopp i. Standardinställning till användarens basvaluta. |
 
@@ -106,7 +106,7 @@ Svaret innehåller daterade kvantiteter, priser, kostnad, värde och väntande u
 Resultatfält (i tillämpliga fall) · `asset_id` · `days` · `next_offset`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obligatoriskt | Från list_positions, list_closed_positions eller en ögonblicksbild. |
 | `currency` | string Valfritt | ISO-valutakod att rapportera belopp i. Standardinställning till användarens basvaluta. |
 | `end_date` | string Valfritt | Sista dagen, inklusive. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -135,7 +135,7 @@ Listar kostnaden och marknadsvärdet för positioner med en registrerad inköpsk
 Resultatfält (i tillämpliga fall) · `holdings` · `cost_basis` · `unrealized_gain` · `closed_positions_realized_gain`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string Valfritt | ISO-valutakod att rapportera belopp i. Standardinställning till användarens basvaluta. |
 
 ### Anropsexempel · tools/call
@@ -156,7 +156,7 @@ Svaret innehåller kalenderperioder med resultat, avkastning och slutvärde, eve
 Resultatfält (i tillämpliga fall) · `period` · `scope` · `periods` · `next_offset`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Valfritt | Används när scope = asset. |
 | `currency` | string Valfritt | ISO-valutakod att rapportera belopp i. Standardinställning till användarens basvaluta. |
 | `end_date` | string Valfritt | Endast mens som börjar på eller före denna dag. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -210,7 +210,7 @@ Visar den aktuella och maximala nedgången och datumen för topp, dal och återh
 Resultatfält (i tillämpliga fall) · `current_drawdown` · `maximum_drawdown` · `declines`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `range` | string Obligatoriskt | 1W, 1M, 3M, 6M och 1Y slutar nu; MTD och YTD börjar på månaden eller året; ALL täcker hela historien; CUSTOM behöver start_date och end_date. 1W · 1M · MTD · 3M · YTD · 6M · 1Y · ALL · CUSTOM |
 | `asset_id` | string Valfritt | Används när scope = asset. |
 | `currency` | string Valfritt | ISO-valutakod att rapportera belopp i. Standardinställning till användarens basvaluta. |
@@ -241,7 +241,7 @@ Visar växelkurser mot den amerikanska dollarn och basvalutan och identifierar d
 Resultatfält (i tillämpliga fall) · `units_per_usd` · `value_in_base_currency` · `base_currency`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `date` | string Valfritt | En förfluten dag; sina dagliga rekordkurser. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 
 ### Anropsexempel · tools/call
@@ -281,7 +281,7 @@ Visar nettoförmögenhet, tillgångar, skulder, antal innehav och resultat för 
 Resultatfält (i tillämpliga fall) · `net_worth` · `total_assets` · `total_liabilities` · `positions_with_cost` · `unrealized_gain` · `today_change`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string Valfritt | ISO-valutakod att rapportera belopp i. Standardinställning till användarens basvaluta. |
 
 ### Anropsexempel · tools/call
@@ -304,7 +304,7 @@ Visar start- och slutvärderingarna, värdeförändringen och investeringsavkast
 Resultatfält (i tillämpliga fall) · `scope` · `range` · `current_value` · `start_value` · `end_value` · `change`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `range` | string Obligatoriskt | 1W, 1M, 3M, 6M och 1Y slutar nu; MTD och YTD börjar på månaden eller året; ALL täcker hela historien; CUSTOM behöver start_date och end_date. 1W · 1M · MTD · 3M · YTD · 6M · 1Y · ALL · CUSTOM |
 | `asset_id` | string Valfritt | Används när scope = asset. |
 | `currency` | string Valfritt | ISO-valutakod att rapportera belopp i. Standardinställning till användarens basvaluta. |
@@ -337,7 +337,7 @@ Visar positioner, utestående skulder och växelkurser i den valda ögonblicksbi
 Resultatfält (i tillämpliga fall) · `date` · `assets` · `liabilities` · `exchange_rates_to_usd` · `completeness`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string Valfritt | ISO-valutakod att rapportera belopp i. Standardinställning till användarens basvaluta. |
 | `date` | string Valfritt | En dag; dess dagliga rekord används. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `snapshot_id` | string Valfritt | Ett rekord från list_snapshot_records. |
@@ -362,7 +362,7 @@ Svaret innehåller daterade nettoförmögenhet, tillgångar och skuldvärden och
 Resultatfält (i tillämpliga fall) · `currency` · `day_count` · `points`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string Valfritt | ISO-valutakod att rapportera belopp i. Standardinställning till användarens basvaluta. |
 | `end_date` | string Valfritt | Sista dagen, inklusive. Standard till idag. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `max_points` | integer Valfritt | Standard är 120. maximum = 20000 / minimum = 2 |
@@ -388,7 +388,7 @@ Svaret innehåller det totala skuldsaldot i rapporteringsvalutan och individuell
 Resultatfält (i tillämpliga fall) · `currency` · `total` · `liabilities`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string Valfritt | ISO-valutakod att rapportera belopp i. Standardinställning till användarens basvaluta. |
 
 ### Anropsexempel · tools/call
@@ -409,7 +409,7 @@ Listar öppna investeringspositioner och kontantkonton med deras ID, ursprunglig
 Resultatfält (i tillämpliga fall) · `currency` · `as_of` · `positions`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `category` | string Valfritt | Endast positioner i denna kategori. `custom` täcker kontanter, inlåning och manuellt värderade tillgångar. stock · bond · option · future · fund · crypto · custom |
 | `currency` | string Valfritt | ISO-valutakod att rapportera belopp i. Standardinställning till användarens basvaluta. |
 
@@ -433,7 +433,7 @@ Svaret innehåller daterade postidentifierare och källor för ögonblicksbildsd
 Resultatfält (i tillämpliga fall) · `currency` · `records`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `end_date` | string Valfritt | Sista dagen, YYYY-MM-DD. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `limit` | integer Valfritt | Standard är 100. maximum = 500 / minimum = 1 |
 | `start_date` | string Valfritt | Första dagen, YYYY-MM-DD. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -458,7 +458,7 @@ Det här verktyget visar en förhandsgranskning innan det registrerar följande 
 Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string Obligatoriskt | ISO 4217 valutakod, till exempel USD eller CNY. |
 | `confirmation` | string Valfritt | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
 
@@ -482,7 +482,7 @@ Det här verktyget visar en förhandsgranskning innan det registrerar följande 
 Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `annual_contribution` | number | null Valfritt | Läggs till varje år, i basvalutan; null är automatiskt (det som har kommit in utifrån under de senaste tolv månaderna). minimum = 0 |
 | `annual_spending` | number Valfritt | Årliga utgifter i basvalutan. exclusiveMinimum = 0 |
 | `birth_year` | integer | null Valfritt | Med plan_to_age, planera till den åldern; både null att planera utifrån enbart uttagsfrekvensen. |

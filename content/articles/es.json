@@ -1,8 +1,8 @@
 {
   "guides/ai-investment-tracker": {
-    "title": "Registrar operaciones con acciones y fondos con un asistente de IA | WorthTrail",
+    "title": "Registrar inversiones con IA | WorthTrail",
     "h1": "Registrar operaciones con acciones y fondos con un asistente de IA",
-    "description": "Convierta una operación en sus propias palabras en una entrada de cartera. Haga coincidir la posición de inversión, verifique las unidades, las tarifas y la liquidación en efectivo, luego apruebe la escritura en su cliente MCP.",
+    "description": "Convierta una operación en sus propias palabras en una entrada de cartera.",
     "lead": "Cuéntale a un asistente conectado lo que compraste o vendiste. WorthTrail encuentra el efecto en su diario de inversiones y devuelve una vista previa. Tú decides si grabarlo. La participación resultante se sitúa junto a su efectivo, depósitos y deudas en el patrimonio neto.",
     "sections": [
       {
@@ -38,9 +38,9 @@
     "availability": "Los lotes de transacciones nativas llegaron a Mac en 1.4.64. Las sesiones LAN iPhone y iPad llegaron en 1.4.65. Reglas comparadas con {version}."
   },
   "guides/bulk-investment-transactions": {
-    "title": "Registrar por lotes las operaciones de un extracto del bróker | WorthTrail",
+    "title": "Registrar operaciones en lote | WorthTrail",
     "h1": "Registrar por lotes las operaciones de un extracto del bróker",
-    "description": "Importe el historial de transacciones de fondos y acciones a través de un cliente de IA. Vea los seis tipos de filas admitidos, el límite de 100 fila, el manejo de fallas y las comprobaciones de duplicados.",
+    "description": "Importe el historial de transacciones de fondos y acciones a través de un cliente de IA.",
     "lead": "Un asistente puede leer una declaración que usted comparte, preparar filas y llamar a la herramienta por lotes nativa de WorthTrail. Una aprobación cubre 1–100 filas. Utilice el CSV y los importadores de capturas de pantalla en el dispositivo cuando tenga una lista de las existencias actuales.",
     "sections": [
       {
@@ -81,7 +81,7 @@
     "availability": "Los lotes de transacciones nativas llegaron a Mac en 1.4.64. Las sesiones LAN iPhone y iPad llegaron en 1.4.65. Reglas comparadas con {version}."
   },
   "guides/multi-account-portfolio": {
-    "title": "Consultar posiciones, efectivo y deudas de varias cuentas | WorthTrail",
+    "title": "Combinar varias cuentas de inversión | WorthTrail",
     "h1": "Consultar posiciones, efectivo y deudas de varias cuentas",
     "description": "Agrupe acciones, fondos y efectivo por cuenta, compare posiciones entre plataformas y conviértalas a una moneda base para obtener un patrimonio neto consolidado.",
     "lead": "Puede realizar un seguimiento de varios corredores, una plataforma de fondos, depósitos y una hipoteca juntos sin conectar ninguna de esas cuentas. Las etiquetas de cuenta conservan el lugar al que pertenece cada posición. Las cotizaciones de mercado y las tasas FX valoran las posiciones de inversión que registre.",
@@ -114,9 +114,9 @@
     "availability": "Verificado con WorthTrail {version} para iOS/iPadOS 17+ y macOS 14+."
   },
   "guides/investment-performance": {
-    "title": "Entender la evolución de las posiciones y su rentabilidad | WorthTrail",
+    "title": "Entender la rentabilidad de la cartera | WorthTrail",
     "h1": "Entender la evolución de las posiciones y su rentabilidad",
-    "description": "Siga la base de costos, ganancias sobre ventas y ganancias no realizadas sobre acciones abiertas y posiciones de fondos. Compare las ganancias del período con el patrimonio neto y los flujos de efectivo.",
+    "description": "Siga la base de costos, ganancias sobre ventas y ganancias no realizadas sobre acciones abiertas y posiciones de fondos.",
     "lead": "WorthTrail muestra lo que posee hoy y su desempeño a lo largo del tiempo. Los costos de apertura y las operaciones con precios respaldan los informes basados en costos. Los registros diarios y los flujos de efectivo respaldan el calendario de ganancias y la curva de desempeño.",
     "sections": [
       {
@@ -147,14 +147,14 @@
     "availability": "Verificado con WorthTrail {version} para iOS/iPadOS 17+ y macOS 14+."
   },
   "guides/claude-mcp-net-worth-tracker": {
-    "title": "Consultar la cartera y registrar operaciones con Claude Code | WorthTrail",
+    "title": "Conectar Claude Code mediante MCP | WorthTrail",
     "h1": "Consultar la cartera y registrar operaciones con Claude Code",
-    "description": "Conecte Claude Code a WorthTrail en Mac o a un iPhone o iPad en primer plano. Primero verifique el patrimonio neto y luego obtenga una vista previa de una entrada de acciones o fondos.",
+    "description": "Conecte Claude Code a WorthTrail en Mac o a un iPhone o iPad en primer plano.",
     "lead": "Utilice Claude Code en la computadora que pueda alcanzar WorthTrail. Comience con una lectura como \"¿Cuáles son mis activos y pasivos totales?\" Habilite la grabación cuando desee que Claude redacte y aplique asientos contables.",
     "sections": [
       {
         "heading": "Conectar desde la terminal",
-        "body": "<ol><li>En Mac, abra Acceso de agentes. En iPhone o iPad, inicie la sesión, permita el acceso a la red local y permanezca en la pantalla Acceso de agentes en Wi-Fi o punto de acceso personal confiable.</li><li>En la computadora, use la URL y el token que se muestran en WorthTrail. Para el puerto Mac predeterminado, el siguiente comando registra un servidor de ámbito de usuario. Sustituya la URL que se muestra en el teléfono por una sesión LAN.</li><li>En Claude Code abra <code>/mcp</code> para inspeccionar la conexión. Solicite <code>get_net_worth</code> y <code>list_positions</code> antes de habilitar las escrituras.</li></ol><pre><code>claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/mcp --header \"Authorization: Bearer YOUR_TOKEN\"</code></pre>"
+        "body": "<ol><li>En Mac, abra Acceso de agentes. En iPhone o iPad, inicie la sesión, permita el acceso a la red local y permanezca en la pantalla Acceso de agentes en Wi-Fi o punto de acceso personal confiable.</li><li>En la computadora, use la URL y el token que se muestran en WorthTrail. Para el puerto Mac predeterminado, el siguiente comando registra un servidor de ámbito de usuario. Sustituya la URL que se muestra en el teléfono por una sesión LAN.</li><li>En Claude Code abra <code>/mcp</code> para inspeccionar la conexión. Solicite <code>get_net_worth</code> y <code>list_positions</code> antes de habilitar las escrituras.</li></ol><pre><code>claude mcp add --transport http --scope user worthtrail __FACT_MAC_ENDPOINT__ --header \"Authorization: Bearer YOUR_TOKEN\"</code></pre>"
       },
       {
         "heading": "Desde la primera lectura hasta una entrada confirmada",
@@ -168,7 +168,7 @@
     "faq": [
       [
         "Mi teléfono muestra una dirección pero Claude no puede conectarse. ¿Qué debo comprobar?",
-        "Utilice la dirección LAN y el puerto mostrados, mantenga la pantalla abierta y utilice el token actual. En una computadora, 127.0.0.1 apunta a la computadora misma."
+        "Utilice la dirección LAN y el puerto mostrados, mantenga la pantalla abierta y utilice el token actual. En una computadora, __FACT_MAC_HOST__ apunta a la computadora misma."
       ]
     ],
     "related": [
@@ -183,11 +183,11 @@
     "title": "Registrar operaciones con acciones y fondos con Codex | WorthTrail",
     "h1": "Registrar operaciones con acciones y fondos con Codex",
     "description": "Configure una conexión local Codex MCP, verifique su cartera y revise una transacción histórica de fondos antes de que se registre.",
-    "lead": "Un cliente Codex local puede leer WorthTrail sobre Streamable HTTP y preparar entradas de transacciones. Utilice una computadora con acceso al punto final de loopback de Mac o a la sesión de red privada activa de iPhone o iPad.",
+    "lead": "Un cliente Codex local puede leer WorthTrail sobre __FACT_MCP_TRANSPORT__ y preparar entradas de transacciones. Utilice una computadora con acceso al punto final de loopback de Mac o a la sesión de red privada activa de iPhone o iPad.",
     "sections": [
       {
         "heading": "Configura Codex en tu computadora",
-        "body": "<ol><li>Abra Acceso de agentes en WorthTrail. Copie el punto final y coloque su token en la variable de entorno <code>WORTHTRAIL_MCP_TOKEN</code> disponible para su proceso Codex.</li><li>Agregue lo siguiente a su configuración de usuario Codex (<code>~/.codex/config.toml</code>). Para un iPhone o iPad, use su dirección mostrada en lugar de localhost. Mantenga las credenciales en su computadora.</li><li>Abra una sesión Codex local y verifique <code>codex mcp list</code>. Pídale que enumere las posiciones y sus monedas antes de registrar nada.</li></ol><pre><code>[mcp_servers.worthtrail]\nurl = \"http://127.0.0.1:47821/mcp\"\nbearer_token_env_var = \"WORTHTRAIL_MCP_TOKEN\"</code></pre>"
+        "body": "<ol><li>Abra Acceso de agentes en WorthTrail. Copie el punto final y coloque su token en la variable de entorno <code>WORTHTRAIL_MCP_TOKEN</code> disponible para su proceso Codex.</li><li>Agregue lo siguiente a su configuración de usuario Codex (<code>~/.codex/config.toml</code>). Para un iPhone o iPad, use su dirección mostrada en lugar de localhost. Mantenga las credenciales en su computadora.</li><li>Abra una sesión Codex local y verifique <code>codex mcp list</code>. Pídale que enumere las posiciones y sus monedas antes de registrar nada.</li></ol><pre><code>[mcp_servers.worthtrail]\nurl = \"__FACT_MAC_ENDPOINT__\"\nbearer_token_env_var = \"WORTHTRAIL_MCP_TOKEN\"</code></pre>"
       },
       {
         "heading": "Vista previa del reembolso de un fondo",
@@ -215,7 +215,7 @@
   "guides/no-bank-login-net-worth-tracker": {
     "title": "Llevar un registro de inversiones sin conectar el banco | WorthTrail",
     "h1": "Llevar un registro de inversiones sin conectar el banco",
-    "description": "Realice un seguimiento de inversiones, depósitos y deudas en su dispositivo. Vea qué permanece local, qué se comparte con la sincronización iCloud opcional y qué puede ver un cliente de IA conectado.",
+    "description": "Realice un seguimiento de inversiones, depósitos y deudas en su dispositivo.",
     "lead": "Puede utilizar WorthTrail sin credenciales bancarias ni de corretaje. Su cartera se almacena localmente con SwiftData. Usted elige si desea sincronizar a través de su base de datos privada iCloud o otorgar acceso a un cliente de IA.",
     "sections": [
       {
@@ -248,7 +248,7 @@
   "mcp/tools": {
     "title": "Referencia de herramientas MCP | WorthTrail",
     "h1": "Referencia de herramientas MCP",
-    "description": "Busque los esquemas, permisos, resultados y ejemplos de herramientas publicadas. Verifique el tamaño del lote, el alcance de la confirmación, la reversión de la transacción y el comportamiento de reintento.",
+    "description": "Busque los esquemas, permisos, resultados y ejemplos de herramientas publicadas.",
     "lead": "Esta referencia utiliza el catálogo <code>tools/list</code> de WorthTrail {version}. Elige la herramienta según la tarea y prepara la llamada con los identificadores de tu cartera.",
     "sections": [
       {

@@ -70,4 +70,4 @@ Privatlivslås, widgets & Lokal MCP
 - [Guide til lokal MCP-server](https://worthtrail.app/da/mcp/)
 - [Privatlivspolitik](https://worthtrail.app/da/privacy/)
 
-Opdateret 2026-12-11
+Opdateret 2026-12-12

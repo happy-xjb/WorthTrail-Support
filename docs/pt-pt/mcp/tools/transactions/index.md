@@ -62,7 +62,7 @@ Esta ferramenta apresenta uma pré-visualização antes de registar a seguinte a
 Campos de resultado (conforme aplicável) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parâmetro | Tipo e obrigatoriedade | Significado, padrões e restrições |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `transaction_id` | string Obrigatório | De list_transactions ou list_liability_transactions. |
 | `confirmation` | string Opcional | O código da visualização desta ferramenta. Omita-o para obter a visualização. |
 
@@ -86,7 +86,7 @@ A resposta contém um cronograma paginado de todo o portefólio, filtrado por da
 Campos de resultado (conforme aplicável) · `records` · `next_offset`
 
 | Parâmetro | Tipo e obrigatoriedade | Significado, padrões e restrições |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Opcional | Apenas os registos que envolvam este ativo, abertos ou fechados. |
 | `category` | string Opcional |  trades · corporateActions · cash · income · liabilities · termDeposits |
 | `end_date` | string Opcional | Neste dia ou antes. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -117,7 +117,7 @@ A resposta contém negociações e correções para uma participação ou entrad
 Campos de resultado (conforme aplicável) · `asset` · `cash_account` · `currency` · `trades` · `entries`
 
 | Parâmetro | Tipo e obrigatoriedade | Significado, padrões e restrições |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obrigatório | Uma conta à ordem ou em dinheiro aberta ou fechada, de list_positions ou list_closed_positions. |
 | `limit` | integer Opcional | O predefinido é 50. maximum = 500 / minimum = 1 |
 
@@ -141,7 +141,7 @@ Verifica as transações 1–100 pela ordem fornecida. O resultado contém uma v
 Campos de resultado (conforme aplicável) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parâmetro | Tipo e obrigatoriedade | Significado, padrões e restrições |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `items` | array[object] Obrigatório | Lista de transações por ordem de execução. Cada linha requer type (cash_change, cash_interest, cash_fee, cash_transfer, buy ou sell) e os parâmetros da ferramenta individual correspondente. Omita confirmation dentro de cada linha. maxItems = 100 / minItems = 1 |
 | `confirmation` | string Opcional | O código da visualização desta ferramenta. Omita-o para obter a visualização. |
 
@@ -186,7 +186,7 @@ Mostra uma pré-visualização de uma compra de ações ou de uma subscrição c
 Campos de resultado (conforme aplicável) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parâmetro | Tipo e obrigatoriedade | Significado, padrões e restrições |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obrigatório | A holding, de list_positions. |
 | `quantity` | number Obrigatório | Unidades negociadas. exclusiveMinimum = 0 |
 | `cash_account_id` | string Opcional | Conta opcional em dinheiro na mesma moeda que paga uma compra ou recebe uma venda. |
@@ -221,7 +221,7 @@ Esta ferramenta mostra uma pré-visualização antes de registar a seguinte alte
 Campos de resultado (conforme aplicável) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parâmetro | Tipo e obrigatoriedade | Significado, padrões e restrições |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Obrigatório | Valor assinado na moeda da conta. |
 | `cash_account_id` | string Obrigatório | ID da conta em dinheiro. Utilize list_positions e selecione um registo com kind = cash. |
 | `date` | string Opcional | Quando aconteceu: ISO 8601 (hora local se não houver deslocação) ou YYYY-MM-DD para o meio-dia desse dia. O padrão é agora. Não pode estar no futuro. |
@@ -249,7 +249,7 @@ Esta ferramenta mostra uma pré-visualização antes de registar a seguinte alte
 Campos de resultado (conforme aplicável) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parâmetro | Tipo e obrigatoriedade | Significado, padrões e restrições |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Obrigatório | Valor positivo da taxa na moeda da conta. exclusiveMinimum = 0 |
 | `cash_account_id` | string Obrigatório | ID da conta à qual a taxa é deduzida. Utilize list_positions e selecione um registo com kind = cash. |
 | `asset_id` | string Opcional | A retenção opcional desta taxa está relacionada (por exemplo, com uma taxa de custódia de ADR). |
@@ -278,7 +278,7 @@ Esta ferramenta apresenta uma pré-visualização antes de registar a seguinte v
 Campos de resultado (conforme aplicável) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parâmetro | Tipo e obrigatoriedade | Significado, padrões e restrições |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Obrigatório | Valor de juro positivo na moeda da conta. exclusiveMinimum = 0 |
 | `cash_account_id` | string Obrigatório | ID da conta creditada com juros. Utilize list_positions e selecione um registo com kind = cash. |
 | `date` | string Opcional | Quando aconteceu: ISO 8601 (hora local se não houver deslocação) ou YYYY-MM-DD para o meio-dia desse dia. O padrão é agora. Não pode estar no futuro. |
@@ -306,7 +306,7 @@ Esta ferramenta mostra uma pré-visualização antes de registar a seguinte alte
 Campos de resultado (conforme aplicável) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parâmetro | Tipo e obrigatoriedade | Significado, padrões e restrições |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Obrigatório | Valor que sai da conta de origem na moeda de origem. exclusiveMinimum = 0 |
 | `from_cash_account_id` | string Obrigatório | A conta que o dinheiro sai. |
 | `to_cash_account_id` | string Obrigatório | A conta em que o dinheiro chega. |
@@ -341,7 +341,7 @@ Esta ferramenta mostra uma pré-visualização antes de registar a seguinte alte
 Campos de resultado (conforme aplicável) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parâmetro | Tipo e obrigatoriedade | Significado, padrões e restrições |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obrigatório | Uma participação listada, de list_positions. |
 | `denominator` | integer Obrigatório | Número de ações antes da ação corporativa: 1 para um desdobramento de 3 para 1, 5 para um grupamento inverso de 1 para 5 ou 10 para 2 ações bónus por 10 detidas. Deve ser diferente de numerator. minimum = 1 |
 | `ex_date` | string Obrigatório | A data ex (YYYY-MM-DD) em que a divisão ou emissão de bónus entra em vigor. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -373,7 +373,7 @@ Mostra uma pré-visualização de venda de unidades de participação ou resgate
 Campos de resultado (conforme aplicável) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parâmetro | Tipo e obrigatoriedade | Significado, padrões e restrições |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obrigatório | A holding, de list_positions. |
 | `quantity` | number Obrigatório | Unidades negociadas. exclusiveMinimum = 0 |
 | `cash_account_id` | string Opcional | Conta opcional em dinheiro na mesma moeda que paga uma compra ou recebe uma venda. |
@@ -406,7 +406,7 @@ Esta ferramenta mostra uma pré-visualização antes de registar a seguinte alte
 Campos de resultado (conforme aplicável) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parâmetro | Tipo e obrigatoriedade | Significado, padrões e restrições |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obrigatório | Uma participação, de list_positions. |
 | `quantity` | number Obrigatório | Unidades recebidas. exclusiveMinimum = 0 |
 | `date` | string Opcional | Quando aconteceu: ISO 8601 (hora local se não houver deslocação) ou YYYY-MM-DD para o meio-dia desse dia. O padrão é agora. Não pode estar no futuro. |
@@ -434,7 +434,7 @@ Esta ferramenta mostra uma pré-visualização antes de registar a seguinte alte
 Campos de resultado (conforme aplicável) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parâmetro | Tipo e obrigatoriedade | Significado, padrões e restrições |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `transaction_id` | string Obrigatório | Um ID de entrada de dinheiro de list_transactions. |
 | `amount` | number Opcional | Novo valor na moeda da entrada. Para manualAdjustment, utilize um valor com sinal. Para openingBalance, utilize zero ou um valor positivo. As transferências e câmbios exigem um valor positivo. |
 | `date` | string Opcional | Quando aconteceu: ISO 8601 (hora local se não houver deslocação) ou YYYY-MM-DD para o meio-dia desse dia. O padrão é agora. Não pode estar no futuro. |
@@ -465,7 +465,7 @@ Esta ferramenta mostra uma pré-visualização antes de registar a seguinte alte
 Campos de resultado (conforme aplicável) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parâmetro | Tipo e obrigatoriedade | Significado, padrões e restrições |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `transaction_id` | string Obrigatório | Uma correção de compra, venda ou manutenção, de list_transactions. |
 | `action` | string Opcional | Se for omitido, será mantida a direção comercial existente. Omita este campo para uma correção de posição. buy · sell |
 | `average_cost` | number | null Opcional | O custo médio por unidade de uma correção de holding; null deixa para ser acertado pelo preço de mercado. Apenas para uma correção da posição de investimento. minimum = 0 |

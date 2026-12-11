@@ -63,7 +63,7 @@ Tämä työkalu näyttää esikatselun, ennen kuin se tallentaa seuraavan muutok
 Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `liability_id` | string Pakollinen | Alkaen list_liabilities. |
 | `confirmation` | string Valinnainen | Koodi tämän työkalun esikatselusta. Jätä se pois saadaksesi esikatselun. |
 
@@ -87,7 +87,7 @@ Vastaus sisältää vastuusaldon sekä tietueet takaisinmaksuista, korotuksista 
 Tuloskentät (soveltuvin osin) · `liability` · `balance` · `state` · `transactions`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `liability_id` | string Pakollinen | Alkaen list_liabilities. |
 | `limit` | integer Valinnainen | Oletusarvo on 50. maximum = 500 / minimum = 1 |
 
@@ -111,7 +111,7 @@ Vastaus sisältää sivuttuja sijoitus- ja takaisinmaksusuunnitelmien tapahtumia
 Tuloskentät (soveltuvin osin) · `runs` · `next_offset`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `end_date` | string Valinnainen | Eräpäivä tai ennen tätä päivää. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `limit` | integer Valinnainen | Oletusarvo on 200. maximum = 5000 / minimum = 1 |
 | `offset` | integer Valinnainen | Ohitettavat rivit seuraavalle sivulle. Oletusarvo on 0. minimum = 0 |
@@ -139,7 +139,7 @@ Vastaus sisältää investointi- ja takaisinmaksusuunnitelmat, mukaan lukien mah
 Tuloskentät (soveltuvin osin) · `plans`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `include_ended` | boolean Valinnainen | Listaa myös päättyneet suunnitelmat. Oletusarvo on false. |
 
 ### Esimerkkikutsu · tools/call
@@ -162,7 +162,7 @@ Vastaus sisältää sivuttuja talletusten elinkaaren tapahtumia, mukaan lukien k
 Tuloskentät (soveltuvin osin) · `events` · `next_offset`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Valinnainen | Vain tämän talletuksen tapahtumat. |
 | `limit` | integer Valinnainen | Oletusarvo on 200. maximum = 5000 / minimum = 1 |
 | `offset` | integer Valinnainen | Ohitettavat rivit seuraavalle sivulle. Oletusarvo on 0. minimum = 0 |
@@ -187,7 +187,7 @@ Vastaus sisältää määräaikaistalletukset, pääoman, korot, maturiteetti- j
 Tuloskentät (soveltuvin osin) · `term_deposits`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `include_closed` | boolean Valinnainen | Listaa myös erääntyneet, nostetut ja uusitut talletukset. Oletusarvo on false. |
 
 ### Esimerkkikutsu · tools/call
@@ -208,7 +208,7 @@ Tämä työkalu näyttää esikatselun ennen kuin se tallentaa seuraavan muutoks
 Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `annual_rate` | number Pakollinen | Nimellinen vuosikorko murto-osana: 0.0215 on 2.15%. maximum = 1 / minimum = 0 |
 | `currency` | string Pakollinen | ISO-valuuttakoodi. |
 | `name` | string Pakollinen | Tuotteen nimi. maxLength = 100 / minLength = 1 |
@@ -251,7 +251,7 @@ Tämä työkalu näyttää esikatselun, ennen kuin se tallentaa seuraavan muutok
 Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Pakollinen | Velkaan lisätty summa. exclusiveMinimum = 0 |
 | `liability_id` | string Pakollinen | Aktiivinen vastuu, alkaen list_liabilities. |
 | `date` | string Valinnainen | Milloin se tapahtui: ISO 8601 (paikallista aikaa, jos ei poikkeamaa) tai YYYY-MM-DD samana päivänä. Oletusarvo tähän hetkeen. Ei voi olla tulevaisuudessa. |
@@ -279,7 +279,7 @@ Tämä työkalu näyttää esikatselun ennen kuin se tallentaa seuraavan muutoks
 Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Pakollinen | takaisin maksettu määrä; ei enempää kuin on velkaa. exclusiveMinimum = 0 |
 | `liability_id` | string Pakollinen | Aktiivinen vastuu, alkaen list_liabilities. |
 | `cash_account_id` | string Valinnainen | Valinnainen käteistili, jolta takaisinmaksu maksetaan. |
@@ -308,7 +308,7 @@ Tämä työkalu näyttää esikatselun, ennen kuin se tallentaa seuraavan muutok
 Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Valinnainen | Rahat ostoa kohden tai yksiköt, joissa on fixed_quantity. Vaaditaan uutta suunnitelmaa varten. exclusiveMinimum = 0 |
 | `amount_mode` | string Valinnainen | Sijoita kiinteä määrä rahaa (oletus) tai osta kiinteä määrä yksiköitä. fixed_amount · fixed_quantity |
 | `asset_id` | string Valinnainen | Ostoasema alkaen list_positions. Vaaditaan uutta suunnitelmaa varten. |
@@ -345,7 +345,7 @@ Tämä työkalu näyttää esikatselun, ennen kuin se tallentaa seuraavan muutok
 Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `allows_negative_cash` | boolean Valinnainen | Jatka maksamista, kun kassatili laskee nollaan. Oletusarvo on false. |
 | `amount` | number Valinnainen | Joka kerta takaisin maksettava summa. Vaaditaan uutta suunnitelmaa varten. exclusiveMinimum = 0 |
 | `cash_account_id` | string Valinnainen | Valinnainen käteistili samassa valuutassa, joka maksaa; null poistaa sen muokattaessa. |
@@ -381,7 +381,7 @@ Tämä työkalu näyttää esikatselun, ennen kuin se tallentaa seuraavan muutok
 Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `balance` | number Pakollinen | Velan määrä sinä päivänä. minimum = 0 |
 | `liability_id` | string Pakollinen | Alkaen list_liabilities. |
 | `date` | string Valinnainen | Milloin se tapahtui: ISO 8601 (paikallista aikaa, jos ei poikkeamaa) tai YYYY-MM-DD samana päivänä. Oletusarvo tähän hetkeen. Ei voi olla tulevaisuudessa. |
@@ -409,7 +409,7 @@ Tämä työkalu näyttää esikatselun, ennen kuin se tallentaa seuraavan muutok
 Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `plan_id` | string Pakollinen | Alkaen list_recurring_plans. |
 | `state` | string Pakollinen |  paused · active · ended |
 | `confirmation` | string Valinnainen | Koodi tämän työkalun esikatselusta. Jätä se pois saadaksesi esikatselun. |
@@ -435,7 +435,7 @@ Tämä työkalu näyttää esikatselun, ennen kuin se tallentaa seuraavan muutok
 Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Pakollinen | Talletus on asset_id, alkaen list_term_deposits. |
 | `kind` | string Pakollinen |  maturity · full_withdrawal · partial_withdrawal |
 | `cash_account_id` | string Valinnainen | Valinnainen käteistili samassa valuutassa, johon rahat saapuvat. |
@@ -469,7 +469,7 @@ Tämä työkalu näyttää esikatselun, ennen kuin se tallentaa seuraavan muutok
 Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `liability_id` | string Pakollinen | Alkaen list_liabilities. |
 | `name` | string Valinnainen | Uusi nimi. maxLength = 100 / minLength = 1 |
 | `notes` | string Valinnainen | Valinnaiset huomautukset näkyvät kohdassa WorthTrail. maxLength = 500 |

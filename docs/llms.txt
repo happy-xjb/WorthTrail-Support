@@ -4,6 +4,29 @@
 
 [WorthTrail](https://worthtrail.app/) · [App Store](https://apps.apple.com/app/id6777620163)
 
+## Pricing
+
+- Free: every feature for up to 10 items (assets, cash accounts, and liabilities combined). Pro only removes the limit.
+- WorthTrail Pro: US$2.99/month, US$19.99/year, or US$49.99 one-time Lifetime. U.S. reference prices. Prices vary by region due to App Store exchange rates and taxes. Check the App Store for your actual price.
+
+## Coverage and privacy
+
+- An iPhone, iPad, and Mac app available in 44 languages. Tracks stocks, ETFs, funds, crypto, options, term deposits, supported bank wealth products, cash accounts, manually valued assets such as real estate, and liabilities across currencies.
+- The ledger is stored on-device with optional private Apple iCloud sync. Public quotes and FX requests may send search terms, symbols and currency codes to configured providers. WorthTrail has no ads or third-party analytics SDKs.
+
+## Local MCP
+
+- Mac: http://127.0.0.1:47821/mcp (loopback only). iPhone and iPad: use the displayed LAN URL (default port 47821) while Agent Access stays open on the same trusted Wi-Fi or Personal Hotspot.
+- Streamable HTTP with a Keychain-backed Bearer token. Off by default, read-only by default. Writes require separate permission, a preview and a one-time confirmation code.
+- WorthTrail does not relay MCP data through a cloud server. The connected client can send the data it receives to its own model provider.
+
+## What WorthTrail is NOT
+
+- No bank or brokerage sign-in, Plaid, or automatic bank transaction feed.
+- No daily expense budgeting app, Android app, or web app.
+
+## Documentation
+
 - [llms-full.txt](https://worthtrail.app/llms-full.txt)
 - [MCP schema.json](https://worthtrail.app/mcp/tools/schema.json)
 - [Net worth and investment tracking questions](https://worthtrail.app/faq/)
@@ -32,6 +55,7 @@
 - [Maturity reminders and portfolio to-dos](https://worthtrail.app/guides/reminders-and-todo/): See term deposits, upcoming deductions and investment plans that need attention in WorthTrail’s Overview.
 - [Face ID app lock and hidden amounts](https://worthtrail.app/guides/app-lock/): Protect access to WorthTrail with device authentication and hide amounts when showing a portfolio screen.
 - [Net worth and portfolio tracking on Mac](https://worthtrail.app/guides/mac-portfolio-tracker/): Use WorthTrail on Mac to review investments, cash, liabilities and dividend income alongside your work.
+- [Investment tracking and MCP guides](https://worthtrail.app/guides/): Explore WorthTrail guides on tracking investments, reviewing returns, and connecting an AI client.
 - [WorthTrail vs Kubera](https://worthtrail.app/vs/kubera/)
 - [WorthTrail vs Monarch Money](https://worthtrail.app/vs/monarch-money/)
 - [WorthTrail vs Parqet & getquin](https://worthtrail.app/vs/parqet/)

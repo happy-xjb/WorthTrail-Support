@@ -5,7 +5,7 @@ Nettovarallisuus ja sijoitukset
 # Seuraa nettovarallisuutta ilman pankkiyhteyttä
 
 Kokoa omistukset, käteisvarat, määräaikaistalletukset ja velat laitteellesi. Seuraa tuottoa, osinkoja ja FIRE-tavoitetta eri valuutoissa.
-[Lataa App Storesta](https://apps.apple.com/app/id6777620163) [Vertaa vaihtoehtoja](https://worthtrail.app/fi/vs/) Ei pankkikirjautumista / ei Plaidia Kaikki ominaisuudet ilmaiseksi (enintään 10 kohdetta) Kertaosto saatavilla ($49,99) WorthTrail 1.4.69 (iOS) Ei Plaidia Ei koskaan pankki- tai välittäjätunnuksia 45+ kieltä Automaattinen valuuttamuunnos $49,99 kerran Valinnainen elinikäinen kertaosto Paikallinen MCP Tekoälyagenttipalvelin (Mac & iOS-LAN)
+[Lataa App Storesta](https://apps.apple.com/app/id6777620163) [Vertaa vaihtoehtoja](https://worthtrail.app/fi/vs/) Ei pankkikirjautumista / ei Plaidia Kaikki ominaisuudet ilmaiseksi (enintään 10 kohdetta) Kertaosto saatavilla (US$49.99) WorthTrail 1.4.69 (iOS) Ei Plaidia Ei koskaan pankki- tai välittäjätunnuksia 44 kieltä Automaattinen valuuttamuunnos US$49.99 kerran Valinnainen elinikäinen kertaosto Paikallinen MCP Tekoälyagenttipalvelin (Mac & iOS-LAN)
 
 WorthTrailin sisällä
 
@@ -50,17 +50,21 @@ Selkeä hinnoittelu
 ## Kaikki ominaisuudet ovat ilmaisia. Maksa vain yli 10 kohteesta.
 
 iCloud-synkronointi, osingot, FIRE, tasapainotus, raportit, widgetit ja paikallinen MCP kuuluvat ilmaisversioon. WorthTrail Pro poistaa vain 10 kohteen rajan.
-Ilmainen $0
+Ilmainen US$0
 
 Enintään 10 kohdetta (omaisuuserät, käteistilit ja velat yhteensä). Kaikki ominaisuudet ilman kokeiluansoja.
-Pro-tilaus $19,99 / vuosi
+Pro-tilaus US$19.99 / vuosi
 
-Rajattomasti omaisuuseriä ja velkoja. Saatavilla myös $2,99/kk (eurohinnat App Storessa).
-Pro Elinikäinen $49,99 kertaosto
+Rajattomasti omaisuuseriä ja velkoja. Saatavilla myös US$2.99/kk.
+Pro Elinikäinen US$49.99 kertaosto
 
-Yksi maksu, rajattomasti kohteita pysyvästi. Apple mukauttaa alueelliset hinnat 175 kaupassa.
+Yksi maksu, rajattomasti kohteita pysyvästi.
+
+Yhdysvaltain viitehinnat. App Storen hinnat voivat vaihdella alueittain valuuttakurssien ja verojen vuoksi. App Storessa näkyvä hinta on voimassa.
 
 ## Tutustu lisää
+
+[Sijoittamisen ja MCP:n oppaat](https://worthtrail.app/fi/guides/)
 
 - [Usein kysytyt kysymykset & tuotetiedot](https://worthtrail.app/fi/faq/) — omaisuuslajit, tietolähteet, tietosuoja ja hinnoittelu.
 - [WorthTrail vs Monarch Money, Copilot Money, Kubera & taulukkolaskenta](https://worthtrail.app/fi/vs/) — rehellinen vertailu rinnakkain.

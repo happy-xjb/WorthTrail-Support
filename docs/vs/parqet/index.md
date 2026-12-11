@@ -14,7 +14,7 @@ Parqet and getquin are popular European portfolio and dividend trackers with web
 - Zero vendor cloud and zero account registration—everything stays on your Apple devices and optional private iCloud.
 - Complete net worth in one place: not just stocks and ETFs, but also fixed-term deposits, cash accounts, real estate, custom assets, and mortgages/debts.
 - Built-in FIRE planning, target allocation rebalancing, P&L calendar, dividend calendar, and a built-in local MCP server (Mac loopback or iPhone/iPad on a private LAN).
-- All features free up to 10 items, then US$19.99/yr or US$49.99 one-time Lifetime instead of €60–€150+/year subscriptions.
+- All features free up to 10 items, with monthly, annual and one-time Pro options.
 
 ### Choose Parqet or getquin if you want…
 
@@ -23,16 +23,20 @@ Parqet and getquin are popular European portfolio and dividend trackers with web
 
 ## Side-by-Side Comparison
 
+Last updated: 2026-12
+
+Third-party pricing and features are approximate and may change; check Parqet and getquin’s official websites for current details.
+
+U.S. reference prices. Prices vary by region due to App Store exchange rates and taxes. Check the App Store for your actual price.
+
 | Dimension | WorthTrail | Parqet / getquin |
 | --- | --- | --- |
 | Account & Cloud | No account; local SwiftData + private iCloud | Cloud account required |
-| Net Worth Scope | Full net worth: stocks, ETFs, crypto, term deposits, cash, property & debts | Primarily stock, ETF & dividend portfolios |
+| Net Worth Scope | Full net worth: stocks, ETFs, crypto, term deposits, cash, property & debts | Parqet focuses on investment portfolios; getquin also offers a broader net worth overview |
 | Broker PDF / Open Banking | Manual, CSV & on-device screenshot OCR (no bank login) | Strong EU broker PDF import / Open Banking |
 | Dividends, FIRE & Rebalancing | Built-in (no feature paywall) | Strong dividends; advanced analytics gated by paid tiers |
-| MCP connection | Local MCP on your device (Mac loopback or iPhone/iPad over a private LAN) | Parqet: cloud-hosted Remote MCP for Claude |
-| Pricing | Free (10 items); $19.99/yr or $49.99 Lifetime | Freemium; paid tiers (~€60–€150+/yr) |
-
-Third-party pricing and features are approximate and may change; check Parqet and getquin’s official websites for current details.
+| MCP connection | On-device MCP with no WorthTrail cloud relay (Mac loopback or foreground iPhone/iPad on a private LAN) | Parqet: cloud-hosted MCP for supported AI clients |
+| Pricing | Free: all features, up to 10 items. Pro: US$2.99/month, US$19.99/year, or US$49.99 one-time Lifetime. | Both offer free and paid plans |
 
 ## Beyond Stock Portfolios: Full Household Net Worth
 
@@ -50,7 +54,7 @@ Yes. WorthTrail includes a dividend calendar with ex-date booking, after-tax pas
 
 ### Is WorthTrail available in German, French, and other European languages?
 
-Yes. WorthTrail is localized in 45+ languages including German, French, Spanish, Italian, Dutch, Portuguese, Swedish, Danish, Norwegian, Finnish, and Russian.
+Yes. WorthTrail is localized in 44 languages including German, French, Spanish, Italian, Dutch, Portuguese, Swedish, Danish, Norwegian, Finnish, and Russian.
 
 ## Explore Related Pages
 

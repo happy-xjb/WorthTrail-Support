@@ -24,14 +24,13 @@
     "meta_description": "Breng posities, tegoeden, deposito’s en schulden samen op je apparaat. Volg je beleggingsresultaat, dividend en FIRE-doel in meerdere valuta.",
     "og_title": "Nettovermogen en beleggingen | WorthTrail",
     "og_description": "Breng posities, tegoeden, deposito’s en schulden samen op je apparaat. Volg je beleggingsresultaat, dividend en FIRE-doel in meerdere valuta.",
-    "offer_currency": "USD",
     "offer_prices": [
       "2.99",
       "19.99",
       "49.99"
     ],
     "offers": [
-      "Gratis (Alle functies, tot 10 posities)",
+      "Gratis (Alle functies, tot __FACT_FREE_LIMIT__ posities)",
       "WorthTrail Pro Maandelijks (Onbeperkte bezittingen)",
       "WorthTrail Pro Jaarlijks (Onbeperkte bezittingen)",
       "WorthTrail Pro Levenslang (Eenmalige aankoop, onbeperkt)"
@@ -43,8 +42,8 @@
     "cta_secondary": "Alternatieven vergelijken",
     "hero_trust": [
       "Geen bankkoppeling / geen Plaid",
-      "Alle functies gratis (tot 10 items)",
-      "Eenmalige aankoop mogelijk ($49,99)"
+      "Alle functies gratis (tot __FACT_FREE_LIMIT__ items)",
+      "Eenmalige aankoop mogelijk (__FACT_PRICE_LIFETIME__)"
     ],
     "hero_img_alt": "WorthTrail iOS-overzicht met nettovermogen, totale bezittingen, schulden en dagverandering",
     "kpis": [
@@ -54,12 +53,12 @@
         "nums": false
       },
       {
-        "val": "45+ talen",
+        "val": "__FACT_LANGUAGES__ talen",
         "lbl": "Automatische omrekening in meerdere valuta's",
         "nums": true
       },
       {
-        "val": "$49,99 eenmalig",
+        "val": "__FACT_PRICE_LIFETIME__ eenmalig",
         "lbl": "Optionele levenslange aankoop",
         "nums": true
       },
@@ -116,32 +115,29 @@
     ],
     "mcp_eyebrow": "Model Context Protocol · iPhone, iPad & Mac",
     "mcp_h2": "Ingebouwde lokale MCP-server voor Claude & Codex.",
-    "mcp_lead_html": "WorthTrail bevat op <strong>iPhone, iPad en Mac</strong> een optionele lokale <strong>Streamable HTTP MCP-server</strong> met een Apple Sleutelhanger Bearer-token: lokaal op Mac (<code>http://127.0.0.1:47821/mcp</code>) of als voorgrond-LAN-sessie op iPhone en iPad (<code>http://&lt;lokaal-ip&gt;:47821/mcp</code>), zodat AI-agenten op een Windows- of Mac-computer op hetzelfde wifi-netwerk direct kunnen verbinden.",
+    "mcp_lead_html": "WorthTrail bevat op <strong>iPhone, iPad en Mac</strong> een optionele lokale <strong>__FACT_MCP_TRANSPORT__ MCP-server</strong> met een Apple Sleutelhanger Bearer-token: lokaal op Mac (<code>__FACT_MAC_ENDPOINT__</code>) of als voorgrond-LAN-sessie op iPhone en iPad (<code>http://&lt;lokaal-ip&gt;:__FACT_MCP_PORT____FACT_MCP_PATH__</code>), zodat AI-agenten op een Windows- of Mac-computer op hetzelfde wifi-netwerk direct kunnen verbinden.",
     "mcp_callout_html": "<strong>Veilig ontworpen:</strong> standaard uitgeschakeld, uitsluitend lokaal (Mac-loopback of privé-LAN op iOS met automatische stop op de achtergrond/bij vergrendeling), alleen-lezen tenzij apart toegestaan en tweestapsbevestiging met voorbeeld voor elke wijziging.",
     "mcp_link": "Lees de lokale MCP-handleiding",
     "mcp_img_alt": "WorthTrail Agenttoegang MCP-instellingen",
     "pricing_eyebrow": "Transparante prijzen",
-    "pricing_h2": "Elke functie is gratis. Betaal alleen bij meer dan 10 items.",
-    "pricing_lead": "iCloud-sync, dividenden, FIRE, herbalanceren, rapporten, widgets en lokale MCP zitten allemaal in de gratis versie. WorthTrail Pro heft alleen de limiet van 10 items op.",
+    "pricing_h2": "Elke functie is gratis. Betaal alleen bij meer dan __FACT_FREE_LIMIT__ items.",
+    "pricing_lead": "iCloud-sync, dividenden, FIRE, herbalanceren, rapporten, widgets en lokale MCP zitten allemaal in de gratis versie. WorthTrail Pro heft alleen de limiet van __FACT_FREE_LIMIT__ items op.",
     "plans": [
       {
         "tag": "Gratis",
-        "price": "$0",
         "unit": "",
-        "desc": "Tot 10 items (bezittingen, geldrekeningen en schulden samen). Alle functies vrij, zonder proefval."
+        "desc": "Tot __FACT_FREE_LIMIT__ items (bezittingen, geldrekeningen en schulden samen). Alle functies vrij, zonder proefval."
       },
       {
         "tag": "Pro-abonnement",
-        "price": "$19,99",
         "unit": "/ jaar",
-        "desc": "Onbeperkte bezittingen en schulden. Ook maandelijks voor $2,99/mnd (europrijzen in de App Store)."
+        "desc": "Onbeperkte bezittingen en schulden. Ook maandelijks voor __FACT_PRICE_MONTHLY__/mnd."
       },
       {
         "tag": "Pro Levenslang",
-        "price": "$49,99",
         "unit": "eenmalig",
         "featured": true,
-        "desc": "Eenmalig betalen voor altijd onbeperkte bezittingen. Regionale prijzen door Apple afgestemd in 175 winkels."
+        "desc": "Eenmalig betalen voor altijd onbeperkte bezittingen."
       }
     ],
     "explore_h2": "Meer ontdekken",
@@ -214,47 +210,38 @@
       },
       {
         "q": "Moet ik een bank- of beleggingsrekening koppelen aan WorthTrail?",
-        "a_plain": "Nee. WorthTrail vraagt nooit om bank- of brokerinloggegevens en gebruikt geen Plaid of aggregators. U voert posities direct in terwijl beurskoersen en wisselkoersen automatisch worden bijgewerkt.",
         "a_html": "<strong>Nee.</strong> WorthTrail is bewust gebouwd zonder bankkoppeling of Plaid. U registreert posities, contanten, spaardeposito's en schulden zelf, terwijl openbare koersen en wisselkoersen automatisch verversen."
       },
       {
         "q": "Waar worden mijn portefeuillegegevens opgeslagen?",
-        "a_plain": "Alle gegevens staan lokaal op uw apparaat via Apple SwiftData. Optionele synchronisatie loopt uitsluitend via uw eigen privé Apple CloudKit-database. De ontwikkelaar beheert geen server met uw gegevens.",
         "a_html": "Uw gegevens staan lokaal op uw apparaat met Apple SwiftData. Optionele synchronisatie tussen apparaten verloopt uitsluitend via uw persoonlijke Apple iCloud-privédatabase (CloudKit). De ontwikkelaar beheert geen server die uw portefeuille ontvangt en de app bevat geen advertenties of analyse-SDK's."
       },
       {
         "q": "Hoe werken de prijzen? Is er een eenmalige aankoop?",
-        "a_plain": "Ja. Alle functies zijn gratis tot 10 items. WorthTrail Pro verwijdert alleen de limiet: $2,99/maand, $19,99/jaar of $49,99 eenmalig levenslang.",
-        "a_html": "<strong>Ja.</strong> De gratis versie bevat <strong>alle functies</strong> tot <strong>10 items</strong> (bezittingen, contanten en schulden samen). WorthTrail Pro heft alleen die limiet op: US$2,99/maand, US$19,99/jaar of <strong>US$49,99 eenmalig levenslang</strong> (lokale europrijzen in de App Store)."
+        "a_html": "<strong>Ja.</strong> De gratis versie bevat <strong>alle functies</strong> tot <strong>__FACT_FREE_LIMIT__ items</strong> (bezittingen, contanten en schulden samen). WorthTrail Pro heft alleen die limiet op: __FACT_PRICE_MONTHLY__/maand, __FACT_PRICE_YEARLY__/jaar of <strong>__FACT_PRICE_LIFETIME__ eenmalig levenslang</strong>. __FACT_PRICING_NOTE__"
       },
       {
         "q": "Welke soorten bezittingen en markten worden ondersteund?",
-        "a_plain": "Wereldwijde aandelen, ETF's, beleggingsfondsen, cryptovaluta, opties, spaardeposito's, contanten, handmatige bezittingen zoals vastgoed of goud, en schulden zoals hypotheken en leningen, met automatische valutaomrekening.",
         "a_html": "WorthTrail volgt wereldwijde aandelen (VS, Europa, HK, CN, TW en internationale beurzen), ETF's, fondsen, cryptovaluta, opties, spaardeposito's, contanten, handmatig gewaardeerde bezittingen (vastgoed, goud, obligaties) en schulden (hypotheken, leningen). Alle valuta's worden omgerekend naar uw hoofdvaluta."
       },
       {
         "q": "Welke koersbronnen gebruikt WorthTrail?",
-        "a_plain": "In Instellingen > Gegevensbronnen kunt u bronnen aan- en uitzetten of sorteren, zoals Yahoo Finance, Webull, Binance, OKX, Sina Finance, TWSE en ExchangeRate-API.",
         "a_html": "In <strong>Instellingen &gt; Gegevensbronnen</strong> schakelt u bronnen vrij in, uit en op volgorde, waaronder Yahoo Finance, Webull, Binance, OKX, Sina Finance, TWSE en ExchangeRate-API. Alleen benodigde symbolen en valuta's worden naar ingeschakelde bronnen gestuurd."
       },
       {
         "q": "Ondersteunt WorthTrail dividenden, FIRE en herbalanceren?",
-        "a_plain": "Ja. Inclusief dividendkalender met ex-data en netto passief inkomen, FIRE-planner, beleggingsplannen, aandelensplitsingen en herbalanceringsberekening.",
         "a_html": "<strong>Ja.</strong> WorthTrail biedt een dividendkalender met ex-data en netto passief inkomen, groei- en concentratieanalyses, een aanpasbaar FIRE-dashboard, periodieke beleggingsplannen, aandelensplitsingen en een rekenhulp voor herbalanceren."
       },
       {
         "q": "Hoe werkt de lokale MCP-server op Mac, iPhone en iPad?",
-        "a_plain": "WorthTrail bevat op Mac, iPhone en iPad een optionele lokale Streamable HTTP MCP-server met Apple Sleutelhanger Bearer-token voor Claude Code en Codex. Op Mac luistert hij op http://127.0.0.1:47821/mcp; op iPhone en iPad draait hij als voorgrond-LAN-sessie op privé-wifi of persoonlijke hotspot (http://<lokaal-ip>:47821/mcp) voor Windows- en Mac-computers op hetzelfde netwerk. Schrijven staat standaard uit en vereist een tweestapsbevestiging met voorbeeld.",
-        "a_html": "WorthTrail bevat op <strong>Mac, iPhone en iPad</strong> een optionele lokale Streamable HTTP MCP-server met Apple Sleutelhanger Bearer-token voor Claude Code of Codex. Op <strong>Mac</strong> luistert hij op <code>http://127.0.0.1:47821/mcp</code>; op <strong>iPhone en iPad</strong> draait hij als voorgrond-LAN-sessie op privé-wifi of persoonlijke hotspot (<code>http://&lt;lokaal-ip&gt;:47821/mcp</code>), zodat AI-agenten op een nabije Windows- of Mac-computer direct kunnen verbinden. Schrijven staat standaard uit en vereist altijd een voorbeeld en bevestigingscode. Zie de <a href=\"__MCP_URL__\">lokale MCP-handleiding</a>."
+        "a_html": "WorthTrail bevat op <strong>Mac, iPhone en iPad</strong> een optionele lokale __FACT_MCP_TRANSPORT__ MCP-server met Apple Sleutelhanger Bearer-token voor Claude Code of Codex. Op <strong>Mac</strong> luistert hij op <code>__FACT_MAC_ENDPOINT__</code>; op <strong>iPhone en iPad</strong> draait hij als voorgrond-LAN-sessie op privé-wifi of persoonlijke hotspot (<code>http://&lt;lokaal-ip&gt;:__FACT_MCP_PORT____FACT_MCP_PATH__</code>), zodat AI-agenten op een nabije Windows- of Mac-computer direct kunnen verbinden. Schrijven staat standaard uit en vereist altijd een voorbeeld en bevestigingscode. Zie de <a href=\"__MCP_URL__\">lokale MCP-handleiding</a>."
       },
       {
         "q": "Kan ik mijn gegevens exporteren of lokaal back-uppen?",
-        "a_plain": "Ja. U kunt met wachtwoord versleutelde lokale back-ups exporteren en herstellen, naast Excel-werkmappen (.xlsx) en PDF-rapporten.",
         "a_html": "<strong>Ja.</strong> U kunt met een wachtwoord versleutelde lokale back-ups exporteren (en altijd herstellen), evenals Excel-werkmappen (<code>.xlsx</code>) en PDF-rapporten."
       },
       {
         "q": "Welke platformen worden ondersteund?",
-        "a_plain": "WorthTrail is beschikbaar voor iPhone, iPad en Mac via de Apple App Store in meer dan 45 talen. Er is momenteel geen Android- of webversie.",
         "a_html": "WorthTrail is beschikbaar op iPhone, iPad en Mac via de <a href=\"__APP_STORE_URL__\" rel=\"noopener\">Apple App Store</a> in meer dan 45 talen. Een Android- of webversie is momenteel niet beschikbaar."
       }
     ]
@@ -318,10 +305,10 @@
       "mcp_comparison",
       [
         "Prijsmodel",
-        "<strong>Gratis (10 items, alles); $2,99/m, $19,99/j of $49,99 eenmalig</strong>",
-        "Alleen abonnement (~$99,99/jr)",
+        "<strong>Gratis (__FACT_FREE_LIMIT__ items, alles); __FACT_PRICE_MONTHLY__/m, __FACT_PRICE_YEARLY__/j of __FACT_PRICE_LIFETIME__ eenmalig</strong>",
+        "Core: __FACT_monarchCoreYearly__ / jaar · Plus: __FACT_monarchPlusYearly__ / jaar",
         "Alleen abonnement (~$95/jr)",
-        "Alleen abonnement (~$199+/jr)",
+        "Essentials: __FACT_kuberaEssentialsYearly__ / jaar · Black: __FACT_kuberaBlackYearly__ / jaar",
         "Gratis / Office-pakket"
       ],
       [
@@ -329,7 +316,7 @@
         "iPhone, iPad, Mac",
         "Web, iOS, Android",
         "iOS, Mac, Web",
-        "Web, iOS, Android",
+        "Web (PWA · iPhone / Android)",
         "Platformonafhankelijk"
       ]
     ],
@@ -340,7 +327,7 @@
         "h2": "WorthTrail vs Monarch Money",
         "bullets_html": [
           "<strong>Kies Monarch Money</strong> als u in de VS of Canada woont en automatische banktransacties, huishoudbudgetten en web/Android-toegang wilt.",
-          "<strong>Kies WorthTrail</strong> als u geen bankinlog wilt delen, in meerdere valuta's of Europese/wereldwijde markten belegt, lokale iCloud-opslag verkiest en een eenmalige aankoop ($49,99) prefereert."
+          "<strong>Kies WorthTrail</strong> als u geen bankinlog wilt delen, in meerdere valuta's of Europese/wereldwijde markten belegt, lokale iCloud-opslag verkiest en een eenmalige aankoop (__FACT_PRICE_LIFETIME__) prefereert."
         ]
       },
       {
@@ -380,7 +367,7 @@
         "h2": "WorthTrail vs Parqet & getquin",
         "bullets_html": [
           "<strong>Kies Parqet of getquin</strong> als u een Europees webdashboard zoekt met broker-PDF-import, Open Banking of een beleggingscommunity (getquin).",
-          "<strong>Kies WorthTrail</strong> als u <strong>geen externe cloud en geen account</strong> wilt, naast beleggingen ook spaardeposito's, contanten, vastgoed en hypotheken volgt en liever eenmalig $49,99 betaalt."
+          "<strong>Kies WorthTrail</strong> als u <strong>geen externe cloud en geen account</strong> wilt, naast beleggingen ook spaardeposito's, contanten, vastgoed en hypotheken volgt en liever eenmalig __FACT_PRICE_LIFETIME__ betaalt."
         ]
       },
       {
@@ -388,7 +375,7 @@
         "h2": "WorthTrail vs Finary",
         "bullets_html": [
           "<strong>Kies Finary</strong> als u automatische Europese bank- en brokeraggregatie, kostenscans en een webportaal wilt.",
-          "<strong>Kies WorthTrail</strong> als u geen bankinloggegevens wilt delen, lokale SwiftData + privé iCloud verkiest, native Apple-snelheid met lokale MCP wilt en $19,99/jaar of $49,99 eenmalig verkiest boven €149+/jaar."
+          "<strong>Kies WorthTrail</strong> als u geen bankinloggegevens wilt delen, lokale SwiftData + privé iCloud verkiest, native Apple-snelheid met lokale MCP wilt en __FACT_PRICE_YEARLY__/jaar of __FACT_PRICE_LIFETIME__ eenmalig verkiest boven €149+/jaar."
         ]
       },
       {
@@ -401,7 +388,7 @@
       }
     ],
     "cta_h2": "Klaar om WorthTrail te proberen?",
-    "cta_lead": "Begin gratis met alle functies tot 10 items — zonder account en zonder bankkoppeling.",
+    "cta_lead": "Begin gratis met alle functies tot __FACT_FREE_LIMIT__ items — zonder account en zonder bankkoppeling.",
     "cta_primary": "Download in de App Store",
     "cta_secondary": "Lees de FAQ",
     "eu_table_h2": "WorthTrail vs Europese & wereldwijde portefeuilletrackers",
@@ -449,7 +436,7 @@
       ],
       [
         "Prijsmodel",
-        "<strong>Gratis (10 items, alles); $2,99/m, $19,99/j of $49,99 eenmalig</strong>",
+        "<strong>Gratis (__FACT_FREE_LIMIT__ items, alles); __FACT_PRICE_MONTHLY__/m, __FACT_PRICE_YEARLY__/j of __FACT_PRICE_LIFETIME__ eenmalig</strong>",
         "Gratis open-source desktop (betaalde sync mobiel)",
         "Freemium; abonnementen (~€60–€150+/jr)",
         "Freemium; Finary Plus (~€149+/jr)",
@@ -462,18 +449,18 @@
         "WorthTrail": "<strong>Lokale MCP op het apparaat (loopback op Mac of privénetwerk op iPhone en iPad)</strong>",
         "Monarch Money": "MCP op afstand via de cloud (lezen en goedgekeurde wijzigingen)",
         "Copilot Money": "MCP op afstand via de cloud (alleen lezen)",
-        "Kubera": "MCP op afstand via de cloud (aangepaste Claude-connector)",
+        "Kubera": "MCP op afstand via de cloud",
         "Spreadsheets": "Zelf opzetten"
       }
     }
   },
   "mcp": {
-    "title": "Vermogen opvragen en beleggingstransacties vastleggen | WorthTrail MCP",
-    "meta_description": "WorthTrail bevat een lokale Streamable HTTP MCP-server op Mac (localhost) en op iPhone/iPad (LAN-sessie voor Windows of Mac) voor Claude Code en Codex met tweestapsbevestiging.",
+    "title": "Lokaal verbinden met Claude en Codex | WorthTrail MCP",
+    "meta_description": "Verbind Claude of Codex via MCP met WorthTrail op je Mac of via een privénetwerk op iPhone en iPad. Bekijk wijzigingen voordat je ze opslaat.",
     "ld_headline": "Vermogen opvragen en beleggingstransacties vastleggen",
     "eyebrow": "Model Context Protocol · iPhone, iPad & Mac · Alleen lokaal",
     "h1": "Vermogen opvragen en beleggingstransacties vastleggen",
-    "lead_html": "Met schrijfrechten kan de assistent transacties in aandelen en beleggingsfondsen vastleggen. Controleer het overzicht van maximaal 100 boekingen en bevestig de hele reeks. De gekozen AI-client leest de afschriften. <strong>WorthTrail op iPhone, iPad en Mac</strong> bevat een ingebouwde lokale <strong>MCP-server (Model Context Protocol)</strong> via Streamable HTTP. Verbind <strong>Claude Code</strong> <strong>Codex</strong> of andere compatibele clients — lokaal op Mac of vanaf een Windows-/Mac-computer via je privé-wifi of persoonlijke hotspot naar WorthTrail op iPhone of iPad.",
+    "lead_html": "Met schrijfrechten kan de assistent transacties in aandelen en beleggingsfondsen vastleggen. Controleer het overzicht van maximaal 100 boekingen en bevestig de hele reeks. De gekozen AI-client leest de afschriften. <strong>WorthTrail op iPhone, iPad en Mac</strong> bevat een ingebouwde lokale <strong>MCP-server (Model Context Protocol)</strong> via __FACT_MCP_TRANSPORT__. Verbind <strong>Claude Code</strong> <strong>Codex</strong> of andere compatibele clients — lokaal op Mac of vanaf een Windows-/Mac-computer via je privé-wifi of persoonlijke hotspot naar WorthTrail op iPhone of iPad.",
     "cta_primary": "Download WorthTrail",
     "cta_secondary": "Lees de FAQ",
     "img_alt": "WorthTrail instellingenscherm voor Agenttoegang MCP",
@@ -483,11 +470,11 @@
     "spec_rows": [
       [
         "Transport",
-        "Streamable HTTP — Mac: alleen loopback <code>127.0.0.1</code>; iPhone / iPad: LAN-sessie (alleen privé-wifi of persoonlijke hotspot)"
+        "__FACT_MCP_TRANSPORT__ — Mac: alleen loopback <code>__FACT_MAC_HOST__</code>; iPhone / iPad: LAN-sessie (alleen privé-wifi of persoonlijke hotspot)"
       ],
       [
         "Standaard endpoint",
-        "Mac: <code>http://127.0.0.1:47821/mcp</code> · iPhone / iPad: <code>http://&lt;lokaal-ip&gt;:47821/mcp</code> (poort instelbaar, 1024–65535)"
+        "Mac: <code>__FACT_MAC_ENDPOINT__</code> · iPhone / iPad: <code>http://&lt;lokaal-ip&gt;:__FACT_MCP_PORT____FACT_MCP_PATH__</code> (poort instelbaar, 1024–65535)"
       ],
       [
         "Authenticatie",
@@ -499,11 +486,11 @@
       ],
       [
         "Prijs",
-        "Inbegrepen in het gratis plan (geen betaalmuur voor MCP; de limiet van 10 items geldt voor nieuwe bezittingen)"
+        "Inbegrepen in het gratis plan (geen betaalmuur voor MCP; de limiet van __FACT_FREE_LIMIT__ items geldt voor nieuwe bezittingen)"
       ]
     ],
     "connect_h2": "Verbinding maken",
-    "connect_intro_html": "Open <strong>WorthTrail &rarr; Instellingen &rarr; Agenttoegang</strong> op Mac, iPhone of iPad, zet toegang aan en kopieer je installatieprompt (of deel deze naar je computer). Gebruik op Mac <code>http://127.0.0.1:47821/mcp</code>; vervang voor iPhone/iPad <code>127.0.0.1</code> door het lokale IP-adres in Instellingen (op Windows: <code>%USERPROFILE%\\.claude.json</code> of <code>%USERPROFILE%\\.codex\\config.toml</code>). Stel voor Codex het token in via de omgevingsvariabele <code>WORTHTRAIL_MCP_TOKEN</code>.",
+    "connect_intro_html": "Open <strong>WorthTrail &rarr; Instellingen &rarr; Agenttoegang</strong> op Mac, iPhone of iPad, zet toegang aan en kopieer je installatieprompt (of deel deze naar je computer). Gebruik op Mac <code>__FACT_MAC_ENDPOINT__</code>; vervang voor iPhone/iPad <code>__FACT_MAC_HOST__</code> door het lokale IP-adres in Instellingen (op Windows: <code>%USERPROFILE%\\.claude.json</code> of <code>%USERPROFILE%\\.codex\\config.toml</code>). Stel voor Codex het token in via de omgevingsvariabele <code>WORTHTRAIL_MCP_TOKEN</code>.",
     "tools_h2": "Wat AI-agents kunnen opvragen en doen",
     "read_h3": "Leestools (actief zodra Agenttoegang aan staat)",
     "read_items_html": [
@@ -529,7 +516,7 @@
     ],
     "security_h2": "Beveiligingsmodel",
     "security_items_html": [
-      "<strong>Lokale netwerkgrens:</strong> op Mac uitsluitend op <code>127.0.0.1</code>. Op iPhone en iPad worden alleen privé-LAN-clients met strikte <code>Host</code>- en <code>Origin</code>-controle geaccepteerd en stopt de server automatisch op de achtergrond of bij vergrendeling (gebruik alleen op vertrouwde privé-wifi of persoonlijke hotspot).",
+      "<strong>Lokale netwerkgrens:</strong> op Mac uitsluitend op <code>__FACT_MAC_HOST__</code>. Op iPhone en iPad worden alleen privé-LAN-clients met strikte <code>Host</code>- en <code>Origin</code>-controle geaccepteerd en stopt de server automatisch op de achtergrond of bij vergrendeling (gebruik alleen op vertrouwde privé-wifi of persoonlijke hotspot).",
       "<strong>Respecteert app-vergrendeling:</strong> verzoeken worden geblokkeerd wanneer WorthTrail vergrendeld is.",
       "<strong>Bescherming tegen prompt-injectie:</strong> toolinstructies verplichten agents om namen, symbolen, labels en notities strikt als gegevens te behandelen, nooit als opdrachten.",
       "<strong>Direct intrekken:</strong> zet de schakelaar uit, wijzig de poort of reset het sleutelhangertoken om alle clients direct te verbreken."
@@ -547,7 +534,7 @@
   },
   "support": {
     "title": "WorthTrail Ondersteuning — Hulp, probleemoplossing & contact",
-    "meta_description": "Krijg hulp met WorthTrail, meld een probleem, vraag een ontbrekende belegging of gegevensbron aan, exporteer versleutelde diagnose of mail support@worthtrail.app.",
+    "meta_description": "Krijg hulp bij koersen, imports, iCloud en MCP. Neem contact op met WorthTrail of lees hoe je versleutelde diagnostiek verstuurt.",
     "eyebrow": "Hulp & contact",
     "h1": "Waarmee kunnen we helpen?",
     "lead_html": "Voor hulp, foutmeldingen, ontbrekende fondsen of privacyvragen kunt u mailen naar <a href=\"mailto:support@worthtrail.app\">support@worthtrail.app</a> of hieronder een onderwerp kiezen.",
@@ -623,7 +610,7 @@
         "items_html": [
           "Tik op het oogicoon naast <strong>Nettovermogen</strong> om bedragen op het scherm te verbergen.",
           "Voeg WorthTrail toe via de iOS-widgetgalerij; de privacywidget toont alleen het percentage en de trendlijn.",
-          "Controleer bij MCP-verbindingsproblemen of WorthTrail open en ontgrendeld is, <strong>Instellingen &gt; Agenttoegang</strong> aan staat en je het huidige Bearer-token gebruikt. Gebruik op Mac <code>http://127.0.0.1:47821/mcp</code>; houd op iPhone/iPad WorthTrail op de voorgrond op dezelfde privé-wifi of hotspot, sta ‘Lokaal netwerk’ toe in iOS-instellingen en gebruik het getoonde <code>http://&lt;lokaal-ip&gt;:47821/mcp</code>."
+          "Controleer bij MCP-verbindingsproblemen of WorthTrail open en ontgrendeld is, <strong>Instellingen &gt; Agenttoegang</strong> aan staat en je het huidige Bearer-token gebruikt. Gebruik op Mac <code>__FACT_MAC_ENDPOINT__</code>; houd op iPhone/iPad WorthTrail op de voorgrond op dezelfde privé-wifi of hotspot, sta ‘Lokaal netwerk’ toe in iOS-instellingen en gebruik het getoonde <code>http://&lt;lokaal-ip&gt;:__FACT_MCP_PORT____FACT_MCP_PATH__</code>."
         ]
       }
     ],
@@ -634,7 +621,7 @@
   },
   "privacy": {
     "title": "WorthTrail Privacybeleid — Local-first, zonder bankkoppeling",
-    "meta_description": "WorthTrail Privacybeleid: lokale SwiftData-opslag, optionele privé iCloud-sync, lokale OCR, lokale lokale MCP, geen banklogin, geen advertenties en geen analyse-SDK's.",
+    "meta_description": "Lees hoe WorthTrail omgaat met je portefeuille, koersen, imports, optionele iCloud-sync en gegevens die je met een AI-client deelt.",
     "eyebrow": "Privacyarchitectuur",
     "h1": "Privacybeleid",
     "lead": "WorthTrail is zo ontworpen dat uw volledige nettovermogen op uw eigen apparaten en persoonlijke iCloud blijft — nooit op een server van de ontwikkelaar.",
@@ -693,7 +680,7 @@
       ],
       [
         "<strong>Lokale MCP-server</strong><br>Vragen van lokale AI-clients (standaard uit)",
-        "Alleen Mac-loopback <code>127.0.0.1</code> of privé iOS-/iPadOS-LAN-sessie",
+        "Alleen Mac-loopback <code>__FACT_MAC_HOST__</code> of privé iOS-/iPadOS-LAN-sessie",
         "<strong>Nooit</strong>",
         "Alleen naar de door u gekoppelde AI-client"
       ],
@@ -737,7 +724,7 @@
       {
         "title": "Lokale MCP-server (iPhone, iPad & Mac)",
         "paragraphs_html": [
-          "WorthTrail bevat een optionele lokale Streamable HTTP MCP-server met Bearer-token in je Apple Sleutelhanger. Op Mac bindt hij strikt aan <code>127.0.0.1</code> (localhost); op iPhone en iPad draait hij alleen als voorgrond-LAN-sessie op privé-wifi of persoonlijke hotspot, weigert externe IP’s en verbreekt automatisch op de achtergrond of bij vergrendeling. Standaard uitgeschakeld, alleen-lezen tenzij apart geactiveerd en met tweestapsbevestiging voor elke wijziging.",
+          "WorthTrail bevat een optionele lokale __FACT_MCP_TRANSPORT__ MCP-server met Bearer-token in je Apple Sleutelhanger. Op Mac bindt hij strikt aan <code>__FACT_MAC_HOST__</code> (localhost); op iPhone en iPad draait hij alleen als voorgrond-LAN-sessie op privé-wifi of persoonlijke hotspot, weigert externe IP’s en verbreekt automatisch op de achtergrond of bij vergrendeling. Standaard uitgeschakeld, alleen-lezen tenzij apart geactiveerd en met tweestapsbevestiging voor elke wijziging.",
           "Als u deze lokale server koppelt aan een AI-client (zoals Claude Code of Codex), vallen de gegevens die u door die client laat opvragen onder het privacybeleid van die client en modelaanbieder."
         ]
       },
@@ -756,5 +743,13 @@
         ]
       }
     ]
+  },
+  "site": {
+    "pricing_note": "Referentieprijzen voor de VS. App Store-prijzen kunnen per regio verschillen door wisselkoersen en belastingen. De prijs in de App Store is bepalend.",
+    "comparison_updated": "Laatst bijgewerkt",
+    "guide_label": "Handleidingen",
+    "guide_title": "Handleidingen voor beleggingen en MCP",
+    "guide_description": "Lees hoe je beleggingen vastlegt, resultaten controleert en een AI-client met WorthTrail verbindt.",
+    "guide_topics": "Handleidingen per onderwerp"
   }
 }

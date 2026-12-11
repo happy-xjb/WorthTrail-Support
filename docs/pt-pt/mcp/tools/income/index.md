@@ -101,7 +101,7 @@ A resposta contém eventos de dividendos do fornecedor e valores por unidade de 
 Campos de resultado (conforme aplicável) · `holdings`
 
 | Parâmetro | Tipo e obrigatoriedade | Significado, padrões e restrições |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Opcional | Apenas os eventos deste ativo. |
 
 ### Exemplo de chamada · tools/call
@@ -124,7 +124,7 @@ A resposta contém registos de dividendos paginados por data ex-data, incluindo 
 Campos de resultado (conforme aplicável) · `records` · `next_offset`
 
 | Parâmetro | Tipo e obrigatoriedade | Significado, padrões e restrições |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Opcional | Apenas os dividendos deste ativo. |
 | `end_date` | string Opcional | Ex-dividendo em ou antes deste dia. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `limit` | integer Opcional | O predefinido é 200. maximum = 5000 / minimum = 1 |
@@ -153,7 +153,7 @@ Esta ferramenta mostra uma pré-visualização antes de registar a seguinte alte
 Campos de resultado (conforme aplicável) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parâmetro | Tipo e obrigatoriedade | Significado, padrões e restrições |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `batch_id` | string Obrigatório | Extrato único e estável ou ID de correção. |
 | `cash_entries` | array[object] Opcional | — |
 | `cash_entries[].amount` | number Obrigatório | — |
@@ -212,7 +212,7 @@ Esta ferramenta mostra uma pré-visualização antes de registar a seguinte alte
 Campos de resultado (conforme aplicável) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parâmetro | Tipo e obrigatoriedade | Significado, padrões e restrições |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obrigatório | Exploração aberta ou fechada. |
 | `ex_dividend_date` | string Obrigatório | Data ex-dividendo conforme consta do extrato. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `gross_amount` | number Obrigatório |  exclusiveMinimum = 0 |
@@ -254,7 +254,7 @@ Esta ferramenta mostra uma pré-visualização antes de registar a seguinte alte
 Campos de resultado (conforme aplicável) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parâmetro | Tipo e obrigatoriedade | Significado, padrões e restrições |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `tag_group_id` | string | null Obrigatório | De list_tags; null para nenhum. |
 | `confirmation` | string Opcional | O código da visualização desta ferramenta. Omita-o para obter a visualização. |
 
@@ -278,7 +278,7 @@ Esta ferramenta mostra uma pré-visualização antes de registar a seguinte alte
 Campos de resultado (conforme aplicável) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parâmetro | Tipo e obrigatoriedade | Significado, padrões e restrições |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `ignored` | boolean Obrigatório | — |
 | `record_id` | string Obrigatório | De list_dividends. |
 | `confirmation` | string Opcional | O código da visualização desta ferramenta. Omita-o para obter a visualização. |
@@ -304,7 +304,7 @@ Esta ferramenta mostra uma vista antes de registar a seguinte alteração: alter
 Campos de resultado (conforme aplicável) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parâmetro | Tipo e obrigatoriedade | Significado, padrões e restrições |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `default_id` | string Obrigatório | Utilize um ID de etiqueta do grupo que determina as definições de dividendos ou o literal untagged. Consulte get_dividend_settings. |
 | `cash_accounts` | object Opcional | Código da moeda → ID da conta em dinheiro nessa moeda ou null para a libertar. As moedas deixadas de fora ficam com as deles. additionalProperties = {"type": ["string", "null"]} |
 | `receipt_method` | string Opcional |  cash · reinvested |
@@ -333,7 +333,7 @@ Esta ferramenta mostra uma pré-visualização antes de registar a seguinte alte
 Campos de resultado (conforme aplicável) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parâmetro | Tipo e obrigatoriedade | Significado, padrões e restrições |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `record_id` | string Obrigatório | De list_dividends. |
 | `accept_provider_revision` | boolean Opcional | Em vez disso, obtenha os valores mais recentes da fonte de dados; não passe mais nada. |
 | `amount_per_unit` | number Opcional | Dividendo por unidade antes de impostos, na moeda do registo. minimum = 0 |
@@ -369,7 +369,7 @@ Esta ferramenta mostra uma pré-visualização antes de registar a seguinte alte
 Campos de resultado (conforme aplicável) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parâmetro | Tipo e obrigatoriedade | Significado, padrões e restrições |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obrigatório | Participação com dividendos, a partir de get_dividend_settings. |
 | `cash_account_id` | string | null Opcional | À vista: a conta na moeda da posição de investimento; null regista dividendos apenas como rendimento. |
 | `receipt_method` | string Opcional |  cash · reinvested |

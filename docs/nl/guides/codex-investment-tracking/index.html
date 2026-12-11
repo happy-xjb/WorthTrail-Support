@@ -27,6 +27,7 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:locale" content="nl_NL">
   <meta property="og:title" content="Aandelen- en fondstransacties boeken met Codex | WorthTrail">
   <meta property="og:description" content="Configureer een lokale Codex MCP verbinding, controleer uw portefeuille en bekijk een historische fondstransactie voordat deze wordt vastgelegd.">
   <meta property="og:url" content="https://worthtrail.app/nl/guides/codex-investment-tracking/">
@@ -39,6 +40,7 @@
   <meta name="twitter:title" content="Aandelen- en fondstransacties boeken met Codex | WorthTrail">
   <meta name="twitter:description" content="Configureer een lokale Codex MCP verbinding, controleer uw portefeuille en bekijk een historische fondstransactie voordat deze wordt vastgelegd.">
   <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
+  <meta name="twitter:image:alt" content="WorthTrail">
   <link rel="stylesheet" href="/assets/style.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -59,25 +61,7 @@
         "@id": "https://worthtrail.app/#application"
       },
       "datePublished": "2026-12-11",
-      "dateModified": "2026-12-11"
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Overzicht",
-          "item": "https://worthtrail.app/nl/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Aandelen- en fondstransacties boeken met Codex",
-          "item": "https://worthtrail.app/nl/guides/codex-investment-tracking/"
-        }
-      ],
-      "@id": "https://worthtrail.app/nl/guides/codex-investment-tracking/#breadcrumbs"
+      "dateModified": "2026-12-12"
     },
     {
       "@type": "FAQPage",
@@ -114,7 +98,31 @@
         "@id": "https://worthtrail.app/nl/guides/codex-investment-tracking/#breadcrumbs"
       },
       "datePublished": "2026-12-11",
-      "dateModified": "2026-12-11"
+      "dateModified": "2026-12-12"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Overzicht",
+          "item": "https://worthtrail.app/nl/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Handleidingen",
+          "item": "https://worthtrail.app/nl/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Aandelen- en fondstransacties boeken met Codex",
+          "item": "https://worthtrail.app/nl/guides/codex-investment-tracking/"
+        }
+      ],
+      "@id": "https://worthtrail.app/nl/guides/codex-investment-tracking/#breadcrumbs"
     }
   ]
 }</script>
@@ -189,7 +197,7 @@
       </details>
     </div>
   </header>
-<div class="container-narrow crumbs"><a href="/nl/">Overzicht</a> / <span aria-current="page">Aandelen- en fondstransacties boeken met Codex</span></div>
+<div class="container-narrow crumbs"><a href="/nl/">Overzicht</a> / <a href="/nl/guides/">Handleidingen</a> / <span aria-current="page">Aandelen- en fondstransacties boeken met Codex</span></div>
 <main>
   <header class="hero"><div class="hero-compact">
     <h1>Aandelen- en fondstransacties boeken met Codex</h1>
@@ -198,10 +206,10 @@
   <div class="page-sections container-narrow"><section><h2>Configureer Codex op uw computer</h2><ol><li>Open Agenttoegang in WorthTrail. Kopieer het eindpunt en plaats het token ervan in de omgevingsvariabele <code>WORTHTRAIL_MCP_TOKEN</code> die beschikbaar is voor uw Codex proces.</li><li>Voeg het volgende toe aan uw Codex gebruikersconfiguratie (<code>~/.codex/config.toml</code>). Voor een iPhone of iPad gebruikt u het weergegeven adres in plaats van localhost. Bewaar de inloggegevens op uw computer.</li><li>Open een lokale Codex sessie en vink <code>codex mcp list</code> aan. Vraag het om posities en hun valuta op te sommen voordat u iets opneemt.</li></ol><pre><code>[mcp_servers.worthtrail]
 url = "http://127.0.0.1:47821/mcp"
 bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"</code></pre></section>
-<section><h2>Bekijk een voorbeeld van een terugbetaling van een fonds</h2><p>Vraag 'Verbind deze verklaring met mijn fonds onder Broker B. Bekijk een voorbeeld van de terugbetaling van 50 eenheden tegen 1.20, vergoeding 0.50, in de valuta van het fonds.' Codex levert de overeenkomende ID aan <code>record_sell</code>. Controleer de uitvoeringsdatum en resterende eenheden. Zorg ervoor dat opnemen is ingeschakeld, keur het voorbeeld goed en vraag Codex om de opgeslagen rij te verifiëren.</p><p>Voor een lokaal overzichtsbestand verleent u de clienttoepassing alleen toegang tot het relevante bestand. Vraag om een concept van dubbelzinnige rijen voordat u schrijfoproepen verzendt. <a href="https://developers.openai.com/codex/mcp/">Codex MCP configuratie</a>.</p></section><section><h2>Veelgestelde vragen</h2><h3>Geeft het verbinden van Codex handelsautoriteit?</h3><p>Het kan uw WorthTrail grootboek opvragen en, als opnemen is ingeschakeld, bijwerken. De service heeft geen inloggegevens voor makelaardij.</p><h3>Waarom is een bevestigd gesprek verlopen?</h3><p>Controleer de huidige sessie en het token. Vraag een nieuwe preview aan, bekijk de rijen opnieuw en verzend de nieuwe code met ongewijzigde argumenten.</p></section><p class="availability">Native transactiebatches zijn in 1.4.64 op de Mac aangekomen. iPhone en iPad LAN-sessies zijn aangekomen in 1.4.65. Regels gecontroleerd aan de hand van 1.4.69.</p><section><h2>Gerelateerde handleidingen</h2><ul><li><a href="/nl/mcp/">Vermogen opvragen en beleggingstransacties vastleggen</a></li><li><a href="/nl/guides/ai-investment-tracker/">Aandelen- en fondstransacties vastleggen met een AI-assistent</a></li><li><a href="/nl/guides/bulk-investment-transactions/">Transacties uit een rekeningoverzicht in één keer invoeren</a></li><li><a href="/nl/mcp/tools/transactions/">Beleggingstransacties en geldmutaties</a></li></ul></section>
+<section><h2>Bekijk een voorbeeld van een terugbetaling van een fonds</h2><p>Vraag 'Verbind deze verklaring met mijn fonds onder Broker B. Bekijk een voorbeeld van de terugbetaling van 50 eenheden tegen 1.20, vergoeding 0.50, in de valuta van het fonds.' Codex levert de overeenkomende ID aan <code>record_sell</code>. Controleer de uitvoeringsdatum en resterende eenheden. Zorg ervoor dat opnemen is ingeschakeld, keur het voorbeeld goed en vraag Codex om de opgeslagen rij te verifiëren.</p><p>Voor een lokaal overzichtsbestand verleent u de clienttoepassing alleen toegang tot het relevante bestand. Vraag om een concept van dubbelzinnige rijen voordat u schrijfoproepen verzendt. <a href="https://developers.openai.com/codex/mcp/">Codex MCP configuratie</a>.</p></section><section><h2>Veelgestelde vragen</h2><div class="faq-item"><h3>Geeft het verbinden van Codex handelsautoriteit?</h3><p>Het kan uw WorthTrail grootboek opvragen en, als opnemen is ingeschakeld, bijwerken. De service heeft geen inloggegevens voor makelaardij.</p></div><div class="faq-item"><h3>Waarom is een bevestigd gesprek verlopen?</h3><p>Controleer de huidige sessie en het token. Vraag een nieuwe preview aan, bekijk de rijen opnieuw en verzend de nieuwe code met ongewijzigde argumenten.</p></div></section><p class="availability">Native transactiebatches zijn in 1.4.64 op de Mac aangekomen. iPhone en iPad LAN-sessies zijn aangekomen in 1.4.65. Regels gecontroleerd aan de hand van 1.4.69.</p><section><h2>Gerelateerde handleidingen</h2><ul><li><a href="/nl/mcp/">Vermogen opvragen en beleggingstransacties vastleggen</a></li><li><a href="/nl/guides/ai-investment-tracker/">Aandelen- en fondstransacties vastleggen met een AI-assistent</a></li><li><a href="/nl/guides/bulk-investment-transactions/">Transacties uit een rekeningoverzicht in één keer invoeren</a></li><li><a href="/nl/mcp/tools/transactions/">Beleggingstransacties en geldmutaties</a></li></ul></section>
     <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163">Download in de App Store</a></p>
   </div>
-<p class="page-updated container-narrow">Bijgewerkt op <time datetime="2026-12-11">2026-12-11</time></p>
+<p class="page-updated container-narrow">Bijgewerkt op <time datetime="2026-12-12">2026-12-12</time></p>
 </main>
   <footer class="site-footer">
     <div class="container">
@@ -213,6 +221,7 @@ bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"</code></pre></section>
         <a href="/nl/mcp/">Lokale MCP</a>
         <a href="/nl/privacy/">Privacybeleid</a>
         <a href="/nl/support/">Ondersteuning</a>
+        <a href="/nl/guides/">Handleidingen</a>
         <a href="/nl/mcp/tools/">Overzicht van MCP-tools</a>
         <a href="/nl/changelog/">Versiegeschiedenis</a>
         <a href="/nl/llms.txt">llms.txt</a>

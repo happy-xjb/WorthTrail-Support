@@ -56,7 +56,7 @@
 返回字段（按记录类型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `snapshot_ids` | array[string] 必填 | list_snapshot_records 返回的记录 ID 列表。 maxItems = 500 / minItems = 1 |
 | `confirmation` | string 可选 | 本工具预览返回的确认码。首次请求预览时省略。 |
 
@@ -82,7 +82,7 @@
 返回字段（按记录类型） · `tag_group` · `total_assets` · `groups`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `tag_group_id` | string 必填 | 从 list_tags 获取。 |
 | `currency` | string 可选 | 展示金额使用的 ISO 币种代码，默认组合主币种。 |
 
@@ -106,7 +106,7 @@
 返回字段（按记录类型） · `asset_id` · `days` · `next_offset`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string 必填 | 从 list_positions、list_closed_positions 或历史快照获取。 |
 | `currency` | string 可选 | 展示金额使用的 ISO 币种代码，默认组合主币种。 |
 | `end_date` | string 可选 | 截止日，包含当日。 pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -135,7 +135,7 @@
 返回字段（按记录类型） · `holdings` · `cost_basis` · `unrealized_gain` · `closed_positions_realized_gain`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string 可选 | 展示金额使用的 ISO 币种代码，默认组合主币种。 |
 
 ### 调用示例 · tools/call
@@ -156,7 +156,7 @@
 返回字段（按记录类型） · `period` · `scope` · `periods` · `next_offset`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string 可选 | 统计范围为 asset 时使用。 |
 | `currency` | string 可选 | 展示金额使用的 ISO 币种代码，默认组合主币种。 |
 | `end_date` | string 可选 | 仅返回开始日期不晚于此日的期间。 pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -210,7 +210,7 @@
 返回字段（按记录类型） · `current_drawdown` · `maximum_drawdown` · `declines`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `range` | string 必填 | 1W、1M、3M、6M、1Y 为截至目前的区间；MTD 和 YTD 为本月和本年至今；ALL 为全部历史；CUSTOM 需起止日期。 1W · 1M · MTD · 3M · YTD · 6M · 1Y · ALL · CUSTOM |
 | `asset_id` | string 可选 | 统计范围为 asset 时使用。 |
 | `currency` | string 可选 | 展示金额使用的 ISO 币种代码，默认组合主币种。 |
@@ -241,7 +241,7 @@
 返回字段（按记录类型） · `units_per_usd` · `value_in_base_currency` · `base_currency`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `date` | string 可选 | 过去某一天，读取当天保存的汇率。 pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 
 ### 调用示例 · tools/call
@@ -281,7 +281,7 @@
 返回字段（按记录类型） · `net_worth` · `total_assets` · `total_liabilities` · `positions_with_cost` · `unrealized_gain` · `today_change`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string 可选 | 展示金额使用的 ISO 币种代码，默认组合主币种。 |
 
 ### 调用示例 · tools/call
@@ -304,7 +304,7 @@
 返回字段（按记录类型） · `scope` · `range` · `current_value` · `start_value` · `end_value` · `change`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `range` | string 必填 | 1W、1M、3M、6M、1Y 为截至目前的区间；MTD 和 YTD 为本月和本年至今；ALL 为全部历史；CUSTOM 需起止日期。 1W · 1M · MTD · 3M · YTD · 6M · 1Y · ALL · CUSTOM |
 | `asset_id` | string 可选 | 统计范围为 asset 时使用。 |
 | `currency` | string 可选 | 展示金额使用的 ISO 币种代码，默认组合主币种。 |
@@ -337,7 +337,7 @@
 返回字段（按记录类型） · `date` · `assets` · `liabilities` · `exchange_rates_to_usd` · `completeness`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string 可选 | 展示金额使用的 ISO 币种代码，默认组合主币种。 |
 | `date` | string 可选 | 选择对应日期的每日记录。 pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `snapshot_id` | string 可选 | 来自 list_snapshot_records 的记录。 |
@@ -362,7 +362,7 @@
 返回字段（按记录类型） · `currency` · `day_count` · `points`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string 可选 | 展示金额使用的 ISO 币种代码，默认组合主币种。 |
 | `end_date` | string 可选 | 截止日，含当日，默认为今天。 pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `max_points` | integer 可选 | 默认 120。 maximum = 20000 / minimum = 2 |
@@ -388,7 +388,7 @@
 返回字段（按记录类型） · `currency` · `total` · `liabilities`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string 可选 | 展示金额使用的 ISO 币种代码，默认组合主币种。 |
 
 ### 调用示例 · tools/call
@@ -409,7 +409,7 @@
 返回字段（按记录类型） · `currency` · `as_of` · `positions`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `category` | string 可选 | 按品类筛选。custom 包含现金、定存和手动估值资产。 stock · bond · option · future · fund · crypto · custom |
 | `currency` | string 可选 | 展示金额使用的 ISO 币种代码，默认组合主币种。 |
 
@@ -433,7 +433,7 @@
 返回字段（按记录类型） · `currency` · `records`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `end_date` | string 可选 | 结束日期，YYYY-MM-DD。 pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `limit` | integer 可选 | 默认 100。 maximum = 500 / minimum = 1 |
 | `start_date` | string 可选 | 开始日期，YYYY-MM-DD。 pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -458,7 +458,7 @@
 返回字段（按记录类型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string 必填 | ISO 4217 币种代码，例如 USD 或 CNY。 |
 | `confirmation` | string 可选 | 本工具预览返回的确认码。首次请求预览时省略。 |
 
@@ -482,7 +482,7 @@
 返回字段（按记录类型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `annual_contribution` | number | null 可选 | 每年追加投入的主币种金额；null 时按过去十二个月外部净流入自动估算。 minimum = 0 |
 | `annual_spending` | number 可选 | 以主币种计的一年支出。 exclusiveMinimum = 0 |
 | `birth_year` | integer | null 可选 | 与 plan_to_age 同用；两者均为 null 时只按提取率规划。 |

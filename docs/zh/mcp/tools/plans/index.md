@@ -63,7 +63,7 @@
 返回字段（按记录类型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `liability_id` | string 必填 | 从 list_liabilities 获取。 |
 | `confirmation` | string 可选 | 本工具预览返回的确认码。首次请求预览时省略。 |
 
@@ -87,7 +87,7 @@
 返回字段（按记录类型） · `liability` · `balance` · `state` · `transactions`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `liability_id` | string 必填 | 从 list_liabilities 获取。 |
 | `limit` | integer 可选 | 默认 50。 maximum = 500 / minimum = 1 |
 
@@ -111,7 +111,7 @@
 返回字段（按记录类型） · `runs` · `next_offset`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `end_date` | string 可选 | 应执行日期不晚于此日。 pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `limit` | integer 可选 | 默认 200。 maximum = 5000 / minimum = 1 |
 | `offset` | integer 可选 | 翻页时要跳过的行数，默认 0。 minimum = 0 |
@@ -139,7 +139,7 @@
 返回字段（按记录类型） · `plans`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `include_ended` | boolean 可选 | 包含已结束计划，默认 false。 |
 
 ### 调用示例 · tools/call
@@ -162,7 +162,7 @@
 返回字段（按记录类型） · `events` · `next_offset`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string 可选 | 只看此定存的事件。 |
 | `limit` | integer 可选 | 默认 200。 maximum = 5000 / minimum = 1 |
 | `offset` | integer 可选 | 翻页时要跳过的行数，默认 0。 minimum = 0 |
@@ -187,7 +187,7 @@
 返回字段（按记录类型） · `term_deposits`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `include_closed` | boolean 可选 | 包含到期、支取或续存的记录，默认 false。 |
 
 ### 调用示例 · tools/call
@@ -208,7 +208,7 @@
 返回字段（按记录类型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `annual_rate` | number 必填 | 名义年利率按小数填写，0.0215 表示 2.15%。 maximum = 1 / minimum = 0 |
 | `currency` | string 必填 | ISO 币种代码。 |
 | `name` | string 必填 | 产品名称。 maxLength = 100 / minLength = 1 |
@@ -251,7 +251,7 @@
 返回字段（按记录类型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number 必填 | 新增的欠款金额。 exclusiveMinimum = 0 |
 | `liability_id` | string 必填 | 来自 list_liabilities 的有效负债。 |
 | `date` | string 可选 | 发生时间。ISO 8601 未带偏移时按设备本地时间，YYYY-MM-DD 表示当地当天中午。默认当前时间，不可填未来日期。 |
@@ -279,7 +279,7 @@
 返回字段（按记录类型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number 必填 | 实际偿还金额，不能超过欠款。 exclusiveMinimum = 0 |
 | `liability_id` | string 必填 | 来自 list_liabilities 的有效负债。 |
 | `cash_account_id` | string 可选 | 支付还款的现金账户。 |
@@ -308,7 +308,7 @@
 返回字段（按记录类型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number 可选 | 每次投入金额，fixed_quantity 模式为每次份额。新建计划必填。 exclusiveMinimum = 0 |
 | `amount_mode` | string 可选 | 定额投资（默认），或每次买入固定份额。 fixed_amount · fixed_quantity |
 | `asset_id` | string 可选 | 定投标的，从 list_positions 获取。新建计划必填。 |
@@ -345,7 +345,7 @@
 返回字段（按记录类型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `allows_negative_cash` | boolean 可选 | 余额将为负数时仍执行还款，默认 false。 |
 | `amount` | number 可选 | 每次偿还金额，新建计划必填。 exclusiveMinimum = 0 |
 | `cash_account_id` | string 可选 | 付款的同币种现金账户。编辑时填 null 可取消关联。 |
@@ -381,7 +381,7 @@
 返回字段（按记录类型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `balance` | number 必填 | 在该日期的实际欠款额。 minimum = 0 |
 | `liability_id` | string 必填 | 从 list_liabilities 获取。 |
 | `date` | string 可选 | 发生时间。ISO 8601 未带偏移时按设备本地时间，YYYY-MM-DD 表示当地当天中午。默认当前时间，不可填未来日期。 |
@@ -409,7 +409,7 @@
 返回字段（按记录类型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `plan_id` | string 必填 | 从 list_recurring_plans 获取。 |
 | `state` | string 必填 |  paused · active · ended |
 | `confirmation` | string 可选 | 本工具预览返回的确认码。首次请求预览时省略。 |
@@ -435,7 +435,7 @@
 返回字段（按记录类型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string 必填 | 来自 list_term_deposits 的定存 asset_id。 |
 | `kind` | string 必填 |  maturity · full_withdrawal · partial_withdrawal |
 | `cash_account_id` | string 可选 | 接收款项的同币种现金账户。 |
@@ -469,7 +469,7 @@
 返回字段（按记录类型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `liability_id` | string 必填 | 从 list_liabilities 获取。 |
 | `name` | string 可选 | 新名称。 maxLength = 100 / minLength = 1 |
 | `notes` | string 可选 | 在 WorthTrail 显示的备注。 maxLength = 500 |

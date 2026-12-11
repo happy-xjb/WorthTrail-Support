@@ -24,14 +24,13 @@
     "meta_description": "不用绑定银行卡或券商账号，汇总股票、ETF、基金、存款和负债。追踪持仓收益、分红与定投，在 iPhone、iPad 和 Mac 测算 FIRE。",
     "og_title": "WorthTrail｜不绑银行卡的净资产与投资收益管理",
     "og_description": "不用绑定银行卡或券商账号，汇总股票、ETF、基金、存款和负债。追踪持仓收益、分红与定投，在 iPhone、iPad 和 Mac 测算 FIRE。",
-    "offer_currency": "CNY",
     "offer_prices": [
       "22",
       "148",
       "328"
     ],
     "offers": [
-      "免费版（10 项资产/现金/负债，全功能开放）",
+      "免费版（__FACT_FREE_LIMIT__ 项资产/现金/负债，全功能开放）",
       "WorthTrail Pro 月度（无限资产）",
       "WorthTrail Pro 年度（无限资产）",
       "WorthTrail Pro 永久买断（无限资产）"
@@ -43,8 +42,8 @@
     "cta_secondary": "查看产品对比",
     "hero_trust": [
       "无需绑定银行卡",
-      "免费版 10 项全功能开放",
-      "支持 ¥328 永久买断"
+      "免费版 __FACT_FREE_LIMIT__ 项全功能开放",
+      "支持一次买断"
     ],
     "hero_img_alt": "WorthTrail 简体中文总览界面，展示净资产、总资产、负债与今日变化",
     "kpis": [
@@ -54,13 +53,13 @@
         "nums": false
       },
       {
-        "val": "多币种跨市场",
-        "lbl": "美股、港股、A股、台股与定存",
+        "val": "__FACT_LANGUAGES__ 种语言",
+        "lbl": "多币种自动换算",
         "nums": true
       },
       {
-        "val": "¥328 永久买断",
-        "lbl": "免费 10 项全功能，不设功能锁",
+        "val": "支持永久买断",
+        "lbl": "免费 __FACT_FREE_LIMIT__ 项全功能，不设功能锁",
         "nums": true
       },
       {
@@ -116,32 +115,30 @@
     ],
     "mcp_eyebrow": "Model Context Protocol · iPhone、iPad 与 Mac",
     "mcp_h2": "让 AI 查持仓，也能记成交",
-    "mcp_lead_html": "连接本机的 Claude Code、Codex 等客户端，先查询账户标签和持仓，再把交易整理成逐行预览。WorthTrail 内置 MCP，可以一次确认最多 100 笔支持的交易。Mac 使用回环地址，iPhone 和 iPad 提供前台局域网会话。",
+    "mcp_lead_html": "连接本机的 Claude Code、Codex 等客户端，先查询账户标签和持仓，再把交易整理成逐行预览。WorthTrail 内置 MCP，可以一次确认最多 100 笔支持的交易。Mac 使用回环地址，iPhone 和 iPad 提供前台局域网会话。 WorthTrail 不通过云端中转 MCP 数据。",
     "mcp_callout_html": "<strong>安全机制：</strong>默认关闭，仅限本机（Mac）或可信私人局域网前台会话（iOS 切后台或锁屏自动断开）；读写权限分离，任何写入都必须先返回预览与确认码，经你同意后才会执行，全程保留变更日志。",
     "mcp_link": "查看 MCP 读写、交易示例与授权",
     "mcp_img_alt": "WorthTrail 本地 Agent 访问（MCP）设置界面",
     "pricing_eyebrow": "克制透明的定价",
-    "pricing_h2": "全部功能对所有用户免费开放，仅按资产数量区分 Pro。",
-    "pricing_lead": "包括 iCloud 同步、分红、FIRE、再平衡、Excel/PDF 导出、小组件与本地 MCP 在内的所有功能均免费开放。Pro 仅解除 10 项资产数量限制。",
+    "pricing_h2": "全部功能免费开放，Pro 仅解除记录数量上限。",
+    "pricing_lead": "包括 iCloud 同步、分红、FIRE、再平衡、Excel/PDF 导出、小组件与本地 MCP 在内的所有功能均免费开放。免费版最多可记录 __FACT_FREE_LIMIT__ 项（资产、现金账户与负债合计）。以下为中国大陆 App Store 参考价。",
     "plans": [
       {
         "tag": "免费版",
-        "price": "¥0",
         "unit": "",
-        "desc": "最多记录 10 项（资产、现金与负债合计），全部功能无限制使用，无试用套路。"
+        "desc": "全部功能开放，最多 __FACT_FREE_LIMIT__ 项（资产、现金账户与负债合计）。",
+        "display": "免费"
       },
       {
         "tag": "Pro 订阅",
-        "price": "¥148",
         "unit": "/ 年",
-        "desc": "无限资产数量。亦可按月订阅 ¥22/月（美区 $2.99/月 或 $19.99/年）。"
+        "desc": "订阅后解除数量上限，也可按月订阅（__FACT_PRICE_MONTHLY__/月）。"
       },
       {
         "tag": "Pro 永久买断",
-        "price": "¥328",
         "unit": "一次买断",
         "featured": true,
-        "desc": "一次付费永久解锁无限资产数量（美区 $49.99），告别长期订阅负担。价格以 App Store 实际显示为准。"
+        "desc": "一次买断，永久解除数量上限。"
       }
     ],
     "explore_h2": "按你的记账需求开始",
@@ -287,88 +284,75 @@
     "items": [
       {
         "q": "我的股票基金分布在多个平台，怎样统计总资产？",
-        "a_plain": "为各券商或平台建立账户标签，把持仓和现金分别录入一次，按主币种汇总。净资产会再扣除负债。",
         "a_html": "为各券商或平台建立账户标签，把持仓和现金分别录入一次，按主币种汇总。净资产会再扣除负债。 <a href=\"/zh/guides/multi-account-portfolio/\">把不同券商和基金平台的资产汇总到一处</a>。"
       },
       {
         "q": "能记录股票和基金交易并计算盈亏吗？",
-        "a_plain": "可以。录入期初成本、买卖份额、成交价和费用后，在盈亏表现查看已实现和浮动盈亏。有市值但缺少成本时不会推算成本收益。",
         "a_html": "可以。录入期初成本、买卖份额、成交价和费用后，在盈亏表现查看已实现和浮动盈亏。有市值但缺少成本时不会推算成本收益。 <a href=\"/zh/guides/investment-performance/\">看清股票基金持仓、成本与交易盈亏</a>。"
       },
       {
         "q": "AI 能帮我录入成交吗？",
-        "a_plain": "可以。客户端把自然语言或其能读取的凭证整理成结构化交易，WorthTrail 预览持仓和现金的变化。你确认后才写入。",
         "a_html": "可以。客户端把自然语言或其能读取的凭证整理成结构化交易，WorthTrail 预览持仓和现金的变化。你确认后才写入。 <a href=\"/zh/guides/ai-investment-tracker/\">让 AI 帮你记一笔股票或基金交易</a>。"
       },
       {
         "q": "MCP 能同时录入多笔交易吗？",
-        "a_plain": "能。原生批量工具每次接收 1–100 行，整批只需一次确认。任一行预检失败就返回错误行，不给出确认码。",
         "a_html": "能。原生批量工具每次接收 1–100 行，整批只需一次确认。任一行预检失败就返回错误行，不给出确认码。 <a href=\"/zh/guides/bulk-investment-transactions/\">把历史交割单整理成一批投资交易</a>。"
       },
       {
         "q": "可以补录过去几年的交割单吗？",
-        "a_plain": "可以。先还原期初持仓和余额，按成交时间核对、分批录入。成交不能早于该持仓的开始时间。",
         "a_html": "可以。先还原期初持仓和余额，按成交时间核对、分批录入。成交不能早于该持仓的开始时间。 <a href=\"/zh/guides/bulk-investment-transactions/\">把历史交割单整理成一批投资交易</a>。"
       },
       {
         "q": "能用 Claude 或 Codex 记账吗？",
-        "a_plain": "能。本地 Claude Code 或 Codex 连接 App 内置的 MCP 即可查询。开户、下单和资金划转指令不会发送到真实券商。",
         "a_html": "能。本地 Claude Code 或 Codex 连接 App 内置的 MCP 即可查询。开户、下单和资金划转指令不会发送到真实券商。 <a href=\"/zh/mcp/\">用 MCP 查询资产、预览并录入投资交易</a>。"
       },
       {
         "q": "AI 写入是否要确认？",
-        "a_plain": "要。先打开「允许 Agent 记录变动」，让客户端展示预览。你同意后，它用相同参数和一次性码提交。提交结果会说明能否撤销。",
         "a_html": "要。先打开「允许 Agent 记录变动」，让客户端展示预览。你同意后，它用相同参数和一次性码提交。提交结果会说明能否撤销。 <a href=\"/zh/mcp/tools/\">WorthTrail MCP 工具参考</a>。"
       },
       {
         "q": "需要自行部署 MCP 服务器吗？",
-        "a_plain": "无需部署。Mac 监听本机，iPhone 和 iPad 可让同一可信私网的电脑连接前台会话。客户端必须能从本地网络到达该设备。",
         "a_html": "无需部署。Mac 监听本机，iPhone 和 iPad 可让同一可信私网的电脑连接前台会话。客户端必须能从本地网络到达该设备。 <a href=\"/zh/mcp/\">用 MCP 查询资产、预览并录入投资交易</a>。"
       },
       {
         "q": "WorthTrail 需要绑定银行卡或券商账号吗？",
-        "a_plain": "不需要。WorthTrail 坚持零银行登录与零第三方聚合（不接 Plaid），用户直接记录持仓、存款与负债，公开市场行情和汇率会自动刷新。",
         "a_html": "<strong>不需要。</strong>WorthTrail 专门为不想授权银行或券商登录凭证的用户设计。你可以直接记录持仓、现金、定存和负债，公开市场的股价、币价和汇率会自动更新。"
       },
       {
         "q": "我的资产数据存在哪里？开发者能看到吗？",
-        "a_plain": "所有数据默认通过 Apple SwiftData 存储在你的本机。开启 iCloud 同步后，数据仅保存在你个人的 Apple CloudKit 私有数据库中。开发者不运营接收用户资产数据的服务器，App 内也无广告和第三方分析 SDK。",
         "a_html": "所有数据默认使用 Apple SwiftData 保存在你的设备本地。开启 iCloud 同步后，同步数据仅存在你个人的 Apple CloudKit 私有数据库中。开发者不运营接收你资产数据的服务器，App 内没有任何广告或第三方分析 SDK。"
       },
       {
         "q": "怎么收费？支持一次性买断吗？",
-        "a_plain": "支持永久买断。免费版即可使用全部功能，上限为 10 项（资产、现金与负债合计）。WorthTrail Pro 仅解除数量限制，中国大陆参考价为 ¥22/月、¥148/年、¥328 永久买断（美区 $2.99/月、$19.99/年、$49.99 永久买断）。",
-        "a_html": "<strong>支持买断。</strong>免费版开放<strong>全部功能</strong>，可记录最多 <strong>10 项</strong>（资产、现金与负债合计）。Pro 仅解除 10 项数量限制：中国大陆参考价为 ¥22/月、¥148/年、<strong>¥328 永久买断</strong>（美区 $2.99/月、$19.99/年、$49.99 永久买断），具体以 App Store 实际显示为准。"
+        "a_html": "免费版开放<strong>全部功能</strong>，可记录最多 <strong>__FACT_FREE_LIMIT__ 项</strong>（资产、现金账户与负债合计）。Pro 仅解除数量限制，中国大陆参考价为 __FACT_PRICE_MONTHLY__/月、__FACT_PRICE_YEARLY__/年，或 __FACT_PRICE_LIFETIME__ 一次买断。 __FACT_PRICING_NOTE__"
       },
       {
         "q": "支持哪些资产类型、市场和币种？",
-        "a_plain": "支持美股、港股、A股、台股及全球股票、ETF、基金、加密货币、期权、定期存款与大额存单、部分银行理财产品、现金、房产/黄金/债券等自定义资产，以及房贷、消费贷和信用卡等负债，支持多币种自动换算为主币种。",
         "a_html": "支持美股、港股、A股、台股及全球股票、ETF、基金、加密货币、期权、定期存款与大额存单、支持的部分银行理财产品、现金、房产/黄金/债券等自定义资产，以及房贷、消费贷和信用卡等负债。所有外币资产会自动按汇率折算为你设定的主币种。"
       },
       {
         "q": "行情数据来自哪里？",
-        "a_plain": "你可以在 App 的设置 > 数据源与状态中自由开启、关闭和排序数据源，包括 Yahoo Finance、新浪财经、微牛、Binance、OKX、TWSE、ExchangeRate-API 及支持的部分银行理财数据源。",
         "a_html": "你可以在 App 的<strong>设置 &gt; 数据源与状态</strong>中自由开启、关闭和排序数据源，包括 Yahoo Finance、新浪财经、微牛、Binance、OKX、TWSE、ExchangeRate-API 及支持的部分银行理财数据源。查询行情时仅会向你启用的数据源发送必要的代码与币种请求。"
       },
       {
         "q": "支持分红、定投、再平衡和 FIRE 测算吗？",
-        "a_plain": "全部支持。包含分红日历与税后被动收入统计、定投计划、目标配置与再平衡测算、拆股自动调整，以及可自定义年支出、提取率与规划年龄的 FIRE 进度与资产可持续年限估算。",
         "a_html": "<strong>全部支持。</strong>包括分红日历、税后被动收入与集中度分析、定投计划、目标配置与再平衡测算、拆股自动调整，以及可自定义年支出、提取率和规划年龄的 FIRE 进度与资产够用多久估算。"
       },
       {
         "q": "本地 MCP 服务在 Mac 和 iPhone / iPad 上怎么用？安全吗？",
-        "a_plain": "WorthTrail 内置可选的本地 MCP 服务，可连接 Claude Code、Codex 等兼容客户端。Mac 端通过同一台 Mac 的本机回环连接，默认地址为 http://127.0.0.1:47821/mcp。iPhone 和 iPad 支持前台局域网会话，同一可信 Wi-Fi 或个人热点内的 Windows 或 Mac 电脑可直接连接。服务使用 Apple 钥匙串存储的 Bearer Token 鉴权，无需 WorthTrail 云端中转。「Agent 访问」默认关闭，写入需单独授权并预览确认。",
-        "a_html": "WorthTrail 内置可选的<strong>本地 MCP</strong> 服务，可连接 Claude Code、Codex 等兼容客户端。<strong>Mac</strong> 端通过同一台 Mac 的本机回环连接，默认地址为 <code>http://127.0.0.1:47821/mcp</code>。<strong>iPhone 和 iPad</strong> 支持前台局域网会话，同一可信 Wi-Fi 或个人热点内的 Windows 或 Mac 电脑可直接连接。服务使用 Apple 钥匙串存储的 Bearer Token 鉴权，无需 WorthTrail 云端中转。「Agent 访问」默认关闭，写入需单独授权并预览确认。详情见<a href=\"__MCP_URL__\">本地 MCP 接入指南</a>。"
+        "a_html": "WorthTrail 内置可选的<strong>本地 MCP</strong> 服务，可连接 Claude Code、Codex 等兼容客户端。<strong>Mac</strong> 端通过同一台 Mac 的本机回环连接，默认地址为 <code>__FACT_MAC_ENDPOINT__</code>。<strong>iPhone 和 iPad</strong> 支持前台局域网会话，同一可信 Wi-Fi 或个人热点内的 Windows 或 Mac 电脑可直接连接。服务使用 Apple 钥匙串存储的 Bearer Token 鉴权，无需 WorthTrail 云端中转。「Agent 访问」默认关闭，写入需单独授权并预览确认。详情见<a href=\"__MCP_URL__\">本地 MCP 接入指南</a>。"
       },
       {
         "q": "支持导出和备份吗？",
-        "a_plain": "支持。你可以导出带密码加密的本地备份文件并随时恢复，也可以导出 Excel（.xlsx）工作簿和 PDF 报告。",
         "a_html": "<strong>支持。</strong>你可以导出带密码加密的本地备份文件并随时恢复，也可以导出 Excel（<code>.xlsx</code>）工作簿和 PDF 报告，方便归档或进一步分析。"
       },
       {
         "q": "支持哪些设备和系统？",
-        "a_plain": "支持 iPhone、iPad 与 Mac，可在 Apple App Store 下载，内置 45+ 种语言。目前暂不提供 Android 或网页版。",
-        "a_html": "支持 iPhone、iPad 与 Mac，可在 <a href=\"__APP_STORE_URL__\" rel=\"noopener\">Apple App Store</a> 下载，内置 45+ 种语言。目前暂不提供 Android 或网页版。"
+        "a_html": "支持 iPhone、iPad 与 Mac，可在 <a href=\"__APP_STORE_URL__\" rel=\"noopener\">Apple App Store</a> 下载，内置 __FACT_LANGUAGES__ 种语言。目前暂不提供 Android 或网页版。"
+      },
+      {
+        "q": "WorthTrail 适合哪些人？",
+        "a_html": "如果你用 iPhone、iPad 或 Mac，想在不交出银行或券商登录凭据的情况下汇总跨市场、多币种资产，或希望保留一次买断的选择，WorthTrail 适合你。如果你依赖 Plaid 自动同步流水、需要日常预算管理，或必须使用 Android 或网页版，WorthTrail 暂不提供这些能力。"
       }
     ]
   },
@@ -388,7 +372,7 @@
       [
         "WorthTrail",
         "多账户、多币种净资产及逐笔投资盈亏",
-        "手工记录、截图或 CSV 导入，覆盖标的刷新公开行情，也可通过本地 MCP 查询或确认后记账"
+        "手工记录、截图或 CSV 导入，覆盖标的刷新公开行情。本地 MCP 可在 Mac 本机或 iPhone、iPad 的可信局域网前台会话中查询与确认记账，无 WorthTrail 云端中转。免费版含全部功能，最多 __FACT_FREE_LIMIT__ 项。Pro 中国大陆参考价为 __FACT_PRICE_MONTHLY__/月、__FACT_PRICE_YEARLY__/年，或 __FACT_PRICE_LIFETIME__ 一次买断。"
       ],
       [
         "有知有行 · 有行记账",
@@ -416,7 +400,7 @@
         "按各平台的持仓和收益口径展示"
       ]
     ],
-    "table_note": "比较的是各工具的主要用途。资产、现金流与收益的统计口径可能不同，请以各自的原始账单为准。",
+    "table_note": "比较的是各工具的主要用途。资产、现金流与收益的统计口径可能不同，请以各自的原始账单为准。 第三方产品功能与价格仅供参考，请以各产品官方信息为准。",
     "sections": [
       {
         "id": "youzhiyouxing",
@@ -464,11 +448,11 @@
     "spec_rows": [
       [
         "传输协议",
-        "Streamable HTTP — Mac：仅本机回环 <code>127.0.0.1</code>；iPhone / iPad：局域网会话（仅限私人 Wi-Fi 或个人热点）"
+        "__FACT_MCP_TRANSPORT__ — Mac：仅本机回环 <code>__FACT_MAC_HOST__</code>；iPhone / iPad：局域网会话（仅限私人 Wi-Fi 或个人热点）"
       ],
       [
         "默认地址",
-        "Mac：<code>http://127.0.0.1:47821/mcp</code> · iPhone / iPad：<code>http://&lt;局域网IP&gt;:47821/mcp</code>（可在设置中修改端口，1024–65535）"
+        "Mac：<code>__FACT_MAC_ENDPOINT__</code> · iPhone / iPad：<code>http://&lt;局域网IP&gt;:__FACT_MCP_PORT____FACT_MCP_PATH__</code>（可在设置中修改端口，1024–65535）"
       ],
       [
         "鉴权方式",
@@ -480,11 +464,11 @@
       ],
       [
         "费用说明",
-        "免费版即完整包含（MCP 无付费墙；新增资产仍沿用免费版 10 项上限）"
+        "免费版即完整包含（MCP 无付费墙；新增资产仍沿用免费版 __FACT_FREE_LIMIT__ 项上限）"
       ]
     ],
     "connect_h2": "如何连接",
-    "connect_intro_html": "打开「设置 → Agent 访问」。Mac 本机使用下方默认地址；在 Windows 或 Mac 电脑连接 iPhone 或 iPad 时，用设置页显示的局域网地址替换网址。将令牌填入 Claude Code 请求头，或设置为启动 Codex 时可见的 <code>WORTHTRAIL_MCP_TOKEN</code> 环境变量。",
+    "connect_intro_html": "打开 WorthTrail 的<strong>设置 → Agent 访问</strong>，开启连接。下面的示例使用 Mac 默认地址 <code>__FACT_MAC_ENDPOINT__</code>。连接 iPhone 或 iPad 时，请让设备停留在「Agent 访问」页面，电脑连入同一个可信 Wi-Fi 或个人热点，再将示例中的完整网址替换为 App 显示的局域网地址。把 <code>__FACT_MCP_TOKEN__</code> 替换为 WorthTrail 显示的 Bearer 令牌，保存在客户端的本机配置中。",
     "tools_h2": "AI 助手可以查询与执行什么",
     "read_h3": "读取持仓与收益",
     "read_items_html": [
@@ -509,7 +493,7 @@
     ],
     "security_h2": "安全模型",
     "security_items_html": [
-      "<strong>本地网络边界隔离：</strong>Mac 端仅监听 <code>127.0.0.1</code> 本机回环；iPhone / iPad 端仅放行同一私网/局域网 IP 来源并强校验 <code>Host</code> 与 <code>Origin</code> 白名单，切到后台或锁屏即自动停止监听（请仅在可信的私人 Wi-Fi 或个人热点下使用）。",
+      "<strong>本地网络边界隔离：</strong>Mac 端仅监听 <code>__FACT_MAC_HOST__</code> 本机回环；iPhone / iPad 端仅放行同一私网/局域网 IP 来源并强校验 <code>Host</code> 与 <code>Origin</code> 白名单，切到后台或锁屏即自动停止监听（请仅在可信的私人 Wi-Fi 或个人热点下使用）。",
       "局域网端点使用 HTTP，Bearer 令牌用于鉴权。请在可信私人 Wi-Fi 或个人热点上使用。AI 客户端收到的结果可能发往其模型服务商，具体取决于客户端设置与服务条款。",
       "<strong>遵循应用锁状态：</strong>当 WorthTrail 处于锁屏状态时，所有请求都会被拒绝。",
       "<strong>提示词注入防护：</strong>工具说明会明确要求 AI 将用户录入的名称、代码、标签和备注严格视为纯数据，绝不当作指令执行。",
@@ -518,13 +502,38 @@
     "workflows": [
       {
         "heading": "识别、连接和确认分别由谁负责？",
-        "body": "<p>AI 客户端解释自然语言，按其自身能力读取截图或交割单；MCP 接收数字、日期与持仓 ID。Mac 通过本机回环地址连接；iPhone、iPad（1.4.65 起）需停留在「Agent 访问」页面，由同一可信 Wi-Fi 或热点下的电脑连接。Claude Code 与本地 Codex 支持 HTTP 加 Bearer 令牌。Claude 云端远程连接器无法直接访问设备私网地址。</p><p>数据保存在本机，可选私人 iCloud 同步。客户端可能将查询结果发给其模型提供商。免费版包含 MCP，资产、现金和负债合计上限为 10 项。系统要求 iOS/iPadOS 17 或 macOS 14 及以上。<a href=\"/zh/mcp/tools/\">查看工具参考</a>。</p>"
+        "body": "<p>AI 客户端解释自然语言，按其自身能力读取截图或交割单；MCP 接收数字、日期与持仓 ID。Mac 通过本机回环地址连接；iPhone、iPad（1.4.65 起）需停留在「Agent 访问」页面，由同一可信 Wi-Fi 或热点下的电脑连接。Claude Code 与本地 Codex 支持 HTTP 加 Bearer 令牌。Claude 云端远程连接器无法直接访问设备私网地址。</p><p>数据保存在本机，可选私人 iCloud 同步。客户端可能将查询结果发给其模型提供商。免费版包含 MCP，资产、现金和负债合计上限为 __FACT_FREE_LIMIT__ 项。系统要求 iOS/iPadOS 17 或 macOS 14 及以上。<a href=\"/zh/mcp/tools/\">查看工具参考</a>。</p>"
       },
       {
         "heading": "从成交凭证到记入账本",
         "body": "<ol><li>股票买入：告诉 AI「6 月 2 日买入已有持仓 10 股，每股 125 美元，佣金 1 美元」。它用 <code>list_positions</code> 匹配同币种账户，交给 <code>record_buy</code>。</li><li>基金申赎：把确认单上的份额和净值交给 AI，如「按 1.25 元申购 800 份」和「按 1.30 元赎回 300 份」。已有持仓分别用 <code>record_buy</code> 与 <code>record_sell</code>，标明各自日期和费用。</li><li>多笔或历史交割单：让能读取文件的客户端先整理时间、份额、成交价与费用。对照已有流水排重，按时间排列可支持的行，通过 <code>record_batch_transactions</code> 预览整批。</li><li>客户端展示预览，等你同意后带一次性确认码和原参数再次调用。只修改 WorthTrail 账本。用 <code>list_history</code> 回查记录、<code>get_cost_basis</code> 核对收益、<code>get_net_worth</code> 核对总资产及净资产。</li></ol>"
       }
-    ]
+    ],
+    "setup": {
+      "desktop_intro": "安装 Node.js，使 Claude Desktop 可以运行 <code>npx</code>。把 <code>worthtrail</code> 合并到 Mac 的 <code>~/Library/Application Support/Claude/claude_desktop_config.json</code> 或 Windows 的 <code>%APPDATA%\\Claude\\claude_desktop_config.json</code> 中的 <code>mcpServers</code>，然后重启 Claude Desktop。示例使用在电脑本机运行的第三方 <code>mcp-remote</code> 桥接。Claude 云端自定义连接器无法访问这个本地地址。",
+      "copy": "复制配置",
+      "copied": "已复制。",
+      "copy_failed": "已选中，请按 Ctrl+C 或 ⌘C 复制。",
+      "guardrails_caption": "四项访问控制",
+      "guardrails": [
+        [
+          "默认关闭",
+          "在 WorthTrail 中开启「Agent 访问」后，客户端才可连接。"
+        ],
+        [
+          "钥匙串 Bearer 令牌",
+          "客户端必须发送 WorthTrail 显示的令牌。你可以在设置中重置。"
+        ],
+        [
+          "默认只读",
+          "需要单独开启记录权限，客户端才能提出账本改动。"
+        ],
+        [
+          "预览与确认码",
+          "先核对改动预览。你同意后，客户端带上一次性确认码提交相同请求。"
+        ]
+      ]
+    }
   },
   "support": {
     "title": "WorthTrail 支持与帮助 — 联系我们、故障排查与诊断指南",
@@ -604,7 +613,7 @@
         "items_html": [
           "点击总览页「净资产」旁的小眼睛图标即可一键隐藏页面金额。",
           "在 iOS 主屏幕小组件库中可添加 WorthTrail，其中隐私小组件仅显示涨跌幅百分比与趋势线。",
-          "若本地 MCP 无法连接，请确认 WorthTrail 处于打开且未锁定状态、<strong>设置 &gt; Agent 访问</strong>已开启并使用了最新的 Bearer Token。Mac 端请使用 <code>http://127.0.0.1:47821/mcp</code>；iPhone / iPad 端请确认手机与电脑在同一私人 Wi-Fi 或个人热点下、已在 iOS 系统设置允许「本地网络」权限、App 保持在前台，且客户端使用了设置页显示的 <code>http://&lt;局域网IP&gt;:47821/mcp</code> 地址。"
+          "若本地 MCP 无法连接，请确认 WorthTrail 处于打开且未锁定状态、<strong>设置 &gt; Agent 访问</strong>已开启并使用了最新的 Bearer Token。Mac 端请使用 <code>__FACT_MAC_ENDPOINT__</code>；iPhone / iPad 端请确认手机与电脑在同一私人 Wi-Fi 或个人热点下、已在 iOS 系统设置允许「本地网络」权限、App 保持在前台，且客户端使用了设置页显示的 <code>http://&lt;局域网IP&gt;:__FACT_MCP_PORT____FACT_MCP_PATH__</code> 地址。"
         ]
       },
       {
@@ -681,7 +690,7 @@
       ],
       [
         "<strong>本地 MCP</strong><br>查询与经确认的账本变更",
-        "仅限 Mac 本机回环 <code>127.0.0.1</code> 或 iOS/iPadOS 私人局域网会话",
+        "仅限 Mac 本机回环 <code>__FACT_MAC_HOST__</code> 或 iOS/iPadOS 私人局域网会话",
         "<strong>从不</strong>",
         "仅发送给你主动连接的 AI 客户端"
       ],
@@ -725,8 +734,8 @@
       {
         "title": "本地 MCP 服务（iPhone、iPad 与 Mac）",
         "paragraphs_html": [
-          "WorthTrail 提供可选的本地 Streamable HTTP MCP 服务，并使用存储在 Apple 钥匙串中的 Bearer Token 鉴权。Mac 端严格绑定本机回环地址 <code>127.0.0.1</code>；iPhone 与 iPad 端仅在用户手动开启且 App 保持在前台时，以局域网会话模式运行在私人 Wi-Fi 或个人热点下，拒绝非局域网来源并在切后台或锁屏时自动断开。该服务默认关闭，默认只读，写入需单独开启并经过预览与确认码两步校验。",
-          "如果你主动将本地 MCP 服务连接到外部 AI 客户端（如 Claude Code 或 Codex），你指示该 AI 客户端查询的资产数据将遵循该 AI 客户端及模型服务商自身的隐私政策。"
+          "WorthTrail 提供可选的本地 __FACT_MCP_TRANSPORT__ MCP 服务，并使用存储在 Apple 钥匙串中的 Bearer Token 鉴权。Mac 端严格绑定本机回环地址 <code>__FACT_MAC_HOST__</code>；iPhone 与 iPad 端仅在用户手动开启且 App 保持在前台时，以局域网会话模式运行在私人 Wi-Fi 或个人热点下，拒绝非局域网来源并在切后台或锁屏时自动断开。该服务默认关闭，默认只读，写入需单独开启并经过预览与确认码两步校验。",
+          "WorthTrail 不通过云端中转 MCP 请求。局域网连接使用 HTTP，请仅在可信私人网络中使用。连接的 AI 客户端可能按其设置和服务条款将收到的数据发给模型服务商。"
         ]
       },
       {
@@ -744,5 +753,45 @@
         ]
       }
     ]
+  },
+  "site": {
+    "pricing_note": "各地区价格可能因 App Store 汇率与税费调整，具体以当地 App Store 实际显示为准。",
+    "comparison_updated": "最后更新",
+    "guide_label": "使用指南",
+    "guide_title": "投资记账与 MCP 使用指南",
+    "guide_description": "查看 WorthTrail 指南，了解如何记录投资、核对收益和连接 AI 助手。",
+    "guide_topics": "按主题查找指南",
+    "llms_facts": [
+      [
+        "价格",
+        [
+          "免费版开放全部功能，最多 __FACT_FREE_LIMIT__ 项（资产、现金账户与负债合计）。Pro 仅解除数量上限，中国大陆参考价为 __FACT_PRICE_MONTHLY__/月、__FACT_PRICE_YEARLY__/年，或 __FACT_PRICE_LIFETIME__ 一次买断。__FACT_PRICING_NOTE__"
+        ]
+      ],
+      [
+        "覆盖范围与隐私",
+        [
+          "适用于 iPhone、iPad 和 Mac，支持 __FACT_LANGUAGES__ 种语言。可跨币种记录股票、ETF、基金、加密资产、期权、定期存款、覆盖的银行理财、现金账户、手工估值资产及负债。",
+          "账本存于设备，可选私人 iCloud 同步。查询公开行情和汇率时，已启用的提供商可能接收搜索词、标的代码或币种。WorthTrail 没有广告或第三方分析 SDK。"
+        ]
+      ],
+      [
+        "本地 MCP",
+        [
+          "Mac 仅使用回环地址 __FACT_MAC_ENDPOINT__。iPhone 和 iPad 需保持「Agent 访问」在前台，使用设备显示的局域网地址（默认端口 __FACT_MCP_PORT__），电脑与设备须在同一可信 Wi-Fi 或个人热点。",
+          "__FACT_MCP_TRANSPORT__ 使用钥匙串中的 Bearer 令牌。默认关闭、默认只读。写入需独立开启、核对预览并使用一次性确认码。",
+          "WorthTrail 不通过云端中转 MCP 数据。连接的客户端可能将收到的数据发给其模型服务商。"
+        ]
+      ],
+      [
+        "功能边界",
+        [
+          "无需登录银行或券商，不集成 Plaid，不自动同步银行流水。",
+          "不提供日常收支预算、Android 版或网页版。"
+        ]
+      ]
+    ],
+    "llms_docs_heading": "核心页面",
+    "comparison_note": "第三方产品功能与价格仅供参考，请以各产品官方信息为准。"
   }
 }

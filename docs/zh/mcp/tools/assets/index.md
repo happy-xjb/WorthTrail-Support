@@ -64,7 +64,7 @@
 返回字段（按记录类型） · `status` · `preview` · `change_id` · `can_undo` · `asset_id`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string 必填 | ISO 币种代码。 |
 | `name` | string 必填 | 资产名称。 maxLength = 100 / minLength = 1 |
 | `price` | number 必填 | 当前单位估值。 exclusiveMinimum = 0 |
@@ -99,7 +99,7 @@
 返回字段（按记录类型） · `status` · `preview` · `change_id` · `can_undo` · `asset_id`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `quantity` | number 必填 | 持仓份额或数量。 exclusiveMinimum = 0 |
 | `result_id` | string 必填 | search_assets 返回的结果 ID，例如 yahooFinance-ETN。 |
 | `allow_duplicate` | boolean 可选 | 默认 false，拒绝新增相同标的。true 允许新建独立持仓，例如同一标的分属两家券商。 |
@@ -134,7 +134,7 @@
 返回字段（按记录类型） · `status` · `preview` · `change_id` · `can_undo` · `asset_ids`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `items` | array[object] 必填 |  maxItems = 50 / minItems = 1 |
 | `items[].quantity` | number 必填 | 持仓份额或数量。 exclusiveMinimum = 0 |
 | `items[].result_id` | string 必填 | search_assets 返回的结果 ID，例如 yahooFinance-ETN。 |
@@ -174,7 +174,7 @@
 返回字段（按记录类型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string 必填 | 来自 list_positions 的未平仓持仓，不包括现金和定存。 |
 | `cash_account_id` | string 可选 | 收取款项的同币种现金账户。 |
 | `date` | string 可选 | 发生时间。ISO 8601 未带偏移时按设备本地时间，YYYY-MM-DD 表示当地当天中午。默认当前时间，不可填未来日期。 |
@@ -204,7 +204,7 @@
 返回字段（按记录类型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string 必填 | 从 list_positions 获取。 |
 | `confirmation` | string 可选 | 本工具预览返回的确认码。首次请求预览时省略。 |
 
@@ -228,7 +228,7 @@
 返回字段（按记录类型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string 必填 | 手动估值资产的 ID。 |
 | `record_id` | string 必填 | 从 list_asset_prices 获取。 |
 | `confirmation` | string 可选 | 本工具预览返回的确认码。首次请求预览时省略。 |
@@ -254,7 +254,7 @@
 返回字段（按记录类型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `group_id` | string 必填 | 从 list_tags 获取。 |
 | `confirmation` | string 可选 | 本工具预览返回的确认码。首次请求预览时省略。 |
 
@@ -278,7 +278,7 @@
 返回字段（按记录类型） · `asset` · `currency` · `current_price` · `prices`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string 必填 | 来自 list_positions 的手动估值持仓。 |
 
 ### 调用示例 · tools/call
@@ -301,7 +301,7 @@
 返回字段（按记录类型） · `positions` · `next_offset`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `end_date` | string 可选 | 仅返回此日或之前平仓的记录。 pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `limit` | integer 可选 | 默认 200。 maximum = 2000 / minimum = 1 |
 | `offset` | integer 可选 | 翻页时要跳过的行数，默认 0。 minimum = 0 |
@@ -327,7 +327,7 @@
 返回字段（按记录类型） · `records` · `next_offset`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `limit` | integer 可选 | 默认 200。 maximum = 2000 / minimum = 1 |
 | `offset` | integer 可选 | 翻页时要跳过的行数，默认 0。 minimum = 0 |
 
@@ -370,7 +370,7 @@
 返回字段（按记录类型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string 必填 | 来自 list_positions 的手动估值持仓。 |
 | `price` | number 必填 | 资产原币的单位估值。 exclusiveMinimum = 0 |
 | `date` | string 可选 | YYYY-MM-DD，默认今天，不得早于建仓日或晚于今天。 pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -397,7 +397,7 @@
 返回字段（按记录类型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `name` | string 必填 | 标签组名称，例如账户、风险等级。 maxLength = 50 / minLength = 1 |
 | `tags` | array[string] 必填 | 按显示顺序填写的组内标签。 maxItems = 50 / minItems = 1 |
 | `group_id` | string 可选 | 要编辑的标签组，从 list_tags 获取。 |
@@ -427,7 +427,7 @@
 返回字段（按记录类型） · `results`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `query` | string 必填 | 证券代码或名称，例如 AAPL 或贵州茅台。 maxLength = 100 / minLength = 1 |
 | `currency` | string 可选 | 可选，筛选搜索结果的币种。 |
 | `source` | string 可选 | 限定查询的行情源。 yahooFinance · webull · binance · okx · twse · sinaFinance · bankWealth |
@@ -453,7 +453,7 @@
 返回字段（按记录类型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string 必填 | 从 list_positions 获取。 |
 | `added_date` | string 可选 | 开始持有资产或记录现金余额的时间。ISO 8601 或 YYYY-MM-DD（当地中午）。可提前，往后调整不能越过首笔相关交易。改变开始时间不会移动开仓成交，后者需用 update_transaction 修改。 |
 | `name` | string 可选 | 新名称。行情资产传空字符串可恢复行情源名称。 maxLength = 100 |
@@ -482,7 +482,7 @@
 返回字段（按记录类型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string 必填 | 来自 list_closed_positions 的已平仓持仓。 |
 | `date` | string 可选 | 发生时间。ISO 8601 未带偏移时按设备本地时间，YYYY-MM-DD 表示当地当天中午。默认当前时间，不可填未来日期。 |
 | `fee` | number | null 可选 | 持仓原币的新平仓费用，传 null 清除。仅在存在平仓成交时适用。 minimum = 0 |

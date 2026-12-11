@@ -62,7 +62,7 @@ Previews removal of an eligible holding, cash or liability record and recalculat
 Result fields (as applicable) · `status` · `preview` · `change_id` · `can_undo`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `transaction_id` | string Required | From list_transactions or list_liability_transactions. |
 | `confirmation` | string Optional | The code from this tool's preview. Omit it to get the preview. |
 
@@ -86,7 +86,7 @@ Returns a paged portfolio-wide timeline filtered by date, holding, liability, ca
 Result fields (as applicable) · `records` · `next_offset`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Optional | Only records involving this asset, open or closed. |
 | `category` | string Optional |  trades · corporateActions · cash · income · liabilities · termDeposits |
 | `end_date` | string Optional | On or before this day. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -117,7 +117,7 @@ Returns trades and corrections for one holding or entries for one cash account, 
 Result fields (as applicable) · `asset` · `cash_account` · `currency` · `trades` · `entries`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Required | An open or closed holding or cash account, from list_positions or list_closed_positions. |
 | `limit` | integer Optional | Defaults to 50. maximum = 500 / minimum = 1 |
 
@@ -141,7 +141,7 @@ Preflights 1–100 rows in supplied order, returning per-row previews or validat
 Result fields (as applicable) · `status` · `preview` · `change_id` · `can_undo`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `items` | array[object] Required | Ordered list of transaction objects. Each object requires `type` (one of: cash_change, cash_interest, cash_fee, cash_transfer, buy, sell) plus the same fields as the corresponding single tool (without confirmation). maxItems = 100 / minItems = 1 |
 | `confirmation` | string Optional | The code from this tool's preview. Omit it to get the preview. |
 
@@ -186,7 +186,7 @@ Previews a purchase or confirmed fund subscription on an existing holding. A pri
 Result fields (as applicable) · `status` · `preview` · `change_id` · `can_undo`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Required | The holding, from list_positions. |
 | `quantity` | number Required | Units traded. exclusiveMinimum = 0 |
 | `cash_account_id` | string Optional | Optional cash account in the same currency that pays for a buy or receives a sale. |
@@ -221,7 +221,7 @@ Previews a cash deposit or withdrawal in the account currency. Use a signed amou
 Result fields (as applicable) · `status` · `preview` · `change_id` · `can_undo`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Required | Signed amount in the account's currency. |
 | `cash_account_id` | string Required | The cash account, from list_positions (kind cash). |
 | `date` | string Optional | When it happened: ISO 8601 (local time if no offset), or YYYY-MM-DD for noon that day. Defaults to now. Cannot be in the future. |
@@ -249,7 +249,7 @@ Previews a standalone investment expense deducted from cash. Supply a positive f
 Result fields (as applicable) · `status` · `preview` · `change_id` · `can_undo`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Required | Positive fee amount in the account's currency. exclusiveMinimum = 0 |
 | `cash_account_id` | string Required | The cash account paying the fee, from list_positions (kind cash). |
 | `asset_id` | string Optional | Optional holding this fee relates to (for example, an ADR custody fee). |
@@ -278,7 +278,7 @@ Previews positive interest credited to cash and included in investment income.
 Result fields (as applicable) · `status` · `preview` · `change_id` · `can_undo`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Required | Positive interest amount in the account's currency. exclusiveMinimum = 0 |
 | `cash_account_id` | string Required | The cash account earning the interest, from list_positions (kind cash). |
 | `date` | string Optional | When it happened: ISO 8601 (local time if no offset), or YYYY-MM-DD for noon that day. Defaults to now. Cannot be in the future. |
@@ -306,7 +306,7 @@ Previews linked cash transfer or FX legs and commission. Supply destination proc
 Result fields (as applicable) · `status` · `preview` · `change_id` · `can_undo`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Required | Amount leaving the source account in the source currency. exclusiveMinimum = 0 |
 | `from_cash_account_id` | string Required | The account the money leaves. |
 | `to_cash_account_id` | string Required | The account the money arrives in. |
@@ -341,7 +341,7 @@ Previews a split, reverse split or bonus issue on an eligible holding using the 
 Result fields (as applicable) · `status` · `preview` · `change_id` · `can_undo`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Required | A listed holding, from list_positions. |
 | `denominator` | integer Required | Pre-action shares (e.g. 1 for a 3-for-1 split, 5 for a 1-for-5 reverse split, 10 for 10-for-2 bonus). Must differ from numerator. minimum = 1 |
 | `ex_date` | string Required | The ex-date (YYYY-MM-DD) when the split or bonus issue takes effect. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -373,7 +373,7 @@ Previews a sale or fund redemption within available units. A priced sale can cal
 Result fields (as applicable) · `status` · `preview` · `change_id` · `can_undo`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Required | The holding, from list_positions. |
 | `quantity` | number Required | Units traded. exclusiveMinimum = 0 |
 | `cash_account_id` | string Optional | Optional cash account in the same currency that pays for a buy or receives a sale. |
@@ -406,7 +406,7 @@ Previews income received as additional holding units.
 Result fields (as applicable) · `status` · `preview` · `change_id` · `can_undo`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Required | A holding, from list_positions. |
 | `quantity` | number Required | Units received. exclusiveMinimum = 0 |
 | `date` | string Optional | When it happened: ISO 8601 (local time if no offset), or YYYY-MM-DD for noon that day. Defaults to now. Cannot be in the future. |
@@ -434,7 +434,7 @@ Previews editing a supported cash entry or linked FX transfer. Valid fields depe
 Result fields (as applicable) · `status` · `preview` · `change_id` · `can_undo`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `transaction_id` | string Required | A cash entry id from list_transactions. |
 | `amount` | number Optional | New amount in this entry's currency (signed for manualAdjustment, >= 0 for openingBalance, > 0 for transfers/FX). |
 | `date` | string Optional | When it happened: ISO 8601 (local time if no offset), or YYYY-MM-DD for noon that day. Defaults to now. Cannot be in the future. |
@@ -465,7 +465,7 @@ Previews editing a trade, holding correction or unit yield. Editable fields depe
 Result fields (as applicable) · `status` · `preview` · `change_id` · `can_undo`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `transaction_id` | string Required | A buy, sell or holding correction, from list_transactions. |
 | `action` | string Optional | Defaults to the current one. Not for a holding correction. buy · sell |
 | `average_cost` | number | null Optional | A holding correction's average cost per unit; null leaves it to be worked out at the market price. Only for a holding correction. minimum = 0 |

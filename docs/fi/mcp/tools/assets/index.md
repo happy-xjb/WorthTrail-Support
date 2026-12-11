@@ -64,7 +64,7 @@ Tämä työkalu näyttää esikatselun, ennen kuin se tallentaa seuraavan muutok
 Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_undo` · `asset_id`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string Pakollinen | ISO-valuuttakoodi. |
 | `name` | string Pakollinen | Omaisuuden nimi. maxLength = 100 / minLength = 1 |
 | `price` | number Pakollinen | Nykyinen arvo yksikköä kohti. exclusiveMinimum = 0 |
@@ -99,7 +99,7 @@ Tämä työkalu näyttää esikatselun, ennen kuin se tallentaa seuraavan muutok
 Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_undo` · `asset_id`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `quantity` | number Pakollinen | Yksiköt pidetty. exclusiveMinimum = 0 |
 | `result_id` | string Pakollinen | Alkaen search_assets, kuten yahooFinance-ETN. |
 | `allow_duplicate` | boolean Valinnainen | Oletusarvo on false, mikä hylkää jo pidetyn listauksen. true lisää erillisen sijainnin samalle listalle, esimerkiksi toisen tilin. |
@@ -134,7 +134,7 @@ Tarkistukset ennen 50 noteeratun avausaseman tallentamista. Onnistunut toimitus 
 Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_undo` · `asset_ids`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `items` | array[object] Pakollinen |  maxItems = 50 / minItems = 1 |
 | `items[].quantity` | number Pakollinen | Yksiköt pidetty. exclusiveMinimum = 0 |
 | `items[].result_id` | string Pakollinen | Alkaen search_assets, kuten yahooFinance-ETN. |
@@ -174,7 +174,7 @@ Tämä työkalu näyttää esikatselun, ennen kuin se tallentaa seuraavan muutok
 Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Pakollinen | Avoin positio (ei käteistä tai määräaikaistalletusta), alkaen list_positions. |
 | `cash_account_id` | string Valinnainen | Valinnainen käteistili samassa valuutassa, johon tuotot maksetaan. |
 | `date` | string Valinnainen | Milloin se tapahtui: ISO 8601 (paikallista aikaa, jos ei poikkeamaa) tai YYYY-MM-DD samana päivänä. Oletusarvo tähän hetkeen. Ei voi olla tulevaisuudessa. |
@@ -204,7 +204,7 @@ Tämä työkalu näyttää esikatselun ennen kuin se tallentaa seuraavan muutoks
 Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Pakollinen | Alkaen list_positions. |
 | `confirmation` | string Valinnainen | Koodi tämän työkalun esikatselusta. Jätä se pois saadaksesi esikatselun. |
 
@@ -228,7 +228,7 @@ Tämä työkalu näyttää esikatselun, ennen kuin se tallentaa seuraavan muutok
 Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Pakollinen | Manuaalisesti arvostettu omaisuus. |
 | `record_id` | string Pakollinen | Alkaen list_asset_prices. |
 | `confirmation` | string Valinnainen | Koodi tämän työkalun esikatselusta. Jätä se pois saadaksesi esikatselun. |
@@ -254,7 +254,7 @@ Tämä työkalu näyttää esikatselun, ennen kuin se tallentaa seuraavan muutok
 Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `group_id` | string Pakollinen | Alkaen list_tags. |
 | `confirmation` | string Valinnainen | Koodi tämän työkalun esikatselusta. Jätä se pois saadaksesi esikatselun. |
 
@@ -278,7 +278,7 @@ Vastaus sisältää hintahistorian ja tietuetunnukset manuaalisesti arvostetulle
 Tuloskentät (soveltuvin osin) · `asset` · `currency` · `current_price` · `prices`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Pakollinen | Manuaalisesti arvostettu omaisuus, alkaen list_positions. |
 
 ### Esimerkkikutsu · tools/call
@@ -301,7 +301,7 @@ Vastaus sisältää suljetut positiot ja selvitetyt talletukset sulkemispäivill
 Tuloskentät (soveltuvin osin) · `positions` · `next_offset`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `end_date` | string Valinnainen | Suljettu tai ennen tätä päivää. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `limit` | integer Valinnainen | Oletusarvo on 200. maximum = 2000 / minimum = 1 |
 | `offset` | integer Valinnainen | Ohitettavat rivit seuraavalle sivulle. Oletusarvo on 0. minimum = 0 |
@@ -327,7 +327,7 @@ Vastaus sisältää sivutut historiatiedot poistetuista varoista ja veloista sek
 Tuloskentät (soveltuvin osin) · `records` · `next_offset`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `limit` | integer Valinnainen | Oletusarvo on 200. maximum = 2000 / minimum = 1 |
 | `offset` | integer Valinnainen | Ohitettavat rivit seuraavalle sivulle. Oletusarvo on 0. minimum = 0 |
 
@@ -370,7 +370,7 @@ Tämä työkalu näyttää esikatselun, ennen kuin se tallentaa seuraavan muutok
 Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Pakollinen | Manuaalisesti arvostettu omaisuus, alkaen list_positions. |
 | `price` | number Pakollinen | Yksikkökohtainen arvo omaisuuden valuutassa. exclusiveMinimum = 0 |
 | `date` | string Valinnainen | Päivä, YYYY-MM-DD. Oletusarvo tähän päivään; ei voi olla tulevaisuudessa tai ennen kuin kohde lisättiin. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -397,7 +397,7 @@ Tämä työkalu näyttää esikatselun, ennen kuin se tallentaa seuraavan muutok
 Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `name` | string Pakollinen | Ryhmän nimi, kuten tili tai riski. maxLength = 50 / minLength = 1 |
 | `tags` | array[string] Pakollinen | Ryhmän tagit järjestyksessä. maxItems = 50 / minItems = 1 |
 | `group_id` | string Valinnainen | Valinnainen muokattava ryhmä, alkaen list_tags. |
@@ -427,7 +427,7 @@ Vastaus sisältää osuvia markkinainstrumentteja ja tulostunnuksia. Lähde ja v
 Tuloskentät (soveltuvin osin) · `results`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `query` | string Pakollinen | Symboli tai nimi, kuten AAPL, D tai 贵州茅台. maxLength = 100 / minLength = 1 |
 | `currency` | string Valinnainen | Valinnainen valuuttasuodatin hakutuloksissa. |
 | `source` | string Valinnainen | Valinnainen tietolähdesuodatin hakeaksesi vain kyseisestä lähteestä. yahooFinance · webull · binance · okx · twse · sinaFinance · bankWealth |
@@ -453,7 +453,7 @@ Tämä työkalu näyttää esikatselun ennen kuin se tallentaa seuraavan muutoks
 Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Pakollinen | Alkaen list_positions. |
 | `added_date` | string Valinnainen | Kun aloitit omaisuuden hallussapidon (käteistilin saldon alkaminen), ISO 8601 tai YYYY-MM-DD (keskipäivä paikallista aikaa). Se voi siirtyä aikaisemmin tai myöhemmin vasta ensimmäiseen kauppaan tai käteistuloon asti. Sen siirtäminen ei siirrä positiota avannutta kauppaa; muuta sitä painamalla update_transaction. |
 | `name` | string Valinnainen | Uusi nimi. Markkinaomaisuuden osalta tyhjä merkkijono palaa markkinanimeen. maxLength = 100 |
@@ -482,7 +482,7 @@ Tämä työkalu näyttää esikatselun, ennen kuin se tallentaa seuraavan muutok
 Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Pakollinen | Suljettu asema, alkaen list_closed_positions. |
 | `date` | string Valinnainen | Milloin se tapahtui: ISO 8601 (paikallista aikaa, jos ei poikkeamaa) tai YYYY-MM-DD samana päivänä. Oletusarvo tähän hetkeen. Ei voi olla tulevaisuudessa. |
 | `fee` | number | null Valinnainen | Päivitetty sulkemismaksu positioiden valuutassa; ohita null tyhjentääksesi. Pätee vain, kun kauppa on päättynyt. minimum = 0 |

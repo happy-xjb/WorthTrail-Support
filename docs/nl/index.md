@@ -5,7 +5,7 @@ Nettovermogen en beleggingen
 # Volg je nettovermogen zonder bankkoppeling
 
 Breng posities, tegoeden, deposito’s en schulden samen op je apparaat. Volg je beleggingsresultaat, dividend en FIRE-doel in meerdere valuta.
-[Download in de App Store](https://apps.apple.com/app/id6777620163) [Alternatieven vergelijken](https://worthtrail.app/nl/vs/) Geen bankkoppeling / geen Plaid Alle functies gratis (tot 10 items) Eenmalige aankoop mogelijk ($49,99) WorthTrail 1.4.69 (iOS) Geen Plaid Nooit bank- of brokerinloggegevens nodig 45+ talen Automatische omrekening in meerdere valuta's $49,99 eenmalig Optionele levenslange aankoop Lokale MCP AI-agentserver (Mac & iOS-LAN)
+[Download in de App Store](https://apps.apple.com/app/id6777620163) [Alternatieven vergelijken](https://worthtrail.app/nl/vs/) Geen bankkoppeling / geen Plaid Alle functies gratis (tot 10 items) Eenmalige aankoop mogelijk (US$49.99) WorthTrail 1.4.69 (iOS) Geen Plaid Nooit bank- of brokerinloggegevens nodig 44 talen Automatische omrekening in meerdere valuta's US$49.99 eenmalig Optionele levenslange aankoop Lokale MCP AI-agentserver (Mac & iOS-LAN)
 
 Binnenin WorthTrail
 
@@ -50,17 +50,21 @@ Transparante prijzen
 ## Elke functie is gratis. Betaal alleen bij meer dan 10 items.
 
 iCloud-sync, dividenden, FIRE, herbalanceren, rapporten, widgets en lokale MCP zitten allemaal in de gratis versie. WorthTrail Pro heft alleen de limiet van 10 items op.
-Gratis $0
+Gratis US$0
 
 Tot 10 items (bezittingen, geldrekeningen en schulden samen). Alle functies vrij, zonder proefval.
-Pro-abonnement $19,99 / jaar
+Pro-abonnement US$19.99 / jaar
 
-Onbeperkte bezittingen en schulden. Ook maandelijks voor $2,99/mnd (europrijzen in de App Store).
-Pro Levenslang $49,99 eenmalig
+Onbeperkte bezittingen en schulden. Ook maandelijks voor US$2.99/mnd.
+Pro Levenslang US$49.99 eenmalig
 
-Eenmalig betalen voor altijd onbeperkte bezittingen. Regionale prijzen door Apple afgestemd in 175 winkels.
+Eenmalig betalen voor altijd onbeperkte bezittingen.
+
+Referentieprijzen voor de VS. App Store-prijzen kunnen per regio verschillen door wisselkoersen en belastingen. De prijs in de App Store is bepalend.
 
 ## Meer ontdekken
+
+[Handleidingen voor beleggingen en MCP](https://worthtrail.app/nl/guides/)
 
 - [Veelgestelde vragen & productfeiten](https://worthtrail.app/nl/faq/) — ondersteunde beleggingen, gegevensbronnen, privacy en prijzen.
 - [WorthTrail vs Monarch Money, Copilot Money, Kubera & spreadsheets](https://worthtrail.app/nl/vs/) — eerlijke vergelijking naast elkaar.

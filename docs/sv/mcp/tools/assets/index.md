@@ -64,7 +64,7 @@ Det här verktyget visar en förhandsgranskning innan det registrerar följande 
 Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo` · `asset_id`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string Obligatoriskt | ISO valutakod. |
 | `name` | string Obligatoriskt | Tillgångens namn. maxLength = 100 / minLength = 1 |
 | `price` | number Obligatoriskt | Aktuellt värde per enhet. exclusiveMinimum = 0 |
@@ -99,7 +99,7 @@ Det här verktyget visar en förhandsgranskning innan det registrerar följande 
 Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo` · `asset_id`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `quantity` | number Obligatoriskt | Enheter som hålls. exclusiveMinimum = 0 |
 | `result_id` | string Obligatoriskt | Från search_assets, till exempel yahooFinance-ETN. |
 | `allow_duplicate` | boolean Valfritt | Standardinställningen är false, vilket vägrar en notering som redan finns. true lägger till en separat position för samma lista, till exempel en i ett annat konto. |
@@ -134,7 +134,7 @@ Kontrollerar före inspelning av upp till 50 noterade öppningspositioner. En fr
 Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo` · `asset_ids`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `items` | array[object] Obligatoriskt |  maxItems = 50 / minItems = 1 |
 | `items[].quantity` | number Obligatoriskt | Enheter som hålls. exclusiveMinimum = 0 |
 | `items[].result_id` | string Obligatoriskt | Från search_assets, till exempel yahooFinance-ETN. |
@@ -174,7 +174,7 @@ Det här verktyget visar en förhandsgranskning innan det registrerar följande 
 Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obligatoriskt | En öppen position (inte kontanter eller en tidsinsättning), från list_positions. |
 | `cash_account_id` | string Valfritt | Valfritt kontantkonto i samma valuta som tar emot intäkterna. |
 | `date` | string Valfritt | När det hände: ISO 8601 (lokal tid om ingen offset), eller YYYY-MM-DD för middag den dagen. Standard till nu. Kan inte vara i framtiden. |
@@ -204,7 +204,7 @@ Det här verktyget visar en förhandsgranskning innan det registrerar följande 
 Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obligatoriskt | Från list_positions. |
 | `confirmation` | string Valfritt | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
 
@@ -228,7 +228,7 @@ Det här verktyget visar en förhandsgranskning innan det registrerar följande 
 Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obligatoriskt | Den manuellt värderade tillgången. |
 | `record_id` | string Obligatoriskt | Från list_asset_prices. |
 | `confirmation` | string Valfritt | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
@@ -254,7 +254,7 @@ Det här verktyget visar en förhandsgranskning innan det registrerar följande 
 Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `group_id` | string Obligatoriskt | Från list_tags. |
 | `confirmation` | string Valfritt | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
 
@@ -278,7 +278,7 @@ Svaret innehåller prishistorik och post-ID:n för en manuellt värderad tillgå
 Resultatfält (i tillämpliga fall) · `asset` · `currency` · `current_price` · `prices`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obligatoriskt | En manuellt värderad tillgång, från list_positions. |
 
 ### Anropsexempel · tools/call
@@ -301,7 +301,7 @@ Svaret innehåller stängda positioner och avvecklade inlåning med slutdatum oc
 Resultatfält (i tillämpliga fall) · `positions` · `next_offset`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `end_date` | string Valfritt | Stängt på eller före denna dag. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `limit` | integer Valfritt | Standard är 200. maximum = 2000 / minimum = 1 |
 | `offset` | integer Valfritt | Rader att hoppa över, för nästa sida. Standard är 0. minimum = 0 |
@@ -327,7 +327,7 @@ Svaret innehåller en sidaad historik över raderade tillgångar och skulder och
 Resultatfält (i tillämpliga fall) · `records` · `next_offset`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `limit` | integer Valfritt | Standard är 200. maximum = 2000 / minimum = 1 |
 | `offset` | integer Valfritt | Rader att hoppa över, för nästa sida. Standard är 0. minimum = 0 |
 
@@ -370,7 +370,7 @@ Det här verktyget visar en förhandsgranskning innan det registrerar följande 
 Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obligatoriskt | En manuellt värderad tillgång, från list_positions. |
 | `price` | number Obligatoriskt | Värde per enhet i tillgångens valuta. exclusiveMinimum = 0 |
 | `date` | string Valfritt | Dagen, YYYY-MM-DD. Standard till idag; kan inte vara i framtiden eller innan tillgången lades till. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -397,7 +397,7 @@ Det här verktyget visar en förhandsgranskning innan det registrerar följande 
 Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `name` | string Obligatoriskt | Gruppnamn, som konto eller risk. maxLength = 50 / minLength = 1 |
 | `tags` | array[string] Obligatoriskt | Gruppens taggar, i ordning. maxItems = 50 / minItems = 1 |
 | `group_id` | string Valfritt | Valfri grupp att redigera, från list_tags. |
@@ -427,7 +427,7 @@ Svaret innehåller matchade marknadsinstrument och resultat-ID. Källa och valut
 Resultatfält (i tillämpliga fall) · `results`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `query` | string Obligatoriskt | En symbol eller ett namn, som AAPL, D eller 贵州茅台. maxLength = 100 / minLength = 1 |
 | `currency` | string Valfritt | Valfritt valutafilter på sökresultat. |
 | `source` | string Valfritt | Valfritt datakällfilter för att endast söka efter den källan. yahooFinance · webull · binance · okx · twse · sinaFinance · bankWealth |
@@ -453,7 +453,7 @@ Det här verktyget visar en förhandsgranskning innan det registrerar följande 
 Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obligatoriskt | Från list_positions. |
 | `added_date` | string Valfritt | När du började hålla tillgången (ett kontantkontos saldo startar), ISO 8601 eller YYYY-MM-DD (middag lokal tid). Den kan flyttas tidigare, eller senare endast fram till dess första handel eller kontantinträde. Att flytta den flyttar inte handeln som öppnade positionen; ändra det med update_transaction. |
 | `name` | string Valfritt | Nytt namn. För en marknadstillgång går en tom sträng tillbaka till marknadsnamnet. maxLength = 100 |
@@ -482,7 +482,7 @@ Det här verktyget visar en förhandsgranskning innan det registrerar följande 
 Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obligatoriskt | Ett stängt läge, från list_closed_positions. |
 | `date` | string Valfritt | När det hände: ISO 8601 (lokal tid om ingen offset), eller YYYY-MM-DD för middag den dagen. Standard till nu. Kan inte vara i framtiden. |
 | `fee` | number | null Valfritt | Uppdaterad stängningstransaktionsavgift i positionens valuta; passera null för att rensa. Gäller endast när en avslutande handel finns. minimum = 0 |

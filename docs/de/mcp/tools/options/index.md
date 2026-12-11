@@ -65,7 +65,7 @@ Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung erfasst: Zut
 Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Erforderlich | Die offene Optionsposition, ab list_positions. |
 | `adjust_stock_cost_by_premium` | boolean Optional | Beim Kauf von Aktien wird die Nettoprämie der Option in die Kostenbasis der Aktie einbezogen (IBKR-Konvention) und der realisierte Gewinn und Verlust der Option auf 0 gesetzt. Standardmäßig ist true. |
 | `cash_account_id` | string Optional | Optionales Geldkonto in derselben Währung, das erworbene Aktien bezahlt oder Verkaufserlöse erhält. |
@@ -100,7 +100,7 @@ Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung aufzeichnet:
 Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Erforderlich | Die offene Optionsposition, ab list_positions. |
 | `date` | string Optional | Als es passierte: ISO 8601 (Ortszeit, wenn kein Versatz) oder YYYY-MM-DD für Mittag an diesem Tag. Der Standardwert ist „jetzt“. Kann nicht in der Zukunft liegen. |
 | `fee` | number Optional | Optionale Ablauf-/Abwicklungsgebühr in der Vertragswährung. minimum = 0 |
@@ -128,7 +128,7 @@ Die Antwort enthält Optionsabläufe und passende Verträge für einen Basiswert
 Ergebnisfelder (sofern zutreffend) · `underlying` · `expirations` · `contracts`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `underlying` | string Erforderlich | Basiswert-Tickersymbol, z. B. AMD, KO, META oder AAPL. maxLength = 30 / minLength = 1 |
 | `expiration` | string Optional | Optionales Ablaufdatum (YYYY-MM-DD). Lassen Sie es weg, die verfügbaren Abläufe und die nächste Kette aufzulisten. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `max_strike` | number Optional | Optionaler Filter für den maximalen Ausübungspreis. minimum = 0 |

@@ -63,7 +63,7 @@ Previews permanent deletion of a liability, its ledger and automatic repayment p
 Result fields (as applicable) · `status` · `preview` · `change_id` · `can_undo`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `liability_id` | string Required | From list_liabilities. |
 | `confirmation` | string Optional | The code from this tool's preview. Omit it to get the preview. |
 
@@ -87,7 +87,7 @@ Returns the liability balance and records for repayments, increases and correcti
 Result fields (as applicable) · `liability` · `balance` · `state` · `transactions`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `liability_id` | string Required | From list_liabilities. |
 | `limit` | integer Optional | Defaults to 50. maximum = 500 / minimum = 1 |
 
@@ -111,7 +111,7 @@ Returns paged occurrences of investment and repayment plans.
 Result fields (as applicable) · `runs` · `next_offset`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `end_date` | string Optional | Due on or before this day. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `limit` | integer Optional | Defaults to 200. maximum = 5000 / minimum = 1 |
 | `offset` | integer Optional | Rows to skip, for the next page. Defaults to 0. minimum = 0 |
@@ -139,7 +139,7 @@ Returns investment and repayment plans, optionally including ended plans.
 Result fields (as applicable) · `plans`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `include_ended` | boolean Optional | Also list ended plans. Defaults to false. |
 
 ### Example call · tools/call
@@ -162,7 +162,7 @@ Returns paged deposit lifecycle events including interest and settlement.
 Result fields (as applicable) · `events` · `next_offset`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Optional | Only this deposit's events. |
 | `limit` | integer Optional | Defaults to 200. maximum = 5000 / minimum = 1 |
 | `offset` | integer Optional | Rows to skip, for the next page. Defaults to 0. minimum = 0 |
@@ -187,7 +187,7 @@ Returns term deposits, principal, rates, maturity and settlement details.
 Result fields (as applicable) · `term_deposits`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `include_closed` | boolean Optional | Also list matured, withdrawn and renewed deposits. Defaults to false. |
 
 ### Example call · tools/call
@@ -208,7 +208,7 @@ Previews opening a term deposit. Supply a term or maturity date and a fractional
 Result fields (as applicable) · `status` · `preview` · `change_id` · `can_undo`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `annual_rate` | number Required | Nominal annual rate as a fraction: 0.0215 is 2.15%. maximum = 1 / minimum = 0 |
 | `currency` | string Required | ISO currency code. |
 | `name` | string Required | Product name. maxLength = 100 / minLength = 1 |
@@ -251,7 +251,7 @@ Previews increasing an existing liability by a positive amount.
 Result fields (as applicable) · `status` · `preview` · `change_id` · `can_undo`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Required | Amount added to the debt. exclusiveMinimum = 0 |
 | `liability_id` | string Required | An active liability, from list_liabilities. |
 | `date` | string Optional | When it happened: ISO 8601 (local time if no offset), or YYYY-MM-DD for noon that day. Defaults to now. Cannot be in the future. |
@@ -279,7 +279,7 @@ Previews a repayment and optional funding from a cash account.
 Result fields (as applicable) · `status` · `preview` · `change_id` · `can_undo`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Required | Amount repaid; no more than is owed. exclusiveMinimum = 0 |
 | `liability_id` | string Required | An active liability, from list_liabilities. |
 | `cash_account_id` | string Optional | Optional cash account the repayment comes out of. |
@@ -308,7 +308,7 @@ Previews a new or updated investment plan. New plans require the holding and an 
 Result fields (as applicable) · `status` · `preview` · `change_id` · `can_undo`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Optional | Money per purchase, or units with fixed_quantity. Required for a new plan. exclusiveMinimum = 0 |
 | `amount_mode` | string Optional | Invest a fixed amount of money (default) or buy a fixed number of units. fixed_amount · fixed_quantity |
 | `asset_id` | string Optional | The position to buy, from list_positions. Required for a new plan. |
@@ -345,7 +345,7 @@ Previews a new or updated repayment plan. New plans require a liability and amou
 Result fields (as applicable) · `status` · `preview` · `change_id` · `can_undo`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `allows_negative_cash` | boolean Optional | Keep paying when the cash account would go below zero. Defaults to false. |
 | `amount` | number Optional | Amount repaid each time. Required for a new plan. exclusiveMinimum = 0 |
 | `cash_account_id` | string Optional | Optional cash account in the same currency that pays; null removes it when editing. |
@@ -381,7 +381,7 @@ Previews a correction to the balance actually owed.
 Result fields (as applicable) · `status` · `preview` · `change_id` · `can_undo`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `balance` | number Required | The amount owed on that date. minimum = 0 |
 | `liability_id` | string Required | From list_liabilities. |
 | `date` | string Optional | When it happened: ISO 8601 (local time if no offset), or YYYY-MM-DD for noon that day. Defaults to now. Cannot be in the future. |
@@ -409,7 +409,7 @@ Previews pausing, resuming or ending a recurring plan.
 Result fields (as applicable) · `status` · `preview` · `change_id` · `can_undo`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `plan_id` | string Required | From list_recurring_plans. |
 | `state` | string Required |  paused · active · ended |
 | `confirmation` | string Optional | The code from this tool's preview. Omit it to get the preview. |
@@ -435,7 +435,7 @@ Previews maturity or early withdrawal. A partial withdrawal requires principal.
 Result fields (as applicable) · `status` · `preview` · `change_id` · `can_undo`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Required | The deposit's asset_id, from list_term_deposits. |
 | `kind` | string Required |  maturity · full_withdrawal · partial_withdrawal |
 | `cash_account_id` | string Optional | Optional cash account in the same currency that receives the money. |
@@ -469,7 +469,7 @@ Previews editing a liability’s name, start date, notes or tags.
 Result fields (as applicable) · `status` · `preview` · `change_id` · `can_undo`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `liability_id` | string Required | From list_liabilities. |
 | `name` | string Optional | New name. maxLength = 100 / minLength = 1 |
 | `notes` | string Optional | Optional notes shown in WorthTrail. maxLength = 500 |

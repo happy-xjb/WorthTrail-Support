@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Suivi du patrimoine et des placements | WorthTrail</title>
-  <meta name="description" content="Rassemblez positions, liquidités, dépôts à terme et dettes dans un registre sur votre appareil. Suivez les gains et pertes, les dividendes et votre objectif FIRE dans plusieurs devises.">
+  <meta name="description" content="Suivez votre patrimoine et vos placements sans connexion bancaire. WorthTrail conserve vos données sur iPhone, iPad et Mac.">
   <link rel="canonical" href="https://worthtrail.app/fr/">
   <link rel="alternate" hreflang="en" href="https://worthtrail.app/">
   <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/">
@@ -30,8 +30,9 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:locale" content="fr_FR">
   <meta property="og:title" content="Suivi du patrimoine et des placements | WorthTrail">
-  <meta property="og:description" content="Rassemblez positions, liquidités, dépôts à terme et dettes dans un registre sur votre appareil. Suivez les gains et pertes, les dividendes et votre objectif FIRE dans plusieurs devises.">
+  <meta property="og:description" content="Suivez votre patrimoine et vos placements sans connexion bancaire. WorthTrail conserve vos données sur iPhone, iPad et Mac.">
   <meta property="og:url" content="https://worthtrail.app/fr/">
   <meta property="og:image" content="https://worthtrail.app/assets/share.png">
   <meta property="og:image:type" content="image/png">
@@ -40,8 +41,9 @@
   <meta property="og:image:alt" content="WorthTrail">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Suivi du patrimoine et des placements | WorthTrail">
-  <meta name="twitter:description" content="Rassemblez positions, liquidités, dépôts à terme et dettes dans un registre sur votre appareil. Suivez les gains et pertes, les dividendes et votre objectif FIRE dans plusieurs devises.">
+  <meta name="twitter:description" content="Suivez votre patrimoine et vos placements sans connexion bancaire. WorthTrail conserve vos données sur iPhone, iPad et Mac.">
   <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
+  <meta name="twitter:image:alt" content="WorthTrail">
   <link rel="stylesheet" href="/assets/style.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -49,14 +51,14 @@
     {
       "@type": "SoftwareApplication",
       "@id": "https://worthtrail.app/#application",
+      "alternateName": "WorthTrail: Net Worth Tracker",
       "releaseNotes": "https://worthtrail.app/fr/changelog/",
       "publisher": {
         "@id": "https://worthtrail.app/#publisher"
       },
       "name": "WorthTrail",
-      "inLanguage": "fr",
       "applicationCategory": "FinanceApplication",
-      "operatingSystem": "iOS 17+, iPadOS 17+, macOS 14+",
+      "operatingSystem": "iOS, iPadOS, macOS",
       "url": "https://worthtrail.app/",
       "downloadUrl": "https://apps.apple.com/app/id6777620163",
       "installUrl": "https://apps.apple.com/app/id6777620163",
@@ -75,7 +77,7 @@
         "https://worthtrail.app/assets/screens/fr-composition.webp",
         "https://worthtrail.app/assets/screens/fr-ai.webp"
       ],
-      "description": "Rassemblez positions, liquidités, dépôts à terme et dettes dans un registre sur votre appareil. Suivez les gains et pertes, les dividendes et votre objectif FIRE dans plusieurs devises.",
+      "description": "Suivez votre patrimoine et vos placements sans connexion bancaire. WorthTrail conserve vos données sur iPhone, iPad et Mac.",
       "featureList": [
         "Local-first et iCloud privé: Stocké sur votre appareil via Apple SwiftData et synchronisé uniquement via votre base CloudKit privée. Aucun serveur éditeur, aucune connexion bancaire, zéro pub ni SDK d’analyse.",
         "Marchés mondiaux et dépôts à terme: Suivez actions (US, Europe, HK, CN, TW, monde), ETF, fonds, crypto, options, comptes à terme (CAT) et dépôts à terme, espèces, immobilier et emprunts avec sources configurables.",
@@ -85,12 +87,68 @@
         "Répartition et rééquilibrage: Regroupez par compte, membre du foyer, secteur ou région — et calculez vos cibles de rééquilibrage.",
         "Agents IA locaux (MCP): Consulter son patrimoine et enregistrer ses opérations (MCP)."
       ],
-      "offers": {
-        "@type": "Offer",
-        "name": "Gratuit (Toutes les fonctions, jusqu’à 10 éléments)",
-        "price": "0",
-        "priceCurrency": "USD"
-      }
+      "offers": [
+        {
+          "@type": "Offer",
+          "@id": "https://worthtrail.app/#offer-us-free",
+          "name": "Gratuit (Toutes les fonctions, jusqu’à 10 éléments)",
+          "price": "0",
+          "priceCurrency": "USD",
+          "eligibleRegion": {
+            "@type": "Country",
+            "name": "US"
+          },
+          "url": "https://apps.apple.com/us/app/id6777620163"
+        },
+        {
+          "@type": "Offer",
+          "@id": "https://worthtrail.app/#offer-us-monthly",
+          "name": "WorthTrail Pro Mensuel (Actifs illimités)",
+          "price": "2.99",
+          "priceCurrency": "USD",
+          "eligibleRegion": {
+            "@type": "Country",
+            "name": "US"
+          },
+          "url": "https://apps.apple.com/us/app/id6777620163",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "2.99",
+            "priceCurrency": "USD",
+            "billingDuration": "P1M"
+          }
+        },
+        {
+          "@type": "Offer",
+          "@id": "https://worthtrail.app/#offer-us-yearly",
+          "name": "WorthTrail Pro Annuel (Actifs illimités)",
+          "price": "19.99",
+          "priceCurrency": "USD",
+          "eligibleRegion": {
+            "@type": "Country",
+            "name": "US"
+          },
+          "url": "https://apps.apple.com/us/app/id6777620163",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "19.99",
+            "priceCurrency": "USD",
+            "billingDuration": "P1Y"
+          }
+        },
+        {
+          "@type": "Offer",
+          "@id": "https://worthtrail.app/#offer-us-lifetime",
+          "name": "WorthTrail Pro À vie (Achat unique, actifs illimités)",
+          "price": "49.99",
+          "priceCurrency": "USD",
+          "eligibleRegion": {
+            "@type": "Country",
+            "name": "US"
+          },
+          "url": "https://apps.apple.com/us/app/id6777620163"
+        }
+      ]
     },
     {
       "@type": "WebSite",
@@ -114,7 +172,7 @@
       "@id": "https://worthtrail.app/fr/#page",
       "url": "https://worthtrail.app/fr/",
       "name": "Suivi du patrimoine et des placements | WorthTrail",
-      "description": "Rassemblez positions, liquidités, dépôts à terme et dettes dans un registre sur votre appareil. Suivez les gains et pertes, les dividendes et votre objectif FIRE dans plusieurs devises.",
+      "description": "Suivez votre patrimoine et vos placements sans connexion bancaire. WorthTrail conserve vos données sur iPhone, iPad et Mac.",
       "inLanguage": "fr",
       "isPartOf": {
         "@id": "https://worthtrail.app/#website"
@@ -219,7 +277,7 @@
         <div class="hero-trust">
           <span>Sans connexion bancaire ni Plaid</span>
           <span>Toutes les fonctions gratuites (jusqu’à 10 éléments)</span>
-          <span>Option achat unique (49,99 $)</span>
+          <span>Option achat unique (US$49.99)</span>
           <span>WorthTrail 1.4.69 (iOS)</span>
         </div>
       </div>
@@ -238,11 +296,11 @@
         <div class="kpi-lbl">Aucun identifiant bancaire ou courtier</div>
       </div>
       <div class="kpi-item">
-        <div class="kpi-val nums">45+ langues</div>
+        <div class="kpi-val nums">44 langues</div>
         <div class="kpi-lbl">Conversion multidevise automatique</div>
       </div>
       <div class="kpi-item">
-        <div class="kpi-val nums">49,99 $ unique</div>
+        <div class="kpi-val nums">US$49.99 unique</div>
         <div class="kpi-lbl">Déblocage à vie en un seul paiement</div>
       </div>
       <div class="kpi-item">
@@ -349,7 +407,7 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="pricing">
       <div class="container">
         <div class="section-head">
           <p class="eyebrow">Tarification transparente</p>
@@ -359,26 +417,28 @@
         <div class="pricing-grid">
           <div class="plan">
             <div class="plan-tag">Gratuit</div>
-            <div class="plan-price nums">0 $</div>
+            <div class="plan-price nums">US$0</div>
             <p>Jusqu’à 10 éléments (actifs, comptes espèces et dettes cumulés). Toutes les fonctions incluses, sans piège d’essai.</p>
           </div>
           <div class="plan">
             <div class="plan-tag">Abonnement Pro</div>
-            <div class="plan-price nums">19,99 $ <span>/ an</span></div>
-            <p>Actifs et dettes illimités. Aussi disponible à 2,99 $/mois (prix en euros ajustés dans l’App Store).</p>
+            <div class="plan-price nums">US$19.99 <span>/ an</span></div>
+            <p>Actifs et dettes illimités. Aussi disponible à US$2.99/mois.</p>
           </div>
           <div class="plan featured">
             <div class="plan-tag">Pro À vie</div>
-            <div class="plan-price nums">49,99 $ <span>une fois</span></div>
-            <p>Paiement unique pour des actifs illimités à vie. Tarifs régionaux harmonisés par Apple dans 175 pays.</p>
+            <div class="plan-price nums">US$49.99 <span>une fois</span></div>
+            <p>Paiement unique pour des actifs illimités à vie.</p>
           </div>
         </div>
+        <p class="pricing-note">Tarifs de référence aux États-Unis. Les prix varient selon la région, le taux de change et les taxes de l’App Store. Le prix affiché dans l’App Store fait foi.</p>
       </div>
     </section>
 
     <section class="section-compact">
       <div class="container">
         <h2>Aller plus loin</h2>
+        <p><a href="/fr/guides/">Guides du suivi des placements et de MCP</a></p>
         <ul>
           <li><a href="/fr/faq/">Questions fréquentes et faits produit</a> — actifs pris en charge, sources de données, confidentialité et tarifs.</li>
           <li><a href="/fr/vs/">WorthTrail vs Monarch Money, Copilot Money, Kubera et tableurs</a> — comparatif objectif côte à côte.</li>
@@ -401,6 +461,7 @@
         <a href="/fr/mcp/">MCP local</a>
         <a href="/fr/privacy/">Politique de confidentialité</a>
         <a href="/fr/support/">Assistance</a>
+        <a href="/fr/guides/">Guides</a>
         <a href="/fr/mcp/tools/">Référence des outils MCP</a>
         <a href="/fr/changelog/">Historique des versions</a>
         <a href="/fr/llms.txt">llms.txt</a>

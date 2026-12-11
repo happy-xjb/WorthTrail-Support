@@ -101,7 +101,7 @@ La risposta contiene gli eventi dei dividendi del fornitore e gli importi unitar
 Campi dei risultati (se applicabile) · `holdings`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Facoltativo | Solo gli eventi di questa risorsa. |
 
 ### Esempio di chiamata · tools/call
@@ -124,7 +124,7 @@ La risposta contiene i record dei dividendi paginati per data di stacco, inclusi
 Campi dei risultati (se applicabile) · `records` · `next_offset`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Facoltativo | Solo i dividendi di questo asset. |
 | `end_date` | string Facoltativo | Ex-dividendo entro questo giorno. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `limit` | integer Facoltativo | Il valore predefinito è 200. maximum = 5000 / minimum = 1 |
@@ -153,7 +153,7 @@ Questo strumento mostra un'anteprima prima di registrare la seguente modifica: c
 Campi dei risultati (se applicabile) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `batch_id` | string Obbligatorio | Dichiarazione univoca e stabile o ID di correzione. |
 | `cash_entries` | array[object] Facoltativo | — |
 | `cash_entries[].amount` | number Obbligatorio | — |
@@ -212,7 +212,7 @@ Questo strumento mostra un'anteprima prima di registrare la seguente modifica: u
 Campi dei risultati (se applicabile) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obbligatorio | Tenuta aperta o chiusa. |
 | `ex_dividend_date` | string Obbligatorio | Data ex dividendo come indicata nel rendiconto. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `gross_amount` | number Obbligatorio |  exclusiveMinimum = 0 |
@@ -254,7 +254,7 @@ Questo strumento mostra un'anteprima prima di registrare la seguente modifica: s
 Campi dei risultati (se applicabile) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `tag_group_id` | string | null Obbligatorio | Da list_tags; null per nessuno. |
 | `confirmation` | string Facoltativo | Il codice dall'anteprima di questo strumento. Omettilo per ottenere l'anteprima. |
 
@@ -278,7 +278,7 @@ Questo strumento mostra un'anteprima prima di registrare la seguente modifica: i
 Campi dei risultati (se applicabile) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `ignored` | boolean Obbligatorio | — |
 | `record_id` | string Obbligatorio | Da list_dividends. |
 | `confirmation` | string Facoltativo | Il codice dall'anteprima di questo strumento. Omettilo per ottenere l'anteprima. |
@@ -304,7 +304,7 @@ Questo strumento mostra un'anteprima prima di registrare la seguente modifica: m
 Campi dei risultati (se applicabile) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `default_id` | string Obbligatorio | Utilizza un ID tag del gruppo che determina le impostazioni dei dividendi o il valore letterale untagged. Vedi get_dividend_settings. |
 | `cash_accounts` | object Facoltativo | Codice valuta → ID conto contanti in quella valuta o null per cancellarlo. Le valute lasciate fuori mantengono le loro. additionalProperties = {"type": ["string", "null"]} |
 | `receipt_method` | string Facoltativo |  cash · reinvested |
@@ -333,7 +333,7 @@ Questo strumento mostra un'anteprima prima di registrare la seguente modifica: m
 Campi dei risultati (se applicabile) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `record_id` | string Obbligatorio | Da list_dividends. |
 | `accept_provider_revision` | boolean Facoltativo | Prendi invece i valori più recenti dell'origine dati; non passare altro. |
 | `amount_per_unit` | number Facoltativo | Dividendo unitario al lordo delle imposte, nella valuta del record. minimum = 0 |
@@ -369,7 +369,7 @@ Questo strumento mostra un'anteprima prima di registrare la seguente modifica: m
 Campi dei risultati (se applicabile) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obbligatorio | Una partecipazione con dividendi, da get_dividend_settings. |
 | `cash_account_id` | string | null Facoltativo | Con contanti: il conto nella moneta della posizione patrimoniale; null registra i dividendi solo come reddito. |
 | `receipt_method` | string Facoltativo |  cash · reinvested |

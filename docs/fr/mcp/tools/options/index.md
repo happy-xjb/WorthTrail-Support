@@ -65,7 +65,7 @@ Cet outil affiche un aperçu avant d'enregistrer la modification suivante : cess
 Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obligatoire | La position d'option ouverte, à partir du list_positions. |
 | `adjust_stock_cost_by_premium` | boolean Facultatif | Lors de l'achat d'actions, incluez la prime nette de l'option dans la base de coût de l'action (convention IBKR) et fixez le P&L réalisé de l'option à 0. La valeur par défaut est true. |
 | `cash_account_id` | string Facultatif | Compte de trésorerie facultatif dans la même devise qui paie les actions acquises ou reçoit le produit de la vente. |
@@ -100,7 +100,7 @@ Cet outil affiche un aperçu avant d'enregistrer le changement suivant : clôtur
 Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obligatoire | La position d'option ouverte, à partir du list_positions. |
 | `date` | string Facultatif | Quand cela s'est produit : ISO 8601 (heure locale s'il n'y a pas de décalage), ou YYYY-MM-DD pour midi ce jour-là. La valeur par défaut est maintenant. Cela ne peut pas être dans le futur. |
 | `fee` | number Facultatif | Frais d’expiration/règlement facultatifs dans la devise du contrat. minimum = 0 |
@@ -128,7 +128,7 @@ La réponse contient les expirations d'options et les contrats correspondants po
 Champs de résultat (le cas échéant) · `underlying` · `expirations` · `contracts`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `underlying` | string Obligatoire | Symbole boursier sous-jacent, tel que AMD, KO, META ou AAPL. maxLength = 30 / minLength = 1 |
 | `expiration` | string Facultatif | Date d'expiration facultative (YYYY-MM-DD). Omettez de répertorier les expirations disponibles et la chaîne la plus proche. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `max_strike` | number Facultatif | Filtre de prix d’exercice maximum en option. minimum = 0 |

@@ -64,7 +64,7 @@ Cet outil affiche un aperçu avant d'enregistrer la modification suivante : la c
 Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo` · `asset_id`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string Obligatoire | Code de devise ISO. |
 | `name` | string Obligatoire | Nom de l'actif. maxLength = 100 / minLength = 1 |
 | `price` | number Obligatoire | Valeur actuelle par unité. exclusiveMinimum = 0 |
@@ -99,7 +99,7 @@ Cet outil affiche un aperçu avant d'enregistrer la modification suivante : ouvr
 Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo` · `asset_id`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `quantity` | number Obligatoire | Unités détenues. exclusiveMinimum = 0 |
 | `result_id` | string Obligatoire | De search_assets, comme yahooFinance-ETN. |
 | `allow_duplicate` | boolean Facultatif | La valeur par défaut est false, qui refuse une annonce déjà détenue. true ajoute une position distincte de la même annonce, comme celle d'un autre compte. |
@@ -134,7 +134,7 @@ Vérifie avant d'enregistrer jusqu'à 50 positions d'ouverture cotées. Un commi
 Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo` · `asset_ids`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `items` | array[object] Obligatoire |  maxItems = 50 / minItems = 1 |
 | `items[].quantity` | number Obligatoire | Unités détenues. exclusiveMinimum = 0 |
 | `items[].result_id` | string Obligatoire | De search_assets, comme yahooFinance-ETN. |
@@ -174,7 +174,7 @@ Cet outil affiche un aperçu avant d'enregistrer le changement suivant : clôtur
 Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obligatoire | Une position ouverte (pas d'espèces ni de dépôt à terme), à partir du list_positions. |
 | `cash_account_id` | string Facultatif | Compte espèces facultatif dans la même devise que celle qui reçoit le produit. |
 | `date` | string Facultatif | Quand cela s'est produit : ISO 8601 (heure locale s'il n'y a pas de décalage), ou YYYY-MM-DD pour midi ce jour-là. La valeur par défaut est maintenant. Cela ne peut pas être dans le futur. |
@@ -204,7 +204,7 @@ Cet outil affiche un aperçu avant d'enregistrer la modification suivante : supp
 Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obligatoire | À partir du list_positions. |
 | `confirmation` | string Facultatif | Le code de l'aperçu de cet outil. Omettez-le pour obtenir l’aperçu. |
 
@@ -228,7 +228,7 @@ Cet outil affiche un aperçu avant d'enregistrer la modification suivante : supp
 Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obligatoire | L'actif valorisé manuellement. |
 | `record_id` | string Obligatoire | À partir du list_asset_prices. |
 | `confirmation` | string Facultatif | Le code de l'aperçu de cet outil. Omettez-le pour obtenir l’aperçu. |
@@ -254,7 +254,7 @@ Cet outil affiche un aperçu avant d'enregistrer la modification suivante : supp
 Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `group_id` | string Obligatoire | À partir du list_tags. |
 | `confirmation` | string Facultatif | Le code de l'aperçu de cet outil. Omettez-le pour obtenir l’aperçu. |
 
@@ -278,7 +278,7 @@ La réponse contient l'historique des prix et les ID d'enregistrement pour un ac
 Champs de résultat (le cas échéant) · `asset` · `currency` · `current_price` · `prices`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obligatoire | Un actif valorisé manuellement, à partir de list_positions. |
 
 ### Exemple d’appel · tools/call
@@ -301,7 +301,7 @@ La réponse contient des positions fermées et des dépôts réglés avec des da
 Champs de résultat (le cas échéant) · `positions` · `next_offset`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `end_date` | string Facultatif | Fermé au plus tard ce jour. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `limit` | integer Facultatif | La valeur par défaut est 200. maximum = 2000 / minimum = 1 |
 | `offset` | integer Facultatif | Lignes à sauter, pour la page suivante. La valeur par défaut est 0. minimum = 0 |
@@ -327,7 +327,7 @@ La réponse contient un historique paginé des actifs et passifs supprimés ains
 Champs de résultat (le cas échéant) · `records` · `next_offset`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `limit` | integer Facultatif | La valeur par défaut est 200. maximum = 2000 / minimum = 1 |
 | `offset` | integer Facultatif | Lignes à sauter, pour la page suivante. La valeur par défaut est 0. minimum = 0 |
 
@@ -370,7 +370,7 @@ Cet outil affiche un aperçu avant d'enregistrer le changement suivant : un prix
 Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obligatoire | Un actif valorisé manuellement, à partir de list_positions. |
 | `price` | number Obligatoire | Valeur par unité dans la devise de l'actif. exclusiveMinimum = 0 |
 | `date` | string Facultatif | Le jour, YYYY-MM-DD. La valeur par défaut est aujourd'hui ; ne peut pas être dans le futur ou avant l’ajout de l’actif. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -397,7 +397,7 @@ Cet outil affiche un aperçu avant d'enregistrer la modification suivante : cré
 Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `name` | string Obligatoire | Nom du groupe, tel que Compte ou Risque. maxLength = 50 / minLength = 1 |
 | `tags` | array[string] Obligatoire | Les tags du groupe, dans l'ordre. maxItems = 50 / minItems = 1 |
 | `group_id` | string Facultatif | Groupe facultatif à modifier, à partir du list_tags. |
@@ -427,7 +427,7 @@ La réponse contient des instruments de marché et des identifiants de résultat
 Champs de résultat (le cas échéant) · `results`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `query` | string Obligatoire | Un symbole ou un nom, tel que AAPL, D ou 贵州茅台. maxLength = 100 / minLength = 1 |
 | `currency` | string Facultatif | Filtre de devise facultatif sur les résultats de recherche. |
 | `source` | string Facultatif | Filtre de source de données facultatif pour rechercher uniquement cette source. yahooFinance · webull · binance · okx · twse · sinaFinance · bankWealth |
@@ -453,7 +453,7 @@ Cet outil affiche un aperçu avant d'enregistrer le changement suivant : modific
 Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obligatoire | À partir du list_positions. |
 | `added_date` | string Facultatif | Lorsque vous avez commencé à détenir l'actif (début du solde d'un compte de trésorerie), ISO 8601 ou YYYY-MM-DD (midi, heure locale). Il peut se déplacer plus tôt, ou plus tard seulement jusqu'à sa première transaction ou entrée en espèces. Le déplacer ne déplace pas la transaction qui a ouvert la position ; changez cela avec update_transaction. |
 | `name` | string Facultatif | Nouveau nom. Pour un actif de marché, une chaîne vide renvoie au nom du marché. maxLength = 100 |
@@ -482,7 +482,7 @@ Cet outil affiche un aperçu avant d'enregistrer le changement suivant : modific
 Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obligatoire | Une position fermée, à partir du list_closed_positions. |
 | `date` | string Facultatif | Quand cela s'est produit : ISO 8601 (heure locale s'il n'y a pas de décalage), ou YYYY-MM-DD pour midi ce jour-là. La valeur par défaut est maintenant. Cela ne peut pas être dans le futur. |
 | `fee` | number | null Facultatif | Frais de transaction de clôture mis à jour dans la devise de la position ; passez null pour effacer. S'applique uniquement lorsqu'une transaction de clôture existe. minimum = 0 |

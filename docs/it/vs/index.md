@@ -8,6 +8,12 @@ Strumenti diversi rispondono a esigenze diverse. Ecco un confronto trasparente t
 
 ## Confronto diretto
 
+Ultimo aggiornamento: 2026-12
+
+Nota: prezzi e funzionalità di terze parti sono indicativi e soggetti a variazioni; verifica sempre i siti ufficiali.
+
+Prezzi di riferimento negli Stati Uniti. I prezzi possono variare per regione in base al cambio e alle imposte dell’App Store. Fa fede il prezzo mostrato nell’App Store.
+
 | Aspetto | WorthTrail | Monarch Money | Copilot Money | Kubera | Fogli di calcolo |
 | --- | --- | --- | --- | --- | --- |
 | Login bancario / Plaid | Nessuno (senza login bancario) | Funzione chiave (Plaid / MX / Finicity) | Funzione chiave (Plaid / aggregatori) | Funzione chiave (più aggregatori) | Manuale (salvo script) |
@@ -15,11 +21,9 @@ Strumenti diversi rispondono a esigenze diverse. Ecco un confronto trasparente t
 | Multivaluta e mercati globali | Multivaluta nativo; azioni globali, ETF, cripto, depositi | Soprattutto USA / Canada | Soprattutto USA | Forte su globale e multivaluta | Manuale / formule proprie |
 | Budget e spese bancarie | Non è un’app di budget | Forte | Forte | Non è un’app di budget | Manuale |
 | Dividendi, FIRE e ribilanciamento | Integrati | Obiettivi base | Investimenti base | Focus patrimonio e IRR | Formule personalizzate |
-| Connessione MCP | MCP locale sul dispositivo (loopback su Mac o rete privata su iPhone e iPad) | MCP remoto ospitato nel cloud (lettura e modifiche autorizzate) | MCP remoto ospitato nel cloud (sola lettura) | MCP remoto ospitato nel cloud (connettore personalizzato di Claude) | Configurazione manuale |
-| Prezzi | Gratis (10 voci, tutto); $2,99/m, $19,99/a o $49,99 a vita | Solo abbonamento (~$99,99/anno) | Solo abbonamento (~$95/anno) | Solo abbonamento (~$199+/anno) | Gratis / suite Office |
-| Piattaforme | iPhone, iPad, Mac | Web, iOS, Android | iOS, Mac, Web | Web, iOS, Android | Multipiattaforma |
-
-Nota: prezzi e funzionalità di terze parti sono indicativi e soggetti a variazioni; verifica sempre i siti ufficiali.
+| Connessione MCP | MCP locale sul dispositivo (loopback su Mac o rete privata su iPhone e iPad) | MCP remoto ospitato nel cloud (lettura e modifiche autorizzate) | MCP remoto ospitato nel cloud (sola lettura) | MCP remoto ospitato nel cloud | Configurazione manuale |
+| Prezzi | Gratis (10 voci, tutto); US$2.99/m, US$19.99/a o US$49.99 a vita | Core: US$99.99 / anno · Plus: US$199.99 / anno | Solo abbonamento (~$95/anno) | Essentials: US$250 / anno · Black: US$2,500 / anno | Gratis / suite Office |
+| Piattaforme | iPhone, iPad, Mac | Web, iOS, Android | iOS, Mac, Web | Web (PWA · iPhone / Android) | Multipiattaforma |
 
 ## WorthTrail vs tracker di portafoglio europei e globali
 
@@ -31,12 +35,12 @@ Come si confronta WorthTrail con le piattaforme di portafoglio più diffuse in E
 | Archiviazione dati | Locale SwiftData + iCloud privato opzionale | File XML locale su desktop | Cloud del fornitore | Cloud del fornitore | Cloud del fornitore |
 | Ambito patrimoniale | Patrimonio completo: azioni, ETF, cripto, depositi, liquidità, immobili e passività | Contabilità investimenti avanzata | Soprattutto portafogli titoli e dividendi | Patrimonio completo + analisi costi | Soprattutto azioni, ETF e dividendi |
 | Esperienza mobile e Mac | Nativa iPhone, iPad, Mac + MCP locale | Desktop-first (Java); app mobile di supporto | Web + app mobili | Web + app mobili | Web-first + app mobili |
-| Prezzi | Gratis (10 voci, tutto); $2,99/m, $19,99/a o $49,99 a vita | Open-source gratis desktop (sync mobile a pagamento) | Freemium; abbonamenti (~60–150+ €/anno) | Freemium; Finary Plus (~149+ €/anno) | Freemium; abbonamenti (~150–300+ $/anno) |
+| Prezzi | Gratis (10 voci, tutto); US$2.99/m, US$19.99/a o US$49.99 a vita | Open-source gratis desktop (sync mobile a pagamento) | Freemium; abbonamenti (~60–150+ €/anno) | Freemium; Finary Plus (~149+ €/anno) | Freemium; abbonamenti (~150–300+ $/anno) |
 
 ## WorthTrail vs Monarch Money
 
 - Scegli Monarch Money se vivi in USA o Canada e desideri sincronizzazione bancaria automatica, budget familiare e accesso web o Android.
-- Scegli WorthTrail se non vuoi condividere credenziali bancarie, investi in più valute o mercati internazionali, preferisci iCloud privato e un acquisto unico da $49,99.
+- Scegli WorthTrail se non vuoi condividere credenziali bancarie, investi in più valute o mercati internazionali, preferisci iCloud privato e un acquisto unico da US$49.99.
 
 ## WorthTrail vs Copilot Money
 
@@ -61,12 +65,12 @@ Come si confronta WorthTrail con le piattaforme di portafoglio più diffuse in E
 ## WorthTrail vs Parqet e getquin
 
 - Scegli Parqet o getquin se desideri una dashboard web europea con import PDF broker, Open Banking o una community di investitori (getquin).
-- Scegli WorthTrail se vuoi zero cloud del fornitore e nessuna registrazione, un patrimonio completo oltre la borsa (depositi a termine, liquidità, immobili, passività) e l’acquisto unico da $49,99.
+- Scegli WorthTrail se vuoi zero cloud del fornitore e nessuna registrazione, un patrimonio completo oltre la borsa (depositi a termine, liquidità, immobili, passività) e l’acquisto unico da US$49.99.
 
 ## WorthTrail vs Finary
 
 - Scegli Finary se desideri l’aggregazione automatica di banche e broker europei, l’analisi dei costi nascosti e un portale web.
-- Scegli WorthTrail se non vuoi condividere credenziali bancarie, preferisci SwiftData locale + iCloud privato, velocità nativa Apple con MCP locale e $19,99/anno o $49,99 a vita invece di 149+ €/anno.
+- Scegli WorthTrail se non vuoi condividere credenziali bancarie, preferisci SwiftData locale + iCloud privato, velocità nativa Apple con MCP locale e US$19.99/anno o US$49.99 a vita invece di 149+ €/anno.
 
 ## WorthTrail vs Sharesight e Snowball Analytics
 

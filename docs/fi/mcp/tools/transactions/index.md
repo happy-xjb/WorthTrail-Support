@@ -62,7 +62,7 @@ Tämä työkalu näyttää esikatselun, ennen kuin se tallentaa seuraavan muutok
 Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `transaction_id` | string Pakollinen | Alkaen list_transactions tai list_liability_transactions. |
 | `confirmation` | string Valinnainen | Koodi tämän työkalun esikatselusta. Jätä se pois saadaksesi esikatselun. |
 
@@ -86,7 +86,7 @@ Vastaus sisältää sivutun portfolion laajuisen aikajanan, joka on suodatettu p
 Tuloskentät (soveltuvin osin) · `records` · `next_offset`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Valinnainen | Vain tietueet, jotka liittyvät tähän omaisuuteen, avoimet tai suljetut. |
 | `category` | string Valinnainen |  trades · corporateActions · cash · income · liabilities · termDeposits |
 | `end_date` | string Valinnainen | Tänä päivänä tai sitä ennen. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -117,7 +117,7 @@ Vastaus sisältää yhden tilan kaupat ja korjaukset tai yhden kassatilin kirjau
 Tuloskentät (soveltuvin osin) · `asset` · `cash_account` · `currency` · `trades` · `entries`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Pakollinen | Avoin tai suljettu säilytys- tai kassatili, alkaen list_positions tai list_closed_positions. |
 | `limit` | integer Valinnainen | Oletusarvo on 50. maximum = 500 / minimum = 1 |
 
@@ -141,7 +141,7 @@ Tarkistaa 1–100 tapahtumat toimitetussa tilauksessa. Tulos sisältää esikats
 Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `items` | array[object] Pakollinen | Luettelo toteutusjärjestyksessä olevista tapahtumista. Jokainen rivi vaatii type (cash_change, cash_interest, cash_fee, cash_transfer, buy tai sell) ja vastaavan yksittäisen työkalun parametrit. Jätä pois confirmation jokaisen rivin sisältä. maxItems = 100 / minItems = 1 |
 | `confirmation` | string Valinnainen | Koodi tämän työkalun esikatselusta. Jätä se pois saadaksesi esikatselun. |
 
@@ -186,7 +186,7 @@ Näyttää esikatselun osakeostosta tai vahvistetusta rahasto-osuuksien merkinn�
 Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Pakollinen | Tila, alkaen list_positions. |
 | `quantity` | number Pakollinen | Osuuksia vaihdettiin. exclusiveMinimum = 0 |
 | `cash_account_id` | string Valinnainen | Valinnainen käteistili samassa valuutassa, joka maksaa oston tai vastaanottaa myynnin. |
@@ -221,7 +221,7 @@ Tämä työkalu näyttää esikatselun, ennen kuin se tallentaa seuraavan muutok
 Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Pakollinen | Allekirjoitettu summa tilin valuutassa. |
 | `cash_account_id` | string Pakollinen | Kassatilin tunnus. Käytä list_positions ja valitse tietue painikkeella kind = cash. |
 | `date` | string Valinnainen | Milloin se tapahtui: ISO 8601 (paikallista aikaa, jos ei poikkeamaa) tai YYYY-MM-DD samana päivänä. Oletusarvo tähän hetkeen. Ei voi olla tulevaisuudessa. |
@@ -249,7 +249,7 @@ Tämä työkalu näyttää esikatselun, ennen kuin se tallentaa seuraavan muutok
 Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Pakollinen | Positiivinen maksusumma tilin valuutassa. exclusiveMinimum = 0 |
 | `cash_account_id` | string Pakollinen | Sen tilin tunnus, jolta maksu on vähennetty. Käytä list_positions ja valitse tietue painikkeella kind = cash. |
 | `asset_id` | string Valinnainen | Tämän maksun valinnainen hallussapito liittyy (esimerkiksi ADR-säilytysmaksuun). |
@@ -278,7 +278,7 @@ Tämä työkalu näyttää esikatselun, ennen kuin se tallentaa seuraavan muutok
 Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Pakollinen | Positiivinen korkosumma tilin valuutassa. exclusiveMinimum = 0 |
 | `cash_account_id` | string Pakollinen | Korolla hyvitetyn tilin tunnus. Käytä list_positions ja valitse tietue painikkeella kind = cash. |
 | `date` | string Valinnainen | Milloin se tapahtui: ISO 8601 (paikallista aikaa, jos ei poikkeamaa) tai YYYY-MM-DD samana päivänä. Oletusarvo tähän hetkeen. Ei voi olla tulevaisuudessa. |
@@ -306,7 +306,7 @@ Tämä työkalu näyttää esikatselun, ennen kuin se tallentaa seuraavan muutok
 Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Pakollinen | Lähdetililtä lähtevä summa lähdevaluutassa. exclusiveMinimum = 0 |
 | `from_cash_account_id` | string Pakollinen | Tilille rahat jäävät. |
 | `to_cash_account_id` | string Pakollinen | Tilille, jolle rahat saapuvat. |
@@ -341,7 +341,7 @@ Tämä työkalu näyttää esikatselun, ennen kuin se tallentaa seuraavan muutok
 Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Pakollinen | Listattu tila, alkaen list_positions. |
 | `denominator` | integer Pakollinen | Osakkeiden lukumäärä ennen yritystoimintaa: 1 a 3-for-1 jakaa, 5 a 1-for-5 käänteinen jako tai 10 varten 2 bonusosakkeita per 10 pidetään. Täytyy erota numerator. minimum = 1 |
 | `ex_date` | string Pakollinen | Ex-päivämäärä (YYYY-MM-DD), jolloin split- tai bonusemissio astuu voimaan. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -373,7 +373,7 @@ Näyttää esikatselun osakkeiden myynnistä tai rahasto-osuuksien lunastuksesta
 Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Pakollinen | Tila, alkaen list_positions. |
 | `quantity` | number Pakollinen | Osuuksia vaihdettiin. exclusiveMinimum = 0 |
 | `cash_account_id` | string Valinnainen | Valinnainen käteistili samassa valuutassa, joka maksaa oston tai vastaanottaa myynnin. |
@@ -406,7 +406,7 @@ Tämä työkalu näyttää esikatselun, ennen kuin se tallentaa seuraavan muutok
 Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Pakollinen | Tila, alkaen list_positions. |
 | `quantity` | number Pakollinen | Yksiköt vastaanotettu. exclusiveMinimum = 0 |
 | `date` | string Valinnainen | Milloin se tapahtui: ISO 8601 (paikallista aikaa, jos ei poikkeamaa) tai YYYY-MM-DD samana päivänä. Oletusarvo tähän hetkeen. Ei voi olla tulevaisuudessa. |
@@ -434,7 +434,7 @@ Tämä työkalu näyttää esikatselun, ennen kuin se tallentaa seuraavan muutok
 Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `transaction_id` | string Pakollinen | Käteistulotunnus osoitteesta list_transactions. |
 | `amount` | number Valinnainen | Uusi summa kirjauksen valuutassa. Käytä arvossa manualAdjustment allekirjoitettua summaa. Käytä arvossa openingBalance nollaa tai positiivista määrää. Siirrot ja valuutanvaihdot vaativat positiivisen summan. |
 | `date` | string Valinnainen | Milloin se tapahtui: ISO 8601 (paikallista aikaa, jos ei poikkeamaa) tai YYYY-MM-DD samana päivänä. Oletusarvo tähän hetkeen. Ei voi olla tulevaisuudessa. |
@@ -465,7 +465,7 @@ Tämä työkalu näyttää esikatselun ennen kuin se tallentaa seuraavan muutoks
 Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `transaction_id` | string Pakollinen | Osto-, myynti- tai pitokorjaus alkaen list_transactions. |
 | `action` | string Valinnainen | Jos jätetään pois, nykyinen kaupan suunta säilyy. Jätä tämä kenttä pois sijainnin korjausta varten. buy · sell |
 | `average_cost` | number | null Valinnainen | Holding-korjauksen keskimääräinen yksikköhinta; null jättää sen määritettäväksi markkinahintaan. Vain sijoitusaseman korjausta varten. minimum = 0 |

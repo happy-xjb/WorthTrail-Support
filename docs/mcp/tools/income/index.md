@@ -101,7 +101,7 @@ Returns provider dividend events and per-unit amounts for holdings.
 Result fields (as applicable) · `holdings`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Optional | Only this asset's events. |
 
 ### Example call · tools/call
@@ -124,7 +124,7 @@ Returns paged dividend records by ex-date, including amounts and booking state.
 Result fields (as applicable) · `records` · `next_offset`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Optional | Only this asset's dividends. |
 | `end_date` | string Optional | Ex-dividend on or before this day. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `limit` | integer Optional | Defaults to 200. maximum = 5000 / minimum = 1 |
@@ -153,7 +153,7 @@ Previews statement corrections together. A stable batch_id permits a matching re
 Result fields (as applicable) · `status` · `preview` · `change_id` · `can_undo`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `batch_id` | string Required | Unique, stable statement or correction ID. |
 | `cash_entries` | array[object] Optional | — |
 | `cash_entries[].amount` | number Required | — |
@@ -212,7 +212,7 @@ Previews an exact statement dividend with gross amount, withholding and fees, op
 Result fields (as applicable) · `status` · `preview` · `change_id` · `can_undo`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Required | Open or closed holding. |
 | `ex_dividend_date` | string Required | Ex-dividend date as shown on the statement. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `gross_amount` | number Required |  exclusiveMinimum = 0 |
@@ -254,7 +254,7 @@ Previews selecting the tag group that determines dividend defaults.
 Result fields (as applicable) · `status` · `preview` · `change_id` · `can_undo`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `tag_group_id` | string | null Required | From list_tags; null for none. |
 | `confirmation` | string Optional | The code from this tool's preview. Omit it to get the preview. |
 
@@ -278,7 +278,7 @@ Previews ignoring or restoring a dividend record.
 Result fields (as applicable) · `status` · `preview` · `change_id` · `can_undo`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `ignored` | boolean Required | — |
 | `record_id` | string Required | From list_dividends. |
 | `confirmation` | string Optional | The code from this tool's preview. Omit it to get the preview. |
@@ -304,7 +304,7 @@ Previews changing default dividend settings for a tag or untagged holdings.
 Result fields (as applicable) · `status` · `preview` · `change_id` · `can_undo`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `default_id` | string Required | A tag id of the basis tag group, or untagged; from get_dividend_settings. |
 | `cash_accounts` | object Optional | Currency code → cash account id in that currency, or null to clear it. Currencies left out keep theirs. additionalProperties = {"type": ["string", "null"]} |
 | `receipt_method` | string Optional |  cash · reinvested |
@@ -333,7 +333,7 @@ Previews editing a dividend’s dates, booking or amounts. Statement records als
 Result fields (as applicable) · `status` · `preview` · `change_id` · `can_undo`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `record_id` | string Required | From list_dividends. |
 | `accept_provider_revision` | boolean Optional | Take the data source's newer values instead; pass nothing else. |
 | `amount_per_unit` | number Optional | Dividend per unit before tax, in the record's currency. minimum = 0 |
@@ -369,7 +369,7 @@ Previews changing dividend treatment or withholding for a holding.
 Result fields (as applicable) · `status` · `preview` · `change_id` · `can_undo`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Required | A holding with dividends, from get_dividend_settings. |
 | `cash_account_id` | string | null Optional | With cash: the account in the holding's currency; null records dividends as income only. |
 | `receipt_method` | string Optional |  cash · reinvested |

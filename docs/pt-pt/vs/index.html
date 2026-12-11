@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Comparar o WorthTrail com outras aplicações de património e investimento</title>
+  <title>Comparação de aplicações de património e carteira | WorthTrail</title>
   <meta name="description" content="Comparação objetiva entre o WorthTrail e Portfolio Performance, Parqet, getquin, Finary, Sharesight, Snowball Analytics, Monarch Money, Copilot Money e Kubera.">
   <link rel="canonical" href="https://worthtrail.app/pt-pt/vs/">
   <link rel="alternate" hreflang="en" href="https://worthtrail.app/vs/">
@@ -27,7 +27,8 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WorthTrail">
-  <meta property="og:title" content="Comparar o WorthTrail com outras aplicações de património e investimento">
+  <meta property="og:locale" content="pt_PT">
+  <meta property="og:title" content="Comparação de aplicações de património e carteira | WorthTrail">
   <meta property="og:description" content="Comparação objetiva entre o WorthTrail e Portfolio Performance, Parqet, getquin, Finary, Sharesight, Snowball Analytics, Monarch Money, Copilot Money e Kubera.">
   <meta property="og:url" content="https://worthtrail.app/pt-pt/vs/">
   <meta property="og:image" content="https://worthtrail.app/assets/share.png">
@@ -36,18 +37,37 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="WorthTrail">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Comparar o WorthTrail com outras aplicações de património e investimento">
+  <meta name="twitter:title" content="Comparação de aplicações de património e carteira | WorthTrail">
   <meta name="twitter:description" content="Comparação objetiva entre o WorthTrail e Portfolio Performance, Parqet, getquin, Finary, Sharesight, Snowball Analytics, Monarch Money, Copilot Money e Kubera.">
   <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
+  <meta name="twitter:image:alt" content="WorthTrail">
   <link rel="stylesheet" href="/assets/style.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Visão geral",
+          "item": "https://worthtrail.app/pt-pt/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "WorthTrail face aos principais gestores de património líquido",
+          "item": "https://worthtrail.app/pt-pt/vs/"
+        }
+      ],
+      "@id": "https://worthtrail.app/pt-pt/vs/#breadcrumbs"
+    },
+    {
       "@type": "WebPage",
       "@id": "https://worthtrail.app/pt-pt/vs/#page",
       "url": "https://worthtrail.app/pt-pt/vs/",
-      "name": "Comparar o WorthTrail com outras aplicações de património e investimento",
+      "name": "Comparação de aplicações de património e carteira | WorthTrail",
       "description": "Comparação objetiva entre o WorthTrail e Portfolio Performance, Parqet, getquin, Finary, Sharesight, Snowball Analytics, Monarch Money, Copilot Money e Kubera.",
       "inLanguage": "pt-PT",
       "isPartOf": {
@@ -55,6 +75,9 @@
       },
       "about": {
         "@id": "https://worthtrail.app/#application"
+      },
+      "breadcrumb": {
+        "@id": "https://worthtrail.app/pt-pt/vs/#breadcrumbs"
       },
       "datePublished": "2026-11-27",
       "dateModified": "2026-12-12"
@@ -145,40 +168,42 @@
   <div class="page-sections container">
     <section class="section-compact">
       <h2>Comparação lado a lado</h2>
+      <p class="comparison-updated">Última atualização: <time datetime="2026-12">2026-12</time></p>
+      <p><em>Nota: preços e funcionalidades de terceiros são aproximados e podem mudar; confirme sempre nos sites oficiais.</em></p>
+      <p class="pricing-note">Preços de referência nos EUA. O preço pode variar por região consoante o câmbio e os impostos da App Store. Consulte o preço apresentado na App Store.</p>
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>Dimensão</th><th>WorthTrail</th><th>Monarch Money</th><th>Copilot Money</th><th>Kubera</th><th>Folhas de cálculo</th></tr>
+            <tr><th scope="col">Dimensão</th><th scope="col">WorthTrail</th><th scope="col">Monarch Money</th><th scope="col">Copilot Money</th><th scope="col">Kubera</th><th scope="col">Folhas de cálculo</th></tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>Login bancário / Plaid</strong></td><td><strong>Nenhum (sem login bancário)</strong></td><td>Função central (Plaid / MX / Finicity)</td><td>Função central (Plaid / agregadores)</td><td>Função central (vários agregadores)</td><td>Manual (salvo scripts)</td>
+              <th scope="row">Login bancário / Plaid</th><td><strong>Nenhum (sem login bancário)</strong></td><td>Função central (Plaid / MX / Finicity)</td><td>Função central (Plaid / agregadores)</td><td>Função central (vários agregadores)</td><td>Manual (salvo scripts)</td>
             </tr>
             <tr>
-              <td><strong>Armazenamento</strong></td><td><strong>Local SwiftData + iCloud privado opcional</strong></td><td>Nuvem do fornecedor</td><td>Nuvem do fornecedor</td><td>Nuvem do fornecedor</td><td>Local ou cloud drive</td>
+              <th scope="row">Armazenamento</th><td><strong>Local SwiftData + iCloud privado opcional</strong></td><td>Nuvem do fornecedor</td><td>Nuvem do fornecedor</td><td>Nuvem do fornecedor</td><td>Local ou cloud drive</td>
             </tr>
             <tr>
-              <td><strong>Multimoeda e mercados globais</strong></td><td><strong>Multimoeda nativo; ações globais, ETFs, cripto, depósitos</strong></td><td>Sobretudo EUA / Canadá</td><td>Sobretudo EUA</td><td>Forte em global e multimoeda</td><td>Manual / fórmulas próprias</td>
+              <th scope="row">Multimoeda e mercados globais</th><td><strong>Multimoeda nativo; ações globais, ETFs, cripto, depósitos</strong></td><td>Sobretudo EUA / Canadá</td><td>Sobretudo EUA</td><td>Forte em global e multimoeda</td><td>Manual / fórmulas próprias</td>
             </tr>
             <tr>
-              <td><strong>Orçamento e despesas bancárias</strong></td><td>Não é app de orçamento</td><td><strong>Forte</strong></td><td><strong>Forte</strong></td><td>Não é app de orçamento</td><td>Manual</td>
+              <th scope="row">Orçamento e despesas bancárias</th><td>Não é app de orçamento</td><td><strong>Forte</strong></td><td><strong>Forte</strong></td><td>Não é app de orçamento</td><td>Manual</td>
             </tr>
             <tr>
-              <td><strong>Dividendos, FIRE e reequilíbrio</strong></td><td><strong>Integrados</strong></td><td>Objetivos básicos</td><td>Investimentos básicos</td><td>Foco património e TIR</td><td>Fórmulas personalizadas</td>
+              <th scope="row">Dividendos, FIRE e reequilíbrio</th><td><strong>Integrados</strong></td><td>Objetivos básicos</td><td>Investimentos básicos</td><td>Foco património e TIR</td><td>Fórmulas personalizadas</td>
             </tr>
             <tr>
-              <td><strong>Ligação MCP</strong></td><td><strong>MCP local no dispositivo (loopback no Mac ou rede privada no iPhone e iPad)</strong></td><td>MCP remoto alojado na nuvem (leitura e alterações autorizadas)</td><td>MCP remoto alojado na nuvem (só de leitura)</td><td>MCP remoto alojado na nuvem (conector personalizado do Claude)</td><td>Configuração manual</td>
+              <th scope="row">Ligação MCP</th><td><strong>MCP local no dispositivo (loopback no Mac ou rede privada no iPhone e iPad)</strong></td><td>MCP remoto alojado na nuvem (leitura e alterações autorizadas)</td><td>MCP remoto alojado na nuvem (só de leitura)</td><td>MCP remoto alojado na nuvem</td><td>Configuração manual</td>
             </tr>
             <tr>
-              <td><strong>Modelo de preços</strong></td><td><strong>Grátis (10 itens, tudo); $2,99/m, $19,99/a ou $49,99 vitalício</strong></td><td>Só subscrição (~$99,99/ano)</td><td>Só subscrição (~$95/ano)</td><td>Só subscrição (~$199+/ano)</td><td>Grátis / suite Office</td>
+              <th scope="row">Modelo de preços</th><td><strong>Grátis (10 itens, tudo); US$2.99/m, US$19.99/a ou US$49.99 vitalício</strong></td><td>Core: US$99.99 / ano · Plus: US$199.99 / ano</td><td>Só subscrição (~$95/ano)</td><td>Essentials: US$250 / ano · Black: US$2,500 / ano</td><td>Grátis / suite Office</td>
             </tr>
             <tr>
-              <td><strong>Plataformas</strong></td><td>iPhone, iPad, Mac</td><td>Web, iOS, Android</td><td>iOS, Mac, Web</td><td>Web, iOS, Android</td><td>Multiplataforma</td>
+              <th scope="row">Plataformas</th><td>iPhone, iPad, Mac</td><td>Web, iOS, Android</td><td>iOS, Mac, Web</td><td>Web (PWA · iPhone / Android)</td><td>Multiplataforma</td>
             </tr>
           </tbody>
         </table>
       </div>
-      <p><em>Nota: preços e funcionalidades de terceiros são aproximados e podem mudar; confirme sempre nos sites oficiais.</em></p>
     </section>
 
     <section class="section-compact" id="european-trackers">
@@ -187,23 +212,23 @@
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>Dimensão</th><th>WorthTrail</th><th>Portfolio Performance</th><th>Parqet / getquin</th><th>Finary</th><th>Sharesight / Snowball</th></tr>
+            <tr><th scope="col">Dimensão</th><th scope="col">WorthTrail</th><th scope="col">Portfolio Performance</th><th scope="col">Parqet / getquin</th><th scope="col">Finary</th><th scope="col">Sharesight / Snowball</th></tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>Conta e sincronização</strong></td><td><strong>Sem conta nem login bancário</strong></td><td>Manual / importação PDF e CSV (sem nuvem)</td><td>Conta na nuvem; importação PDF / corretora</td><td>Conta na nuvem; agregação bancária UE</td><td>Conta na nuvem; importação / corretora</td>
+              <th scope="row">Conta e sincronização</th><td><strong>Sem conta nem login bancário</strong></td><td>Manual / importação PDF e CSV (sem nuvem)</td><td>Conta na nuvem; importação PDF / corretora</td><td>Conta na nuvem; agregação bancária UE</td><td>Conta na nuvem; importação / corretora</td>
             </tr>
             <tr>
-              <td><strong>Armazenamento</strong></td><td><strong>Local SwiftData + iCloud privado opcional</strong></td><td>Ficheiro XML local no computador</td><td>Nuvem do fornecedor</td><td>Nuvem do fornecedor</td><td>Nuvem do fornecedor</td>
+              <th scope="row">Armazenamento</th><td><strong>Local SwiftData + iCloud privado opcional</strong></td><td>Ficheiro XML local no computador</td><td>Nuvem do fornecedor</td><td>Nuvem do fornecedor</td><td>Nuvem do fornecedor</td>
             </tr>
             <tr>
-              <td><strong>Âmbito patrimonial</strong></td><td><strong>Património completo: ações, ETFs, cripto, depósitos a prazo, numerário, imóveis e passivos</strong></td><td>Contabilidade detalhada de investimentos</td><td>Foco em carteira bolsista e dividendos</td><td>Património global + análise de comissões</td><td>Foco em ações, ETFs e dividendos</td>
+              <th scope="row">Âmbito patrimonial</th><td><strong>Património completo: ações, ETFs, cripto, depósitos a prazo, numerário, imóveis e passivos</strong></td><td>Contabilidade detalhada de investimentos</td><td>Foco em carteira bolsista e dividendos</td><td>Património global + análise de comissões</td><td>Foco em ações, ETFs e dividendos</td>
             </tr>
             <tr>
-              <td><strong>Experiência móvel e Mac</strong></td><td><strong>Nativo iPhone, iPad, Mac + MCP local</strong></td><td>Desktop primeiro (Java); app móvel auxiliar</td><td>Web + apps móveis</td><td>Web + apps móveis</td><td>Web primeiro + apps móveis</td>
+              <th scope="row">Experiência móvel e Mac</th><td><strong>Nativo iPhone, iPad, Mac + MCP local</strong></td><td>Desktop primeiro (Java); app móvel auxiliar</td><td>Web + apps móveis</td><td>Web + apps móveis</td><td>Web primeiro + apps móveis</td>
             </tr>
             <tr>
-              <td><strong>Modelo de preços</strong></td><td><strong>Grátis (10 itens, tudo); $2,99/m, $19,99/a ou $49,99 vitalício</strong></td><td>Open-source grátis desktop (sync móvel pago)</td><td>Freemium; subscrições (~60–150+ €/ano)</td><td>Freemium; Finary Plus (~149+ €/ano)</td><td>Freemium; subscrições (~150–300+ $/ano)</td>
+              <th scope="row">Modelo de preços</th><td><strong>Grátis (10 itens, tudo); US$2.99/m, US$19.99/a ou US$49.99 vitalício</strong></td><td>Open-source grátis desktop (sync móvel pago)</td><td>Freemium; subscrições (~60–150+ €/ano)</td><td>Freemium; Finary Plus (~149+ €/ano)</td><td>Freemium; subscrições (~150–300+ $/ano)</td>
             </tr>
           </tbody>
         </table>
@@ -214,7 +239,7 @@
       <h2>WorthTrail vs Monarch Money</h2>
       <ul>
         <li><strong>Escolha o Monarch Money</strong> se vive nos EUA ou Canadá e quer sincronização bancária automática, orçamento familiar e acesso web ou Android.</li>
-        <li><strong>Escolha o WorthTrail</strong> se não quer partilhar credenciais bancárias, investe em várias moedas ou mercados internacionais, prefere iCloud privado e uma compra única de $49,99.</li>
+        <li><strong>Escolha o WorthTrail</strong> se não quer partilhar credenciais bancárias, investe em várias moedas ou mercados internacionais, prefere iCloud privado e uma compra única de US$49.99.</li>
       </ul>
     </section>
     <section id="copilot">
@@ -249,14 +274,14 @@
       <h2>WorthTrail vs Parqet e getquin</h2>
       <ul>
         <li><strong>Escolha o Parqet ou getquin</strong> se pretende um painel web europeu com importação PDF de corretora, Open Banking ou comunidade social de investidores (getquin).</li>
-        <li><strong>Escolha o WorthTrail</strong> se quer <strong>zero nuvem externa e sem registo de conta</strong>, património completo além da bolsa (depósitos a prazo, numerário, imóveis, créditos) e compra única de $49,99.</li>
+        <li><strong>Escolha o WorthTrail</strong> se quer <strong>zero nuvem externa e sem registo de conta</strong>, património completo além da bolsa (depósitos a prazo, numerário, imóveis, créditos) e compra única de US$49.99.</li>
       </ul>
     </section>
     <section id="finary">
       <h2>WorthTrail vs Finary</h2>
       <ul>
         <li><strong>Escolha o Finary</strong> se pretende agregação automática de bancos e corretoras europeias, análise de comissões e portal web.</li>
-        <li><strong>Escolha o WorthTrail</strong> se não quer partilhar credenciais bancárias, prefere SwiftData local + iCloud privado, velocidade nativa Apple com MCP local e $19,99/ano ou $49,99 vitalício em vez de 149+ €/ano.</li>
+        <li><strong>Escolha o WorthTrail</strong> se não quer partilhar credenciais bancárias, prefere SwiftData local + iCloud privado, velocidade nativa Apple com MCP local e US$19.99/ano ou US$49.99 vitalício em vez de 149+ €/ano.</li>
       </ul>
     </section>
     <section id="sharesight-snowball">
@@ -288,6 +313,7 @@
         <a href="/pt-pt/mcp/">MCP local</a>
         <a href="/pt-pt/privacy/">Política de Privacidade</a>
         <a href="/pt-pt/support/">Suporte</a>
+        <a href="/pt-pt/guides/">Guias</a>
         <a href="/pt-pt/mcp/tools/">Referência das ferramentas MCP</a>
         <a href="/pt-pt/changelog/">Histórico de versões</a>
         <a href="/pt-pt/llms.txt">llms.txt</a>

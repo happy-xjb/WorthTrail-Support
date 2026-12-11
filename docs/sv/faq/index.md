@@ -48,7 +48,7 @@ Din data lagras lokalt på din enhet via Apple SwiftData. Valfri synkning mellan
 
 ## Hur fungerar priserna? Finns engångsköp?
 
-Ja. Gratisversionen inkluderar alla funktioner upp till 10 poster (tillgångar, kontanter och skulder sammanlagt). WorthTrail Pro tar enbart bort gränsen på 10 poster: US$2,99/mån, US$19,99/år eller US$49,99 engångsköp (lokala SEK-priser i App Store).
+Ja. Gratisversionen inkluderar alla funktioner upp till 10 poster (tillgångar, kontanter och skulder sammanlagt). WorthTrail Pro tar enbart bort gränsen på 10 poster: US$2.99/mån, US$19.99/år eller US$49.99 engångsköp. Amerikanska referenspriser. App Store-priser kan variera mellan regioner på grund av växelkurser och skatter. Priset som visas i App Store gäller.
 
 ## Vilka tillgångsslag och marknader stöds?
 

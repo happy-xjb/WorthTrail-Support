@@ -65,7 +65,7 @@ Esta ferramenta apresenta uma pré-visualização antes de registar a seguinte a
 Campos de resultado (conforme aplicável) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parâmetro | Tipo e obrigatoriedade | Significado, padrões e restrições |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obrigatório | A posição da opção aberta, de list_positions. |
 | `adjust_stock_cost_by_premium` | boolean Opcional | Ao comprar ações, inclua o prémio líquido da opção na base de custo das ações (convenção IBKR) e defina o P&L realizado da opção como 0. O predefinido é true. |
 | `cash_account_id` | string Opcional | Conta opcional em dinheiro na mesma moeda que paga as ações adquiridas ou recebe o produto da venda. |
@@ -100,7 +100,7 @@ Esta ferramenta mostra uma pré-visualização antes de registar a seguinte alte
 Campos de resultado (conforme aplicável) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parâmetro | Tipo e obrigatoriedade | Significado, padrões e restrições |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obrigatório | A posição da opção aberta, de list_positions. |
 | `date` | string Opcional | Quando aconteceu: ISO 8601 (hora local se não houver deslocação) ou YYYY-MM-DD para o meio-dia desse dia. O padrão é agora. Não pode estar no futuro. |
 | `fee` | number Opcional | Taxa opcional de vencimento/liquidação na moeda do contrato. minimum = 0 |
@@ -128,7 +128,7 @@ A resposta contém maturidades de opções e contratos correspondentes para um s
 Campos de resultado (conforme aplicável) · `underlying` · `expirations` · `contracts`
 
 | Parâmetro | Tipo e obrigatoriedade | Significado, padrões e restrições |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `underlying` | string Obrigatório | Símbolo subjacente, como AMD, KO, META ou AAPL. maxLength = 30 / minLength = 1 |
 | `expiration` | string Opcional | Data de validade opcional (YYYY-MM-DD). Omita a lista de expirações disponíveis e a cadeia mais próxima. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `max_strike` | number Opcional | Filtro opcional de preço máximo de exercício. minimum = 0 |

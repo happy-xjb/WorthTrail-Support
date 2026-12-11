@@ -64,7 +64,7 @@ Previews creating a manually valued asset. Returns asset_id on commit.
 Result fields (as applicable) · `status` · `preview` · `change_id` · `can_undo` · `asset_id`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string Required | ISO currency code. |
 | `name` | string Required | Asset name. maxLength = 100 / minLength = 1 |
 | `price` | number Required | Current value per unit. exclusiveMinimum = 0 |
@@ -99,7 +99,7 @@ Previews opening a quoted position from a search result, including existing symb
 Result fields (as applicable) · `status` · `preview` · `change_id` · `can_undo` · `asset_id`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `quantity` | number Required | Units held. exclusiveMinimum = 0 |
 | `result_id` | string Required | From search_assets, such as yahooFinance-ETN. |
 | `allow_duplicate` | boolean Optional | Defaults to false, which refuses a listing already held. true adds a separate position of the same listing, such as one in another account. |
@@ -134,7 +134,7 @@ Preflights up to 50 quoted opening positions. A successful commit returns asset_
 Result fields (as applicable) · `status` · `preview` · `change_id` · `can_undo` · `asset_ids`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `items` | array[object] Required |  maxItems = 50 / minItems = 1 |
 | `items[].quantity` | number Required | Units held. exclusiveMinimum = 0 |
 | `items[].result_id` | string Required | From search_assets, such as yahooFinance-ETN. |
@@ -174,7 +174,7 @@ Previews closing the whole position, optionally settling cash. Its closing date 
 Result fields (as applicable) · `status` · `preview` · `change_id` · `can_undo`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Required | An open position (not cash or a term deposit), from list_positions. |
 | `cash_account_id` | string Optional | Optional cash account in the same currency that receives the proceeds. |
 | `date` | string Optional | When it happened: ISO 8601 (local time if no offset), or YYYY-MM-DD for noon that day. Defaults to now. Cannot be in the future. |
@@ -204,7 +204,7 @@ Previews permanent deletion of a holding, cash account or deposit and its histor
 Result fields (as applicable) · `status` · `preview` · `change_id` · `can_undo`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Required | From list_positions. |
 | `confirmation` | string Optional | The code from this tool's preview. Omit it to get the preview. |
 
@@ -228,7 +228,7 @@ Previews deleting one manual price identified by its asset and record ID.
 Result fields (as applicable) · `status` · `preview` · `change_id` · `can_undo`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Required | The manually valued asset. |
 | `record_id` | string Required | From list_asset_prices. |
 | `confirmation` | string Optional | The code from this tool's preview. Omit it to get the preview. |
@@ -254,7 +254,7 @@ Previews deleting a group and removing its tags from holdings and liabilities. T
 Result fields (as applicable) · `status` · `preview` · `change_id` · `can_undo`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `group_id` | string Required | From list_tags. |
 | `confirmation` | string Optional | The code from this tool's preview. Omit it to get the preview. |
 
@@ -278,7 +278,7 @@ Returns price history and record IDs for a manually valued asset.
 Result fields (as applicable) · `asset` · `currency` · `current_price` · `prices`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Required | A manually valued asset, from list_positions. |
 
 ### Example call · tools/call
@@ -301,7 +301,7 @@ Returns closed positions and settled deposits with closing dates and available r
 Result fields (as applicable) · `positions` · `next_offset`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `end_date` | string Optional | Closed on or before this day. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `limit` | integer Optional | Defaults to 200. maximum = 2000 / minimum = 1 |
 | `offset` | integer Optional | Rows to skip, for the next page. Defaults to 0. minimum = 0 |
@@ -327,7 +327,7 @@ Returns a paged history of deleted assets and liabilities and associated records
 Result fields (as applicable) · `records` · `next_offset`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `limit` | integer Optional | Defaults to 200. maximum = 2000 / minimum = 1 |
 | `offset` | integer Optional | Rows to skip, for the next page. Defaults to 0. minimum = 0 |
 
@@ -370,7 +370,7 @@ Previews a manual unit price on a date. The latest valuation can set the current
 Result fields (as applicable) · `status` · `preview` · `change_id` · `can_undo`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Required | A manually valued asset, from list_positions. |
 | `price` | number Required | Value per unit in the asset's currency. exclusiveMinimum = 0 |
 | `date` | string Optional | The day, YYYY-MM-DD. Defaults to today; cannot be in the future or before the asset was added. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -397,7 +397,7 @@ Previews creating or changing a tag group and its ordered tags.
 Result fields (as applicable) · `status` · `preview` · `change_id` · `can_undo`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `name` | string Required | Group name, such as Account or Risk. maxLength = 50 / minLength = 1 |
 | `tags` | array[string] Required | The group's tags, in order. maxItems = 50 / minItems = 1 |
 | `group_id` | string Optional | Optional group to edit, from list_tags. |
@@ -427,7 +427,7 @@ Returns matched market instruments and result IDs. Source and currency narrow th
 Result fields (as applicable) · `results`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `query` | string Required | A symbol or name, such as AAPL, D or 贵州茅台. maxLength = 100 / minLength = 1 |
 | `currency` | string Optional | Optional currency filter on search results. |
 | `source` | string Optional | Optional data source filter to search only that source. yahooFinance · webull · binance · okx · twse · sinaFinance · bankWealth |
@@ -453,7 +453,7 @@ Previews changing a holding’s name, tags, note or date added.
 Result fields (as applicable) · `status` · `preview` · `change_id` · `can_undo`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Required | From list_positions. |
 | `added_date` | string Optional | When you started holding the asset (a cash account's balance start), ISO 8601 or YYYY-MM-DD (noon local time). It can move earlier, or later only up to its first trade or cash entry. Moving it does not move the trade that opened the position; change that with update_transaction. |
 | `name` | string Optional | New name. For a market asset an empty string goes back to the market name. maxLength = 100 |
@@ -482,7 +482,7 @@ Previews editing a closed position and recalculating realized gain and linked ca
 Result fields (as applicable) · `status` · `preview` · `change_id` · `can_undo`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Required | A closed position, from list_closed_positions. |
 | `date` | string Optional | When it happened: ISO 8601 (local time if no offset), or YYYY-MM-DD for noon that day. Defaults to now. Cannot be in the future. |
 | `fee` | number | null Optional | Updated closing transaction fee in the position's currency; pass null to clear. Only applies when a closing trade exists. minimum = 0 |

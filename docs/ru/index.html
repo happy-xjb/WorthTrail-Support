@@ -30,6 +30,7 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:locale" content="ru_RU">
   <meta property="og:title" content="Учёт капитала и инвестиций | WorthTrail">
   <meta property="og:description" content="Храните позиции, денежные остатки, вклады и долги в журнале на устройстве. Отслеживайте прибыль и убытки, дивиденды и путь к FIRE в разных валютах.">
   <meta property="og:url" content="https://worthtrail.app/ru/">
@@ -42,6 +43,7 @@
   <meta name="twitter:title" content="Учёт капитала и инвестиций | WorthTrail">
   <meta name="twitter:description" content="Храните позиции, денежные остатки, вклады и долги в журнале на устройстве. Отслеживайте прибыль и убытки, дивиденды и путь к FIRE в разных валютах.">
   <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
+  <meta name="twitter:image:alt" content="WorthTrail">
   <link rel="stylesheet" href="/assets/style.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -49,14 +51,14 @@
     {
       "@type": "SoftwareApplication",
       "@id": "https://worthtrail.app/#application",
+      "alternateName": "WorthTrail: Net Worth Tracker",
       "releaseNotes": "https://worthtrail.app/ru/changelog/",
       "publisher": {
         "@id": "https://worthtrail.app/#publisher"
       },
       "name": "WorthTrail",
-      "inLanguage": "ru",
       "applicationCategory": "FinanceApplication",
-      "operatingSystem": "iOS 17+, iPadOS 17+, macOS 14+",
+      "operatingSystem": "iOS, iPadOS, macOS",
       "url": "https://worthtrail.app/",
       "downloadUrl": "https://apps.apple.com/app/id6777620163",
       "installUrl": "https://apps.apple.com/app/id6777620163",
@@ -85,12 +87,68 @@
         "Структура и ребалансировка: Группируйте по счетам, членам семьи, секторам или регионам и рассчитывайте целевые доли.",
         "Локальные ИИ-агенты (MCP): Просмотр активов и учёт инвестиционных сделок (MCP)."
       ],
-      "offers": {
-        "@type": "Offer",
-        "name": "Бесплатно (Все функции, до 10 позиций)",
-        "price": "0",
-        "priceCurrency": "USD"
-      }
+      "offers": [
+        {
+          "@type": "Offer",
+          "@id": "https://worthtrail.app/#offer-us-free",
+          "name": "Бесплатно (Все функции, до 10 позиций)",
+          "price": "0",
+          "priceCurrency": "USD",
+          "eligibleRegion": {
+            "@type": "Country",
+            "name": "US"
+          },
+          "url": "https://apps.apple.com/us/app/id6777620163"
+        },
+        {
+          "@type": "Offer",
+          "@id": "https://worthtrail.app/#offer-us-monthly",
+          "name": "WorthTrail Pro Месяц (Безлимит активов)",
+          "price": "2.99",
+          "priceCurrency": "USD",
+          "eligibleRegion": {
+            "@type": "Country",
+            "name": "US"
+          },
+          "url": "https://apps.apple.com/us/app/id6777620163",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "2.99",
+            "priceCurrency": "USD",
+            "billingDuration": "P1M"
+          }
+        },
+        {
+          "@type": "Offer",
+          "@id": "https://worthtrail.app/#offer-us-yearly",
+          "name": "WorthTrail Pro Год (Безлимит активов)",
+          "price": "19.99",
+          "priceCurrency": "USD",
+          "eligibleRegion": {
+            "@type": "Country",
+            "name": "US"
+          },
+          "url": "https://apps.apple.com/us/app/id6777620163",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "19.99",
+            "priceCurrency": "USD",
+            "billingDuration": "P1Y"
+          }
+        },
+        {
+          "@type": "Offer",
+          "@id": "https://worthtrail.app/#offer-us-lifetime",
+          "name": "WorthTrail Pro Навсегда (Разовая покупка, безлимит)",
+          "price": "49.99",
+          "priceCurrency": "USD",
+          "eligibleRegion": {
+            "@type": "Country",
+            "name": "US"
+          },
+          "url": "https://apps.apple.com/us/app/id6777620163"
+        }
+      ]
     },
     {
       "@type": "WebSite",
@@ -219,7 +277,7 @@
         <div class="hero-trust">
           <span>Без входа в банк и Plaid</span>
           <span>Все функции бесплатно (до 10 позиций)</span>
-          <span>Разовая покупка навсегда ($49,99)</span>
+          <span>Разовая покупка навсегда (US$49.99)</span>
           <span>WorthTrail 1.4.69 (iOS)</span>
         </div>
       </div>
@@ -238,11 +296,11 @@
         <div class="kpi-lbl">Никаких паролей от банков и брокеров</div>
       </div>
       <div class="kpi-item">
-        <div class="kpi-val nums">45+ языков</div>
+        <div class="kpi-val nums">44 языков</div>
         <div class="kpi-lbl">Мультивалютный автопересчёт курсов</div>
       </div>
       <div class="kpi-item">
-        <div class="kpi-val nums">$49,99 раз и навсегда</div>
+        <div class="kpi-val nums">US$49.99 раз и навсегда</div>
         <div class="kpi-lbl">Опциональная разовая покупка</div>
       </div>
       <div class="kpi-item">
@@ -349,7 +407,7 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="pricing">
       <div class="container">
         <div class="section-head">
           <p class="eyebrow">Прозрачные условия</p>
@@ -359,26 +417,28 @@
         <div class="pricing-grid">
           <div class="plan">
             <div class="plan-tag">Бесплатно</div>
-            <div class="plan-price nums">$0</div>
+            <div class="plan-price nums">US$0</div>
             <p>До 10 позиций (активы, денежные счета и долги вместе). Все функции открыты сразу, без пробных ловушек.</p>
           </div>
           <div class="plan">
             <div class="plan-tag">Подписка Pro</div>
-            <div class="plan-price nums">$19,99 <span>/ год</span></div>
-            <p>Неограниченное число активов и долгов. Также помесячно за $2,99/мес (локальные цены в App Store).</p>
+            <div class="plan-price nums">US$19.99 <span>/ год</span></div>
+            <p>Неограниченное число активов и долгов. Также помесячно за US$2.99/мес.</p>
           </div>
           <div class="plan featured">
             <div class="plan-tag">Pro Навсегда</div>
-            <div class="plan-price nums">$49,99 <span>один раз</span></div>
-            <p>Разовая покупка навсегда снимает лимит позиций. Региональные цены выравниваются Apple в 175 странах.</p>
+            <div class="plan-price nums">US$49.99 <span>один раз</span></div>
+            <p>Разовая покупка навсегда снимает лимит позиций.</p>
           </div>
         </div>
+        <p class="pricing-note">Справочные цены для США. Цены в App Store могут различаться по регионам из-за курса валют и налогов. Актуальная цена указана в App Store.</p>
       </div>
     </section>
 
     <section class="section-compact">
       <div class="container">
         <h2>Узнать больше</h2>
+        <p><a href="/ru/guides/">Руководства по учёту инвестиций и MCP</a></p>
         <ul>
           <li><a href="/ru/faq/">Частые вопросы и факты о продукте</a> — поддерживаемые активы, источники данных, приватность и цены.</li>
           <li><a href="/ru/vs/">WorthTrail против Monarch Money, Copilot Money, Kubera и таблиц</a> — объективное сравнение по ключевым параметрам.</li>
@@ -401,6 +461,7 @@
         <a href="/ru/mcp/">Локальный MCP</a>
         <a href="/ru/privacy/">Политика конфиденциальности</a>
         <a href="/ru/support/">Поддержка</a>
+        <a href="/ru/guides/">Руководства</a>
         <a href="/ru/mcp/tools/">Справочник инструментов MCP</a>
         <a href="/ru/changelog/">История версий</a>
         <a href="/ru/llms.txt">llms.txt</a>

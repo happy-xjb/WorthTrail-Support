@@ -27,6 +27,7 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:locale" content="zh_CN">
   <meta property="og:title" content="WorthTrail 对比有知有行、雪球组合、随手记与 Excel｜投资账本怎么选">
   <meta property="og:description" content="比较 WorthTrail、有行记账、雪球组合、随手记、钱迹、Excel 和支付宝、天天基金持仓。按投资收益、日常收支与净资产汇总选择。">
   <meta property="og:url" content="https://worthtrail.app/zh/vs/">
@@ -39,10 +40,29 @@
   <meta name="twitter:title" content="WorthTrail 对比有知有行、雪球组合、随手记与 Excel｜投资账本怎么选">
   <meta name="twitter:description" content="比较 WorthTrail、有行记账、雪球组合、随手记、钱迹、Excel 和支付宝、天天基金持仓。按投资收益、日常收支与净资产汇总选择。">
   <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
+  <meta name="twitter:image:alt" content="WorthTrail">
   <link rel="stylesheet" href="/assets/style.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "概览",
+          "item": "https://worthtrail.app/zh/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "WorthTrail 与国内常用投资记账工具对比",
+          "item": "https://worthtrail.app/zh/vs/"
+        }
+      ],
+      "@id": "https://worthtrail.app/zh/vs/#breadcrumbs"
+    },
     {
       "@type": "WebPage",
       "@id": "https://worthtrail.app/zh/vs/#page",
@@ -55,6 +75,9 @@
       },
       "about": {
         "@id": "https://worthtrail.app/#application"
+      },
+      "breadcrumb": {
+        "@id": "https://worthtrail.app/zh/vs/#breadcrumbs"
       },
       "datePublished": "2026-11-27",
       "dateModified": "2026-12-12"
@@ -145,34 +168,36 @@
   <div class="page-sections container">
     <section class="section-compact">
       <h2>按你要记录的数据选择工具</h2>
+      <p class="comparison-updated">最后更新: <time datetime="2026-12">2026-12</time></p>
+      <p><em>比较的是各工具的主要用途。资产、现金流与收益的统计口径可能不同，请以各自的原始账单为准。 第三方产品功能与价格仅供参考，请以各产品官方信息为准。</em></p>
+      <p class="pricing-note">各地区价格可能因 App Store 汇率与税费调整，具体以当地 App Store 实际显示为准。</p>
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>工具</th><th>适合记录</th><th>怎样取得数据</th></tr>
+            <tr><th scope="col">工具</th><th scope="col">适合记录</th><th scope="col">怎样取得数据</th></tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>WorthTrail</strong></td><td>多账户、多币种净资产及逐笔投资盈亏</td><td>手工记录、截图或 CSV 导入，覆盖标的刷新公开行情，也可通过本地 MCP 查询或确认后记账</td>
+              <th scope="row">WorthTrail</th><td>多账户、多币种净资产及逐笔投资盈亏</td><td>手工记录、截图或 CSV 导入，覆盖标的刷新公开行情。本地 MCP 可在 Mac 本机或 iPhone、iPad 的可信局域网前台会话中查询与确认记账，无 WorthTrail 云端中转。免费版含全部功能，最多 10 项。Pro 中国大陆参考价为 ¥22/月、¥148/年，或 ¥328 一次买断。</td>
             </tr>
             <tr>
-              <td><strong>有知有行 · 有行记账</strong></td><td>投资账户、市值与出入金</td><td>按类别或渠道手工更新市值和出入金</td>
+              <th scope="row">有知有行 · 有行记账</th><td>投资账户、市值与出入金</td><td>按类别或渠道手工更新市值和出入金</td>
             </tr>
             <tr>
-              <td><strong>雪球组合 / 模拟盈亏</strong></td><td>股票组合及投资表现</td><td>在组合或模拟盈亏中记录</td>
+              <th scope="row">雪球组合 / 模拟盈亏</th><td>股票组合及投资表现</td><td>在组合或模拟盈亏中记录</td>
             </tr>
             <tr>
-              <td><strong>随手记 / 钱迹</strong></td><td>日常收支、账户、账单管理</td><td>记录账户、收支与账单</td>
+              <th scope="row">随手记 / 钱迹</th><td>日常收支、账户、账单管理</td><td>记录账户、收支与账单</td>
             </tr>
             <tr>
-              <td><strong>Excel</strong></td><td>自定义表格与收益计算</td><td>自行录入数据并维护公式</td>
+              <th scope="row">Excel</th><td>自定义表格与收益计算</td><td>自行录入数据并维护公式</td>
             </tr>
             <tr>
-              <td><strong>支付宝 / 天天基金持仓</strong></td><td>查看各平台内的已确认持仓及收益</td><td>按各平台的持仓和收益口径展示</td>
+              <th scope="row">支付宝 / 天天基金持仓</th><td>查看各平台内的已确认持仓及收益</td><td>按各平台的持仓和收益口径展示</td>
             </tr>
           </tbody>
         </table>
       </div>
-      <p><em>比较的是各工具的主要用途。资产、现金流与收益的统计口径可能不同，请以各自的原始账单为准。</em></p>
     </section>
 
 
@@ -219,6 +244,7 @@
         <a href="/zh/mcp/">本地 MCP</a>
         <a href="/zh/privacy/">隐私政策</a>
         <a href="/zh/support/">支持</a>
+        <a href="/zh/guides/">使用指南</a>
         <a href="/zh/mcp/tools/">MCP 工具参考</a>
         <a href="/zh/changelog/">版本更新</a>
         <a href="/zh/llms.txt">llms.txt</a>

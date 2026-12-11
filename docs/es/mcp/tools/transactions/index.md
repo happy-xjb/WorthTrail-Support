@@ -62,7 +62,7 @@ Esta herramienta muestra una vista previa antes de registrar el siguiente cambio
 Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `transaction_id` | string Requerido | Desde list_transactions o list_liability_transactions. |
 | `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener la vista previa. |
 
@@ -86,7 +86,7 @@ La respuesta contiene una cronología paginada de toda la cartera filtrada por f
 Campos de resultados (según corresponda) · `records` · `next_offset`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Opcional | Sólo registros que involucren este activo, abiertos o cerrados. |
 | `category` | string Opcional |  trades · corporateActions · cash · income · liabilities · termDeposits |
 | `end_date` | string Opcional | En o antes de este día. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -117,7 +117,7 @@ La respuesta contiene transacciones y correcciones para una tenencia o entradas 
 Campos de resultados (según corresponda) · `asset` · `cash_account` · `currency` · `trades` · `entries`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Requerido | Una cuenta de haberes o de efectivo abierta o cerrada, desde list_positions o list_closed_positions. |
 | `limit` | integer Opcional | El valor predeterminado es 50. maximum = 500 / minimum = 1 |
 
@@ -141,7 +141,7 @@ Comprueba las transacciones 1–100 en el orden proporcionado. El resultado cont
 Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `items` | array[object] Requerido | Listado de transacciones en orden de ejecución. Cada fila requiere type (cash_change, cash_interest, cash_fee, cash_transfer, buy o sell) y los parámetros de la herramienta individual correspondiente. Omite confirmation dentro de cada fila. maxItems = 100 / minItems = 1 |
 | `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener la vista previa. |
 
@@ -186,7 +186,7 @@ Muestra una vista previa de una compra de acciones o una suscripción confirmada
 Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Requerido | La explotación, desde list_positions. |
 | `quantity` | number Requerido | Unidades negociadas. exclusiveMinimum = 0 |
 | `cash_account_id` | string Opcional | Cuenta de efectivo opcional en la misma moneda que paga una compra o recibe una venta. |
@@ -221,7 +221,7 @@ Esta herramienta muestra una vista previa antes de registrar el siguiente cambio
 Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Requerido | Monto firmado en la moneda de la cuenta. |
 | `cash_account_id` | string Requerido | ID de la cuenta de efectivo. Utilice list_positions y seleccione un registro con kind = cash. |
 | `date` | string Opcional | Cuándo sucedió: ISO 8601 (hora local si no hay compensación), o YYYY-MM-DD para el mediodía de ese día. El valor predeterminado es ahora. No puede ser en el futuro. |
@@ -249,7 +249,7 @@ Esta herramienta muestra una vista previa antes de registrar el siguiente cambio
 Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Requerido | Monto de la tarifa positiva en la moneda de la cuenta. exclusiveMinimum = 0 |
 | `cash_account_id` | string Requerido | ID de la cuenta de la que se deduce la tarifa. Utilice list_positions y seleccione un registro con kind = cash. |
 | `asset_id` | string Opcional | Esta comisión se refiere a la tenencia opcional (por ejemplo, una comisión de custodia de ADR). |
@@ -278,7 +278,7 @@ Esta herramienta muestra una vista previa antes de registrar el siguiente cambio
 Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Requerido | Monto de interés positivo en la moneda de la cuenta. exclusiveMinimum = 0 |
 | `cash_account_id` | string Requerido | ID de la cuenta a la que se le acreditan los intereses. Utilice list_positions y seleccione un registro con kind = cash. |
 | `date` | string Opcional | Cuándo sucedió: ISO 8601 (hora local si no hay compensación), o YYYY-MM-DD para el mediodía de ese día. El valor predeterminado es ahora. No puede ser en el futuro. |
@@ -306,7 +306,7 @@ Esta herramienta muestra una vista previa antes de registrar el siguiente cambio
 Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Requerido | Monto que sale de la cuenta de origen en la moneda de origen. exclusiveMinimum = 0 |
 | `from_cash_account_id` | string Requerido | La cuenta que sale el dinero. |
 | `to_cash_account_id` | string Requerido | La cuenta a la que llega el dinero. |
@@ -341,7 +341,7 @@ Esta herramienta muestra una vista previa antes de registrar el siguiente cambio
 Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Requerido | Una participación cotizada, desde list_positions. |
 | `denominator` | integer Requerido | Número de acciones antes de la acción corporativa: 1 para una división inversa de 3 por 1, 5 para una división inversa de 1 por 5, o 10 para 2 acciones de bonificación por 10 poseídas. Debe diferir de numerator. minimum = 1 |
 | `ex_date` | string Requerido | La fecha ex (YYYY-MM-DD) en la que entra en vigor la emisión dividida o de bonificación. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -373,7 +373,7 @@ Muestra una vista previa de una venta de acciones o reembolso de participaciones
 Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Requerido | La explotación, desde list_positions. |
 | `quantity` | number Requerido | Unidades negociadas. exclusiveMinimum = 0 |
 | `cash_account_id` | string Opcional | Cuenta de efectivo opcional en la misma moneda que paga una compra o recibe una venta. |
@@ -406,7 +406,7 @@ Esta herramienta muestra una vista previa antes de registrar el siguiente cambio
 Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Requerido | Una participación, de list_positions. |
 | `quantity` | number Requerido | Unidades recibidas. exclusiveMinimum = 0 |
 | `date` | string Opcional | Cuándo sucedió: ISO 8601 (hora local si no hay compensación), o YYYY-MM-DD para el mediodía de ese día. El valor predeterminado es ahora. No puede ser en el futuro. |
@@ -434,7 +434,7 @@ Esta herramienta muestra una vista previa antes de registrar el siguiente cambio
 Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `transaction_id` | string Requerido | Una identificación de entrada de efectivo de list_transactions. |
 | `amount` | number Opcional | Nuevo importe en la moneda de la entrada. Para manualAdjustment, use una cantidad firmada. Para openingBalance, use cero o una cantidad positiva. Las transferencias y cambios de moneda requieren un importe positivo. |
 | `date` | string Opcional | Cuándo sucedió: ISO 8601 (hora local si no hay compensación), o YYYY-MM-DD para el mediodía de ese día. El valor predeterminado es ahora. No puede ser en el futuro. |
@@ -465,7 +465,7 @@ Esta herramienta muestra una vista previa antes de registrar el siguiente cambio
 Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `transaction_id` | string Requerido | Una corrección de compra, venta o retención, desde list_transactions. |
 | `action` | string Opcional | Si se omite, se mantiene la dirección comercial existente. Omita este campo para una corrección de posición. buy · sell |
 | `average_cost` | number | null Opcional | El costo promedio por unidad de una corrección de tenencia; null deja que se resuelva al precio de mercado. Sólo para una corrección de la posición de inversión. minimum = 0 |

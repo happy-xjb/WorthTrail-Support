@@ -2,7 +2,7 @@
   "guides/ai-investment-tracker": {
     "title": "Registrer aksje- og fondshandler med en KI-assistent | WorthTrail",
     "h1": "Registrer aksje- og fondshandler med en KI-assistent",
-    "description": "Gjør en handel med dine egne ord til en porteføljeoppføring. Match investeringsposisjonen, sjekk enheter, gebyrer og kontantoppgjør, og godkjenn deretter skrivingen i MCP-klienten din.",
+    "description": "Bruk en KI-assistent til å klargjøre aksje- og fondshandler. Kontroller antall, kurs og gebyrer før du godkjenner.",
     "lead": "Fortell en tilkoblet assistent hva du har kjøpt eller solgt. WorthTrail finner effekten på investeringsjournalen din og returnerer en forhåndsvisning. Du bestemmer selv om du vil ta det opp. Den resulterende beholdningen ligger ved siden av kontanter, innskudd og gjeld i nettoformue.",
     "sections": [
       {
@@ -81,7 +81,7 @@
     "availability": "Innfødte transaksjonsgrupper kom på Mac i 1.4.64. iPhone og iPad LAN-økter ankom i 1.4.65. Regler sjekket mot {version}."
   },
   "guides/multi-account-portfolio": {
-    "title": "Se beholdninger, kontosaldoer og gjeld på tvers av kontoer | WorthTrail",
+    "title": "Samle flere investeringskontoer | WorthTrail",
     "h1": "Se beholdninger, kontosaldoer og gjeld på tvers av kontoer",
     "description": "Grupper aksjer, fond og kontanter etter konto, sammenlign posisjoner på tvers av plattformer og konverter dem til en basisvaluta for en konsolidert nettoverdi.",
     "lead": "Du kan spore flere meglere, en fondsplattform, innskudd og et boliglån sammen uten å koble til noen av disse kontoene. Kontokoder bevarer hvor hver posisjon hører hjemme. Markedskurser og FX-kurser verdsetter investeringsposisjonene du registrerer.",
@@ -116,7 +116,7 @@
   "guides/investment-performance": {
     "title": "Forstå endringer i beholdning og avkastning | WorthTrail",
     "h1": "Forstå endringer i beholdning og avkastning",
-    "description": "Følg kostnadsgrunnlag, gevinster ved salg og urealiserte gevinster på åpne aksje- og fondsposisjoner. Sammenlign periodeinntjening med nettoformue og kontantstrømmer.",
+    "description": "Følg kostnadsgrunnlag, gevinster ved salg og urealiserte gevinster på åpne aksje- og fondsposisjoner.",
     "lead": "WorthTrail viser hva du eier i dag og hvordan det presterte over tid. Åpningskostnad og prissatte handler støtter kostnadsbasert rapportering. Daglige poster og kontantstrømmer støtter inntjeningskalenderen og resultatkurven.",
     "sections": [
       {
@@ -149,12 +149,12 @@
   "guides/claude-mcp-net-worth-tracker": {
     "title": "Les porteføljen og bokfør en handel med Claude Code | WorthTrail",
     "h1": "Les porteføljen og bokfør en handel med Claude Code",
-    "description": "Koble Claude Code til WorthTrail på Mac eller til en forgrunn iPhone eller iPad. Sjekk nettoformuen først, og forhåndsvis deretter en aksje- eller fondsoppføring.",
+    "description": "Koble Claude Code til WorthTrail på Mac eller til en forgrunn iPhone eller iPad.",
     "lead": "Bruk Claude Code på datamaskinen som kan nå WorthTrail. Start med en lesning som \"Hva er mine totale eiendeler og gjeld?\" Aktiver opptak når du vil at Claude skal utarbeide og bruke hovedbokoppføringer.",
     "sections": [
       {
         "heading": "Koble til fra terminalen",
-        "body": "<ol><li>På Mac åpner du Agenttilgang. På iPhone eller iPad, start økten, tillat tilgang til lokalt nettverk og forbli på Agenttilgang-skjermen på klarert Wi-Fi eller personlig hotspot.</li><li>På datamaskinen bruker du URL-en og tokenet som vises med WorthTrail. For standard Mac-port registrerer kommandoen nedenfor en brukerdefinert server. Bytt ut telefonens viste URL med en LAN-økt.</li><li>I Claude Code åpne <code>/mcp</code> for å inspisere forbindelsen. Be om <code>get_net_worth</code> og <code>list_positions</code> før du aktiverer skriving.</li></ol><pre><code>claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/mcp --header \"Authorization: Bearer YOUR_TOKEN\"</code></pre>"
+        "body": "<ol><li>På Mac åpner du Agenttilgang. På iPhone eller iPad, start økten, tillat tilgang til lokalt nettverk og forbli på Agenttilgang-skjermen på klarert Wi-Fi eller personlig hotspot.</li><li>På datamaskinen bruker du URL-en og tokenet som vises med WorthTrail. For standard Mac-port registrerer kommandoen nedenfor en brukerdefinert server. Bytt ut telefonens viste URL med en LAN-økt.</li><li>I Claude Code åpne <code>/mcp</code> for å inspisere forbindelsen. Be om <code>get_net_worth</code> og <code>list_positions</code> før du aktiverer skriving.</li></ol><pre><code>claude mcp add --transport http --scope user worthtrail __FACT_MAC_ENDPOINT__ --header \"Authorization: Bearer YOUR_TOKEN\"</code></pre>"
       },
       {
         "heading": "Fra første lesing til bekreftet oppføring",
@@ -168,7 +168,7 @@
     "faq": [
       [
         "Telefonen min viser en adresse, men Claude kan ikke koble til. Hva bør jeg sjekke?",
-        "Bruk den viste LAN-adressen og porten, hold skjermen åpen og bruk gjeldende token. På en datamaskin peker 127.0.0.1 på selve datamaskinen."
+        "Bruk den viste LAN-adressen og porten, hold skjermen åpen og bruk gjeldende token. På en datamaskin peker __FACT_MAC_HOST__ på selve datamaskinen."
       ]
     ],
     "related": [
@@ -183,11 +183,11 @@
     "title": "Registrer aksje- og fondshandler med Codex | WorthTrail",
     "h1": "Registrer aksje- og fondshandler med Codex",
     "description": "Konfigurer en lokal Codex MCP-tilkobling, sjekk porteføljen din og se gjennom en historisk fondstransaksjon før den registreres.",
-    "lead": "En lokal Codex-klient kan lese WorthTrail over Streamable HTTP og forberede transaksjonsoppføringer. Bruk en datamaskin med tilgang til Mac loopback-endepunktet eller til iPhone eller iPads aktive private nettverksøkt.",
+    "lead": "En lokal Codex-klient kan lese WorthTrail over __FACT_MCP_TRANSPORT__ og forberede transaksjonsoppføringer. Bruk en datamaskin med tilgang til Mac loopback-endepunktet eller til iPhone eller iPads aktive private nettverksøkt.",
     "sections": [
       {
         "heading": "Konfigurer Codex på datamaskinen",
-        "body": "<ol><li>Åpne Agenttilgang i WorthTrail. Kopier endepunktet og plasser dets token i miljøvariabelen <code>WORTHTRAIL_MCP_TOKEN</code> som er tilgjengelig for Codex-prosessen din.</li><li>Legg til følgende til Codex brukerkonfigurasjon (<code>~/.codex/config.toml</code>). For en iPhone eller iPad, bruk dens viste adresse i stedet for localhost. Behold legitimasjonen på datamaskinen.</li><li>Åpne en lokal Codex-økt og sjekk <code>codex mcp list</code>. Be den om å liste posisjoner og deres valutaer før du registrerer noe.</li></ol><pre><code>[mcp_servers.worthtrail]\nurl = \"http://127.0.0.1:47821/mcp\"\nbearer_token_env_var = \"WORTHTRAIL_MCP_TOKEN\"</code></pre>"
+        "body": "<ol><li>Åpne Agenttilgang i WorthTrail. Kopier endepunktet og plasser dets token i miljøvariabelen <code>WORTHTRAIL_MCP_TOKEN</code> som er tilgjengelig for Codex-prosessen din.</li><li>Legg til følgende til Codex brukerkonfigurasjon (<code>~/.codex/config.toml</code>). For en iPhone eller iPad, bruk dens viste adresse i stedet for localhost. Behold legitimasjonen på datamaskinen.</li><li>Åpne en lokal Codex-økt og sjekk <code>codex mcp list</code>. Be den om å liste posisjoner og deres valutaer før du registrerer noe.</li></ol><pre><code>[mcp_servers.worthtrail]\nurl = \"__FACT_MAC_ENDPOINT__\"\nbearer_token_env_var = \"WORTHTRAIL_MCP_TOKEN\"</code></pre>"
       },
       {
         "heading": "Forhåndsvis en fondsinnløsning",
@@ -248,7 +248,7 @@
   "mcp/tools": {
     "title": "Oversikt over MCP-verktøy | WorthTrail",
     "h1": "Oversikt over MCP-verktøy",
-    "description": "Slå opp de publiserte verktøyskjemaene, tillatelsene, resultatene og eksemplene. Sjekk batchstørrelse, bekreftelsesomfang, tilbakeføring av transaksjoner og prøv på nytt.",
+    "description": "Slå opp de publiserte verktøyskjemaene, tillatelsene, resultatene og eksemplene.",
     "lead": "Oversikten bygger på katalogen <code>tools/list</code> i WorthTrail {version}. Velg verktøy etter oppgave, og bruk ID-er fra din egen portefølje i kallet.",
     "sections": [
       {

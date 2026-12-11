@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Se formuen og registrer handler | WorthTrail MCP</title>
-  <meta name="description" content="WorthTrail har en lokal Streamable HTTP MCP-server på Mac (localhost) og iPhone/iPad (LAN-økt for Windows eller Mac) for Claude Code og Codex med totrinnsbekreftelse.">
+  <meta name="description" content="Koble Claude eller Codex til WorthTrail med MCP på Mac eller via et privat nettverk på iPhone og iPad. Se over endringer før du lagrer.">
   <link rel="canonical" href="https://worthtrail.app/no/mcp/">
   <link rel="alternate" hreflang="en" href="https://worthtrail.app/mcp/">
   <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/mcp/">
@@ -27,8 +27,9 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:locale" content="nb_NO">
   <meta property="og:title" content="Se formuen og registrer handler | WorthTrail MCP">
-  <meta property="og:description" content="WorthTrail har en lokal Streamable HTTP MCP-server på Mac (localhost) og iPhone/iPad (LAN-økt for Windows eller Mac) for Claude Code og Codex med totrinnsbekreftelse.">
+  <meta property="og:description" content="Koble Claude eller Codex til WorthTrail med MCP på Mac eller via et privat nettverk på iPhone og iPad. Se over endringer før du lagrer.">
   <meta property="og:url" content="https://worthtrail.app/no/mcp/">
   <meta property="og:image" content="https://worthtrail.app/assets/share.png">
   <meta property="og:image:type" content="image/png">
@@ -37,8 +38,9 @@
   <meta property="og:image:alt" content="WorthTrail">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Se formuen og registrer handler | WorthTrail MCP">
-  <meta name="twitter:description" content="WorthTrail har en lokal Streamable HTTP MCP-server på Mac (localhost) og iPhone/iPad (LAN-økt for Windows eller Mac) for Claude Code og Codex med totrinnsbekreftelse.">
+  <meta name="twitter:description" content="Koble Claude eller Codex til WorthTrail med MCP på Mac eller via et privat nettverk på iPhone og iPad. Se over endringer før du lagrer.">
   <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
+  <meta name="twitter:image:alt" content="WorthTrail">
   <link rel="stylesheet" href="/assets/style.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -47,7 +49,7 @@
       "@type": "TechArticle",
       "inLanguage": "no",
       "headline": "Se formuen og registrer handler",
-      "description": "WorthTrail har en lokal Streamable HTTP MCP-server på Mac (localhost) og iPhone/iPad (LAN-økt for Windows eller Mac) for Claude Code og Codex med totrinnsbekreftelse.",
+      "description": "Koble Claude eller Codex til WorthTrail med MCP på Mac eller via et privat nettverk på iPhone og iPad. Se over endringer før du lagrer.",
       "url": "https://worthtrail.app/no/mcp/",
       "@id": "https://worthtrail.app/no/mcp/#article",
       "mainEntityOfPage": {
@@ -63,17 +65,38 @@
       "dateModified": "2026-12-12"
     },
     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Oversikt",
+          "item": "https://worthtrail.app/no/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Se formuen og registrer handler",
+          "item": "https://worthtrail.app/no/mcp/"
+        }
+      ],
+      "@id": "https://worthtrail.app/no/mcp/#breadcrumbs"
+    },
+    {
       "@type": "WebPage",
       "@id": "https://worthtrail.app/no/mcp/#page",
       "url": "https://worthtrail.app/no/mcp/",
       "name": "Se formuen og registrer handler | WorthTrail MCP",
-      "description": "WorthTrail har en lokal Streamable HTTP MCP-server på Mac (localhost) og iPhone/iPad (LAN-økt for Windows eller Mac) for Claude Code og Codex med totrinnsbekreftelse.",
+      "description": "Koble Claude eller Codex til WorthTrail med MCP på Mac eller via et privat nettverk på iPhone og iPad. Se over endringer før du lagrer.",
       "inLanguage": "no",
       "isPartOf": {
         "@id": "https://worthtrail.app/#website"
       },
       "about": {
         "@id": "https://worthtrail.app/#application"
+      },
+      "breadcrumb": {
+        "@id": "https://worthtrail.app/no/mcp/#breadcrumbs"
       },
       "datePublished": "2026-11-27",
       "dateModified": "2026-12-12"
@@ -214,15 +237,11 @@
     <section>
       <h2>Slik kobler du til</h2>
       <p>Åpne <strong>WorthTrail &rarr; Innstillinger &rarr; Agenttilgang</strong> på Mac, iPhone eller iPad, slå på tilgang og kopier oppsettsprompten (eller del den til datamaskinen). Bruk <code>http://127.0.0.1:47821/mcp</code> på Mac; ved tilkobling fra Windows/Mac til iPhone eller iPad bytter du ut <code>127.0.0.1</code> med den lokale IP-adressen i Innstillinger (på Windows: <code>%USERPROFILE%\.claude.json</code> eller <code>%USERPROFILE%\.codex\config.toml</code>). Angi tokenet for Codex i miljøvariabelen <code>WORTHTRAIL_MCP_TOKEN</code>.</p>
-
-      <h3>Claude Code</h3>
-      <pre><code>claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/mcp \
-  --header "Authorization: Bearer YOUR_TOKEN"</code></pre>
-
-      <h3>Codex (<code>~/.codex/config.toml</code>)</h3>
-      <pre><code>[mcp_servers.worthtrail]
-url = "http://127.0.0.1:47821/mcp"
-bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"</code></pre>
+      <h3>Claude Code</h3><pre><code>claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/mcp \
+  --header &quot;Authorization: Bearer YOUR_TOKEN&quot;</code></pre>
+<h3>Codex</h3><p><code>~/.codex/config.toml</code> · <code>%USERPROFILE%\.codex\config.toml</code></p><pre><code>[mcp_servers.worthtrail]
+url = &quot;http://127.0.0.1:47821/mcp&quot;
+bearer_token_env_var = &quot;WORTHTRAIL_MCP_TOKEN&quot;</code></pre>
     </section>
 
     <section>
@@ -282,6 +301,7 @@ bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"</code></pre>
         <a href="/no/vs/">Sammenlign</a>
         <a href="/no/privacy/">Personvernerklæring</a>
         <a href="/no/support/">Støtte</a>
+        <a href="/no/guides/">Veiledninger</a>
         <a href="/no/mcp/tools/">Oversikt over MCP-verktøy</a>
         <a href="/no/changelog/">Versjonshistorikk</a>
         <a href="/no/llms.txt">llms.txt</a>
@@ -290,5 +310,6 @@ bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"</code></pre>
       <p class="disclaimer">WorthTrail er kun ment for personlig registrering og analyse av eiendeler og gir ikke investeringsråd. Markedsdata kan være forsinket, ufullstendige eller unøyaktige. Vis alltid til dine faktiske kontoer og offisielle kontoutskrifter.</p>
     </div>
   </footer>
+
 </body>
 </html>

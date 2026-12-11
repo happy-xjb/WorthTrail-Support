@@ -65,7 +65,7 @@ Det här verktyget visar en förhandsgranskning innan det registrerar följande 
 Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obligatoriskt | Den öppna alternativpositionen, från list_positions. |
 | `adjust_stock_cost_by_premium` | boolean Valfritt | När du köper aktier, rulla optionens nettopremie in i aktiens kostnadsbas (IBKR-konvention) och ställ in realiserad P&L för option till 0. Standard är true. |
 | `cash_account_id` | string Valfritt | Valfritt kontantkonto i samma valuta som betalar för förvärvade aktier eller erhåller försäljningslikvid. |
@@ -100,7 +100,7 @@ Det här verktyget visar en förhandsgranskning innan det registrerar följande 
 Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obligatoriskt | Den öppna alternativpositionen, från list_positions. |
 | `date` | string Valfritt | När det hände: ISO 8601 (lokal tid om ingen offset), eller YYYY-MM-DD för middag den dagen. Standard till nu. Kan inte vara i framtiden. |
 | `fee` | number Valfritt | Valfri utgångs-/avvecklingsavgift i kontraktsvalutan. minimum = 0 |
@@ -128,7 +128,7 @@ Svaret innehåller optionsförfall och matchande kontrakt för en underliggande,
 Resultatfält (i tillämpliga fall) · `underlying` · `expirations` · `contracts`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `underlying` | string Obligatoriskt | Underliggande ticker-symbol, såsom AMD, KO, META eller AAPL. maxLength = 30 / minLength = 1 |
 | `expiration` | string Valfritt | Valfritt utgångsdatum (YYYY-MM-DD). Uteslut för att lista tillgängliga utgångsdatum och närmaste kedja. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `max_strike` | number Valfritt | Valfritt maximalt lösenprisfilter. minimum = 0 |

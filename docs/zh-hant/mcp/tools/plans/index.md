@@ -63,7 +63,7 @@
 傳回欄位（依紀錄類型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `liability_id` | string 必填 | 從 list_liabilities 獲取。 |
 | `confirmation` | string 可選 | 本工具預覽傳回的確認碼。首次請求預覽時省略。 |
 
@@ -87,7 +87,7 @@
 傳回欄位（依紀錄類型） · `liability` · `balance` · `state` · `transactions`
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `liability_id` | string 必填 | 從 list_liabilities 獲取。 |
 | `limit` | integer 可選 | 預設 50。 maximum = 500 / minimum = 1 |
 
@@ -111,7 +111,7 @@
 傳回欄位（依紀錄類型） · `runs` · `next_offset`
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `end_date` | string 可選 | 應執行日期不晚於此日。 pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `limit` | integer 可選 | 預設 200。 maximum = 5000 / minimum = 1 |
 | `offset` | integer 可選 | 翻頁時要跳過的行數，預設 0。 minimum = 0 |
@@ -139,7 +139,7 @@
 傳回欄位（依紀錄類型） · `plans`
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `include_ended` | boolean 可選 | 包含已結束計劃，預設 false。 |
 
 ### 呼叫範例 · tools/call
@@ -162,7 +162,7 @@
 傳回欄位（依紀錄類型） · `events` · `next_offset`
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string 可選 | 只看此定存的事件。 |
 | `limit` | integer 可選 | 預設 200。 maximum = 5000 / minimum = 1 |
 | `offset` | integer 可選 | 翻頁時要跳過的行數，預設 0。 minimum = 0 |
@@ -187,7 +187,7 @@
 傳回欄位（依紀錄類型） · `term_deposits`
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `include_closed` | boolean 可選 | 包含到期、支取或續存的記錄，預設 false。 |
 
 ### 呼叫範例 · tools/call
@@ -208,7 +208,7 @@
 傳回欄位（依紀錄類型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `annual_rate` | number 必填 | 名義年利率按小數填寫，0.0215 表示 2.15%。 maximum = 1 / minimum = 0 |
 | `currency` | string 必填 | ISO 幣別程式碼。 |
 | `name` | string 必填 | 產品名稱。 maxLength = 100 / minLength = 1 |
@@ -251,7 +251,7 @@
 傳回欄位（依紀錄類型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number 必填 | 新增的欠款金額。 exclusiveMinimum = 0 |
 | `liability_id` | string 必填 | 來自 list_liabilities 的有效負債。 |
 | `date` | string 可選 | 發生時間。ISO 8601 未帶偏移時按裝置本機時間，YYYY-MM-DD 表示當地當天中午。預設當前時間，不可填未來日期。 |
@@ -279,7 +279,7 @@
 傳回欄位（依紀錄類型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number 必填 | 實際償還金額，不能超過欠款。 exclusiveMinimum = 0 |
 | `liability_id` | string 必填 | 來自 list_liabilities 的有效負債。 |
 | `cash_account_id` | string 可選 | 支付還款的現金帳戶。 |
@@ -308,7 +308,7 @@
 傳回欄位（依紀錄類型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number 可選 | 每次投入金額，fixed_quantity 模式為每次份額。新建計劃必填。 exclusiveMinimum = 0 |
 | `amount_mode` | string 可選 | 定額投資（預設），或每次買入固定份額。 fixed_amount · fixed_quantity |
 | `asset_id` | string 可選 | 定投標的，從 list_positions 獲取。新建計劃必填。 |
@@ -345,7 +345,7 @@
 傳回欄位（依紀錄類型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `allows_negative_cash` | boolean 可選 | 餘額將為負數時仍執行還款，預設 false。 |
 | `amount` | number 可選 | 每次償還金額，新建計劃必填。 exclusiveMinimum = 0 |
 | `cash_account_id` | string 可選 | 付款的同幣別現金帳戶。編輯時填 null 可取消關聯。 |
@@ -381,7 +381,7 @@
 傳回欄位（依紀錄類型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `balance` | number 必填 | 在該日期的實際欠款額。 minimum = 0 |
 | `liability_id` | string 必填 | 從 list_liabilities 獲取。 |
 | `date` | string 可選 | 發生時間。ISO 8601 未帶偏移時按裝置本機時間，YYYY-MM-DD 表示當地當天中午。預設當前時間，不可填未來日期。 |
@@ -409,7 +409,7 @@
 傳回欄位（依紀錄類型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `plan_id` | string 必填 | 從 list_recurring_plans 獲取。 |
 | `state` | string 必填 |  paused · active · ended |
 | `confirmation` | string 可選 | 本工具預覽傳回的確認碼。首次請求預覽時省略。 |
@@ -435,7 +435,7 @@
 傳回欄位（依紀錄類型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string 必填 | 來自 list_term_deposits 的定存 asset_id。 |
 | `kind` | string 必填 |  maturity · full_withdrawal · partial_withdrawal |
 | `cash_account_id` | string 可選 | 接收款項的同幣別現金帳戶。 |
@@ -469,7 +469,7 @@
 傳回欄位（依紀錄類型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `liability_id` | string 必填 | 從 list_liabilities 獲取。 |
 | `name` | string 可選 | 新名稱。 maxLength = 100 / minLength = 1 |
 | `notes` | string 可選 | 在 WorthTrail 顯示的備註。 maxLength = 500 |

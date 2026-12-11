@@ -5,7 +5,7 @@ Nettovermögen und Depot im Blick
 # Nettovermögen im Blick, ohne Bank-Login
 
 Erfassen Sie Wertpapiere, Guthaben, Festgeld und Verbindlichkeiten gerätebasiert. Verfolgen Sie Gewinne, Dividenden und Ihre FIRE-Planung über mehrere Depots und Währungen hinweg.
-[Im App Store laden](https://apps.apple.com/app/id6777620163) [Alternativen vergleichen](https://worthtrail.app/de/vs/) Kein Bank-Login / kein Plaid Alle Funktionen gratis (bis 10 Positionen) Einmalkauf möglich ($49,99) WorthTrail 1.4.69 (iOS) Ohne Bank-Login Keine Bank- oder Broker-Zugangsdaten 45+ Sprachen Automatische Währungsumrechnung $49,99 Einmalig Optionaler lebenslanger Einmalkauf Lokaler MCP KI-Agenten-Server (Mac & iOS-LAN)
+[Im App Store laden](https://apps.apple.com/app/id6777620163) [Alternativen vergleichen](https://worthtrail.app/de/vs/) Kein Bank-Login / kein Plaid Alle Funktionen gratis (bis 10 Positionen) Einmalkauf möglich (US$49.99) WorthTrail 1.4.69 (iOS) Ohne Bank-Login Keine Bank- oder Broker-Zugangsdaten 44 Sprachen Automatische Währungsumrechnung US$49.99 Einmalig Optionaler lebenslanger Einmalkauf Lokaler MCP KI-Agenten-Server (Mac & iOS-LAN)
 
 Einblick in WorthTrail
 
@@ -50,17 +50,21 @@ Transparente Konditionen
 ## Alle Funktionen sind kostenlos. Zahlen Sie nur ab mehr als 10 Positionen.
 
 iCloud-Sync, Dividenden, FIRE, Rebalancing, Berichte, Widgets und lokaler MCP sind komplett gratis enthalten. WorthTrail Pro hebt lediglich das Limit von 10 Positionen auf.
-Kostenlos $0
+Kostenlos US$0
 
 Bis zu 10 Positionen (Vermögenswerte, Konten & Verbindlichkeiten zusammen). Alle Funktionen frei, ohne Abo-Falle.
-Pro-Abo $19,99 / Jahr
+Pro-Abo US$19.99 / Jahr
 
-Unbegrenzte Vermögenswerte & Verbindlichkeiten. Auch monatlich für $2,99/Monat (lokale EUR-Preise im App Store).
-Pro Einmalkauf $49,99 einmalig
+Unbegrenzte Vermögenswerte & Verbindlichkeiten. Auch monatlich für US$2.99/Monat.
+Pro Einmalkauf US$49.99 einmalig
 
-Einmal zahlen, dauerhaft unbegrenzte Positionen. Regionale Preise werden von Apple in 175 Storefronts angepasst.
+Einmal zahlen, dauerhaft unbegrenzte Positionen.
+
+US-Referenzpreise. Die App-Store-Preise können je nach Region, Wechselkurs und Steuern abweichen. Maßgeblich ist der im App Store angezeigte Preis.
 
 ## Mehr entdecken
+
+[Anleitungen zu Portfolio und MCP](https://worthtrail.app/de/guides/)
 
 - [Häufige Fragen & Produktfakten (FAQ)](https://worthtrail.app/de/faq/) — Anlageklassen, Datenquellen, Datenschutz und Preise.
 - [WorthTrail vs. Monarch Money, Copilot Money, Kubera & Tabellen](https://worthtrail.app/de/vs/) — Ehrlicher Vergleich Seite an Seite.

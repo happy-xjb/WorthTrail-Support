@@ -65,7 +65,7 @@ Questo strumento mostra un'anteprima prima di registrare la seguente variazione:
 Campi dei risultati (se applicabile) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obbligatorio | La posizione dell'opzione aperta, da list_positions. |
 | `adjust_stock_cost_by_premium` | boolean Facoltativo | Quando si acquistano azioni, inserire il premio netto dell'opzione nella base del costo del titolo (convenzione IBKR) e impostare il P&L realizzato dall'opzione su 0. Il valore predefinito è true. |
 | `cash_account_id` | string Facoltativo | Conto contante opzionale nella stessa valuta che paga le azioni acquisite o riceve i proventi della vendita. |
@@ -100,7 +100,7 @@ Questo strumento mostra un'anteprima prima di registrare la seguente modifica: c
 Campi dei risultati (se applicabile) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obbligatorio | La posizione dell'opzione aperta, da list_positions. |
 | `date` | string Facoltativo | Quando è successo: ISO 8601 (ora locale se non c'è differenza), o YYYY-MM-DD per mezzogiorno di quel giorno. Impostazioni predefinite ad ora. Non può essere nel futuro. |
 | `fee` | number Facoltativo | Commissione di scadenza/regolamento opzionale nella valuta del contratto. minimum = 0 |
@@ -128,7 +128,7 @@ La risposta contiene le scadenze delle opzioni e i contratti corrispondenti per 
 Campi dei risultati (se applicabile) · `underlying` · `expirations` · `contracts`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `underlying` | string Obbligatorio | Simbolo del titolo sottostante, come AMD, KO, META o AAPL. maxLength = 30 / minLength = 1 |
 | `expiration` | string Facoltativo | Data di scadenza facoltativa (YYYY-MM-DD). Ometti di elencare le scadenze disponibili e la catena più vicina. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `max_strike` | number Facoltativo | Filtro prezzo strike massimo opzionale. minimum = 0 |

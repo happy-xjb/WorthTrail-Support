@@ -65,7 +65,7 @@ Tämä työkalu näyttää esikatselun, ennen kuin se tallentaa seuraavan muutok
 Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Pakollinen | Avoimen vaihtoehdon sijainti kohdasta list_positions. |
 | `adjust_stock_cost_by_premium` | boolean Valinnainen | Kun ostat osakkeita, siirrä option nettopreemio osakkeen kustannusperusteeseen (IBKR-sopimus) ja aseta option toteutunut voitto arvoon 0. Oletusarvo on true. |
 | `cash_account_id` | string Valinnainen | Valinnainen saman valuutan kassatili, jolla maksetaan hankitut osakkeet tai vastaanotetaan myyntituloja. |
@@ -100,7 +100,7 @@ Tämä työkalu näyttää esikatselun ennen kuin se tallentaa seuraavan muutoks
 Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Pakollinen | Avoimen vaihtoehdon sijainti kohdasta list_positions. |
 | `date` | string Valinnainen | Milloin se tapahtui: ISO 8601 (paikallista aikaa, jos ei poikkeamaa) tai YYYY-MM-DD samana päivänä. Oletusarvo tähän hetkeen. Ei voi olla tulevaisuudessa. |
 | `fee` | number Valinnainen | Valinnainen päättymis-/selvitysmaksu sopimuksen valuutassa. minimum = 0 |
@@ -128,7 +128,7 @@ Vastaus sisältää optioiden voimassaolon ja taustalla olevat vastaavat sopimuk
 Tuloskentät (soveltuvin osin) · `underlying` · `expirations` · `contracts`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `underlying` | string Pakollinen | Taustalla oleva ticker-symboli, kuten AMD, KO, META tai AAPL. maxLength = 30 / minLength = 1 |
 | `expiration` | string Valinnainen | Valinnainen viimeinen voimassaolopäivä (YYYY-MM-DD). Jätä luettelo käytettävissä olevista vanhentumisajoista ja lähimmästä ketjusta. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `max_strike` | number Valinnainen | Valinnainen enimmäisvaroitushinnan suodatin. minimum = 0 |

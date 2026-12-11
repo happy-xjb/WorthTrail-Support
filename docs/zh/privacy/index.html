@@ -27,6 +27,7 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:locale" content="zh_CN">
   <meta property="og:title" content="WorthTrail 隐私政策 — 本地优先、零银行登录、无广告无追踪">
   <meta property="og:description" content="WorthTrail 隐私政策：本机 SwiftData 存储、可选个人 iCloud 私有同步、本地截图 OCR、本地 MCP 服务、零银行登录、零广告与零第三方分析 SDK。">
   <meta property="og:url" content="https://worthtrail.app/zh/privacy/">
@@ -39,10 +40,29 @@
   <meta name="twitter:title" content="WorthTrail 隐私政策 — 本地优先、零银行登录、无广告无追踪">
   <meta name="twitter:description" content="WorthTrail 隐私政策：本机 SwiftData 存储、可选个人 iCloud 私有同步、本地截图 OCR、本地 MCP 服务、零银行登录、零广告与零第三方分析 SDK。">
   <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
+  <meta name="twitter:image:alt" content="WorthTrail">
   <link rel="stylesheet" href="/assets/style.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "概览",
+          "item": "https://worthtrail.app/zh/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "隐私政策",
+          "item": "https://worthtrail.app/zh/privacy/"
+        }
+      ],
+      "@id": "https://worthtrail.app/zh/privacy/#breadcrumbs"
+    },
     {
       "@type": "WebPage",
       "@id": "https://worthtrail.app/zh/privacy/#page",
@@ -55,6 +75,9 @@
       },
       "about": {
         "@id": "https://worthtrail.app/#application"
+      },
+      "breadcrumb": {
+        "@id": "https://worthtrail.app/zh/privacy/#breadcrumbs"
       },
       "datePublished": "2026-11-27",
       "dateModified": "2026-12-12"
@@ -233,7 +256,7 @@
       <div class="policy-num">05</div>
       <h2>本地 MCP 服务（iPhone、iPad 与 Mac）</h2>
       <p>WorthTrail 提供可选的本地 Streamable HTTP MCP 服务，并使用存储在 Apple 钥匙串中的 Bearer Token 鉴权。Mac 端严格绑定本机回环地址 <code>127.0.0.1</code>；iPhone 与 iPad 端仅在用户手动开启且 App 保持在前台时，以局域网会话模式运行在私人 Wi-Fi 或个人热点下，拒绝非局域网来源并在切后台或锁屏时自动断开。该服务默认关闭，默认只读，写入需单独开启并经过预览与确认码两步校验。</p>
-      <p>如果你主动将本地 MCP 服务连接到外部 AI 客户端（如 Claude Code 或 Codex），你指示该 AI 客户端查询的资产数据将遵循该 AI 客户端及模型服务商自身的隐私政策。</p>
+      <p>WorthTrail 不通过云端中转 MCP 请求。局域网连接使用 HTTP，请仅在可信私人网络中使用。连接的 AI 客户端可能按其设置和服务条款将收到的数据发给模型服务商。</p>
     </section>
     <section class="policy-section">
       <div class="policy-num">06</div>
@@ -260,6 +283,7 @@
         <a href="/zh/vs/">对比评测</a>
         <a href="/zh/mcp/">本地 MCP</a>
         <a href="/zh/support/">支持</a>
+        <a href="/zh/guides/">使用指南</a>
         <a href="/zh/mcp/tools/">MCP 工具参考</a>
         <a href="/zh/changelog/">版本更新</a>
         <a href="/zh/llms.txt">llms.txt</a>

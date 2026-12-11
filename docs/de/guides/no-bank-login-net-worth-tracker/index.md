@@ -35,4 +35,4 @@ Verifiziert mit WorthTrail 1.4.69 für iOS/iPadOS 17+ und macOS 14+.
 
 [Im App Store laden](https://apps.apple.com/app/id6777620163)
 
-Aktualisiert am 2026-12-11
+Aktualisiert am 2026-12-12

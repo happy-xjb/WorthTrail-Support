@@ -62,7 +62,7 @@ Dette verktøyet viser en forhåndsvisning før det registrerer følgende endrin
 Resultatfelt (som aktuelt) · `status` · `preview`
 
 | Parameter | Type og krav | Betydning, standarder og begrensninger |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `change_id` | string Obligatorisk | Fra list_agent_changes. |
 | `confirmation` | string Valgfritt | Koden fra dette verktøyets forhåndsvisning. Utelat det for å få forhåndsvisningen. |
 
@@ -86,7 +86,7 @@ Dette verktøyet viser en forhåndsvisning før det registrerer følgende endrin
 Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type og krav | Betydning, standarder og begrensninger |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `confirmation` | string Valgfritt | Koden fra dette verktøyets forhåndsvisning. Utelat det for å få forhåndsvisningen. |
 
 ### Eksempel på kall · tools/call

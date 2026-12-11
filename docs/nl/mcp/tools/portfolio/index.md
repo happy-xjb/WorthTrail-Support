@@ -56,7 +56,7 @@ Deze tool toont een voorbeeld voordat de volgende wijziging wordt vastgelegd: ve
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `snapshot_ids` | array[string] Vereist | ID's van list_snapshot_records. maxItems = 500 / minItems = 1 |
 | `confirmation` | string Optioneel | De code uit de preview van deze tool. Laat het weg om het voorbeeld te krijgen. |
 
@@ -82,7 +82,7 @@ Het antwoord bevat de activa en passiva van de leden, de nettowaarde en de gewic
 Resultaatvelden (indien van toepassing) · `tag_group` · `total_assets` · `groups`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `tag_group_id` | string Vereist | Vanaf list_tags. |
 | `currency` | string Optioneel | ISO-valutacode om bedragen in te rapporteren. Standaard ingesteld op de basisvaluta van de gebruiker. |
 
@@ -106,7 +106,7 @@ Het antwoord bevat gedateerde hoeveelheden, prijzen, kosten, waarde en openstaan
 Resultaatvelden (indien van toepassing) · `asset_id` · `days` · `next_offset`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Vereist | Van list_positions, list_closed_positions of een momentopname. |
 | `currency` | string Optioneel | ISO-valutacode om bedragen in te rapporteren. Standaard ingesteld op de basisvaluta van de gebruiker. |
 | `end_date` | string Optioneel | Laatste dag, inclusief. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -135,7 +135,7 @@ Geeft de kosten en marktwaarde weer van posities met geregistreerde aankoopkoste
 Resultaatvelden (indien van toepassing) · `holdings` · `cost_basis` · `unrealized_gain` · `closed_positions_realized_gain`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string Optioneel | ISO-valutacode om bedragen in te rapporteren. Standaard ingesteld op de basisvaluta van de gebruiker. |
 
 ### Voorbeeldaanroep · tools/call
@@ -156,7 +156,7 @@ Het antwoord bevat kalenderperioden met verdiensten, rendement en eindwaarde, ev
 Resultaatvelden (indien van toepassing) · `period` · `scope` · `periods` · `next_offset`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Optioneel | Gebruikt wanneer scope = asset. |
 | `currency` | string Optioneel | ISO-valutacode om bedragen in te rapporteren. Standaard ingesteld op de basisvaluta van de gebruiker. |
 | `end_date` | string Optioneel | Alleen periodes die op of vóór deze dag beginnen. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -210,7 +210,7 @@ Toont de huidige en maximale daling en de data van de piek, het dal en het herst
 Resultaatvelden (indien van toepassing) · `current_drawdown` · `maximum_drawdown` · `declines`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `range` | string Vereist | 1W, 1M, 3M, 6M en 1Y eindigen nu; MTD en YTD beginnen bij de maand of het jaar; ALL bestrijkt de hele geschiedenis; CUSTOM heeft start_date en end_date nodig. 1W · 1M · MTD · 3M · YTD · 6M · 1Y · ALL · CUSTOM |
 | `asset_id` | string Optioneel | Gebruikt wanneer scope = asset. |
 | `currency` | string Optioneel | ISO-valutacode om bedragen in te rapporteren. Standaard ingesteld op de basisvaluta van de gebruiker. |
@@ -241,7 +241,7 @@ Toont wisselkoersen ten opzichte van de Amerikaanse dollar en de basisvaluta en 
 Resultaatvelden (indien van toepassing) · `units_per_usd` · `value_in_base_currency` · `base_currency`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `date` | string Optioneel | Een afgelopen dag; de koersen van zijn dagelijkse record. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 
 ### Voorbeeldaanroep · tools/call
@@ -281,7 +281,7 @@ Toont het nettovermogen, de bezittingen, de schulden, het aantal posities en het
 Resultaatvelden (indien van toepassing) · `net_worth` · `total_assets` · `total_liabilities` · `positions_with_cost` · `unrealized_gain` · `today_change`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string Optioneel | ISO-valutacode om bedragen in te rapporteren. Standaard ingesteld op de basisvaluta van de gebruiker. |
 
 ### Voorbeeldaanroep · tools/call
@@ -304,7 +304,7 @@ Toont de begin- en eindwaarderingen, de waardeverandering en het beleggingsrende
 Resultaatvelden (indien van toepassing) · `scope` · `range` · `current_value` · `start_value` · `end_value` · `change`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `range` | string Vereist | 1W, 1M, 3M, 6M en 1Y eindigen nu; MTD en YTD beginnen bij de maand of het jaar; ALL bestrijkt de hele geschiedenis; CUSTOM heeft start_date en end_date nodig. 1W · 1M · MTD · 3M · YTD · 6M · 1Y · ALL · CUSTOM |
 | `asset_id` | string Optioneel | Gebruikt wanneer scope = asset. |
 | `currency` | string Optioneel | ISO-valutacode om bedragen in te rapporteren. Standaard ingesteld op de basisvaluta van de gebruiker. |
@@ -337,7 +337,7 @@ Toont de posities, uitstaande schulden en wisselkoersen in de geselecteerde mome
 Resultaatvelden (indien van toepassing) · `date` · `assets` · `liabilities` · `exchange_rates_to_usd` · `completeness`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string Optioneel | ISO-valutacode om bedragen in te rapporteren. Standaard ingesteld op de basisvaluta van de gebruiker. |
 | `date` | string Optioneel | Een dag; het dagelijkse record wordt gebruikt. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `snapshot_id` | string Optioneel | Een record van list_snapshot_records. |
@@ -362,7 +362,7 @@ Het antwoord bevat gedateerde vermogenswaarden, activa- en passivawaarden en het
 Resultaatvelden (indien van toepassing) · `currency` · `day_count` · `points`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string Optioneel | ISO-valutacode om bedragen in te rapporteren. Standaard ingesteld op de basisvaluta van de gebruiker. |
 | `end_date` | string Optioneel | Laatste dag, inclusief. Standaard ingesteld op vandaag. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `max_points` | integer Optioneel | Standaard ingesteld op 120. maximum = 20000 / minimum = 2 |
@@ -388,7 +388,7 @@ Het antwoord bevat het totale aansprakelijkheidssaldo in de rapportagevaluta en 
 Resultaatvelden (indien van toepassing) · `currency` · `total` · `liabilities`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string Optioneel | ISO-valutacode om bedragen in te rapporteren. Standaard ingesteld op de basisvaluta van de gebruiker. |
 
 ### Voorbeeldaanroep · tools/call
@@ -409,7 +409,7 @@ Geeft een overzicht van open beleggingsposities en geldrekeningen met hun ID's, 
 Resultaatvelden (indien van toepassing) · `currency` · `as_of` · `positions`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `category` | string Optioneel | Alleen posities van deze categorie. `custom` omvat contant geld, deposito's en handmatig gewaardeerde activa. stock · bond · option · future · fund · crypto · custom |
 | `currency` | string Optioneel | ISO-valutacode om bedragen in te rapporteren. Standaard ingesteld op de basisvaluta van de gebruiker. |
 
@@ -433,7 +433,7 @@ Het antwoord bevat gedateerde record-ID's en bronnen voor momentopnamedetails of
 Resultaatvelden (indien van toepassing) · `currency` · `records`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `end_date` | string Optioneel | Laatste dag, YYYY-MM-DD. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `limit` | integer Optioneel | Standaard ingesteld op 100. maximum = 500 / minimum = 1 |
 | `start_date` | string Optioneel | Eerste dag, YYYY-MM-DD. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -458,7 +458,7 @@ Deze tool toont een voorbeeld voordat de volgende wijziging wordt vastgelegd: he
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string Vereist | ISO 4217 valutacode, zoals USD of CNY. |
 | `confirmation` | string Optioneel | De code uit de preview van deze tool. Laat het weg om het voorbeeld te krijgen. |
 
@@ -482,7 +482,7 @@ Deze tool toont een voorbeeld voordat de volgende wijziging wordt vastgelegd: ee
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `annual_contribution` | number | null Optioneel | Elk jaar toegevoegd, in de basisvaluta; null is automatisch (wat de afgelopen twaalf maanden van buitenaf is binnengekomen). minimum = 0 |
 | `annual_spending` | number Optioneel | Jaarlijkse uitgaven in de basisvaluta. exclusiveMinimum = 0 |
 | `birth_year` | integer | null Optioneel | Met plan_to_age plan je op die leeftijd; beide null alleen te plannen op basis van het opnamepercentage. |

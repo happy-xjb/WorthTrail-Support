@@ -62,7 +62,7 @@ Dit hulpmiddel toont een voorbeeld voordat het de volgende wijziging registreert
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `transaction_id` | string Vereist | Van list_transactions of list_liability_transactions. |
 | `confirmation` | string Optioneel | De code uit de preview van deze tool. Laat het weg om het voorbeeld te krijgen. |
 
@@ -86,7 +86,7 @@ Het antwoord bevat een tijdlijn voor de hele portefeuille, gefilterd op datum, h
 Resultaatvelden (indien van toepassing) · `records` · `next_offset`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Optioneel | Alleen records waarbij dit item betrokken is, open of gesloten. |
 | `category` | string Optioneel |  trades · corporateActions · cash · income · liabilities · termDeposits |
 | `end_date` | string Optioneel | Op of vóór deze dag. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -117,7 +117,7 @@ Het antwoord bevat transacties en correcties voor één holding of boekingen voo
 Resultaatvelden (indien van toepassing) · `asset` · `cash_account` · `currency` · `trades` · `entries`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Vereist | Een open of gesloten tegoed- of geldrekening, vanaf list_positions of list_closed_positions. |
 | `limit` | integer Optioneel | Standaard ingesteld op 50. maximum = 500 / minimum = 1 |
 
@@ -141,7 +141,7 @@ Cheques 1–100 transacties in de opgegeven volgorde. Het resultaat bevat een vo
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `items` | array[object] Vereist | Lijst met transacties in uitvoeringsvolgorde. Elke rij vereist type (cash_change, cash_interest, cash_fee, cash_transfer, buy of sell) en de parameters van het overeenkomstige individuele gereedschap. Laat confirmation binnen elke rij weg. maxItems = 100 / minItems = 1 |
 | `confirmation` | string Optioneel | De code uit de preview van deze tool. Laat het weg om het voorbeeld te krijgen. |
 
@@ -186,7 +186,7 @@ Toont een voorbeeld van een aandelenaankoop of een bevestigde inschrijving voor 
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Vereist | Het bedrijf, vanaf list_positions. |
 | `quantity` | number Vereist | Verhandelde eenheden. exclusiveMinimum = 0 |
 | `cash_account_id` | string Optioneel | Optionele geldrekening in dezelfde valuta die voor een aankoop betaalt of een verkoop ontvangt. |
@@ -221,7 +221,7 @@ Deze tool toont een voorbeeld voordat de volgende wijziging wordt vastgelegd: ee
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Vereist | Ondertekend bedrag in de valuta van de rekening. |
 | `cash_account_id` | string Vereist | ID van de geldrekening. Gebruik list_positions en selecteer een record met kind = cash. |
 | `date` | string Optioneel | Wanneer het gebeurde: ISO 8601 (lokale tijd als er geen tijdsverschil is), of YYYY-MM-DD voor de middag van die dag. Standaard ingesteld op nu. Kan niet in de toekomst. |
@@ -249,7 +249,7 @@ Deze tool toont een voorbeeld voordat de volgende wijziging wordt vastgelegd: ee
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Vereist | Positief kostenbedrag in de valuta van de rekening. exclusiveMinimum = 0 |
 | `cash_account_id` | string Vereist | ID van de rekening waarvan de kosten worden afgetrokken. Gebruik list_positions en selecteer een record met kind = cash. |
 | `asset_id` | string Optioneel | Het optioneel bewaren van deze vergoeding heeft betrekking op (bijvoorbeeld een ADR-bewaarrecht). |
@@ -278,7 +278,7 @@ Dit hulpmiddel toont een voorbeeld voordat het de volgende verandering vastlegt:
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Vereist | Positief rentebedrag in de valuta van de rekening. exclusiveMinimum = 0 |
 | `cash_account_id` | string Vereist | ID van de rekening waarop rente is gecrediteerd. Gebruik list_positions en selecteer een record met kind = cash. |
 | `date` | string Optioneel | Wanneer het gebeurde: ISO 8601 (lokale tijd als er geen tijdsverschil is), of YYYY-MM-DD voor de middag van die dag. Standaard ingesteld op nu. Kan niet in de toekomst. |
@@ -306,7 +306,7 @@ Deze tool toont een voorbeeld voordat de volgende wijziging wordt vastgelegd: ge
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Vereist | Bedrag dat de bronrekening verlaat in de bronvaluta. exclusiveMinimum = 0 |
 | `from_cash_account_id` | string Vereist | De rekening waar het geld vandaan komt. |
 | `to_cash_account_id` | string Vereist | De rekening waarop het geld binnenkomt. |
@@ -341,7 +341,7 @@ Deze tool toont een voorbeeld voordat de volgende wijziging wordt vastgelegd: ee
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Vereist | Een beursgenoteerd bedrijf, vanaf list_positions. |
 | `denominator` | integer Vereist | Aantal aandelen vóór de corporate action: 1 voor een 3-voor-1 splitsing, 5 voor een 1-voor-5 omgekeerde splitsing, of 10 voor 2 bonusaandelen per gehouden 10. Moet afwijken van numerator. minimum = 1 |
 | `ex_date` | string Vereist | De ex-datum (YYYY-MM-DD) waarop de splitsing of bonusuitgifte van kracht wordt. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -373,7 +373,7 @@ Toont een voorbeeld van een verkoop van aandelen of een aflossing van fondseenhe
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Vereist | Het bedrijf, vanaf list_positions. |
 | `quantity` | number Vereist | Verhandelde eenheden. exclusiveMinimum = 0 |
 | `cash_account_id` | string Optioneel | Optionele geldrekening in dezelfde valuta die voor een aankoop betaalt of een verkoop ontvangt. |
@@ -406,7 +406,7 @@ Deze tool toont een voorbeeld voordat de volgende wijziging wordt vastgelegd: on
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Vereist | Een holding, vanaf list_positions. |
 | `quantity` | number Vereist | Eenheden ontvangen. exclusiveMinimum = 0 |
 | `date` | string Optioneel | Wanneer het gebeurde: ISO 8601 (lokale tijd als er geen tijdsverschil is), of YYYY-MM-DD voor de middag van die dag. Standaard ingesteld op nu. Kan niet in de toekomst. |
@@ -434,7 +434,7 @@ Deze tool toont een voorbeeld voordat de volgende wijziging wordt vastgelegd: he
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `transaction_id` | string Vereist | Een contante invoer-ID van list_transactions. |
 | `amount` | number Optioneel | Nieuw bedrag in de valuta van de boeking. Gebruik voor manualAdjustment een ondertekend bedrag. Gebruik voor openingBalance nul of een positief bedrag. Voor overboekingen en valutawissels is een positief bedrag vereist. |
 | `date` | string Optioneel | Wanneer het gebeurde: ISO 8601 (lokale tijd als er geen tijdsverschil is), of YYYY-MM-DD voor de middag van die dag. Standaard ingesteld op nu. Kan niet in de toekomst. |
@@ -465,7 +465,7 @@ Deze tool toont een voorbeeld voordat de volgende wijziging wordt vastgelegd: he
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `transaction_id` | string Vereist | Een koop-, verkoop- of houdcorrectie, vanaf list_transactions. |
 | `action` | string Optioneel | Indien dit wordt weggelaten, blijft de bestaande handelsrichting behouden. Laat dit veld weg voor een positiecorrectie. buy · sell |
 | `average_cost` | number | null Optioneel | De gemiddelde kosten per eenheid van een holdingcorrectie; null laat het uitwerken tegen de marktprijs. Alleen voor een correctie van de investeringspositie. minimum = 0 |

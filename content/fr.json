@@ -21,17 +21,16 @@
   },
   "home": {
     "title": "Suivi du patrimoine et des placements | WorthTrail",
-    "meta_description": "Rassemblez positions, liquidités, dépôts à terme et dettes dans un registre sur votre appareil. Suivez les gains et pertes, les dividendes et votre objectif FIRE dans plusieurs devises.",
+    "meta_description": "Suivez votre patrimoine et vos placements sans connexion bancaire. WorthTrail conserve vos données sur iPhone, iPad et Mac.",
     "og_title": "Suivi du patrimoine et des placements | WorthTrail",
-    "og_description": "Rassemblez positions, liquidités, dépôts à terme et dettes dans un registre sur votre appareil. Suivez les gains et pertes, les dividendes et votre objectif FIRE dans plusieurs devises.",
-    "offer_currency": "USD",
+    "og_description": "Suivez votre patrimoine et vos placements sans connexion bancaire. WorthTrail conserve vos données sur iPhone, iPad et Mac.",
     "offer_prices": [
       "2.99",
       "19.99",
       "49.99"
     ],
     "offers": [
-      "Gratuit (Toutes les fonctions, jusqu’à 10 éléments)",
+      "Gratuit (Toutes les fonctions, jusqu’à __FACT_FREE_LIMIT__ éléments)",
       "WorthTrail Pro Mensuel (Actifs illimités)",
       "WorthTrail Pro Annuel (Actifs illimités)",
       "WorthTrail Pro À vie (Achat unique, actifs illimités)"
@@ -43,8 +42,8 @@
     "cta_secondary": "Comparer les alternatives",
     "hero_trust": [
       "Sans connexion bancaire ni Plaid",
-      "Toutes les fonctions gratuites (jusqu’à 10 éléments)",
-      "Option achat unique (49,99 $)"
+      "Toutes les fonctions gratuites (jusqu’à __FACT_FREE_LIMIT__ éléments)",
+      "Option achat unique (__FACT_PRICE_LIFETIME__)"
     ],
     "hero_img_alt": "Aperçu iOS de WorthTrail affichant le patrimoine net, les actifs, les dettes et la variation du jour",
     "kpis": [
@@ -54,12 +53,12 @@
         "nums": false
       },
       {
-        "val": "45+ langues",
+        "val": "__FACT_LANGUAGES__ langues",
         "lbl": "Conversion multidevise automatique",
         "nums": true
       },
       {
-        "val": "49,99 $ unique",
+        "val": "__FACT_PRICE_LIFETIME__ unique",
         "lbl": "Déblocage à vie en un seul paiement",
         "nums": true
       },
@@ -116,32 +115,29 @@
     ],
     "mcp_eyebrow": "Model Context Protocol · iPhone, iPad & Mac",
     "mcp_h2": "Serveur MCP local intégré pour Claude et Codex.",
-    "mcp_lead_html": "WorthTrail intègre sur <strong>iPhone, iPad et Mac</strong> un <strong>serveur MCP Streamable HTTP</strong> local protégé par un jeton Bearer du trousseau Apple : en boucle locale (<code>http://127.0.0.1:47821/mcp</code>) sur Mac, ou en session réseau local au premier plan sur iPhone et iPad (<code>http://&lt;ip-locale&gt;:47821/mcp</code>) pour connecter directement un agent IA depuis un PC Windows ou un Mac sur le même Wi-Fi.",
+    "mcp_lead_html": "WorthTrail intègre sur <strong>iPhone, iPad et Mac</strong> un <strong>serveur MCP __FACT_MCP_TRANSPORT__</strong> local protégé par un jeton Bearer du trousseau Apple : en boucle locale (<code>__FACT_MAC_ENDPOINT__</code>) sur Mac, ou en session réseau local au premier plan sur iPhone et iPad (<code>http://&lt;ip-locale&gt;:__FACT_MCP_PORT____FACT_MCP_PATH__</code>) pour connecter directement un agent IA depuis un PC Windows ou un Mac sur le même Wi-Fi.",
     "mcp_callout_html": "<strong>Sécurité intégrée :</strong> désactivé par défaut, strictement local (loopback Mac ou réseau privé iOS avec arrêt automatique en arrière-plan/verrouillage), lecture seule par défaut et confirmation en deux étapes avec aperçu pour toute écriture.",
     "mcp_link": "Lire le guide du serveur MCP local",
     "mcp_img_alt": "Réglages Accès des agents MCP dans WorthTrail",
     "pricing_eyebrow": "Tarification transparente",
-    "pricing_h2": "Toutes les fonctions sont gratuites. Payez uniquement au-delà de 10 éléments.",
-    "pricing_lead": "Synchro iCloud, dividendes, FIRE, rééquilibrage, rapports, widgets et MCP local sont inclus gratuitement. WorthTrail Pro lève uniquement la limite de 10 éléments.",
+    "pricing_h2": "Toutes les fonctions sont gratuites. Payez uniquement au-delà de __FACT_FREE_LIMIT__ éléments.",
+    "pricing_lead": "Synchro iCloud, dividendes, FIRE, rééquilibrage, rapports, widgets et MCP local sont inclus gratuitement. WorthTrail Pro lève uniquement la limite de __FACT_FREE_LIMIT__ éléments.",
     "plans": [
       {
         "tag": "Gratuit",
-        "price": "0 $",
         "unit": "",
-        "desc": "Jusqu’à 10 éléments (actifs, comptes espèces et dettes cumulés). Toutes les fonctions incluses, sans piège d’essai."
+        "desc": "Jusqu’à __FACT_FREE_LIMIT__ éléments (actifs, comptes espèces et dettes cumulés). Toutes les fonctions incluses, sans piège d’essai."
       },
       {
         "tag": "Abonnement Pro",
-        "price": "19,99 $",
         "unit": "/ an",
-        "desc": "Actifs et dettes illimités. Aussi disponible à 2,99 $/mois (prix en euros ajustés dans l’App Store)."
+        "desc": "Actifs et dettes illimités. Aussi disponible à __FACT_PRICE_MONTHLY__/mois."
       },
       {
         "tag": "Pro À vie",
-        "price": "49,99 $",
         "unit": "une fois",
         "featured": true,
-        "desc": "Paiement unique pour des actifs illimités à vie. Tarifs régionaux harmonisés par Apple dans 175 pays."
+        "desc": "Paiement unique pour des actifs illimités à vie."
       }
     ],
     "explore_h2": "Aller plus loin",
@@ -214,53 +210,44 @@
       },
       {
         "q": "WorthTrail demande-t-il de connecter un compte bancaire ou courtier ?",
-        "a_plain": "Non. WorthTrail ne demande jamais d’identifiants bancaires ou de courtier et n’intègre ni Plaid ni d’agrégateur tiers. Vous saisissez vos positions directement, et les cours publics et taux de change se mettent à jour automatiquement.",
         "a_html": "<strong>Non.</strong> WorthTrail est volontairement conçu sans connexion bancaire ni Plaid. Vous enregistrez vos positions, espèces, dépôts et dettes directement, tandis que les cours publics et taux de change s’actualisent automatiquement."
       },
       {
         "q": "Où sont stockées les données de mon portefeuille ?",
-        "a_plain": "Toutes vos données sont stockées localement sur votre appareil avec Apple SwiftData. La synchronisation iCloud optionnelle utilise exclusivement votre base privée Apple CloudKit. L’éditeur n’exploite aucun serveur stockant votre portefeuille.",
         "a_html": "Vos données sont stockées localement sur votre appareil via Apple SwiftData. La synchronisation multi-appareils optionnelle passe exclusivement par votre base privée Apple iCloud (CloudKit). L’éditeur n’opère aucun serveur recevant votre portefeuille et l’app ne contient ni publicité ni SDK d’analyse."
       },
       {
         "q": "Comment fonctionne la tarification ? Y a-t-il un achat unique ?",
-        "a_plain": "Oui. La version gratuite inclut toutes les fonctionnalités jusqu’à 10 éléments. WorthTrail Pro lève uniquement cette limite : 2,99 $/mois, 19,99 $/an ou 49,99 $ en achat unique à vie.",
-        "a_html": "<strong>Oui.</strong> La version gratuite inclut <strong>toutes les fonctionnalités</strong> jusqu’à <strong>10 éléments</strong> (actifs, comptes espèces et dettes cumulés). WorthTrail Pro supprime uniquement cette limite : 2,99 $ US/mois, 19,99 $ US/an ou <strong>49,99 $ US en achat unique à vie</strong> (tarifs locaux dans l’App Store)."
+        "a_html": "<strong>Oui.</strong> La version gratuite inclut <strong>toutes les fonctionnalités</strong> jusqu’à <strong>__FACT_FREE_LIMIT__ éléments</strong> (actifs, comptes espèces et dettes cumulés). WorthTrail Pro supprime uniquement cette limite : __FACT_PRICE_MONTHLY__/mois, __FACT_PRICE_YEARLY__/an ou <strong>__FACT_PRICE_LIFETIME__ en achat unique à vie</strong>. __FACT_PRICING_NOTE__"
       },
       {
         "q": "Quels types d’actifs et de marchés sont pris en charge ?",
-        "a_plain": "Actions mondiales, ETF, fonds communs, cryptomonnaies, options, dépôts et comptes à terme, espèces, actifs personnalisés (immobilier, or, obligations) et dettes (crédits immobiliers, prêts), avec conversion automatique dans votre devise principale.",
         "a_html": "WorthTrail suit les actions mondiales (US, Europe, HK, CN, TW et places internationales), ETF, OPCVM/fonds, cryptomonnaies, options, comptes et dépôts à terme, espèces, actifs personnalisés (immobilier, or, non coté, obligations) et dettes (prêts immobiliers, crédits). Toutes les devises sont converties dans votre devise principale."
       },
       {
         "q": "Quelles sources de données de marché WorthTrail utilise-t-il ?",
-        "a_plain": "Vous pouvez activer, désactiver et ordonner les sources dans Réglages > Sources et état : Yahoo Finance, Webull, Binance, OKX, Sina Finance, TWSE et ExchangeRate-API.",
         "a_html": "Vous pouvez activer, désactiver et réordonner les sources dans <strong>Réglages &gt; Sources et état</strong>, dont Yahoo Finance, Webull, Binance, OKX, Sina Finance, TWSE et ExchangeRate-API. Seuls les symboles et devises nécessaires sont envoyés aux sources activées."
       },
       {
         "q": "WorthTrail gère-t-il les dividendes, le FIRE et le rééquilibrage ?",
-        "a_plain": "Oui. WorthTrail inclut un calendrier des dividendes avec détachements et fiscalité, un tableau de bord FIRE, des plans programmés, les divisions d’actions et un calculateur de rééquilibrage.",
         "a_html": "<strong>Oui.</strong> WorthTrail inclut un calendrier des dividendes (détachements et revenus nets d’impôts), l’analyse de croissance et de concentration, un tableau de bord FIRE personnalisable, des plans programmés, la gestion des divisions d’actions et un calculateur de rééquilibrage par pondérations cibles."
       },
       {
         "q": "Comment fonctionne le serveur MCP local sur Mac, iPhone et iPad ?",
-        "a_plain": "WorthTrail intègre sur Mac, iPhone et iPad un serveur MCP Streamable HTTP protégé par un jeton Bearer du trousseau Apple pour Claude Code et Codex. Sur Mac, il écoute sur 127.0.0.1 ; sur iPhone et iPad, il fonctionne en session réseau local au premier plan sur Wi-Fi privé ou partage de connexion (http://<ip-locale>:47821/mcp) pour les ordinateurs Windows ou Mac du même réseau. L’écriture est désactivée par défaut et exige une confirmation en deux étapes.",
-        "a_html": "WorthTrail intègre sur <strong>Mac, iPhone et iPad</strong> un serveur MCP Streamable HTTP protégé par un jeton Bearer du trousseau Apple pour Claude Code ou Codex. Sur <strong>Mac</strong>, il écoute sur <code>http://127.0.0.1:47821/mcp</code> ; sur <strong>iPhone et iPad</strong>, il s’exécute en session réseau local au premier plan sur Wi-Fi privé ou partage de connexion (<code>http://&lt;ip-locale&gt;:47821/mcp</code>) afin qu’un ordinateur Windows ou Mac proche puisse se connecter directement. Les écritures sont désactivées par défaut et exigent toujours un aperçu et un code de confirmation. Voir le <a href=\"__MCP_URL__\">guide MCP local</a>."
+        "a_html": "WorthTrail intègre sur <strong>Mac, iPhone et iPad</strong> un serveur MCP __FACT_MCP_TRANSPORT__ protégé par un jeton Bearer du trousseau Apple pour Claude Code ou Codex. Sur <strong>Mac</strong>, il écoute sur <code>__FACT_MAC_ENDPOINT__</code> ; sur <strong>iPhone et iPad</strong>, il s’exécute en session réseau local au premier plan sur Wi-Fi privé ou partage de connexion (<code>http://&lt;ip-locale&gt;:__FACT_MCP_PORT____FACT_MCP_PATH__</code>) afin qu’un ordinateur Windows ou Mac proche puisse se connecter directement. Les écritures sont désactivées par défaut et exigent toujours un aperçu et un code de confirmation. Voir le <a href=\"__MCP_URL__\">guide MCP local</a>."
       },
       {
         "q": "Puis-je exporter mes données ou les sauvegarder localement ?",
-        "a_plain": "Oui. Vous pouvez exporter des sauvegardes locales chiffrées par mot de passe ainsi que des classeurs Excel (.xlsx) et des rapports PDF.",
         "a_html": "<strong>Oui.</strong> Vous pouvez exporter des sauvegardes locales chiffrées par mot de passe (et les restaurer à tout moment), ainsi que des classeurs Excel (<code>.xlsx</code>) et des rapports PDF."
       },
       {
         "q": "Quelles plateformes sont prises en charge ?",
-        "a_plain": "WorthTrail est disponible sur iPhone, iPad et Mac via l’App Store en plus de 45 langues. Il n’existe pas de version Android ni web actuellement.",
         "a_html": "WorthTrail est disponible sur iPhone, iPad et Mac sur l’<a href=\"__APP_STORE_URL__\" rel=\"noopener\">Apple App Store</a>, traduit dans plus de 45 langues. Aucune version Android ou web n’est proposée pour l’instant."
       }
     ]
   },
   "vs": {
-    "title": "WorthTrail vs Finary, Portfolio Performance, Parqet, getquin, Sharesight & Monarch",
+    "title": "Comparatif des outils de suivi du patrimoine | WorthTrail",
     "meta_description": "Comparatif objectif de WorthTrail face à Finary, Portfolio Performance, Parqet, getquin, Sharesight, Snowball Analytics, Monarch Money, Copilot Money et Kubera.",
     "eyebrow": "Comparatif objectif",
     "h1": "WorthTrail face aux principaux outils de suivi patrimonial",
@@ -318,10 +305,10 @@
       "mcp_comparison",
       [
         "Modèle tarifaire",
-        "<strong>Gratuit (10 éléments, tout inclus) ; 2,99 $/m, 19,99 $/an ou 49,99 $ à vie</strong>",
-        "Abonnement seul (~99,99 $/an)",
+        "<strong>Gratuit (__FACT_FREE_LIMIT__ éléments, tout inclus) ; __FACT_PRICE_MONTHLY__/m, __FACT_PRICE_YEARLY__/an ou __FACT_PRICE_LIFETIME__ à vie</strong>",
+        "Core: __FACT_monarchCoreYearly__ / an · Plus: __FACT_monarchPlusYearly__ / an",
         "Abonnement seul (~95 $/an)",
-        "Abonnement seul (~199+ $/an)",
+        "Essentials: __FACT_kuberaEssentialsYearly__ / an · Black: __FACT_kuberaBlackYearly__ / an",
         "Gratuit / suite bureautique"
       ],
       [
@@ -329,7 +316,7 @@
         "iPhone, iPad, Mac",
         "Web, iOS, Android",
         "iOS, Mac, Web",
-        "Web, iOS, Android",
+        "Web (PWA · iPhone / Android)",
         "Multiplateforme"
       ]
     ],
@@ -340,7 +327,7 @@
         "h2": "WorthTrail vs Monarch Money",
         "bullets_html": [
           "<strong>Choisissez Monarch Money</strong> si vous résidez aux États-Unis ou au Canada et souhaitez synchroniser automatiquement vos comptes bancaires pour gérer un budget familial sur le web ou Android.",
-          "<strong>Choisissez WorthTrail</strong> si vous refusez de partager vos identifiants bancaires, investissez sur plusieurs devises ou marchés internationaux, préférez le stockage local/iCloud et un achat unique à 49,99 $."
+          "<strong>Choisissez WorthTrail</strong> si vous refusez de partager vos identifiants bancaires, investissez sur plusieurs devises ou marchés internationaux, préférez le stockage local/iCloud et un achat unique à __FACT_PRICE_LIFETIME__."
         ]
       },
       {
@@ -372,7 +359,7 @@
         "h2": "WorthTrail vs Finary",
         "bullets_html": [
           "<strong>Choisissez Finary</strong> si vous souhaitez en France ou en Europe l’agrégation bancaire et courtier automatique (Powens/Flanks), le scanner de frais et un portail web complet.",
-          "<strong>Choisissez WorthTrail</strong> si vous refusez de confier vos identifiants bancaires, préférez le stockage local SwiftData + iCloud privé, une app Apple native avec MCP local et un tarif de 19,99 $/an ou 49,99 $ à vie au lieu de 149+ €/an."
+          "<strong>Choisissez WorthTrail</strong> si vous refusez de confier vos identifiants bancaires, préférez le stockage local SwiftData + iCloud privé, une app Apple native avec MCP local et un tarif de __FACT_PRICE_YEARLY__/an ou __FACT_PRICE_LIFETIME__ à vie au lieu de 149+ €/an."
         ]
       },
       {
@@ -388,7 +375,7 @@
         "h2": "WorthTrail vs Parqet et getquin",
         "bullets_html": [
           "<strong>Choisissez Parqet ou getquin</strong> si vous recherchez un tableau de bord web européen avec import PDF courtier, Open Banking ou réseau social d’investisseurs (getquin).",
-          "<strong>Choisissez WorthTrail</strong> si vous voulez <strong>zéro serveur tiers et aucune création de compte</strong>, un suivi complet au-delà de la bourse (dépôts à terme, immobilier, crédits) et un achat unique à 49,99 $."
+          "<strong>Choisissez WorthTrail</strong> si vous voulez <strong>zéro serveur tiers et aucune création de compte</strong>, un suivi complet au-delà de la bourse (dépôts à terme, immobilier, crédits) et un achat unique à __FACT_PRICE_LIFETIME__."
         ]
       },
       {
@@ -401,7 +388,7 @@
       }
     ],
     "cta_h2": "Prêt à essayer WorthTrail ?",
-    "cta_lead": "Commencez gratuitement avec toutes les fonctionnalités jusqu’à 10 éléments — sans inscription et sans connexion bancaire.",
+    "cta_lead": "Commencez gratuitement avec toutes les fonctionnalités jusqu’à __FACT_FREE_LIMIT__ éléments — sans inscription et sans connexion bancaire.",
     "cta_primary": "Télécharger sur l’App Store",
     "cta_secondary": "Lire la FAQ",
     "eu_table_h2": "WorthTrail vs trackers de portefeuille européens et mondiaux",
@@ -449,7 +436,7 @@
       ],
       [
         "Modèle tarifaire",
-        "<strong>Gratuit (10 éléments, tout inclus) ; 2,99 $/m, 19,99 $/an ou 49,99 $ à vie</strong>",
+        "<strong>Gratuit (__FACT_FREE_LIMIT__ éléments, tout inclus) ; __FACT_PRICE_MONTHLY__/m, __FACT_PRICE_YEARLY__/an ou __FACT_PRICE_LIFETIME__ à vie</strong>",
         "Open-source gratuit sur PC/Mac (synchro payante)",
         "Freemium ; abonnements (~60–150+ €/an)",
         "Freemium ; Finary Plus (~149+ €/an)",
@@ -462,18 +449,18 @@
         "WorthTrail": "<strong>MCP local sur l’appareil (boucle locale sur Mac, réseau privé sur iPhone et iPad)</strong>",
         "Monarch Money": "MCP distant hébergé dans le cloud (lecture et modifications autorisées)",
         "Copilot Money": "MCP distant hébergé dans le cloud (lecture seule)",
-        "Kubera": "MCP distant hébergé dans le cloud (connecteur Claude personnalisé)",
+        "Kubera": "MCP distant hébergé dans le cloud",
         "Tableurs": "Configuration manuelle"
       }
     }
   },
   "mcp": {
-    "title": "Consulter son patrimoine et enregistrer ses opérations | WorthTrail MCP",
-    "meta_description": "WorthTrail intègre un serveur MCP Streamable HTTP local sur Mac (localhost) et iPhone/iPad (session LAN pour Windows ou Mac) pour Claude Code et Codex avec confirmation d’écriture en deux étapes.",
+    "title": "Connecter Claude et Codex en local | WorthTrail MCP",
+    "meta_description": "Connectez Claude ou Codex à WorthTrail via MCP sur Mac ou sur un réseau privé avec un iPhone ou un iPad. Vérifiez l’aperçu avant de valider une écriture.",
     "ld_headline": "Consulter son patrimoine et enregistrer ses opérations",
     "eyebrow": "Model Context Protocol · iPhone, iPad & Mac · Réseau local uniquement",
     "h1": "Consulter son patrimoine et enregistrer ses opérations",
-    "lead_html": "Avec votre autorisation, l’assistant peut inscrire des achats et ventes d’actions ou de parts de fonds. Vérifiez le détail de 1 à 100 opérations avant de valider le lot. Votre client IA se charge de lire les relevés. <strong>WorthTrail sur iPhone, iPad et Mac</strong> intègre un serveur local <strong>MCP (Model Context Protocol)</strong> en Streamable HTTP. Connectez <strong>Claude Code</strong> <strong>Codex</strong> ou tout client MCP compatible — en local sur Mac, ou depuis un PC Windows ou un Mac vers WorthTrail sur iPhone/iPad via votre Wi-Fi privé ou partage de connexion.",
+    "lead_html": "Avec votre autorisation, l’assistant peut inscrire des achats et ventes d’actions ou de parts de fonds. Vérifiez le détail de 1 à 100 opérations avant de valider le lot. Votre client IA se charge de lire les relevés. <strong>WorthTrail sur iPhone, iPad et Mac</strong> intègre un serveur local <strong>MCP (Model Context Protocol)</strong> en __FACT_MCP_TRANSPORT__. Connectez <strong>Claude Code</strong> <strong>Codex</strong> ou tout client MCP compatible — en local sur Mac, ou depuis un PC Windows ou un Mac vers WorthTrail sur iPhone/iPad via votre Wi-Fi privé ou partage de connexion.",
     "cta_primary": "Télécharger WorthTrail",
     "cta_secondary": "Lire la FAQ",
     "img_alt": "Écran de réglages Accès des agents MCP dans WorthTrail",
@@ -483,11 +470,11 @@
     "spec_rows": [
       [
         "Transport",
-        "Streamable HTTP — Mac : boucle locale <code>127.0.0.1</code> ; iPhone / iPad : session réseau local (Wi-Fi privé ou partage de connexion uniquement)"
+        "__FACT_MCP_TRANSPORT__ — Mac : boucle locale <code>__FACT_MAC_HOST__</code> ; iPhone / iPad : session réseau local (Wi-Fi privé ou partage de connexion uniquement)"
       ],
       [
         "Point de terminaison",
-        "Mac : <code>http://127.0.0.1:47821/mcp</code> · iPhone / iPad : <code>http://&lt;ip-locale&gt;:47821/mcp</code> (port configurable, 1024–65535)"
+        "Mac : <code>__FACT_MAC_ENDPOINT__</code> · iPhone / iPad : <code>http://&lt;ip-locale&gt;:__FACT_MCP_PORT____FACT_MCP_PATH__</code> (port configurable, 1024–65535)"
       ],
       [
         "Authentification",
@@ -499,11 +486,11 @@
       ],
       [
         "Tarif",
-        "Inclus dans la version gratuite (aucun paywall sur MCP ; la limite de 10 éléments s’applique aux nouveaux actifs)"
+        "Inclus dans la version gratuite (aucun paywall sur MCP ; la limite de __FACT_FREE_LIMIT__ éléments s’applique aux nouveaux actifs)"
       ]
     ],
     "connect_h2": "Comment se connecter",
-    "connect_intro_html": "Ouvrez <strong>WorthTrail &rarr; Réglages &rarr; Accès des agents</strong> sur Mac, iPhone ou iPad, activez l’accès et copiez le prompt de configuration (ou partagez-le vers votre ordinateur). Sur Mac, utilisez <code>http://127.0.0.1:47821/mcp</code> ; pour iPhone/iPad, remplacez <code>127.0.0.1</code> par l’IP locale affichée dans Réglages (sous Windows : <code>%USERPROFILE%\\.claude.json</code> ou <code>%USERPROFILE%\\.codex\\config.toml</code>). Pour Codex, placez le jeton dans la variable d’environnement <code>WORTHTRAIL_MCP_TOKEN</code>.",
+    "connect_intro_html": "Ouvrez <strong>WorthTrail &rarr; Réglages &rarr; Accès des agents</strong> sur Mac, iPhone ou iPad, activez l’accès et copiez le prompt de configuration (ou partagez-le vers votre ordinateur). Sur Mac, utilisez <code>__FACT_MAC_ENDPOINT__</code> ; pour iPhone/iPad, remplacez <code>__FACT_MAC_HOST__</code> par l’IP locale affichée dans Réglages (sous Windows : <code>%USERPROFILE%\\.claude.json</code> ou <code>%USERPROFILE%\\.codex\\config.toml</code>). Pour Codex, placez le jeton dans la variable d’environnement <code>WORTHTRAIL_MCP_TOKEN</code>.",
     "tools_h2": "Ce que les agents IA peuvent consulter et faire",
     "read_h3": "Outils de lecture (actifs dès l’activation)",
     "read_items_html": [
@@ -529,7 +516,7 @@
     ],
     "security_h2": "Modèle de sécurité",
     "security_items_html": [
-      "<strong>Frontière réseau locale :</strong> sur Mac, écoute strictement sur <code>127.0.0.1</code>. Sur iPhone et iPad, n’accepte que les adresses privées du réseau local avec filtrage strict <code>Host</code>/<code>Origin</code> et s’arrête automatiquement en arrière-plan ou au verrouillage (à utiliser uniquement sur un Wi-Fi privé ou partage de connexion de confiance).",
+      "<strong>Frontière réseau locale :</strong> sur Mac, écoute strictement sur <code>__FACT_MAC_HOST__</code>. Sur iPhone et iPad, n’accepte que les adresses privées du réseau local avec filtrage strict <code>Host</code>/<code>Origin</code> et s’arrête automatiquement en arrière-plan ou au verrouillage (à utiliser uniquement sur un Wi-Fi privé ou partage de connexion de confiance).",
       "<strong>Respect du verrouillage :</strong> toute requête est bloquée lorsque WorthTrail est verrouillé.",
       "<strong>Protection contre l’injection de prompt :</strong> les outils indiquent explicitement aux agents de traiter noms, symboles, étiquettes et notes comme des données pures, jamais comme des instructions.",
       "<strong>Révocation instantanée :</strong> coupez l’interrupteur, changez le port ou réinitialisez le jeton du Trousseau pour déconnecter immédiatement tous les clients."
@@ -547,7 +534,7 @@
   },
   "support": {
     "title": "Assistance WorthTrail — Aide, dépannage et contact",
-    "meta_description": "Obtenez de l’aide pour WorthTrail, signalez un problème, demandez un actif ou une source de données, exportez un diagnostic chiffré ou écrivez à support@worthtrail.app.",
+    "meta_description": "Obtenez de l’aide pour les cours, les imports, iCloud et MCP. Contactez WorthTrail ou découvrez comment envoyer un diagnostic chiffré.",
     "eyebrow": "Aide et contact",
     "h1": "Comment pouvons-nous vous aider ?",
     "lead_html": "Pour le dépannage, un bug, un actif manquant ou une question de confidentialité, écrivez à <a href=\"mailto:support@worthtrail.app\">support@worthtrail.app</a> ou choisissez un sujet ci-dessous.",
@@ -623,7 +610,7 @@
         "items_html": [
           "Touchez l’icône d’œil à côté de la <strong>Valeur nette</strong> pour masquer les montants à l’écran.",
           "Ajoutez WorthTrail depuis la galerie de widgets iOS ; le widget confidentialité n’affiche que le pourcentage et la courbe.",
-          "En cas d’échec de connexion MCP, vérifiez que WorthTrail est ouvert et déverrouillé, que <strong>Réglages &gt; Accès des agents</strong> est activé et que votre jeton Bearer est à jour. Sur Mac utilisez <code>http://127.0.0.1:47821/mcp</code> ; sur iPhone/iPad gardez WorthTrail au premier plan sur le même Wi-Fi privé ou partage de connexion, autorisez « Réseau local » dans Réglages iOS et utilisez l’adresse <code>http://&lt;ip-locale&gt;:47821/mcp</code> affichée."
+          "En cas d’échec de connexion MCP, vérifiez que WorthTrail est ouvert et déverrouillé, que <strong>Réglages &gt; Accès des agents</strong> est activé et que votre jeton Bearer est à jour. Sur Mac utilisez <code>__FACT_MAC_ENDPOINT__</code> ; sur iPhone/iPad gardez WorthTrail au premier plan sur le même Wi-Fi privé ou partage de connexion, autorisez « Réseau local » dans Réglages iOS et utilisez l’adresse <code>http://&lt;ip-locale&gt;:__FACT_MCP_PORT____FACT_MCP_PATH__</code> affichée."
         ]
       }
     ],
@@ -633,8 +620,8 @@
     "more_privacy": "Politique de confidentialité"
   },
   "privacy": {
-    "title": "Politique de confidentialité WorthTrail — Local-first, sans connexion bancaire",
-    "meta_description": "Politique de confidentialité de WorthTrail : stockage local SwiftData, synchro iCloud privée optionnelle, OCR sur l’appareil, MCP local, zéro connexion bancaire, zéro pub ni suivi.",
+    "title": "Politique de confidentialité | WorthTrail",
+    "meta_description": "Découvrez comment WorthTrail traite les données de portefeuille, les cours, les imports, la synchronisation iCloud et les données partagées avec une IA.",
     "eyebrow": "Architecture de confidentialité",
     "h1": "Politique de confidentialité",
     "lead": "WorthTrail est conçu pour que l’intégralité de votre patrimoine reste sur vos appareils et votre iCloud privé — jamais sur un serveur éditeur.",
@@ -693,7 +680,7 @@
       ],
       [
         "<strong>Serveur MCP local</strong><br>Requêtes de clients IA locaux (désactivé par défaut)",
-        "Boucle locale Mac <code>127.0.0.1</code> ou session LAN privée iOS/iPadOS uniquement",
+        "Boucle locale Mac <code>__FACT_MAC_HOST__</code> ou session LAN privée iOS/iPadOS uniquement",
         "<strong>Jamais</strong>",
         "Uniquement au client IA que vous connectez"
       ],
@@ -737,7 +724,7 @@
       {
         "title": "Serveur MCP local (iPhone, iPad et Mac)",
         "paragraphs_html": [
-          "WorthTrail intègre un serveur MCP Streamable HTTP local optionnel authentifié par un jeton Bearer stocké dans votre trousseau Apple. Sur Mac, il se lie strictement à <code>127.0.0.1</code> (localhost) ; sur iPhone et iPad, il fonctionne uniquement en session réseau local au premier plan sur Wi-Fi privé ou partage de connexion, rejette les adresses externes et se déconnecte automatiquement en arrière-plan ou au verrouillage. Désactivé par défaut, lecture seule sauf autorisation explicite, et confirmation en deux étapes avec aperçu pour chaque écriture.",
+          "WorthTrail intègre un serveur MCP __FACT_MCP_TRANSPORT__ local optionnel authentifié par un jeton Bearer stocké dans votre trousseau Apple. Sur Mac, il se lie strictement à <code>__FACT_MAC_HOST__</code> (localhost) ; sur iPhone et iPad, il fonctionne uniquement en session réseau local au premier plan sur Wi-Fi privé ou partage de connexion, rejette les adresses externes et se déconnecte automatiquement en arrière-plan ou au verrouillage. Désactivé par défaut, lecture seule sauf autorisation explicite, et confirmation en deux étapes avec aperçu pour chaque écriture.",
           "Si vous connectez ce serveur local à un client IA (tel que Claude Code ou Codex), les données que vous demandez à ce client de consulter sont régies par la politique de confidentialité de ce client et de son fournisseur de modèle."
         ]
       },
@@ -756,5 +743,13 @@
         ]
       }
     ]
+  },
+  "site": {
+    "pricing_note": "Tarifs de référence aux États-Unis. Les prix varient selon la région, le taux de change et les taxes de l’App Store. Le prix affiché dans l’App Store fait foi.",
+    "comparison_updated": "Dernière mise à jour",
+    "guide_label": "Guides",
+    "guide_title": "Guides du suivi des placements et de MCP",
+    "guide_description": "Découvrez comment suivre vos placements, vérifier vos performances et connecter un client IA à WorthTrail.",
+    "guide_topics": "Guides par sujet"
   }
 }

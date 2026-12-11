@@ -27,6 +27,7 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:locale" content="nb_NO">
   <meta property="og:title" content="Sammenlign WorthTrail med andre verktøy for formue og investeringer">
   <meta property="og:description" content="Objektiv sammenligning av WorthTrail med Portfolio Performance, Parqet, getquin, Finary, Sharesight, Snowball Analytics, Monarch Money, Copilot Money og Kubera.">
   <meta property="og:url" content="https://worthtrail.app/no/vs/">
@@ -39,10 +40,29 @@
   <meta name="twitter:title" content="Sammenlign WorthTrail med andre verktøy for formue og investeringer">
   <meta name="twitter:description" content="Objektiv sammenligning av WorthTrail med Portfolio Performance, Parqet, getquin, Finary, Sharesight, Snowball Analytics, Monarch Money, Copilot Money og Kubera.">
   <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
+  <meta name="twitter:image:alt" content="WorthTrail">
   <link rel="stylesheet" href="/assets/style.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Oversikt",
+          "item": "https://worthtrail.app/no/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "WorthTrail sammenlignet med populære formuesapper",
+          "item": "https://worthtrail.app/no/vs/"
+        }
+      ],
+      "@id": "https://worthtrail.app/no/vs/#breadcrumbs"
+    },
     {
       "@type": "WebPage",
       "@id": "https://worthtrail.app/no/vs/#page",
@@ -55,6 +75,9 @@
       },
       "about": {
         "@id": "https://worthtrail.app/#application"
+      },
+      "breadcrumb": {
+        "@id": "https://worthtrail.app/no/vs/#breadcrumbs"
       },
       "datePublished": "2026-11-27",
       "dateModified": "2026-12-12"
@@ -145,40 +168,42 @@
   <div class="page-sections container">
     <section class="section-compact">
       <h2>Sammenligning side om side</h2>
+      <p class="comparison-updated">Sist oppdatert: <time datetime="2026-12">2026-12</time></p>
+      <p><em>Merk: Tredjepartspriser og -funksjoner er omtrentlige og kan endres; sjekk alltid respektive leverandørs nettside.</em></p>
+      <p class="pricing-note">Amerikanske referansepriser. App Store-prisene kan variere mellom regioner på grunn av valutakurser og avgifter. Prisen som vises i App Store, gjelder.</p>
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>Dimensjon</th><th>WorthTrail</th><th>Monarch Money</th><th>Copilot Money</th><th>Kubera</th><th>Regneark</th></tr>
+            <tr><th scope="col">Dimensjon</th><th scope="col">WorthTrail</th><th scope="col">Monarch Money</th><th scope="col">Copilot Money</th><th scope="col">Kubera</th><th scope="col">Regneark</th></tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>Bankinnlogging / Plaid</strong></td><td><strong>Ingen (uten bankinnlogging)</strong></td><td>Kjernefunksjon (Plaid / MX / Finicity)</td><td>Kjernefunksjon (Plaid / aggregatorer)</td><td>Kjernefunksjon (flere aggregatorer)</td><td>Manuell (uten skript)</td>
+              <th scope="row">Bankinnlogging / Plaid</th><td><strong>Ingen (uten bankinnlogging)</strong></td><td>Kjernefunksjon (Plaid / MX / Finicity)</td><td>Kjernefunksjon (Plaid / aggregatorer)</td><td>Kjernefunksjon (flere aggregatorer)</td><td>Manuell (uten skript)</td>
             </tr>
             <tr>
-              <td><strong>Datalagring</strong></td><td><strong>Lokal SwiftData + valgfri privat iCloud</strong></td><td>Leverandørens sky</td><td>Leverandørens sky</td><td>Leverandørens sky</td><td>Lokalt eller skylagring</td>
+              <th scope="row">Datalagring</th><td><strong>Lokal SwiftData + valgfri privat iCloud</strong></td><td>Leverandørens sky</td><td>Leverandørens sky</td><td>Leverandørens sky</td><td>Lokalt eller skylagring</td>
             </tr>
             <tr>
-              <td><strong>Flere valutaer &amp; globale markeder</strong></td><td><strong>Innebygd multivaluta; globale aksjer, ETF-er, krypto, innskudd</strong></td><td>Hovedsakelig USA / Canada</td><td>Hovedsakelig USA</td><td>Sterk globalt &amp; multivaluta</td><td>Manuell / egne formler</td>
+              <th scope="row">Flere valutaer &amp; globale markeder</th><td><strong>Innebygd multivaluta; globale aksjer, ETF-er, krypto, innskudd</strong></td><td>Hovedsakelig USA / Canada</td><td>Hovedsakelig USA</td><td>Sterk globalt &amp; multivaluta</td><td>Manuell / egne formler</td>
             </tr>
             <tr>
-              <td><strong>Budsjett &amp; bankutgifter</strong></td><td>Ikke en budsjettapp</td><td><strong>Sterk</strong></td><td><strong>Sterk</strong></td><td>Ikke en budsjettapp</td><td>Manuell</td>
+              <th scope="row">Budsjett &amp; bankutgifter</th><td>Ikke en budsjettapp</td><td><strong>Sterk</strong></td><td><strong>Sterk</strong></td><td>Ikke en budsjettapp</td><td>Manuell</td>
             </tr>
             <tr>
-              <td><strong>Utbytte, FIRE &amp; rebalansering</strong></td><td><strong>Innebygd</strong></td><td>Enkle mål</td><td>Enkle investeringer</td><td>Fokus formue &amp; IRR</td><td>Egne formler</td>
+              <th scope="row">Utbytte, FIRE &amp; rebalansering</th><td><strong>Innebygd</strong></td><td>Enkle mål</td><td>Enkle investeringer</td><td>Fokus formue &amp; IRR</td><td>Egne formler</td>
             </tr>
             <tr>
-              <td><strong>MCP-tilkobling</strong></td><td><strong>Lokal MCP på enheten (loopback på Mac eller privat nettverk på iPhone og iPad)</strong></td><td>Skybasert ekstern MCP (lesing og godkjente endringer)</td><td>Skybasert ekstern MCP (skrivebeskyttet)</td><td>Skybasert ekstern MCP (tilpasset Claude-kobling)</td><td>Krever eget oppsett</td>
+              <th scope="row">MCP-tilkobling</th><td><strong>Lokal MCP på enheten (loopback på Mac eller privat nettverk på iPhone og iPad)</strong></td><td>Skybasert ekstern MCP (lesing og godkjente endringer)</td><td>Skybasert ekstern MCP (skrivebeskyttet)</td><td>Skybasert ekstern MCP</td><td>Krever eget oppsett</td>
             </tr>
             <tr>
-              <td><strong>Prismodell</strong></td><td><strong>Gratis (10 poster, alt); $2,99/m, $19,99/år eller $49,99 livstid</strong></td><td>Kun abonnement (~$99,99/år)</td><td>Kun abonnement (~$95/år)</td><td>Kun abonnement (~$199+/år)</td><td>Gratis / kontorpakke</td>
+              <th scope="row">Prismodell</th><td><strong>Gratis (10 poster, alt); US$2.99/m, US$19.99/år eller US$49.99 livstid</strong></td><td>Core: US$99.99 / år · Plus: US$199.99 / år</td><td>Kun abonnement (~$95/år)</td><td>Essentials: US$250 / år · Black: US$2,500 / år</td><td>Gratis / kontorpakke</td>
             </tr>
             <tr>
-              <td><strong>Plattformer</strong></td><td>iPhone, iPad, Mac</td><td>Nett, iOS, Android</td><td>iOS, Mac, Nett</td><td>Nett, iOS, Android</td><td>Tverrplattform</td>
+              <th scope="row">Plattformer</th><td>iPhone, iPad, Mac</td><td>Nett, iOS, Android</td><td>iOS, Mac, Nett</td><td>Web (PWA · iPhone / Android)</td><td>Tverrplattform</td>
             </tr>
           </tbody>
         </table>
       </div>
-      <p><em>Merk: Tredjepartspriser og -funksjoner er omtrentlige og kan endres; sjekk alltid respektive leverandørs nettside.</em></p>
     </section>
 
     <section class="section-compact" id="european-trackers">
@@ -187,23 +212,23 @@
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>Dimensjon</th><th>WorthTrail</th><th>Portfolio Performance</th><th>Parqet / getquin</th><th>Finary</th><th>Sharesight / Snowball</th></tr>
+            <tr><th scope="col">Dimensjon</th><th scope="col">WorthTrail</th><th scope="col">Portfolio Performance</th><th scope="col">Parqet / getquin</th><th scope="col">Finary</th><th scope="col">Sharesight / Snowball</th></tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>Konto &amp;amp; meglersynk</strong></td><td><strong>Ingen konto, ingen bankinnlogging</strong></td><td>Manuell / PDF- &amp; CSV-import (ingen sky)</td><td>Skykonto; PDF-import / meglersynk</td><td>Skykonto; EU-bank- &amp; megleraggregering</td><td>Skykonto; meglerimport / synk</td>
+              <th scope="row">Konto &amp;amp; meglersynk</th><td><strong>Ingen konto, ingen bankinnlogging</strong></td><td>Manuell / PDF- &amp; CSV-import (ingen sky)</td><td>Skykonto; PDF-import / meglersynk</td><td>Skykonto; EU-bank- &amp; megleraggregering</td><td>Skykonto; meglerimport / synk</td>
             </tr>
             <tr>
-              <td><strong>Datalagring</strong></td><td><strong>Lokal SwiftData + valgfri privat iCloud</strong></td><td>Lokal XML-fil på datamaskin</td><td>Leverandørens sky</td><td>Leverandørens sky</td><td>Leverandørens sky</td>
+              <th scope="row">Datalagring</th><td><strong>Lokal SwiftData + valgfri privat iCloud</strong></td><td>Lokal XML-fil på datamaskin</td><td>Leverandørens sky</td><td>Leverandørens sky</td><td>Leverandørens sky</td>
             </tr>
             <tr>
-              <td><strong>Formuesomfang</strong></td><td><strong>Full nettoformue: aksjer, ETF-er, krypto, tidsinnskudd, kontanter, eiendom &amp; gjeld</strong></td><td>Grundig investeringsregnskap</td><td>Hovedsakelig aksjeporteføljer &amp; utbytte</td><td>Full formue + gebyrskanner</td><td>Hovedsakelig aksjer, ETF-er &amp; utbytte</td>
+              <th scope="row">Formuesomfang</th><td><strong>Full nettoformue: aksjer, ETF-er, krypto, tidsinnskudd, kontanter, eiendom &amp; gjeld</strong></td><td>Grundig investeringsregnskap</td><td>Hovedsakelig aksjeporteføljer &amp; utbytte</td><td>Full formue + gebyrskanner</td><td>Hovedsakelig aksjer, ETF-er &amp; utbytte</td>
             </tr>
             <tr>
-              <td><strong>Mobil- &amp;amp; Mac-opplevelse</strong></td><td><strong>Native iPhone, iPad, Mac + lokal MCP</strong></td><td>Desktop-først (Java); følgeapp på mobil</td><td>Nett + mobilapper</td><td>Nett + mobilapper</td><td>Nett-først + mobilapper</td>
+              <th scope="row">Mobil- &amp;amp; Mac-opplevelse</th><td><strong>Native iPhone, iPad, Mac + lokal MCP</strong></td><td>Desktop-først (Java); følgeapp på mobil</td><td>Nett + mobilapper</td><td>Nett + mobilapper</td><td>Nett-først + mobilapper</td>
             </tr>
             <tr>
-              <td><strong>Prismodell</strong></td><td><strong>Gratis (10 poster, alt); $2,99/m, $19,99/år eller $49,99 livstid</strong></td><td>Gratis open-source desktop (betalt mobilsynk)</td><td>Freemium; abonnement (~60–150+ €/år)</td><td>Freemium; Finary Plus (~149+ €/år)</td><td>Freemium; abonnement (~150–300+ $/år)</td>
+              <th scope="row">Prismodell</th><td><strong>Gratis (10 poster, alt); US$2.99/m, US$19.99/år eller US$49.99 livstid</strong></td><td>Gratis open-source desktop (betalt mobilsynk)</td><td>Freemium; abonnement (~60–150+ €/år)</td><td>Freemium; Finary Plus (~149+ €/år)</td><td>Freemium; abonnement (~150–300+ $/år)</td>
             </tr>
           </tbody>
         </table>
@@ -214,7 +239,7 @@
       <h2>WorthTrail vs Monarch Money</h2>
       <ul>
         <li><strong>Velg Monarch Money</strong> hvis du bor i USA eller Canada og ønsker automatisk bank- og korttransaksjonssynk, husholdningsbudsjett og nett/Android.</li>
-        <li><strong>Velg WorthTrail</strong> hvis du ikke vil dele bankinnlogging, investerer i flere valutaer eller europeiske/globale markeder, foretrekker privat iCloud og vil ha et engangskjøp på $49,99.</li>
+        <li><strong>Velg WorthTrail</strong> hvis du ikke vil dele bankinnlogging, investerer i flere valutaer eller europeiske/globale markeder, foretrekker privat iCloud og vil ha et engangskjøp på US$49.99.</li>
       </ul>
     </section>
     <section id="copilot">
@@ -249,14 +274,14 @@
       <h2>WorthTrail vs Parqet &amp; getquin</h2>
       <ul>
         <li><strong>Velg Parqet eller getquin</strong> hvis du ønsker et europeisk nettdashbord med PDF-import, Open Banking eller investeringsfellesskap (getquin).</li>
-        <li><strong>Velg WorthTrail</strong> hvis du ønsker <strong>ingen ekstern sky og ingen kontoopprettelse</strong>, komplett nettoformue utover børs (tidsinnskudd, kontanter, bolig, lån) og engangskjøp på $49,99.</li>
+        <li><strong>Velg WorthTrail</strong> hvis du ønsker <strong>ingen ekstern sky og ingen kontoopprettelse</strong>, komplett nettoformue utover børs (tidsinnskudd, kontanter, bolig, lån) og engangskjøp på US$49.99.</li>
       </ul>
     </section>
     <section id="finary">
       <h2>WorthTrail vs Finary</h2>
       <ul>
         <li><strong>Velg Finary</strong> hvis du vil ha automatisk europeisk bank- og megleraggregering, gebyranalyse og nettportal.</li>
-        <li><strong>Velg WorthTrail</strong> hvis du ikke vil dele bankinnlogging, foretrekker lokal SwiftData + privat iCloud, native Apple-hastighet med lokal MCP og $19,99/år eller $49,99 livstid fremfor 149+ €/år.</li>
+        <li><strong>Velg WorthTrail</strong> hvis du ikke vil dele bankinnlogging, foretrekker lokal SwiftData + privat iCloud, native Apple-hastighet med lokal MCP og US$19.99/år eller US$49.99 livstid fremfor 149+ €/år.</li>
       </ul>
     </section>
     <section id="sharesight-snowball">
@@ -288,6 +313,7 @@
         <a href="/no/mcp/">Lokal MCP</a>
         <a href="/no/privacy/">Personvernerklæring</a>
         <a href="/no/support/">Støtte</a>
+        <a href="/no/guides/">Veiledninger</a>
         <a href="/no/mcp/tools/">Oversikt over MCP-verktøy</a>
         <a href="/no/changelog/">Versjonshistorikk</a>
         <a href="/no/llms.txt">llms.txt</a>

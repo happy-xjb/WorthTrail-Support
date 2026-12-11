@@ -9,10 +9,20 @@ from html.parser import HTMLParser
 from importlib import import_module
 from pathlib import Path
 from struct import unpack
+from unicodedata import east_asian_width
 from urllib.parse import unquote, urljoin, urlsplit
 from urllib.robotparser import RobotFileParser
 
-from build_site import DOCS_DIR, LANGUAGES, ROOT, SITE_ORIGIN
+from build_site import DOCS_DIR, LANGUAGES, OG_LOCALES, ROOT, SITE_ORIGIN
+from site_facts import APP_STORE_URL, FACTS, SAME_AS, STOREFRONTS, offer_region, price
+
+CRAWLERS = ("Googlebot", "Bingbot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "PerplexityBot")
+STALE_FACTS = re.compile(r"(?<!\d)(?:0[.,]99|5[.,]99|12[.,]99|24[.,]99)(?!\d)|[¥￥]\s*(?:8|38|88)(?!\d)|45\s*[+＋]")
+METADATA_WIDTH = {"title": 72, "description": 165, "og:title": 72, "og:description": 165}
+
+
+def invalid_json(value):
+    raise ValueError(f"Invalid JSON constant {value}")
 
 
 class Page(HTMLParser):
@@ -29,10 +39,14 @@ class Page(HTMLParser):
         self.alternates: dict[str, str] = {}
         self.markdown: list[str] = []
         self.updated: list[str] = []
+        self.comparison_months: list[str] = []
         self.meta: dict[str, str] = {}
         self.values: dict[str, list[str]] = defaultdict(list)
         self.headings: list[int] = []
         self.structured: list[dict] = []
+        self.faq_items: list[tuple[str, str]] = []
+        self.faq_question = None
+        self.in_faq_item = False
         self.capture = ""
         self.parts: list[str] = []
         self.feed(source)
@@ -46,8 +60,14 @@ class Page(HTMLParser):
             self.ids.append(a["id"])
         if tag == "main":
             self.in_main = True
+        if tag == "div" and "faq-item" in a.get("class", "").split():
+            self.in_faq_item = True
         if tag == "time" and self.in_main:
-            self.updated.append(a["datetime"])
+            value = a["datetime"]
+            if re.fullmatch(r"\d{4}-\d{2}", value):
+                self.comparison_months.append(value)
+            else:
+                self.updated.append(value)
         if tag == "a":
             href = a.get("href", "")
             self.links.append(href)
@@ -74,7 +94,8 @@ class Page(HTMLParser):
             self.meta[a.get("name") or a.get("property")] = a.get("content", "")
         if re.fullmatch("h[1-6]", tag):
             self.headings.append(int(tag[1]))
-        if tag in ("title", "h1") or (tag == "script" and a.get("type") == "application/ld+json"):
+        if (tag in ("title", "h1") or (self.in_faq_item and tag in ("h2", "h3", "p"))
+                or (tag == "script" and a.get("type") == "application/ld+json")):
             self.capture = tag
             self.parts = []
 
@@ -85,10 +106,18 @@ class Page(HTMLParser):
     def handle_endtag(self, tag):
         if tag == "main":
             self.in_main = False
+        if tag == "div":
+            self.in_faq_item = False
         if tag == self.capture:
             value = "".join(self.parts).strip()
             if tag == "script":
-                self.structured.append(json.loads(value))
+                self.structured.append(json.loads(value, parse_constant=invalid_json))
+            elif tag in ("h2", "h3"):
+                self.faq_question = value
+            elif tag == "p":
+                assert self.faq_question is not None
+                self.faq_items.append((self.faq_question, value))
+                self.faq_question = None
             else:
                 self.values[tag].append(value)
             self.capture = ""
@@ -108,12 +137,65 @@ def check_examples(catalog: list[dict], notes: dict):
                 validate(schemas[child]).validate(row_args)
 
 
+def check_facts(path, source):
+    if "changelog" not in path.parts:
+        match = STALE_FACTS.search(source)
+        assert not match, f"{path}: outdated fact {match and match[0]}"
+    assert "__FACT_" not in source and "__EDITION_MONTH__" not in source, path
+
+
+def check_text_links(source, canonical, pages):
+    for href in re.findall(r"\]\((https?://[^)]+)\)", source):
+        if href.startswith(SITE_ORIGIN + "/"):
+            dst = urlsplit(href)
+            if dst.path in pages:
+                assert not dst.fragment or unquote(dst.fragment) in pages[dst.path].ids, (canonical, href)
+            else:
+                assert (DOCS_DIR / dst.path.lstrip("/")).is_file(), (canonical, href)
+
+
+def check_structured_data(graph, page, canonical, entries):
+    faq = next((node for node in graph if node["@type"] == "FAQPage"), None)
+    if faq:
+        questions = [(item["name"], item["acceptedAnswer"]["text"]) for item in faq["mainEntity"]]
+        assert questions == page.faq_items, (canonical, "FAQ schema differs from visible copy")
+    assert bool(faq) == bool(page.faq_items), canonical
+
+    crumbs = next((node for node in graph if node["@type"] == "BreadcrumbList"), None)
+    prefix = next(cfg["prefix"] for cfg in LANGUAGES if cfg["id"] == page.lang)
+    if canonical != f"{SITE_ORIGIN}{prefix}/":
+        assert crumbs, canonical
+    if crumbs:
+        items = crumbs["itemListElement"]
+        assert items[-1]["item"] == canonical, canonical
+        assert all(item["position"] == index and item["name"] and item["item"] in entries
+                   for index, item in enumerate(items, 1)), canonical
+
+    app = next((node for node in graph if node["@type"] == "SoftwareApplication"), None)
+    if app:
+        assert app["operatingSystem"] == ", ".join(FACTS["platforms"])
+        assert app["downloadUrl"] == APP_STORE_URL and app["sameAs"] == SAME_AS
+        assert app["applicationCategory"] == "FinanceApplication" and app["alternateName"]
+        region = offer_region(page.lang)
+        storefront = STOREFRONTS[region]
+        for (plan, amount), offer in zip(storefront["prices"].items(), app["offers"], strict=True):
+            assert offer["@id"] == f"{SITE_ORIGIN}/#offer-{region.lower()}-{plan}"
+            assert offer["price"] == amount and offer["priceCurrency"] == storefront["currency"]
+            assert offer["eligibleRegion"]["name"] == region
+            assert offer.get("priceSpecification", {}).get("billingDuration") == FACTS["billingDurations"].get(plan)
+
+
+def paid_prices(region):
+    return [price(plan, region) for plan in STOREFRONTS[region]["prices"] if plan != "free"]
+
+
 def check(strict: bool = False):
     html5 = import_module("html5lib").HTMLParser(strict=True) if strict else None
     pages = {}
     for path in sorted(DOCS_DIR.rglob("index.html")):
         route = "/" + path.relative_to(DOCS_DIR).as_posix().removesuffix("index.html")
         source = path.read_text()
+        check_facts(path, source)
         if html5:
             html5.parse(source)
         pages[route] = Page(source)
@@ -126,8 +208,9 @@ def check(strict: bool = False):
     robots = RobotFileParser()
     robots.parse((DOCS_DIR / "robots.txt").read_text().splitlines())
     assert robots.site_maps() == [SITE_ORIGIN + "/sitemap.xml"]
-    titles: Counter[str] = Counter()
-    descriptions: Counter[str] = Counter()
+    robot_source = (DOCS_DIR / "robots.txt").read_text()
+    assert all(f"User-agent: {bot}\nAllow: /" in robot_source for bot in CRAWLERS)
+    metadata = defaultdict(Counter)
     edges = defaultdict(set)
     external = set()
     count = 0
@@ -148,21 +231,31 @@ def check(strict: bool = False):
         assert len(page.values["title"]) == len(page.values["h1"]) == 1, route
         assert page.values["title"][0] and page.values["h1"][0], route
         assert page.headings[0] == 1 and all(b <= a+1 for a,b in zip(page.headings,page.headings[1:])), route
-        titles[page.values["title"][0]] += 1
-        descriptions[page.meta["description"]] += 1
+        for key, limit in METADATA_WIDTH.items():
+            value = page.values[key][0] if key == "title" else page.meta[key]
+            width = sum(2 if east_asian_width(char) in ("W", "F") else 1 for char in value)
+            assert 0 < width <= limit, (route, key, width)
+            metadata[key][value] += 1
         assert len(page.ids) == len(set(page.ids)), route
         assert not any("noindex" in page.meta.get(k, "").lower() for k in ("robots", "googlebot", "bingbot")), route
-        assert all(robots.can_fetch(bot, canonical) for bot in ("Googlebot", "Bingbot", "OAI-SearchBot")), route
+        assert all(robots.can_fetch(bot, canonical) for bot in CRAWLERS), route
         assert page.meta["og:url"] == canonical and all(page.meta.get(k) for k in (
             "description", "og:title", "og:description", "og:type", "og:image", "twitter:card",
             "twitter:title", "twitter:description", "twitter:image")), route
         assert page.meta["og:image:type"] == "image/png", route
+        assert page.meta["og:locale"] == OG_LOCALES[page.lang], route
+        for name in ("title", "description", "image"):
+            assert page.meta[f"og:{name}"] == page.meta[f"twitter:{name}"], route
         assert (page.meta["og:image:width"], page.meta["og:image:height"]) == ("1200", "630"), route
         assert len(page.structured) == 1 and page.structured[0]["@context"] == "https://schema.org", route
         graph = page.structured[0]["@graph"]
+        check_structured_data(graph, page, canonical, entries)
         assert any(n.get("@id") == canonical + "#page" for n in graph), route
         assert page.updated == [dates[canonical]], route
         modified = date.fromisoformat(dates[canonical])
+        page_key = route.removeprefix(next(cfg["prefix"] for cfg in LANGUAGES if cfg["id"] == page.lang))
+        if page_key.startswith("/vs/"):
+            assert page.comparison_months == [modified.isoformat()[:7]], route
         for node in graph:
             if node["@type"] in ("Article", "TechArticle", "FAQPage", "WebPage"):
                 assert node["dateModified"] == modified.isoformat(), route
@@ -170,8 +263,16 @@ def check(strict: bool = False):
         markdown_url = canonical + "index.md"
         assert page.markdown == [markdown_url], route
         markdown = (DOCS_DIR / route.lstrip("/") / "index.md").read_text(encoding="utf-8")
+        check_facts(Path(route) / "index.md", markdown)
+        check_text_links(markdown, canonical, pages)
         assert f"[HTML]({canonical})" in markdown and f'# {page.values["h1"][0]}' in markdown, route
         assert page.updated[0] in markdown, route
+        if page.lang != "zh-Hans":
+            assert not any(amount in markdown for amount in paid_prices("CN")), route
+        if page.lang.startswith("zh-"):
+            assert not any(amount in markdown for amount in paid_prices("US")), route
+        if route in ("/zh/", "/zh/faq/", "/zh/vs/"):
+            assert all(amount in markdown for amount in paid_prices("CN")), route
         for url in [*page.links, *page.assets, page.meta["og:image"], page.meta["twitter:image"]]:
             dst = urlsplit(urljoin(canonical, url))
             if dst.scheme not in ("http", "https"):
@@ -179,6 +280,7 @@ def check(strict: bool = False):
             if dst.netloc != urlsplit(SITE_ORIGIN).netloc:
                 external.add(url)
                 continue
+            assert dst.scheme == "https", (route, url)
             count += 1
             if dst.path in pages:
                 if url in page.links:
@@ -186,8 +288,16 @@ def check(strict: bool = False):
                 assert not dst.fragment or unquote(dst.fragment) in pages[dst.path].ids, (route, url)
             else:
                 assert (DOCS_DIR / unquote(dst.path.lstrip("/"))).is_file(), (route, url)
-    assert titles and max(titles.values()) == 1, [t for t,n in titles.items() if n>1]
-    assert descriptions and max(descriptions.values()) == 1, [d for d,n in descriptions.items() if n>1]
+    for key, counts in metadata.items():
+        assert len(counts) == len(pages), (key, [value for value, count in counts.items() if count > 1])
+    redirect_lines = (DOCS_DIR / "_redirects").read_text().splitlines()[1:]
+    redirects = {}
+    for line in redirect_lines:
+        alias, target, status = line.split()
+        assert status == "308" and alias not in pages and target in pages and alias not in redirects, line
+        redirects[alias] = target
+    for route in pages.keys() - {"/"}:
+        assert redirects[route.rstrip("/")] == redirects[route + "index.html"] == route
     seen = set()
     todo = ["/"]
     while todo:
@@ -224,10 +334,10 @@ def check(strict: bool = False):
             index = DOCS_DIR / prefix.lstrip("/") / name
             assert 0 < index.stat().st_size <= limit, index
             body = index.read_text(encoding="utf-8")
-            for href in re.findall(r"\]\((https?://[^)]+)\)", body):
-                if href.startswith(SITE_ORIGIN + "/"):
-                    path = urlsplit(href).path
-                    assert path in pages or (DOCS_DIR / path.lstrip("/")).is_file(), (index, href)
+            check_facts(index, body)
+            check_text_links(body, index, pages)
+            if cfg["id"] == "zh-Hans":
+                assert all(amount in body for amount in paid_prices("CN")), index
     english_index = (DOCS_DIR / "llms.txt").read_text(encoding="utf-8")
     assert all(SITE_ORIGIN + cfg["prefix"] + "/llms.txt)" in english_index for cfg in LANGUAGES[1:])
     for tool in catalog:
@@ -239,8 +349,9 @@ def check(strict: bool = False):
         schema = tool["inputSchema"]
         example = note["example"]
         assert set(schema.get("required", [])) <= example.keys() <= schema["properties"].keys(), name
-    print(f"{len(pages)} reachable routes, {count} local links/assets, {len(catalog)} documented tools, "
-          f"{len(external)} external destinations. Titles, descriptions, alternates, robots, JSON-LD and sitemap OK.")
+    print(f"{len(pages)} reachable routes and JSON-LD blocks, {count} local links/assets, "
+          f"{len(redirects)} permanent redirects, {len(catalog)} documented tools. "
+          "Facts, FAQ parity, metadata, crawlers, sitemap and LLM links OK.")
     return pages, external
 
 

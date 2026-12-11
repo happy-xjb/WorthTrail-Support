@@ -27,6 +27,7 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:locale" content="nl_NL">
   <meta property="og:title" content="Vergelijk WorthTrail met andere apps voor vermogen en beleggingen">
   <meta property="og:description" content="Objectieve vergelijking van WorthTrail met Portfolio Performance, Parqet, getquin, Finary, Sharesight, Snowball Analytics, Monarch Money, Copilot Money en Kubera.">
   <meta property="og:url" content="https://worthtrail.app/nl/vs/">
@@ -39,10 +40,29 @@
   <meta name="twitter:title" content="Vergelijk WorthTrail met andere apps voor vermogen en beleggingen">
   <meta name="twitter:description" content="Objectieve vergelijking van WorthTrail met Portfolio Performance, Parqet, getquin, Finary, Sharesight, Snowball Analytics, Monarch Money, Copilot Money en Kubera.">
   <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
+  <meta name="twitter:image:alt" content="WorthTrail">
   <link rel="stylesheet" href="/assets/style.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Overzicht",
+          "item": "https://worthtrail.app/nl/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "WorthTrail vergeleken met populaire vermogenstrackers",
+          "item": "https://worthtrail.app/nl/vs/"
+        }
+      ],
+      "@id": "https://worthtrail.app/nl/vs/#breadcrumbs"
+    },
     {
       "@type": "WebPage",
       "@id": "https://worthtrail.app/nl/vs/#page",
@@ -55,6 +75,9 @@
       },
       "about": {
         "@id": "https://worthtrail.app/#application"
+      },
+      "breadcrumb": {
+        "@id": "https://worthtrail.app/nl/vs/#breadcrumbs"
       },
       "datePublished": "2026-11-27",
       "dateModified": "2026-12-12"
@@ -145,40 +168,42 @@
   <div class="page-sections container">
     <section class="section-compact">
       <h2>Vergelijking naast elkaar</h2>
+      <p class="comparison-updated">Laatst bijgewerkt: <time datetime="2026-12">2026-12</time></p>
+      <p><em>Opmerking: prijzen en functies van derden zijn richtwaarden en kunnen wijzigen; controleer altijd de officiële website.</em></p>
+      <p class="pricing-note">Referentieprijzen voor de VS. App Store-prijzen kunnen per regio verschillen door wisselkoersen en belastingen. De prijs in de App Store is bepalend.</p>
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>Onderdeel</th><th>WorthTrail</th><th>Monarch Money</th><th>Copilot Money</th><th>Kubera</th><th>Spreadsheets</th></tr>
+            <tr><th scope="col">Onderdeel</th><th scope="col">WorthTrail</th><th scope="col">Monarch Money</th><th scope="col">Copilot Money</th><th scope="col">Kubera</th><th scope="col">Spreadsheets</th></tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>Bankkoppeling / Plaid</strong></td><td><strong>Geen (zonder banklogin)</strong></td><td>Kernfunctie (Plaid / MX / Finicity)</td><td>Kernfunctie (Plaid / aggregators)</td><td>Kernfunctie (meerdere aggregators)</td><td>Handmatig (tenzij scripts)</td>
+              <th scope="row">Bankkoppeling / Plaid</th><td><strong>Geen (zonder banklogin)</strong></td><td>Kernfunctie (Plaid / MX / Finicity)</td><td>Kernfunctie (Plaid / aggregators)</td><td>Kernfunctie (meerdere aggregators)</td><td>Handmatig (tenzij scripts)</td>
             </tr>
             <tr>
-              <td><strong>Gegevensopslag</strong></td><td><strong>Lokaal SwiftData + optioneel privé iCloud</strong></td><td>Cloud van aanbieder</td><td>Cloud van aanbieder</td><td>Cloud van aanbieder</td><td>Lokaal of cloudopslag</td>
+              <th scope="row">Gegevensopslag</th><td><strong>Lokaal SwiftData + optioneel privé iCloud</strong></td><td>Cloud van aanbieder</td><td>Cloud van aanbieder</td><td>Cloud van aanbieder</td><td>Lokaal of cloudopslag</td>
             </tr>
             <tr>
-              <td><strong>Meerdere valuta&#x27;s &amp; beurzen</strong></td><td><strong>Ingebouwd multivaluta; wereldwijde aandelen, ETF's, crypto, deposito's</strong></td><td>Vooral VS / Canada</td><td>Vooral VS</td><td>Sterk globaal &amp; multivaluta</td><td>Handmatig / eigen formules</td>
+              <th scope="row">Meerdere valuta&#x27;s &amp; beurzen</th><td><strong>Ingebouwd multivaluta; wereldwijde aandelen, ETF's, crypto, deposito's</strong></td><td>Vooral VS / Canada</td><td>Vooral VS</td><td>Sterk globaal &amp; multivaluta</td><td>Handmatig / eigen formules</td>
             </tr>
             <tr>
-              <td><strong>Budgetteren &amp; bankuitgaven</strong></td><td>Geen huishoudboekje</td><td><strong>Sterk</strong></td><td><strong>Sterk</strong></td><td>Geen huishoudboekje</td><td>Handmatig</td>
+              <th scope="row">Budgetteren &amp; bankuitgaven</th><td>Geen huishoudboekje</td><td><strong>Sterk</strong></td><td><strong>Sterk</strong></td><td>Geen huishoudboekje</td><td>Handmatig</td>
             </tr>
             <tr>
-              <td><strong>Dividenden, FIRE &amp; herbalanceren</strong></td><td><strong>Ingebouwd</strong></td><td>Basisdoelen</td><td>Basisbeleggingen</td><td>Focus vermogen &amp; IRR</td><td>Eigen formules</td>
+              <th scope="row">Dividenden, FIRE &amp; herbalanceren</th><td><strong>Ingebouwd</strong></td><td>Basisdoelen</td><td>Basisbeleggingen</td><td>Focus vermogen &amp; IRR</td><td>Eigen formules</td>
             </tr>
             <tr>
-              <td><strong>MCP-verbinding</strong></td><td><strong>Lokale MCP op het apparaat (loopback op Mac of privénetwerk op iPhone en iPad)</strong></td><td>MCP op afstand via de cloud (lezen en goedgekeurde wijzigingen)</td><td>MCP op afstand via de cloud (alleen lezen)</td><td>MCP op afstand via de cloud (aangepaste Claude-connector)</td><td>Zelf opzetten</td>
+              <th scope="row">MCP-verbinding</th><td><strong>Lokale MCP op het apparaat (loopback op Mac of privénetwerk op iPhone en iPad)</strong></td><td>MCP op afstand via de cloud (lezen en goedgekeurde wijzigingen)</td><td>MCP op afstand via de cloud (alleen lezen)</td><td>MCP op afstand via de cloud</td><td>Zelf opzetten</td>
             </tr>
             <tr>
-              <td><strong>Prijsmodel</strong></td><td><strong>Gratis (10 items, alles); $2,99/m, $19,99/j of $49,99 eenmalig</strong></td><td>Alleen abonnement (~$99,99/jr)</td><td>Alleen abonnement (~$95/jr)</td><td>Alleen abonnement (~$199+/jr)</td><td>Gratis / Office-pakket</td>
+              <th scope="row">Prijsmodel</th><td><strong>Gratis (10 items, alles); US$2.99/m, US$19.99/j of US$49.99 eenmalig</strong></td><td>Core: US$99.99 / jaar · Plus: US$199.99 / jaar</td><td>Alleen abonnement (~$95/jr)</td><td>Essentials: US$250 / jaar · Black: US$2,500 / jaar</td><td>Gratis / Office-pakket</td>
             </tr>
             <tr>
-              <td><strong>Platformen</strong></td><td>iPhone, iPad, Mac</td><td>Web, iOS, Android</td><td>iOS, Mac, Web</td><td>Web, iOS, Android</td><td>Platformonafhankelijk</td>
+              <th scope="row">Platformen</th><td>iPhone, iPad, Mac</td><td>Web, iOS, Android</td><td>iOS, Mac, Web</td><td>Web (PWA · iPhone / Android)</td><td>Platformonafhankelijk</td>
             </tr>
           </tbody>
         </table>
       </div>
-      <p><em>Opmerking: prijzen en functies van derden zijn richtwaarden en kunnen wijzigen; controleer altijd de officiële website.</em></p>
     </section>
 
     <section class="section-compact" id="european-trackers">
@@ -187,23 +212,23 @@
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>Onderdeel</th><th>WorthTrail</th><th>Portfolio Performance</th><th>Parqet / getquin</th><th>Finary</th><th>Sharesight / Snowball</th></tr>
+            <tr><th scope="col">Onderdeel</th><th scope="col">WorthTrail</th><th scope="col">Portfolio Performance</th><th scope="col">Parqet / getquin</th><th scope="col">Finary</th><th scope="col">Sharesight / Snowball</th></tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>Account &amp;amp; brokersync</strong></td><td><strong>Geen account, geen banklogin</strong></td><td>Handmatig / PDF- &amp; CSV-import (geen cloud)</td><td>Cloudaccount; PDF-import / brokersync</td><td>Cloudaccount; EU-bank- &amp; brokerkoppeling</td><td>Cloudaccount; brokerimport / sync</td>
+              <th scope="row">Account &amp;amp; brokersync</th><td><strong>Geen account, geen banklogin</strong></td><td>Handmatig / PDF- &amp; CSV-import (geen cloud)</td><td>Cloudaccount; PDF-import / brokersync</td><td>Cloudaccount; EU-bank- &amp; brokerkoppeling</td><td>Cloudaccount; brokerimport / sync</td>
             </tr>
             <tr>
-              <td><strong>Gegevensopslag</strong></td><td><strong>Lokaal SwiftData + optioneel privé iCloud</strong></td><td>Lokaal XML-bestand op desktop</td><td>Cloud van aanbieder</td><td>Cloud van aanbieder</td><td>Cloud van aanbieder</td>
+              <th scope="row">Gegevensopslag</th><td><strong>Lokaal SwiftData + optioneel privé iCloud</strong></td><td>Lokaal XML-bestand op desktop</td><td>Cloud van aanbieder</td><td>Cloud van aanbieder</td><td>Cloud van aanbieder</td>
             </tr>
             <tr>
-              <td><strong>Vermogensbereik</strong></td><td><strong>Volledig nettovermogen: aandelen, ETF's, crypto, spaardeposito's, contanten, vastgoed &amp; schulden</strong></td><td>Diepgaande beleggingsboekhouding</td><td>Vooral aandelenportefeuilles &amp; dividend</td><td>Volledig vermogen + kostenscanner</td><td>Vooral aandelen, ETF's &amp; dividend</td>
+              <th scope="row">Vermogensbereik</th><td><strong>Volledig nettovermogen: aandelen, ETF's, crypto, spaardeposito's, contanten, vastgoed &amp; schulden</strong></td><td>Diepgaande beleggingsboekhouding</td><td>Vooral aandelenportefeuilles &amp; dividend</td><td>Volledig vermogen + kostenscanner</td><td>Vooral aandelen, ETF's &amp; dividend</td>
             </tr>
             <tr>
-              <td><strong>Mobiel &amp;amp; Mac-ervaring</strong></td><td><strong>Native iPhone, iPad, Mac + lokale MCP</strong></td><td>Desktop-first (Java); bijbehorende mobiele app</td><td>Web + mobiele apps</td><td>Web + mobiele apps</td><td>Web-first + mobiele apps</td>
+              <th scope="row">Mobiel &amp;amp; Mac-ervaring</th><td><strong>Native iPhone, iPad, Mac + lokale MCP</strong></td><td>Desktop-first (Java); bijbehorende mobiele app</td><td>Web + mobiele apps</td><td>Web + mobiele apps</td><td>Web-first + mobiele apps</td>
             </tr>
             <tr>
-              <td><strong>Prijsmodel</strong></td><td><strong>Gratis (10 items, alles); $2,99/m, $19,99/j of $49,99 eenmalig</strong></td><td>Gratis open-source desktop (betaalde sync mobiel)</td><td>Freemium; abonnementen (~€60–€150+/jr)</td><td>Freemium; Finary Plus (~€149+/jr)</td><td>Freemium; abonnementen (~$150–$300+/jr)</td>
+              <th scope="row">Prijsmodel</th><td><strong>Gratis (10 items, alles); US$2.99/m, US$19.99/j of US$49.99 eenmalig</strong></td><td>Gratis open-source desktop (betaalde sync mobiel)</td><td>Freemium; abonnementen (~€60–€150+/jr)</td><td>Freemium; Finary Plus (~€149+/jr)</td><td>Freemium; abonnementen (~$150–$300+/jr)</td>
             </tr>
           </tbody>
         </table>
@@ -214,7 +239,7 @@
       <h2>WorthTrail vs Monarch Money</h2>
       <ul>
         <li><strong>Kies Monarch Money</strong> als u in de VS of Canada woont en automatische banktransacties, huishoudbudgetten en web/Android-toegang wilt.</li>
-        <li><strong>Kies WorthTrail</strong> als u geen bankinlog wilt delen, in meerdere valuta's of Europese/wereldwijde markten belegt, lokale iCloud-opslag verkiest en een eenmalige aankoop ($49,99) prefereert.</li>
+        <li><strong>Kies WorthTrail</strong> als u geen bankinlog wilt delen, in meerdere valuta's of Europese/wereldwijde markten belegt, lokale iCloud-opslag verkiest en een eenmalige aankoop (US$49.99) prefereert.</li>
       </ul>
     </section>
     <section id="copilot">
@@ -249,14 +274,14 @@
       <h2>WorthTrail vs Parqet &amp; getquin</h2>
       <ul>
         <li><strong>Kies Parqet of getquin</strong> als u een Europees webdashboard zoekt met broker-PDF-import, Open Banking of een beleggingscommunity (getquin).</li>
-        <li><strong>Kies WorthTrail</strong> als u <strong>geen externe cloud en geen account</strong> wilt, naast beleggingen ook spaardeposito's, contanten, vastgoed en hypotheken volgt en liever eenmalig $49,99 betaalt.</li>
+        <li><strong>Kies WorthTrail</strong> als u <strong>geen externe cloud en geen account</strong> wilt, naast beleggingen ook spaardeposito's, contanten, vastgoed en hypotheken volgt en liever eenmalig US$49.99 betaalt.</li>
       </ul>
     </section>
     <section id="finary">
       <h2>WorthTrail vs Finary</h2>
       <ul>
         <li><strong>Kies Finary</strong> als u automatische Europese bank- en brokeraggregatie, kostenscans en een webportaal wilt.</li>
-        <li><strong>Kies WorthTrail</strong> als u geen bankinloggegevens wilt delen, lokale SwiftData + privé iCloud verkiest, native Apple-snelheid met lokale MCP wilt en $19,99/jaar of $49,99 eenmalig verkiest boven €149+/jaar.</li>
+        <li><strong>Kies WorthTrail</strong> als u geen bankinloggegevens wilt delen, lokale SwiftData + privé iCloud verkiest, native Apple-snelheid met lokale MCP wilt en US$19.99/jaar of US$49.99 eenmalig verkiest boven €149+/jaar.</li>
       </ul>
     </section>
     <section id="sharesight-snowball">
@@ -288,6 +313,7 @@
         <a href="/nl/mcp/">Lokale MCP</a>
         <a href="/nl/privacy/">Privacybeleid</a>
         <a href="/nl/support/">Ondersteuning</a>
+        <a href="/nl/guides/">Handleidingen</a>
         <a href="/nl/mcp/tools/">Overzicht van MCP-tools</a>
         <a href="/nl/changelog/">Versiegeschiedenis</a>
         <a href="/nl/llms.txt">llms.txt</a>

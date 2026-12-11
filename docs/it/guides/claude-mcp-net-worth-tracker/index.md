@@ -39,4 +39,4 @@ I batch di transazioni native sono arrivati su Mac in 1.4.64. Le sessioni LAN iP
 
 [Scarica su App Store](https://apps.apple.com/app/id6777620163)
 
-Aggiornato il 2026-12-11
+Aggiornato il 2026-12-12

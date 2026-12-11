@@ -64,7 +64,7 @@ Deze tool toont een voorbeeld voordat de volgende wijziging wordt vastgelegd: he
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo` · `asset_id`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string Vereist | ISO-valutacode. |
 | `name` | string Vereist | Naam van item. maxLength = 100 / minLength = 1 |
 | `price` | number Vereist | Actuele waarde per eenheid. exclusiveMinimum = 0 |
@@ -99,7 +99,7 @@ Deze tool toont een voorbeeld voordat de volgende wijziging wordt vastgelegd: he
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo` · `asset_id`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `quantity` | number Vereist | Eenheden vastgehouden. exclusiveMinimum = 0 |
 | `result_id` | string Vereist | Van search_assets, zoals yahooFinance-ETN. |
 | `allow_duplicate` | boolean Optioneel | Standaard ingesteld op false, waardoor een reeds bestaande vermelding wordt geweigerd. true voegt een afzonderlijke positie van dezelfde vermelding toe, zoals een positie in een ander account. |
@@ -134,7 +134,7 @@ Controleert vóór het opnemen van maximaal 50 geciteerde openingsposities. Een 
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo` · `asset_ids`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `items` | array[object] Vereist |  maxItems = 50 / minItems = 1 |
 | `items[].quantity` | number Vereist | Eenheden vastgehouden. exclusiveMinimum = 0 |
 | `items[].result_id` | string Vereist | Van search_assets, zoals yahooFinance-ETN. |
@@ -174,7 +174,7 @@ Deze tool toont een voorbeeld voordat het de volgende wijziging registreert: de 
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Vereist | Een open positie (geen contant geld of een termijndeposito), vanaf list_positions. |
 | `cash_account_id` | string Optioneel | Optionele geldrekening in dezelfde valuta die de opbrengst ontvangt. |
 | `date` | string Optioneel | Wanneer het gebeurde: ISO 8601 (lokale tijd als er geen tijdsverschil is), of YYYY-MM-DD voor de middag van die dag. Standaard ingesteld op nu. Kan niet in de toekomst. |
@@ -204,7 +204,7 @@ Deze tool toont een voorbeeld voordat het de volgende wijziging registreert: per
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Vereist | Vanaf list_positions. |
 | `confirmation` | string Optioneel | De code uit de preview van deze tool. Laat het weg om het voorbeeld te krijgen. |
 
@@ -228,7 +228,7 @@ Deze tool toont een voorbeeld voordat de volgende wijziging wordt vastgelegd: he
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Vereist | Het handmatig gewaardeerde actief. |
 | `record_id` | string Vereist | Vanaf list_asset_prices. |
 | `confirmation` | string Optioneel | De code uit de preview van deze tool. Laat het weg om het voorbeeld te krijgen. |
@@ -254,7 +254,7 @@ Deze tool toont een voorbeeld voordat de volgende wijziging wordt vastgelegd: he
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `group_id` | string Vereist | Vanaf list_tags. |
 | `confirmation` | string Optioneel | De code uit de preview van deze tool. Laat het weg om het voorbeeld te krijgen. |
 
@@ -278,7 +278,7 @@ Het antwoord bevat de prijsgeschiedenis en record-ID's voor een handmatig gewaar
 Resultaatvelden (indien van toepassing) · `asset` · `currency` · `current_price` · `prices`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Vereist | Een handmatig gewaardeerd actief, vanaf list_positions. |
 
 ### Voorbeeldaanroep · tools/call
@@ -301,7 +301,7 @@ Het antwoord bevat gesloten posities en verrekende deposito's met sluitingsdata 
 Resultaatvelden (indien van toepassing) · `positions` · `next_offset`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `end_date` | string Optioneel | Op of vóór deze dag gesloten. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `limit` | integer Optioneel | Standaard ingesteld op 200. maximum = 2000 / minimum = 1 |
 | `offset` | integer Optioneel | Rijen om over te slaan, voor de volgende pagina. Standaard ingesteld op 0. minimum = 0 |
@@ -327,7 +327,7 @@ Het antwoord bevat een gepagineerde geschiedenis van verwijderde activa en passi
 Resultaatvelden (indien van toepassing) · `records` · `next_offset`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `limit` | integer Optioneel | Standaard ingesteld op 200. maximum = 2000 / minimum = 1 |
 | `offset` | integer Optioneel | Rijen om over te slaan, voor de volgende pagina. Standaard ingesteld op 0. minimum = 0 |
 
@@ -370,7 +370,7 @@ Deze tool toont een voorbeeld voordat de volgende wijziging wordt vastgelegd: ee
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Vereist | Een handmatig gewaardeerd actief, vanaf list_positions. |
 | `price` | number Vereist | Waarde per eenheid in de valuta van het activum. exclusiveMinimum = 0 |
 | `date` | string Optioneel | De dag, YYYY-MM-DD. Standaard ingesteld op vandaag; kan niet in de toekomst liggen of voordat het activum werd toegevoegd. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -397,7 +397,7 @@ Deze tool toont een voorbeeld voordat de volgende wijziging wordt vastgelegd: he
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `name` | string Vereist | Groepsnaam, zoals Account of Risico. maxLength = 50 / minLength = 1 |
 | `tags` | array[string] Vereist | De tags van de groep, op volgorde. maxItems = 50 / minItems = 1 |
 | `group_id` | string Optioneel | Optionele groep om te bewerken, vanaf list_tags. |
@@ -427,7 +427,7 @@ Het antwoord bevat overeenkomende marktinstrumenten en resultaat-ID's. Bron en v
 Resultaatvelden (indien van toepassing) · `results`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `query` | string Vereist | Een symbool of naam, zoals AAPL, D of 贵州茅台. maxLength = 100 / minLength = 1 |
 | `currency` | string Optioneel | Optioneel valutafilter op zoekresultaten. |
 | `source` | string Optioneel | Optioneel gegevensbronfilter om alleen die bron te doorzoeken. yahooFinance · webull · binance · okx · twse · sinaFinance · bankWealth |
@@ -453,7 +453,7 @@ Deze tool toont een voorbeeld voordat de volgende wijziging wordt vastgelegd: he
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Vereist | Vanaf list_positions. |
 | `added_date` | string Optioneel | Wanneer u het actief begon aan te houden (begin van het saldo van een geldrekening), ISO 8601 of YYYY-MM-DD (middag lokale tijd). Het kan eerder of later bewegen tot aan de eerste transactie of contante invoer. Als u deze verplaatst, wordt de transactie die de positie heeft geopend niet verplaatst; verander dat met update_transaction. |
 | `name` | string Optioneel | Nieuwe naam. Voor een marktactivum gaat een lege string terug naar de marktnaam. maxLength = 100 |
@@ -482,7 +482,7 @@ Deze tool toont een voorbeeld voordat de volgende wijziging wordt vastgelegd: he
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Vereist | Een gesloten positie, vanaf list_closed_positions. |
 | `date` | string Optioneel | Wanneer het gebeurde: ISO 8601 (lokale tijd als er geen tijdsverschil is), of YYYY-MM-DD voor de middag van die dag. Standaard ingesteld op nu. Kan niet in de toekomst. |
 | `fee` | number | null Optioneel | Bijgewerkte sluitingstransactiekosten in de valuta van de positie; passeer null om te wissen. Alleen van toepassing als er een sluitingstransactie bestaat. minimum = 0 |

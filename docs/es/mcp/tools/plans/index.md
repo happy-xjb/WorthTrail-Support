@@ -63,7 +63,7 @@ Esta herramienta muestra una vista previa antes de registrar el siguiente cambio
 Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `liability_id` | string Requerido | Desde list_liabilities. |
 | `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener la vista previa. |
 
@@ -87,7 +87,7 @@ La respuesta contiene el saldo del pasivo y los registros de amortizaciones, aum
 Campos de resultados (según corresponda) · `liability` · `balance` · `state` · `transactions`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `liability_id` | string Requerido | Desde list_liabilities. |
 | `limit` | integer Opcional | El valor predeterminado es 50. maximum = 500 / minimum = 1 |
 
@@ -111,7 +111,7 @@ La respuesta contiene apariciones paginadas de planes de inversión y pago.
 Campos de resultados (según corresponda) · `runs` · `next_offset`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `end_date` | string Opcional | Vencimiento en o antes de este día. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `limit` | integer Opcional | El valor predeterminado es 200. maximum = 5000 / minimum = 1 |
 | `offset` | integer Opcional | Filas para saltar, para la página siguiente. El valor predeterminado es 0. minimum = 0 |
@@ -139,7 +139,7 @@ La respuesta contiene planes de inversión y pago, incluyendo opcionalmente plan
 Campos de resultados (según corresponda) · `plans`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `include_ended` | boolean Opcional | También enumere los planes finalizados. El valor predeterminado es false. |
 
 ### Ejemplo de llamada · tools/call
@@ -162,7 +162,7 @@ La respuesta contiene eventos del ciclo de vida de los depósitos paginados, inc
 Campos de resultados (según corresponda) · `events` · `next_offset`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Opcional | Sólo los eventos de este depósito. |
 | `limit` | integer Opcional | El valor predeterminado es 200. maximum = 5000 / minimum = 1 |
 | `offset` | integer Opcional | Filas para saltar, para la página siguiente. El valor predeterminado es 0. minimum = 0 |
@@ -187,7 +187,7 @@ La respuesta contiene depósitos a plazo, principal, tasas, vencimiento y detall
 Campos de resultados (según corresponda) · `term_deposits`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `include_closed` | boolean Opcional | También enumere los depósitos vencidos, retirados y renovados. El valor predeterminado es false. |
 
 ### Ejemplo de llamada · tools/call
@@ -208,7 +208,7 @@ Esta herramienta muestra una vista previa antes de registrar el siguiente cambio
 Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `annual_rate` | number Requerido | Tasa nominal anual como fracción: 0.0215 es 2.15%. maximum = 1 / minimum = 0 |
 | `currency` | string Requerido | Código de moneda ISO. |
 | `name` | string Requerido | Nombre del producto. maxLength = 100 / minLength = 1 |
@@ -251,7 +251,7 @@ Esta herramienta muestra una vista previa antes de registrar el siguiente cambio
 Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Requerido | Importe añadido a la deuda. exclusiveMinimum = 0 |
 | `liability_id` | string Requerido | Un pasivo activo, desde list_liabilities. |
 | `date` | string Opcional | Cuándo sucedió: ISO 8601 (hora local si no hay compensación), o YYYY-MM-DD para el mediodía de ese día. El valor predeterminado es ahora. No puede ser en el futuro. |
@@ -279,7 +279,7 @@ Esta herramienta muestra una vista previa antes de registrar el siguiente cambio
 Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Requerido | Monto reembolsado; no más de lo que se debe. exclusiveMinimum = 0 |
 | `liability_id` | string Requerido | Un pasivo activo, desde list_liabilities. |
 | `cash_account_id` | string Opcional | Cuenta de efectivo opcional de donde sale el reembolso. |
@@ -308,7 +308,7 @@ Esta herramienta muestra una vista previa antes de registrar el siguiente cambio
 Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Opcional | Dinero por compra, o unidades con fixed_quantity. Requerido para un nuevo plan. exclusiveMinimum = 0 |
 | `amount_mode` | string Opcional | Invierte una cantidad fija de dinero (por defecto) o compra una cantidad fija de unidades. fixed_amount · fixed_quantity |
 | `asset_id` | string Opcional | La posición para comprar, desde list_positions. Requerido para un nuevo plan. |
@@ -345,7 +345,7 @@ Esta herramienta muestra una vista previa antes de registrar el siguiente cambio
 Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `allows_negative_cash` | boolean Opcional | Siga pagando cuando la cuenta de efectivo baje de cero. El valor predeterminado es false. |
 | `amount` | number Opcional | Cantidad reembolsada cada vez. Requerido para un nuevo plan. exclusiveMinimum = 0 |
 | `cash_account_id` | string Opcional | Opcional cuenta de efectivo en la misma moneda que paga; null lo elimina al editar. |
@@ -381,7 +381,7 @@ Esta herramienta muestra una vista previa antes de registrar el siguiente cambio
 Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `balance` | number Requerido | El monto adeudado en esa fecha. minimum = 0 |
 | `liability_id` | string Requerido | Desde list_liabilities. |
 | `date` | string Opcional | Cuándo sucedió: ISO 8601 (hora local si no hay compensación), o YYYY-MM-DD para el mediodía de ese día. El valor predeterminado es ahora. No puede ser en el futuro. |
@@ -409,7 +409,7 @@ Esta herramienta muestra una vista previa antes de registrar el siguiente cambio
 Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `plan_id` | string Requerido | Desde list_recurring_plans. |
 | `state` | string Requerido |  paused · active · ended |
 | `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener la vista previa. |
@@ -435,7 +435,7 @@ Esta herramienta muestra una vista previa antes de registrar el siguiente cambio
 Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Requerido | El depósito es de asset_id, a partir de list_term_deposits. |
 | `kind` | string Requerido |  maturity · full_withdrawal · partial_withdrawal |
 | `cash_account_id` | string Opcional | Opcional cuenta de efectivo en la misma moneda que recibe el dinero. |
@@ -469,7 +469,7 @@ Esta herramienta muestra una vista previa antes de registrar el siguiente cambio
 Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `liability_id` | string Requerido | Desde list_liabilities. |
 | `name` | string Opcional | Nuevo nombre. maxLength = 100 / minLength = 1 |
 | `notes` | string Opcional | Notas opcionales que se muestran en WorthTrail. maxLength = 500 |

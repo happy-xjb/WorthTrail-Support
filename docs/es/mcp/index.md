@@ -41,7 +41,9 @@ claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/m
   --header "Authorization: Bearer YOUR_TOKEN"
 ````
 
-### Codex (`~/.codex/config.toml`)
+### Codex
+
+`~/.codex/config.toml` · `%USERPROFILE%\.codex\config.toml`
 
 ````
 [mcp_servers.worthtrail]

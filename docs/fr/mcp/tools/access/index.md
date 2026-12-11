@@ -62,7 +62,7 @@ Cet outil affiche un aperçu avant d'enregistrer la modification suivante : annu
 Champs de résultat (le cas échéant) · `status` · `preview`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `change_id` | string Obligatoire | À partir du list_agent_changes. |
 | `confirmation` | string Facultatif | Le code de l'aperçu de cet outil. Omettez-le pour obtenir l’aperçu. |
 
@@ -86,7 +86,7 @@ Cet outil affiche un aperçu avant d'enregistrer la modification suivante : soum
 Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `confirmation` | string Facultatif | Le code de l'aperçu de cet outil. Omettez-le pour obtenir l’aperçu. |
 
 ### Exemple d’appel · tools/call

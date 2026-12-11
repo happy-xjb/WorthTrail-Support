@@ -64,7 +64,7 @@ Dette værktøj viser et eksempel, før det registrerer følgende ændring: opre
 Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_undo` · `asset_id`
 
 | Parameter | Type og krav | Betydning, standarder og begrænsninger |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string Påkrævet | ISO valutakode. |
 | `name` | string Påkrævet | Aktivets navn. maxLength = 100 / minLength = 1 |
 | `price` | number Påkrævet | Aktuel værdi pr. enhed. exclusiveMinimum = 0 |
@@ -99,7 +99,7 @@ Dette værktøj viser et eksempel, før det registrerer følgende ændring: åbn
 Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_undo` · `asset_id`
 
 | Parameter | Type og krav | Betydning, standarder og begrænsninger |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `quantity` | number Påkrævet | Afholdte enheder. exclusiveMinimum = 0 |
 | `result_id` | string Påkrævet | Fra search_assets, såsom yahooFinance-ETN. |
 | `allow_duplicate` | boolean Valgfrit | Standard er false, hvilket afviser en notering, der allerede er afholdt. true tilføjer en separat position for den samme liste, såsom en på en anden konto. |
@@ -134,7 +134,7 @@ Kontroller før registrering af op til 50 citerede åbningspositioner. En vellyk
 Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_undo` · `asset_ids`
 
 | Parameter | Type og krav | Betydning, standarder og begrænsninger |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `items` | array[object] Påkrævet |  maxItems = 50 / minItems = 1 |
 | `items[].quantity` | number Påkrævet | Afholdte enheder. exclusiveMinimum = 0 |
 | `items[].result_id` | string Påkrævet | Fra search_assets, såsom yahooFinance-ETN. |
@@ -174,7 +174,7 @@ Dette værktøj viser et eksempel, før det registrerer følgende ændring: lukn
 Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type og krav | Betydning, standarder og begrænsninger |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Påkrævet | En åben position (ikke kontanter eller et tidsindskud) fra list_positions. |
 | `cash_account_id` | string Valgfrit | Valgfri kontantkonto i samme valuta, der modtager provenuet. |
 | `date` | string Valgfrit | Hvornår det skete: ISO 8601 (lokal tid, hvis ingen forskydning) eller YYYY-MM-DD for middag den dag. Standard til nu. Kan ikke være i fremtiden. |
@@ -204,7 +204,7 @@ Dette værktøj viser et eksempel, før det registrerer følgende ændring: perm
 Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type og krav | Betydning, standarder og begrænsninger |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Påkrævet | Fra list_positions. |
 | `confirmation` | string Valgfrit | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
 
@@ -228,7 +228,7 @@ Dette værktøj viser en forhåndsvisning, før det registrerer følgende ændri
 Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type og krav | Betydning, standarder og begrænsninger |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Påkrævet | Det manuelt værdisatte aktiv. |
 | `record_id` | string Påkrævet | Fra list_asset_prices. |
 | `confirmation` | string Valgfrit | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
@@ -254,7 +254,7 @@ Dette værktøj viser et eksempel, før det registrerer følgende ændring: slet
 Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type og krav | Betydning, standarder og begrænsninger |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `group_id` | string Påkrævet | Fra list_tags. |
 | `confirmation` | string Valgfrit | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
 
@@ -278,7 +278,7 @@ Svaret indeholder prishistorik og registrerings-id'er for et manuelt værdisat a
 Resultatfelter (hvis relevant) · `asset` · `currency` · `current_price` · `prices`
 
 | Parameter | Type og krav | Betydning, standarder og begrænsninger |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Påkrævet | Et manuelt værdisat aktiv fra list_positions. |
 
 ### Eksempel på kald · tools/call
@@ -301,7 +301,7 @@ Besvarelsen indeholder lukkede positioner og afviklede indlån med lukkedatoer o
 Resultatfelter (hvis relevant) · `positions` · `next_offset`
 
 | Parameter | Type og krav | Betydning, standarder og begrænsninger |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `end_date` | string Valgfrit | Lukket på eller før denne dag. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `limit` | integer Valgfrit | Standard er 200. maximum = 2000 / minimum = 1 |
 | `offset` | integer Valgfrit | Rækker at springe over til næste side. Standard er 0. minimum = 0 |
@@ -327,7 +327,7 @@ Svaret indeholder en sideoversigt over slettede aktiver og passiver og tilhøren
 Resultatfelter (hvis relevant) · `records` · `next_offset`
 
 | Parameter | Type og krav | Betydning, standarder og begrænsninger |
-| --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `limit` | integer Valgfrit | Standard er 200. maximum = 2000 / minimum = 1 |
 | `offset` | integer Valgfrit | Rækker at springe over til næste side. Standard er 0. minimum = 0 |
 
@@ -370,7 +370,7 @@ Dette værktøj viser et eksempel, før det registrerer følgende ændring: en m
 Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type og krav | Betydning, standarder og begrænsninger |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Påkrævet | Et manuelt værdisat aktiv fra list_positions. |
 | `price` | number Påkrævet | Værdi pr. enhed i aktivets valuta. exclusiveMinimum = 0 |
 | `date` | string Valgfrit | Dagen, YYYY-MM-DD. Standard til i dag; kan ikke være i fremtiden eller før aktivet blev tilføjet. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -397,7 +397,7 @@ Dette værktøj viser et eksempel, før det registrerer følgende ændring: opre
 Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type og krav | Betydning, standarder og begrænsninger |
-| --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `name` | string Påkrævet | Gruppenavn, såsom konto eller risiko. maxLength = 50 / minLength = 1 |
 | `tags` | array[string] Påkrævet | Gruppens tags, i rækkefølge. maxItems = 50 / minItems = 1 |
 | `group_id` | string Valgfrit | Valgfri gruppe at redigere, fra list_tags. |
@@ -427,7 +427,7 @@ Svaret indeholder matchede markedsinstrumenter og resultat-id'er. Kilde og valut
 Resultatfelter (hvis relevant) · `results`
 
 | Parameter | Type og krav | Betydning, standarder og begrænsninger |
-| --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `query` | string Påkrævet | Et symbol eller navn, såsom AAPL, D eller 贵州茅台. maxLength = 100 / minLength = 1 |
 | `currency` | string Valgfrit | Valgfrit valutafilter på søgeresultater. |
 | `source` | string Valgfrit | Valgfrit datakildefilter for kun at søge efter den kilde. yahooFinance · webull · binance · okx · twse · sinaFinance · bankWealth |
@@ -453,7 +453,7 @@ Dette værktøj viser et eksempel, før det registrerer følgende ændring: ænd
 Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type og krav | Betydning, standarder og begrænsninger |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Påkrævet | Fra list_positions. |
 | `added_date` | string Valgfrit | Da du begyndte at holde aktivet (en kontantkontos saldo starter), ISO 8601 eller YYYY-MM-DD (middag lokal tid). Det kan flytte tidligere eller senere kun op til dets første handel eller kontantindgang. At flytte den flytter ikke den handel, der åbnede positionen; ændre det med update_transaction. |
 | `name` | string Valgfrit | Nyt navn. For et markedsaktiv går en tom streng tilbage til markedsnavnet. maxLength = 100 |
@@ -482,7 +482,7 @@ Dette værktøj viser et eksempel, før det registrerer følgende ændring: redi
 Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type og krav | Betydning, standarder og begrænsninger |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Påkrævet | En lukket position fra list_closed_positions. |
 | `date` | string Valgfrit | Hvornår det skete: ISO 8601 (lokal tid, hvis ingen forskydning) eller YYYY-MM-DD for middag den dag. Standard til nu. Kan ikke være i fremtiden. |
 | `fee` | number | null Valgfrit | Opdateret afsluttende transaktionsgebyr i positionens valuta; videregive null for at rydde. Gælder kun, når der eksisterer en lukkehandel. minimum = 0 |

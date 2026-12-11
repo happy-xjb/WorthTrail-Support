@@ -65,7 +65,7 @@ Esta herramienta muestra una vista previa antes de registrar el siguiente cambio
 Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Requerido | La posición de opción abierta, desde list_positions. |
 | `adjust_stock_cost_by_premium` | boolean Opcional | Al comprar acciones, transfiera la prima neta de la opción a la base de costo de la acción (convención de IBKR) y establezca las pérdidas y ganancias realizadas de la opción en 0. El valor predeterminado es true. |
 | `cash_account_id` | string Opcional | Cuenta de efectivo opcional en la misma moneda que paga las acciones adquiridas o recibe el producto de la venta. |
@@ -100,7 +100,7 @@ Esta herramienta muestra una vista previa antes de registrar el siguiente cambio
 Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Requerido | La posición de opción abierta, desde list_positions. |
 | `date` | string Opcional | Cuándo sucedió: ISO 8601 (hora local si no hay compensación), o YYYY-MM-DD para el mediodía de ese día. El valor predeterminado es ahora. No puede ser en el futuro. |
 | `fee` | number Opcional | Tarifa de vencimiento/liquidación opcional en la moneda del contrato. minimum = 0 |
@@ -128,7 +128,7 @@ La respuesta contiene vencimientos de opciones y contratos coincidentes para un 
 Campos de resultados (según corresponda) · `underlying` · `expirations` · `contracts`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `underlying` | string Requerido | Símbolo de cotización subyacente, como AMD, KO, META o AAPL. maxLength = 30 / minLength = 1 |
 | `expiration` | string Opcional | Fecha de vencimiento opcional (YYYY-MM-DD). Omita enumerar los vencimientos disponibles y la cadena más cercana. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `max_strike` | number Opcional | Filtro de precio de ejercicio máximo opcional. minimum = 0 |

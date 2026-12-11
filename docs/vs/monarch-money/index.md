@@ -4,7 +4,7 @@
 
 # WorthTrail vs Monarch Money
 
-Monarch Money is one of the best household budgeting apps in the US and Canada. WorthTrail is not a budgeting app—it is a privacy-first net worth and investment portfolio ledger for Apple devices with zero Plaid connections, global multi-currency support, and a one-time lifetime purchase.
+Monarch Money supports household budgeting and linked accounts in the US and Canada. WorthTrail tracks net worth and investments on iPhone, iPad and Mac without bank logins.
 [Download on the App Store](https://apps.apple.com/app/id6777620163) [FAQ](https://worthtrail.app/faq/)
 
 ## Quick Verdict: Which One Should You Choose?
@@ -14,15 +14,21 @@ Monarch Money is one of the best household budgeting apps in the US and Canada. 
 - A dedicated net worth and investment tracker without connecting bank or credit card logins (no Plaid / MX / Finicity).
 - Strong non-US and multi-currency coverage (US, HK, CN A-shares, TW, EU, UK, AU markets, plus fixed-term deposits and crypto).
 - Deep investment tools: daily/monthly/yearly P&L calendar, dividend calendar, DCA plans, stock splits, rebalancing, FIRE projections, and a built-in local MCP server.
-- Local SwiftData + private iCloud storage and a US$49.99 one-time Lifetime option instead of ~$99.99/year.
+- On-device SwiftData storage, optional private iCloud sync and an optional one-time Lifetime purchase.
 
 ### Choose Monarch Money if you want…
 
-- Automatic daily syncing of US or Canadian checking, savings, and credit card transactions.
+- Automatic syncing for supported checking, savings, and credit card accounts in the US and Canada.
 - Monthly cash-flow budgeting, merchant rules, recurring bill tracking, and shared household expense categories.
 - Web and Android access in addition to iOS.
 
 ## Side-by-Side Comparison
+
+Last updated: 2026-12
+
+Third-party pricing and features are approximate and may change; verify current details on Monarch Money’s website.
+
+U.S. reference prices. Prices vary by region due to App Store exchange rates and taxes. Check the App Store for your actual price.
 
 | Dimension | WorthTrail | Monarch Money |
 | --- | --- | --- |
@@ -30,17 +36,21 @@ Monarch Money is one of the best household budgeting apps in the US and Canada. 
 | Bank Sync / Plaid | None (no bank login) | Core feature (Plaid, MX, Finicity) |
 | Data Storage | Local SwiftData + optional private iCloud | Vendor cloud |
 | Global & Multi-Currency | Native multi-currency across global markets | Primarily US & Canada |
-| Dividend Calendar & Rebalancing | Built-in | Basic investment overview |
-| MCP connection | Local MCP on your device (Mac loopback or iPhone/iPad over a private LAN) | Cloud-hosted Remote MCP (reads and approved updates) |
-| Pricing | Free (10 items); $2.99/mo, $19.99/yr, or $49.99 Lifetime | Subscription only (~$99.99/yr) |
+| Dividend Calendar & Rebalancing | Built-in | Investment tracking, with advanced tools on Plus |
+| MCP connection | On-device MCP with no WorthTrail cloud relay (Mac loopback or foreground iPhone/iPad on a private LAN) | Cloud-hosted Remote MCP (reads and approved updates) |
+| Pricing | Free: all features, up to 10 items. Pro: US$2.99/month, US$19.99/year, or US$49.99 one-time Lifetime. | Core: US$14.99/month or US$99.99/year; Plus: US$199.99/year |
 
-Third-party pricing and features are approximate and may change; verify current details on Monarch Money’s website.
+## How accounts and investments are recorded
 
-## Why Many Investors Switch Away From Plaid-Based Trackers
-
-Plaid and similar aggregators are helpful for categorizing grocery receipts, but they often break on international brokerages, multi-currency holdings, fixed-term deposits (CDs/GICs), or accounts behind hardware 2FA—and many investors simply do not want to hand brokerage credentials to a third party.
+Monarch can import account data through financial data providers. WorthTrail lets you maintain an investment ledger directly, including accounts you prefer to keep disconnected.
 
 With WorthTrail, you enter or batch-import (CSV / on-device screenshot OCR) your holdings once, record changes when you trade, and let automatic public market quotes and FX rates maintain your net worth curve and P&L calendar cleanly.
+
+## Where MCP runs
+
+WorthTrail runs MCP inside the app on Mac loopback or on an active private iPhone or iPad LAN session. See the [local setup guide](https://worthtrail.app/mcp/).
+
+Monarch hosts its MCP connector and offers read-only and read-write permissions for authorized clients. Data an AI client receives is subject to that client’s terms.
 
 ## Frequently Asked Questions
 
@@ -54,7 +64,7 @@ No. WorthTrail has no user account sign-up, no Plaid integration, and no develop
 
 ### Can I use WorthTrail outside the United States?
 
-Yes. WorthTrail supports 45+ languages, automatic multi-currency conversion, and global exchanges (US, HK, CN A-shares, TW, Europe, UK, Australia, and crypto).
+Yes. WorthTrail supports 44 languages, automatic multi-currency conversion, and global exchanges (US, HK, CN A-shares, TW, Europe, UK, Australia, and crypto).
 
 ## Explore Related Pages
 

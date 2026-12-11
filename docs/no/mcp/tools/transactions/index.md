@@ -62,7 +62,7 @@ Dette verktøyet viser en forhåndsvisning før det registrerer følgende endrin
 Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type og krav | Betydning, standarder og begrensninger |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `transaction_id` | string Obligatorisk | Fra list_transactions eller list_liability_transactions. |
 | `confirmation` | string Valgfritt | Koden fra dette verktøyets forhåndsvisning. Utelat det for å få forhåndsvisningen. |
 
@@ -86,7 +86,7 @@ Svaret inneholder en sidestilt porteføljeomfattende tidslinje filtrert etter da
 Resultatfelt (som aktuelt) · `records` · `next_offset`
 
 | Parameter | Type og krav | Betydning, standarder og begrensninger |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Valgfritt | Bare poster som involverer denne eiendelen, åpne eller lukkede. |
 | `category` | string Valgfritt |  trades · corporateActions · cash · income · liabilities · termDeposits |
 | `end_date` | string Valgfritt | På eller før denne dagen. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -117,7 +117,7 @@ Svaret inneholder handler og korreksjoner for én beholdning eller oppføringer 
 Resultatfelt (som aktuelt) · `asset` · `cash_account` · `currency` · `trades` · `entries`
 
 | Parameter | Type og krav | Betydning, standarder og begrensninger |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obligatorisk | En åpen eller lukket beholdning eller kontantkonto, fra list_positions eller list_closed_positions. |
 | `limit` | integer Valgfritt | Standard er 50. maximum = 500 / minimum = 1 |
 
@@ -141,7 +141,7 @@ Kontrollerer 1–100 transaksjoner i bestillingen som er levert. Resultatet inne
 Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type og krav | Betydning, standarder og begrensninger |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `items` | array[object] Obligatorisk | Liste over transaksjoner i utførelsesordre. Hver rad krever type (cash_change, cash_interest, cash_fee, cash_transfer, buy eller sell) og parametrene til det tilsvarende individuelle verktøyet. Utelat confirmation innenfor hver rad. maxItems = 100 / minItems = 1 |
 | `confirmation` | string Valgfritt | Koden fra dette verktøyets forhåndsvisning. Utelat det for å få forhåndsvisningen. |
 
@@ -186,7 +186,7 @@ Viser en forhåndsvisning av et aksjekjøp eller et bekreftet tegning for fondsa
 Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type og krav | Betydning, standarder og begrensninger |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obligatorisk | Beholdningen, fra list_positions. |
 | `quantity` | number Obligatorisk | Enheter omsatt. exclusiveMinimum = 0 |
 | `cash_account_id` | string Valgfritt | Valgfri kontantkonto i samme valuta som betaler for et kjøp eller mottar et salg. |
@@ -221,7 +221,7 @@ Dette verktøyet viser en forhåndsvisning før det registrerer følgende endrin
 Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type og krav | Betydning, standarder og begrensninger |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Obligatorisk | Signert beløp i kontoens valuta. |
 | `cash_account_id` | string Obligatorisk | ID for kontantkontoen. Bruk list_positions og velg en post med kind = cash. |
 | `date` | string Valgfritt | Når det skjedde: ISO 8601 (lokal tid hvis ingen forskyvning), eller YYYY-MM-DD for middag den dagen. Standard til nå. Kan ikke være i fremtiden. |
@@ -249,7 +249,7 @@ Dette verktøyet viser en forhåndsvisning før det registrerer følgende endrin
 Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type og krav | Betydning, standarder og begrensninger |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Obligatorisk | Positivt gebyrbeløp i kontoens valuta. exclusiveMinimum = 0 |
 | `cash_account_id` | string Obligatorisk | ID på kontoen som gebyret er trukket fra. Bruk list_positions og velg en post med kind = cash. |
 | `asset_id` | string Valgfritt | Valgfritt å holde dette gebyret er knyttet til (for eksempel et ADR-depotgebyr). |
@@ -278,7 +278,7 @@ Dette verktøyet viser en forhåndsvisning før det registrerer følgende endrin
 Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type og krav | Betydning, standarder og begrensninger |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Obligatorisk | Positivt rentebeløp i kontoens valuta. exclusiveMinimum = 0 |
 | `cash_account_id` | string Obligatorisk | ID for kontoen kreditert med renter. Bruk list_positions og velg en post med kind = cash. |
 | `date` | string Valgfritt | Når det skjedde: ISO 8601 (lokal tid hvis ingen forskyvning), eller YYYY-MM-DD for middag den dagen. Standard til nå. Kan ikke være i fremtiden. |
@@ -306,7 +306,7 @@ Dette verktøyet viser en forhåndsvisning før det registrerer følgende endrin
 Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type og krav | Betydning, standarder og begrensninger |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Obligatorisk | Beløp som forlater kildekontoen i kildevalutaen. exclusiveMinimum = 0 |
 | `from_cash_account_id` | string Obligatorisk | Kontoen pengene forlater. |
 | `to_cash_account_id` | string Obligatorisk | Kontoen pengene kommer inn på. |
@@ -341,7 +341,7 @@ Dette verktøyet viser en forhåndsvisning før det registrerer følgende endrin
 Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type og krav | Betydning, standarder og begrensninger |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obligatorisk | En børsnotert beholdning, fra list_positions. |
 | `denominator` | integer Obligatorisk | Antall aksjer før selskapshandlingen: 1 for en 3-for-1 splitte, 5 for en 1-for-5 omvendt splitt, eller 10 for 2 bonusaksjer pr 10 holdt. Må avvike fra numerator. minimum = 1 |
 | `ex_date` | string Obligatorisk | Ex-datoen (YYYY-MM-DD) når splitten eller bonusemisjonen trer i kraft. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -373,7 +373,7 @@ Viser en forhåndsvisning av et salg av aksjer eller innløsning av fondsandeler
 Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type og krav | Betydning, standarder og begrensninger |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obligatorisk | Beholdningen, fra list_positions. |
 | `quantity` | number Obligatorisk | Enheter omsatt. exclusiveMinimum = 0 |
 | `cash_account_id` | string Valgfritt | Valgfri kontantkonto i samme valuta som betaler for et kjøp eller mottar et salg. |
@@ -406,7 +406,7 @@ Dette verktøyet viser en forhåndsvisning før det registrerer følgende endrin
 Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type og krav | Betydning, standarder og begrensninger |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obligatorisk | En beholdning, fra list_positions. |
 | `quantity` | number Obligatorisk | Mottatte enheter. exclusiveMinimum = 0 |
 | `date` | string Valgfritt | Når det skjedde: ISO 8601 (lokal tid hvis ingen forskyvning), eller YYYY-MM-DD for middag den dagen. Standard til nå. Kan ikke være i fremtiden. |
@@ -434,7 +434,7 @@ Dette verktøyet viser en forhåndsvisning før det registrerer følgende endrin
 Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type og krav | Betydning, standarder og begrensninger |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `transaction_id` | string Obligatorisk | En kontantinnførings-ID fra list_transactions. |
 | `amount` | number Valgfritt | Nytt beløp i valutaen for oppføringen. For manualAdjustment, bruk et signert beløp. For openingBalance, bruk null eller et positivt beløp. Overføringer og valutaveksling krever et positivt beløp. |
 | `date` | string Valgfritt | Når det skjedde: ISO 8601 (lokal tid hvis ingen forskyvning), eller YYYY-MM-DD for middag den dagen. Standard til nå. Kan ikke være i fremtiden. |
@@ -465,7 +465,7 @@ Dette verktøyet viser en forhåndsvisning før det registrerer følgende endrin
 Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type og krav | Betydning, standarder og begrensninger |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `transaction_id` | string Obligatorisk | En kjøps-, salgs- eller beholdningskorreksjon, fra list_transactions. |
 | `action` | string Valgfritt | Hvis den utelates, beholdes den eksisterende handelsretningen. Utelat dette feltet for en posisjonskorreksjon. buy · sell |
 | `average_cost` | number | null Valgfritt | En beholdningskorreksjons gjennomsnittlige kostnad per enhet; null lar det utarbeides til markedspris. Kun for en investeringsposisjonskorreksjon. minimum = 0 |

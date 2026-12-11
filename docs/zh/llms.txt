@@ -4,6 +4,28 @@
 
 [WorthTrail](https://worthtrail.app/zh/) · [App Store](https://apps.apple.com/cn/app/id6777620163)
 
+## 价格
+
+- 免费版开放全部功能，最多 10 项（资产、现金账户与负债合计）。Pro 仅解除数量上限，中国大陆参考价为 ¥22/月、¥148/年，或 ¥328 一次买断。各地区价格可能因 App Store 汇率与税费调整，具体以当地 App Store 实际显示为准。
+
+## 覆盖范围与隐私
+
+- 适用于 iPhone、iPad 和 Mac，支持 44 种语言。可跨币种记录股票、ETF、基金、加密资产、期权、定期存款、覆盖的银行理财、现金账户、手工估值资产及负债。
+- 账本存于设备，可选私人 iCloud 同步。查询公开行情和汇率时，已启用的提供商可能接收搜索词、标的代码或币种。WorthTrail 没有广告或第三方分析 SDK。
+
+## 本地 MCP
+
+- Mac 仅使用回环地址 http://127.0.0.1:47821/mcp。iPhone 和 iPad 需保持「Agent 访问」在前台，使用设备显示的局域网地址（默认端口 47821），电脑与设备须在同一可信 Wi-Fi 或个人热点。
+- Streamable HTTP 使用钥匙串中的 Bearer 令牌。默认关闭、默认只读。写入需独立开启、核对预览并使用一次性确认码。
+- WorthTrail 不通过云端中转 MCP 数据。连接的客户端可能将收到的数据发给其模型服务商。
+
+## 功能边界
+
+- 无需登录银行或券商，不集成 Plaid，不自动同步银行流水。
+- 不提供日常收支预算、Android 版或网页版。
+
+## 核心页面
+
 - [llms-full.txt](https://worthtrail.app/zh/llms-full.txt)
 - [MCP schema.json](https://worthtrail.app/mcp/tools/schema.json)
 - [净资产与投资记账常见问题](https://worthtrail.app/zh/faq/)
@@ -36,3 +58,4 @@
 - [WorthTrail 与有知有行记账对比](https://worthtrail.app/zh/vs/youzhiyouxing/): 比较有行记账的账户市值与投入记录，以及 WorthTrail 的逐持仓、成交与净资产账本。
 - [WorthTrail 与雪球组合对比](https://worthtrail.app/zh/vs/xueqiu/): 对比雪球组合与模拟盈亏、WorthTrail 多账户净资产账本和实际交易记录。
 - [WorthTrail 与 Excel 投资记账对比](https://worthtrail.app/zh/vs/excel/): 比较自建 Excel 投资账本和 WorthTrail 的行情、分红、汇率与定投记录。
+- [投资记账与 MCP 使用指南](https://worthtrail.app/zh/guides/): 查看 WorthTrail 指南，了解如何记录投资、核对收益和连接 AI 助手。

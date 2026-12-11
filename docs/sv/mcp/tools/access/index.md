@@ -62,7 +62,7 @@ Det här verktyget visar en förhandsgranskning innan det registrerar följande 
 Resultatfält (i tillämpliga fall) · `status` · `preview`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `change_id` | string Obligatoriskt | Från list_agent_changes. |
 | `confirmation` | string Valfritt | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
 
@@ -86,7 +86,7 @@ Det här verktyget visar en förhandsgranskning innan det registrerar följande 
 Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `confirmation` | string Valfritt | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
 
 ### Anropsexempel · tools/call

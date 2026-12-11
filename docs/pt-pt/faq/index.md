@@ -48,7 +48,7 @@ Os seus dados ficam no seu dispositivo através do Apple SwiftData. A sincroniza
 
 ## Como funcionam os preços? Existe compra única?
 
-Sim. O plano gratuito inclui todas as funcionalidades até 10 itens (ativos, numerário e passivos em conjunto). O WorthTrail Pro apenas remove este limite: US$2,99/mês, US$19,99/ano ou US$49,99 compra única vitalícia (preços em euros na App Store).
+Sim. O plano gratuito inclui todas as funcionalidades até 10 itens (ativos, numerário e passivos em conjunto). O WorthTrail Pro apenas remove este limite: US$2.99/mês, US$19.99/ano ou US$49.99 compra única vitalícia. Preços de referência nos EUA. O preço pode variar por região consoante o câmbio e os impostos da App Store. Consulte o preço apresentado na App Store.
 
 ## Que tipos de ativos e mercados são suportados?
 

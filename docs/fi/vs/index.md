@@ -8,6 +8,12 @@ Eri työkalut ratkaisevat eri tarpeita. Alla on suora vertailu WorthTrailin, yhd
 
 ## Vertailu rinnakkain
 
+Päivitetty viimeksi: 2026-12
+
+Huom: Kolmansien osapuolten hinnat ja ominaisuudet ovat suuntaa-antavia ja voivat muuttua; tarkista ajantasaiset tiedot kunkin tarjoajan sivuilta.
+
+Yhdysvaltain viitehinnat. App Storen hinnat voivat vaihdella alueittain valuuttakurssien ja verojen vuoksi. App Storessa näkyvä hinta on voimassa.
+
 | Ominaisuus | WorthTrail | Monarch Money | Copilot Money | Kubera | Taulukkolaskenta |
 | --- | --- | --- | --- | --- | --- |
 | Pankkikirjautuminen / Plaid | Ei (ilman pankkitunnuksia) | Ydinominaisuus (Plaid / MX / Finicity) | Ydinominaisuus (Plaid / aggregaattorit) | Ydinominaisuus (useita aggregaattoreita) | Manuaalinen (ilman skriptejä) |
@@ -15,11 +21,9 @@ Eri työkalut ratkaisevat eri tarpeita. Alla on suora vertailu WorthTrailin, yhd
 | Useat valuutat & markkinat | Natiivi monivaluutta; globaalit osakkeet, ETF:t, krypto, talletukset | Lähinnä USA / Kanada | Lähinnä USA | Vahva globaali & monivaluutta | Manuaalinen / omat kaavat |
 | Budjetointi & pankkimenot | Ei budjettisovellus | Vahva | Vahva | Ei budjettisovellus | Manuaalinen |
 | Osingot, FIRE & tasapainotus | Sisäänrakennettu | Perustavoitteet | Perussijoitukset | Painopiste varallisuus & IRR | Omat kaavat |
-| MCP-yhteys | Paikallinen MCP laitteessa (Macissa loopback-yhteys, iPhonessa ja iPadissa yksityinen lähiverkko) | Pilvessä toimiva MCP-etäyhteys (luku ja hyväksytyt muutokset) | Pilvessä toimiva MCP-etäyhteys (vain luku) | Pilvessä toimiva MCP-etäyhteys (mukautettu Claude-liitin) | Vaatii oman virityksen |
-| Hinnoittelu | Ilmainen (10 kohdetta, kaikki); $2,99/kk, $19,99/v tai $49,99 kertaosto | Vain tilaus (~$99,99/v) | Vain tilaus (~$95/v) | Vain tilaus (~$199+/v) | Ilmainen / toimisto-ohjelma |
-| Alustat | iPhone, iPad, Mac | Verkko, iOS, Android | iOS, Mac, Verkko | Verkko, iOS, Android | Monialustainen |
-
-Huom: Kolmansien osapuolten hinnat ja ominaisuudet ovat suuntaa-antavia ja voivat muuttua; tarkista ajantasaiset tiedot kunkin tarjoajan sivuilta.
+| MCP-yhteys | Paikallinen MCP laitteessa (Macissa loopback-yhteys, iPhonessa ja iPadissa yksityinen lähiverkko) | Pilvessä toimiva MCP-etäyhteys (luku ja hyväksytyt muutokset) | Pilvessä toimiva MCP-etäyhteys (vain luku) | Pilvessä toimiva MCP-etäyhteys | Vaatii oman virityksen |
+| Hinnoittelu | Ilmainen (10 kohdetta, kaikki); US$2.99/kk, US$19.99/v tai US$49.99 kertaosto | Core: US$99.99 / vuosi · Plus: US$199.99 / vuosi | Vain tilaus (~$95/v) | Essentials: US$250 / vuosi · Black: US$2,500 / vuosi | Ilmainen / toimisto-ohjelma |
+| Alustat | iPhone, iPad, Mac | Verkko, iOS, Android | iOS, Mac, Verkko | Web (PWA · iPhone / Android) | Monialustainen |
 
 ## WorthTrail vs eurooppalaiset & globaalit salkunseurannat
 
@@ -31,12 +35,12 @@ Näin WorthTrail vertautuu Euroopassa ja kansainvälisesti suosittuihin sijoitus
 | Tietojen tallennus | Paikallinen SwiftData + valinnainen yksityinen iCloud | Paikallinen XML-tiedosto tietokoneella | Palveluntarjoajan pilvi | Palveluntarjoajan pilvi | Palveluntarjoajan pilvi |
 | Varallisuuden laajuus | Koko nettovarallisuus: osakkeet, ETF:t, krypto, määräaikaistalletukset, käteinen, kiinteistöt & velat | Syvällinen sijoituskirjanpito | Lähinnä arvopaperisalkut & osingot | Koko varallisuus + kuluseulonta | Lähinnä osakkeet, ETF:t & osingot |
 | Mobiili- &amp; Mac-kokemus | Natiivi iPhone, iPad, Mac + paikallinen MCP | Työpöytä edellä (Java); mobiilisovellus tukena | Verkko + mobiilisovellukset | Verkko + mobiilisovellukset | Verkko edellä + mobiilisovellukset |
-| Hinnoittelu | Ilmainen (10 kohdetta, kaikki); $2,99/kk, $19,99/v tai $49,99 kertaosto | Ilmainen open-source työpöydällä (maksullinen mobiilisynk) | Freemium; tilaukset (~60–150+ €/v) | Freemium; Finary Plus (~149+ €/v) | Freemium; tilaukset (~150–300+ $/v) |
+| Hinnoittelu | Ilmainen (10 kohdetta, kaikki); US$2.99/kk, US$19.99/v tai US$49.99 kertaosto | Ilmainen open-source työpöydällä (maksullinen mobiilisynk) | Freemium; tilaukset (~60–150+ €/v) | Freemium; Finary Plus (~149+ €/v) | Freemium; tilaukset (~150–300+ $/v) |
 
 ## WorthTrail vs Monarch Money
 
 - Valitse Monarch Money, jos asut Yhdysvalloissa tai Kanadassa ja haluat automaattisen pankkitapahtumien synkronoinnin, kotitalousbudjetin sekä verkko-/Android-tuen.
-- Valitse WorthTrail, jos et halua jakaa pankkitunnuksia, sijoitat useissa valuutoissa tai Euroopan/maailman markkinoilla, arvostat yksityistä iCloudia ja haluat $49,99 kertaoston.
+- Valitse WorthTrail, jos et halua jakaa pankkitunnuksia, sijoitat useissa valuutoissa tai Euroopan/maailman markkinoilla, arvostat yksityistä iCloudia ja haluat US$49.99 kertaoston.
 
 ## WorthTrail vs Copilot Money
 
@@ -61,12 +65,12 @@ Näin WorthTrail vertautuu Euroopassa ja kansainvälisesti suosittuihin sijoitus
 ## WorthTrail vs Parqet & getquin
 
 - Valitse Parqet tai getquin, jos haluat eurooppalaisen verkkonäkymän PDF-tuonnilla, Open Banking -yhteydellä tai sijoittajayhteisöllä (getquin).
-- Valitse WorthTrail, jos haluat ei ulkopuolista pilveä eikä tiliä, koko nettovarallisuuden pörssin ulkopuoleltakin (talletukset, käteinen, kiinteistöt, lainat) ja $49,99 kertaoston.
+- Valitse WorthTrail, jos haluat ei ulkopuolista pilveä eikä tiliä, koko nettovarallisuuden pörssin ulkopuoleltakin (talletukset, käteinen, kiinteistöt, lainat) ja US$49.99 kertaoston.
 
 ## WorthTrail vs Finary
 
 - Valitse Finary, jos haluat automaattisen eurooppalaisen pankki- ja välittäjäaggregaation, kuluanalyysin ja verkkoportaalin.
-- Valitse WorthTrail, jos et halua jakaa pankkitunnuksia, arvostat paikallista SwiftData + yksityistä iCloudia, natiivia Apple-nopeutta paikallisella MCP:llä ja $19,99/v tai $49,99 kertaostoa 149+ €/v sijaan.
+- Valitse WorthTrail, jos et halua jakaa pankkitunnuksia, arvostat paikallista SwiftData + yksityistä iCloudia, natiivia Apple-nopeutta paikallisella MCP:llä ja US$19.99/v tai US$49.99 kertaostoa 149+ €/v sijaan.
 
 ## WorthTrail vs Sharesight & Snowball Analytics
 

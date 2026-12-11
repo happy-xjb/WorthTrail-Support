@@ -70,4 +70,4 @@ Blocco privacy, widget e MCP locale
 - [Guida al server MCP locale](https://worthtrail.app/it/mcp/)
 - [Informativa sulla privacy](https://worthtrail.app/it/privacy/)
 
-Aggiornato il 2026-12-11
+Aggiornato il 2026-12-12

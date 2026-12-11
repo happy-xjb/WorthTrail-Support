@@ -23,16 +23,20 @@ Portfolio Performance is the gold-standard free, open-source desktop accounting 
 
 ## Side-by-Side Comparison
 
+Last updated: 2026-12
+
+Both tools respect user privacy and avoid third-party cloud lock-in; choose based on whether you prefer desktop-first open-source accounting or a native Apple workflow.
+
+U.S. reference prices. Prices vary by region due to App Store exchange rates and taxes. Check the App Store for your actual price.
+
 | Dimension | WorthTrail | Portfolio Performance |
 | --- | --- | --- |
 | Privacy & Storage | Local SwiftData + optional private iCloud | Local XML file on desktop |
 | Bank Login | None | None (manual / PDF & CSV import) |
 | iPhone, iPad & Mac Sync | Native iOS, iPadOS & macOS with iCloud sync | Desktop-first (Java); companion mobile app |
 | Full Net Worth & FIRE | Stocks, ETFs, crypto, term deposits, property, debts & FIRE planner | Deep investment accounting (stocks, ETFs, cash) |
-| MCP connection | Local MCP on your device (Mac loopback or iPhone/iPad over a private LAN) | Experimental Local MCP on desktop (loopback) |
-| Pricing | Free (10 items); $19.99/yr or $49.99 Lifetime | Free open-source desktop (paid mobile sync) |
-
-Both tools respect user privacy and avoid third-party cloud lock-in; choose based on whether you prefer desktop-first open-source accounting or a native Apple workflow.
+| MCP connection | On-device MCP with no WorthTrail cloud relay (Mac loopback or foreground iPhone/iPad on a private LAN) | Experimental Local MCP on desktop (loopback) |
+| Pricing | Free: all features, up to 10 items. Pro: US$2.99/month, US$19.99/year, or US$49.99 one-time Lifetime. | Free open-source desktop (paid mobile sync) |
 
 ## Same Privacy Principles, Different Daily Ergonomics
 

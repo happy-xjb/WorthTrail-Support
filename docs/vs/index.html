@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>WorthTrail vs Portfolio Performance, Parqet, getquin, Finary, Sharesight, Monarch &amp; Kubera</title>
-  <meta name="description" content="An objective comparison of WorthTrail against European, US, and global portfolio trackers—including Portfolio Performance, Parqet, getquin, Finary, Sharesight, Snowball Analytics, Monarch Money, Copilot Money, and Kubera.">
+  <title>WorthTrail Comparisons | Net Worth and Portfolio Trackers</title>
+  <meta name="description" content="Compare WorthTrail with Monarch Money, Copilot Money and Kubera on bank connections, local storage, multicurrency portfolios, MCP and pricing.">
   <link rel="canonical" href="https://worthtrail.app/vs/">
   <link rel="alternate" hreflang="en" href="https://worthtrail.app/vs/">
   <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/vs/">
@@ -27,8 +27,9 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WorthTrail">
-  <meta property="og:title" content="WorthTrail vs Portfolio Performance, Parqet, getquin, Finary, Sharesight, Monarch &amp; Kubera">
-  <meta property="og:description" content="An objective comparison of WorthTrail against European, US, and global portfolio trackers—including Portfolio Performance, Parqet, getquin, Finary, Sharesight, Snowball Analytics, Monarch Money, Copilot Money, and Kubera.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="WorthTrail Comparisons | Net Worth and Portfolio Trackers">
+  <meta property="og:description" content="Compare WorthTrail with Monarch Money, Copilot Money and Kubera on bank connections, local storage, multicurrency portfolios, MCP and pricing.">
   <meta property="og:url" content="https://worthtrail.app/vs/">
   <meta property="og:image" content="https://worthtrail.app/assets/share.png">
   <meta property="og:image:type" content="image/png">
@@ -36,25 +37,47 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="WorthTrail">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="WorthTrail vs Portfolio Performance, Parqet, getquin, Finary, Sharesight, Monarch &amp; Kubera">
-  <meta name="twitter:description" content="An objective comparison of WorthTrail against European, US, and global portfolio trackers—including Portfolio Performance, Parqet, getquin, Finary, Sharesight, Snowball Analytics, Monarch Money, Copilot Money, and Kubera.">
+  <meta name="twitter:title" content="WorthTrail Comparisons | Net Worth and Portfolio Trackers">
+  <meta name="twitter:description" content="Compare WorthTrail with Monarch Money, Copilot Money and Kubera on bank connections, local storage, multicurrency portfolios, MCP and pricing.">
   <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
+  <meta name="twitter:image:alt" content="WorthTrail">
   <link rel="stylesheet" href="/assets/style.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Overview",
+          "item": "https://worthtrail.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "WorthTrail vs Popular Net Worth Trackers",
+          "item": "https://worthtrail.app/vs/"
+        }
+      ],
+      "@id": "https://worthtrail.app/vs/#breadcrumbs"
+    },
+    {
       "@type": "WebPage",
       "@id": "https://worthtrail.app/vs/#page",
       "url": "https://worthtrail.app/vs/",
-      "name": "WorthTrail vs Portfolio Performance, Parqet, getquin, Finary, Sharesight, Monarch & Kubera",
-      "description": "An objective comparison of WorthTrail against European, US, and global portfolio trackers—including Portfolio Performance, Parqet, getquin, Finary, Sharesight, Snowball Analytics, Monarch Money, Copilot Money, and Kubera.",
+      "name": "WorthTrail Comparisons | Net Worth and Portfolio Trackers",
+      "description": "Compare WorthTrail with Monarch Money, Copilot Money and Kubera on bank connections, local storage, multicurrency portfolios, MCP and pricing.",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://worthtrail.app/#website"
       },
       "about": {
         "@id": "https://worthtrail.app/#application"
+      },
+      "breadcrumb": {
+        "@id": "https://worthtrail.app/vs/#breadcrumbs"
       },
       "datePublished": "2026-11-27",
       "dateModified": "2026-12-12"
@@ -145,40 +168,42 @@
   <div class="page-sections container">
     <section class="section-compact">
       <h2>Side-by-Side Comparison</h2>
+      <p class="comparison-updated">Last updated: <time datetime="2026-12">2026-12</time></p>
+      <p><em>Note: Third-party pricing and features are approximate and may change; check each vendor’s official website for current details.</em></p>
+      <p class="pricing-note">U.S. reference prices. Prices vary by region due to App Store exchange rates and taxes. Check the App Store for your actual price.</p>
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>Dimension</th><th>WorthTrail</th><th>Monarch Money</th><th>Copilot Money</th><th>Kubera</th><th>Spreadsheets</th></tr>
+            <tr><th scope="col">Dimension</th><th scope="col">WorthTrail</th><th scope="col">Monarch Money</th><th scope="col">Copilot Money</th><th scope="col">Kubera</th><th scope="col">Spreadsheets</th></tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>Bank Login / Plaid</strong></td><td><strong>None (No bank login)</strong></td><td>Core feature (Plaid / MX / Finicity)</td><td>Core feature (Plaid / aggregators)</td><td>Core feature (multiple aggregators)</td><td>Manual (unless scripted)</td>
+              <th scope="row">Bank Login / Plaid</th><td><strong>None (No bank login)</strong></td><td>Core feature (Plaid / MX / Finicity)</td><td>Core feature (Plaid / aggregators)</td><td>Core feature (multiple aggregators)</td><td>Manual (unless scripted)</td>
             </tr>
             <tr>
-              <td><strong>Data Storage</strong></td><td><strong>Local SwiftData + optional private iCloud</strong></td><td>Vendor cloud</td><td>Vendor cloud</td><td>Vendor cloud</td><td>Local or cloud drive</td>
+              <th scope="row">Data Storage</th><td><strong>Local SwiftData + optional private iCloud</strong></td><td>Vendor cloud</td><td>Vendor cloud</td><td>Vendor cloud</td><td>Local or cloud drive</td>
             </tr>
             <tr>
-              <td><strong>Multi-Currency &amp; Global Markets</strong></td><td><strong>Native multi-currency; US/HK/CN/TW/global stocks, crypto, deposits</strong></td><td>Primarily US / Canada</td><td>Primarily US</td><td>Strong global &amp; multi-currency</td><td>Manual / custom formulas</td>
+              <th scope="row">Multi-Currency &amp; Global Markets</th><td><strong>Native multi-currency; US/HK/CN/TW/global stocks, crypto, deposits</strong></td><td>Primarily US / Canada</td><td>Primarily US</td><td>Strong global &amp; multi-currency</td><td>Manual / custom formulas</td>
             </tr>
             <tr>
-              <td><strong>Budgeting &amp; Bank Expense Feeds</strong></td><td>Not a budgeting app</td><td><strong>Strong</strong></td><td><strong>Strong</strong></td><td>Not a budgeting app</td><td>Manual</td>
+              <th scope="row">Budgeting &amp; Bank Expense Feeds</th><td>Not a budgeting app</td><td><strong>Strong</strong></td><td><strong>Strong</strong></td><td>Not a budgeting app</td><td>Manual</td>
             </tr>
             <tr>
-              <td><strong>Dividends, FIRE &amp; Rebalancing</strong></td><td><strong>Built-in</strong></td><td>Basic goals / retirement</td><td>Basic investments</td><td>Net worth &amp; IRR focus</td><td>Custom formulas</td>
+              <th scope="row">Dividends, FIRE &amp; Rebalancing</th><td><strong>Built-in</strong></td><td>Basic goals / retirement</td><td>Basic investments</td><td>Net worth &amp; IRR focus</td><td>Custom formulas</td>
             </tr>
             <tr>
-              <td><strong>MCP connection</strong></td><td><strong>Local MCP on your device (Mac loopback or iPhone/iPad over a private LAN)</strong></td><td>Cloud-hosted Remote MCP (reads and approved updates)</td><td>Cloud-hosted Remote MCP (read-only)</td><td>Cloud-hosted Remote MCP (custom Claude connector)</td><td>Requires custom setup</td>
+              <th scope="row">MCP connection</th><td><strong>On-device MCP with no WorthTrail cloud relay (Mac loopback or foreground iPhone/iPad on a private LAN)</strong></td><td>Cloud-hosted Remote MCP (reads and approved updates)</td><td>Cloud-hosted Remote MCP (read-only)</td><td>Cloud-hosted Remote MCP (read and supported updates in authorized AI clients)</td><td>Requires custom setup</td>
             </tr>
             <tr>
-              <td><strong>Pricing Model</strong></td><td><strong>Free (10 items, all features); $2.99/mo, $19.99/yr, or $49.99 Lifetime</strong></td><td>Subscription only (~$99.99/yr)</td><td>Subscription only (~$95/yr)</td><td>Subscription only (~$199+/yr)</td><td>Free / Office suite</td>
+              <th scope="row">Pricing Model</th><td><strong>Free (10 items, all features); US$2.99/mo, US$19.99/yr, or US$49.99 Lifetime</strong></td><td>Core: US$14.99/month or US$99.99/year; Plus: US$199.99/year</td><td>Subscription only (~$95/yr)</td><td>Essentials: US$250/year; Black: US$2,500/year</td><td>Free / Office suite</td>
             </tr>
             <tr>
-              <td><strong>Platforms</strong></td><td>iPhone, iPad, Mac</td><td>Web, iOS, Android</td><td>iOS, Mac, Web</td><td>Web, iOS, Android</td><td>Cross-platform</td>
+              <th scope="row">Platforms</th><td>iPhone, iPad, Mac</td><td>Web, iOS, Android</td><td>iOS, Mac, Web</td><td>Web (PWA · iPhone / Android)</td><td>Cross-platform</td>
             </tr>
           </tbody>
         </table>
       </div>
-      <p><em>Note: Third-party pricing and features are approximate and may change; check each vendor’s official website for current details.</em></p>
     </section>
 
     <section class="section-compact" id="european-trackers">
@@ -187,23 +212,23 @@
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>Dimension</th><th>WorthTrail</th><th>Portfolio Performance</th><th>Parqet / getquin</th><th>Finary</th><th>Sharesight / Snowball</th></tr>
+            <tr><th scope="col">Dimension</th><th scope="col">WorthTrail</th><th scope="col">Portfolio Performance</th><th scope="col">Parqet / getquin</th><th scope="col">Finary</th><th scope="col">Sharesight / Snowball</th></tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>Account &amp;amp; Broker Sync</strong></td><td><strong>None (no account, no bank login)</strong></td><td>Manual / PDF &amp; CSV import (no cloud login)</td><td>Cloud account; PDF import / broker sync</td><td>Cloud account; EU bank &amp; broker aggregation</td><td>Cloud account; broker import / sync</td>
+              <th scope="row">Account &amp;amp; Broker Sync</th><td><strong>None (no account, no bank login)</strong></td><td>Manual / PDF &amp; CSV import (no cloud login)</td><td>Cloud account; PDF import / broker sync</td><td>Cloud account; EU bank &amp; broker aggregation</td><td>Cloud account; broker import / sync</td>
             </tr>
             <tr>
-              <td><strong>Data Storage</strong></td><td><strong>Local SwiftData + optional private iCloud</strong></td><td>Local XML file on desktop</td><td>Vendor cloud</td><td>Vendor cloud</td><td>Vendor cloud</td>
+              <th scope="row">Data Storage</th><td><strong>Local SwiftData + optional private iCloud</strong></td><td>Local XML file on desktop</td><td>Vendor cloud</td><td>Vendor cloud</td><td>Vendor cloud</td>
             </tr>
             <tr>
-              <td><strong>Net Worth Scope</strong></td><td><strong>Full net worth: stocks, ETFs, crypto, term deposits, cash, property &amp; debts</strong></td><td>Deep investment accounting (stocks, ETFs, cash)</td><td>Primarily investment portfolios &amp; dividends</td><td>Full wealth tracking + fee scanner</td><td>Primarily stock/ETF/dividend portfolios</td>
+              <th scope="row">Net Worth Scope</th><td><strong>Full net worth: stocks, ETFs, crypto, term deposits, cash, property &amp; debts</strong></td><td>Deep investment accounting (stocks, ETFs, cash)</td><td>Primarily investment portfolios &amp; dividends</td><td>Full wealth tracking + fee scanner</td><td>Primarily stock/ETF/dividend portfolios</td>
             </tr>
             <tr>
-              <td><strong>Mobile &amp;amp; Mac Experience</strong></td><td><strong>Native iPhone, iPad, Mac + local MCP</strong></td><td>Desktop-first (Java); companion mobile app</td><td>Web + mobile apps</td><td>Web + mobile apps</td><td>Web-first + mobile apps</td>
+              <th scope="row">Mobile &amp;amp; Mac Experience</th><td><strong>Native iPhone, iPad, Mac + local MCP</strong></td><td>Desktop-first (Java); companion mobile app</td><td>Web + mobile apps</td><td>Web + mobile apps</td><td>Web-first + mobile apps</td>
             </tr>
             <tr>
-              <td><strong>Pricing Model</strong></td><td><strong>Free (10 items, all features); $2.99/mo, $19.99/yr, or $49.99 Lifetime</strong></td><td>Free open-source desktop (paid mobile sync)</td><td>Freemium; paid tiers (~€60–€150+/yr)</td><td>Freemium; Finary Plus (~€149+/yr)</td><td>Freemium; paid tiers (~$150–$300+/yr)</td>
+              <th scope="row">Pricing Model</th><td><strong>Free (10 items, all features); US$2.99/mo, US$19.99/yr, or US$49.99 Lifetime</strong></td><td>Free open-source desktop (paid mobile sync)</td><td>Parqet and getquin offer free and paid plans</td><td>Free and paid plans</td><td>Freemium; paid tiers (~$150–$300+/yr)</td>
             </tr>
           </tbody>
         </table>
@@ -214,7 +239,7 @@
       <h2>WorthTrail vs Monarch Money</h2>
       <ul>
         <li><strong>Choose Monarch Money</strong> if you live in the US or Canada, want automatic bank and credit card transaction syncing, household cash-flow budgeting, and web/Android access.</li>
-        <li><strong>Choose WorthTrail</strong> if you refuse to connect bank credentials, invest across multiple currencies or non-US markets (e.g., HK, CN, TW, UK, AU, EU), prefer local-first iCloud storage, and want a $49.99 one-time lifetime option instead of a ~$100/year subscription.</li>
+        <li><strong>Choose WorthTrail</strong> if you manage investments across markets and currencies, want to keep your ledger on-device with optional private iCloud sync, or prefer a one-time purchase.</li>
       </ul>
       <p><a href="/vs/monarch-money/">Read full WorthTrail vs Monarch Money comparison &rarr;</a></p>
     </section>
@@ -229,8 +254,8 @@
       <h2>WorthTrail vs Kubera</h2>
       <ul>
         <li><strong>Choose Kubera</strong> if you want a web-based global wealth tracker with automated brokerage/bank aggregation and estate beneficiary features, and you are comfortable with an annual cloud subscription.</li>
-        <li><strong>Choose WorthTrail</strong> if you want a native iPhone, iPad and Mac app that stores your portfolio on your device with optional private iCloud sync. It also offers automatic market quotes, a P&amp;L calendar, dividend tracking and FIRE planning ($19.99/yr or $49.99 lifetime).</li>
-        <li>Kubera’s Claude connector runs on Kubera’s cloud. WorthTrail’s <a href="/mcp/">Local MCP</a> runs on your device and connects directly to a compatible client, with no WorthTrail cloud relay.</li>
+        <li><strong>Choose WorthTrail</strong> if you want a native iPhone, iPad and Mac app that stores your portfolio on your device with optional private iCloud sync. It also offers automatic market quotes, a P&amp;L calendar, dividend tracking and FIRE planning (US$19.99/yr or US$49.99 lifetime).</li>
+        <li>Kubera hosts Remote MCP for authorized AI clients. WorthTrail’s <a href="/mcp/">Local MCP</a> runs on your device and connects directly to a compatible client, with no WorthTrail cloud relay.</li>
       </ul>
       <p><a href="/vs/kubera/">Read full WorthTrail vs Kubera comparison &rarr;</a></p>
     </section>
@@ -253,7 +278,7 @@
       <h2>WorthTrail vs Parqet &amp; getquin</h2>
       <ul>
         <li><strong>Choose Parqet or getquin</strong> if you want a European web dashboard with German/EU broker PDF parsing, Open Banking sync, or social community feeds (getquin).</li>
-        <li><strong>Choose WorthTrail</strong> if you want <strong>zero vendor cloud and zero account sign-up</strong>, complete net worth beyond equities (term deposits, cash accounts, property, mortgages), and a $49.99 one-time lifetime option instead of recurring €60–€150/year tiers.</li>
+        <li><strong>Choose WorthTrail</strong> if you want a local ledger for investments, term deposits, cash, property and debt, with an optional one-time purchase.</li>
       </ul>
       <p><a href="/vs/parqet/">Read full WorthTrail vs Parqet &amp; getquin comparison &rarr;</a></p>
     </section>
@@ -261,14 +286,14 @@
       <h2>WorthTrail vs Finary</h2>
       <ul>
         <li><strong>Choose Finary</strong> if you are in France or Europe and want automated bank/broker aggregation (Powens/Flanks), fee-analysis tools, and a web wealth portal.</li>
-        <li><strong>Choose WorthTrail</strong> if you refuse to hand over bank credentials, prefer local-first SwiftData + private iCloud storage, want native Apple speed with a built-in local MCP server, and prefer $19.99/yr or $49.99 lifetime over a €149+/year subscription.</li>
+        <li><strong>Choose WorthTrail</strong> if you prefer to record assets without linking your bank, store your ledger locally with optional private iCloud sync, and use an on-device MCP connection.</li>
       </ul>
     </section>
     <section id="sharesight-snowball">
       <h2>WorthTrail vs Sharesight &amp; Snowball Analytics</h2>
       <ul>
         <li><strong>Choose Sharesight or Snowball Analytics</strong> if you need web-based tax reports tailored to specific jurisdictions (e.g., AU/NZ/UK/CA in Sharesight) or deep web-only dividend backtesting.</li>
-        <li><strong>Choose WorthTrail</strong> if you want one private Apple app that combines <strong>investments, dividends, term deposits, cash, real estate, and debts</strong> with FIRE projections, rebalancing, and zero cloud lock-in at a fraction of the cost.</li>
+        <li><strong>Choose WorthTrail</strong> if you want a private Apple app for investments, dividends, term deposits, cash, property and debt, with integrated FIRE projections and rebalancing.</li>
       </ul>
     </section>
 
@@ -294,6 +319,7 @@
         <a href="/mcp/">Local MCP</a>
         <a href="/privacy/">Privacy Policy</a>
         <a href="/support/">Support</a>
+        <a href="/guides/">Guides</a>
         <a href="/mcp/tools/">MCP tool reference</a>
         <a href="/changelog/">Release history</a>
         <a href="/llms.txt">llms.txt</a>

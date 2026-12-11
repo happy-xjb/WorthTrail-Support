@@ -65,7 +65,7 @@ Dette verktøyet viser en forhåndsvisning før det registrerer følgende endrin
 Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type og krav | Betydning, standarder og begrensninger |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obligatorisk | Den åpne alternativposisjonen, fra list_positions. |
 | `adjust_stock_cost_by_premium` | boolean Valgfritt | Når du kjøper aksjer, rull opsjonens nettopremie inn i aksjens kostnadsgrunnlag (IBKR-konvensjon) og sett opsjonsrealisert P&L til 0. Standard er true. |
 | `cash_account_id` | string Valgfritt | Valgfri kontantkonto i samme valuta som betaler for ervervede aksjer eller mottar salgsproveny. |
@@ -100,7 +100,7 @@ Dette verktøyet viser en forhåndsvisning før det registrerer følgende endrin
 Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type og krav | Betydning, standarder og begrensninger |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obligatorisk | Den åpne alternativposisjonen, fra list_positions. |
 | `date` | string Valgfritt | Når det skjedde: ISO 8601 (lokal tid hvis ingen forskyvning), eller YYYY-MM-DD for middag den dagen. Standard til nå. Kan ikke være i fremtiden. |
 | `fee` | number Valgfritt | Valgfritt utløps-/oppgjørsgebyr i kontraktens valuta. minimum = 0 |
@@ -128,7 +128,7 @@ Svaret inneholder opsjonsutløp og matchende kontrakter for en underliggende, me
 Resultatfelt (som aktuelt) · `underlying` · `expirations` · `contracts`
 
 | Parameter | Type og krav | Betydning, standarder og begrensninger |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `underlying` | string Obligatorisk | Underliggende ticker-symbol, slik som AMD, KO, META eller AAPL. maxLength = 30 / minLength = 1 |
 | `expiration` | string Valgfritt | Valgfri utløpsdato (YYYY-MM-DD). Utelat for å liste opp tilgjengelige utløp og nærmeste kjede. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `max_strike` | number Valgfritt | Valgfritt maksimalt innløsningsprisfilter. minimum = 0 |

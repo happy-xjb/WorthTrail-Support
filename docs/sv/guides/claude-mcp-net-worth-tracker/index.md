@@ -39,4 +39,4 @@ Inbyggda transaktionsbatcher kom till Mac i 1.4.64. iPhone och iPad LAN-sessione
 
 [Ladda ner på App Store](https://apps.apple.com/app/id6777620163)
 
-Uppdaterad 2026-12-11
+Uppdaterad 2026-12-12

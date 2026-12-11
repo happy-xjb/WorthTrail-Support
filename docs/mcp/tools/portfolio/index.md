@@ -56,7 +56,7 @@ Previews deletion by snapshot IDs. It cannot be undone. Automatic history can re
 Result fields (as applicable) · `status` · `preview` · `change_id` · `can_undo`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `snapshot_ids` | array[string] Required | Ids from list_snapshot_records. maxItems = 500 / minItems = 1 |
 | `confirmation` | string Optional | The code from this tool's preview. Omit it to get the preview. |
 
@@ -82,7 +82,7 @@ Returns member assets and liabilities, net value and weights for each tag in a g
 Result fields (as applicable) · `tag_group` · `total_assets` · `groups`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `tag_group_id` | string Required | From list_tags. |
 | `currency` | string Optional | ISO currency code to report amounts in. Defaults to the user's base currency. |
 
@@ -106,7 +106,7 @@ Returns dated quantities, prices, cost, value and pending dividends for an open,
 Result fields (as applicable) · `asset_id` · `days` · `next_offset`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Required | From list_positions, list_closed_positions or a snapshot. |
 | `currency` | string Optional | ISO currency code to report amounts in. Defaults to the user's base currency. |
 | `end_date` | string Optional | Last day, inclusive. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -135,7 +135,7 @@ Returns costed positions, their cost, value and realized and unrealized results,
 Result fields (as applicable) · `holdings` · `cost_basis` · `unrealized_gain` · `closed_positions_realized_gain`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string Optional | ISO currency code to report amounts in. Defaults to the user's base currency. |
 
 ### Example call · tools/call
@@ -156,7 +156,7 @@ Returns calendar periods with earnings, return and ending value, optionally incl
 Result fields (as applicable) · `period` · `scope` · `periods` · `next_offset`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Optional | With scope asset. |
 | `currency` | string Optional | ISO currency code to report amounts in. Defaults to the user's base currency. |
 | `end_date` | string Optional | Only periods starting on or before this day. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -210,7 +210,7 @@ Returns current and maximum drawdown and decline episodes with peak, trough and 
 Result fields (as applicable) · `current_drawdown` · `maximum_drawdown` · `declines`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `range` | string Required | 1W, 1M, 3M, 6M and 1Y end now; MTD and YTD start at the month or year; ALL covers the whole history; CUSTOM needs start_date and end_date. 1W · 1M · MTD · 3M · YTD · 6M · 1Y · ALL · CUSTOM |
 | `asset_id` | string Optional | With scope asset. |
 | `currency` | string Optional | ISO currency code to report amounts in. Defaults to the user's base currency. |
@@ -241,7 +241,7 @@ Returns rates per USD and in the base currency with source information. A date s
 Result fields (as applicable) · `units_per_usd` · `value_in_base_currency` · `base_currency`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `date` | string Optional | A past day; its daily record's rates. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 
 ### Example call · tools/call
@@ -281,7 +281,7 @@ Returns net worth, assets, liabilities, counts and gains on positions with a rec
 Result fields (as applicable) · `net_worth` · `total_assets` · `total_liabilities` · `positions_with_cost` · `unrealized_gain` · `today_change`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string Optional | ISO currency code to report amounts in. Defaults to the user's base currency. |
 
 ### Example call · tools/call
@@ -304,7 +304,7 @@ Returns start and end values, change and investment return. Insufficient history
 Result fields (as applicable) · `scope` · `range` · `current_value` · `start_value` · `end_value` · `change`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `range` | string Required | 1W, 1M, 3M, 6M and 1Y end now; MTD and YTD start at the month or year; ALL covers the whole history; CUSTOM needs start_date and end_date. 1W · 1M · MTD · 3M · YTD · 6M · 1Y · ALL · CUSTOM |
 | `asset_id` | string Optional | With scope asset. |
 | `currency` | string Optional | ISO currency code to report amounts in. Defaults to the user's base currency. |
@@ -337,7 +337,7 @@ Returns one snapshot’s holdings, debt, rates, price provenance and completenes
 Result fields (as applicable) · `date` · `assets` · `liabilities` · `exchange_rates_to_usd` · `completeness`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string Optional | ISO currency code to report amounts in. Defaults to the user's base currency. |
 | `date` | string Optional | A day; its daily record is used. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `snapshot_id` | string Optional | A record from list_snapshot_records. |
@@ -362,7 +362,7 @@ Returns dated net worth, asset and liability values and the source day count. ma
 Result fields (as applicable) · `currency` · `day_count` · `points`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string Optional | ISO currency code to report amounts in. Defaults to the user's base currency. |
 | `end_date` | string Optional | Last day, inclusive. Defaults to today. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `max_points` | integer Optional | Defaults to 120. maximum = 20000 / minimum = 2 |
@@ -388,7 +388,7 @@ Returns the total liability balance in the reporting currency and individual lia
 Result fields (as applicable) · `currency` · `total` · `liabilities`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string Optional | ISO currency code to report amounts in. Defaults to the user's base currency. |
 
 ### Example call · tools/call
@@ -409,7 +409,7 @@ Returns open positions and cash with IDs, native currency, units, values, costs,
 Result fields (as applicable) · `currency` · `as_of` · `positions`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `category` | string Optional | Only positions of this category. `custom` covers cash, deposits and manually valued assets. stock · bond · option · future · fund · crypto · custom |
 | `currency` | string Optional | ISO currency code to report amounts in. Defaults to the user's base currency. |
 
@@ -433,7 +433,7 @@ Returns dated record identifiers and sources for snapshot detail or deletion.
 Result fields (as applicable) · `currency` · `records`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `end_date` | string Optional | Last day, YYYY-MM-DD. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `limit` | integer Optional | Defaults to 100. maximum = 500 / minimum = 1 |
 | `start_date` | string Optional | First day, YYYY-MM-DD. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -458,7 +458,7 @@ Previews switching the portfolio’s reporting currency.
 Result fields (as applicable) · `status` · `preview` · `change_id` · `can_undo`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string Required | ISO 4217 currency code, such as USD or CNY. |
 | `confirmation` | string Optional | The code from this tool's preview. Omit it to get the preview. |
 
@@ -482,7 +482,7 @@ Previews a change to FIRE assumptions. Use annual spending in base currency and 
 Result fields (as applicable) · `status` · `preview` · `change_id` · `can_undo`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `annual_contribution` | number | null Optional | Added each year, in the base currency; null is automatic (what came in from outside over the past twelve months). minimum = 0 |
 | `annual_spending` | number Optional | What a year costs, in the base currency. exclusiveMinimum = 0 |
 | `birth_year` | integer | null Optional | With plan_to_age, plan to that age; both null to plan by the withdrawal rate alone. |

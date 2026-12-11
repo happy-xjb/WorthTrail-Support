@@ -10,6 +10,7 @@ from pathlib import Path
 from urllib.parse import urljoin
 
 from editions import main_content
+from site_facts import resolve_facts
 
 
 def breadcrumb_html(crumbs: list[dict]) -> str:
@@ -65,6 +66,7 @@ class MarkdownReader(HTMLParser):
         self.parts = []
         self.href = None
         self.in_pre = False
+        self.in_table_head = False
         self.header_cells = 0
 
     def handle_starttag(self, tag, attrs):
@@ -75,12 +77,14 @@ class MarkdownReader(HTMLParser):
             self.parts.append("\n\n")
         elif tag == "li":
             self.parts.append("\n- ")
-        elif tag == "br" or attrs.get("class") == "parameter-rule":
+        elif tag == "br" or dict(attrs).get("class") == "parameter-rule":
             self.parts.append(" ")
         elif tag == "tr":
             self.parts.append("\n| ")
-        elif tag == "th":
+        elif tag == "th" and self.in_table_head:
             self.header_cells += 1
+        elif tag == "thead":
+            self.in_table_head = True
         elif tag == "a" and attrs.get("href"):
             self.href = urljoin(self.canonical, attrs["href"])
             self.parts.append("[")
@@ -102,9 +106,11 @@ class MarkdownReader(HTMLParser):
             self.in_pre = False
         elif tag in ("th", "td"):
             self.parts.append(" | ")
-        elif tag == "thead" and self.header_cells:
-            self.parts.append("\n| " + "--- | " * self.header_cells)
+        elif tag == "thead":
+            if self.header_cells:
+                self.parts.append("\n| " + "--- | " * self.header_cells)
             self.header_cells = 0
+            self.in_table_head = False
         elif tag in ("p", "table", "ul", "ol") or re.fullmatch(r"h[1-6]", tag):
             self.parts.append("\n")
 
@@ -131,7 +137,7 @@ def render_body(article: dict, faq_heading: str) -> str:
     if article.get("faq"):
         body += f'<section><h2>{html.escape(faq_heading)}</h2>'
         for question, answer in article["faq"]:
-            body += f'<h3>{html.escape(question)}</h3><p>{html.escape(answer)}</p>'
+            body += f'<div class="faq-item"><h3>{html.escape(question)}</h3><p>{html.escape(answer)}</p></div>'
         body += "</section>"
     if article.get("availability"):
         body += f'<p class="availability">{html.escape(article["availability"])}</p>'
@@ -266,7 +272,8 @@ def load_articles(content: Path, catalog: list[dict], notes: dict, release: dict
             raise ValueError(f"Missing parameter glossary for {lang}")
         if set(copy["groups"]) != {note["group"] for note in notes.values()}:
             raise ValueError(f"Incomplete tool families for {lang}")
-        pages = json.loads((content / "articles" / f"{lang}.json").read_text())
+        core = localized[lang]
+        pages = resolve_facts(json.loads((content / "articles" / f"{lang}.json").read_text()), core["site"], lang)
         localize_release_sections(pages["changelog"], releases, lang)
         group_links = []
         for group, title in copy["groups"].items():
@@ -281,7 +288,7 @@ def load_articles(content: Path, catalog: list[dict], notes: dict, release: dict
                          "body": '<ul class="tool-index">' + ''.join(f"<li>{link}</li>" for link in member_links) + "</ul>"}]
             reference = "\n".join(reference_section(t, notes[t["name"]], copy) for t in members)
             pages[page] = {
-                "title": f'{title} | WorthTrail · {labels["directory"]}',
+                "title": f'{title} | WorthTrail MCP',
                 "h1": title, "description": lead, "lead": lead,
                 "sections": sections, "reference": reference,
                 "related": ["mcp/tools", "mcp", "changelog"],
@@ -300,7 +307,18 @@ def load_articles(content: Path, catalog: list[dict], notes: dict, release: dict
                         ", ".join(f'<a href="{dest}#{n}"><code>{n}</code></a>' for n in tools) + "</li>")
         index["sections"].insert(0, {"heading": labels["index"],
                                     "body": '<ul class="tool-index">' + "".join(rows) + "</ul>"})
-        core = localized[lang]
+        guide_copy = core["site"]
+        guide_links = [
+            f'<li><a href="{prefix}{route}/">{html.escape(article["h1"])}</a></li>'
+            for route, article in pages.items() if route.startswith("guides/")
+        ]
+        pages["guides"] = {
+            "type": "WebPage", "title": guide_copy["guide_title"] + " | WorthTrail",
+            "h1": guide_copy["guide_title"], "description": guide_copy["guide_description"],
+            "lead": html.escape(guide_copy["guide_description"]),
+            "sections": [{"heading": guide_copy["guide_topics"], "body": "<ul>" + "".join(guide_links) + "</ul>"}],
+            "related": ["mcp", "faq", "vs", "privacy", "support"],
+        }
         for path, article in pages.items():
             if "availability" in article:
                 article["availability"] = article["availability"].replace("{version}", release["catalog_tag"].lstrip("v"))
@@ -361,6 +379,12 @@ def render_llms(docs, origin, localized, articles, catalog, notes, longtail, lan
 
         full = ["# WorthTrail", "", f"> {summary}", "",
                 f"[HTML]({origin}{prefix}) · [llms.txt]({origin}{prefix}llms.txt)"]
+        facts = []
+        for heading, items in core.get("site", {}).get("llms_facts", []):
+            facts.extend(["", f"## {heading}", "", *(f"- {item}" for item in items)])
+        if facts:
+            short[5:5] = [*facts, "", f'## {core["site"]["llms_docs_heading"]}']
+            full.extend(facts)
         for item in home.get("pillars", []):
             full.extend(["", f"## {item['title']}", "", plain_text(item["desc"])])
         if cfg.get("landing"):

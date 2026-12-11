@@ -62,7 +62,7 @@
 傳回欄位（依紀錄類型） · `status` · `preview`
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `change_id` | string 必填 | 從 list_agent_changes 獲取。 |
 | `confirmation` | string 可選 | 本工具預覽傳回的確認碼。首次請求預覽時省略。 |
 
@@ -86,7 +86,7 @@
 傳回欄位（依紀錄類型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `confirmation` | string 可選 | 本工具預覽傳回的確認碼。首次請求預覽時省略。 |
 
 ### 呼叫範例 · tools/call

@@ -27,6 +27,7 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:locale" content="en_US">
   <meta property="og:title" content="Track portfolio cost, realized gains and unrealized P&amp;L | WorthTrail">
   <meta property="og:description" content="Follow cost basis, gains on sales and unrealized gains on open stock and fund positions. Compare period earnings with net worth and cash flows.">
   <meta property="og:url" content="https://worthtrail.app/guides/investment-performance/">
@@ -39,6 +40,7 @@
   <meta name="twitter:title" content="Track portfolio cost, realized gains and unrealized P&amp;L | WorthTrail">
   <meta name="twitter:description" content="Follow cost basis, gains on sales and unrealized gains on open stock and fund positions. Compare period earnings with net worth and cash flows.">
   <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
+  <meta name="twitter:image:alt" content="WorthTrail">
   <link rel="stylesheet" href="/assets/style.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -60,24 +62,6 @@
       },
       "datePublished": "2026-12-11",
       "dateModified": "2026-12-12"
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Overview",
-          "item": "https://worthtrail.app/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Understand what changed your holdings and your returns",
-          "item": "https://worthtrail.app/guides/investment-performance/"
-        }
-      ],
-      "@id": "https://worthtrail.app/guides/investment-performance/#breadcrumbs"
     },
     {
       "@type": "FAQPage",
@@ -107,6 +91,30 @@
       },
       "datePublished": "2026-12-11",
       "dateModified": "2026-12-12"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Overview",
+          "item": "https://worthtrail.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://worthtrail.app/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Understand what changed your holdings and your returns",
+          "item": "https://worthtrail.app/guides/investment-performance/"
+        }
+      ],
+      "@id": "https://worthtrail.app/guides/investment-performance/#breadcrumbs"
     }
   ]
 }</script>
@@ -181,7 +189,7 @@
       </details>
     </div>
   </header>
-<div class="container-narrow crumbs"><a href="/">Overview</a> / <span aria-current="page">Understand what changed your holdings and your returns</span></div>
+<div class="container-narrow crumbs"><a href="/">Overview</a> / <a href="/guides/">Guides</a> / <span aria-current="page">Understand what changed your holdings and your returns</span></div>
 <main>
   <header class="hero"><div class="hero-compact">
     <h1>Understand what changed your holdings and your returns</h1>
@@ -189,7 +197,7 @@
   </div></header>
   <div class="page-sections container-narrow"><section><h2>Read a sale against the remaining holding</h2><p>Start with 10 shares at a recorded cost of $100 each. Sell four for $110 each with a $2 sale fee. With no other adjustments, the realized gain is $38. Six shares remain. At a quote of $110 their unrealized gain is $60. Later quote changes affect the open six shares.</p></section>
 <section><h2>Find the figures</h2><ol><li>Enter the opening units and cost, then record buys and sells with the actual prices and fees. A quantity-only sale cannot establish a realized gain.</li><li>Open Performance to review the cost breakdown, calendar or period curve. Check that the date range and scope match the question.</li><li>Through MCP ask for <code>get_cost_basis</code> for costed holdings and closed results, or <code>get_daily_earnings</code> for calendar P&amp;L. Use <code>get_performance</code> with <code>range: 1M</code> for a monthly view.</li></ol></section>
-<section><h2>Separate investment return from money added</h2><p>A deposit raises the account balance. The earnings calculation adjusts for capital flows. A change in net worth can also include liabilities and exchange-rate movements. Check the base currency, price history and reporting period when reconciling figures.</p></section><section><h2>Frequently asked questions</h2><h3>Why is a gain missing?</h3><p>Holdings without a recorded cost can still have a market value. The cost report identifies positions with cost. A period change can be unavailable when there is insufficient history.</p></section><p class="availability">Verified with WorthTrail 1.4.69 for iOS/iPadOS 17+ and macOS 14+.</p><section><h2>Related guides</h2><ul><li><a href="/guides/multi-account-portfolio/">See holdings across brokers alongside cash and debt</a></li><li><a href="/guides/ai-investment-tracker/">Record stock and fund trades with an AI assistant</a></li><li><a href="/mcp/tools/portfolio/">Portfolio, performance and snapshots</a></li><li><a href="/changelog/">Release history</a></li></ul></section>
+<section><h2>Separate investment return from money added</h2><p>A deposit raises the account balance. The earnings calculation adjusts for capital flows. A change in net worth can also include liabilities and exchange-rate movements. Check the base currency, price history and reporting period when reconciling figures.</p></section><section><h2>Frequently asked questions</h2><div class="faq-item"><h3>Why is a gain missing?</h3><p>Holdings without a recorded cost can still have a market value. The cost report identifies positions with cost. A period change can be unavailable when there is insufficient history.</p></div></section><p class="availability">Verified with WorthTrail 1.4.69 for iOS/iPadOS 17+ and macOS 14+.</p><section><h2>Related guides</h2><ul><li><a href="/guides/multi-account-portfolio/">See holdings across brokers alongside cash and debt</a></li><li><a href="/guides/ai-investment-tracker/">Record stock and fund trades with an AI assistant</a></li><li><a href="/mcp/tools/portfolio/">Portfolio, performance and snapshots</a></li><li><a href="/changelog/">Release history</a></li></ul></section>
     <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163">Download on the App Store</a></p>
   </div>
 <p class="page-updated container-narrow">Updated <time datetime="2026-12-12">2026-12-12</time></p>
@@ -205,6 +213,7 @@
         <a href="/mcp/">Local MCP</a>
         <a href="/privacy/">Privacy Policy</a>
         <a href="/support/">Support</a>
+        <a href="/guides/">Guides</a>
         <a href="/mcp/tools/">MCP tool reference</a>
         <a href="/changelog/">Release history</a>
         <a href="/llms.txt">llms.txt</a>

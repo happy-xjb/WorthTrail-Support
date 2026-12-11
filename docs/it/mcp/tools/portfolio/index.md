@@ -56,7 +56,7 @@ Questo strumento mostra un'anteprima prima di registrare la seguente modifica: e
 Campi dei risultati (se applicabile) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `snapshot_ids` | array[string] Obbligatorio | ID da list_snapshot_records. maxItems = 500 / minItems = 1 |
 | `confirmation` | string Facoltativo | Il codice dall'anteprima di questo strumento. Omettilo per ottenere l'anteprima. |
 
@@ -82,7 +82,7 @@ La risposta contiene le attività e le passività dei membri, il valore netto e 
 Campi dei risultati (se applicabile) · `tag_group` · `total_assets` · `groups`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `tag_group_id` | string Obbligatorio | Da list_tags. |
 | `currency` | string Facoltativo | Codice valuta ISO in cui riportare gli importi. Per impostazione predefinita è la valuta di base dell'utente. |
 
@@ -106,7 +106,7 @@ La risposta contiene quantità, prezzi, costi, valore e dividendi in sospeso con
 Campi dei risultati (se applicabile) · `asset_id` · `days` · `next_offset`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obbligatorio | Da list_positions, list_closed_positions o un'istantanea. |
 | `currency` | string Facoltativo | Codice valuta ISO in cui riportare gli importi. Per impostazione predefinita è la valuta di base dell'utente. |
 | `end_date` | string Facoltativo | Ultimo giorno compreso. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -135,7 +135,7 @@ Elenca il costo e il valore di mercato delle posizioni con un costo di acquisto 
 Campi dei risultati (se applicabile) · `holdings` · `cost_basis` · `unrealized_gain` · `closed_positions_realized_gain`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string Facoltativo | Codice valuta ISO in cui riportare gli importi. Per impostazione predefinita è la valuta di base dell'utente. |
 
 ### Esempio di chiamata · tools/call
@@ -156,7 +156,7 @@ La risposta contiene periodi di calendario con guadagni, rendimento e valore fin
 Campi dei risultati (se applicabile) · `period` · `scope` · `periods` · `next_offset`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Facoltativo | Utilizzato quando scope = asset. |
 | `currency` | string Facoltativo | Codice valuta ISO in cui riportare gli importi. Per impostazione predefinita è la valuta di base dell'utente. |
 | `end_date` | string Facoltativo | Solo i periodi che iniziano a partire da questo giorno. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -210,7 +210,7 @@ Mostra il prelievo attuale e massimo e le date del picco, del minimo e del recup
 Campi dei risultati (se applicabile) · `current_drawdown` · `maximum_drawdown` · `declines`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `range` | string Obbligatorio | 1W, 1M, 3M, 6M e 1Y finiscono adesso; MTD e YTD iniziano dal mese o dall'anno; ALL copre l'intera storia; CUSTOM necessita di start_date e end_date. 1W · 1M · MTD · 3M · YTD · 6M · 1Y · ALL · CUSTOM |
 | `asset_id` | string Facoltativo | Utilizzato quando scope = asset. |
 | `currency` | string Facoltativo | Codice valuta ISO in cui riportare gli importi. Per impostazione predefinita è la valuta di base dell'utente. |
@@ -241,7 +241,7 @@ Mostra i tassi di cambio rispetto al dollaro USA e alla valuta di base e ne iden
 Campi dei risultati (se applicabile) · `units_per_usd` · `value_in_base_currency` · `base_currency`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `date` | string Facoltativo | Un giorno passato; le tariffe del suo record giornaliero. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 
 ### Esempio di chiamata · tools/call
@@ -281,7 +281,7 @@ Mostra patrimonio netto, attività, passività, numero di posizioni e risultato 
 Campi dei risultati (se applicabile) · `net_worth` · `total_assets` · `total_liabilities` · `positions_with_cost` · `unrealized_gain` · `today_change`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string Facoltativo | Codice valuta ISO in cui riportare gli importi. Per impostazione predefinita è la valuta di base dell'utente. |
 
 ### Esempio di chiamata · tools/call
@@ -304,7 +304,7 @@ Mostra le valutazioni iniziali e finali, la variazione di valore e il rendimento
 Campi dei risultati (se applicabile) · `scope` · `range` · `current_value` · `start_value` · `end_value` · `change`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `range` | string Obbligatorio | 1W, 1M, 3M, 6M e 1Y finiscono adesso; MTD e YTD iniziano dal mese o dall'anno; ALL copre l'intera storia; CUSTOM necessita di start_date e end_date. 1W · 1M · MTD · 3M · YTD · 6M · 1Y · ALL · CUSTOM |
 | `asset_id` | string Facoltativo | Utilizzato quando scope = asset. |
 | `currency` | string Facoltativo | Codice valuta ISO in cui riportare gli importi. Per impostazione predefinita è la valuta di base dell'utente. |
@@ -337,7 +337,7 @@ Mostra le posizioni, i debiti in sospeso e i tassi di cambio nell'istantanea sel
 Campi dei risultati (se applicabile) · `date` · `assets` · `liabilities` · `exchange_rates_to_usd` · `completeness`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string Facoltativo | Codice valuta ISO in cui riportare gli importi. Per impostazione predefinita è la valuta di base dell'utente. |
 | `date` | string Facoltativo | Un giorno; viene utilizzato il suo record giornaliero. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `snapshot_id` | string Facoltativo | Un record da list_snapshot_records. |
@@ -362,7 +362,7 @@ La risposta contiene il patrimonio netto datato, i valori delle attività e dell
 Campi dei risultati (se applicabile) · `currency` · `day_count` · `points`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string Facoltativo | Codice valuta ISO in cui riportare gli importi. Per impostazione predefinita è la valuta di base dell'utente. |
 | `end_date` | string Facoltativo | Ultimo giorno compreso. Default ad oggi. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `max_points` | integer Facoltativo | Il valore predefinito è 120. maximum = 20000 / minimum = 2 |
@@ -388,7 +388,7 @@ La risposta contiene il saldo totale delle passività nella valuta di segnalazio
 Campi dei risultati (se applicabile) · `currency` · `total` · `liabilities`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string Facoltativo | Codice valuta ISO in cui riportare gli importi. Per impostazione predefinita è la valuta di base dell'utente. |
 
 ### Esempio di chiamata · tools/call
@@ -409,7 +409,7 @@ Elenca le posizioni di investimento aperte e i conti contanti con i relativi ID,
 Campi dei risultati (se applicabile) · `currency` · `as_of` · `positions`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `category` | string Facoltativo | Solo posizioni di questa categoria. `custom` copre contanti, depositi e beni valutati manualmente. stock · bond · option · future · fund · crypto · custom |
 | `currency` | string Facoltativo | Codice valuta ISO in cui riportare gli importi. Per impostazione predefinita è la valuta di base dell'utente. |
 
@@ -433,7 +433,7 @@ La risposta contiene identificatori di record datati e fonti per i dettagli o l'
 Campi dei risultati (se applicabile) · `currency` · `records`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `end_date` | string Facoltativo | Ultimo giorno, YYYY-MM-DD. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `limit` | integer Facoltativo | Il valore predefinito è 100. maximum = 500 / minimum = 1 |
 | `start_date` | string Facoltativo | Primo giorno, YYYY-MM-DD. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -458,7 +458,7 @@ Questo strumento mostra un'anteprima prima di registrare la seguente modifica: c
 Campi dei risultati (se applicabile) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string Obbligatorio | Codice valuta ISO 4217, ad esempio USD o CNY. |
 | `confirmation` | string Facoltativo | Il codice dall'anteprima di questo strumento. Omettilo per ottenere l'anteprima. |
 
@@ -482,7 +482,7 @@ Questo strumento mostra un'anteprima prima di registrare la seguente modifica: u
 Campi dei risultati (se applicabile) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `annual_contribution` | number | null Facoltativo | Aggiunto ogni anno, nella valuta di base; null è automatico (ciò che è entrato dall'esterno negli ultimi dodici mesi). minimum = 0 |
 | `annual_spending` | number Facoltativo | Spesa annuale nella valuta di base. exclusiveMinimum = 0 |
 | `birth_year` | integer | null Facoltativo | Con plan_to_age, pianifica fino a quell'età; entrambi null pianificare solo in base al tasso di prelievo. |

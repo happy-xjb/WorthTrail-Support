@@ -101,7 +101,7 @@ La réponse contient les événements de dividendes du fournisseur et les montan
 Champs de résultat (le cas échéant) · `holdings`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Facultatif | Uniquement les événements de cet actif. |
 
 ### Exemple d’appel · tools/call
@@ -124,7 +124,7 @@ La réponse contient des enregistrements de dividendes paginés par date ex-date
 Champs de résultat (le cas échéant) · `records` · `next_offset`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Facultatif | Uniquement les dividendes de cet actif. |
 | `end_date` | string Facultatif | Ex-dividende au plus tard ce jour. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `limit` | integer Facultatif | La valeur par défaut est 200. maximum = 5000 / minimum = 1 |
@@ -153,7 +153,7 @@ Cet outil affiche un aperçu avant d'enregistrer la modification suivante : les 
 Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `batch_id` | string Obligatoire | ID de déclaration ou de correction unique et stable. |
 | `cash_entries` | array[object] Facultatif | — |
 | `cash_entries[].amount` | number Obligatoire | — |
@@ -212,7 +212,7 @@ Cet outil affiche un aperçu avant d'enregistrer le changement suivant : un rele
 Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obligatoire | Holding ouvert ou fermé. |
 | `ex_dividend_date` | string Obligatoire | Date ex-dividende indiquée sur le relevé. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `gross_amount` | number Obligatoire |  exclusiveMinimum = 0 |
@@ -254,7 +254,7 @@ Cet outil affiche un aperçu avant d'enregistrer la modification suivante : sél
 Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `tag_group_id` | string | null Obligatoire | De list_tags ; null pour aucun. |
 | `confirmation` | string Facultatif | Le code de l'aperçu de cet outil. Omettez-le pour obtenir l’aperçu. |
 
@@ -278,7 +278,7 @@ Cet outil affiche un aperçu avant d'enregistrer la modification suivante : igno
 Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `ignored` | boolean Obligatoire | — |
 | `record_id` | string Obligatoire | À partir du list_dividends. |
 | `confirmation` | string Facultatif | Le code de l'aperçu de cet outil. Omettez-le pour obtenir l’aperçu. |
@@ -304,7 +304,7 @@ Cet outil affiche un aperçu avant d'enregistrer la modification suivante : modi
 Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `default_id` | string Obligatoire | Utilisez un identifiant de balise du groupe qui détermine les paramètres de dividende, ou le littéral untagged. Voir get_dividend_settings. |
 | `cash_accounts` | object Facultatif | Code devise → identifiant du compte de trésorerie dans cette devise, ou null pour l'effacer. Les devises laissées de côté conservent les leurs. additionalProperties = {"type": ["string", "null"]} |
 | `receipt_method` | string Facultatif |  cash · reinvested |
@@ -333,7 +333,7 @@ Cet outil affiche un aperçu avant d'enregistrer le changement suivant : modific
 Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `record_id` | string Obligatoire | À partir du list_dividends. |
 | `accept_provider_revision` | boolean Facultatif | Prenez plutôt les valeurs les plus récentes de la source de données ; ne passez rien d'autre. |
 | `amount_per_unit` | number Facultatif | Dividende par part avant impôts, dans la devise de l'enregistrement. minimum = 0 |
@@ -369,7 +369,7 @@ Cet outil affiche un aperçu avant d'enregistrer le changement suivant : modific
 Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obligatoire | Une holding avec dividendes, à partir de get_dividend_settings. |
 | `cash_account_id` | string | null Facultatif | En espèces : le compte dans la devise de la position d'investissement ; null enregistre les dividendes uniquement comme revenu. |
 | `receipt_method` | string Facultatif |  cash · reinvested |

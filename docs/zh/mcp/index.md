@@ -32,21 +32,47 @@ AI 客户端解释自然语言，按其自身能力读取截图或交割单；MC
 
 ## 如何连接
 
-打开「设置 → Agent 访问」。Mac 本机使用下方默认地址；在 Windows 或 Mac 电脑连接 iPhone 或 iPad 时，用设置页显示的局域网地址替换网址。将令牌填入 Claude Code 请求头，或设置为启动 Codex 时可见的 `WORTHTRAIL_MCP_TOKEN` 环境变量。
+打开 WorthTrail 的设置 → Agent 访问，开启连接。下面的示例使用 Mac 默认地址 `http://127.0.0.1:47821/mcp`。连接 iPhone 或 iPad 时，请让设备停留在「Agent 访问」页面，电脑连入同一个可信 Wi-Fi 或个人热点，再将示例中的完整网址替换为 App 显示的局域网地址。把 `YOUR_KEYCHAIN_TOKEN` 替换为 WorthTrail 显示的 Bearer 令牌，保存在客户端的本机配置中。
+
+### Claude Desktop
+
+安装 Node.js，使 Claude Desktop 可以运行 `npx`。把 `worthtrail` 合并到 Mac 的 `~/Library/Application Support/Claude/claude_desktop_config.json` 或 Windows 的 `%APPDATA%\Claude\claude_desktop_config.json` 中的 `mcpServers`，然后重启 Claude Desktop。示例使用在电脑本机运行的第三方 `mcp-remote` 桥接。Claude 云端自定义连接器无法访问这个本地地址。
+
+````
+{
+  "mcpServers": {
+    "worthtrail": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote@0.18.1",
+        "http://127.0.0.1:47821/mcp",
+        "--transport",
+        "http-only",
+        "--allow-http",
+        "--header",
+        "Authorization:Bearer YOUR_KEYCHAIN_TOKEN"
+      ]
+    }
+  }
+}
+````
 
 ### Claude Code
 
 ````
 claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/mcp \
-  --header "Authorization: Bearer YOUR_TOKEN"
+  --header "Authorization: Bearer YOUR_KEYCHAIN_TOKEN"
 ````
 
-### Codex (`~/.codex/config.toml`)
+### Codex
+
+`~/.codex/config.toml` · `%USERPROFILE%\.codex\config.toml`
 
 ````
 [mcp_servers.worthtrail]
 url = "http://127.0.0.1:47821/mcp"
-bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"
+http_headers = { Authorization = "Bearer YOUR_KEYCHAIN_TOKEN" }
 ````
 
 ## AI 助手可以查询与执行什么
@@ -73,6 +99,12 @@ bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"
 - “先帮我预览今天以 225 美元买入 10 股 AAPL 的记录，等我确认后再写入。”
 
 ## 安全模型
+
+四项访问控制
+| 默认关闭 | 在 WorthTrail 中开启「Agent 访问」后，客户端才可连接。 |
+| 钥匙串 Bearer 令牌 | 客户端必须发送 WorthTrail 显示的令牌。你可以在设置中重置。 |
+| 默认只读 | 需要单独开启记录权限，客户端才能提出账本改动。 |
+| 预览与确认码 | 先核对改动预览。你同意后，客户端带上一次性确认码提交相同请求。 |
 
 - 本地网络边界隔离：Mac 端仅监听 `127.0.0.1` 本机回环；iPhone / iPad 端仅放行同一私网/局域网 IP 来源并强校验 `Host` 与 `Origin` 白名单，切到后台或锁屏即自动停止监听（请仅在可信的私人 Wi-Fi 或个人热点下使用）。
 - 局域网端点使用 HTTP，Bearer 令牌用于鉴权。请在可信私人 Wi-Fi 或个人热点上使用。AI 客户端收到的结果可能发往其模型服务商，具体取决于客户端设置与服务条款。

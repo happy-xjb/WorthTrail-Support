@@ -64,7 +64,7 @@ Dette verktøyet viser en forhåndsvisning før det registrerer følgende endrin
 Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo` · `asset_id`
 
 | Parameter | Type og krav | Betydning, standarder og begrensninger |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string Obligatorisk | ISO valutakode. |
 | `name` | string Obligatorisk | Eiendelsnavn. maxLength = 100 / minLength = 1 |
 | `price` | number Obligatorisk | Gjeldende verdi per enhet. exclusiveMinimum = 0 |
@@ -99,7 +99,7 @@ Dette verktøyet viser en forhåndsvisning før det registrerer følgende endrin
 Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo` · `asset_id`
 
 | Parameter | Type og krav | Betydning, standarder og begrensninger |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `quantity` | number Obligatorisk | Enheter holdt. exclusiveMinimum = 0 |
 | `result_id` | string Obligatorisk | Fra search_assets, for eksempel yahooFinance-ETN. |
 | `allow_duplicate` | boolean Valgfritt | Standard er false, som avviser en oppføring som allerede er holdt. true legger til en separat posisjon for samme oppføring, for eksempel en i en annen konto. |
@@ -134,7 +134,7 @@ Kontroller før registrering av opptil 50 siterte åpningsposisjoner. En vellykk
 Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo` · `asset_ids`
 
 | Parameter | Type og krav | Betydning, standarder og begrensninger |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `items` | array[object] Obligatorisk |  maxItems = 50 / minItems = 1 |
 | `items[].quantity` | number Obligatorisk | Enheter holdt. exclusiveMinimum = 0 |
 | `items[].result_id` | string Obligatorisk | Fra search_assets, for eksempel yahooFinance-ETN. |
@@ -174,7 +174,7 @@ Dette verktøyet viser en forhåndsvisning før det registrerer følgende endrin
 Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type og krav | Betydning, standarder og begrensninger |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obligatorisk | En åpen posisjon (ikke kontanter eller et termininnskudd), fra list_positions. |
 | `cash_account_id` | string Valgfritt | Valgfri kontantkonto i samme valuta som mottar inntektene. |
 | `date` | string Valgfritt | Når det skjedde: ISO 8601 (lokal tid hvis ingen forskyvning), eller YYYY-MM-DD for middag den dagen. Standard til nå. Kan ikke være i fremtiden. |
@@ -204,7 +204,7 @@ Dette verktøyet viser en forhåndsvisning før det registrerer følgende endrin
 Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type og krav | Betydning, standarder og begrensninger |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obligatorisk | Fra list_positions. |
 | `confirmation` | string Valgfritt | Koden fra dette verktøyets forhåndsvisning. Utelat det for å få forhåndsvisningen. |
 
@@ -228,7 +228,7 @@ Dette verktøyet viser en forhåndsvisning før det registrerer følgende endrin
 Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type og krav | Betydning, standarder og begrensninger |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obligatorisk | Den manuelt verdsatte eiendelen. |
 | `record_id` | string Obligatorisk | Fra list_asset_prices. |
 | `confirmation` | string Valgfritt | Koden fra dette verktøyets forhåndsvisning. Utelat det for å få forhåndsvisningen. |
@@ -254,7 +254,7 @@ Dette verktøyet viser en forhåndsvisning før det registrerer følgende endrin
 Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type og krav | Betydning, standarder og begrensninger |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `group_id` | string Obligatorisk | Fra list_tags. |
 | `confirmation` | string Valgfritt | Koden fra dette verktøyets forhåndsvisning. Utelat det for å få forhåndsvisningen. |
 
@@ -278,7 +278,7 @@ Svaret inneholder prishistorikk og post-ID-er for en manuelt verdsatt eiendel.
 Resultatfelt (som aktuelt) · `asset` · `currency` · `current_price` · `prices`
 
 | Parameter | Type og krav | Betydning, standarder og begrensninger |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obligatorisk | En manuelt verdsatt eiendel, fra list_positions. |
 
 ### Eksempel på kall · tools/call
@@ -301,7 +301,7 @@ Svaret inneholder lukkede posisjoner og oppgjorte innskudd med sluttdatoer og ti
 Resultatfelt (som aktuelt) · `positions` · `next_offset`
 
 | Parameter | Type og krav | Betydning, standarder og begrensninger |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `end_date` | string Valgfritt | Stengt på eller før denne dagen. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `limit` | integer Valgfritt | Standard er 200. maximum = 2000 / minimum = 1 |
 | `offset` | integer Valgfritt | Rader å hoppe over, for neste side. Standard er 0. minimum = 0 |
@@ -327,7 +327,7 @@ Svaret inneholder en sideført historikk over slettede eiendeler og forpliktelse
 Resultatfelt (som aktuelt) · `records` · `next_offset`
 
 | Parameter | Type og krav | Betydning, standarder og begrensninger |
-| --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `limit` | integer Valgfritt | Standard er 200. maximum = 2000 / minimum = 1 |
 | `offset` | integer Valgfritt | Rader å hoppe over, for neste side. Standard er 0. minimum = 0 |
 
@@ -370,7 +370,7 @@ Dette verktøyet viser en forhåndsvisning før det registrerer følgende endrin
 Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type og krav | Betydning, standarder og begrensninger |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obligatorisk | En manuelt verdsatt eiendel, fra list_positions. |
 | `price` | number Obligatorisk | Verdi per enhet i eiendelens valuta. exclusiveMinimum = 0 |
 | `date` | string Valgfritt | Dagen, YYYY-MM-DD. Standard til i dag; kan ikke være i fremtiden eller før eiendelen ble lagt til. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -397,7 +397,7 @@ Dette verktøyet viser en forhåndsvisning før det registrerer følgende endrin
 Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type og krav | Betydning, standarder og begrensninger |
-| --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `name` | string Obligatorisk | Gruppenavn, for eksempel konto eller risiko. maxLength = 50 / minLength = 1 |
 | `tags` | array[string] Obligatorisk | Gruppens tagger, i rekkefølge. maxItems = 50 / minItems = 1 |
 | `group_id` | string Valgfritt | Valgfri gruppe å redigere, fra list_tags. |
@@ -427,7 +427,7 @@ Svaret inneholder matchede markedsinstrumenter og resultat-IDer. Kilde og valuta
 Resultatfelt (som aktuelt) · `results`
 
 | Parameter | Type og krav | Betydning, standarder og begrensninger |
-| --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `query` | string Obligatorisk | Et symbol eller navn, for eksempel AAPL, D eller 贵州茅台. maxLength = 100 / minLength = 1 |
 | `currency` | string Valgfritt | Valgfritt valutafilter på søkeresultater. |
 | `source` | string Valgfritt | Valgfritt datakildefilter for å søke kun i den kilden. yahooFinance · webull · binance · okx · twse · sinaFinance · bankWealth |
@@ -453,7 +453,7 @@ Dette verktøyet viser en forhåndsvisning før det registrerer følgende endrin
 Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type og krav | Betydning, standarder og begrensninger |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obligatorisk | Fra list_positions. |
 | `added_date` | string Valgfritt | Når du begynte å holde eiendelen (en kontantkontos saldo starter), ISO 8601 eller YYYY-MM-DD (middag lokal tid). Den kan flytte tidligere, eller senere bare frem til dens første handel eller kontantinngang. Å flytte den flytter ikke handelen som åpnet posisjonen; endre det med update_transaction. |
 | `name` | string Valgfritt | Nytt navn. For en markedsaktiva går en tom streng tilbake til markedsnavnet. maxLength = 100 |
@@ -482,7 +482,7 @@ Dette verktøyet viser en forhåndsvisning før det registrerer følgende endrin
 Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type og krav | Betydning, standarder og begrensninger |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obligatorisk | En lukket posisjon, fra list_closed_positions. |
 | `date` | string Valgfritt | Når det skjedde: ISO 8601 (lokal tid hvis ingen forskyvning), eller YYYY-MM-DD for middag den dagen. Standard til nå. Kan ikke være i fremtiden. |
 | `fee` | number | null Valgfritt | Oppdatert slutttransaksjonsgebyr i posisjonens valuta; pass null for å fjerne. Gjelder kun når en avsluttende handel eksisterer. minimum = 0 |

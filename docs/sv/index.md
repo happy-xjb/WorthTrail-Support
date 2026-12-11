@@ -5,7 +5,7 @@ Nettoförmögenhet och investeringar
 # Följ din nettoförmögenhet utan bankkoppling
 
 Samla innehav, likvida medel, fasträntekonton och skulder på enheten. Följ resultat, utdelningar och ditt FIRE-mål i flera valutor.
-[Ladda ner på App Store](https://apps.apple.com/app/id6777620163) [Jämför alternativ](https://worthtrail.app/sv/vs/) Ingen bankinloggning / inget Plaid Alla funktioner gratis (upp till 10 poster) Engångsköp tillgängligt ($49,99) WorthTrail 1.4.69 (iOS) Inget Plaid Aldrig bank- eller mäklarinloggning 45+ språk Automatisk valutaomräkning $49,99 en gång Valfritt engångsköp för alltid Lokal MCP AI-agentserver (Mac & iOS-LAN)
+[Ladda ner på App Store](https://apps.apple.com/app/id6777620163) [Jämför alternativ](https://worthtrail.app/sv/vs/) Ingen bankinloggning / inget Plaid Alla funktioner gratis (upp till 10 poster) Engångsköp tillgängligt (US$49.99) WorthTrail 1.4.69 (iOS) Inget Plaid Aldrig bank- eller mäklarinloggning 44 språk Automatisk valutaomräkning US$49.99 en gång Valfritt engångsköp för alltid Lokal MCP AI-agentserver (Mac & iOS-LAN)
 
 Inuti WorthTrail
 
@@ -50,17 +50,21 @@ Transparenta villkor
 ## Alla funktioner är gratis. Betala bara om du har fler än 10 poster.
 
 iCloud-synk, utdelningar, FIRE, ombalansering, rapporter, widgetar och lokal MCP ingår gratis. WorthTrail Pro tar bara bort gränsen på 10 poster.
-Gratis $0
+Gratis US$0
 
 Upp till 10 poster (tillgångar, kontantkonton och skulder totalt). Alla funktioner upplåsta utan provperiodsfällor.
-Pro-prenumeration $19,99 / år
+Pro-prenumeration US$19.99 / år
 
-Obegränsat antal tillgångar och skulder. Även månadsvis för $2,99/mån (lokala SEK-priser i App Store).
-Pro Livstid $49,99 engångsköp
+Obegränsat antal tillgångar och skulder. Även månadsvis för US$2.99/mån.
+Pro Livstid US$49.99 engångsköp
 
-Betala en gång för obegränsade tillgångar för alltid. Regionala priser anpassas av Apple i 175 butiker.
+Betala en gång för obegränsade tillgångar för alltid.
+
+Amerikanska referenspriser. App Store-priser kan variera mellan regioner på grund av växelkurser och skatter. Priset som visas i App Store gäller.
 
 ## Utforska mer
+
+[Guider för investeringar och MCP](https://worthtrail.app/sv/guides/)
 
 - [Vanliga frågor & produktfakta](https://worthtrail.app/sv/faq/) — tillgångsslag, datakällor, integritet och priser.
 - [WorthTrail vs Monarch Money, Copilot Money, Kubera & kalkylblad](https://worthtrail.app/sv/vs/) — ärlig jämförelse sida vid sida.

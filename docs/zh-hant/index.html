@@ -30,6 +30,7 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:locale" content="zh_TW">
   <meta property="og:title" content="淨資產與投資損益管理 | WorthTrail">
   <meta property="og:description" content="彙整各券商的股票、ETF、基金、現金、定存與負債，追蹤持倉損益與股利，並試算 FIRE 財務自由進度。資料優先儲存在裝置上。">
   <meta property="og:url" content="https://worthtrail.app/zh-hant/">
@@ -42,6 +43,7 @@
   <meta name="twitter:title" content="淨資產與投資損益管理 | WorthTrail">
   <meta name="twitter:description" content="彙整各券商的股票、ETF、基金、現金、定存與負債，追蹤持倉損益與股利，並試算 FIRE 財務自由進度。資料優先儲存在裝置上。">
   <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
+  <meta name="twitter:image:alt" content="WorthTrail">
   <link rel="stylesheet" href="/assets/style.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -49,14 +51,14 @@
     {
       "@type": "SoftwareApplication",
       "@id": "https://worthtrail.app/#application",
+      "alternateName": "WorthTrail: Net Worth Tracker",
       "releaseNotes": "https://worthtrail.app/zh-hant/changelog/",
       "publisher": {
         "@id": "https://worthtrail.app/#publisher"
       },
       "name": "WorthTrail",
-      "inLanguage": "zh-Hant",
       "applicationCategory": "FinanceApplication",
-      "operatingSystem": "iOS 17+, iPadOS 17+, macOS 14+",
+      "operatingSystem": "iOS, iPadOS, macOS",
       "url": "https://worthtrail.app/",
       "downloadUrl": "https://apps.apple.com/app/id6777620163",
       "installUrl": "https://apps.apple.com/app/id6777620163",
@@ -85,12 +87,68 @@
         "資產構成與再平衡: 依帳戶、家庭成員、產業或區域多維標記，並即時試算目標配置再平衡。",
         "本機 AI 助手（MCP）: 用 AI 查詢資產並確認投資交易 (MCP)."
       ],
-      "offers": {
-        "@type": "Offer",
-        "name": "免費版（10 項資產/現金/負債，全功能開放）",
-        "price": "0",
-        "priceCurrency": "USD"
-      }
+      "offers": [
+        {
+          "@type": "Offer",
+          "@id": "https://worthtrail.app/#offer-us-free",
+          "name": "免費版（10 項資產/現金/負債，全功能開放）",
+          "price": "0",
+          "priceCurrency": "USD",
+          "eligibleRegion": {
+            "@type": "Country",
+            "name": "US"
+          },
+          "url": "https://apps.apple.com/us/app/id6777620163"
+        },
+        {
+          "@type": "Offer",
+          "@id": "https://worthtrail.app/#offer-us-monthly",
+          "name": "WorthTrail Pro 月訂（無限資產）",
+          "price": "2.99",
+          "priceCurrency": "USD",
+          "eligibleRegion": {
+            "@type": "Country",
+            "name": "US"
+          },
+          "url": "https://apps.apple.com/us/app/id6777620163",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "2.99",
+            "priceCurrency": "USD",
+            "billingDuration": "P1M"
+          }
+        },
+        {
+          "@type": "Offer",
+          "@id": "https://worthtrail.app/#offer-us-yearly",
+          "name": "WorthTrail Pro 年訂（無限資產）",
+          "price": "19.99",
+          "priceCurrency": "USD",
+          "eligibleRegion": {
+            "@type": "Country",
+            "name": "US"
+          },
+          "url": "https://apps.apple.com/us/app/id6777620163",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "19.99",
+            "priceCurrency": "USD",
+            "billingDuration": "P1Y"
+          }
+        },
+        {
+          "@type": "Offer",
+          "@id": "https://worthtrail.app/#offer-us-lifetime",
+          "name": "WorthTrail Pro 永久買斷（一次性付費，無限資產）",
+          "price": "49.99",
+          "priceCurrency": "USD",
+          "eligibleRegion": {
+            "@type": "Country",
+            "name": "US"
+          },
+          "url": "https://apps.apple.com/us/app/id6777620163"
+        }
+      ]
     },
     {
       "@type": "WebSite",
@@ -219,7 +277,7 @@
         <div class="hero-trust">
           <span>無需連結銀行或 Plaid</span>
           <span>免費版 10 項全功能開放</span>
-          <span>支援 US$49.99 永久買斷</span>
+          <span>支援一次買斷</span>
           <span>WorthTrail 1.4.69 (iOS)</span>
         </div>
       </div>
@@ -238,11 +296,11 @@
         <div class="kpi-lbl">資料僅存本機與私人 iCloud</div>
       </div>
       <div class="kpi-item">
-        <div class="kpi-val nums">45+ 語言</div>
+        <div class="kpi-val nums">44 語言</div>
         <div class="kpi-lbl">多幣別與跨市場自動換算</div>
       </div>
       <div class="kpi-item">
-        <div class="kpi-val nums">$49.99 買斷</div>
+        <div class="kpi-val nums">支援永久買斷</div>
         <div class="kpi-lbl">免費 10 項全功能，不設功能鎖</div>
       </div>
       <div class="kpi-item">
@@ -349,7 +407,7 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="pricing">
       <div class="container">
         <div class="section-head">
           <p class="eyebrow">透明克制的定價</p>
@@ -359,26 +417,29 @@
         <div class="pricing-grid">
           <div class="plan">
             <div class="plan-tag">免費版</div>
-            <div class="plan-price nums">$0</div>
+            <div class="plan-price nums">免費</div>
             <p>最多記錄 10 項（資產、現金帳戶與負債合計）。全功能開放，無試用陷阱。</p>
           </div>
           <div class="plan">
             <div class="plan-tag">Pro 訂閱</div>
-            <div class="plan-price nums">$19.99 <span>/ 年</span></div>
-            <p>無限資產與負債數量。亦可月訂 $2.99/月（台灣/香港等地區以 App Store 當地幣別定價為準）。</p>
+            <div class="plan-price nums">月繳或年繳</div>
+            <p>訂閱後解除數量上限。</p>
           </div>
           <div class="plan featured">
             <div class="plan-tag">Pro 永久買斷</div>
-            <div class="plan-price nums">$49.99 <span>一次買斷</span></div>
-            <p>一次付費永久解鎖無限資產數量，告別長期訂閱負擔。Apple 依 175 個國家/地區自動換算價格。</p>
+            <div class="plan-price nums">一次買斷</div>
+            <p>一次買斷，永久解除數量上限。</p>
           </div>
         </div>
+        <p class="pricing-note">各地區價格可能因 App Store 匯率與稅費調整，實際價格以當地 App Store 顯示為準。</p>
+        <p><a href="/?lang=en#pricing">查看美國區參考價（英文）</a></p>
       </div>
     </section>
 
     <section class="section-compact">
       <div class="container">
         <h2>探索更多</h2>
+        <p><a href="/zh-hant/guides/">投資記帳與 MCP 使用指南</a></p>
         <ul>
           <li><a href="/zh-hant/faq/">常見問題與產品資訊（FAQ）</a> — 資產覆蓋、資料來源、隱私架構與定價說明。</li>
           <li><a href="/zh-hant/vs/">WorthTrail vs Portfolio Performance、Parqet、Finary、Monarch 與試算表</a> — 客觀比較銀行直連型與本機隱私型工具。</li>
@@ -401,6 +462,7 @@
         <a href="/zh-hant/mcp/">本機 MCP</a>
         <a href="/zh-hant/privacy/">隱私權政策</a>
         <a href="/zh-hant/support/">支援</a>
+        <a href="/zh-hant/guides/">使用指南</a>
         <a href="/zh-hant/mcp/tools/">MCP 工具參考</a>
         <a href="/zh-hant/changelog/">版本紀錄</a>
         <a href="/zh-hant/llms.txt">llms.txt</a>

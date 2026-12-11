@@ -55,7 +55,7 @@ Local Backups & Diagnostics: Password-protected local backups are encrypted on y
 
 WorthTrail includes an optional local Streamable HTTP MCP server authenticated with a Bearer token stored in your Apple Keychain. On Mac it binds strictly to `127.0.0.1` (localhost); on iPhone and iPad it runs only as a foreground local-network session on your private Wi-Fi or Personal Hotspot, rejects non-LAN addresses, and disconnects automatically when you switch apps or lock your device. It is disabled by default, read-only unless you separately enable write access, and requires a two-step preview and confirmation code for every write.
 
-If you connect WorthTrail’s local MCP server to an AI client (such as Claude Code or Codex), any portfolio data you instruct that AI client to query will be handled according to that AI client’s and model provider’s own privacy policy.
+WorthTrail does not relay MCP requests through a cloud service. The private-network endpoint uses HTTP. Any data returned to an AI client may be sent to its model provider according to the client’s settings and policies.
 06
 
 ## No Ads, No Tracking, Purchases & App Lock

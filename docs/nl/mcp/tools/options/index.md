@@ -65,7 +65,7 @@ Deze tool toont een preview voordat hij de volgende wijziging vastlegt: opdracht
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Vereist | De open optiepositie, vanaf list_positions. |
 | `adjust_stock_cost_by_premium` | boolean Optioneel | Wanneer u aandelen koopt, rolt u de nettopremie van de optie door naar de kostenbasis van het aandeel (IBKR-conventie) en stelt u de gerealiseerde winst- en verliesrekening van de optie in op 0. Standaard ingesteld op true. |
 | `cash_account_id` | string Optioneel | Optionele geldrekening in dezelfde valuta die voor verworven aandelen betaalt of verkoopopbrengsten ontvangt. |
@@ -100,7 +100,7 @@ Deze tool toont een preview voordat hij de volgende wijziging vastlegt: het waar
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Vereist | De open optiepositie, vanaf list_positions. |
 | `date` | string Optioneel | Wanneer het gebeurde: ISO 8601 (lokale tijd als er geen tijdsverschil is), of YYYY-MM-DD voor de middag van die dag. Standaard ingesteld op nu. Kan niet in de toekomst. |
 | `fee` | number Optioneel | Optionele verval-/afwikkelingskosten in de contractvaluta. minimum = 0 |
@@ -128,7 +128,7 @@ Het antwoord bevat het verlopen van opties en overeenkomende contracten voor een
 Resultaatvelden (indien van toepassing) · `underlying` · `expirations` · `contracts`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `underlying` | string Vereist | Onderliggend tickersymbool, zoals AMD, KO, META of AAPL. maxLength = 30 / minLength = 1 |
 | `expiration` | string Optioneel | Optionele vervaldatum (YYYY-MM-DD). Laat de beschikbare vervaldatums en de dichtstbijzijnde keten achterwege. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `max_strike` | number Optioneel | Optioneel filter voor maximale uitoefenprijs. minimum = 0 |

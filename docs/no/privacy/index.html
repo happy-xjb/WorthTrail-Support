@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>WorthTrail Personvernerklæring — Lokal-først, uten bankinnlogging</title>
-  <meta name="description" content="WorthTrail personvernerklæring: lokal SwiftData-lagring, valgfri privat iCloud-synk, lokal OCR, lokal lokal MCP, ingen bankinnlogging, ingen reklame og ingen analyse-SDK-er.">
+  <meta name="description" content="Se hvordan WorthTrail håndterer porteføljedata, kurser, import, valgfri iCloud-synk og data som deles med en KI-klient.">
   <link rel="canonical" href="https://worthtrail.app/no/privacy/">
   <link rel="alternate" hreflang="en" href="https://worthtrail.app/privacy/">
   <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/privacy/">
@@ -27,8 +27,9 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:locale" content="nb_NO">
   <meta property="og:title" content="WorthTrail Personvernerklæring — Lokal-først, uten bankinnlogging">
-  <meta property="og:description" content="WorthTrail personvernerklæring: lokal SwiftData-lagring, valgfri privat iCloud-synk, lokal OCR, lokal lokal MCP, ingen bankinnlogging, ingen reklame og ingen analyse-SDK-er.">
+  <meta property="og:description" content="Se hvordan WorthTrail håndterer porteføljedata, kurser, import, valgfri iCloud-synk og data som deles med en KI-klient.">
   <meta property="og:url" content="https://worthtrail.app/no/privacy/">
   <meta property="og:image" content="https://worthtrail.app/assets/share.png">
   <meta property="og:image:type" content="image/png">
@@ -37,24 +38,46 @@
   <meta property="og:image:alt" content="WorthTrail">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="WorthTrail Personvernerklæring — Lokal-først, uten bankinnlogging">
-  <meta name="twitter:description" content="WorthTrail personvernerklæring: lokal SwiftData-lagring, valgfri privat iCloud-synk, lokal OCR, lokal lokal MCP, ingen bankinnlogging, ingen reklame og ingen analyse-SDK-er.">
+  <meta name="twitter:description" content="Se hvordan WorthTrail håndterer porteføljedata, kurser, import, valgfri iCloud-synk og data som deles med en KI-klient.">
   <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
+  <meta name="twitter:image:alt" content="WorthTrail">
   <link rel="stylesheet" href="/assets/style.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Oversikt",
+          "item": "https://worthtrail.app/no/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Personvernerklæring",
+          "item": "https://worthtrail.app/no/privacy/"
+        }
+      ],
+      "@id": "https://worthtrail.app/no/privacy/#breadcrumbs"
+    },
+    {
       "@type": "WebPage",
       "@id": "https://worthtrail.app/no/privacy/#page",
       "url": "https://worthtrail.app/no/privacy/",
       "name": "WorthTrail Personvernerklæring — Lokal-først, uten bankinnlogging",
-      "description": "WorthTrail personvernerklæring: lokal SwiftData-lagring, valgfri privat iCloud-synk, lokal OCR, lokal lokal MCP, ingen bankinnlogging, ingen reklame og ingen analyse-SDK-er.",
+      "description": "Se hvordan WorthTrail håndterer porteføljedata, kurser, import, valgfri iCloud-synk og data som deles med en KI-klient.",
       "inLanguage": "no",
       "isPartOf": {
         "@id": "https://worthtrail.app/#website"
       },
       "about": {
         "@id": "https://worthtrail.app/#application"
+      },
+      "breadcrumb": {
+        "@id": "https://worthtrail.app/no/privacy/#breadcrumbs"
       },
       "datePublished": "2026-11-27",
       "dateModified": "2026-12-12"
@@ -260,6 +283,7 @@
         <a href="/no/vs/">Sammenlign</a>
         <a href="/no/mcp/">Lokal MCP</a>
         <a href="/no/support/">Støtte</a>
+        <a href="/no/guides/">Veiledninger</a>
         <a href="/no/mcp/tools/">Oversikt over MCP-verktøy</a>
         <a href="/no/changelog/">Versjonshistorikk</a>
         <a href="/no/llms.txt">llms.txt</a>

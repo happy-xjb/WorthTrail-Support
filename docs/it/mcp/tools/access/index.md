@@ -62,7 +62,7 @@ Questo strumento mostra un'anteprima prima di registrare la seguente modifica: a
 Campi dei risultati (se applicabile) · `status` · `preview`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `change_id` | string Obbligatorio | Da list_agent_changes. |
 | `confirmation` | string Facoltativo | Il codice dall'anteprima di questo strumento. Omettilo per ottenere l'anteprima. |
 
@@ -86,7 +86,7 @@ Questo strumento mostra un'anteprima prima di registrare la seguente modifica: i
 Campi dei risultati (se applicabile) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `confirmation` | string Facoltativo | Il codice dall'anteprima di questo strumento. Omettilo per ottenere l'anteprima. |
 
 ### Esempio di chiamata · tools/call

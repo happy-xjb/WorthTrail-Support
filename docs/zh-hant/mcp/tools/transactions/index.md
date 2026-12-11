@@ -62,7 +62,7 @@
 傳回欄位（依紀錄類型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `transaction_id` | string 必填 | 從 list_transactions 或 list_liability_transactions 獲取。 |
 | `confirmation` | string 可選 | 本工具預覽傳回的確認碼。首次請求預覽時省略。 |
 
@@ -86,7 +86,7 @@
 傳回欄位（依紀錄類型） · `records` · `next_offset`
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string 可選 | 僅查詢涉及該資產的流水，支援未平倉和已平倉持倉。 |
 | `category` | string 可選 |  trades · corporateActions · cash · income · liabilities · termDeposits |
 | `end_date` | string 可選 | 當日或之前。 pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -117,7 +117,7 @@
 傳回欄位（依紀錄類型） · `asset` · `cash_account` · `currency` · `trades` · `entries`
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string 必填 | 未平倉或已平倉持倉、現金帳戶，從 list_positions 或 list_closed_positions 獲取。 |
 | `limit` | integer 可選 | 預設 50。 maximum = 500 / minimum = 1 |
 
@@ -141,7 +141,7 @@
 傳回欄位（依紀錄類型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `items` | array[object] 必填 | 按提交順序排列的交易物件陣列。每行含 type（cash_change、cash_interest、cash_fee、cash_transfer、buy、sell）及相應單筆工具的參數，行內省略 confirmation。 maxItems = 100 / minItems = 1 |
 | `confirmation` | string 可選 | 本工具預覽傳回的確認碼。首次請求預覽時省略。 |
 
@@ -186,7 +186,7 @@
 傳回欄位（依紀錄類型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string 必填 | 從 list_positions 獲取的持倉。 |
 | `quantity` | number 必填 | 交易股數或份額。 exclusiveMinimum = 0 |
 | `cash_account_id` | string 可選 | 買入時付款或賣出時收款的同幣別現金帳戶。 |
@@ -221,7 +221,7 @@
 傳回欄位（依紀錄類型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number 必填 | 帳戶幣別的帶符號金額。 |
 | `cash_account_id` | string 必填 | 來自 list_positions 的現金帳戶，kind 為 cash。 |
 | `date` | string 可選 | 發生時間。ISO 8601 未帶偏移時按裝置本機時間，YYYY-MM-DD 表示當地當天中午。預設當前時間，不可填未來日期。 |
@@ -249,7 +249,7 @@
 傳回欄位（依紀錄類型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number 必填 | 帳戶原幣的正數費用。 exclusiveMinimum = 0 |
 | `cash_account_id` | string 必填 | 支付費用的現金帳戶，來自 list_positions。 |
 | `asset_id` | string 可選 | 費用關聯的持倉，例如 ADR 託管費對應的股票。 |
@@ -278,7 +278,7 @@
 傳回欄位（依紀錄類型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number 必填 | 帳戶原幣的正數利息。 exclusiveMinimum = 0 |
 | `cash_account_id` | string 必填 | 收到利息的現金帳戶，來自 list_positions。 |
 | `date` | string 可選 | 發生時間。ISO 8601 未帶偏移時按裝置本機時間，YYYY-MM-DD 表示當地當天中午。預設當前時間，不可填未來日期。 |
@@ -306,7 +306,7 @@
 傳回欄位（依紀錄類型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number 必填 | 源帳戶實際付出的金額，以源帳戶幣別填寫。 exclusiveMinimum = 0 |
 | `from_cash_account_id` | string 必填 | 轉出資金的帳戶。 |
 | `to_cash_account_id` | string 必填 | 接收資金的帳戶。 |
@@ -341,7 +341,7 @@
 傳回欄位（依紀錄類型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string 必填 | 來自 list_positions 的上市證券持倉。 |
 | `denominator` | integer 必填 | 變動前份數。例如一拆三取 1，五合一取 5，十送二取 10。不得與 numerator 相同。 minimum = 1 |
 | `ex_date` | string 必填 | 拆股或送轉生效的除權日，YYYY-MM-DD。 pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -373,7 +373,7 @@
 傳回欄位（依紀錄類型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string 必填 | 從 list_positions 獲取的持倉。 |
 | `quantity` | number 必填 | 交易股數或份額。 exclusiveMinimum = 0 |
 | `cash_account_id` | string 可選 | 買入時付款或賣出時收款的同幣別現金帳戶。 |
@@ -406,7 +406,7 @@
 傳回欄位（依紀錄類型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string 必填 | 來自 list_positions 的持倉。 |
 | `quantity` | number 必填 | 收到的份額。 exclusiveMinimum = 0 |
 | `date` | string 可選 | 發生時間。ISO 8601 未帶偏移時按裝置本機時間，YYYY-MM-DD 表示當地當天中午。預設當前時間，不可填未來日期。 |
@@ -434,7 +434,7 @@
 傳回欄位（依紀錄類型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `transaction_id` | string 必填 | list_transactions 傳回的現金明細 ID。 |
 | `amount` | number 可選 | 流水原幣的新金額。手動調整可正可負，期初餘額須非負，劃轉和換匯須大於 0。 |
 | `date` | string 可選 | 發生時間。ISO 8601 未帶偏移時按裝置本機時間，YYYY-MM-DD 表示當地當天中午。預設當前時間，不可填未來日期。 |
@@ -465,7 +465,7 @@
 傳回欄位（依紀錄類型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `transaction_id` | string 必填 | list_transactions 傳回的買入、賣出或持倉校正 ID。 |
 | `action` | string 可選 | 預設沿用現有買賣方向。持倉校正不接受該欄位。 buy · sell |
 | `average_cost` | number | null 可選 | 持倉校正的單位平均成本；null 時按市價推算。僅用於持倉校正。 minimum = 0 |

@@ -5,7 +5,7 @@
 # 不連結銀行帳戶，也能掌握淨資產
 
 彙整各券商的股票、ETF、基金、現金、定存與負債，追蹤持倉損益與股利，並試算 FIRE 財務自由進度。資料優先儲存在裝置上。
-[前往 App Store 下載](https://apps.apple.com/app/id6777620163) [查看產品比較](https://worthtrail.app/zh-hant/vs/) 無需連結銀行或 Plaid 免費版 10 項全功能開放 支援 US$49.99 永久買斷 WorthTrail 1.4.69 (iOS) 零銀行登入 資料僅存本機與私人 iCloud 45+ 語言 多幣別與跨市場自動換算 $49.99 買斷 免費 10 項全功能，不設功能鎖 本機 MCP Mac 本機與 iOS 區域網路接入 AI 助手
+[前往 App Store 下載](https://apps.apple.com/app/id6777620163) [查看產品比較](https://worthtrail.app/zh-hant/vs/) 無需連結銀行或 Plaid 免費版 10 項全功能開放 支援一次買斷 WorthTrail 1.4.69 (iOS) 零銀行登入 資料僅存本機與私人 iCloud 44 語言 多幣別與跨市場自動換算 支援永久買斷 免費 10 項全功能，不設功能鎖 本機 MCP Mac 本機與 iOS 區域網路接入 AI 助手
 
 真實介面一覽
 
@@ -50,17 +50,23 @@ WorthTrail 在 iPhone、iPad 與 Mac 皆內建本機 Streamable HTTP MCP 服務�
 ## 所有功能皆免費開放，僅於超過 10 項時需升級 Pro。
 
 包含 iCloud 同步、股利、FIRE、再平衡、報表匯出、小工具與 本機 MCP 在內的全數功能皆免費提供。WorthTrail Pro 僅解除 10 項數量上限。
-免費版 $0
+免費版 免費
 
 最多記錄 10 項（資產、現金帳戶與負債合計）。全功能開放，無試用陷阱。
-Pro 訂閱 $19.99 / 年
+Pro 訂閱 月繳或年繳
 
-無限資產與負債數量。亦可月訂 $2.99/月（台灣/香港等地區以 App Store 當地幣別定價為準）。
-Pro 永久買斷 $49.99 一次買斷
+訂閱後解除數量上限。
+Pro 永久買斷 一次買斷
 
-一次付費永久解鎖無限資產數量，告別長期訂閱負擔。Apple 依 175 個國家/地區自動換算價格。
+一次買斷，永久解除數量上限。
+
+各地區價格可能因 App Store 匯率與稅費調整，實際價格以當地 App Store 顯示為準。
+
+[查看美國區參考價（英文）](https://worthtrail.app/?lang=en#pricing)
 
 ## 探索更多
+
+[投資記帳與 MCP 使用指南](https://worthtrail.app/zh-hant/guides/)
 
 - [常見問題與產品資訊（FAQ）](https://worthtrail.app/zh-hant/faq/) — 資產覆蓋、資料來源、隱私架構與定價說明。
 - [WorthTrail vs Portfolio Performance、Parqet、Finary、Monarch 與試算表](https://worthtrail.app/zh-hant/vs/) — 客觀比較銀行直連型與本機隱私型工具。

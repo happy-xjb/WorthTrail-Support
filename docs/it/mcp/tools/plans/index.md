@@ -63,7 +63,7 @@ Questo strumento mostra un'anteprima prima di registrare la seguente modifica: c
 Campi dei risultati (se applicabile) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `liability_id` | string Obbligatorio | Da list_liabilities. |
 | `confirmation` | string Facoltativo | Il codice dall'anteprima di questo strumento. Omettilo per ottenere l'anteprima. |
 
@@ -87,7 +87,7 @@ La risposta contiene il saldo del passivo e le registrazioni dei rimborsi, degli
 Campi dei risultati (se applicabile) · `liability` · `balance` · `state` · `transactions`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `liability_id` | string Obbligatorio | Da list_liabilities. |
 | `limit` | integer Facoltativo | Il valore predefinito è 50. maximum = 500 / minimum = 1 |
 
@@ -111,7 +111,7 @@ La risposta contiene occorrenze paginate di piani di investimento e di rimborso.
 Campi dei risultati (se applicabile) · `runs` · `next_offset`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `end_date` | string Facoltativo | Scadenza entro questo giorno. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `limit` | integer Facoltativo | Il valore predefinito è 200. maximum = 5000 / minimum = 1 |
 | `offset` | integer Facoltativo | Righe da saltare, per la pagina successiva. Il valore predefinito è 0. minimum = 0 |
@@ -139,7 +139,7 @@ La risposta contiene piani di investimento e di rimborso, facoltativamente inclu
 Campi dei risultati (se applicabile) · `plans`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `include_ended` | boolean Facoltativo | Elenca anche i piani terminati. Il valore predefinito è false. |
 
 ### Esempio di chiamata · tools/call
@@ -162,7 +162,7 @@ La risposta contiene eventi del ciclo di vita del deposito paginato, inclusi int
 Campi dei risultati (se applicabile) · `events` · `next_offset`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Facoltativo | Solo gli eventi di questo deposito. |
 | `limit` | integer Facoltativo | Il valore predefinito è 200. maximum = 5000 / minimum = 1 |
 | `offset` | integer Facoltativo | Righe da saltare, per la pagina successiva. Il valore predefinito è 0. minimum = 0 |
@@ -187,7 +187,7 @@ La risposta contiene depositi a termine, capitale, tassi, scadenza e dettagli di
 Campi dei risultati (se applicabile) · `term_deposits`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `include_closed` | boolean Facoltativo | Elenca anche i depositi scaduti, ritirati e rinnovati. Il valore predefinito è false. |
 
 ### Esempio di chiamata · tools/call
@@ -208,7 +208,7 @@ Questo strumento mostra un'anteprima prima di registrare la seguente modifica: l
 Campi dei risultati (se applicabile) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `annual_rate` | number Obbligatorio | Tasso annuo nominale come frazione: 0.0215 è 2.15%. maximum = 1 / minimum = 0 |
 | `currency` | string Obbligatorio | Codice valuta ISO. |
 | `name` | string Obbligatorio | Nome del prodotto. maxLength = 100 / minLength = 1 |
@@ -251,7 +251,7 @@ Questo strumento mostra un'anteprima prima di registrare la seguente modifica: a
 Campi dei risultati (se applicabile) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Obbligatorio | Importo aggiunto al debito. exclusiveMinimum = 0 |
 | `liability_id` | string Obbligatorio | Una passività attiva, da list_liabilities. |
 | `date` | string Facoltativo | Quando è successo: ISO 8601 (ora locale se non c'è differenza), o YYYY-MM-DD per mezzogiorno di quel giorno. Impostazioni predefinite ad ora. Non può essere nel futuro. |
@@ -279,7 +279,7 @@ Questo strumento mostra un'anteprima prima di registrare la seguente modifica: u
 Campi dei risultati (se applicabile) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Obbligatorio | Importo rimborsato; non più di quanto dovuto. exclusiveMinimum = 0 |
 | `liability_id` | string Obbligatorio | Una passività attiva, da list_liabilities. |
 | `cash_account_id` | string Facoltativo | Conto cassa opzionale da cui esce il rimborso. |
@@ -308,7 +308,7 @@ Questo strumento mostra un'anteprima prima di registrare la seguente modifica: u
 Campi dei risultati (se applicabile) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Facoltativo | Denaro per acquisto o unità con fixed_quantity. Necessario per un nuovo piano. exclusiveMinimum = 0 |
 | `amount_mode` | string Facoltativo | Investi un importo fisso di denaro (impostazione predefinita) o acquista un numero fisso di unità. fixed_amount · fixed_quantity |
 | `asset_id` | string Facoltativo | La posizione da acquistare, da list_positions. Necessario per un nuovo piano. |
@@ -345,7 +345,7 @@ Questo strumento mostra un'anteprima prima di registrare la seguente modifica: u
 Campi dei risultati (se applicabile) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `allows_negative_cash` | boolean Facoltativo | Continua a pagare quando il conto in contanti scende sotto lo zero. Il valore predefinito è false. |
 | `amount` | number Facoltativo | Importo rimborsato ogni volta. Necessario per un nuovo piano. exclusiveMinimum = 0 |
 | `cash_account_id` | string Facoltativo | Conto contanti opzionale nella stessa valuta che paga; null lo rimuove durante la modifica. |
@@ -381,7 +381,7 @@ Questo strumento mostra un'anteprima prima di registrare la modifica successiva:
 Campi dei risultati (se applicabile) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `balance` | number Obbligatorio | L'importo dovuto in quella data. minimum = 0 |
 | `liability_id` | string Obbligatorio | Da list_liabilities. |
 | `date` | string Facoltativo | Quando è successo: ISO 8601 (ora locale se non c'è differenza), o YYYY-MM-DD per mezzogiorno di quel giorno. Impostazioni predefinite ad ora. Non può essere nel futuro. |
@@ -409,7 +409,7 @@ Questo strumento mostra un'anteprima prima di registrare la seguente modifica: s
 Campi dei risultati (se applicabile) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `plan_id` | string Obbligatorio | Da list_recurring_plans. |
 | `state` | string Obbligatorio |  paused · active · ended |
 | `confirmation` | string Facoltativo | Il codice dall'anteprima di questo strumento. Omettilo per ottenere l'anteprima. |
@@ -435,7 +435,7 @@ Questo strumento mostra un'anteprima prima di registrare la seguente variazione:
 Campi dei risultati (se applicabile) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obbligatorio | Il deposito è di asset_id, da list_term_deposits. |
 | `kind` | string Obbligatorio |  maturity · full_withdrawal · partial_withdrawal |
 | `cash_account_id` | string Facoltativo | Conto contanti opzionale nella stessa valuta in cui riceve il denaro. |
@@ -469,7 +469,7 @@ Questo strumento mostra un'anteprima prima di registrare la seguente modifica: m
 Campi dei risultati (se applicabile) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `liability_id` | string Obbligatorio | Da list_liabilities. |
 | `name` | string Facoltativo | Nuovo nome. maxLength = 100 / minLength = 1 |
 | `notes` | string Facoltativo | Note facoltative mostrate in WorthTrail. maxLength = 500 |

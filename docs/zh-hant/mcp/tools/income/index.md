@@ -101,7 +101,7 @@
 傳回欄位（依紀錄類型） · `holdings`
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string 可選 | 只看此資產的事件。 |
 
 ### 呼叫範例 · tools/call
@@ -124,7 +124,7 @@
 傳回欄位（依紀錄類型） · `records` · `next_offset`
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string 可選 | 只看此資產的股息。 |
 | `end_date` | string 可選 | 除息日不晚於此日期。 pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `limit` | integer 可選 | 預設 200。 maximum = 5000 / minimum = 1 |
@@ -153,7 +153,7 @@
 傳回欄位（依紀錄類型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `batch_id` | string 必填 | 帳單或校正批次的唯一穩定標識。 |
 | `cash_entries` | array[object] 可選 | — |
 | `cash_entries[].amount` | number 必填 | — |
@@ -212,7 +212,7 @@
 傳回欄位（依紀錄類型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string 必填 | 未平倉或已平倉持倉。 |
 | `ex_dividend_date` | string 必填 | 帳單上的除息日。 pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `gross_amount` | number 必填 |  exclusiveMinimum = 0 |
@@ -254,7 +254,7 @@
 傳回欄位（依紀錄類型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `tag_group_id` | string | null 必填 | 從 list_tags 獲取；null 表示不使用標籤組。 |
 | `confirmation` | string 可選 | 本工具預覽傳回的確認碼。首次請求預覽時省略。 |
 
@@ -278,7 +278,7 @@
 傳回欄位（依紀錄類型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `ignored` | boolean 必填 | — |
 | `record_id` | string 必填 | 從 list_dividends 獲取。 |
 | `confirmation` | string 可選 | 本工具預覽傳回的確認碼。首次請求預覽時省略。 |
@@ -304,7 +304,7 @@
 傳回欄位（依紀錄類型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `default_id` | string 必填 | 用於預設規則的標籤 ID，或 untagged。從 get_dividend_settings 獲取。 |
 | `cash_accounts` | object 可選 | 幣別程式碼對應同幣別現金帳戶 ID。null 清除該幣別關聯，省略的幣別保留原帳戶。 additionalProperties = {"type": ["string", "null"]} |
 | `receipt_method` | string 可選 |  cash · reinvested |
@@ -333,7 +333,7 @@
 傳回欄位（依紀錄類型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `record_id` | string 必填 | 從 list_dividends 獲取。 |
 | `accept_provider_revision` | boolean 可選 | 採納行情源修訂資料，單獨使用，不附其他變更欄位。 |
 | `amount_per_unit` | number 可選 | 該記錄幣別的稅前每單位股息。 minimum = 0 |
@@ -369,7 +369,7 @@
 傳回欄位（依紀錄類型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string 必填 | 從 get_dividend_settings 獲取有股息設定的持倉。 |
 | `cash_account_id` | string | null 可選 | 現金派息時使用的同幣別帳戶；null 表示僅記錄收益。 |
 | `receipt_method` | string 可選 |  cash · reinvested |

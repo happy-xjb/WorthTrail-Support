@@ -62,7 +62,7 @@ Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung aufzeichnet:
 Ergebnisfelder (sofern zutreffend) · `status` · `preview`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `change_id` | string Erforderlich | Ab list_agent_changes. |
 | `confirmation` | string Optional | Der Code aus der Vorschau dieses Tools. Lassen Sie es weg, um die Vorschau zu erhalten. |
 
@@ -86,7 +86,7 @@ Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung aufzeichnet:
 Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `confirmation` | string Optional | Der Code aus der Vorschau dieses Tools. Lassen Sie es weg, um die Vorschau zu erhalten. |
 
 ### Beispielaufruf · tools/call

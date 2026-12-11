@@ -101,7 +101,7 @@ Svaret innehåller utdelningshändelser från leverantörer och belopp per andel
 Resultatfält (i tillämpliga fall) · `holdings`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Valfritt | Endast denna tillgångs händelser. |
 
 ### Anropsexempel · tools/call
@@ -124,7 +124,7 @@ Svaret innehåller sidställda utdelningsposter per ex-datum, inklusive belopp o
 Resultatfält (i tillämpliga fall) · `records` · `next_offset`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Valfritt | Endast denna tillgångs utdelning. |
 | `end_date` | string Valfritt | Ex-utdelning på eller före denna dag. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `limit` | integer Valfritt | Standard är 200. maximum = 5000 / minimum = 1 |
@@ -153,7 +153,7 @@ Det här verktyget visar en förhandsgranskning innan det registrerar följande 
 Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `batch_id` | string Obligatoriskt | Unikt, stabilt uttalande eller korrigerings-ID. |
 | `cash_entries` | array[object] Valfritt | — |
 | `cash_entries[].amount` | number Obligatoriskt | — |
@@ -212,7 +212,7 @@ Det här verktyget visar en förhandsgranskning innan det registrerar följande 
 Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obligatoriskt | Öppen eller stängd hållning. |
 | `ex_dividend_date` | string Obligatoriskt | Ex-utdelningsdatum som framgår av uttalandet. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `gross_amount` | number Obligatoriskt |  exclusiveMinimum = 0 |
@@ -254,7 +254,7 @@ Det här verktyget visar en förhandsgranskning innan det registrerar följande 
 Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `tag_group_id` | string | null Obligatoriskt | Från list_tags; null för ingen. |
 | `confirmation` | string Valfritt | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
 
@@ -278,7 +278,7 @@ Det här verktyget visar en förhandsgranskning innan det registrerar följande 
 Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `ignored` | boolean Obligatoriskt | — |
 | `record_id` | string Obligatoriskt | Från list_dividends. |
 | `confirmation` | string Valfritt | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
@@ -304,7 +304,7 @@ Det här verktyget visar en förhandsgranskning innan det registrerar följande 
 Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `default_id` | string Obligatoriskt | Använd ett tagg-ID från gruppen som bestämmer utdelningsinställningar, eller den bokstavliga untagged. Se get_dividend_settings. |
 | `cash_accounts` | object Valfritt | Valutakod → kontantkonto-id i den valutan, eller null för att rensa den. Valutor som lämnas utanför behåller sina. additionalProperties = {"type": ["string", "null"]} |
 | `receipt_method` | string Valfritt |  cash · reinvested |
@@ -333,7 +333,7 @@ Det här verktyget visar en förhandsgranskning innan det registrerar följande 
 Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `record_id` | string Obligatoriskt | Från list_dividends. |
 | `accept_provider_revision` | boolean Valfritt | Ta datakällans nyare värden istället; passera inget annat. |
 | `amount_per_unit` | number Valfritt | Utdelning per enhet före skatt, i postens valuta. minimum = 0 |
@@ -369,7 +369,7 @@ Det här verktyget visar en förhandsgranskning innan det registrerar följande 
 Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obligatoriskt | Ett innehav med utdelning, från get_dividend_settings. |
 | `cash_account_id` | string | null Valfritt | Med kontanter: kontot i placeringspositionens valuta; null registrerar endast utdelningar som inkomst. |
 | `receipt_method` | string Valfritt |  cash · reinvested |

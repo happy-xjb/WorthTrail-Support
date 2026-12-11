@@ -48,7 +48,7 @@ I tuoi dati restano in locale sul dispositivo tramite Apple SwiftData. La sincro
 
 ## Come funzionano i prezzi? Esiste un acquisto una tantum?
 
-Sì. Il piano gratuito include tutte le funzioni fino a 10 voci (asset, liquidità e passività insieme). WorthTrail Pro elimina solo questo limite: US$2,99/mese, US$19,99/anno o US$49,99 una tantum a vita (prezzi localizzati su App Store).
+Sì. Il piano gratuito include tutte le funzioni fino a 10 voci (asset, liquidità e passività insieme). WorthTrail Pro elimina solo questo limite: US$2.99/mese, US$19.99/anno o US$49.99 una tantum a vita. Prezzi di riferimento negli Stati Uniti. I prezzi possono variare per regione in base al cambio e alle imposte dell’App Store. Fa fede il prezzo mostrato nell’App Store.
 
 ## Quali asset e mercati sono supportati?
 

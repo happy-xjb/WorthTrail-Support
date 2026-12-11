@@ -101,7 +101,7 @@ Svaret indeholder udbyderudbyttebegivenheder og beløb pr. enhed for beholdninge
 Resultatfelter (hvis relevant) · `holdings`
 
 | Parameter | Type og krav | Betydning, standarder og begrænsninger |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Valgfrit | Kun dette aktivs begivenheder. |
 
 ### Eksempel på kald · tools/call
@@ -124,7 +124,7 @@ Svaret indeholder sideordnede udbytteposter efter ex-dato, inklusive beløb og r
 Resultatfelter (hvis relevant) · `records` · `next_offset`
 
 | Parameter | Type og krav | Betydning, standarder og begrænsninger |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Valgfrit | Kun dette aktivs udbytte. |
 | `end_date` | string Valgfrit | Ex-udbytte på eller før denne dag. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `limit` | integer Valgfrit | Standard er 200. maximum = 5000 / minimum = 1 |
@@ -153,7 +153,7 @@ Dette værktøj viser et eksempel, før det registrerer følgende ændring: sæt
 Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type og krav | Betydning, standarder og begrænsninger |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `batch_id` | string Påkrævet | Unikt, stabilt udsagn eller rettelses-ID. |
 | `cash_entries` | array[object] Valgfrit | — |
 | `cash_entries[].amount` | number Påkrævet | — |
@@ -212,7 +212,7 @@ Dette værktøj viser et eksempel, før det registrerer følgende ændring: et n
 Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type og krav | Betydning, standarder og begrænsninger |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Påkrævet | Åben eller lukket beholdning. |
 | `ex_dividend_date` | string Påkrævet | Ex-dividende dato som vist på opgørelsen. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `gross_amount` | number Påkrævet |  exclusiveMinimum = 0 |
@@ -254,7 +254,7 @@ Dette værktøj viser et eksempel, før det registrerer følgende ændring: valg
 Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type og krav | Betydning, standarder og begrænsninger |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `tag_group_id` | string | null Påkrævet | Fra list_tags; null for ingen. |
 | `confirmation` | string Valgfrit | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
 
@@ -278,7 +278,7 @@ Dette værktøj viser et eksempel, før det registrerer følgende ændring: igno
 Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type og krav | Betydning, standarder og begrænsninger |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `ignored` | boolean Påkrævet | — |
 | `record_id` | string Påkrævet | Fra list_dividends. |
 | `confirmation` | string Valgfrit | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
@@ -304,7 +304,7 @@ Dette værktøj viser et eksempel, før det registrerer følgende ændring: ænd
 Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type og krav | Betydning, standarder og begrænsninger |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `default_id` | string Påkrævet | Brug et tag-id fra gruppen, der bestemmer udbytteindstillinger, eller det bogstavelige untagged. Se get_dividend_settings. |
 | `cash_accounts` | object Valgfrit | Valutakode → kontantkonto-id i den pågældende valuta, eller null for at slette det. Udeladte valutaer beholder deres. additionalProperties = {"type": ["string", "null"]} |
 | `receipt_method` | string Valgfrit |  cash · reinvested |
@@ -333,7 +333,7 @@ Dette værktøj viser et eksempel, før det registrerer følgende ændring: redi
 Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type og krav | Betydning, standarder og begrænsninger |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `record_id` | string Påkrævet | Fra list_dividends. |
 | `accept_provider_revision` | boolean Valgfrit | Tag i stedet datakildens nyere værdier; ikke passere andet. |
 | `amount_per_unit` | number Valgfrit | Udbytte pr. enhed før skat, i postens valuta. minimum = 0 |
@@ -369,7 +369,7 @@ Dette værktøj viser et eksempel, før det registrerer følgende ændring: ænd
 Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type og krav | Betydning, standarder og begrænsninger |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Påkrævet | En beholdning med udbytte, fra get_dividend_settings. |
 | `cash_account_id` | string | null Valgfrit | Med kontanter: kontoen i investeringspositionens valuta; null registrerer kun udbytte som indkomst. |
 | `receipt_method` | string Valgfrit |  cash · reinvested |

@@ -30,6 +30,7 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:locale" content="zh_CN">
   <meta property="og:title" content="WorthTrail｜不绑银行卡的净资产与投资收益管理">
   <meta property="og:description" content="不用绑定银行卡或券商账号，汇总股票、ETF、基金、存款和负债。追踪持仓收益、分红与定投，在 iPhone、iPad 和 Mac 测算 FIRE。">
   <meta property="og:url" content="https://worthtrail.app/zh/">
@@ -42,6 +43,7 @@
   <meta name="twitter:title" content="WorthTrail｜不绑银行卡的净资产与投资收益管理">
   <meta name="twitter:description" content="不用绑定银行卡或券商账号，汇总股票、ETF、基金、存款和负债。追踪持仓收益、分红与定投，在 iPhone、iPad 和 Mac 测算 FIRE。">
   <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
+  <meta name="twitter:image:alt" content="WorthTrail">
   <link rel="stylesheet" href="/assets/style.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -55,11 +57,10 @@
         "@id": "https://worthtrail.app/#publisher"
       },
       "name": "WorthTrail",
-      "inLanguage": "zh-Hans",
       "applicationCategory": "FinanceApplication",
-      "operatingSystem": "iOS 17+, iPadOS 17+, macOS 14+",
+      "operatingSystem": "iOS, iPadOS, macOS",
       "url": "https://worthtrail.app/",
-      "downloadUrl": "https://apps.apple.com/cn/app/id6777620163",
+      "downloadUrl": "https://apps.apple.com/app/id6777620163",
       "installUrl": "https://apps.apple.com/cn/app/id6777620163",
       "softwareHelp": {
         "@type": "CreativeWork",
@@ -86,12 +87,68 @@
         "资产构成与再平衡: 按账户、家庭成员、行业或策略多维打标，无需重复录入，并支持目标再平衡测算。",
         "本地 AI 助手（MCP）: 先查持仓，再用 MCP 预览成交并确认写入。"
       ],
-      "offers": {
-        "@type": "Offer",
-        "name": "免费版（10 项资产/现金/负债，全功能开放）",
-        "price": "0",
-        "priceCurrency": "CNY"
-      }
+      "offers": [
+        {
+          "@type": "Offer",
+          "@id": "https://worthtrail.app/#offer-cn-free",
+          "name": "免费版（10 项资产/现金/负债，全功能开放）",
+          "price": "0",
+          "priceCurrency": "CNY",
+          "eligibleRegion": {
+            "@type": "Country",
+            "name": "CN"
+          },
+          "url": "https://apps.apple.com/cn/app/id6777620163"
+        },
+        {
+          "@type": "Offer",
+          "@id": "https://worthtrail.app/#offer-cn-monthly",
+          "name": "WorthTrail Pro 月度（无限资产）",
+          "price": "22",
+          "priceCurrency": "CNY",
+          "eligibleRegion": {
+            "@type": "Country",
+            "name": "CN"
+          },
+          "url": "https://apps.apple.com/cn/app/id6777620163",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "22",
+            "priceCurrency": "CNY",
+            "billingDuration": "P1M"
+          }
+        },
+        {
+          "@type": "Offer",
+          "@id": "https://worthtrail.app/#offer-cn-yearly",
+          "name": "WorthTrail Pro 年度（无限资产）",
+          "price": "148",
+          "priceCurrency": "CNY",
+          "eligibleRegion": {
+            "@type": "Country",
+            "name": "CN"
+          },
+          "url": "https://apps.apple.com/cn/app/id6777620163",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "148",
+            "priceCurrency": "CNY",
+            "billingDuration": "P1Y"
+          }
+        },
+        {
+          "@type": "Offer",
+          "@id": "https://worthtrail.app/#offer-cn-lifetime",
+          "name": "WorthTrail Pro 永久买断（无限资产）",
+          "price": "328",
+          "priceCurrency": "CNY",
+          "eligibleRegion": {
+            "@type": "Country",
+            "name": "CN"
+          },
+          "url": "https://apps.apple.com/cn/app/id6777620163"
+        }
+      ]
     },
     {
       "@type": "WebSite",
@@ -220,7 +277,7 @@
         <div class="hero-trust">
           <span>无需绑定银行卡</span>
           <span>免费版 10 项全功能开放</span>
-          <span>支持 ¥328 永久买断</span>
+          <span>支持一次买断</span>
           <span>WorthTrail 1.4.69 (iOS)</span>
         </div>
       </div>
@@ -239,11 +296,11 @@
         <div class="kpi-lbl">数据仅存本机与私人 iCloud</div>
       </div>
       <div class="kpi-item">
-        <div class="kpi-val nums">多币种跨市场</div>
-        <div class="kpi-lbl">美股、港股、A股、台股与定存</div>
+        <div class="kpi-val nums">44 种语言</div>
+        <div class="kpi-lbl">多币种自动换算</div>
       </div>
       <div class="kpi-item">
-        <div class="kpi-val nums">¥328 永久买断</div>
+        <div class="kpi-val nums">支持永久买断</div>
         <div class="kpi-lbl">免费 10 项全功能，不设功能锁</div>
       </div>
       <div class="kpi-item">
@@ -335,7 +392,7 @@
           <div>
             <p class="eyebrow">Model Context Protocol · iPhone、iPad 与 Mac</p>
             <h2>让 AI 查持仓，也能记成交</h2>
-            <p>连接本机的 Claude Code、Codex 等客户端，先查询账户标签和持仓，再把交易整理成逐行预览。WorthTrail 内置 MCP，可以一次确认最多 100 笔支持的交易。Mac 使用回环地址，iPhone 和 iPad 提供前台局域网会话。</p>
+            <p>连接本机的 Claude Code、Codex 等客户端，先查询账户标签和持仓，再把交易整理成逐行预览。WorthTrail 内置 MCP，可以一次确认最多 100 笔支持的交易。Mac 使用回环地址，iPhone 和 iPad 提供前台局域网会话。 WorthTrail 不通过云端中转 MCP 数据。</p>
             <div class="callout">
               <p><strong>安全机制：</strong>默认关闭，仅限本机（Mac）或可信私人局域网前台会话（iOS 切后台或锁屏自动断开）；读写权限分离，任何写入都必须先返回预览与确认码，经你同意后才会执行，全程保留变更日志。</p>
             </div>
@@ -350,36 +407,38 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="pricing">
       <div class="container">
         <div class="section-head">
           <p class="eyebrow">克制透明的定价</p>
-          <h2>全部功能对所有用户免费开放，仅按资产数量区分 Pro。</h2>
-          <p>包括 iCloud 同步、分红、FIRE、再平衡、Excel/PDF 导出、小组件与本地 MCP 在内的所有功能均免费开放。Pro 仅解除 10 项资产数量限制。</p>
+          <h2>全部功能免费开放，Pro 仅解除记录数量上限。</h2>
+          <p>包括 iCloud 同步、分红、FIRE、再平衡、Excel/PDF 导出、小组件与本地 MCP 在内的所有功能均免费开放。免费版最多可记录 10 项（资产、现金账户与负债合计）。以下为中国大陆 App Store 参考价。</p>
         </div>
         <div class="pricing-grid">
           <div class="plan">
             <div class="plan-tag">免费版</div>
-            <div class="plan-price nums">¥0</div>
-            <p>最多记录 10 项（资产、现金与负债合计），全部功能无限制使用，无试用套路。</p>
+            <div class="plan-price nums">免费</div>
+            <p>全部功能开放，最多 10 项（资产、现金账户与负债合计）。</p>
           </div>
           <div class="plan">
             <div class="plan-tag">Pro 订阅</div>
             <div class="plan-price nums">¥148 <span>/ 年</span></div>
-            <p>无限资产数量。亦可按月订阅 ¥22/月（美区 $2.99/月 或 $19.99/年）。</p>
+            <p>订阅后解除数量上限，也可按月订阅（¥22/月）。</p>
           </div>
           <div class="plan featured">
             <div class="plan-tag">Pro 永久买断</div>
             <div class="plan-price nums">¥328 <span>一次买断</span></div>
-            <p>一次付费永久解锁无限资产数量（美区 $49.99），告别长期订阅负担。价格以 App Store 实际显示为准。</p>
+            <p>一次买断，永久解除数量上限。</p>
           </div>
         </div>
+        <p class="pricing-note">各地区价格可能因 App Store 汇率与税费调整，具体以当地 App Store 实际显示为准。</p>
       </div>
     </section>
 
     <section class="section-compact">
       <div class="container">
         <h2>按你的记账需求开始</h2>
+        <p><a href="/zh/guides/">投资记账与 MCP 使用指南</a></p>
         <ul>
           <li><a href="/zh/faq/">常见问题与产品说明</a> — 资产覆盖、数据源、隐私架构与定价明细。</li>
           <li><a href="/zh/vs/">对比常用投资账本和基金持仓工具</a> — 有知有行、雪球组合、随手记、钱迹、Excel、支付宝与天天基金。</li>
@@ -423,6 +482,7 @@
         <a href="/zh/mcp/">本地 MCP</a>
         <a href="/zh/privacy/">隐私政策</a>
         <a href="/zh/support/">支持</a>
+        <a href="/zh/guides/">使用指南</a>
         <a href="/zh/mcp/tools/">MCP 工具参考</a>
         <a href="/zh/changelog/">版本更新</a>
         <a href="/zh/llms.txt">llms.txt</a>

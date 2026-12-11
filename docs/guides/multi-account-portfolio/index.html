@@ -27,6 +27,7 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:locale" content="en_US">
   <meta property="og:title" content="Multi-account portfolio and net worth tracker | WorthTrail">
   <meta property="og:description" content="Group stocks, funds and cash by account, compare positions across platforms, and convert them to a base currency for a consolidated net worth.">
   <meta property="og:url" content="https://worthtrail.app/guides/multi-account-portfolio/">
@@ -39,6 +40,7 @@
   <meta name="twitter:title" content="Multi-account portfolio and net worth tracker | WorthTrail">
   <meta name="twitter:description" content="Group stocks, funds and cash by account, compare positions across platforms, and convert them to a base currency for a consolidated net worth.">
   <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
+  <meta name="twitter:image:alt" content="WorthTrail">
   <link rel="stylesheet" href="/assets/style.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -59,25 +61,7 @@
         "@id": "https://worthtrail.app/#application"
       },
       "datePublished": "2026-12-11",
-      "dateModified": "2026-12-11"
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Overview",
-          "item": "https://worthtrail.app/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "See holdings across brokers alongside cash and debt",
-          "item": "https://worthtrail.app/guides/multi-account-portfolio/"
-        }
-      ],
-      "@id": "https://worthtrail.app/guides/multi-account-portfolio/#breadcrumbs"
+      "dateModified": "2026-12-12"
     },
     {
       "@type": "FAQPage",
@@ -114,7 +98,31 @@
         "@id": "https://worthtrail.app/guides/multi-account-portfolio/#breadcrumbs"
       },
       "datePublished": "2026-12-11",
-      "dateModified": "2026-12-11"
+      "dateModified": "2026-12-12"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Overview",
+          "item": "https://worthtrail.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://worthtrail.app/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "See holdings across brokers alongside cash and debt",
+          "item": "https://worthtrail.app/guides/multi-account-portfolio/"
+        }
+      ],
+      "@id": "https://worthtrail.app/guides/multi-account-portfolio/#breadcrumbs"
     }
   ]
 }</script>
@@ -189,17 +197,17 @@
       </details>
     </div>
   </header>
-<div class="container-narrow crumbs"><a href="/">Overview</a> / <span aria-current="page">See holdings across brokers alongside cash and debt</span></div>
+<div class="container-narrow crumbs"><a href="/">Overview</a> / <a href="/guides/">Guides</a> / <span aria-current="page">See holdings across brokers alongside cash and debt</span></div>
 <main>
   <header class="hero"><div class="hero-compact">
     <h1>See holdings across brokers alongside cash and debt</h1>
     <p class="lead">You can track several brokers, a fund platform, deposits and a mortgage together without connecting any of those accounts. Account tags preserve where each position belongs. Market quotes and FX rates value the holdings you record.</p>
   </div></header>
   <div class="page-sections container-narrow"><section><h2>Set up an account view</h2><ol><li>Create a tag group for accounts and a tag for each brokerage, bank or fund platform. Record each holding and settlement balance once. Add liabilities separately.</li><li>Tag positions and cash with the corresponding account. If the same ETF is held at two brokers with different costs, keep two tagged positions. In MCP, check existing matches before choosing to allow a duplicate symbol.</li><li>Choose your reporting currency. Review assets and liabilities in the overview, then compare account groups. Transfers between your tracked cash accounts can be recorded as one linked transfer.</li></ol></section>
-<section><h2>Example with two brokers</h2><p>Place a USD ETF and its USD balance under Broker A. Tag a CNY fund and its cash under Broker B. The portfolio values both in your base currency. Add your deposit and outstanding loan to see household net worth. Use <code>list_tags</code> and <code>get_allocation</code> with the account tag group to read each group’s assets, liabilities and net value.</p></section><section><h2>Frequently asked questions</h2><h3>Will my broker’s new trades appear automatically?</h3><p>You record or import the trades. Automatic price updates change valuations. Optional private iCloud sync carries your WorthTrail data across your devices.</p><h3>Is there a separate brokerage-account connection tool?</h3><p>Use account tags and the IDs of holdings and cash accounts. MCP can list these and their allocation. It does not log in to brokers.</p></section><p class="availability">Verified with WorthTrail 1.4.69 for iOS/iPadOS 17+ and macOS 14+.</p><section><h2>Related guides</h2><ul><li><a href="/guides/investment-performance/">Understand what changed your holdings and your returns</a></li><li><a href="/guides/no-bank-login-net-worth-tracker/">Keep a personal investment ledger without linking your bank</a></li><li><a href="/guides/ai-investment-tracker/">Record stock and fund trades with an AI assistant</a></li><li><a href="/mcp/tools/portfolio/">Portfolio, performance and snapshots</a></li></ul></section>
+<section><h2>Example with two brokers</h2><p>Place a USD ETF and its USD balance under Broker A. Tag a CNY fund and its cash under Broker B. The portfolio values both in your base currency. Add your deposit and outstanding loan to see household net worth. Use <code>list_tags</code> and <code>get_allocation</code> with the account tag group to read each group’s assets, liabilities and net value.</p></section><section><h2>Frequently asked questions</h2><div class="faq-item"><h3>Will my broker’s new trades appear automatically?</h3><p>You record or import the trades. Automatic price updates change valuations. Optional private iCloud sync carries your WorthTrail data across your devices.</p></div><div class="faq-item"><h3>Is there a separate brokerage-account connection tool?</h3><p>Use account tags and the IDs of holdings and cash accounts. MCP can list these and their allocation. It does not log in to brokers.</p></div></section><p class="availability">Verified with WorthTrail 1.4.69 for iOS/iPadOS 17+ and macOS 14+.</p><section><h2>Related guides</h2><ul><li><a href="/guides/investment-performance/">Understand what changed your holdings and your returns</a></li><li><a href="/guides/no-bank-login-net-worth-tracker/">Keep a personal investment ledger without linking your bank</a></li><li><a href="/guides/ai-investment-tracker/">Record stock and fund trades with an AI assistant</a></li><li><a href="/mcp/tools/portfolio/">Portfolio, performance and snapshots</a></li></ul></section>
     <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163">Download on the App Store</a></p>
   </div>
-<p class="page-updated container-narrow">Updated <time datetime="2026-12-11">2026-12-11</time></p>
+<p class="page-updated container-narrow">Updated <time datetime="2026-12-12">2026-12-12</time></p>
 </main>
   <footer class="site-footer">
     <div class="container">
@@ -212,6 +220,7 @@
         <a href="/mcp/">Local MCP</a>
         <a href="/privacy/">Privacy Policy</a>
         <a href="/support/">Support</a>
+        <a href="/guides/">Guides</a>
         <a href="/mcp/tools/">MCP tool reference</a>
         <a href="/changelog/">Release history</a>
         <a href="/llms.txt">llms.txt</a>

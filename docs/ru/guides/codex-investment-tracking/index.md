@@ -43,4 +43,4 @@ bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"
 
 [Скачать в App Store](https://apps.apple.com/app/id6777620163)
 
-Обновлено 2026-12-11
+Обновлено 2026-12-12

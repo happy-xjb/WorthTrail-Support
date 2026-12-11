@@ -62,7 +62,7 @@ Deze tool toont een voorbeeld voordat de volgende wijziging wordt vastgelegd: ee
 Resultaatvelden (indien van toepassing) · `status` · `preview`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `change_id` | string Vereist | Vanaf list_agent_changes. |
 | `confirmation` | string Optioneel | De code uit de preview van deze tool. Laat het weg om het voorbeeld te krijgen. |
 
@@ -86,7 +86,7 @@ Deze tool toont een voorbeeld voordat de volgende wijziging wordt vastgelegd: he
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `confirmation` | string Optioneel | De code uit de preview van deze tool. Laat het weg om het voorbeeld te krijgen. |
 
 ### Voorbeeldaanroep · tools/call

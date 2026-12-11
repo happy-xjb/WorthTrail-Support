@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>WorthTrail Privacy Policy — Local-First, Zero Bank Logins</title>
-  <meta name="description" content="WorthTrail Privacy Policy: local-first SwiftData storage, optional private iCloud sync, on-device OCR, local MCP server, zero bank logins, zero ads, and zero third-party analytics SDKs.">
+  <meta name="description" content="See how WorthTrail handles your portfolio, optional iCloud sync, public quotes, on-device imports, and data you share with an AI client.">
   <link rel="canonical" href="https://worthtrail.app/privacy/">
   <link rel="alternate" hreflang="en" href="https://worthtrail.app/privacy/">
   <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/privacy/">
@@ -27,8 +27,9 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:locale" content="en_US">
   <meta property="og:title" content="WorthTrail Privacy Policy — Local-First, Zero Bank Logins">
-  <meta property="og:description" content="WorthTrail Privacy Policy: local-first SwiftData storage, optional private iCloud sync, on-device OCR, local MCP server, zero bank logins, zero ads, and zero third-party analytics SDKs.">
+  <meta property="og:description" content="See how WorthTrail handles your portfolio, optional iCloud sync, public quotes, on-device imports, and data you share with an AI client.">
   <meta property="og:url" content="https://worthtrail.app/privacy/">
   <meta property="og:image" content="https://worthtrail.app/assets/share.png">
   <meta property="og:image:type" content="image/png">
@@ -37,24 +38,46 @@
   <meta property="og:image:alt" content="WorthTrail">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="WorthTrail Privacy Policy — Local-First, Zero Bank Logins">
-  <meta name="twitter:description" content="WorthTrail Privacy Policy: local-first SwiftData storage, optional private iCloud sync, on-device OCR, local MCP server, zero bank logins, zero ads, and zero third-party analytics SDKs.">
+  <meta name="twitter:description" content="See how WorthTrail handles your portfolio, optional iCloud sync, public quotes, on-device imports, and data you share with an AI client.">
   <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
+  <meta name="twitter:image:alt" content="WorthTrail">
   <link rel="stylesheet" href="/assets/style.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Overview",
+          "item": "https://worthtrail.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Privacy Policy",
+          "item": "https://worthtrail.app/privacy/"
+        }
+      ],
+      "@id": "https://worthtrail.app/privacy/#breadcrumbs"
+    },
+    {
       "@type": "WebPage",
       "@id": "https://worthtrail.app/privacy/#page",
       "url": "https://worthtrail.app/privacy/",
       "name": "WorthTrail Privacy Policy — Local-First, Zero Bank Logins",
-      "description": "WorthTrail Privacy Policy: local-first SwiftData storage, optional private iCloud sync, on-device OCR, local MCP server, zero bank logins, zero ads, and zero third-party analytics SDKs.",
+      "description": "See how WorthTrail handles your portfolio, optional iCloud sync, public quotes, on-device imports, and data you share with an AI client.",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://worthtrail.app/#website"
       },
       "about": {
         "@id": "https://worthtrail.app/#application"
+      },
+      "breadcrumb": {
+        "@id": "https://worthtrail.app/privacy/#breadcrumbs"
       },
       "datePublished": "2026-11-27",
       "dateModified": "2026-12-12"
@@ -233,7 +256,7 @@
       <div class="policy-num">05</div>
       <h2>Local MCP Server (iPhone, iPad &amp; Mac)</h2>
       <p>WorthTrail includes an optional local Streamable HTTP MCP server authenticated with a Bearer token stored in your Apple Keychain. On Mac it binds strictly to <code>127.0.0.1</code> (localhost); on iPhone and iPad it runs only as a foreground local-network session on your private Wi-Fi or Personal Hotspot, rejects non-LAN addresses, and disconnects automatically when you switch apps or lock your device. It is disabled by default, read-only unless you separately enable write access, and requires a two-step preview and confirmation code for every write.</p>
-      <p>If you connect WorthTrail’s local MCP server to an AI client (such as Claude Code or Codex), any portfolio data you instruct that AI client to query will be handled according to that AI client’s and model provider’s own privacy policy.</p>
+      <p>WorthTrail does not relay MCP requests through a cloud service. The private-network endpoint uses HTTP. Any data returned to an AI client may be sent to its model provider according to the client’s settings and policies.</p>
     </section>
     <section class="policy-section">
       <div class="policy-num">06</div>
@@ -261,6 +284,7 @@
         <a href="/vs/">Compare</a>
         <a href="/mcp/">Local MCP</a>
         <a href="/support/">Support</a>
+        <a href="/guides/">Guides</a>
         <a href="/mcp/tools/">MCP tool reference</a>
         <a href="/changelog/">Release history</a>
         <a href="/llms.txt">llms.txt</a>

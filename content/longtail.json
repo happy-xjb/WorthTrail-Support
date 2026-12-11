@@ -3,23 +3,8 @@
     "slug": "vs/kubera",
     "lang": "en",
     "nav_active": "vs",
-    "schema_type": "WebPage",
-    "breadcrumb": [
-      {
-        "name": "Overview",
-        "path": "/"
-      },
-      {
-        "name": "Compare",
-        "path": "/vs/"
-      },
-      {
-        "name": "WorthTrail vs Kubera",
-        "path": "/vs/kubera/"
-      }
-    ],
-    "title": "WorthTrail vs Kubera (2026): Private No-Bank-Login & Lifetime Alternative",
-    "meta_description": "Compare WorthTrail and Kubera for multi-currency net worth tracking, bank connections, storage and AI access. WorthTrail offers Local MCP and Kubera offers cloud-hosted Remote MCP for Claude.",
+    "title": "WorthTrail vs Kubera: Net Worth Tracking and MCP",
+    "meta_description": "Compare WorthTrail and Kubera on net worth tracking, storage, bank connections, and on-device versus cloud-hosted MCP.",
     "eyebrow": "1-on-1 Comparison · Net Worth Trackers",
     "h1": "WorthTrail vs Kubera",
     "lead_html": "Both <strong>WorthTrail</strong> and <strong>Kubera</strong> are built for people who care about complete, multi-currency net worth rather than daily budgeting. The core difference is architecture: Kubera is a cloud web app powered by bank and brokerage aggregators, while WorthTrail is a <strong>native, local-first Apple app with zero bank logins</strong> and a one-time lifetime option.",
@@ -29,15 +14,14 @@
       "Zero bank or brokerage logins—no Plaid, Yodlee, or third-party account aggregators.",
       "On-device portfolio storage with optional sync through your private iCloud account.",
       "Native iPhone, iPad, and Mac speed with P&amp;L calendar, dividend calendar, fixed-term deposits, rebalancing, FIRE projections, and a built-in local MCP server (Mac loopback or iPhone/iPad on a private LAN).",
-      "All features free up to 10 items, and US$19.99/year or US$49.99 one-time Lifetime for unlimited assets."
+      "Use every feature free for up to __FACT_FREE_LIMIT__ items, with optional monthly, annual or Lifetime Pro for unlimited items."
     ],
     "choose_other_title": "Choose Kubera if you want…",
     "choose_other_items": [
       "Automated multi-aggregator syncing across US and international banks and brokerages.",
       "A cross-platform web app that works on Windows, Linux, and Android in addition to iOS.",
-      "A cloud-hosted Remote MCP connector that lets Claude read your Kubera account and apply supported updates after you approve them.",
-      "Built-in estate planning / beneficiary dead-man’s-switch sharing for family handoff.",
-      "You are comfortable storing your net worth in a vendor cloud and paying an annual subscription (~$199+/year)."
+      "Cloud-hosted MCP for authorized AI clients that can query Kubera and make supported updates.",
+      "Built-in estate planning / beneficiary dead-man’s-switch sharing for family handoff."
     ],
     "table_h2": "Side-by-Side Comparison",
     "table_headers": [
@@ -59,7 +43,7 @@
       [
         "Platforms",
         "Native iPhone, iPad, Mac",
-        "Web, iOS, Android"
+        "Web app (including on iPhone and Android)"
       ],
       [
         "Multi-Currency &amp; Assets",
@@ -74,8 +58,8 @@
       "mcp_comparison",
       [
         "Pricing",
-        "<strong>Free (10 items, all features); $2.99/mo, $19.99/yr, or $49.99 Lifetime</strong>",
-        "Subscription only (~$199+/yr)"
+        "<strong>Free: all features, up to __FACT_FREE_LIMIT__ items. Pro: __FACT_PRICE_MONTHLY__/month, __FACT_PRICE_YEARLY__/year, or __FACT_PRICE_LIFETIME__ one-time Lifetime.</strong>",
+        "Essentials: __FACT_kuberaEssentialsYearly__/year; Black: __FACT_kuberaBlackYearly__/year"
       ]
     ],
     "table_note": "Third-party pricing and features are approximate and may change; check Kubera’s official website for current terms.",
@@ -83,7 +67,7 @@
       {
         "h2": "Privacy & Data Ownership",
         "paragraphs_html": [
-          "Kubera’s main convenience is automated account linking through third-party financial aggregators. That requires granting ongoing read access to your bank and brokerage connections and storing your consolidated balance sheet on Kubera’s cloud servers.",
+          "Kubera offers automated bank and brokerage connections through financial aggregators. It stores the consolidated portfolio in its hosted service and also supports manual entries.",
           "WorthTrail stores your holdings and transactions on your device, with optional sync through your private iCloud account. Public market prices and exchange rates refresh separately from configurable providers."
         ]
       },
@@ -91,14 +75,8 @@
         "h2": "How each MCP connection handles portfolio data",
         "paragraphs_html": [
           "<strong>WorthTrail Local MCP</strong> runs inside the app without a WorthTrail cloud relay. On Mac it uses loopback on the same Mac. On iPhone and iPad it hosts a foreground session over trusted Wi-Fi or Personal Hotspot so a nearby Windows PC or Mac can connect directly. See the <a href=\"/mcp/\">Local MCP setup guide</a>.",
-          "<strong>Kubera Remote MCP</strong> runs on Kubera’s cloud infrastructure. Connect Claude with Kubera’s custom connector and authorize your account. Claude can read your portfolio data and propose supported updates for you to approve.",
+          "<strong>Kubera Remote MCP</strong> connects authorized AI clients to Kubera’s cloud service. Kubera documents setup for Claude, ChatGPT, Gemini and other clients, with tools to read data and make supported updates.",
           "When you use a cloud AI service with either product, its own data handling settings apply to the information it receives."
-        ]
-      },
-      {
-        "h2": "Cost Over 5 Years",
-        "paragraphs_html": [
-          "Because WorthTrail has no aggregator API fees or central user-portfolio servers to fund, it does not need a high recurring fee. You can test every single feature free for up to 10 items, then unlock unlimited items with a <strong>US$49.99 one-time Lifetime purchase</strong> (or US$19.99/year) instead of spending roughly $1,000+ over five years on a cloud subscription."
         ]
       }
     ],
@@ -109,15 +87,15 @@
       },
       {
         "q": "Do WorthTrail and Kubera both support MCP?",
-        "a_plain": "Yes. WorthTrail offers on-device Local MCP on Mac loopback or a private iPhone or iPad LAN session, without a WorthTrail cloud relay. Kubera offers cloud-hosted Remote MCP through an authorized Claude connector."
+        "a_plain": "Yes. WorthTrail hosts MCP on the device, on Mac loopback or in a private foreground iPhone or iPad LAN session. Kubera provides cloud-hosted MCP to authorized AI clients."
       },
       {
         "q": "Does WorthTrail support multi-currency portfolios like Kubera?",
         "a_plain": "Yes. WorthTrail natively tracks multi-currency holdings across global stocks, ETFs, funds, crypto, term deposits, cash, real estate, and liabilities, converting everything automatically into your chosen base currency."
       },
       {
-        "q": "How much cheaper is WorthTrail than Kubera?",
-        "a_plain": "WorthTrail includes every feature for free up to 10 items, and WorthTrail Pro for unlimited assets is US$2.99/month, US$19.99/year, or US$49.99 one-time Lifetime—compared to Kubera’s annual-only subscription of roughly $199+/year."
+        "q": "What plans do WorthTrail and Kubera offer?",
+        "a_plain": "WorthTrail includes all features free for up to __FACT_FREE_LIMIT__ items. Pro removes that limit with monthly, annual or Lifetime options. Kubera offers annual Essentials and Black subscriptions. See the comparison table for reference prices."
       }
     ],
     "related": [
@@ -143,37 +121,22 @@
     "slug": "vs/monarch-money",
     "lang": "en",
     "nav_active": "vs",
-    "schema_type": "WebPage",
-    "breadcrumb": [
-      {
-        "name": "Overview",
-        "path": "/"
-      },
-      {
-        "name": "Compare",
-        "path": "/vs/"
-      },
-      {
-        "name": "WorthTrail vs Monarch Money",
-        "path": "/vs/monarch-money/"
-      }
-    ],
-    "title": "WorthTrail vs Monarch Money (2026): No-Plaid Net Worth Tracker Alternative",
-    "meta_description": "Compare WorthTrail vs Monarch Money: budgeting with Plaid bank sync vs privacy-first local net worth, multi-currency investments, dividends, FIRE, local MCP, and $49.99 lifetime pricing.",
+    "title": "WorthTrail vs Monarch Money: Net Worth and Budgeting",
+    "meta_description": "Compare WorthTrail’s on-device portfolio tracking with Monarch Money’s budgeting and account sync. See plans, platforms and MCP access.",
     "eyebrow": "1-on-1 Comparison · Privacy vs Budgeting",
     "h1": "WorthTrail vs Monarch Money",
-    "lead_html": "<strong>Monarch Money</strong> is one of the best household budgeting apps in the US and Canada. <strong>WorthTrail</strong> is not a budgeting app—it is a <strong>privacy-first net worth and investment portfolio ledger</strong> for Apple devices with zero Plaid connections, global multi-currency support, and a one-time lifetime purchase.",
+    "lead_html": "<strong>Monarch Money</strong> supports household budgeting and linked accounts in the US and Canada. <strong>WorthTrail</strong> tracks net worth and investments on iPhone, iPad and Mac without bank logins.",
     "verdict_h2": "Quick Verdict: Which One Should You Choose?",
     "choose_wt_title": "Choose WorthTrail if you want…",
     "choose_wt_items": [
       "A dedicated net worth and investment tracker without connecting bank or credit card logins (no Plaid / MX / Finicity).",
       "Strong non-US and multi-currency coverage (US, HK, CN A-shares, TW, EU, UK, AU markets, plus fixed-term deposits and crypto).",
       "Deep investment tools: daily/monthly/yearly P&amp;L calendar, dividend calendar, DCA plans, stock splits, rebalancing, FIRE projections, and a built-in local MCP server.",
-      "Local SwiftData + private iCloud storage and a US$49.99 one-time Lifetime option instead of ~$99.99/year."
+      "On-device SwiftData storage, optional private iCloud sync and an optional one-time Lifetime purchase."
     ],
     "choose_other_title": "Choose Monarch Money if you want…",
     "choose_other_items": [
-      "Automatic daily syncing of US or Canadian checking, savings, and credit card transactions.",
+      "Automatic syncing for supported checking, savings, and credit card accounts in the US and Canada.",
       "Monthly cash-flow budgeting, merchant rules, recurring bill tracking, and shared household expense categories.",
       "Web and Android access in addition to iOS."
     ],
@@ -207,22 +170,29 @@
       [
         "Dividend Calendar &amp; Rebalancing",
         "<strong>Built-in</strong>",
-        "Basic investment overview"
+        "Investment tracking, with advanced tools on Plus"
       ],
       "mcp_comparison",
       [
         "Pricing",
-        "<strong>Free (10 items); $2.99/mo, $19.99/yr, or $49.99 Lifetime</strong>",
-        "Subscription only (~$99.99/yr)"
+        "<strong>Free: all features, up to __FACT_FREE_LIMIT__ items. Pro: __FACT_PRICE_MONTHLY__/month, __FACT_PRICE_YEARLY__/year, or __FACT_PRICE_LIFETIME__ one-time Lifetime.</strong>",
+        "Core: __FACT_monarchCoreMonthly__/month or __FACT_monarchCoreYearly__/year; Plus: __FACT_monarchPlusYearly__/year"
       ]
     ],
     "table_note": "Third-party pricing and features are approximate and may change; verify current details on Monarch Money’s website.",
     "sections": [
       {
-        "h2": "Why Many Investors Switch Away From Plaid-Based Trackers",
+        "h2": "How accounts and investments are recorded",
         "paragraphs_html": [
-          "Plaid and similar aggregators are helpful for categorizing grocery receipts, but they often break on international brokerages, multi-currency holdings, fixed-term deposits (CDs/GICs), or accounts behind hardware 2FA—and many investors simply do not want to hand brokerage credentials to a third party.",
+          "Monarch can import account data through financial data providers. WorthTrail lets you maintain an investment ledger directly, including accounts you prefer to keep disconnected.",
           "With <strong>WorthTrail</strong>, you enter or batch-import (CSV / on-device screenshot OCR) your holdings once, record changes when you trade, and let automatic public market quotes and FX rates maintain your net worth curve and P&amp;L calendar cleanly."
+        ]
+      },
+      {
+        "h2": "Where MCP runs",
+        "paragraphs_html": [
+          "WorthTrail runs MCP inside the app on Mac loopback or on an active private iPhone or iPad LAN session. See the <a href=\"/mcp/\">local setup guide</a>.",
+          "Monarch hosts its MCP connector and offers read-only and read-write permissions for authorized clients. Data an AI client receives is subject to that client’s terms."
         ]
       }
     ],
@@ -237,7 +207,7 @@
       },
       {
         "q": "Can I use WorthTrail outside the United States?",
-        "a_plain": "Yes. WorthTrail supports 45+ languages, automatic multi-currency conversion, and global exchanges (US, HK, CN A-shares, TW, Europe, UK, Australia, and crypto)."
+        "a_plain": "Yes. WorthTrail supports __FACT_LANGUAGES__ languages, automatic multi-currency conversion, and global exchanges (US, HK, CN A-shares, TW, Europe, UK, Australia, and crypto)."
       }
     ],
     "related": [
@@ -263,23 +233,8 @@
     "slug": "vs/parqet",
     "lang": "en",
     "nav_active": "vs",
-    "schema_type": "WebPage",
-    "breadcrumb": [
-      {
-        "name": "Overview",
-        "path": "/"
-      },
-      {
-        "name": "Compare",
-        "path": "/vs/"
-      },
-      {
-        "name": "WorthTrail vs Parqet & getquin",
-        "path": "/vs/parqet/"
-      }
-    ],
-    "title": "WorthTrail vs Parqet & getquin (2026): Local-First Net Worth & Dividend Alternative",
-    "meta_description": "Compare WorthTrail vs Parqet and getquin: zero vendor cloud and no account sign-up, complete net worth beyond stocks (term deposits, property, debts), local MCP, and $49.99 lifetime vs €60–€150/yr.",
+    "title": "WorthTrail vs Parqet and getquin | Portfolio Tracking",
+    "meta_description": "Compare portfolio tracking, bank connections, MCP, and paid plans across WorthTrail, Parqet and getquin.",
     "eyebrow": "1-on-1 Comparison · European & Global Trackers",
     "h1": "WorthTrail vs Parqet &amp; getquin",
     "lead_html": "<strong>Parqet</strong> and <strong>getquin</strong> are popular European portfolio and dividend trackers with web dashboards, German/EU broker PDF imports, and (for getquin) Open Banking sync and social feeds. <strong>WorthTrail</strong> is built for Apple users who want <strong>zero cloud account, complete net worth beyond equities, and a one-time lifetime price</strong>.",
@@ -289,7 +244,7 @@
       "Zero vendor cloud and zero account registration—everything stays on your Apple devices and optional private iCloud.",
       "Complete net worth in one place: not just stocks and ETFs, but also fixed-term deposits, cash accounts, real estate, custom assets, and mortgages/debts.",
       "Built-in FIRE planning, target allocation rebalancing, P&amp;L calendar, dividend calendar, and a built-in local MCP server (Mac loopback or iPhone/iPad on a private LAN).",
-      "All features free up to 10 items, then US$19.99/yr or US$49.99 one-time Lifetime instead of €60–€150+/year subscriptions."
+      "All features free up to __FACT_FREE_LIMIT__ items, with monthly, annual and one-time Pro options."
     ],
     "choose_other_title": "Choose Parqet or getquin if you want…",
     "choose_other_items": [
@@ -311,7 +266,7 @@
       [
         "Net Worth Scope",
         "<strong>Full net worth: stocks, ETFs, crypto, term deposits, cash, property &amp; debts</strong>",
-        "Primarily stock, ETF &amp; dividend portfolios"
+        "Parqet focuses on investment portfolios; getquin also offers a broader net worth overview"
       ],
       [
         "Broker PDF / Open Banking",
@@ -326,8 +281,8 @@
       "mcp_comparison",
       [
         "Pricing",
-        "<strong>Free (10 items); $19.99/yr or $49.99 Lifetime</strong>",
-        "Freemium; paid tiers (~€60–€150+/yr)"
+        "<strong>Free: all features, up to __FACT_FREE_LIMIT__ items. Pro: __FACT_PRICE_MONTHLY__/month, __FACT_PRICE_YEARLY__/year, or __FACT_PRICE_LIFETIME__ one-time Lifetime.</strong>",
+        "Both offer free and paid plans"
       ]
     ],
     "table_note": "Third-party pricing and features are approximate and may change; check Parqet and getquin’s official websites for current details.",
@@ -350,7 +305,7 @@
       },
       {
         "q": "Is WorthTrail available in German, French, and other European languages?",
-        "a_plain": "Yes. WorthTrail is localized in 45+ languages including German, French, Spanish, Italian, Dutch, Portuguese, Swedish, Danish, Norwegian, Finnish, and Russian."
+        "a_plain": "Yes. WorthTrail is localized in __FACT_LANGUAGES__ languages including German, French, Spanish, Italian, Dutch, Portuguese, Swedish, Danish, Norwegian, Finnish, and Russian."
       }
     ],
     "related": [
@@ -376,23 +331,8 @@
     "slug": "vs/portfolio-performance",
     "lang": "en",
     "nav_active": "vs",
-    "schema_type": "WebPage",
-    "breadcrumb": [
-      {
-        "name": "Overview",
-        "path": "/"
-      },
-      {
-        "name": "Compare",
-        "path": "/vs/"
-      },
-      {
-        "name": "WorthTrail vs Portfolio Performance",
-        "path": "/vs/portfolio-performance/"
-      }
-    ],
-    "title": "WorthTrail vs Portfolio Performance (2026): Native iPhone, iPad & Mac Alternative",
-    "meta_description": "Compare WorthTrail vs Portfolio Performance: open-source Java desktop XML accounting vs native iOS/iPadOS/macOS app with private iCloud sync, term deposits, FIRE, and local MCP.",
+    "title": "WorthTrail vs Portfolio Performance | Portfolio Tracking",
+    "meta_description": "Compare WorthTrail and Portfolio Performance on Apple devices, local storage, investment accounting, imports and MCP.",
     "eyebrow": "1-on-1 Comparison · Local-First Trackers",
     "h1": "WorthTrail vs Portfolio Performance",
     "lead_html": "<strong>Portfolio Performance</strong> is the gold-standard free, open-source desktop accounting tool for privacy-minded investors. <strong>WorthTrail</strong> shares the exact same local-first, no-bank-login philosophy—but is built from the ground up as a <strong>native iPhone, iPad, and Mac app</strong> with effortless private iCloud sync, FIRE planning, and a built-in local MCP server.",
@@ -439,7 +379,7 @@
       "mcp_comparison",
       [
         "Pricing",
-        "<strong>Free (10 items); $19.99/yr or $49.99 Lifetime</strong>",
+        "<strong>Free: all features, up to __FACT_FREE_LIMIT__ items. Pro: __FACT_PRICE_MONTHLY__/month, __FACT_PRICE_YEARLY__/year, or __FACT_PRICE_LIFETIME__ one-time Lifetime.</strong>",
         "Free open-source desktop (paid mobile sync)"
       ]
     ],

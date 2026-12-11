@@ -30,6 +30,7 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:locale" content="it_IT">
   <meta property="og:title" content="Patrimonio netto e investimenti | WorthTrail">
   <meta property="og:description" content="Riunisci posizioni, liquidità, depositi e passività sul dispositivo. Segui plusvalenze e minusvalenze, dividendi e obiettivo FIRE in più valute.">
   <meta property="og:url" content="https://worthtrail.app/it/">
@@ -42,6 +43,7 @@
   <meta name="twitter:title" content="Patrimonio netto e investimenti | WorthTrail">
   <meta name="twitter:description" content="Riunisci posizioni, liquidità, depositi e passività sul dispositivo. Segui plusvalenze e minusvalenze, dividendi e obiettivo FIRE in più valute.">
   <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
+  <meta name="twitter:image:alt" content="WorthTrail">
   <link rel="stylesheet" href="/assets/style.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -49,14 +51,14 @@
     {
       "@type": "SoftwareApplication",
       "@id": "https://worthtrail.app/#application",
+      "alternateName": "WorthTrail: Net Worth Tracker",
       "releaseNotes": "https://worthtrail.app/it/changelog/",
       "publisher": {
         "@id": "https://worthtrail.app/#publisher"
       },
       "name": "WorthTrail",
-      "inLanguage": "it",
       "applicationCategory": "FinanceApplication",
-      "operatingSystem": "iOS 17+, iPadOS 17+, macOS 14+",
+      "operatingSystem": "iOS, iPadOS, macOS",
       "url": "https://worthtrail.app/",
       "downloadUrl": "https://apps.apple.com/app/id6777620163",
       "installUrl": "https://apps.apple.com/app/id6777620163",
@@ -85,12 +87,68 @@
         "Allocazione e ribilanciamento: Raggruppa per conto, familiare, settore o area geografica e calcola il ribilanciamento target.",
         "Agenti IA locali (MCP): Consultare il patrimonio e registrare le operazioni (MCP)."
       ],
-      "offers": {
-        "@type": "Offer",
-        "name": "Gratis (Tutte le funzioni, fino a 10 voci)",
-        "price": "0",
-        "priceCurrency": "USD"
-      }
+      "offers": [
+        {
+          "@type": "Offer",
+          "@id": "https://worthtrail.app/#offer-us-free",
+          "name": "Gratis (Tutte le funzioni, fino a 10 voci)",
+          "price": "0",
+          "priceCurrency": "USD",
+          "eligibleRegion": {
+            "@type": "Country",
+            "name": "US"
+          },
+          "url": "https://apps.apple.com/us/app/id6777620163"
+        },
+        {
+          "@type": "Offer",
+          "@id": "https://worthtrail.app/#offer-us-monthly",
+          "name": "WorthTrail Pro Mensile (Asset illimitati)",
+          "price": "2.99",
+          "priceCurrency": "USD",
+          "eligibleRegion": {
+            "@type": "Country",
+            "name": "US"
+          },
+          "url": "https://apps.apple.com/us/app/id6777620163",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "2.99",
+            "priceCurrency": "USD",
+            "billingDuration": "P1M"
+          }
+        },
+        {
+          "@type": "Offer",
+          "@id": "https://worthtrail.app/#offer-us-yearly",
+          "name": "WorthTrail Pro Annuale (Asset illimitati)",
+          "price": "19.99",
+          "priceCurrency": "USD",
+          "eligibleRegion": {
+            "@type": "Country",
+            "name": "US"
+          },
+          "url": "https://apps.apple.com/us/app/id6777620163",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "19.99",
+            "priceCurrency": "USD",
+            "billingDuration": "P1Y"
+          }
+        },
+        {
+          "@type": "Offer",
+          "@id": "https://worthtrail.app/#offer-us-lifetime",
+          "name": "WorthTrail Pro A vita (Acquisto unico, asset illimitati)",
+          "price": "49.99",
+          "priceCurrency": "USD",
+          "eligibleRegion": {
+            "@type": "Country",
+            "name": "US"
+          },
+          "url": "https://apps.apple.com/us/app/id6777620163"
+        }
+      ]
     },
     {
       "@type": "WebSite",
@@ -219,7 +277,7 @@
         <div class="hero-trust">
           <span>Nessun login bancario / niente Plaid</span>
           <span>Tutte le funzioni gratis (fino a 10 voci)</span>
-          <span>Opzione acquisto unico ($49,99)</span>
+          <span>Opzione acquisto unico (US$49.99)</span>
           <span>WorthTrail 1.4.69 (iOS)</span>
         </div>
       </div>
@@ -238,11 +296,11 @@
         <div class="kpi-lbl">Mai credenziali bancarie o del broker</div>
       </div>
       <div class="kpi-item">
-        <div class="kpi-val nums">45+ lingue</div>
+        <div class="kpi-val nums">44 lingue</div>
         <div class="kpi-lbl">Conversione valutaria automatica</div>
       </div>
       <div class="kpi-item">
-        <div class="kpi-val nums">$49,99 una volta</div>
+        <div class="kpi-val nums">US$49.99 una volta</div>
         <div class="kpi-lbl">Sblocco a vita con pagamento unico</div>
       </div>
       <div class="kpi-item">
@@ -349,7 +407,7 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="pricing">
       <div class="container">
         <div class="section-head">
           <p class="eyebrow">Condizioni trasparenti</p>
@@ -359,26 +417,28 @@
         <div class="pricing-grid">
           <div class="plan">
             <div class="plan-tag">Gratis</div>
-            <div class="plan-price nums">$0</div>
+            <div class="plan-price nums">US$0</div>
             <p>Fino a 10 voci (asset, conti di liquidità e passività insieme). Tutte le funzioni sbloccate senza prove vincolanti.</p>
           </div>
           <div class="plan">
             <div class="plan-tag">Abbonamento Pro</div>
-            <div class="plan-price nums">$19,99 <span>/ anno</span></div>
-            <p>Asset e passività illimitati. Disponibile anche a $2,99/mese (prezzi in euro su App Store).</p>
+            <div class="plan-price nums">US$19.99 <span>/ anno</span></div>
+            <p>Asset e passività illimitati. Disponibile anche a US$2.99/mese.</p>
           </div>
           <div class="plan featured">
             <div class="plan-tag">Pro A vita</div>
-            <div class="plan-price nums">$49,99 <span>una tantum</span></div>
-            <p>Acquisto unico per asset illimitati per sempre. Prezzi regionali allineati da Apple in 175 store.</p>
+            <div class="plan-price nums">US$49.99 <span>una tantum</span></div>
+            <p>Acquisto unico per asset illimitati per sempre.</p>
           </div>
         </div>
+        <p class="pricing-note">Prezzi di riferimento negli Stati Uniti. I prezzi possono variare per regione in base al cambio e alle imposte dell’App Store. Fa fede il prezzo mostrato nell’App Store.</p>
       </div>
     </section>
 
     <section class="section-compact">
       <div class="container">
         <h2>Esplora altro</h2>
+        <p><a href="/it/guides/">Guide al monitoraggio degli investimenti e a MCP</a></p>
         <ul>
           <li><a href="/it/faq/">Domande frequenti e dettagli del prodotto</a> — copertura asset, fonti dati, privacy e prezzi.</li>
           <li><a href="/it/vs/">WorthTrail vs Monarch Money, Copilot Money, Kubera e fogli di calcolo</a> — confronto trasparente punto per punto.</li>
@@ -401,6 +461,7 @@
         <a href="/it/mcp/">MCP locale</a>
         <a href="/it/privacy/">Informativa sulla privacy</a>
         <a href="/it/support/">Supporto</a>
+        <a href="/it/guides/">Guide</a>
         <a href="/it/mcp/tools/">Guida agli strumenti MCP</a>
         <a href="/it/changelog/">Cronologia delle versioni</a>
         <a href="/it/llms.txt">llms.txt</a>

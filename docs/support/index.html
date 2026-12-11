@@ -27,6 +27,7 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:locale" content="en_US">
   <meta property="og:title" content="WorthTrail Support — Help, Troubleshooting &amp; Contact">
   <meta property="og:description" content="Get help with WorthTrail, report a problem, request a missing asset or data source, export encrypted diagnostics, or contact support@worthtrail.app.">
   <meta property="og:url" content="https://worthtrail.app/support/">
@@ -39,10 +40,29 @@
   <meta name="twitter:title" content="WorthTrail Support — Help, Troubleshooting &amp; Contact">
   <meta name="twitter:description" content="Get help with WorthTrail, report a problem, request a missing asset or data source, export encrypted diagnostics, or contact support@worthtrail.app.">
   <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
+  <meta name="twitter:image:alt" content="WorthTrail">
   <link rel="stylesheet" href="/assets/style.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Overview",
+          "item": "https://worthtrail.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "How can we help?",
+          "item": "https://worthtrail.app/support/"
+        }
+      ],
+      "@id": "https://worthtrail.app/support/#breadcrumbs"
+    },
     {
       "@type": "WebPage",
       "@id": "https://worthtrail.app/support/#page",
@@ -55,6 +75,9 @@
       },
       "about": {
         "@id": "https://worthtrail.app/#application"
+      },
+      "breadcrumb": {
+        "@id": "https://worthtrail.app/support/#breadcrumbs"
       },
       "datePublished": "2026-11-27",
       "dateModified": "2026-12-11"
@@ -274,6 +297,7 @@
         <a href="/vs/">Compare</a>
         <a href="/mcp/">Local MCP</a>
         <a href="/privacy/">Privacy Policy</a>
+        <a href="/guides/">Guides</a>
         <a href="/mcp/tools/">MCP tool reference</a>
         <a href="/changelog/">Release history</a>
         <a href="/llms.txt">llms.txt</a>

@@ -154,7 +154,7 @@
     "sections": [
       {
         "heading": "在電腦上建立連線",
-        "body": "<ol><li>Mac 開啟「Agent 存取」。iPhone 或 iPad 先允許本機網路權限，開啟前臺會話，停留在該頁面，並與電腦連到同一可信 Wi-Fi 或個人熱點。</li><li>從設定頁複製端點和權杖。下面是 Mac 預設地址的示例。連線手機時改為手機上顯示的完整網址，權杖替換為自己的值。</li><li>在 Claude Code 裡用 <code>/mcp</code> 檢查連線。先請它呼叫 <code>get_net_worth</code> 和 <code>list_positions</code>。</li></ol><pre><code>claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/mcp --header \"Authorization: Bearer YOUR_TOKEN\"</code></pre>"
+        "body": "<ol><li>Mac 開啟「Agent 存取」。iPhone 或 iPad 先允許本機網路權限，開啟前臺會話，停留在該頁面，並與電腦連到同一可信 Wi-Fi 或個人熱點。</li><li>從設定頁複製端點和權杖。下面是 Mac 預設地址的示例。連線手機時改為手機上顯示的完整網址，權杖替換為自己的值。</li><li>在 Claude Code 裡用 <code>/mcp</code> 檢查連線。先請它呼叫 <code>get_net_worth</code> 和 <code>list_positions</code>。</li></ol><pre><code>claude mcp add --transport http --scope user worthtrail __FACT_MAC_ENDPOINT__ --header \"Authorization: Bearer YOUR_TOKEN\"</code></pre>"
       },
       {
         "heading": "從查詢到確認",
@@ -168,7 +168,7 @@
     "faq": [
       [
         "手機顯示了網址，為什麼還是連不上？",
-        "使用頁面顯示的區域網地址和埠，保持前臺會話，並確認權杖仍有效。在電腦上填 127.0.0.1 只會連到電腦自身。"
+        "使用頁面顯示的區域網地址和埠，保持前臺會話，並確認權杖仍有效。在電腦上填 __FACT_MAC_HOST__ 只會連到電腦自身。"
       ]
     ],
     "related": [
@@ -183,11 +183,11 @@
     "title": "Codex MCP 投資記帳教程：讀取持倉與輸入基金交易 | WorthTrail",
     "h1": "用 Codex 核對持倉、輸入股票基金交易",
     "description": "配置 Codex 的本機 MCP 連線與權杖環境變數，查詢持倉後，按確認份額預覽基金贖回，再核查已記入的流水。",
-    "lead": "在本機執行的 Codex 可以透過 Streamable HTTP 查詢 WorthTrail，也可以在授權後記錄交易。電腦需要能存取本機 Mac 的迴路位址，或 iPhone、iPad 正在執行的區域網會話。",
+    "lead": "在本機執行的 Codex 可以透過 __FACT_MCP_TRANSPORT__ 查詢 WorthTrail，也可以在授權後記錄交易。電腦需要能存取本機 Mac 的迴路位址，或 iPhone、iPad 正在執行的區域網會話。",
     "sections": [
       {
         "heading": "配置本機 Codex",
-        "body": "<ol><li>開啟 WorthTrail 的「Agent 存取」，複製端點，把權杖放入啟動 Codex 時可讀取的環境變數 <code>WORTHTRAIL_MCP_TOKEN</code>。</li><li>在使用者設定檔 <code>~/.codex/config.toml</code> 中加入下方配置。連線 iPhone 或 iPad 時，將本機地址改為裝置上顯示的地址。權杖儲存在自己的電腦上。</li><li>用 <code>codex mcp list</code> 檢查配置，在本機會話中讓 Codex 列出持倉與幣別，先驗證讀取。</li></ol><pre><code>[mcp_servers.worthtrail]\nurl = \"http://127.0.0.1:47821/mcp\"\nbearer_token_env_var = \"WORTHTRAIL_MCP_TOKEN\"</code></pre>"
+        "body": "<ol><li>開啟 WorthTrail 的「Agent 存取」，複製端點，把權杖放入啟動 Codex 時可讀取的環境變數 <code>WORTHTRAIL_MCP_TOKEN</code>。</li><li>在使用者設定檔 <code>~/.codex/config.toml</code> 中加入下方配置。連線 iPhone 或 iPad 時，將本機地址改為裝置上顯示的地址。權杖儲存在自己的電腦上。</li><li>用 <code>codex mcp list</code> 檢查配置，在本機會話中讓 Codex 列出持倉與幣別，先驗證讀取。</li></ol><pre><code>[mcp_servers.worthtrail]\nurl = \"__FACT_MAC_ENDPOINT__\"\nbearer_token_env_var = \"WORTHTRAIL_MCP_TOKEN\"</code></pre>"
       },
       {
         "heading": "預覽一筆基金贖回",
@@ -234,7 +234,7 @@
       ],
       [
         "哪些裝置可用？免費版有什麼限制？",
-        "支援 iOS、iPadOS 17 及以上或 macOS 14 及以上。免費版允許資產、現金帳戶和負債合計 10 項，可使用 MCP。Pro 解除數量上限。"
+        "支援 iOS、iPadOS 17 及以上或 macOS 14 及以上。免費版允許資產、現金帳戶和負債合計 __FACT_FREE_LIMIT__ 項，可使用 MCP。Pro 解除數量上限。"
       ]
     ],
     "related": [
@@ -253,7 +253,7 @@
     "sections": [
       {
         "heading": "連線、權限與傳回結果",
-        "body": "<p>開啟 Agent 存取，解鎖 App，等待資料載入。Mac 使用迴路位址，iPhone 或 iPad 使用設定頁顯示的前景連線的區域網路位址。每次 POST 到 <code>/mcp</code> 均需目前的 Bearer 權杖，寫入另需「允許 Agent 記錄變動」。<code>tools/list</code> 可列出全部定義，寫入權限決定能否執行。免費版的 10 項上限對新建資產、現金和負債生效，已有持倉上的交易筆數不佔此額度。</p><p>呼叫範例展示 JSON-RPC <code>tools/call</code> 的 <code>params</code>。範例 UUID、日期和金額為範例值，請替換成自己查詢的物件和真實成交資訊。成功查詢的 JSON 在 <code>result.structuredContent</code>，同時提供 <code>content</code> 文字。讀工具的用途說明列出所傳回的資料。可翻頁的工具用 <code>next_offset</code> 繼續查詢，直至為空。</p><p>寫工具第一次傳回 <code>status: needs_confirmation</code>、<code>preview</code>、<code>confirmation</code>、<code>expires_in_seconds</code>。用戶端展示預覽，等你同意後，用相同工具、相同參數附上一次性碼。預設 10 分鐘，可設 2、5、10、30 或 60 分鐘。確認由用戶端向使用者取得，伺服器會驗證權杖、開關、參數和確認碼，不彈出獨立的券商或裝置授權單。成功通常傳回 <code>status: recorded</code>、預覽、<code>change_id</code> 和 <code>can_undo</code>；撤銷本身沒有新的變更 ID。</p><p>無效權杖會收到 HTTP 401，被拒絕的來源或 Host 會收到 403。工具參數或鎖定錯誤在 <code>result.isError</code> 與文字訊息中，未註冊的工具名是 JSON-RPC −32602。批次預檢失敗還須檢查結構化的 <code>status</code>。修正參數後重新預覽，過期或已使用的碼不可重用。</p><p>HTTP 請求體上限為 1 MiB，超出時傳回 413。交易的行數上限還會單獨校驗。</p>",
+        "body": "<p>開啟 Agent 存取，解鎖 App，等待資料載入。Mac 使用迴路位址，iPhone 或 iPad 使用設定頁顯示的前景連線的區域網路位址。每次 POST 到 <code>/mcp</code> 均需目前的 Bearer 權杖，寫入另需「允許 Agent 記錄變動」。<code>tools/list</code> 可列出全部定義，寫入權限決定能否執行。免費版的 __FACT_FREE_LIMIT__ 項上限對新建資產、現金和負債生效，已有持倉上的交易筆數不佔此額度。</p><p>呼叫範例展示 JSON-RPC <code>tools/call</code> 的 <code>params</code>。範例 UUID、日期和金額為範例值，請替換成自己查詢的物件和真實成交資訊。成功查詢的 JSON 在 <code>result.structuredContent</code>，同時提供 <code>content</code> 文字。讀工具的用途說明列出所傳回的資料。可翻頁的工具用 <code>next_offset</code> 繼續查詢，直至為空。</p><p>寫工具第一次傳回 <code>status: needs_confirmation</code>、<code>preview</code>、<code>confirmation</code>、<code>expires_in_seconds</code>。用戶端展示預覽，等你同意後，用相同工具、相同參數附上一次性碼。預設 10 分鐘，可設 2、5、10、30 或 60 分鐘。確認由用戶端向使用者取得，伺服器會驗證權杖、開關、參數和確認碼，不彈出獨立的券商或裝置授權單。成功通常傳回 <code>status: recorded</code>、預覽、<code>change_id</code> 和 <code>can_undo</code>；撤銷本身沒有新的變更 ID。</p><p>無效權杖會收到 HTTP 401，被拒絕的來源或 Host 會收到 403。工具參數或鎖定錯誤在 <code>result.isError</code> 與文字訊息中，未註冊的工具名是 JSON-RPC −32602。批次預檢失敗還須檢查結構化的 <code>status</code>。修正參數後重新預覽，過期或已使用的碼不可重用。</p><p>HTTP 請求體上限為 1 MiB，超出時傳回 413。交易的行數上限還會單獨校驗。</p>",
         "id": "protocol"
       },
       {

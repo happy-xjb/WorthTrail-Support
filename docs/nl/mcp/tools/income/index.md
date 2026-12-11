@@ -101,7 +101,7 @@ Het antwoord bevat dividendgebeurtenissen van de aanbieder en bedragen per eenhe
 Resultaatvelden (indien van toepassing) · `holdings`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Optioneel | Alleen de gebeurtenissen van dit item. |
 
 ### Voorbeeldaanroep · tools/call
@@ -124,7 +124,7 @@ Het antwoord bevat gepagineerde dividendrecords op ex-datum, inclusief bedragen 
 Resultaatvelden (indien van toepassing) · `records` · `next_offset`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Optioneel | Alleen de dividenden van dit actief. |
 | `end_date` | string Optioneel | Ex-dividend op of vóór deze dag. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `limit` | integer Optioneel | Standaard ingesteld op 200. maximum = 5000 / minimum = 1 |
@@ -153,7 +153,7 @@ Deze tool toont een voorbeeld voordat hij de volgende wijziging registreert: afs
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `batch_id` | string Vereist | Uniek, stabiel afschrift- of correctie-ID. |
 | `cash_entries` | array[object] Optioneel | — |
 | `cash_entries[].amount` | number Vereist | — |
@@ -212,7 +212,7 @@ Deze tool toont een voorbeeld voordat de volgende wijziging wordt vastgelegd: ee
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Vereist | Open of gesloten holding. |
 | `ex_dividend_date` | string Vereist | Ex-dividenddatum zoals weergegeven op het overzicht. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `gross_amount` | number Vereist |  exclusiveMinimum = 0 |
@@ -254,7 +254,7 @@ Deze tool toont een voorbeeld voordat de volgende wijziging wordt vastgelegd: he
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `tag_group_id` | string | null Vereist | Vanaf list_tags; null voor geen. |
 | `confirmation` | string Optioneel | De code uit de preview van deze tool. Laat het weg om het voorbeeld te krijgen. |
 
@@ -278,7 +278,7 @@ Deze tool toont een voorbeeld voordat het de volgende wijziging vastlegt: het ne
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `ignored` | boolean Vereist | — |
 | `record_id` | string Vereist | Vanaf list_dividends. |
 | `confirmation` | string Optioneel | De code uit de preview van deze tool. Laat het weg om het voorbeeld te krijgen. |
@@ -304,7 +304,7 @@ Deze tool toont een voorbeeld voordat de volgende wijziging wordt vastgelegd: he
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `default_id` | string Vereist | Gebruik een tag-ID uit de groep die de dividendinstellingen bepaalt, of de letterlijke untagged. Zie get_dividend_settings. |
 | `cash_accounts` | object Optioneel | Valutacode → contantrekening-ID in die valuta, of null om deze te wissen. Valuta's die zijn weggelaten, behouden die van hen. additionalProperties = {"type": ["string", "null"]} |
 | `receipt_method` | string Optioneel |  cash · reinvested |
@@ -333,7 +333,7 @@ Deze tool toont een voorbeeld voordat de volgende wijziging wordt doorgevoerd: h
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `record_id` | string Vereist | Vanaf list_dividends. |
 | `accept_provider_revision` | boolean Optioneel | Neem in plaats daarvan de nieuwere waarden van de gegevensbron; niets anders voorbij. |
 | `amount_per_unit` | number Optioneel | Dividend per eenheid vóór belastingen, in de valuta van het record. minimum = 0 |
@@ -369,7 +369,7 @@ Deze tool toont een voorbeeld voordat de volgende wijziging wordt vastgelegd: he
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Vereist | Een holding met dividenden, vanaf get_dividend_settings. |
 | `cash_account_id` | string | null Optioneel | Met contant geld: de rekening in de valuta van de beleggingspositie; null registreert dividenden alleen als inkomen. |
 | `receipt_method` | string Optioneel |  cash · reinvested |

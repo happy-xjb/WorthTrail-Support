@@ -70,4 +70,4 @@ Verrouillage, widgets et MCP local
 - [Guide du serveur MCP local](https://worthtrail.app/fr/mcp/)
 - [Politique de confidentialité](https://worthtrail.app/fr/privacy/)
 
-Mis à jour le 2026-12-11
+Mis à jour le 2026-12-12

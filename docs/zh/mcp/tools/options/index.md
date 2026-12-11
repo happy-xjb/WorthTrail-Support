@@ -65,7 +65,7 @@
 返回字段（按记录类型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string 必填 | 来自 list_positions 的未平仓期权持仓。 |
 | `adjust_stock_cost_by_premium` | boolean 可选 | 取得股票时将净权利金计入股票成本，对应期权已实现盈亏记为 0。默认 true。 |
 | `cash_account_id` | string 可选 | 用于支付接收股票的款项或接收卖股款的同币种现金账户。 |
@@ -100,7 +100,7 @@
 返回字段（按记录类型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string 必填 | 来自 list_positions 的未平仓期权持仓。 |
 | `date` | string 可选 | 发生时间。ISO 8601 未带偏移时按设备本地时间，YYYY-MM-DD 表示当地当天中午。默认当前时间，不可填未来日期。 |
 | `fee` | number 可选 | 合约币种的到期结算费用。 minimum = 0 |
@@ -128,7 +128,7 @@
 返回字段（按记录类型） · `underlying` · `expirations` · `contracts`
 
 | 参数 | 类型与必填项 | 含义、默认值与限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `underlying` | string 必填 | 标的证券代码，例如 AMD、KO 或 AAPL。 maxLength = 30 / minLength = 1 |
 | `expiration` | string 可选 | 可选到期日 YYYY-MM-DD；省略时列出可用到期日及最近的期权链。 pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `max_strike` | number 可选 | 行权价上限。 minimum = 0 |

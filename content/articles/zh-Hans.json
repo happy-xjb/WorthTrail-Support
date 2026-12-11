@@ -154,7 +154,7 @@
     "sections": [
       {
         "heading": "在电脑上建立连接",
-        "body": "<ol><li>Mac 打开「Agent 访问」。iPhone 或 iPad 先允许本地网络权限，开启前台会话，停留在该页面，并与电脑连到同一可信 Wi-Fi 或个人热点。</li><li>从设置页复制端点和令牌。下面是 Mac 默认地址的示例。连接手机时改为手机上显示的完整网址，令牌替换为自己的值。</li><li>在 Claude Code 里用 <code>/mcp</code> 检查连接。先请它调用 <code>get_net_worth</code> 和 <code>list_positions</code>。</li></ol><pre><code>claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/mcp --header \"Authorization: Bearer YOUR_TOKEN\"</code></pre>"
+        "body": "<ol><li>Mac 打开「Agent 访问」。iPhone 或 iPad 先允许本地网络权限，开启前台会话，停留在该页面，并与电脑连到同一可信 Wi-Fi 或个人热点。</li><li>从设置页复制端点和令牌。下面是 Mac 默认地址的示例。连接手机时改为手机上显示的完整网址，令牌替换为自己的值。</li><li>在 Claude Code 里用 <code>/mcp</code> 检查连接。先请它调用 <code>get_net_worth</code> 和 <code>list_positions</code>。</li></ol><pre><code>claude mcp add --transport http --scope user worthtrail __FACT_MAC_ENDPOINT__ --header \"Authorization: Bearer YOUR_TOKEN\"</code></pre>"
       },
       {
         "heading": "从查询到确认",
@@ -168,7 +168,7 @@
     "faq": [
       [
         "手机显示了网址，为什么还是连不上？",
-        "使用页面显示的局域网地址和端口，保持前台会话，并确认令牌仍有效。在电脑上填 127.0.0.1 只会连到电脑自身。"
+        "使用页面显示的局域网地址和端口，保持前台会话，并确认令牌仍有效。在电脑上填 __FACT_MAC_HOST__ 只会连到电脑自身。"
       ]
     ],
     "related": [
@@ -183,11 +183,11 @@
     "title": "Codex MCP 投资记账教程：读取持仓与录入基金交易 | WorthTrail",
     "h1": "用 Codex 核对持仓、录入股票基金交易",
     "description": "配置 Codex 的本地 MCP 连接与令牌环境变量，查询持仓后，按确认份额预览基金赎回，再核查已记入的流水。",
-    "lead": "在本机运行的 Codex 可以通过 Streamable HTTP 查询 WorthTrail，也可以在授权后记录交易。电脑需要能访问本机 Mac 的回环地址，或 iPhone、iPad 正在运行的局域网会话。",
+    "lead": "在本机运行的 Codex 可以通过 __FACT_MCP_TRANSPORT__ 查询 WorthTrail，也可以在授权后记录交易。电脑需要能访问本机 Mac 的回环地址，或 iPhone、iPad 正在运行的局域网会话。",
     "sections": [
       {
         "heading": "配置本地 Codex",
-        "body": "<ol><li>打开 WorthTrail 的「Agent 访问」，复制端点，把令牌放入启动 Codex 时可读取的环境变量 <code>WORTHTRAIL_MCP_TOKEN</code>。</li><li>在用户配置文件 <code>~/.codex/config.toml</code> 中加入下方配置。连接 iPhone 或 iPad 时，将本机地址改为设备上显示的地址。令牌保存在自己的电脑上。</li><li>用 <code>codex mcp list</code> 检查配置，在本地会话中让 Codex 列出持仓与币种，先验证读取。</li></ol><pre><code>[mcp_servers.worthtrail]\nurl = \"http://127.0.0.1:47821/mcp\"\nbearer_token_env_var = \"WORTHTRAIL_MCP_TOKEN\"</code></pre>"
+        "body": "<ol><li>打开 WorthTrail 的「Agent 访问」，复制端点，把令牌放入启动 Codex 时可读取的环境变量 <code>WORTHTRAIL_MCP_TOKEN</code>。</li><li>在用户配置文件 <code>~/.codex/config.toml</code> 中加入下方配置。连接 iPhone 或 iPad 时，将本机地址改为设备上显示的地址。令牌保存在自己的电脑上。</li><li>用 <code>codex mcp list</code> 检查配置，在本地会话中让 Codex 列出持仓与币种，先验证读取。</li></ol><pre><code>[mcp_servers.worthtrail]\nurl = \"__FACT_MAC_ENDPOINT__\"\nbearer_token_env_var = \"WORTHTRAIL_MCP_TOKEN\"</code></pre>"
       },
       {
         "heading": "预览一笔基金赎回",
@@ -234,7 +234,7 @@
       ],
       [
         "哪些设备可用？免费版有什么限制？",
-        "支持 iOS、iPadOS 17 及以上或 macOS 14 及以上。免费版允许资产、现金账户和负债合计 10 项，可使用 MCP。Pro 解除数量上限。"
+        "支持 iOS、iPadOS 17 及以上或 macOS 14 及以上。免费版允许资产、现金账户和负债合计 __FACT_FREE_LIMIT__ 项，可使用 MCP。Pro 解除数量上限。"
       ]
     ],
     "related": [
@@ -253,7 +253,7 @@
     "sections": [
       {
         "heading": "连接、权限与返回结果",
-        "body": "<p>开启 Agent 访问，解锁 App，等待数据加载。Mac 使用回环地址，iPhone 或 iPad 使用设置页显示的前台局域网地址。每次 POST 到 <code>/mcp</code> 均需当前 Bearer 令牌，写入另需「允许 Agent 记录变动」。<code>tools/list</code> 可列出全部定义，写入权限决定能否执行。免费版的 10 项上限对新建资产、现金和负债生效，已有持仓上的交易笔数不占此额度。</p><p>调用示例展示 JSON-RPC <code>tools/call</code> 的 <code>params</code>。示例 UUID、日期和金额为演示值，请替换成自己查询的对象和真实成交信息。成功查询的 JSON 在 <code>result.structuredContent</code>，同时提供 <code>content</code> 文本。读工具的用途说明列出所返回的数据。可翻页的工具用 <code>next_offset</code> 继续查询，直至为空。</p><p>写工具第一次返回 <code>status: needs_confirmation</code>、<code>preview</code>、<code>confirmation</code>、<code>expires_in_seconds</code>。客户端展示预览，等你同意后，用相同工具、相同参数附上一次性码。默认 10 分钟，可设 2、5、10、30 或 60 分钟。确认由客户端向用户取得，服务端校验令牌、开关、参数和确认码，不弹出独立的券商或设备授权单。成功通常返回 <code>status: recorded</code>、预览、<code>change_id</code> 和 <code>can_undo</code>；撤销本身没有新的变更 ID。</p><p>无效令牌会收到 HTTP 401，被拒绝的来源或 Host 会收到 403。工具参数或锁定错误在 <code>result.isError</code> 与文本消息中，未注册的工具名是 JSON-RPC −32602。批量预检失败还须检查结构化的 <code>status</code>。修正参数后重新预览，过期或已使用的码不可重用。</p><p>HTTP 请求体上限为 1 MiB，超出时返回 413。交易的行数上限还会单独校验。</p>",
+        "body": "<p>开启 Agent 访问，解锁 App，等待数据加载。Mac 使用回环地址，iPhone 或 iPad 使用设置页显示的前台局域网地址。每次 POST 到 <code>/mcp</code> 均需当前 Bearer 令牌，写入另需「允许 Agent 记录变动」。<code>tools/list</code> 可列出全部定义，写入权限决定能否执行。免费版的 __FACT_FREE_LIMIT__ 项上限对新建资产、现金和负债生效，已有持仓上的交易笔数不占此额度。</p><p>调用示例展示 JSON-RPC <code>tools/call</code> 的 <code>params</code>。示例 UUID、日期和金额为演示值，请替换成自己查询的对象和真实成交信息。成功查询的 JSON 在 <code>result.structuredContent</code>，同时提供 <code>content</code> 文本。读工具的用途说明列出所返回的数据。可翻页的工具用 <code>next_offset</code> 继续查询，直至为空。</p><p>写工具第一次返回 <code>status: needs_confirmation</code>、<code>preview</code>、<code>confirmation</code>、<code>expires_in_seconds</code>。客户端展示预览，等你同意后，用相同工具、相同参数附上一次性码。默认 10 分钟，可设 2、5、10、30 或 60 分钟。确认由客户端向用户取得，服务端校验令牌、开关、参数和确认码，不弹出独立的券商或设备授权单。成功通常返回 <code>status: recorded</code>、预览、<code>change_id</code> 和 <code>can_undo</code>；撤销本身没有新的变更 ID。</p><p>无效令牌会收到 HTTP 401，被拒绝的来源或 Host 会收到 403。工具参数或锁定错误在 <code>result.isError</code> 与文本消息中，未注册的工具名是 JSON-RPC −32602。批量预检失败还须检查结构化的 <code>status</code>。修正参数后重新预览，过期或已使用的码不可重用。</p><p>HTTP 请求体上限为 1 MiB，超出时返回 413。交易的行数上限还会单独校验。</p>",
         "id": "protocol"
       },
       {

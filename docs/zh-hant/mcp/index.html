@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>用 AI 查詢資產並確認投資交易 | WorthTrail MCP</title>
-  <meta name="description" content="WorthTrail 在 Mac（本機回環）與 iPhone/iPad（區域網路工作階段，支援 Windows/Mac 電腦直連）均內建本機 Streamable HTTP MCP 服務，支援 Claude Code 與 Codex，寫入需兩步驟預覽確認。">
+  <meta name="description" content="在 Mac 本機或 iPhone、iPad 的可信任區域網路工作階段連接 Claude 或 Codex。先預覽交易，再確認寫入。">
   <link rel="canonical" href="https://worthtrail.app/zh-hant/mcp/">
   <link rel="alternate" hreflang="en" href="https://worthtrail.app/mcp/">
   <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/mcp/">
@@ -27,8 +27,9 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:locale" content="zh_TW">
   <meta property="og:title" content="用 AI 查詢資產並確認投資交易 | WorthTrail MCP">
-  <meta property="og:description" content="WorthTrail 在 Mac（本機回環）與 iPhone/iPad（區域網路工作階段，支援 Windows/Mac 電腦直連）均內建本機 Streamable HTTP MCP 服務，支援 Claude Code 與 Codex，寫入需兩步驟預覽確認。">
+  <meta property="og:description" content="在 Mac 本機或 iPhone、iPad 的可信任區域網路工作階段連接 Claude 或 Codex。先預覽交易，再確認寫入。">
   <meta property="og:url" content="https://worthtrail.app/zh-hant/mcp/">
   <meta property="og:image" content="https://worthtrail.app/assets/share.png">
   <meta property="og:image:type" content="image/png">
@@ -37,8 +38,9 @@
   <meta property="og:image:alt" content="WorthTrail">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="用 AI 查詢資產並確認投資交易 | WorthTrail MCP">
-  <meta name="twitter:description" content="WorthTrail 在 Mac（本機回環）與 iPhone/iPad（區域網路工作階段，支援 Windows/Mac 電腦直連）均內建本機 Streamable HTTP MCP 服務，支援 Claude Code 與 Codex，寫入需兩步驟預覽確認。">
+  <meta name="twitter:description" content="在 Mac 本機或 iPhone、iPad 的可信任區域網路工作階段連接 Claude 或 Codex。先預覽交易，再確認寫入。">
   <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
+  <meta name="twitter:image:alt" content="WorthTrail">
   <link rel="stylesheet" href="/assets/style.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -47,7 +49,7 @@
       "@type": "TechArticle",
       "inLanguage": "zh-Hant",
       "headline": "用 AI 查詢資產並確認投資交易",
-      "description": "WorthTrail 在 Mac（本機回環）與 iPhone/iPad（區域網路工作階段，支援 Windows/Mac 電腦直連）均內建本機 Streamable HTTP MCP 服務，支援 Claude Code 與 Codex，寫入需兩步驟預覽確認。",
+      "description": "在 Mac 本機或 iPhone、iPad 的可信任區域網路工作階段連接 Claude 或 Codex。先預覽交易，再確認寫入。",
       "url": "https://worthtrail.app/zh-hant/mcp/",
       "@id": "https://worthtrail.app/zh-hant/mcp/#article",
       "mainEntityOfPage": {
@@ -63,17 +65,38 @@
       "dateModified": "2026-12-12"
     },
     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "概覽",
+          "item": "https://worthtrail.app/zh-hant/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "用 AI 查詢資產並確認投資交易",
+          "item": "https://worthtrail.app/zh-hant/mcp/"
+        }
+      ],
+      "@id": "https://worthtrail.app/zh-hant/mcp/#breadcrumbs"
+    },
+    {
       "@type": "WebPage",
       "@id": "https://worthtrail.app/zh-hant/mcp/#page",
       "url": "https://worthtrail.app/zh-hant/mcp/",
       "name": "用 AI 查詢資產並確認投資交易 | WorthTrail MCP",
-      "description": "WorthTrail 在 Mac（本機回環）與 iPhone/iPad（區域網路工作階段，支援 Windows/Mac 電腦直連）均內建本機 Streamable HTTP MCP 服務，支援 Claude Code 與 Codex，寫入需兩步驟預覽確認。",
+      "description": "在 Mac 本機或 iPhone、iPad 的可信任區域網路工作階段連接 Claude 或 Codex。先預覽交易，再確認寫入。",
       "inLanguage": "zh-Hant",
       "isPartOf": {
         "@id": "https://worthtrail.app/#website"
       },
       "about": {
         "@id": "https://worthtrail.app/#application"
+      },
+      "breadcrumb": {
+        "@id": "https://worthtrail.app/zh-hant/mcp/#breadcrumbs"
       },
       "datePublished": "2026-11-27",
       "dateModified": "2026-12-12"
@@ -214,15 +237,11 @@
     <section>
       <h2>如何連線</h2>
       <p>在 Mac、iPhone 或 iPad 開啟 <strong>WorthTrail &rarr; 設定 &rarr; Agent 存取</strong>，開啟開關並複製設定提示詞（iOS 端可一鍵分享至電腦）。Mac 本機使用 <code>http://127.0.0.1:47821/mcp</code>；從 Windows 或 Mac 電腦連線 iPhone / iPad 時，請將下方 <code>127.0.0.1</code> 替換為設定頁顯示的區網 IP（Windows 設定檔路徑為 <code>%USERPROFILE%\.claude.json</code> 與 <code>%USERPROFILE%\.codex\config.toml</code>）。 將權杖設為啟動 Codex 時可用的環境變數 <code>WORTHTRAIL_MCP_TOKEN</code>.</p>
-
-      <h3>Claude Code</h3>
-      <pre><code>claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/mcp \
-  --header "Authorization: Bearer YOUR_TOKEN"</code></pre>
-
-      <h3>Codex (<code>~/.codex/config.toml</code>)</h3>
-      <pre><code>[mcp_servers.worthtrail]
-url = "http://127.0.0.1:47821/mcp"
-bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"</code></pre>
+      <h3>Claude Code</h3><pre><code>claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/mcp \
+  --header &quot;Authorization: Bearer YOUR_TOKEN&quot;</code></pre>
+<h3>Codex</h3><p><code>~/.codex/config.toml</code> · <code>%USERPROFILE%\.codex\config.toml</code></p><pre><code>[mcp_servers.worthtrail]
+url = &quot;http://127.0.0.1:47821/mcp&quot;
+bearer_token_env_var = &quot;WORTHTRAIL_MCP_TOKEN&quot;</code></pre>
     </section>
 
     <section>
@@ -282,6 +301,7 @@ bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"</code></pre>
         <a href="/zh-hant/vs/">產品比較</a>
         <a href="/zh-hant/privacy/">隱私權政策</a>
         <a href="/zh-hant/support/">支援</a>
+        <a href="/zh-hant/guides/">使用指南</a>
         <a href="/zh-hant/mcp/tools/">MCP 工具參考</a>
         <a href="/zh-hant/changelog/">版本紀錄</a>
         <a href="/zh-hant/llms.txt">llms.txt</a>
@@ -290,5 +310,6 @@ bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"</code></pre>
       <p class="disclaimer">WorthTrail 僅供個人資產記錄與分析使用，不提供任何投資建議。市場資料可能存在延遲、不完整或不準確之情形，請以您的實際帳戶及官方對帳單為準。</p>
     </div>
   </footer>
+
 </body>
 </html>

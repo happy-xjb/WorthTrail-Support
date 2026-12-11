@@ -56,7 +56,7 @@ Dette værktøj viser et eksempel, før det registrerer følgende ændring: slet
 Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type og krav | Betydning, standarder og begrænsninger |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `snapshot_ids` | array[string] Påkrævet | Id'er fra list_snapshot_records. maxItems = 500 / minItems = 1 |
 | `confirmation` | string Valgfrit | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
 
@@ -82,7 +82,7 @@ Svaret indeholder medlemmernes aktiver og passiver, nettoværdi og vægte for hv
 Resultatfelter (hvis relevant) · `tag_group` · `total_assets` · `groups`
 
 | Parameter | Type og krav | Betydning, standarder og begrænsninger |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `tag_group_id` | string Påkrævet | Fra list_tags. |
 | `currency` | string Valgfrit | ISO-valutakode til at rapportere beløb i. Standard til brugerens basisvaluta. |
 
@@ -106,7 +106,7 @@ Svaret indeholder daterede mængder, priser, omkostninger, værdi og ventende ud
 Resultatfelter (hvis relevant) · `asset_id` · `days` · `next_offset`
 
 | Parameter | Type og krav | Betydning, standarder og begrænsninger |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Påkrævet | Fra list_positions, list_closed_positions eller et øjebliksbillede. |
 | `currency` | string Valgfrit | ISO-valutakode til at rapportere beløb i. Standard til brugerens basisvaluta. |
 | `end_date` | string Valgfrit | Sidste dag inklusive. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -135,7 +135,7 @@ Viser omkostningerne og markedsværdien af positioner med en registreret købspr
 Resultatfelter (hvis relevant) · `holdings` · `cost_basis` · `unrealized_gain` · `closed_positions_realized_gain`
 
 | Parameter | Type og krav | Betydning, standarder og begrænsninger |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string Valgfrit | ISO-valutakode til at rapportere beløb i. Standard til brugerens basisvaluta. |
 
 ### Eksempel på kald · tools/call
@@ -156,7 +156,7 @@ Svaret indeholder kalenderperioder med indtjening, afkast og slutværdi, eventue
 Resultatfelter (hvis relevant) · `period` · `scope` · `periods` · `next_offset`
 
 | Parameter | Type og krav | Betydning, standarder og begrænsninger |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Valgfrit | Bruges når scope = asset. |
 | `currency` | string Valgfrit | ISO-valutakode til at rapportere beløb i. Standard til brugerens basisvaluta. |
 | `end_date` | string Valgfrit | Kun perioder, der starter på eller før denne dag. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -210,7 +210,7 @@ Viser den aktuelle og maksimale nedgang og datoerne for top, lavpunkt og genopre
 Resultatfelter (hvis relevant) · `current_drawdown` · `maximum_drawdown` · `declines`
 
 | Parameter | Type og krav | Betydning, standarder og begrænsninger |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `range` | string Påkrævet | 1W, 1M, 3M, 6M og 1Y slutter nu; MTD og YTD starter ved måneden eller året; ALL dækker hele historien; CUSTOM har brug for start_date og end_date. 1W · 1M · MTD · 3M · YTD · 6M · 1Y · ALL · CUSTOM |
 | `asset_id` | string Valgfrit | Bruges når scope = asset. |
 | `currency` | string Valgfrit | ISO-valutakode til at rapportere beløb i. Standard til brugerens basisvaluta. |
@@ -241,7 +241,7 @@ Viser valutakurser i forhold til den amerikanske dollar og basisvalutaen og iden
 Resultatfelter (hvis relevant) · `units_per_usd` · `value_in_base_currency` · `base_currency`
 
 | Parameter | Type og krav | Betydning, standarder og begrænsninger |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `date` | string Valgfrit | En sidste dag; dens daglige rekordkurser. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 
 ### Eksempel på kald · tools/call
@@ -281,7 +281,7 @@ Viser nettoformue, aktiver, gæld, antal positioner og resultatet for positioner
 Resultatfelter (hvis relevant) · `net_worth` · `total_assets` · `total_liabilities` · `positions_with_cost` · `unrealized_gain` · `today_change`
 
 | Parameter | Type og krav | Betydning, standarder og begrænsninger |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string Valgfrit | ISO-valutakode til at rapportere beløb i. Standard til brugerens basisvaluta. |
 
 ### Eksempel på kald · tools/call
@@ -304,7 +304,7 @@ Viser start- og slutvurderingerne, værdiændringen og investeringsafkastet. Hvi
 Resultatfelter (hvis relevant) · `scope` · `range` · `current_value` · `start_value` · `end_value` · `change`
 
 | Parameter | Type og krav | Betydning, standarder og begrænsninger |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `range` | string Påkrævet | 1W, 1M, 3M, 6M og 1Y slutter nu; MTD og YTD starter ved måneden eller året; ALL dækker hele historien; CUSTOM har brug for start_date og end_date. 1W · 1M · MTD · 3M · YTD · 6M · 1Y · ALL · CUSTOM |
 | `asset_id` | string Valgfrit | Bruges når scope = asset. |
 | `currency` | string Valgfrit | ISO-valutakode til at rapportere beløb i. Standard til brugerens basisvaluta. |
@@ -337,7 +337,7 @@ Viser positionerne, udestående gæld og valutakurser i det valgte øjebliksbill
 Resultatfelter (hvis relevant) · `date` · `assets` · `liabilities` · `exchange_rates_to_usd` · `completeness`
 
 | Parameter | Type og krav | Betydning, standarder og begrænsninger |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string Valgfrit | ISO-valutakode til at rapportere beløb i. Standard til brugerens basisvaluta. |
 | `date` | string Valgfrit | En dag; dens daglige rekord bruges. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `snapshot_id` | string Valgfrit | En rekord fra list_snapshot_records. |
@@ -362,7 +362,7 @@ Svaret indeholder daterede nettoværdier, aktiv- og passivværdier og kildedage.
 Resultatfelter (hvis relevant) · `currency` · `day_count` · `points`
 
 | Parameter | Type og krav | Betydning, standarder og begrænsninger |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string Valgfrit | ISO-valutakode til at rapportere beløb i. Standard til brugerens basisvaluta. |
 | `end_date` | string Valgfrit | Sidste dag inklusive. Standard til i dag. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `max_points` | integer Valgfrit | Standard er 120. maximum = 20000 / minimum = 2 |
@@ -388,7 +388,7 @@ Svaret indeholder den samlede passivsaldo i rapporteringsvalutaen og individuell
 Resultatfelter (hvis relevant) · `currency` · `total` · `liabilities`
 
 | Parameter | Type og krav | Betydning, standarder og begrænsninger |
-| --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string Valgfrit | ISO-valutakode til at rapportere beløb i. Standard til brugerens basisvaluta. |
 
 ### Eksempel på kald · tools/call
@@ -409,7 +409,7 @@ Viser åbne investeringspositioner og kontantkonti med deres id'er, originale va
 Resultatfelter (hvis relevant) · `currency` · `as_of` · `positions`
 
 | Parameter | Type og krav | Betydning, standarder og begrænsninger |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `category` | string Valgfrit | Kun stillinger i denne kategori. `custom` dækker kontanter, indskud og manuelt værdiansatte aktiver. stock · bond · option · future · fund · crypto · custom |
 | `currency` | string Valgfrit | ISO-valutakode til at rapportere beløb i. Standard til brugerens basisvaluta. |
 
@@ -433,7 +433,7 @@ Svaret indeholder daterede postidentifikatorer og kilder til snapshotdetaljer el
 Resultatfelter (hvis relevant) · `currency` · `records`
 
 | Parameter | Type og krav | Betydning, standarder og begrænsninger |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `end_date` | string Valgfrit | Sidste dag, YYYY-MM-DD. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `limit` | integer Valgfrit | Standard er 100. maximum = 500 / minimum = 1 |
 | `start_date` | string Valgfrit | Første dag, YYYY-MM-DD. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -458,7 +458,7 @@ Dette værktøj viser et eksempel, før det registrerer følgende ændring: skif
 Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type og krav | Betydning, standarder og begrænsninger |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string Påkrævet | ISO 4217 valutakode, såsom USD eller CNY. |
 | `confirmation` | string Valgfrit | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
 
@@ -482,7 +482,7 @@ Dette værktøj viser et eksempel, før det registrerer følgende ændring: en �
 Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type og krav | Betydning, standarder og begrænsninger |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `annual_contribution` | number | null Valgfrit | Tilføjes hvert år i basisvalutaen; null er automatisk (det, der kom ind udefra i løbet af de sidste tolv måneder). minimum = 0 |
 | `annual_spending` | number Valgfrit | Årligt forbrug i basisvalutaen. exclusiveMinimum = 0 |
 | `birth_year` | integer | null Valgfrit | Med plan_to_age, planlæg til den alder; både null at planlægge efter tilbagetrækningssatsen alene. |

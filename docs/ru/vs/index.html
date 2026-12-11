@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>WorthTrail против Portfolio Performance, Parqet, getquin, Finary, Sharesight и Monarch</title>
+  <title>Сравнение приложений для учёта капитала | WorthTrail</title>
   <meta name="description" content="Объективное сравнение WorthTrail с Portfolio Performance, Parqet, getquin, Finary, Sharesight, Snowball Analytics, Monarch Money, Copilot Money и Kubera.">
   <link rel="canonical" href="https://worthtrail.app/ru/vs/">
   <link rel="alternate" hreflang="en" href="https://worthtrail.app/vs/">
@@ -27,7 +27,8 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WorthTrail">
-  <meta property="og:title" content="WorthTrail против Portfolio Performance, Parqet, getquin, Finary, Sharesight и Monarch">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Сравнение приложений для учёта капитала | WorthTrail">
   <meta property="og:description" content="Объективное сравнение WorthTrail с Portfolio Performance, Parqet, getquin, Finary, Sharesight, Snowball Analytics, Monarch Money, Copilot Money и Kubera.">
   <meta property="og:url" content="https://worthtrail.app/ru/vs/">
   <meta property="og:image" content="https://worthtrail.app/assets/share.png">
@@ -36,18 +37,37 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="WorthTrail">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="WorthTrail против Portfolio Performance, Parqet, getquin, Finary, Sharesight и Monarch">
+  <meta name="twitter:title" content="Сравнение приложений для учёта капитала | WorthTrail">
   <meta name="twitter:description" content="Объективное сравнение WorthTrail с Portfolio Performance, Parqet, getquin, Finary, Sharesight, Snowball Analytics, Monarch Money, Copilot Money и Kubera.">
   <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
+  <meta name="twitter:image:alt" content="WorthTrail">
   <link rel="stylesheet" href="/assets/style.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Обзор",
+          "item": "https://worthtrail.app/ru/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "WorthTrail против популярных трекеров капитала",
+          "item": "https://worthtrail.app/ru/vs/"
+        }
+      ],
+      "@id": "https://worthtrail.app/ru/vs/#breadcrumbs"
+    },
+    {
       "@type": "WebPage",
       "@id": "https://worthtrail.app/ru/vs/#page",
       "url": "https://worthtrail.app/ru/vs/",
-      "name": "WorthTrail против Portfolio Performance, Parqet, getquin, Finary, Sharesight и Monarch",
+      "name": "Сравнение приложений для учёта капитала | WorthTrail",
       "description": "Объективное сравнение WorthTrail с Portfolio Performance, Parqet, getquin, Finary, Sharesight, Snowball Analytics, Monarch Money, Copilot Money и Kubera.",
       "inLanguage": "ru",
       "isPartOf": {
@@ -55,6 +75,9 @@
       },
       "about": {
         "@id": "https://worthtrail.app/#application"
+      },
+      "breadcrumb": {
+        "@id": "https://worthtrail.app/ru/vs/#breadcrumbs"
       },
       "datePublished": "2026-11-27",
       "dateModified": "2026-12-12"
@@ -145,40 +168,42 @@
   <div class="page-sections container">
     <section class="section-compact">
       <h2>Сравнение по параметрам</h2>
+      <p class="comparison-updated">Последнее обновление: <time datetime="2026-12">2026-12</time></p>
+      <p><em>Примечание: цены и возможности сторонних сервисов указаны ориентировочно и могут меняться; уточняйте актуальные условия на их официальных сайтах.</em></p>
+      <p class="pricing-note">Справочные цены для США. Цены в App Store могут различаться по регионам из-за курса валют и налогов. Актуальная цена указана в App Store.</p>
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>Параметр</th><th>WorthTrail</th><th>Monarch Money</th><th>Copilot Money</th><th>Kubera</th><th>Таблицы</th></tr>
+            <tr><th scope="col">Параметр</th><th scope="col">WorthTrail</th><th scope="col">Monarch Money</th><th scope="col">Copilot Money</th><th scope="col">Kubera</th><th scope="col">Таблицы</th></tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>Вход в банк / Plaid</strong></td><td><strong>Нет (без входа в банк)</strong></td><td>Основная функция (Plaid / MX / Finicity)</td><td>Основная функция (Plaid / агрегаторы)</td><td>Основная функция (несколько агрегаторов)</td><td>Вручную (если без скриптов)</td>
+              <th scope="row">Вход в банк / Plaid</th><td><strong>Нет (без входа в банк)</strong></td><td>Основная функция (Plaid / MX / Finicity)</td><td>Основная функция (Plaid / агрегаторы)</td><td>Основная функция (несколько агрегаторов)</td><td>Вручную (если без скриптов)</td>
             </tr>
             <tr>
-              <td><strong>Хранение данных</strong></td><td><strong>Локально SwiftData + опциональный личный iCloud</strong></td><td>Облако провайдера</td><td>Облако провайдера</td><td>Облако провайдера</td><td>Локально или облачный диск</td>
+              <th scope="row">Хранение данных</th><td><strong>Локально SwiftData + опциональный личный iCloud</strong></td><td>Облако провайдера</td><td>Облако провайдера</td><td>Облако провайдера</td><td>Локально или облачный диск</td>
             </tr>
             <tr>
-              <td><strong>Мультивалютность и мировые рынки</strong></td><td><strong>Встроенная; мировые акции, ETF, крипто, вклады</strong></td><td>В основном США / Канада</td><td>В основном США</td><td>Сильные мировые рынки и валюты</td><td>Вручную / свои формулы</td>
+              <th scope="row">Мультивалютность и мировые рынки</th><td><strong>Встроенная; мировые акции, ETF, крипто, вклады</strong></td><td>В основном США / Канада</td><td>В основном США</td><td>Сильные мировые рынки и валюты</td><td>Вручную / свои формулы</td>
             </tr>
             <tr>
-              <td><strong>Бюджетирование и банковские траты</strong></td><td>Не приложение для бюджета</td><td><strong>Сильное</strong></td><td><strong>Сильное</strong></td><td>Не приложение для бюджета</td><td>Вручную</td>
+              <th scope="row">Бюджетирование и банковские траты</th><td>Не приложение для бюджета</td><td><strong>Сильное</strong></td><td><strong>Сильное</strong></td><td>Не приложение для бюджета</td><td>Вручную</td>
             </tr>
             <tr>
-              <td><strong>Дивиденды, FIRE и ребалансировка</strong></td><td><strong>Встроены</strong></td><td>Базовые цели</td><td>Базовые инвестиции</td><td>Фокус на капитал и IRR</td><td>Свои формулы</td>
+              <th scope="row">Дивиденды, FIRE и ребалансировка</th><td><strong>Встроены</strong></td><td>Базовые цели</td><td>Базовые инвестиции</td><td>Фокус на капитал и IRR</td><td>Свои формулы</td>
             </tr>
             <tr>
-              <td><strong>Подключение по MCP</strong></td><td><strong>Локальный MCP на устройстве (на том же Mac или в частной сети с iPhone и iPad)</strong></td><td>Удалённый MCP в облаке (чтение и одобренные изменения)</td><td>Удалённый MCP в облаке (только чтение)</td><td>Удалённый MCP в облаке (настраиваемый коннектор Claude)</td><td>Нужна ручная настройка</td>
+              <th scope="row">Подключение по MCP</th><td><strong>Локальный MCP на устройстве (на том же Mac или в частной сети с iPhone и iPad)</strong></td><td>Удалённый MCP в облаке (чтение и одобренные изменения)</td><td>Удалённый MCP в облаке (только чтение)</td><td>Удалённый MCP в облаке</td><td>Нужна ручная настройка</td>
             </tr>
             <tr>
-              <td><strong>Модель оплаты</strong></td><td><strong>Бесплатно (10 позиций, всё); $2,99/м, $19,99/г или $49,99 навсегда</strong></td><td>Только подписка (~$99,99/год)</td><td>Только подписка (~$95/год)</td><td>Только подписка (~$199+/год)</td><td>Бесплатно / офисный пакет</td>
+              <th scope="row">Модель оплаты</th><td><strong>Бесплатно (10 позиций, всё); US$2.99/м, US$19.99/г или US$49.99 навсегда</strong></td><td>Core: US$99.99 / год · Plus: US$199.99 / год</td><td>Только подписка (~$95/год)</td><td>Essentials: US$250 / год · Black: US$2,500 / год</td><td>Бесплатно / офисный пакет</td>
             </tr>
             <tr>
-              <td><strong>Платформы</strong></td><td>iPhone, iPad, Mac</td><td>Веб, iOS, Android</td><td>iOS, Mac, Веб</td><td>Веб, iOS, Android</td><td>Кроссплатформенно</td>
+              <th scope="row">Платформы</th><td>iPhone, iPad, Mac</td><td>Веб, iOS, Android</td><td>iOS, Mac, Веб</td><td>Web (PWA · iPhone / Android)</td><td>Кроссплатформенно</td>
             </tr>
           </tbody>
         </table>
       </div>
-      <p><em>Примечание: цены и возможности сторонних сервисов указаны ориентировочно и могут меняться; уточняйте актуальные условия на их официальных сайтах.</em></p>
     </section>
 
     <section class="section-compact" id="european-trackers">
@@ -187,23 +212,23 @@
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>Параметр</th><th>WorthTrail</th><th>Portfolio Performance</th><th>Parqet / getquin</th><th>Finary</th><th>Sharesight / Snowball</th></tr>
+            <tr><th scope="col">Параметр</th><th scope="col">WorthTrail</th><th scope="col">Portfolio Performance</th><th scope="col">Parqet / getquin</th><th scope="col">Finary</th><th scope="col">Sharesight / Snowball</th></tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>Аккаунт и брокер</strong></td><td><strong>Без аккаунта и без входа в банк</strong></td><td>Вручную / импорт PDF и CSV (без облака)</td><td>Облачный аккаунт; PDF / синк с брокером</td><td>Облачный аккаунт; агрегация банков ЕС</td><td>Облачный аккаунт; импорт / синк брокера</td>
+              <th scope="row">Аккаунт и брокер</th><td><strong>Без аккаунта и без входа в банк</strong></td><td>Вручную / импорт PDF и CSV (без облака)</td><td>Облачный аккаунт; PDF / синк с брокером</td><td>Облачный аккаунт; агрегация банков ЕС</td><td>Облачный аккаунт; импорт / синк брокера</td>
             </tr>
             <tr>
-              <td><strong>Хранение данных</strong></td><td><strong>Локально SwiftData + опциональный личный iCloud</strong></td><td>Локальный XML-файл на ПК</td><td>Облако провайдера</td><td>Облако провайдера</td><td>Облако провайдера</td>
+              <th scope="row">Хранение данных</th><td><strong>Локально SwiftData + опциональный личный iCloud</strong></td><td>Локальный XML-файл на ПК</td><td>Облако провайдера</td><td>Облако провайдера</td><td>Облако провайдера</td>
             </tr>
             <tr>
-              <td><strong>Охват капитала</strong></td><td><strong>Весь чистый капитал: акции, ETF, крипто, вклады, наличные, недвижимость и долги</strong></td><td>Глубокий учёт ценных бумаг</td><td>В основном портфель и дивиденды</td><td>Весь капитал + сканер комиссий</td><td>В основном акции, ETF и дивиденды</td>
+              <th scope="row">Охват капитала</th><td><strong>Весь чистый капитал: акции, ETF, крипто, вклады, наличные, недвижимость и долги</strong></td><td>Глубокий учёт ценных бумаг</td><td>В основном портфель и дивиденды</td><td>Весь капитал + сканер комиссий</td><td>В основном акции, ETF и дивиденды</td>
             </tr>
             <tr>
-              <td><strong>Мобильный и Mac</strong></td><td><strong>Нативные iPhone, iPad, Mac + локальный MCP</strong></td><td>Десктоп-ориентирован (Java); мобильное приложение</td><td>Веб + мобильные приложения</td><td>Веб + мобильные приложения</td><td>Веб-ориентирован + мобильные приложения</td>
+              <th scope="row">Мобильный и Mac</th><td><strong>Нативные iPhone, iPad, Mac + локальный MCP</strong></td><td>Десктоп-ориентирован (Java); мобильное приложение</td><td>Веб + мобильные приложения</td><td>Веб + мобильные приложения</td><td>Веб-ориентирован + мобильные приложения</td>
             </tr>
             <tr>
-              <td><strong>Модель оплаты</strong></td><td><strong>Бесплатно (10 позиций, всё); $2,99/м, $19,99/г или $49,99 навсегда</strong></td><td>Open-source бесплатно на ПК (синк на телефоне платный)</td><td>Freemium; подписки (~60–150+ €/год)</td><td>Freemium; Finary Plus (~149+ €/год)</td><td>Freemium; подписки (~150–300+ $/год)</td>
+              <th scope="row">Модель оплаты</th><td><strong>Бесплатно (10 позиций, всё); US$2.99/м, US$19.99/г или US$49.99 навсегда</strong></td><td>Open-source бесплатно на ПК (синк на телефоне платный)</td><td>Freemium; подписки (~60–150+ €/год)</td><td>Freemium; Finary Plus (~149+ €/год)</td><td>Freemium; подписки (~150–300+ $/год)</td>
             </tr>
           </tbody>
         </table>
@@ -214,7 +239,7 @@
       <h2>WorthTrail против Monarch Money</h2>
       <ul>
         <li><strong>Выбирайте Monarch Money,</strong> если вы живёте в США или Канаде и вам нужна автоматическая загрузка банковских трат, семейный бюджет и доступ через веб/Android.</li>
-        <li><strong>Выбирайте WorthTrail,</strong> если вы не хотите передавать банковские логины, инвестируете в нескольких валютах и на разных рынках, предпочитаете личный iCloud и разовую покупку за $49,99.</li>
+        <li><strong>Выбирайте WorthTrail,</strong> если вы не хотите передавать банковские логины, инвестируете в нескольких валютах и на разных рынках, предпочитаете личный iCloud и разовую покупку за US$49.99.</li>
       </ul>
     </section>
     <section id="copilot">
@@ -249,14 +274,14 @@
       <h2>WorthTrail против Parqet и getquin</h2>
       <ul>
         <li><strong>Выбирайте Parqet или getquin,</strong> если нужен европейский веб-дашборд с импортом PDF брокера, Open Banking или соцсетью инвесторов (getquin).</li>
-        <li><strong>Выбирайте WorthTrail,</strong> если вы хотите <strong>никакого стороннего облака и без регистрации</strong>, полный учёт капитала помимо биржи (вклады, наличные, недвижимость, ипотека) и разовую покупку за $49,99.</li>
+        <li><strong>Выбирайте WorthTrail,</strong> если вы хотите <strong>никакого стороннего облака и без регистрации</strong>, полный учёт капитала помимо биржи (вклады, наличные, недвижимость, ипотека) и разовую покупку за US$49.99.</li>
       </ul>
     </section>
     <section id="finary">
       <h2>WorthTrail против Finary</h2>
       <ul>
         <li><strong>Выбирайте Finary,</strong> если нужна автоматическая агрегация европейских банков и брокеров, анализ скрытых комиссий и веб-портал.</li>
-        <li><strong>Выбирайте WorthTrail,</strong> если вы не готовы отдавать логины от банков, предпочитаете локальное хранение SwiftData + личный iCloud, нативную скорость Apple с локальным MCP и $19,99/год или $49,99 навсегда вместо 149+ €/год.</li>
+        <li><strong>Выбирайте WorthTrail,</strong> если вы не готовы отдавать логины от банков, предпочитаете локальное хранение SwiftData + личный iCloud, нативную скорость Apple с локальным MCP и US$19.99/год или US$49.99 навсегда вместо 149+ €/год.</li>
       </ul>
     </section>
     <section id="sharesight-snowball">
@@ -288,6 +313,7 @@
         <a href="/ru/mcp/">Локальный MCP</a>
         <a href="/ru/privacy/">Политика конфиденциальности</a>
         <a href="/ru/support/">Поддержка</a>
+        <a href="/ru/guides/">Руководства</a>
         <a href="/ru/mcp/tools/">Справочник инструментов MCP</a>
         <a href="/ru/changelog/">История версий</a>
         <a href="/ru/llms.txt">llms.txt</a>

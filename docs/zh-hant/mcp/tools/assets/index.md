@@ -64,7 +64,7 @@
 傳回欄位（依紀錄類型） · `status` · `preview` · `change_id` · `can_undo` · `asset_id`
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string 必填 | ISO 幣別程式碼。 |
 | `name` | string 必填 | 資產名稱。 maxLength = 100 / minLength = 1 |
 | `price` | number 必填 | 當前單位估值。 exclusiveMinimum = 0 |
@@ -99,7 +99,7 @@
 傳回欄位（依紀錄類型） · `status` · `preview` · `change_id` · `can_undo` · `asset_id`
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `quantity` | number 必填 | 持倉單位數或數量。 exclusiveMinimum = 0 |
 | `result_id` | string 必填 | search_assets 傳回的結果 ID，例如 yahooFinance-ETN。 |
 | `allow_duplicate` | boolean 可選 | 預設 false，拒絕新增相同標的。true 允許新建獨立持倉，例如同一標的分屬兩家券商。 |
@@ -134,7 +134,7 @@
 傳回欄位（依紀錄類型） · `status` · `preview` · `change_id` · `can_undo` · `asset_ids`
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `items` | array[object] 必填 |  maxItems = 50 / minItems = 1 |
 | `items[].quantity` | number 必填 | 持倉單位數或數量。 exclusiveMinimum = 0 |
 | `items[].result_id` | string 必填 | search_assets 傳回的結果 ID，例如 yahooFinance-ETN。 |
@@ -174,7 +174,7 @@
 傳回欄位（依紀錄類型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string 必填 | 來自 list_positions 的未平倉持倉，不包括現金和定存。 |
 | `cash_account_id` | string 可選 | 收取款項的同幣別現金帳戶。 |
 | `date` | string 可選 | 發生時間。ISO 8601 未帶偏移時按裝置本機時間，YYYY-MM-DD 表示當地當天中午。預設當前時間，不可填未來日期。 |
@@ -204,7 +204,7 @@
 傳回欄位（依紀錄類型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string 必填 | 從 list_positions 獲取。 |
 | `confirmation` | string 可選 | 本工具預覽傳回的確認碼。首次請求預覽時省略。 |
 
@@ -228,7 +228,7 @@
 傳回欄位（依紀錄類型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string 必填 | 手動估值資產的 ID。 |
 | `record_id` | string 必填 | 從 list_asset_prices 獲取。 |
 | `confirmation` | string 可選 | 本工具預覽傳回的確認碼。首次請求預覽時省略。 |
@@ -254,7 +254,7 @@
 傳回欄位（依紀錄類型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `group_id` | string 必填 | 從 list_tags 獲取。 |
 | `confirmation` | string 可選 | 本工具預覽傳回的確認碼。首次請求預覽時省略。 |
 
@@ -278,7 +278,7 @@
 傳回欄位（依紀錄類型） · `asset` · `currency` · `current_price` · `prices`
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string 必填 | 來自 list_positions 的手動估值持倉。 |
 
 ### 呼叫範例 · tools/call
@@ -301,7 +301,7 @@
 傳回欄位（依紀錄類型） · `positions` · `next_offset`
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `end_date` | string 可選 | 僅傳回此日或之前平倉的記錄。 pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `limit` | integer 可選 | 預設 200。 maximum = 2000 / minimum = 1 |
 | `offset` | integer 可選 | 翻頁時要跳過的行數，預設 0。 minimum = 0 |
@@ -327,7 +327,7 @@
 傳回欄位（依紀錄類型） · `records` · `next_offset`
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
-| --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `limit` | integer 可選 | 預設 200。 maximum = 2000 / minimum = 1 |
 | `offset` | integer 可選 | 翻頁時要跳過的行數，預設 0。 minimum = 0 |
 
@@ -370,7 +370,7 @@
 傳回欄位（依紀錄類型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string 必填 | 來自 list_positions 的手動估值持倉。 |
 | `price` | number 必填 | 資產原幣的單位估值。 exclusiveMinimum = 0 |
 | `date` | string 可選 | YYYY-MM-DD，預設今天，不得早於建倉日或晚於今天。 pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -397,7 +397,7 @@
 傳回欄位（依紀錄類型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
-| --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `name` | string 必填 | 標籤組名稱，例如帳戶、風險等級。 maxLength = 50 / minLength = 1 |
 | `tags` | array[string] 必填 | 按顯示順序填寫的組內標籤。 maxItems = 50 / minItems = 1 |
 | `group_id` | string 可選 | 要編輯的標籤組，從 list_tags 獲取。 |
@@ -427,7 +427,7 @@
 傳回欄位（依紀錄類型） · `results`
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
-| --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `query` | string 必填 | 證券程式碼或名稱，例如 AAPL 或貴州茅臺。 maxLength = 100 / minLength = 1 |
 | `currency` | string 可選 | 可選，篩選搜尋結果的幣別。 |
 | `source` | string 可選 | 限定查詢的行情源。 yahooFinance · webull · binance · okx · twse · sinaFinance · bankWealth |
@@ -453,7 +453,7 @@
 傳回欄位（依紀錄類型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string 必填 | 從 list_positions 獲取。 |
 | `added_date` | string 可選 | 開始持有資產或記錄現金餘額的時間。ISO 8601 或 YYYY-MM-DD（當地中午）。可提前，往後調整不能越過首筆相關交易。改變開始時間不會移動開倉成交，後者需用 update_transaction 修改。 |
 | `name` | string 可選 | 新名稱。行情資產傳空字串可恢復行情源名稱。 maxLength = 100 |
@@ -482,7 +482,7 @@
 傳回欄位（依紀錄類型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string 必填 | 來自 list_closed_positions 的已平倉持倉。 |
 | `date` | string 可選 | 發生時間。ISO 8601 未帶偏移時按裝置本機時間，YYYY-MM-DD 表示當地當天中午。預設當前時間，不可填未來日期。 |
 | `fee` | number | null 可選 | 持倉原幣的新平倉費用，傳 null 清除。僅在存在平倉成交時適用。 minimum = 0 |

@@ -39,4 +39,4 @@ claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/m
 
 [Скачать в App Store](https://apps.apple.com/app/id6777620163)
 
-Обновлено 2026-12-11
+Обновлено 2026-12-12

@@ -65,7 +65,7 @@ Previews assignment or exercise, underlying delivery and optional cash settlemen
 Result fields (as applicable) · `status` · `preview` · `change_id` · `can_undo`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Required | The open option position, from list_positions. |
 | `adjust_stock_cost_by_premium` | boolean Optional | When buying shares, roll the option's net premium into the stock's cost basis (IBKR convention) and set option realized P&L to 0. Defaults to true. |
 | `cash_account_id` | string Optional | Optional same-currency cash account that pays for acquired shares or receives sale proceeds. |
@@ -100,7 +100,7 @@ Previews closing an expired option worthless, optionally with a fee.
 Result fields (as applicable) · `status` · `preview` · `change_id` · `can_undo`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Required | The open option position, from list_positions. |
 | `date` | string Optional | When it happened: ISO 8601 (local time if no offset), or YYYY-MM-DD for noon that day. Defaults to now. Cannot be in the future. |
 | `fee` | number Optional | Optional expiration/settlement fee in the contract currency. minimum = 0 |
@@ -128,7 +128,7 @@ Returns option expirations and matching contracts for an underlying, with search
 Result fields (as applicable) · `underlying` · `expirations` · `contracts`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `underlying` | string Required | Underlying ticker symbol, such as AMD, KO, META or AAPL. maxLength = 30 / minLength = 1 |
 | `expiration` | string Optional | Optional expiration date (YYYY-MM-DD). Omit to list available expirations and the nearest chain. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `max_strike` | number Optional | Optional maximum strike price filter. minimum = 0 |

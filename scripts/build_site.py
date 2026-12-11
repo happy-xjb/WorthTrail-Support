@@ -25,13 +25,15 @@ from public_docs import (
     render_markdown,
     sections_html,
 )
+from site_facts import (
+    APP_STORE_URL, FACTS, MAC_ENDPOINT, MCP, SAME_AS, SITE_ORIGIN,
+    offer_region, price, resolve_facts, software_offers,
+)
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CONTENT_DIR = ROOT / "content"
 LONGTAIL_FILE = CONTENT_DIR / "longtail.json"
 DOCS_DIR = ROOT / "docs"
-SITE_ORIGIN = "https://worthtrail.app"
-APP_STORE_URL = "https://apps.apple.com/app/id6777620163"
 SUPPORT_EMAIL = "support@worthtrail.app"
 RELEASE = json.loads((CONTENT_DIR / "release.json").read_text())
 PRODUCT_ID = SITE_ORIGIN + "/#application"
@@ -66,6 +68,12 @@ UPDATED_LABELS = {
     "sv": "Uppdaterad", "da": "Opdateret", "no": "Oppdatert", "fi": "Päivitetty",
     "ru": "Обновлено", "ja": "更新日", "ko": "업데이트", "ar": "آخر تحديث",
 }
+OG_LOCALES = dict(zip(
+    (cfg["id"] for cfg in LANGUAGES),
+    ("en_US", "zh_CN", "zh_TW", "de_DE", "fr_FR", "es_ES", "it_IT", "pt_PT",
+     "nl_NL", "sv_SE", "da_DK", "nb_NO", "fi_FI", "ru_RU", "ja_JP", "ko_KR", "ar_SA"),
+    strict=True,
+))
 
 
 def e(text: str) -> str:
@@ -193,6 +201,8 @@ def render_footer(lang_cfg: dict, data: dict, current_page: str) -> str:
         if page in lang_cfg["pages"] and page != current_page:
             links.append(f'<a href="{page_path(lang_cfg, page)}">{e(nav[key])}</a>')
     labels = data.get("reference", {}).get("labels", {})
+    if "guides" in lang_cfg["pages"] and current_page != "guides":
+        links.append(f'<a href="{page_path(lang_cfg, "guides")}">{e(data["site"]["guide_label"])}</a>')
     for route, key in (("mcp/tools", "directory"), ("changelog", "release")):
         if route in lang_cfg["pages"] and route != current_page:
             links.append(f'<a href="{page_path(lang_cfg, route)}">{e(labels[key])}</a>')
@@ -217,12 +227,14 @@ def render_head(
     og_title: str | None = None,
     og_description: str | None = None,
     json_ld: dict | None = None,
+    crumbs: list[dict] | None = None,
 ) -> str:
     canonical = page_url(lang_cfg, page)
     image = SHARE_IMAGE
     og_block = f"""
   <meta property="og:type" content="{'article' if page == 'mcp' or '/' in page or page == 'changelog' else 'website'}">
   <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:locale" content="{OG_LOCALES[lang_cfg['id']]}">
   <meta property="og:title" content="{e(og_title or title)}">
   <meta property="og:description" content="{e(og_description or description)}">
   <meta property="og:url" content="{canonical}">
@@ -234,16 +246,17 @@ def render_head(
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{e(og_title or title)}">
   <meta name="twitter:description" content="{e(og_description or description)}">
-  <meta name="twitter:image" content="{e(image)}">"""
+  <meta name="twitter:image" content="{e(image)}">
+  <meta name="twitter:image:alt" content="WorthTrail">"""
     graph = json_ld.get("@graph", [json_ld]) if json_ld else []
+    if crumbs:
+        graph.append({"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": index, "name": crumb["name"],
+             "item": SITE_ORIGIN + crumb["path"]} for index, crumb in enumerate(crumbs, 1)
+        ]})
     for entity in graph:
         entity.pop("@context", None)
     web = next((node for node in graph if node["@type"] in ("WebPage", "FAQPage")), None)
-    faq = next((node for node in graph if node["@type"] == "FAQPage"), None)
-    if faq is not None and web is not faq and web is not None:
-        web["@type"] = "FAQPage"
-        web["mainEntity"] = faq["mainEntity"]
-        graph.remove(faq)
     if web is None:
         web = {"@type": "WebPage"}
         graph.append(web)
@@ -279,9 +292,38 @@ def render_head(
 </head>"""
 
 
+def breadcrumbs(cfg, data, page, label):
+    parents = [("home", data["nav"]["overview"])]
+    for prefix, name in (
+        ("vs", data["nav"]["compare"]), ("guides", data["site"]["guide_label"]),
+        ("mcp", data["nav"]["mcp"]), ("mcp/tools", data["reference"]["labels"]["directory"]),
+    ):
+        if page.startswith(prefix + "/"):
+            parents.append((prefix, name))
+    return [{"name": name, "path": page_path(cfg, route)} for route, name in [*parents, (page, label)]]
+
+
+def faq_entity(items):
+    return {"@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": question,
+         "acceptedAnswer": {"@type": "Answer", "text": plain_text(answer)}}
+        for question, answer in items
+    ]}
+
+
+def pricing_note(data):
+    return f'<p class="pricing-note">{e(data["site"]["pricing_note"])}</p>'
+
+
+def comparison_notes(note, data):
+    label = e(data["site"]["comparison_updated"])
+    return f'<p class="comparison-updated">{label}: <time datetime="__EDITION_MONTH__">__EDITION_MONTH__</time></p>\n      <p><em>{e(note)}</em></p>\n      {pricing_note(data)}'
+
+
 def render_home(lang_cfg: dict, data: dict) -> str:
     h = data["home"]
     sc = lang_cfg["screen"]
+    region = offer_region(lang_cfg["id"])
     overview_img = f"{SITE_ORIGIN}/assets/screens/{sc}-overview.webp"
 
     feature_list = [
@@ -296,21 +338,21 @@ def render_home(lang_cfg: dict, data: dict) -> str:
             {
                 "@type": "SoftwareApplication",
                 "@id": PRODUCT_ID,
-                **({"alternateName": RELEASE["names"][lang_cfg["id"]]} if lang_cfg["id"] in RELEASE["names"] else {}),
+                "alternateName": RELEASE["names"].get(lang_cfg["id"],
+                                                       "WorthTrail: Net Worth Tracker"),
                 "releaseNotes": page_url(lang_cfg, "changelog"),
                 "publisher": {"@id": PUBLISHER_ID},
                 "name": "WorthTrail",
-                "inLanguage": lang_cfg["html_lang"],
                 "applicationCategory": "FinanceApplication",
-                "operatingSystem": "iOS 17+, iPadOS 17+, macOS 14+",
+                "operatingSystem": ", ".join(FACTS["platforms"]),
                 "url": SITE_ORIGIN + "/",
-                "downloadUrl": store_url(lang_cfg),
+                "downloadUrl": APP_STORE_URL,
                 "installUrl": store_url(lang_cfg),
                 "softwareHelp": {
                     "@type": "CreativeWork",
                     "url": page_url(lang_cfg, "support"),
                 },
-                "sameAs": [APP_STORE_URL],
+                "sameAs": SAME_AS,
                 "image": overview_img,
                 "screenshot": [
                     f"{SITE_ORIGIN}/assets/screens/{sc}-overview.webp",
@@ -321,7 +363,7 @@ def render_home(lang_cfg: dict, data: dict) -> str:
                 ],
                 "description": h["meta_description"],
                 "featureList": feature_list,
-                "offers": {"@type": "Offer", "name": h["offers"][0], "price": "0", "priceCurrency": h["offer_currency"]},
+                "offers": software_offers(h["offers"], region),
             },
             {"@type": "WebSite", "@id": SITE_ORIGIN + "/#website", "name": "WorthTrail",
              "url": SITE_ORIGIN + "/", "publisher": {"@id": PUBLISHER_ID}},
@@ -367,11 +409,13 @@ def render_home(lang_cfg: dict, data: dict) -> str:
     plans_html = "\n          ".join(
         f"""<div class="plan{' featured' if pl.get('featured') else ''}">
             <div class="plan-tag">{e(pl['tag'])}</div>
-            <div class="plan-price nums">{e(pl['price'])}{' <span>' + e(pl['unit']) + '</span>' if pl.get('unit') else ''}</div>
+            <div class="plan-price nums">{e(pl.get('display') or price(plan, region))}{' <span>' + e(pl['unit']) + '</span>' if pl.get('unit') else ''}</div>
             <p>{e(pl['desc'])}</p>
           </div>"""
-        for pl in h["plans"]
+        for plan, pl in zip(("free", "yearly", "lifetime"), h["plans"], strict=True)
     )
+    us_plan_link = data["site"].get("us_plan_link")
+    local_prices = f'\n        <p><a href="/?lang=en#pricing">{e(us_plan_link)}</a></p>' if us_plan_link else ""
     explore_html = "\n          ".join(
         f'<li><a href="{page_path(lang_cfg, item["page"]) if item.get("page") else item["href"]}">{e(item["title"])}</a> — {e(item["desc"])}</li>'
         for item in h["explore_items"]
@@ -468,7 +512,7 @@ def render_home(lang_cfg: dict, data: dict) -> str:
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="pricing">
       <div class="container">
         <div class="section-head">
           <p class="eyebrow">{e(h['pricing_eyebrow'])}</p>
@@ -478,12 +522,14 @@ def render_home(lang_cfg: dict, data: dict) -> str:
         <div class="pricing-grid">
           {plans_html}
         </div>
+        {pricing_note(data)}{local_prices}
       </div>
     </section>
 
     <section class="section-compact">
       <div class="container">
         <h2>{e(h['explore_h2'])}</h2>
+        <p><a href="{page_path(lang_cfg, 'guides')}">{e(data['site']['guide_title'])}</a></p>
         <ul>
           {explore_html}
         </ul>
@@ -500,27 +546,20 @@ def render_home(lang_cfg: dict, data: dict) -> str:
 
 def render_faq(lang_cfg: dict, data: dict) -> str:
     f = data["faq"]
-    json_ld = {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "inLanguage": lang_cfg["html_lang"],
-        "mainEntity": [
-            {
-                "@type": "Question",
-                "name": item["q"],
-                "acceptedAnswer": {"@type": "Answer", "text": plain_text(item["a_html"])},
-            }
-            for item in f["items"]
-        ],
-    }
+    items = [
+        (item["q"], item["a_html"].replace("__MCP_URL__", page_path(lang_cfg, "mcp"))
+         .replace("__APP_STORE_URL__", store_url(lang_cfg)))
+        for item in f["items"]
+    ]
     items_html = "\n\n      ".join(
         f"""<div class="faq-item">
-        <h2>{e(item['q'])}</h2>
-        <p>{item['a_html'].replace('__MCP_URL__', page_path(lang_cfg, 'mcp')).replace('__APP_STORE_URL__', store_url(lang_cfg))}</p>
+        <h2>{e(question)}</h2>
+        <p>{answer}</p>
       </div>"""
-        for item in f["items"]
+        for question, answer in items
     )
-    head = render_head(lang_cfg, "faq", f["title"], f["meta_description"], json_ld=json_ld)
+    head = render_head(lang_cfg, "faq", f["title"], f["meta_description"],
+                       json_ld=faq_entity(items), crumbs=breadcrumbs(lang_cfg, data, "faq", f["h1"]))
     return f"""{head}
 <body>
 {render_header(lang_cfg, data, 'faq')}
@@ -551,10 +590,10 @@ def render_vs(lang_cfg: dict, data: dict) -> str:
     v = data["vs"]
 
     def render_table(headers_list: list[str], rows_list: list[list[str]]) -> str:
-        headers = "".join(f"<th>{e(col)}</th>" for col in headers_list)
+        headers = "".join(f'<th scope="col">{e(col)}</th>' for col in headers_list)
         rows_html = []
         for row in rows_list:
-            cells = [f"<td><strong>{e(row[0])}</strong></td>"]
+            cells = [f'<th scope="row">{e(row[0])}</th>']
             for cell in row[1:]:
                 cells.append(f"<td>{cell}</td>")
             rows_html.append(f"            <tr>\n              {''.join(cells)}\n            </tr>")
@@ -601,7 +640,8 @@ def render_vs(lang_cfg: dict, data: dict) -> str:
     </section>"""
         )
 
-    head = render_head(lang_cfg, "vs", v["title"], v["meta_description"])
+    head = render_head(lang_cfg, "vs", v["title"], v["meta_description"],
+                       crumbs=breadcrumbs(lang_cfg, data, "vs", v["h1"]))
     return f"""{head}
 <body>
 {render_header(lang_cfg, data, 'vs')}
@@ -618,8 +658,8 @@ def render_vs(lang_cfg: dict, data: dict) -> str:
   <div class="page-sections container">
     <section class="section-compact">
       <h2>{e(v['table_h2'])}</h2>
+      {comparison_notes(v['table_note'], data)}
 {render_table(v['table_headers'], comparison_rows(v, v.get('mcp_comparison')))}
-      <p><em>{e(v['table_note'])}</em></p>
     </section>
 {eu_section_html}
 
@@ -640,6 +680,33 @@ def render_vs(lang_cfg: dict, data: dict) -> str:
 </body>
 </html>
 """
+
+
+def mcp_examples(copy):
+    token = MCP["tokenPlaceholder"]
+    claude_code = (f'claude mcp add --transport http --scope user worthtrail {MAC_ENDPOINT} \\'
+                   f'\n  --header "Authorization: Bearer {token}"')
+    codex = f'[mcp_servers.worthtrail]\nurl = "{MAC_ENDPOINT}"'
+    codex_auth = f'http_headers = {{ Authorization = "Bearer {token}" }}'
+    examples = []
+    if copy:
+        desktop = json.dumps({"mcpServers": {"worthtrail": {"command": "npx", "args": [
+            "-y", "mcp-remote@0.18.1", MAC_ENDPOINT, "--transport", "http-only", "--allow-http",
+            "--header", f"Authorization:Bearer {token}",
+        ]}}}, indent=2)
+        examples.append(("Claude Desktop", f'<p>{copy["desktop_intro"]}</p>', desktop))
+    else:
+        claude_code = claude_code.replace(token, "YOUR_TOKEN")
+        codex_auth = 'bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"'
+    examples.extend([("Claude Code", "", claude_code),
+                     ("Codex", '<p><code>~/.codex/config.toml</code> · <code>%USERPROFILE%\\.codex\\config.toml</code></p>',
+                      f"{codex}\n{codex_auth}")])
+    attrs = ""
+    if copy:
+        attrs = (f' data-copy="{e(copy["copy"])}" data-copied="{e(copy["copied"])}"'
+                 f' data-copy-failed="{e(copy["copy_failed"])}"')
+    return "\n".join(f'<h3>{name}</h3>{intro}<pre{attrs}><code>{e(code)}</code></pre>'
+                     for name, intro, code in examples)
 
 
 def render_mcp(lang_cfg: dict, data: dict) -> str:
@@ -667,7 +734,15 @@ def render_mcp(lang_cfg: dict, data: dict) -> str:
 
     guide_callout = related_section(m["related"], data["reference"]["labels"]["related"])
     workflows = sections_html(m.get("workflows", []))
-    head = render_head(lang_cfg, "mcp", m["title"], m["meta_description"], json_ld=json_ld)
+    copy = m.get("setup")
+    guardrails = ""
+    if copy:
+        rows = "".join(f'<tr><th scope="row">{e(label)}</th><td>{e(detail)}</td></tr>'
+                       for label, detail in copy["guardrails"])
+        guardrails = f'\n      <div class="table-wrap mcp-guardrails"><table><caption>{e(copy["guardrails_caption"])}</caption><tbody>{rows}</tbody></table></div>'
+    head = render_head(lang_cfg, "mcp", m["title"], m["meta_description"], json_ld=json_ld,
+                       crumbs=breadcrumbs(lang_cfg, data, "mcp", m["h1"]))
+    script = '<script defer src="/assets/copy-code.js"></script>' if copy else ""
     return f"""{head}
 <body>
 {render_header(lang_cfg, data, 'mcp')}
@@ -714,15 +789,7 @@ def render_mcp(lang_cfg: dict, data: dict) -> str:
     <section>
       <h2>{e(m['connect_h2'])}</h2>
       <p>{m['connect_intro_html']}</p>
-
-      <h3>Claude Code</h3>
-      <pre><code>claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/mcp \\
-  --header "Authorization: Bearer YOUR_TOKEN"</code></pre>
-
-      <h3>Codex (<code>~/.codex/config.toml</code>)</h3>
-      <pre><code>[mcp_servers.worthtrail]
-url = "http://127.0.0.1:47821/mcp"
-bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"</code></pre>
+      {mcp_examples(copy)}
     </section>
 
     <section>
@@ -751,7 +818,7 @@ bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"</code></pre>
     </section>
 
     <section>
-      <h2 id="security">{e(m['security_h2'])}</h2>
+      <h2 id="security">{e(m['security_h2'])}</h2>{guardrails}
       <ul>
         {security}
       </ul>
@@ -760,6 +827,7 @@ bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"</code></pre>
   </main>
 
 {render_footer(lang_cfg, data, 'mcp')}
+{script}
 </body>
 </html>
 """
@@ -796,7 +864,8 @@ def render_support(lang_cfg: dict, data: dict) -> str:
         </details>"""
         )
 
-    head = render_head(lang_cfg, "support", s["title"], s["meta_description"])
+    head = render_head(lang_cfg, "support", s["title"], s["meta_description"],
+                       crumbs=breadcrumbs(lang_cfg, data, "support", s["h1"]))
     return f"""{head}
 <body>
 {render_header(lang_cfg, data, 'support')}
@@ -893,7 +962,8 @@ def render_privacy(lang_cfg: dict, data: dict) -> str:
     </section>"""
         )
 
-    head = render_head(lang_cfg, "privacy", p["title"], p["meta_description"])
+    head = render_head(lang_cfg, "privacy", p["title"], p["meta_description"],
+                       crumbs=breadcrumbs(lang_cfg, data, "privacy", p["h1"]))
     return f"""{head}
 <body>
 {render_header(lang_cfg, data, 'privacy')}
@@ -952,7 +1022,6 @@ def render_longtail(
     data: dict,
 ) -> str:
     page = item["slug"]
-    canonical = page_url(lang_cfg, page)
     is_zh = lang_cfg["id"] == "zh-Hans"
     faq_heading = "常见问题" if is_zh else "Frequently Asked Questions"
     related_heading = "延伸阅读" if is_zh else "Explore Related Pages"
@@ -960,50 +1029,18 @@ def render_longtail(
     cta_secondary = data["nav"]["compare"] if item["nav_active"] != "vs" else data["nav"]["faq"]
     cta_secondary_href = page_path(lang_cfg, "vs" if item["nav_active"] != "vs" else "faq")
 
-    # Structured data: BreadcrumbList + WebPage/TechArticle + FAQPage
-    breadcrumb_ld = {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-            {
-                "@type": "ListItem",
-                "position": idx,
-                "name": crumb["name"],
-                "item": f"{SITE_ORIGIN}{crumb['path']}",
-            }
-            for idx, crumb in enumerate(item["breadcrumb"], start=1)
-        ],
-    }
-    article_ld = {
-        "@type": item.get("schema_type", "WebPage"),
-        "inLanguage": lang_cfg["html_lang"],
-        "url": canonical,
-        "name": item["title"],
-        "headline": item["title"],
-        "description": item["meta_description"],
-        "author": {"@id": PUBLISHER_ID},
-    }
-    faq_ld = {
-        "@type": "FAQPage",
-        "inLanguage": lang_cfg["html_lang"],
-        "mainEntity": [
-            {
-                "@type": "Question",
-                "name": f["q"],
-                "acceptedAnswer": {"@type": "Answer", "text": f["a_plain"]},
-            }
-            for f in item["faq"]
-        ],
-    }
+    items = [(answer["q"], e(answer["a_plain"])) for answer in item["faq"]]
+    crumbs = breadcrumbs(lang_cfg, data, page, plain_text(item["h1"]))
     head = render_head(lang_cfg, page, item["title"], item["meta_description"],
-                       json_ld={"@graph": [breadcrumb_ld, article_ld, faq_ld]})
+                       json_ld=faq_entity(items), crumbs=crumbs)
 
     wt_items = "\n            ".join(f"<li>{li}</li>" for li in item["choose_wt_items"])
     other_items = "\n            ".join(f"<li>{li}</li>" for li in item["choose_other_items"])
 
-    headers = "".join(f"<th>{e(col)}</th>" for col in item["table_headers"])
+    headers = "".join(f'<th scope="col">{e(col)}</th>' for col in item["table_headers"])
     rows_html = []
     for row in comparison_rows(item, data["vs"].get("mcp_comparison")):
-        cells = [f"<td><strong>{row[0]}</strong></td>"] + [f"<td>{c}</td>" for c in row[1:]]
+        cells = [f'<th scope="row">{row[0]}</th>'] + [f"<td>{c}</td>" for c in row[1:]]
         rows_html.append(f"            <tr>\n              {''.join(cells)}\n            </tr>")
 
     extra_sections = []
@@ -1021,10 +1058,10 @@ def render_longtail(
 
     faq_html = "\n\n      ".join(
         f"""<div class="faq-item">
-        <h3>{e(f['q'])}</h3>
-        <p>{e(f['a_plain'])}</p>
+        <h3>{e(question)}</h3>
+        <p>{answer}</p>
       </div>"""
-        for f in item["faq"]
+        for question, answer in items
     )
     related_html = "\n        ".join(
         f'<li><a href="{e(r["path"])}">{e(r["title"])}</a></li>' for r in item["related"]
@@ -1032,7 +1069,7 @@ def render_longtail(
     return f"""{head}
 <body>
 {render_header(lang_cfg, data, page)}
-{breadcrumb_html(item["breadcrumb"])}
+{breadcrumb_html(crumbs)}
 
   <main>
   <div class="hero">
@@ -1068,6 +1105,7 @@ def render_longtail(
 
     <section>
       <h2>{e(item['table_h2'])}</h2>
+      {comparison_notes(item['table_note'], data)}
       <div class="table-wrap">
         <table>
           <thead>
@@ -1078,7 +1116,6 @@ def render_longtail(
           </tbody>
         </table>
       </div>
-      <p><em>{e(item['table_note'])}</em></p>
     </section>
 
 {chr(10).join(extra_sections)}
@@ -1113,6 +1150,7 @@ def render_robots() -> str:
         "Claude-SearchBot",
         "PerplexityBot",
         "Google-Extended",
+        "Googlebot",
         "Applebot-Extended",
         "Bingbot",
     ]
@@ -1133,32 +1171,36 @@ def render_sitemap(routes: list[tuple[dict, str]], editions: PageEditions) -> st
             'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(rows) + "\n</urlset>\n")
 
 
+def render_redirects(routes):
+    redirects = {"/index": "/", "/index.html": "/"}
+    for cfg, page in routes:
+        canonical = page_path(cfg, page)
+        if canonical == "/":
+            continue
+        for alias in (canonical.rstrip("/"), canonical.rstrip("/") + ".html",
+                      canonical + "index", canonical + "index.html"):
+            redirects[alias] = canonical
+    return "# Generated by scripts/build_site.py\n" + "".join(
+        f"{alias} {target} 308\n" for alias, target in sorted(redirects.items())
+    )
+
+
 def render_article(cfg: dict, data: dict, page: str, article: dict) -> str:
     labels = data["reference"]["labels"]
-    crumbs = [{"name": data["nav"]["overview"], "path": page_path(cfg, "home")}]
-    if page.startswith("vs/"):
-        crumbs.append({"name": data["nav"]["compare_long"], "path": page_path(cfg, "vs")})
-    if page.startswith("mcp/"):
-        crumbs.append({"name": data["nav"]["mcp"], "path": page_path(cfg, "mcp")})
-        if page.startswith("mcp/tools/"):
-            crumbs.append({"name": labels["directory"], "path": page_path(cfg, "mcp/tools")})
-    crumbs.append({"name": article["h1"], "path": page_path(cfg, page)})
-    graph = [{"@type": article.get("type", "TechArticle"), "headline": article["h1"],
-              "description": article["description"], "inLanguage": cfg["html_lang"]},
-             {"@type": "BreadcrumbList", "itemListElement": [
-                 {"@type": "ListItem", "position": i, "name": c["name"], "item": SITE_ORIGIN + c["path"]}
-                 for i, c in enumerate(crumbs, 1)]}]
+    crumbs = breadcrumbs(cfg, data, page, article["h1"]) if page != "home" else None
+    graph = []
+    kind = article.get("type", "TechArticle")
+    if kind in ("Article", "TechArticle"):
+        graph.append({"@type": kind, "headline": article["h1"],
+                      "description": article["description"], "inLanguage": cfg["html_lang"]})
     if article.get("faq"):
-        graph.append({"@type": "FAQPage", "mainEntity": [
-            {"@type": "Question", "name": question, "acceptedAnswer": {"@type": "Answer", "text": answer}}
-            for question, answer in article["faq"]
-        ]})
-    crumbs_html = breadcrumb_html(crumbs) if page != "home" else ""
-    if page == "home":
-        graph = [node for node in graph if node["@type"] != "BreadcrumbList"]
-    head = render_head(cfg, page, article["title"], article["description"], json_ld={"@graph": graph})
+        graph.append(faq_entity([(question, e(answer)) for question, answer in article["faq"]]))
+    crumbs_html = breadcrumb_html(crumbs) if crumbs else ""
+    head = render_head(cfg, page, article["title"], article["description"],
+                       json_ld={"@graph": graph}, crumbs=crumbs)
     body = render_body(article, labels["faq"])
     related = related_section(article.get("related", []), labels["related"])
+    notes = "\n    " + comparison_notes(data["site"]["comparison_note"], data) if page.startswith("vs/") else ""
     return f"""{head}
 <body>
 {render_header(cfg, data, page)}
@@ -1166,7 +1208,7 @@ def render_article(cfg: dict, data: dict, page: str, article: dict) -> str:
 <main>
   <header class="hero"><div class="hero-compact">
     <h1>{e(article["h1"])}</h1>
-    <p class="lead">{article["lead"]}</p>
+    <p class="lead">{article["lead"]}</p>{notes}
   </div></header>
   <div class="page-sections container-narrow">{body}{related}
     <p class="cta-row"><a class="btn btn-primary" href="{store_url(cfg)}">{e(data["nav"]["download_cta"])}</a></p>
@@ -1196,7 +1238,8 @@ def build(refresh_on=None) -> int:
         if not path.exists():
             print(f"ERROR: missing content file {path}", file=sys.stderr)
             return 1
-        data = json.loads(path.read_text(encoding="utf-8"))
+        copy = json.loads(path.read_text(encoding="utf-8"))
+        data = resolve_facts(copy, copy.get("site", {}), cfg["id"])
         if not cfg.get("landing"):
             data["reference"] = json.loads((CONTENT_DIR / "reference" / path.name).read_text(encoding="utf-8"))
         loaded[cfg["id"]] = data
@@ -1205,7 +1248,8 @@ def build(refresh_on=None) -> int:
     notes = json.loads((CONTENT_DIR / "tool-notes.json").read_text())
     full_languages = [cfg for cfg in LANGUAGES if not cfg.get("landing")]
     articles = load_articles(CONTENT_DIR, catalog, notes, RELEASE, full_languages, loaded)
-    longtail = json.loads(LONGTAIL_FILE.read_text())
+    longtail = [resolve_facts(item, loaded[item["lang"]]["site"], item["lang"])
+                for item in json.loads(LONGTAIL_FILE.read_text())]
     for cfg in LANGUAGES:
         lang = cfg["id"]
         cfg["pages"] = {"home"} if cfg.get("landing") else set(PAGES) | set(articles[lang])
@@ -1244,6 +1288,7 @@ def build(refresh_on=None) -> int:
         out.with_suffix(".md").write_text(render_markdown(source, canonical), encoding="utf-8")
     (DOCS_DIR / "robots.txt").write_text(render_robots(), encoding="utf-8")
     (DOCS_DIR / "sitemap.xml").write_text(render_sitemap(routes, editions), encoding="utf-8")
+    (DOCS_DIR / "_redirects").write_text(render_redirects(routes), encoding="utf-8")
     render_llms(DOCS_DIR, SITE_ORIGIN, loaded, articles, catalog, notes, longtail, LANGUAGES, store_url)
     print(f"Generated {len(routes)} HTML/Markdown page pairs, sitemap, robots and localized LLM indexes.")
     return 0

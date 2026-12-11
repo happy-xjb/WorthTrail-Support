@@ -27,6 +27,7 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:locale" content="en_US">
   <meta property="og:title" content="Portfolio tracking, AI entry and net worth FAQ | WorthTrail">
   <meta property="og:description" content="Answers on cross-account assets, stock and fund gains, historical trade entry, MCP permissions, local storage and private sync.">
   <meta property="og:url" content="https://worthtrail.app/faq/">
@@ -39,13 +40,13 @@
   <meta name="twitter:title" content="Portfolio tracking, AI entry and net worth FAQ | WorthTrail">
   <meta name="twitter:description" content="Answers on cross-account assets, stock and fund gains, historical trade entry, MCP permissions, local storage and private sync.">
   <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
+  <meta name="twitter:image:alt" content="WorthTrail">
   <link rel="stylesheet" href="/assets/style.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "FAQPage",
-      "inLanguage": "en",
       "mainEntity": [
         {
           "@type": "Question",
@@ -132,7 +133,7 @@
           "name": "How does pricing work? Is there a one-time purchase?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. The free tier includes all features for up to 10 items (assets, cash accounts, and liabilities combined). WorthTrail Pro removes the 10-item cap only: US$2.99/month, US$19.99/year, or US$49.99 one-time Lifetime (equalized across 175 App Store storefronts, e.g., ¥22/month, ¥148/year, ¥328 Lifetime in mainland China)."
+            "text": "Yes. The free tier includes all features for up to 10 items (assets, cash accounts, and liabilities combined). WorthTrail Pro removes the 10-item cap only: US$2.99/month, US$19.99/year, or US$49.99 one-time Lifetime. U.S. reference prices. Prices vary by region due to App Store exchange rates and taxes. Check the App Store for your actual price."
           }
         },
         {
@@ -180,7 +181,15 @@
           "name": "Which platforms are supported?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "WorthTrail is available on iPhone, iPad, and Mac via the Apple App Store. It is localized in 45+ languages. Android and web versions are not currently available."
+            "text": "WorthTrail is available on iPhone, iPad, and Mac via the Apple App Store. It is localized in 44 languages. Android and web versions are not currently available."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who is WorthTrail for?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "WorthTrail suits Apple users who want to track investments across markets and currencies without sharing bank or brokerage credentials, or prefer an optional one-time purchase. If automatic Plaid transaction feeds, daily expense budgeting, Android, or web access are essential, WorthTrail does not offer them."
           }
         }
       ],
@@ -188,14 +197,36 @@
       "url": "https://worthtrail.app/faq/",
       "name": "Portfolio tracking, AI entry and net worth FAQ | WorthTrail",
       "description": "Answers on cross-account assets, stock and fund gains, historical trade entry, MCP permissions, local storage and private sync.",
+      "inLanguage": "en",
       "isPartOf": {
         "@id": "https://worthtrail.app/#website"
       },
       "about": {
         "@id": "https://worthtrail.app/#application"
       },
+      "breadcrumb": {
+        "@id": "https://worthtrail.app/faq/#breadcrumbs"
+      },
       "datePublished": "2026-11-27",
       "dateModified": "2026-12-12"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Overview",
+          "item": "https://worthtrail.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Net worth and investment tracking questions",
+          "item": "https://worthtrail.app/faq/"
+        }
+      ],
+      "@id": "https://worthtrail.app/faq/#breadcrumbs"
     }
   ]
 }</script>
@@ -334,7 +365,7 @@
 
       <div class="faq-item">
         <h2>How does pricing work? Is there a one-time purchase?</h2>
-        <p><strong>Yes.</strong> The free tier includes <strong>all features</strong> for up to <strong>10 items</strong> (assets, cash accounts, and liabilities combined). WorthTrail Pro removes the 10-item cap only: US$2.99/month, US$19.99/year, or <strong>US$49.99 one-time Lifetime</strong> (equalized across 175 App Store storefronts, e.g., ¥22/month, ¥148/year, ¥328 Lifetime in mainland China).</p>
+        <p><strong>Yes.</strong> The free tier includes <strong>all features</strong> for up to <strong>10 items</strong> (assets, cash accounts, and liabilities combined). WorthTrail Pro removes the 10-item cap only: US$2.99/month, US$19.99/year, or <strong>US$49.99 one-time Lifetime</strong>. U.S. reference prices. Prices vary by region due to App Store exchange rates and taxes. Check the App Store for your actual price.</p>
       </div>
 
       <div class="faq-item">
@@ -364,7 +395,12 @@
 
       <div class="faq-item">
         <h2>Which platforms are supported?</h2>
-        <p>WorthTrail is available on iPhone, iPad, and Mac via the <a href="https://apps.apple.com/app/id6777620163" rel="noopener">Apple App Store</a>. It is localized in 45+ languages. Android and web versions are not currently available.</p>
+        <p>WorthTrail is available on iPhone, iPad, and Mac via the <a href="https://apps.apple.com/app/id6777620163" rel="noopener">Apple App Store</a>. It is localized in 44 languages. Android and web versions are not currently available.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>Who is WorthTrail for?</h2>
+        <p>WorthTrail suits Apple users who want to track investments across markets and currencies without sharing bank or brokerage credentials, or prefer an optional one-time purchase. If automatic Plaid transaction feeds, daily expense budgeting, Android, or web access are essential, WorthTrail does not offer them.</p>
       </div>
     </section>
   </div>
@@ -381,6 +417,7 @@
         <a href="/mcp/">Local MCP</a>
         <a href="/privacy/">Privacy Policy</a>
         <a href="/support/">Support</a>
+        <a href="/guides/">Guides</a>
         <a href="/mcp/tools/">MCP tool reference</a>
         <a href="/changelog/">Release history</a>
         <a href="/llms.txt">llms.txt</a>

@@ -48,7 +48,7 @@ Ihre Daten werden lokal mittels Apple SwiftData auf Ihrem Gerät gespeichert. Di
 
 ## Wie funktioniert die Preisgestaltung? Gibt es einen Einmalkauf?
 
-Ja. Die kostenlose Version umfasst alle Funktionen für bis zu 10 Positionen (Vermögenswerte, Geldkonten und Verbindlichkeiten zusammen). WorthTrail Pro entfernt lediglich das 10-Positionen-Limit: US$2,99/Monat, US$19,99/Jahr oder US$49,99 einmalig (von Apple in EUR und 175 Storefronts umgerechnet).
+Ja. Die kostenlose Version umfasst alle Funktionen für bis zu 10 Positionen (Vermögenswerte, Geldkonten und Verbindlichkeiten zusammen). WorthTrail Pro entfernt lediglich das 10-Positionen-Limit: US$2.99/Monat, US$19.99/Jahr oder US$49.99 einmalig. US-Referenzpreise. Die App-Store-Preise können je nach Region, Wechselkurs und Steuern abweichen. Maßgeblich ist der im App Store angezeigte Preis.
 
 ## Welche Anlageklassen und Märkte werden unterstützt?
 

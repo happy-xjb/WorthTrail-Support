@@ -56,7 +56,7 @@ Esta herramienta muestra una vista previa antes de registrar el siguiente cambio
 Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `snapshot_ids` | array[string] Requerido | Identificadores de list_snapshot_records. maxItems = 500 / minItems = 1 |
 | `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener la vista previa. |
 
@@ -82,7 +82,7 @@ La respuesta contiene activos y pasivos de los miembros, valor neto y pesos para
 Campos de resultados (según corresponda) · `tag_group` · `total_assets` · `groups`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `tag_group_id` | string Requerido | Desde list_tags. |
 | `currency` | string Opcional | Código de moneda ISO para informar los montos. El valor predeterminado es la moneda base del usuario. |
 
@@ -106,7 +106,7 @@ La respuesta contiene cantidades fechadas, precios, costos, valores y dividendos
 Campos de resultados (según corresponda) · `asset_id` · `days` · `next_offset`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Requerido | Desde list_positions, list_closed_positions o una instantánea. |
 | `currency` | string Opcional | Código de moneda ISO para informar los montos. El valor predeterminado es la moneda base del usuario. |
 | `end_date` | string Opcional | Último día, inclusive. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -135,7 +135,7 @@ Enumera el costo y el valor de mercado de las posiciones con un costo de compra 
 Campos de resultados (según corresponda) · `holdings` · `cost_basis` · `unrealized_gain` · `closed_positions_realized_gain`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string Opcional | Código de moneda ISO para informar los montos. El valor predeterminado es la moneda base del usuario. |
 
 ### Ejemplo de llamada · tools/call
@@ -156,7 +156,7 @@ La respuesta contiene períodos calendario con ganancias, retorno y valor final,
 Campos de resultados (según corresponda) · `period` · `scope` · `periods` · `next_offset`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Opcional | Se utiliza cuando scope = asset. |
 | `currency` | string Opcional | Código de moneda ISO para informar los montos. El valor predeterminado es la moneda base del usuario. |
 | `end_date` | string Opcional | Sólo períodos que comiencen en o antes de este día. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -210,7 +210,7 @@ Muestra la reducción actual y máxima y las fechas del pico, el mínimo y la re
 Campos de resultados (según corresponda) · `current_drawdown` · `maximum_drawdown` · `declines`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `range` | string Requerido | 1W, 1M, 3M, 6M y 1Y terminan ahora; MTD y YTD comienzan en el mes o año; ALL cubre toda la historia; CUSTOM necesita start_date y end_date. 1W · 1M · MTD · 3M · YTD · 6M · 1Y · ALL · CUSTOM |
 | `asset_id` | string Opcional | Se utiliza cuando scope = asset. |
 | `currency` | string Opcional | Código de moneda ISO para informar los montos. El valor predeterminado es la moneda base del usuario. |
@@ -241,7 +241,7 @@ Muestra los tipos de cambio frente al dólar estadounidense y la moneda base e i
 Campos de resultados (según corresponda) · `units_per_usd` · `value_in_base_currency` · `base_currency`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `date` | string Opcional | Un día pasado; las tarifas de su récord diario. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 
 ### Ejemplo de llamada · tools/call
@@ -281,7 +281,7 @@ Muestra el patrimonio neto, los activos, las deudas, el número de posiciones y 
 Campos de resultados (según corresponda) · `net_worth` · `total_assets` · `total_liabilities` · `positions_with_cost` · `unrealized_gain` · `today_change`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string Opcional | Código de moneda ISO para informar los montos. El valor predeterminado es la moneda base del usuario. |
 
 ### Ejemplo de llamada · tools/call
@@ -304,7 +304,7 @@ Muestra las valoraciones inicial y final, el cambio de valor y el retorno de la 
 Campos de resultados (según corresponda) · `scope` · `range` · `current_value` · `start_value` · `end_value` · `change`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `range` | string Requerido | 1W, 1M, 3M, 6M y 1Y terminan ahora; MTD y YTD comienzan en el mes o año; ALL cubre toda la historia; CUSTOM necesita start_date y end_date. 1W · 1M · MTD · 3M · YTD · 6M · 1Y · ALL · CUSTOM |
 | `asset_id` | string Opcional | Se utiliza cuando scope = asset. |
 | `currency` | string Opcional | Código de moneda ISO para informar los montos. El valor predeterminado es la moneda base del usuario. |
@@ -337,7 +337,7 @@ Muestra las posiciones, deudas pendientes y tipos de cambio en la instantánea s
 Campos de resultados (según corresponda) · `date` · `assets` · `liabilities` · `exchange_rates_to_usd` · `completeness`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string Opcional | Código de moneda ISO para informar los montos. El valor predeterminado es la moneda base del usuario. |
 | `date` | string Opcional | Un día; se utiliza su registro diario. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `snapshot_id` | string Opcional | Un registro de list_snapshot_records. |
@@ -362,7 +362,7 @@ La respuesta contiene valores de patrimonio neto, activos y pasivos fechados y e
 Campos de resultados (según corresponda) · `currency` · `day_count` · `points`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string Opcional | Código de moneda ISO para informar los montos. El valor predeterminado es la moneda base del usuario. |
 | `end_date` | string Opcional | Último día, inclusive. Los valores predeterminados son hoy. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `max_points` | integer Opcional | El valor predeterminado es 120. maximum = 20000 / minimum = 2 |
@@ -388,7 +388,7 @@ La respuesta contiene el saldo total del pasivo en la moneda de informe y los re
 Campos de resultados (según corresponda) · `currency` · `total` · `liabilities`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string Opcional | Código de moneda ISO para informar los montos. El valor predeterminado es la moneda base del usuario. |
 
 ### Ejemplo de llamada · tools/call
@@ -409,7 +409,7 @@ Enumera posiciones de inversión abiertas y cuentas de efectivo con sus identifi
 Campos de resultados (según corresponda) · `currency` · `as_of` · `positions`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `category` | string Opcional | Sólo posiciones de esta categoría. `custom` cubre efectivo, depósitos y activos valorados manualmente. stock · bond · option · future · fund · crypto · custom |
 | `currency` | string Opcional | Código de moneda ISO para informar los montos. El valor predeterminado es la moneda base del usuario. |
 
@@ -433,7 +433,7 @@ La respuesta contiene identificadores de registros fechados y fuentes para detal
 Campos de resultados (según corresponda) · `currency` · `records`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `end_date` | string Opcional | Último día, YYYY-MM-DD. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `limit` | integer Opcional | El valor predeterminado es 100. maximum = 500 / minimum = 1 |
 | `start_date` | string Opcional | Primer día, YYYY-MM-DD. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -458,7 +458,7 @@ Esta herramienta muestra una vista previa antes de registrar el siguiente cambio
 Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string Requerido | Código de moneda ISO 4217, como USD o CNY. |
 | `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener la vista previa. |
 
@@ -482,7 +482,7 @@ Esta herramienta muestra una vista previa antes de registrar el siguiente cambio
 Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `annual_contribution` | number | null Opcional | Agregado cada año, en la moneda base; null es automático (lo que entró desde fuera durante los últimos doce meses). minimum = 0 |
 | `annual_spending` | number Opcional | Gasto anual en la moneda base. exclusiveMinimum = 0 |
 | `birth_year` | integer | null Opcional | Con plan_to_age, planifica hasta esa edad; ambos null para planificar solo por la tasa de retiro. |

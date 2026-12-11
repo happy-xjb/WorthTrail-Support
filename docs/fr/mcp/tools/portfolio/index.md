@@ -56,7 +56,7 @@ Cet outil affiche un aperçu avant d'enregistrer la modification suivante : supp
 Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `snapshot_ids` | array[string] Obligatoire | Identifiants de list_snapshot_records. maxItems = 500 / minItems = 1 |
 | `confirmation` | string Facultatif | Le code de l'aperçu de cet outil. Omettez-le pour obtenir l’aperçu. |
 
@@ -82,7 +82,7 @@ La réponse contient les actifs et passifs des membres, la valeur nette et les p
 Champs de résultat (le cas échéant) · `tag_group` · `total_assets` · `groups`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `tag_group_id` | string Obligatoire | À partir du list_tags. |
 | `currency` | string Facultatif | Code de devise ISO dans lequel déclarer les montants. La valeur par défaut est la devise de base de l'utilisateur. |
 
@@ -106,7 +106,7 @@ La réponse contient des quantités datées, des prix, un coût, une valeur et d
 Champs de résultat (le cas échéant) · `asset_id` · `days` · `next_offset`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obligatoire | À partir de list_positions, list_closed_positions ou d'un instantané. |
 | `currency` | string Facultatif | Code de devise ISO dans lequel déclarer les montants. La valeur par défaut est la devise de base de l'utilisateur. |
 | `end_date` | string Facultatif | Dernier jour inclus. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -135,7 +135,7 @@ Répertorie le coût et la valeur marchande des positions avec un coût d'achat 
 Champs de résultat (le cas échéant) · `holdings` · `cost_basis` · `unrealized_gain` · `closed_positions_realized_gain`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string Facultatif | Code de devise ISO dans lequel déclarer les montants. La valeur par défaut est la devise de base de l'utilisateur. |
 
 ### Exemple d’appel · tools/call
@@ -156,7 +156,7 @@ La réponse contient des périodes calendaires avec les gains, le rendement et l
 Champs de résultat (le cas échéant) · `period` · `scope` · `periods` · `next_offset`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Facultatif | Utilisé lorsque scope = asset. |
 | `currency` | string Facultatif | Code de devise ISO dans lequel déclarer les montants. La valeur par défaut est la devise de base de l'utilisateur. |
 | `end_date` | string Facultatif | Uniquement les périodes commençant au plus tard à ce jour. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -210,7 +210,7 @@ Affiche le rabattement actuel et maximum ainsi que les dates du pic, du creux et
 Champs de résultat (le cas échéant) · `current_drawdown` · `maximum_drawdown` · `declines`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `range` | string Obligatoire | 1W, 1M, 3M, 6M et 1Y se terminent maintenant ; MTD et YTD commencent au mois ou à l'année ; ALL couvre toute l'histoire ; CUSTOM a besoin de start_date et end_date. 1W · 1M · MTD · 3M · YTD · 6M · 1Y · ALL · CUSTOM |
 | `asset_id` | string Facultatif | Utilisé lorsque scope = asset. |
 | `currency` | string Facultatif | Code de devise ISO dans lequel déclarer les montants. La valeur par défaut est la devise de base de l'utilisateur. |
@@ -241,7 +241,7 @@ Affiche les taux de change par rapport au dollar américain et à la devise de b
 Champs de résultat (le cas échéant) · `units_per_usd` · `value_in_base_currency` · `base_currency`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `date` | string Facultatif | Un jour passé ; les tarifs de son record quotidien. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 
 ### Exemple d’appel · tools/call
@@ -281,7 +281,7 @@ Indique la valeur nette, les actifs, les dettes, le nombre de positions et le r�
 Champs de résultat (le cas échéant) · `net_worth` · `total_assets` · `total_liabilities` · `positions_with_cost` · `unrealized_gain` · `today_change`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string Facultatif | Code de devise ISO dans lequel déclarer les montants. La valeur par défaut est la devise de base de l'utilisateur. |
 
 ### Exemple d’appel · tools/call
@@ -304,7 +304,7 @@ Affiche les évaluations de début et de fin, la variation de valeur et le retou
 Champs de résultat (le cas échéant) · `scope` · `range` · `current_value` · `start_value` · `end_value` · `change`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `range` | string Obligatoire | 1W, 1M, 3M, 6M et 1Y se terminent maintenant ; MTD et YTD commencent au mois ou à l'année ; ALL couvre toute l'histoire ; CUSTOM a besoin de start_date et end_date. 1W · 1M · MTD · 3M · YTD · 6M · 1Y · ALL · CUSTOM |
 | `asset_id` | string Facultatif | Utilisé lorsque scope = asset. |
 | `currency` | string Facultatif | Code de devise ISO dans lequel déclarer les montants. La valeur par défaut est la devise de base de l'utilisateur. |
@@ -337,7 +337,7 @@ Affiche les positions, les encours et les taux de change dans l'instantané sél
 Champs de résultat (le cas échéant) · `date` · `assets` · `liabilities` · `exchange_rates_to_usd` · `completeness`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string Facultatif | Code de devise ISO dans lequel déclarer les montants. La valeur par défaut est la devise de base de l'utilisateur. |
 | `date` | string Facultatif | Un jour ; son enregistrement quotidien est utilisé. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `snapshot_id` | string Facultatif | Un enregistrement du list_snapshot_records. |
@@ -362,7 +362,7 @@ La réponse contient la valeur nette datée, les valeurs de l'actif et du passif
 Champs de résultat (le cas échéant) · `currency` · `day_count` · `points`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string Facultatif | Code de devise ISO dans lequel déclarer les montants. La valeur par défaut est la devise de base de l'utilisateur. |
 | `end_date` | string Facultatif | Dernier jour inclus. La valeur par défaut est aujourd'hui. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `max_points` | integer Facultatif | La valeur par défaut est 120. maximum = 20000 / minimum = 2 |
@@ -388,7 +388,7 @@ La réponse contient le solde total du passif dans la devise de reporting et les
 Champs de résultat (le cas échéant) · `currency` · `total` · `liabilities`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string Facultatif | Code de devise ISO dans lequel déclarer les montants. La valeur par défaut est la devise de base de l'utilisateur. |
 
 ### Exemple d’appel · tools/call
@@ -409,7 +409,7 @@ Répertorie les positions d'investissement ouvertes et les comptes de trésoreri
 Champs de résultat (le cas échéant) · `currency` · `as_of` · `positions`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `category` | string Facultatif | Uniquement les postes de cette catégorie. `custom` couvre les espèces, les dépôts et les actifs évalués manuellement. stock · bond · option · future · fund · crypto · custom |
 | `currency` | string Facultatif | Code de devise ISO dans lequel déclarer les montants. La valeur par défaut est la devise de base de l'utilisateur. |
 
@@ -433,7 +433,7 @@ La réponse contient des identifiants d'enregistrement datés et des sources pou
 Champs de résultat (le cas échéant) · `currency` · `records`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `end_date` | string Facultatif | Dernier jour, le YYYY-MM-DD. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `limit` | integer Facultatif | La valeur par défaut est 100. maximum = 500 / minimum = 1 |
 | `start_date` | string Facultatif | Premier jour, YYYY-MM-DD. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -458,7 +458,7 @@ Cet outil affiche un aperçu avant d’enregistrer le changement suivant : chang
 Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string Obligatoire | Code de devise ISO 4217, tel que USD ou CNY. |
 | `confirmation` | string Facultatif | Le code de l'aperçu de cet outil. Omettez-le pour obtenir l’aperçu. |
 
@@ -482,7 +482,7 @@ Cet outil affiche un aperçu avant d'enregistrer le changement suivant : un chan
 Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `annual_contribution` | number | null Facultatif | Ajouté chaque année, dans la devise de base ; null est automatique (ce qui est venu de l'extérieur au cours des douze derniers mois). minimum = 0 |
 | `annual_spending` | number Facultatif | Dépenses annuelles dans la devise de base. exclusiveMinimum = 0 |
 | `birth_year` | integer | null Facultatif | Avec plan_to_age, prévoyez cet âge ; les deux null à planifier uniquement en fonction du taux de retrait. |

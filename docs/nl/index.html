@@ -30,6 +30,7 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:locale" content="nl_NL">
   <meta property="og:title" content="Nettovermogen en beleggingen | WorthTrail">
   <meta property="og:description" content="Breng posities, tegoeden, deposito’s en schulden samen op je apparaat. Volg je beleggingsresultaat, dividend en FIRE-doel in meerdere valuta.">
   <meta property="og:url" content="https://worthtrail.app/nl/">
@@ -42,6 +43,7 @@
   <meta name="twitter:title" content="Nettovermogen en beleggingen | WorthTrail">
   <meta name="twitter:description" content="Breng posities, tegoeden, deposito’s en schulden samen op je apparaat. Volg je beleggingsresultaat, dividend en FIRE-doel in meerdere valuta.">
   <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
+  <meta name="twitter:image:alt" content="WorthTrail">
   <link rel="stylesheet" href="/assets/style.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -49,14 +51,14 @@
     {
       "@type": "SoftwareApplication",
       "@id": "https://worthtrail.app/#application",
+      "alternateName": "WorthTrail: Net Worth Tracker",
       "releaseNotes": "https://worthtrail.app/nl/changelog/",
       "publisher": {
         "@id": "https://worthtrail.app/#publisher"
       },
       "name": "WorthTrail",
-      "inLanguage": "nl",
       "applicationCategory": "FinanceApplication",
-      "operatingSystem": "iOS 17+, iPadOS 17+, macOS 14+",
+      "operatingSystem": "iOS, iPadOS, macOS",
       "url": "https://worthtrail.app/",
       "downloadUrl": "https://apps.apple.com/app/id6777620163",
       "installUrl": "https://apps.apple.com/app/id6777620163",
@@ -85,12 +87,68 @@
         "Verdeling & Herbalanceren: Groepeer op rekening, gezinslid, sector of regio en bereken doelwegingen.",
         "Lokale AI-agenten (MCP): Vermogen opvragen en beleggingstransacties vastleggen (MCP)."
       ],
-      "offers": {
-        "@type": "Offer",
-        "name": "Gratis (Alle functies, tot 10 posities)",
-        "price": "0",
-        "priceCurrency": "USD"
-      }
+      "offers": [
+        {
+          "@type": "Offer",
+          "@id": "https://worthtrail.app/#offer-us-free",
+          "name": "Gratis (Alle functies, tot 10 posities)",
+          "price": "0",
+          "priceCurrency": "USD",
+          "eligibleRegion": {
+            "@type": "Country",
+            "name": "US"
+          },
+          "url": "https://apps.apple.com/us/app/id6777620163"
+        },
+        {
+          "@type": "Offer",
+          "@id": "https://worthtrail.app/#offer-us-monthly",
+          "name": "WorthTrail Pro Maandelijks (Onbeperkte bezittingen)",
+          "price": "2.99",
+          "priceCurrency": "USD",
+          "eligibleRegion": {
+            "@type": "Country",
+            "name": "US"
+          },
+          "url": "https://apps.apple.com/us/app/id6777620163",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "2.99",
+            "priceCurrency": "USD",
+            "billingDuration": "P1M"
+          }
+        },
+        {
+          "@type": "Offer",
+          "@id": "https://worthtrail.app/#offer-us-yearly",
+          "name": "WorthTrail Pro Jaarlijks (Onbeperkte bezittingen)",
+          "price": "19.99",
+          "priceCurrency": "USD",
+          "eligibleRegion": {
+            "@type": "Country",
+            "name": "US"
+          },
+          "url": "https://apps.apple.com/us/app/id6777620163",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "19.99",
+            "priceCurrency": "USD",
+            "billingDuration": "P1Y"
+          }
+        },
+        {
+          "@type": "Offer",
+          "@id": "https://worthtrail.app/#offer-us-lifetime",
+          "name": "WorthTrail Pro Levenslang (Eenmalige aankoop, onbeperkt)",
+          "price": "49.99",
+          "priceCurrency": "USD",
+          "eligibleRegion": {
+            "@type": "Country",
+            "name": "US"
+          },
+          "url": "https://apps.apple.com/us/app/id6777620163"
+        }
+      ]
     },
     {
       "@type": "WebSite",
@@ -219,7 +277,7 @@
         <div class="hero-trust">
           <span>Geen bankkoppeling / geen Plaid</span>
           <span>Alle functies gratis (tot 10 items)</span>
-          <span>Eenmalige aankoop mogelijk ($49,99)</span>
+          <span>Eenmalige aankoop mogelijk (US$49.99)</span>
           <span>WorthTrail 1.4.69 (iOS)</span>
         </div>
       </div>
@@ -238,11 +296,11 @@
         <div class="kpi-lbl">Nooit bank- of brokerinloggegevens nodig</div>
       </div>
       <div class="kpi-item">
-        <div class="kpi-val nums">45+ talen</div>
+        <div class="kpi-val nums">44 talen</div>
         <div class="kpi-lbl">Automatische omrekening in meerdere valuta&#x27;s</div>
       </div>
       <div class="kpi-item">
-        <div class="kpi-val nums">$49,99 eenmalig</div>
+        <div class="kpi-val nums">US$49.99 eenmalig</div>
         <div class="kpi-lbl">Optionele levenslange aankoop</div>
       </div>
       <div class="kpi-item">
@@ -349,7 +407,7 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="pricing">
       <div class="container">
         <div class="section-head">
           <p class="eyebrow">Transparante prijzen</p>
@@ -359,26 +417,28 @@
         <div class="pricing-grid">
           <div class="plan">
             <div class="plan-tag">Gratis</div>
-            <div class="plan-price nums">$0</div>
+            <div class="plan-price nums">US$0</div>
             <p>Tot 10 items (bezittingen, geldrekeningen en schulden samen). Alle functies vrij, zonder proefval.</p>
           </div>
           <div class="plan">
             <div class="plan-tag">Pro-abonnement</div>
-            <div class="plan-price nums">$19,99 <span>/ jaar</span></div>
-            <p>Onbeperkte bezittingen en schulden. Ook maandelijks voor $2,99/mnd (europrijzen in de App Store).</p>
+            <div class="plan-price nums">US$19.99 <span>/ jaar</span></div>
+            <p>Onbeperkte bezittingen en schulden. Ook maandelijks voor US$2.99/mnd.</p>
           </div>
           <div class="plan featured">
             <div class="plan-tag">Pro Levenslang</div>
-            <div class="plan-price nums">$49,99 <span>eenmalig</span></div>
-            <p>Eenmalig betalen voor altijd onbeperkte bezittingen. Regionale prijzen door Apple afgestemd in 175 winkels.</p>
+            <div class="plan-price nums">US$49.99 <span>eenmalig</span></div>
+            <p>Eenmalig betalen voor altijd onbeperkte bezittingen.</p>
           </div>
         </div>
+        <p class="pricing-note">Referentieprijzen voor de VS. App Store-prijzen kunnen per regio verschillen door wisselkoersen en belastingen. De prijs in de App Store is bepalend.</p>
       </div>
     </section>
 
     <section class="section-compact">
       <div class="container">
         <h2>Meer ontdekken</h2>
+        <p><a href="/nl/guides/">Handleidingen voor beleggingen en MCP</a></p>
         <ul>
           <li><a href="/nl/faq/">Veelgestelde vragen &amp; productfeiten</a> — ondersteunde beleggingen, gegevensbronnen, privacy en prijzen.</li>
           <li><a href="/nl/vs/">WorthTrail vs Monarch Money, Copilot Money, Kubera &amp; spreadsheets</a> — eerlijke vergelijking naast elkaar.</li>
@@ -401,6 +461,7 @@
         <a href="/nl/mcp/">Lokale MCP</a>
         <a href="/nl/privacy/">Privacybeleid</a>
         <a href="/nl/support/">Ondersteuning</a>
+        <a href="/nl/guides/">Handleidingen</a>
         <a href="/nl/mcp/tools/">Overzicht van MCP-tools</a>
         <a href="/nl/changelog/">Versiegeschiedenis</a>
         <a href="/nl/llms.txt">llms.txt</a>

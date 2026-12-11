@@ -62,7 +62,7 @@ Dette værktøj viser et eksempel, før det registrerer følgende ændring: fort
 Resultatfelter (hvis relevant) · `status` · `preview`
 
 | Parameter | Type og krav | Betydning, standarder og begrænsninger |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `change_id` | string Påkrævet | Fra list_agent_changes. |
 | `confirmation` | string Valgfrit | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
 
@@ -86,7 +86,7 @@ Dette værktøj viser et eksempel, før det registrerer følgende ændring: inds
 Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type og krav | Betydning, standarder og begrænsninger |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `confirmation` | string Valgfrit | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
 
 ### Eksempel på kald · tools/call

@@ -72,4 +72,5 @@ def add_dates(source, edition, label):
             node.update(datePublished=published, dateModified=modified)
     ld = json.dumps(graph, ensure_ascii=False, indent=2).replace("<", "\\u003c")
     visible = f'<p class="page-updated container-narrow">{label} <time datetime="{modified}">{modified}</time></p>'
+    after = after.replace("__EDITION_MONTH__", modified[:7])
     return before + marker + ld + "</script>" + after.replace("</main>", f"{visible}\n</main>", 1)

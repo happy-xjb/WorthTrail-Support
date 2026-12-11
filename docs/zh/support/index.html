@@ -27,6 +27,7 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:locale" content="zh_CN">
   <meta property="og:title" content="WorthTrail 支持与帮助 — 联系我们、故障排查与诊断指南">
   <meta property="og:description" content="获取 WorthTrail 使用帮助、报告问题、申请补充标的或数据源、导出加密诊断文件，或发送邮件至 support@worthtrail.app。">
   <meta property="og:url" content="https://worthtrail.app/zh/support/">
@@ -39,10 +40,29 @@
   <meta name="twitter:title" content="WorthTrail 支持与帮助 — 联系我们、故障排查与诊断指南">
   <meta name="twitter:description" content="获取 WorthTrail 使用帮助、报告问题、申请补充标的或数据源、导出加密诊断文件，或发送邮件至 support@worthtrail.app。">
   <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
+  <meta name="twitter:image:alt" content="WorthTrail">
   <link rel="stylesheet" href="/assets/style.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "概览",
+          "item": "https://worthtrail.app/zh/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "需要什么帮助？",
+          "item": "https://worthtrail.app/zh/support/"
+        }
+      ],
+      "@id": "https://worthtrail.app/zh/support/#breadcrumbs"
+    },
     {
       "@type": "WebPage",
       "@id": "https://worthtrail.app/zh/support/#page",
@@ -55,6 +75,9 @@
       },
       "about": {
         "@id": "https://worthtrail.app/#application"
+      },
+      "breadcrumb": {
+        "@id": "https://worthtrail.app/zh/support/#breadcrumbs"
       },
       "datePublished": "2026-11-27",
       "dateModified": "2026-12-11"
@@ -273,6 +296,7 @@
         <a href="/zh/vs/">对比评测</a>
         <a href="/zh/mcp/">本地 MCP</a>
         <a href="/zh/privacy/">隐私政策</a>
+        <a href="/zh/guides/">使用指南</a>
         <a href="/zh/mcp/tools/">MCP 工具参考</a>
         <a href="/zh/changelog/">版本更新</a>
         <a href="/zh/llms.txt">llms.txt</a>

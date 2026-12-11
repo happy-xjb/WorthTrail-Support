@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Private Net Worth &amp; Portfolio Tracker | WorthTrail</title>
-  <meta name="description" content="Track net worth, investment returns and dividends without linking a bank. Follow holdings across accounts and currencies, and plan for FIRE on Apple devices.">
+  <meta name="description" content="Track net worth, investments, cash and debt on iPhone, iPad and Mac. WorthTrail stores your portfolio on-device without bank logins or Plaid.">
   <link rel="canonical" href="https://worthtrail.app/">
   <link rel="alternate" hreflang="en" href="https://worthtrail.app/">
   <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/">
@@ -30,8 +30,9 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:locale" content="en_US">
   <meta property="og:title" content="Private Net Worth &amp; Portfolio Tracker | WorthTrail">
-  <meta property="og:description" content="Track net worth, investment returns and dividends without linking a bank. Follow holdings across accounts and currencies, and plan for FIRE on Apple devices.">
+  <meta property="og:description" content="Track net worth, investments, cash and debt on iPhone, iPad and Mac. WorthTrail stores your portfolio on-device without bank logins or Plaid.">
   <meta property="og:url" content="https://worthtrail.app/">
   <meta property="og:image" content="https://worthtrail.app/assets/share.png">
   <meta property="og:image:type" content="image/png">
@@ -40,8 +41,9 @@
   <meta property="og:image:alt" content="WorthTrail">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Private Net Worth &amp; Portfolio Tracker | WorthTrail">
-  <meta name="twitter:description" content="Track net worth, investment returns and dividends without linking a bank. Follow holdings across accounts and currencies, and plan for FIRE on Apple devices.">
+  <meta name="twitter:description" content="Track net worth, investments, cash and debt on iPhone, iPad and Mac. WorthTrail stores your portfolio on-device without bank logins or Plaid.">
   <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
+  <meta name="twitter:image:alt" content="WorthTrail">
   <link rel="stylesheet" href="/assets/style.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -55,9 +57,8 @@
         "@id": "https://worthtrail.app/#publisher"
       },
       "name": "WorthTrail",
-      "inLanguage": "en",
       "applicationCategory": "FinanceApplication",
-      "operatingSystem": "iOS 17+, iPadOS 17+, macOS 14+",
+      "operatingSystem": "iOS, iPadOS, macOS",
       "url": "https://worthtrail.app/",
       "downloadUrl": "https://apps.apple.com/app/id6777620163",
       "installUrl": "https://apps.apple.com/app/id6777620163",
@@ -76,7 +77,7 @@
         "https://worthtrail.app/assets/screens/en-composition.webp",
         "https://worthtrail.app/assets/screens/en-ai.webp"
       ],
-      "description": "Track net worth, investment returns and dividends without linking a bank. Follow holdings across accounts and currencies, and plan for FIRE on Apple devices.",
+      "description": "Track net worth, investments, cash and debt on iPhone, iPad and Mac. WorthTrail stores your portfolio on-device without bank logins or Plaid.",
       "featureList": [
         "Local-First & Private iCloud: Stored on your device with Apple SwiftData and synced exclusively through your personal CloudKit database. No developer server, no bank logins, no ads, and no third-party analytics SDKs.",
         "Global Markets & Fixed Deposits: Track stocks (US, HK, CN, TW, global), ETFs, funds, crypto, options, CDs/GICs/term deposits, bank wealth products, cash, property, and loans with configurable quote providers.",
@@ -86,12 +87,68 @@
         "Allocation & Rebalancing: Group by account, family member, sector, or region—and calculate target rebalancing.",
         "Local AI Agents (MCP): Read holdings, preview a trade and approve its entry through MCP."
       ],
-      "offers": {
-        "@type": "Offer",
-        "name": "Free Plan (All features, up to 10 assets & liabilities)",
-        "price": "0",
-        "priceCurrency": "USD"
-      }
+      "offers": [
+        {
+          "@type": "Offer",
+          "@id": "https://worthtrail.app/#offer-us-free",
+          "name": "Free Plan (All features, up to 10 assets & liabilities)",
+          "price": "0",
+          "priceCurrency": "USD",
+          "eligibleRegion": {
+            "@type": "Country",
+            "name": "US"
+          },
+          "url": "https://apps.apple.com/us/app/id6777620163"
+        },
+        {
+          "@type": "Offer",
+          "@id": "https://worthtrail.app/#offer-us-monthly",
+          "name": "WorthTrail Pro Monthly (Unlimited assets)",
+          "price": "2.99",
+          "priceCurrency": "USD",
+          "eligibleRegion": {
+            "@type": "Country",
+            "name": "US"
+          },
+          "url": "https://apps.apple.com/us/app/id6777620163",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "2.99",
+            "priceCurrency": "USD",
+            "billingDuration": "P1M"
+          }
+        },
+        {
+          "@type": "Offer",
+          "@id": "https://worthtrail.app/#offer-us-yearly",
+          "name": "WorthTrail Pro Annual (Unlimited assets)",
+          "price": "19.99",
+          "priceCurrency": "USD",
+          "eligibleRegion": {
+            "@type": "Country",
+            "name": "US"
+          },
+          "url": "https://apps.apple.com/us/app/id6777620163",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "19.99",
+            "priceCurrency": "USD",
+            "billingDuration": "P1Y"
+          }
+        },
+        {
+          "@type": "Offer",
+          "@id": "https://worthtrail.app/#offer-us-lifetime",
+          "name": "WorthTrail Pro Lifetime (One-time purchase, unlimited assets)",
+          "price": "49.99",
+          "priceCurrency": "USD",
+          "eligibleRegion": {
+            "@type": "Country",
+            "name": "US"
+          },
+          "url": "https://apps.apple.com/us/app/id6777620163"
+        }
+      ]
     },
     {
       "@type": "WebSite",
@@ -115,7 +172,7 @@
       "@id": "https://worthtrail.app/#page",
       "url": "https://worthtrail.app/",
       "name": "Private Net Worth & Portfolio Tracker | WorthTrail",
-      "description": "Track net worth, investment returns and dividends without linking a bank. Follow holdings across accounts and currencies, and plan for FIRE on Apple devices.",
+      "description": "Track net worth, investments, cash and debt on iPhone, iPad and Mac. WorthTrail stores your portfolio on-device without bank logins or Plaid.",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://worthtrail.app/#website"
@@ -220,7 +277,7 @@
         <div class="hero-trust">
           <span>No bank login / no Plaid</span>
           <span>All features free (up to 10 items)</span>
-          <span>$49.99 lifetime option</span>
+          <span>US$49.99 lifetime option</span>
           <span>WorthTrail 1.4.69 (iOS)</span>
         </div>
       </div>
@@ -239,11 +296,11 @@
         <div class="kpi-lbl">No bank or brokerage credentials ever</div>
       </div>
       <div class="kpi-item">
-        <div class="kpi-val nums">45+ Languages</div>
+        <div class="kpi-val nums">44 Languages</div>
         <div class="kpi-lbl">Multi-currency automatic FX conversion</div>
       </div>
       <div class="kpi-item">
-        <div class="kpi-val nums">$49.99 Once</div>
+        <div class="kpi-val nums">US$49.99 Once</div>
         <div class="kpi-lbl">Optional one-time lifetime unlock</div>
       </div>
       <div class="kpi-item">
@@ -335,7 +392,7 @@
           <div>
             <p class="eyebrow">Model Context Protocol · iPhone, iPad &amp; Mac</p>
             <h2>Read your holdings and record trades with AI</h2>
-            <p>Connect a local Claude Code or Codex client. Check account tags and holdings, then review individual fills or one batch of up to 100 supported transactions. The built-in MCP server runs on Mac loopback or in a foreground iPhone or iPad session on your private network.</p>
+            <p>Connect a local Claude Code or Codex client. Check account tags and holdings, then review individual fills or one batch of up to 100 supported transactions. The built-in MCP server runs on Mac loopback or in a foreground iPhone or iPad session on your private network. WorthTrail does not relay MCP data through a cloud server.</p>
             <div class="callout">
               <p><strong>Safety by design:</strong> Off by default, local-only (Mac loopback or private LAN on iOS), read-only unless you explicitly enable writes, and every write requires a two-step preview and confirmation code.</p>
             </div>
@@ -350,36 +407,38 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="pricing">
       <div class="container">
         <div class="section-head">
           <p class="eyebrow">Transparent Terms</p>
           <h2>Every feature is free. Pay only if you hold more than 10 items.</h2>
-          <p>iCloud sync, dividends, FIRE, rebalancing, reports, widgets, and Local MCP are all included in the free tier. WorthTrail Pro only removes the 10-item cap.</p>
+          <p>The free plan includes every feature. WorthTrail Pro only removes the 10-item limit.</p>
         </div>
         <div class="pricing-grid">
           <div class="plan">
             <div class="plan-tag">Free</div>
-            <div class="plan-price nums">$0</div>
-            <p>Up to 10 items (assets, cash accounts &amp; liabilities combined). Every feature unlocked with no trial traps.</p>
+            <div class="plan-price nums">US$0</div>
+            <p>All features for up to 10 items (assets, cash accounts, and liabilities combined).</p>
           </div>
           <div class="plan">
             <div class="plan-tag">Pro Subscription</div>
-            <div class="plan-price nums">$19.99 <span>/ year</span></div>
-            <p>Unlimited assets &amp; liabilities. Also available monthly at $2.99/mo (mainland China: ¥22/mo or ¥148/yr).</p>
+            <div class="plan-price nums">US$19.99 <span>/ year</span></div>
+            <p>Removes the item limit. Also available at US$2.99/month.</p>
           </div>
           <div class="plan featured">
             <div class="plan-tag">Pro Lifetime</div>
-            <div class="plan-price nums">$49.99 <span>once</span></div>
-            <p>One-time purchase for unlimited assets forever (mainland China: ¥328). Regional prices equalized by Apple across 175 storefronts.</p>
+            <div class="plan-price nums">US$49.99 <span>once</span></div>
+            <p>One-time purchase that removes the item limit.</p>
           </div>
         </div>
+        <p class="pricing-note">U.S. reference prices. Prices vary by region due to App Store exchange rates and taxes. Check the App Store for your actual price.</p>
       </div>
     </section>
 
     <section class="section-compact">
       <div class="container">
         <h2>Portfolio guides and technical documentation</h2>
+        <p><a href="/guides/">Investment tracking and MCP guides</a></p>
         <ul>
           <li><a href="/faq/">Frequently Asked Questions &amp; Product Facts</a> — asset coverage, data sources, privacy, and pricing.</li>
           <li><a href="/vs/">WorthTrail vs Monarch Money, Copilot Money, Kubera &amp; Spreadsheets</a> — honest side-by-side comparison.</li>
@@ -423,6 +482,7 @@
         <a href="/mcp/">Local MCP</a>
         <a href="/privacy/">Privacy Policy</a>
         <a href="/support/">Support</a>
+        <a href="/guides/">Guides</a>
         <a href="/mcp/tools/">MCP tool reference</a>
         <a href="/changelog/">Release history</a>
         <a href="/llms.txt">llms.txt</a>

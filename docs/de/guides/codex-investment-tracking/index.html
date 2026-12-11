@@ -27,6 +27,7 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:locale" content="de_DE">
   <meta property="og:title" content="Aktien- und Fondsgeschäfte mit Codex erfassen | WorthTrail">
   <meta property="og:description" content="Konfigurieren Sie eine lokale Codex MCP-Verbindung, überprüfen Sie Ihr Portfolio und überprüfen Sie eine historische Fondstransaktion, bevor sie aufgezeichnet wird.">
   <meta property="og:url" content="https://worthtrail.app/de/guides/codex-investment-tracking/">
@@ -39,6 +40,7 @@
   <meta name="twitter:title" content="Aktien- und Fondsgeschäfte mit Codex erfassen | WorthTrail">
   <meta name="twitter:description" content="Konfigurieren Sie eine lokale Codex MCP-Verbindung, überprüfen Sie Ihr Portfolio und überprüfen Sie eine historische Fondstransaktion, bevor sie aufgezeichnet wird.">
   <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
+  <meta name="twitter:image:alt" content="WorthTrail">
   <link rel="stylesheet" href="/assets/style.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -59,25 +61,7 @@
         "@id": "https://worthtrail.app/#application"
       },
       "datePublished": "2026-12-11",
-      "dateModified": "2026-12-11"
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Übersicht",
-          "item": "https://worthtrail.app/de/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Aktien- und Fondsgeschäfte mit Codex erfassen",
-          "item": "https://worthtrail.app/de/guides/codex-investment-tracking/"
-        }
-      ],
-      "@id": "https://worthtrail.app/de/guides/codex-investment-tracking/#breadcrumbs"
+      "dateModified": "2026-12-12"
     },
     {
       "@type": "FAQPage",
@@ -114,7 +98,31 @@
         "@id": "https://worthtrail.app/de/guides/codex-investment-tracking/#breadcrumbs"
       },
       "datePublished": "2026-12-11",
-      "dateModified": "2026-12-11"
+      "dateModified": "2026-12-12"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Übersicht",
+          "item": "https://worthtrail.app/de/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Anleitungen",
+          "item": "https://worthtrail.app/de/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Aktien- und Fondsgeschäfte mit Codex erfassen",
+          "item": "https://worthtrail.app/de/guides/codex-investment-tracking/"
+        }
+      ],
+      "@id": "https://worthtrail.app/de/guides/codex-investment-tracking/#breadcrumbs"
     }
   ]
 }</script>
@@ -189,7 +197,7 @@
       </details>
     </div>
   </header>
-<div class="container-narrow crumbs"><a href="/de/">Übersicht</a> / <span aria-current="page">Aktien- und Fondsgeschäfte mit Codex erfassen</span></div>
+<div class="container-narrow crumbs"><a href="/de/">Übersicht</a> / <a href="/de/guides/">Anleitungen</a> / <span aria-current="page">Aktien- und Fondsgeschäfte mit Codex erfassen</span></div>
 <main>
   <header class="hero"><div class="hero-compact">
     <h1>Aktien- und Fondsgeschäfte mit Codex erfassen</h1>
@@ -198,10 +206,10 @@
   <div class="page-sections container-narrow"><section><h2>Konfigurieren Sie Codex auf Ihrem Computer</h2><ol><li>Öffnen Sie Agent-Zugriff in WorthTrail. Kopieren Sie den Endpunkt und platzieren Sie sein Token in der Umgebungsvariablen <code>WORTHTRAIL_MCP_TOKEN</code>, die für Ihren Codex-Prozess verfügbar ist.</li><li>Fügen Sie Folgendes zu Ihrer Codex Benutzerkonfiguration (<code>~/.codex/config.toml</code>) hinzu. Verwenden Sie für ein iPhone oder iPad die angezeigte Adresse anstelle von localhost. Behalten Sie die Anmeldeinformationen auf Ihrem Computer.</li><li>Öffnen Sie eine lokale Codex-Sitzung und aktivieren Sie <code>codex mcp list</code>. Bitten Sie es, Positionen und deren Währungen aufzulisten, bevor Sie etwas aufzeichnen.</li></ol><pre><code>[mcp_servers.worthtrail]
 url = "http://127.0.0.1:47821/mcp"
 bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"</code></pre></section>
-<section><h2>Sehen Sie sich eine Vorschau einer Fondsrücknahme an</h2><p>Fragen Sie: „Ordnen Sie diese Abrechnung meinem Fonds unter Broker B zu. Vorschau der Rücknahme von 50 Anteilen zu 1.20, Gebühr 0.50, in der Währung des Fonds.“ Codex liefert die passende ID an <code>record_sell</code>. Überprüfen Sie das Ausführungsdatum und die verbleibenden Einheiten. Genehmigen Sie bei aktivierter Aufzeichnung die Vorschau und bitten Sie Codex, die gespeicherte Zeile zu überprüfen.</p><p>Gewähren Sie der Clientanwendung bei einer lokalen Kontoauszugsdatei nur Zugriff auf die relevante Datei. Bitten Sie um einen Entwurf mehrdeutiger Zeilen, bevor Sie Schreibaufrufe senden. <a href="https://developers.openai.com/codex/mcp/">Codex MCP Konfiguration</a>.</p></section><section><h2>Häufig gestellte Fragen</h2><h3>Verleiht die Verbindung mit Codex ihm Handelsberechtigung?</h3><p>Es kann Ihr WorthTrail-Hauptbuch abfragen und bei aktivierter Aufzeichnung aktualisieren. Der Dienst verfügt über keine Broker-Handelsberechtigungen.</p><h3>Warum ist ein bestätigter Anruf abgelaufen?</h3><p>Überprüfen Sie die aktuelle Sitzung und das aktuelle Token. Fordern Sie eine neue Vorschau an, überprüfen Sie die Zeilen erneut und senden Sie den neuen Code mit unveränderten Argumenten.</p></section><p class="availability">Native Transaktionsstapel kamen im Jahr 1.4.64 auf dem Mac an. iPhone und iPad LAN-Sitzungen kamen in 1.4.65 an. Regeln gegen 1.4.69 geprüft.</p><section><h2>Weiterführende Anleitungen</h2><ul><li><a href="/de/mcp/">Bestände abfragen und Wertpapiergeschäfte erfassen</a></li><li><a href="/de/guides/ai-investment-tracker/">Aktien- und Fondsgeschäfte mit einem KI-Assistenten erfassen</a></li><li><a href="/de/guides/bulk-investment-transactions/">Historische Wertpapiergeschäfte aus einer Abrechnung gesammelt erfassen</a></li><li><a href="/de/mcp/tools/transactions/">Wertpapiergeschäfte und Kontobuchungen</a></li></ul></section>
+<section><h2>Sehen Sie sich eine Vorschau einer Fondsrücknahme an</h2><p>Fragen Sie: „Ordnen Sie diese Abrechnung meinem Fonds unter Broker B zu. Vorschau der Rücknahme von 50 Anteilen zu 1.20, Gebühr 0.50, in der Währung des Fonds.“ Codex liefert die passende ID an <code>record_sell</code>. Überprüfen Sie das Ausführungsdatum und die verbleibenden Einheiten. Genehmigen Sie bei aktivierter Aufzeichnung die Vorschau und bitten Sie Codex, die gespeicherte Zeile zu überprüfen.</p><p>Gewähren Sie der Clientanwendung bei einer lokalen Kontoauszugsdatei nur Zugriff auf die relevante Datei. Bitten Sie um einen Entwurf mehrdeutiger Zeilen, bevor Sie Schreibaufrufe senden. <a href="https://developers.openai.com/codex/mcp/">Codex MCP Konfiguration</a>.</p></section><section><h2>Häufig gestellte Fragen</h2><div class="faq-item"><h3>Verleiht die Verbindung mit Codex ihm Handelsberechtigung?</h3><p>Es kann Ihr WorthTrail-Hauptbuch abfragen und bei aktivierter Aufzeichnung aktualisieren. Der Dienst verfügt über keine Broker-Handelsberechtigungen.</p></div><div class="faq-item"><h3>Warum ist ein bestätigter Anruf abgelaufen?</h3><p>Überprüfen Sie die aktuelle Sitzung und das aktuelle Token. Fordern Sie eine neue Vorschau an, überprüfen Sie die Zeilen erneut und senden Sie den neuen Code mit unveränderten Argumenten.</p></div></section><p class="availability">Native Transaktionsstapel kamen im Jahr 1.4.64 auf dem Mac an. iPhone und iPad LAN-Sitzungen kamen in 1.4.65 an. Regeln gegen 1.4.69 geprüft.</p><section><h2>Weiterführende Anleitungen</h2><ul><li><a href="/de/mcp/">Bestände abfragen und Wertpapiergeschäfte erfassen</a></li><li><a href="/de/guides/ai-investment-tracker/">Aktien- und Fondsgeschäfte mit einem KI-Assistenten erfassen</a></li><li><a href="/de/guides/bulk-investment-transactions/">Historische Wertpapiergeschäfte aus einer Abrechnung gesammelt erfassen</a></li><li><a href="/de/mcp/tools/transactions/">Wertpapiergeschäfte und Kontobuchungen</a></li></ul></section>
     <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163">Im App Store laden</a></p>
   </div>
-<p class="page-updated container-narrow">Aktualisiert am <time datetime="2026-12-11">2026-12-11</time></p>
+<p class="page-updated container-narrow">Aktualisiert am <time datetime="2026-12-12">2026-12-12</time></p>
 </main>
   <footer class="site-footer">
     <div class="container">
@@ -213,6 +221,7 @@ bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"</code></pre></section>
         <a href="/de/mcp/">Lokaler MCP</a>
         <a href="/de/privacy/">Datenschutzrichtlinie</a>
         <a href="/de/support/">Support</a>
+        <a href="/de/guides/">Anleitungen</a>
         <a href="/de/mcp/tools/">MCP-Werkzeugreferenz</a>
         <a href="/de/changelog/">Versionsverlauf</a>
         <a href="/de/llms.txt">llms.txt</a>

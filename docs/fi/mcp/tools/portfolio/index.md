@@ -56,7 +56,7 @@ Tämä työkalu näyttää esikatselun, ennen kuin se tallentaa seuraavan muutok
 Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `snapshot_ids` | array[string] Pakollinen | Tunnukset alkaen list_snapshot_records. maxItems = 500 / minItems = 1 |
 | `confirmation` | string Valinnainen | Koodi tämän työkalun esikatselusta. Jätä se pois saadaksesi esikatselun. |
 
@@ -82,7 +82,7 @@ Vastaus sisältää jäsenvarat ja velat, nettoarvon ja painot jokaiselle ryhmä
 Tuloskentät (soveltuvin osin) · `tag_group` · `total_assets` · `groups`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `tag_group_id` | string Pakollinen | Alkaen list_tags. |
 | `currency` | string Valinnainen | ISO-valuuttakoodi summien raportointiin. Oletusarvo on käyttäjän perusvaluutta. |
 
@@ -106,7 +106,7 @@ Vastaus sisältää päivätyt määrät, hinnat, kustannukset, arvon ja odottav
 Tuloskentät (soveltuvin osin) · `asset_id` · `days` · `next_offset`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Pakollinen | list_positions, list_closed_positions tai tilannekuva. |
 | `currency` | string Valinnainen | ISO-valuuttakoodi summien raportointiin. Oletusarvo on käyttäjän perusvaluutta. |
 | `end_date` | string Valinnainen | Viimeinen päivä, mukaan lukien. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -135,7 +135,7 @@ Luetteloi positioiden kustannukset ja markkina-arvot kirjatuilla ostokustannuksi
 Tuloskentät (soveltuvin osin) · `holdings` · `cost_basis` · `unrealized_gain` · `closed_positions_realized_gain`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string Valinnainen | ISO-valuuttakoodi summien raportointiin. Oletusarvo on käyttäjän perusvaluutta. |
 
 ### Esimerkkikutsu · tools/call
@@ -156,7 +156,7 @@ Vastaus sisältää kalenterijaksot tuloineen, tuoton ja loppuarvon, mukaan luki
 Tuloskentät (soveltuvin osin) · `period` · `scope` · `periods` · `next_offset`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Valinnainen | Käytetään, kun scope = asset. |
 | `currency` | string Valinnainen | ISO-valuuttakoodi summien raportointiin. Oletusarvo on käyttäjän perusvaluutta. |
 | `end_date` | string Valinnainen | Vain jaksot alkavat tästä päivästä tai sitä ennen. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -210,7 +210,7 @@ Näyttää kunkin laskun nykyisen ja suurimman noston sekä huippu-, pohja- ja p
 Tuloskentät (soveltuvin osin) · `current_drawdown` · `maximum_drawdown` · `declines`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `range` | string Pakollinen | 1W, 1M, 3M, 6M ja 1Y päättyvät nyt; MTD ja YTD alkavat kuukaudesta tai vuodesta; ALL kattaa koko historian; CUSTOM tarvitsee start_date ja end_date. 1W · 1M · MTD · 3M · YTD · 6M · 1Y · ALL · CUSTOM |
 | `asset_id` | string Valinnainen | Käytetään, kun scope = asset. |
 | `currency` | string Valinnainen | ISO-valuuttakoodi summien raportointiin. Oletusarvo on käyttäjän perusvaluutta. |
@@ -241,7 +241,7 @@ Näyttää vaihtokurssit suhteessa Yhdysvaltain dollariin ja perusvaluuttaan ja 
 Tuloskentät (soveltuvin osin) · `units_per_usd` · `value_in_base_currency` · `base_currency`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `date` | string Valinnainen | Mennyt päivä; sen päivittäisen ennätyksen hinnat. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 
 ### Esimerkkikutsu · tools/call
@@ -281,7 +281,7 @@ Näyttää nettovarallisuuden, varat, velat, omistusten lukumäärän sekä voit
 Tuloskentät (soveltuvin osin) · `net_worth` · `total_assets` · `total_liabilities` · `positions_with_cost` · `unrealized_gain` · `today_change`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string Valinnainen | ISO-valuuttakoodi summien raportointiin. Oletusarvo on käyttäjän perusvaluutta. |
 
 ### Esimerkkikutsu · tools/call
@@ -304,7 +304,7 @@ Näyttää aloitus- ja loppuarvon, arvonmuutoksen ja sijoitetun pääoman tuoton
 Tuloskentät (soveltuvin osin) · `scope` · `range` · `current_value` · `start_value` · `end_value` · `change`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `range` | string Pakollinen | 1W, 1M, 3M, 6M ja 1Y päättyvät nyt; MTD ja YTD alkavat kuukaudesta tai vuodesta; ALL kattaa koko historian; CUSTOM tarvitsee start_date ja end_date. 1W · 1M · MTD · 3M · YTD · 6M · 1Y · ALL · CUSTOM |
 | `asset_id` | string Valinnainen | Käytetään, kun scope = asset. |
 | `currency` | string Valinnainen | ISO-valuuttakoodi summien raportointiin. Oletusarvo on käyttäjän perusvaluutta. |
@@ -337,7 +337,7 @@ Näyttää positiot, velat ja valuuttakurssit valitussa tilannekuvassa, sen hint
 Tuloskentät (soveltuvin osin) · `date` · `assets` · `liabilities` · `exchange_rates_to_usd` · `completeness`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string Valinnainen | ISO-valuuttakoodi summien raportointiin. Oletusarvo on käyttäjän perusvaluutta. |
 | `date` | string Valinnainen | päivä; sen päivittäistä ennätystä käytetään. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `snapshot_id` | string Valinnainen | Tietue kohteesta list_snapshot_records. |
@@ -362,7 +362,7 @@ Vastaus sisältää päivätyn nettovarallisuuden, varojen ja velkojen arvot sek
 Tuloskentät (soveltuvin osin) · `currency` · `day_count` · `points`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string Valinnainen | ISO-valuuttakoodi summien raportointiin. Oletusarvo on käyttäjän perusvaluutta. |
 | `end_date` | string Valinnainen | Viimeinen päivä, mukaan lukien. Oletusarvo tähän päivään. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `max_points` | integer Valinnainen | Oletusarvo on 120. maximum = 20000 / minimum = 2 |
@@ -388,7 +388,7 @@ Vastaus sisältää kokonaisvastuun raportointivaluutassa ja yksittäiset vastuu
 Tuloskentät (soveltuvin osin) · `currency` · `total` · `liabilities`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string Valinnainen | ISO-valuuttakoodi summien raportointiin. Oletusarvo on käyttäjän perusvaluutta. |
 
 ### Esimerkkikutsu · tools/call
@@ -409,7 +409,7 @@ Luetteloi avoimet sijoituspositiot ja kassatilit niiden tunnuksilla, alkuperäis
 Tuloskentät (soveltuvin osin) · `currency` · `as_of` · `positions`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `category` | string Valinnainen | Vain tämän kategorian paikat. `custom` kattaa käteisen, talletukset ja käsin arvostetut varat. stock · bond · option · future · fund · crypto · custom |
 | `currency` | string Valinnainen | ISO-valuuttakoodi summien raportointiin. Oletusarvo on käyttäjän perusvaluutta. |
 
@@ -433,7 +433,7 @@ Vastaus sisältää päivättyjä tietuetunnisteita ja lähteitä tilannekuvan y
 Tuloskentät (soveltuvin osin) · `currency` · `records`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `end_date` | string Valinnainen | Viimeinen päivä, YYYY-MM-DD. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `limit` | integer Valinnainen | Oletusarvo on 100. maximum = 500 / minimum = 1 |
 | `start_date` | string Valinnainen | Ensimmäinen päivä, YYYY-MM-DD. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -458,7 +458,7 @@ Tämä työkalu näyttää esikatselun, ennen kuin se tallentaa seuraavan muutok
 Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string Pakollinen | ISO 4217 valuuttakoodi, kuten USD tai CNY. |
 | `confirmation` | string Valinnainen | Koodi tämän työkalun esikatselusta. Jätä se pois saadaksesi esikatselun. |
 
@@ -482,7 +482,7 @@ Tämä työkalu näyttää esikatselun, ennen kuin se tallentaa seuraavan muutok
 Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `annual_contribution` | number | null Valinnainen | Lisätään vuosittain perusvaluutassa; null on automaattinen (mitä on tullut ulkopuolelta viimeisen 12 kuukauden aikana). minimum = 0 |
 | `annual_spending` | number Valinnainen | Vuosikulutus perusvaluutassa. exclusiveMinimum = 0 |
 | `birth_year` | integer | null Valinnainen | Suunnittele numerolla plan_to_age kyseiseen ikään; molemmat null suunnitella pelkän nostosuhteen perusteella. |

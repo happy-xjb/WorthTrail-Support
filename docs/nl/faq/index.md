@@ -48,7 +48,7 @@ Uw gegevens staan lokaal op uw apparaat met Apple SwiftData. Optionele synchroni
 
 ## Hoe werken de prijzen? Is er een eenmalige aankoop?
 
-Ja. De gratis versie bevat alle functies tot 10 items (bezittingen, contanten en schulden samen). WorthTrail Pro heft alleen die limiet op: US$2,99/maand, US$19,99/jaar of US$49,99 eenmalig levenslang (lokale europrijzen in de App Store).
+Ja. De gratis versie bevat alle functies tot 10 items (bezittingen, contanten en schulden samen). WorthTrail Pro heft alleen die limiet op: US$2.99/maand, US$19.99/jaar of US$49.99 eenmalig levenslang. Referentieprijzen voor de VS. App Store-prijzen kunnen per regio verschillen door wisselkoersen en belastingen. De prijs in de App Store is bepalend.
 
 ## Welke soorten bezittingen en markten worden ondersteund?
 

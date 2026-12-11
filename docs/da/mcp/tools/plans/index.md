@@ -63,7 +63,7 @@ Dette værktøj viser et eksempel, før det registrerer følgende ændring: perm
 Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type og krav | Betydning, standarder og begrænsninger |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `liability_id` | string Påkrævet | Fra list_liabilities. |
 | `confirmation` | string Valgfrit | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
 
@@ -87,7 +87,7 @@ Svaret indeholder passivsaldoen og registreringer for tilbagebetalinger, forhøj
 Resultatfelter (hvis relevant) · `liability` · `balance` · `state` · `transactions`
 
 | Parameter | Type og krav | Betydning, standarder og begrænsninger |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `liability_id` | string Påkrævet | Fra list_liabilities. |
 | `limit` | integer Valgfrit | Standard er 50. maximum = 500 / minimum = 1 |
 
@@ -111,7 +111,7 @@ Svaret indeholder sideordnede forekomster af investerings- og tilbagebetalingspl
 Resultatfelter (hvis relevant) · `runs` · `next_offset`
 
 | Parameter | Type og krav | Betydning, standarder og begrænsninger |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `end_date` | string Valgfrit | Forfalder denne dag eller før. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `limit` | integer Valgfrit | Standard er 200. maximum = 5000 / minimum = 1 |
 | `offset` | integer Valgfrit | Rækker at springe over til næste side. Standard er 0. minimum = 0 |
@@ -139,7 +139,7 @@ Svaret indeholder investerings- og tilbagebetalingsplaner, eventuelt inklusive a
 Resultatfelter (hvis relevant) · `plans`
 
 | Parameter | Type og krav | Betydning, standarder og begrænsninger |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `include_ended` | boolean Valgfrit | Angiv også afsluttede planer. Standard er false. |
 
 ### Eksempel på kald · tools/call
@@ -162,7 +162,7 @@ Svaret indeholder sidede indbetalingslivscyklushændelser, herunder renter og af
 Resultatfelter (hvis relevant) · `events` · `next_offset`
 
 | Parameter | Type og krav | Betydning, standarder og begrænsninger |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Valgfrit | Kun denne indbetalings begivenheder. |
 | `limit` | integer Valgfrit | Standard er 200. maximum = 5000 / minimum = 1 |
 | `offset` | integer Valgfrit | Rækker at springe over til næste side. Standard er 0. minimum = 0 |
@@ -187,7 +187,7 @@ Svaret indeholder tidsindskud, hovedstol, satser, løbetid og afviklingsdetaljer
 Resultatfelter (hvis relevant) · `term_deposits`
 
 | Parameter | Type og krav | Betydning, standarder og begrænsninger |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `include_closed` | boolean Valgfrit | List også modnede, tilbagetrukne og fornyede indskud. Standard er false. |
 
 ### Eksempel på kald · tools/call
@@ -208,7 +208,7 @@ Dette værktøj viser en forhåndsvisning, før det registrerer følgende ændri
 Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type og krav | Betydning, standarder og begrænsninger |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `annual_rate` | number Påkrævet | Nominel årlig sats som brøk: 0.0215 er 2.15%. maximum = 1 / minimum = 0 |
 | `currency` | string Påkrævet | ISO valutakode. |
 | `name` | string Påkrævet | Produktnavn. maxLength = 100 / minLength = 1 |
@@ -251,7 +251,7 @@ Dette værktøj viser en forhåndsvisning, før det registrerer følgende ændri
 Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type og krav | Betydning, standarder og begrænsninger |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Påkrævet | Beløb tilføjet til gælden. exclusiveMinimum = 0 |
 | `liability_id` | string Påkrævet | Et aktivt ansvar, fra list_liabilities. |
 | `date` | string Valgfrit | Hvornår det skete: ISO 8601 (lokal tid, hvis ingen forskydning) eller YYYY-MM-DD for middag den dag. Standard til nu. Kan ikke være i fremtiden. |
@@ -279,7 +279,7 @@ Dette værktøj viser et eksempel, før det registrerer følgende ændring: en t
 Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type og krav | Betydning, standarder og begrænsninger |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Påkrævet | Beløb tilbagebetalt; ikke mere end man skylder. exclusiveMinimum = 0 |
 | `liability_id` | string Påkrævet | Et aktivt ansvar, fra list_liabilities. |
 | `cash_account_id` | string Valgfrit | Valgfri kontantkonto tilbagebetalingen kommer ud af. |
@@ -308,7 +308,7 @@ Dette værktøj viser et eksempel, før det registrerer følgende ændring: en n
 Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type og krav | Betydning, standarder og begrænsninger |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Valgfrit | Penge pr. køb eller enheder med fixed_quantity. Påkrævet for en ny plan. exclusiveMinimum = 0 |
 | `amount_mode` | string Valgfrit | Invester et fast beløb (standard) eller køb et fast antal enheder. fixed_amount · fixed_quantity |
 | `asset_id` | string Valgfrit | Positionen til at købe, fra list_positions. Påkrævet for en ny plan. |
@@ -345,7 +345,7 @@ Dette værktøj viser et eksempel, før det registrerer følgende ændring: en n
 Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type og krav | Betydning, standarder og begrænsninger |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `allows_negative_cash` | boolean Valgfrit | Fortsæt med at betale, når kontantkontoen ville gå under nul. Standard er false. |
 | `amount` | number Valgfrit | Beløb tilbagebetalt hver gang. Påkrævet for en ny plan. exclusiveMinimum = 0 |
 | `cash_account_id` | string Valgfrit | Valgfri kontantkonto i samme valuta, der betaler; null fjerner det ved redigering. |
@@ -381,7 +381,7 @@ Dette værktøj viser et eksempel, før det registrerer følgende ændring: en k
 Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type og krav | Betydning, standarder og begrænsninger |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `balance` | number Påkrævet | Det skyldige beløb på den dato. minimum = 0 |
 | `liability_id` | string Påkrævet | Fra list_liabilities. |
 | `date` | string Valgfrit | Hvornår det skete: ISO 8601 (lokal tid, hvis ingen forskydning) eller YYYY-MM-DD for middag den dag. Standard til nu. Kan ikke være i fremtiden. |
@@ -409,7 +409,7 @@ Dette værktøj viser et eksempel, før det registrerer følgende ændring: paus
 Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type og krav | Betydning, standarder og begrænsninger |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `plan_id` | string Påkrævet | Fra list_recurring_plans. |
 | `state` | string Påkrævet |  paused · active · ended |
 | `confirmation` | string Valgfrit | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
@@ -435,7 +435,7 @@ Dette værktøj viser et eksempel, før det registrerer følgende ændring: mode
 Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type og krav | Betydning, standarder og begrænsninger |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Påkrævet | Indskuddet er asset_id, fra list_term_deposits. |
 | `kind` | string Påkrævet |  maturity · full_withdrawal · partial_withdrawal |
 | `cash_account_id` | string Valgfrit | Valgfri kontantkonto i samme valuta, som modtager pengene. |
@@ -469,7 +469,7 @@ Dette værktøj viser et eksempel, før det registrerer følgende ændring: redi
 Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type og krav | Betydning, standarder og begrænsninger |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `liability_id` | string Påkrævet | Fra list_liabilities. |
 | `name` | string Valgfrit | Nyt navn. maxLength = 100 / minLength = 1 |
 | `notes` | string Valgfrit | Valgfrie noter vist i WorthTrail. maxLength = 500 |

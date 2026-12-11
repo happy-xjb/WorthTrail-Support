@@ -27,6 +27,7 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:locale" content="en_US">
   <meta property="og:title" content="Bulk entry of historical investment transactions | WorthTrail">
   <meta property="og:description" content="Import stock and fund transaction history through an AI client. See the six supported row types, the 100-row limit, failure handling and duplicate checks.">
   <meta property="og:url" content="https://worthtrail.app/guides/bulk-investment-transactions/">
@@ -39,6 +40,7 @@
   <meta name="twitter:title" content="Bulk entry of historical investment transactions | WorthTrail">
   <meta name="twitter:description" content="Import stock and fund transaction history through an AI client. See the six supported row types, the 100-row limit, failure handling and duplicate checks.">
   <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
+  <meta name="twitter:image:alt" content="WorthTrail">
   <link rel="stylesheet" href="/assets/style.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -60,24 +62,6 @@
       },
       "datePublished": "2026-12-11",
       "dateModified": "2026-12-12"
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Overview",
-          "item": "https://worthtrail.app/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Enter a statement of historical trades in one reviewed batch",
-          "item": "https://worthtrail.app/guides/bulk-investment-transactions/"
-        }
-      ],
-      "@id": "https://worthtrail.app/guides/bulk-investment-transactions/#breadcrumbs"
     },
     {
       "@type": "FAQPage",
@@ -115,6 +99,30 @@
       },
       "datePublished": "2026-12-11",
       "dateModified": "2026-12-12"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Overview",
+          "item": "https://worthtrail.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://worthtrail.app/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Enter a statement of historical trades in one reviewed batch",
+          "item": "https://worthtrail.app/guides/bulk-investment-transactions/"
+        }
+      ],
+      "@id": "https://worthtrail.app/guides/bulk-investment-transactions/#breadcrumbs"
     }
   ]
 }</script>
@@ -189,7 +197,7 @@
       </details>
     </div>
   </header>
-<div class="container-narrow crumbs"><a href="/">Overview</a> / <span aria-current="page">Enter a statement of historical trades in one reviewed batch</span></div>
+<div class="container-narrow crumbs"><a href="/">Overview</a> / <a href="/guides/">Guides</a> / <span aria-current="page">Enter a statement of historical trades in one reviewed batch</span></div>
 <main>
   <header class="hero"><div class="hero-compact">
     <h1>Enter a statement of historical trades in one reviewed batch</h1>
@@ -198,7 +206,7 @@
   <div class="page-sections container-narrow"><section><h2>Choose the right starting point</h2><p>A holdings CSV or screenshot gives you positions, quantities and costs at one point in time. Use Batch Import to map columns or review the locally recognised holdings. A contract note or broker statement has dated fills and cash movements. Give that file to a client that can read it and ask for a dated table. WorthTrail MCP accepts transaction objects. It has no statement-file upload argument.</p></section>
 <section><h2>Rebuild the ledger in date order</h2><ol><li>Start with the opening holdings and cash actually held before the first row. Match currencies and account tags. Check existing history for rows already entered. A current holdings snapshot plus the same historical buys would double-count units.</li><li>Have the client sort by trade time and show units, execution price, fees, currency and settlement account. Keep unrecognised lines aside. Omit a separate commission row if the same fee is already on a trade.</li><li>Send up to 100 rows to <code>record_batch_transactions</code>. It understands <code>buy</code>, <code>sell</code>, <code>cash_change</code>, <code>cash_fee</code>, <code>cash_interest</code> and <code>cash_transfer</code>. Dividends use separate dividend or reconciliation tools.</li><li>Compare the preview to the statement, approve the whole batch and check holdings and closing cash. More than 100 rows need multiple approvals. Use smaller successive batches if a row depends on an earlier change that has yet to be recorded.</li></ol></section>
 <section><h2>Worked example</h2><p>A statement lists a purchase of five ETF units at $80, a separate $2 custody charge and $4 of cash interest. On an existing holding and matching cash account, these become a buy settled for $400, a cash fee and cash interest. The expected cash change is −$398. The client submits the rows in the order you checked.</p></section>
-<section><h2>Errors and safe retries</h2><p>A rejected preview identifies row indexes and returns no code. Correct the rows and preview again. On a commit error the batch handler restores the prior portfolio state. An accepted batch has one change ID for undo. A timeout can hide a successful commit. Check agent changes and transaction history before submitting again. This tool has no general duplicate key or crash-durability guarantee across separate batches.</p></section><section><h2>Frequently asked questions</h2><h3>Can I enter trades from several years ago?</h3><p>Yes, within the ledger’s date rules. A trade cannot precede the holding’s opening date. Reconstruct the opening position, check dates and reconcile each statement period before proceeding.</p><h3>Does one confirmation cover the entire file?</h3><p>It covers exactly one submitted batch with the same arguments. A file can require several batches or other tools, each with its own preview.</p></section><p class="availability">Native transaction batches arrived on Mac in 1.4.64. iPhone and iPad LAN sessions arrived in 1.4.65. Rules checked against 1.4.69.</p><section><h2>Related guides</h2><ul><li><a href="/guides/ai-investment-tracker/">Record stock and fund trades with an AI assistant</a></li><li><a href="/mcp/tools/transactions/">Investment transactions and cash</a></li><li><a href="/mcp/tools/income/">Dividends and statement reconciliation</a></li><li><a href="/guides/claude-mcp-net-worth-tracker/">Use Claude Code to read your portfolio and record a trade</a></li><li><a href="/guides/codex-investment-tracking/">Record stock and fund transactions with Codex</a></li><li><a href="/changelog/">Release history</a></li></ul></section>
+<section><h2>Errors and safe retries</h2><p>A rejected preview identifies row indexes and returns no code. Correct the rows and preview again. On a commit error the batch handler restores the prior portfolio state. An accepted batch has one change ID for undo. A timeout can hide a successful commit. Check agent changes and transaction history before submitting again. This tool has no general duplicate key or crash-durability guarantee across separate batches.</p></section><section><h2>Frequently asked questions</h2><div class="faq-item"><h3>Can I enter trades from several years ago?</h3><p>Yes, within the ledger’s date rules. A trade cannot precede the holding’s opening date. Reconstruct the opening position, check dates and reconcile each statement period before proceeding.</p></div><div class="faq-item"><h3>Does one confirmation cover the entire file?</h3><p>It covers exactly one submitted batch with the same arguments. A file can require several batches or other tools, each with its own preview.</p></div></section><p class="availability">Native transaction batches arrived on Mac in 1.4.64. iPhone and iPad LAN sessions arrived in 1.4.65. Rules checked against 1.4.69.</p><section><h2>Related guides</h2><ul><li><a href="/guides/ai-investment-tracker/">Record stock and fund trades with an AI assistant</a></li><li><a href="/mcp/tools/transactions/">Investment transactions and cash</a></li><li><a href="/mcp/tools/income/">Dividends and statement reconciliation</a></li><li><a href="/guides/claude-mcp-net-worth-tracker/">Use Claude Code to read your portfolio and record a trade</a></li><li><a href="/guides/codex-investment-tracking/">Record stock and fund transactions with Codex</a></li><li><a href="/changelog/">Release history</a></li></ul></section>
     <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163">Download on the App Store</a></p>
   </div>
 <p class="page-updated container-narrow">Updated <time datetime="2026-12-12">2026-12-12</time></p>
@@ -214,6 +222,7 @@
         <a href="/mcp/">Local MCP</a>
         <a href="/privacy/">Privacy Policy</a>
         <a href="/support/">Support</a>
+        <a href="/guides/">Guides</a>
         <a href="/mcp/tools/">MCP tool reference</a>
         <a href="/changelog/">Release history</a>
         <a href="/llms.txt">llms.txt</a>

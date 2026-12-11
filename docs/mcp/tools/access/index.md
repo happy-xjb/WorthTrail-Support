@@ -62,7 +62,7 @@ Previews undoing an eligible change. The undo itself does not create a new rever
 Result fields (as applicable) · `status` · `preview`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `change_id` | string Required | From list_agent_changes. |
 | `confirmation` | string Optional | The code from this tool's preview. Omit it to get the preview. |
 
@@ -86,7 +86,7 @@ Previews submitting a backup to the private iCloud database. A newer cloud backu
 Result fields (as applicable) · `status` · `preview` · `change_id` · `can_undo`
 
 | Argument | Type and presence | Meaning, defaults and constraints |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `confirmation` | string Optional | The code from this tool's preview. Omit it to get the preview. |
 
 ### Example call · tools/call

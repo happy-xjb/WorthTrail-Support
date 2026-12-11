@@ -27,6 +27,7 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:locale" content="pt_PT">
   <meta property="og:title" content="Registar operações sobre ações e fundos com o Codex | WorthTrail">
   <meta property="og:description" content="Configure uma ligação Codex MCP local, verifique a sua carteira e reveja o histórico de uma transação de fundo antes de esta ser registada.">
   <meta property="og:url" content="https://worthtrail.app/pt-pt/guides/codex-investment-tracking/">
@@ -39,6 +40,7 @@
   <meta name="twitter:title" content="Registar operações sobre ações e fundos com o Codex | WorthTrail">
   <meta name="twitter:description" content="Configure uma ligação Codex MCP local, verifique a sua carteira e reveja o histórico de uma transação de fundo antes de esta ser registada.">
   <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
+  <meta name="twitter:image:alt" content="WorthTrail">
   <link rel="stylesheet" href="/assets/style.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -59,25 +61,7 @@
         "@id": "https://worthtrail.app/#application"
       },
       "datePublished": "2026-12-11",
-      "dateModified": "2026-12-11"
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Visão geral",
-          "item": "https://worthtrail.app/pt-pt/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Registar operações sobre ações e fundos com o Codex",
-          "item": "https://worthtrail.app/pt-pt/guides/codex-investment-tracking/"
-        }
-      ],
-      "@id": "https://worthtrail.app/pt-pt/guides/codex-investment-tracking/#breadcrumbs"
+      "dateModified": "2026-12-12"
     },
     {
       "@type": "FAQPage",
@@ -114,7 +98,31 @@
         "@id": "https://worthtrail.app/pt-pt/guides/codex-investment-tracking/#breadcrumbs"
       },
       "datePublished": "2026-12-11",
-      "dateModified": "2026-12-11"
+      "dateModified": "2026-12-12"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Visão geral",
+          "item": "https://worthtrail.app/pt-pt/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guias",
+          "item": "https://worthtrail.app/pt-pt/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Registar operações sobre ações e fundos com o Codex",
+          "item": "https://worthtrail.app/pt-pt/guides/codex-investment-tracking/"
+        }
+      ],
+      "@id": "https://worthtrail.app/pt-pt/guides/codex-investment-tracking/#breadcrumbs"
     }
   ]
 }</script>
@@ -189,7 +197,7 @@
       </details>
     </div>
   </header>
-<div class="container-narrow crumbs"><a href="/pt-pt/">Visão geral</a> / <span aria-current="page">Registar operações sobre ações e fundos com o Codex</span></div>
+<div class="container-narrow crumbs"><a href="/pt-pt/">Visão geral</a> / <a href="/pt-pt/guides/">Guias</a> / <span aria-current="page">Registar operações sobre ações e fundos com o Codex</span></div>
 <main>
   <header class="hero"><div class="hero-compact">
     <h1>Registar operações sobre ações e fundos com o Codex</h1>
@@ -198,10 +206,10 @@
   <div class="page-sections container-narrow"><section><h2>Configure Codex no seu computador</h2><ol><li>Abra Acesso de agentes em WorthTrail. Copie o endpoint e coloque o seu token na variável de ambiente <code>WORTHTRAIL_MCP_TOKEN</code> disponível para o seu processo Codex.</li><li>Adicione o seguinte à configuração do utilizador Codex (<code>~/.codex/config.toml</code>). Para um iPhone ou iPad, utilize o endereço apresentado em vez de localhost. Mantenha as credenciais no seu computador.</li><li>Abra uma sessão Codex local e marque <code>codex mcp list</code>. Peça para listar as posições e as suas moedas antes de registar o que quer que seja.</li></ol><pre><code>[mcp_servers.worthtrail]
 url = "http://127.0.0.1:47821/mcp"
 bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"</code></pre></section>
-<section><h2>Visualizar um resgate de fundos</h2><p>Pergunte “Combine este extrato com o meu fundo sob o Corretor B. Pré-visualize o resgate de 50 unidades a 1.20, taxa 0.50, na moeda do fundo.” Codex fornece o ID correspondente para <code>record_sell</code>. Verifique a data de execução e as restantes unidades. Com a gravação ativada, aprove a visualização e peça ao Codex para verificar a linha armazenada.</p><p>Para um ficheiro de instruções local, conceda à aplicação cliente acesso apenas ao ficheiro relevante. Peça um rascunho de linhas ambíguas antes de enviar qualquer chamada de gravação. <a href="https://developers.openai.com/codex/mcp/">Codex MCP configuração</a>.</p></section><section><h2>Perguntas frequentes</h2><h3>Ligar Codex dá autoridade comercial?</h3><p>Pode consultar e, com a gravação ativada, atualizar o seu livro-razão WorthTrail. O serviço não possui credenciais de negociação de corretagem.</p><h3>Porque é que uma chamada confirmada expirou?</h3><p>Verifique a sessão e o token atuais. Solicite uma nova vista, reveja novamente as linhas e envie o novo código com argumentos inalterados.</p></section><p class="availability">Os lotes de transações nativas chegaram ao Mac em 1.4.64. As sessões LAN iPhone e iPad chegaram às 1.4.65. Regras verificadas em 1.4.69.</p><section><h2>Guias relacionados</h2><ul><li><a href="/pt-pt/mcp/">Consultar o património e registar operações de investimento</a></li><li><a href="/pt-pt/guides/ai-investment-tracker/">Registar operações sobre ações e fundos com um assistente de IA</a></li><li><a href="/pt-pt/guides/bulk-investment-transactions/">Registar em lote as operações de um extrato da corretora</a></li><li><a href="/pt-pt/mcp/tools/transactions/">Operações de investimento e movimentos de numerário</a></li></ul></section>
+<section><h2>Visualizar um resgate de fundos</h2><p>Pergunte “Combine este extrato com o meu fundo sob o Corretor B. Pré-visualize o resgate de 50 unidades a 1.20, taxa 0.50, na moeda do fundo.” Codex fornece o ID correspondente para <code>record_sell</code>. Verifique a data de execução e as restantes unidades. Com a gravação ativada, aprove a visualização e peça ao Codex para verificar a linha armazenada.</p><p>Para um ficheiro de instruções local, conceda à aplicação cliente acesso apenas ao ficheiro relevante. Peça um rascunho de linhas ambíguas antes de enviar qualquer chamada de gravação. <a href="https://developers.openai.com/codex/mcp/">Codex MCP configuração</a>.</p></section><section><h2>Perguntas frequentes</h2><div class="faq-item"><h3>Ligar Codex dá autoridade comercial?</h3><p>Pode consultar e, com a gravação ativada, atualizar o seu livro-razão WorthTrail. O serviço não possui credenciais de negociação de corretagem.</p></div><div class="faq-item"><h3>Porque é que uma chamada confirmada expirou?</h3><p>Verifique a sessão e o token atuais. Solicite uma nova vista, reveja novamente as linhas e envie o novo código com argumentos inalterados.</p></div></section><p class="availability">Os lotes de transações nativas chegaram ao Mac em 1.4.64. As sessões LAN iPhone e iPad chegaram às 1.4.65. Regras verificadas em 1.4.69.</p><section><h2>Guias relacionados</h2><ul><li><a href="/pt-pt/mcp/">Consultar o património e registar operações de investimento</a></li><li><a href="/pt-pt/guides/ai-investment-tracker/">Registar operações sobre ações e fundos com um assistente de IA</a></li><li><a href="/pt-pt/guides/bulk-investment-transactions/">Registar em lote as operações de um extrato da corretora</a></li><li><a href="/pt-pt/mcp/tools/transactions/">Operações de investimento e movimentos de numerário</a></li></ul></section>
     <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163">Descarregar na App Store</a></p>
   </div>
-<p class="page-updated container-narrow">Atualizado em <time datetime="2026-12-11">2026-12-11</time></p>
+<p class="page-updated container-narrow">Atualizado em <time datetime="2026-12-12">2026-12-12</time></p>
 </main>
   <footer class="site-footer">
     <div class="container">
@@ -213,6 +221,7 @@ bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"</code></pre></section>
         <a href="/pt-pt/mcp/">MCP local</a>
         <a href="/pt-pt/privacy/">Política de Privacidade</a>
         <a href="/pt-pt/support/">Suporte</a>
+        <a href="/pt-pt/guides/">Guias</a>
         <a href="/pt-pt/mcp/tools/">Referência das ferramentas MCP</a>
         <a href="/pt-pt/changelog/">Histórico de versões</a>
         <a href="/pt-pt/llms.txt">llms.txt</a>

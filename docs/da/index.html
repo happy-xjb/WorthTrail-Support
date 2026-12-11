@@ -30,6 +30,7 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:locale" content="da_DK">
   <meta property="og:title" content="Formue og investeringer | WorthTrail">
   <meta property="og:description" content="Saml beholdninger, likvidkonti, tidsindskud og gæld på din enhed. Følg afkast, udbytter og dit FIRE-mål på tværs af valutaer.">
   <meta property="og:url" content="https://worthtrail.app/da/">
@@ -42,6 +43,7 @@
   <meta name="twitter:title" content="Formue og investeringer | WorthTrail">
   <meta name="twitter:description" content="Saml beholdninger, likvidkonti, tidsindskud og gæld på din enhed. Følg afkast, udbytter og dit FIRE-mål på tværs af valutaer.">
   <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
+  <meta name="twitter:image:alt" content="WorthTrail">
   <link rel="stylesheet" href="/assets/style.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -49,14 +51,14 @@
     {
       "@type": "SoftwareApplication",
       "@id": "https://worthtrail.app/#application",
+      "alternateName": "WorthTrail: Net Worth Tracker",
       "releaseNotes": "https://worthtrail.app/da/changelog/",
       "publisher": {
         "@id": "https://worthtrail.app/#publisher"
       },
       "name": "WorthTrail",
-      "inLanguage": "da",
       "applicationCategory": "FinanceApplication",
-      "operatingSystem": "iOS 17+, iPadOS 17+, macOS 14+",
+      "operatingSystem": "iOS, iPadOS, macOS",
       "url": "https://worthtrail.app/",
       "downloadUrl": "https://apps.apple.com/app/id6777620163",
       "installUrl": "https://apps.apple.com/app/id6777620163",
@@ -85,12 +87,68 @@
         "Fordeling & Rebalancering: Gruppér efter konto, familiemedlem, sektor eller region og beregn målvægte.",
         "Lokale AI-agenter (MCP): Se din formue og registrer handler (MCP)."
       ],
-      "offers": {
-        "@type": "Offer",
-        "name": "Gratis (Alle funktioner, op til 10 poster)",
-        "price": "0",
-        "priceCurrency": "USD"
-      }
+      "offers": [
+        {
+          "@type": "Offer",
+          "@id": "https://worthtrail.app/#offer-us-free",
+          "name": "Gratis (Alle funktioner, op til 10 poster)",
+          "price": "0",
+          "priceCurrency": "USD",
+          "eligibleRegion": {
+            "@type": "Country",
+            "name": "US"
+          },
+          "url": "https://apps.apple.com/us/app/id6777620163"
+        },
+        {
+          "@type": "Offer",
+          "@id": "https://worthtrail.app/#offer-us-monthly",
+          "name": "WorthTrail Pro Månedlig (Ubegrænsede aktiver)",
+          "price": "2.99",
+          "priceCurrency": "USD",
+          "eligibleRegion": {
+            "@type": "Country",
+            "name": "US"
+          },
+          "url": "https://apps.apple.com/us/app/id6777620163",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "2.99",
+            "priceCurrency": "USD",
+            "billingDuration": "P1M"
+          }
+        },
+        {
+          "@type": "Offer",
+          "@id": "https://worthtrail.app/#offer-us-yearly",
+          "name": "WorthTrail Pro Årlig (Ubegrænsede aktiver)",
+          "price": "19.99",
+          "priceCurrency": "USD",
+          "eligibleRegion": {
+            "@type": "Country",
+            "name": "US"
+          },
+          "url": "https://apps.apple.com/us/app/id6777620163",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "19.99",
+            "priceCurrency": "USD",
+            "billingDuration": "P1Y"
+          }
+        },
+        {
+          "@type": "Offer",
+          "@id": "https://worthtrail.app/#offer-us-lifetime",
+          "name": "WorthTrail Pro Livstid (Engangskøb, ubegrænsede aktiver)",
+          "price": "49.99",
+          "priceCurrency": "USD",
+          "eligibleRegion": {
+            "@type": "Country",
+            "name": "US"
+          },
+          "url": "https://apps.apple.com/us/app/id6777620163"
+        }
+      ]
     },
     {
       "@type": "WebSite",
@@ -219,7 +277,7 @@
         <div class="hero-trust">
           <span>Intet banklogin / intet Plaid</span>
           <span>Alle funktioner gratis (op til 10 poster)</span>
-          <span>Engangskøb muligt ($49,99)</span>
+          <span>Engangskøb muligt (US$49.99)</span>
           <span>WorthTrail 1.4.69 (iOS)</span>
         </div>
       </div>
@@ -238,11 +296,11 @@
         <div class="kpi-lbl">Aldrig bank- eller mæglerlogin</div>
       </div>
       <div class="kpi-item">
-        <div class="kpi-val nums">45+ sprog</div>
+        <div class="kpi-val nums">44 sprog</div>
         <div class="kpi-lbl">Automatisk valutaomregning</div>
       </div>
       <div class="kpi-item">
-        <div class="kpi-val nums">$49,99 én gang</div>
+        <div class="kpi-val nums">US$49.99 én gang</div>
         <div class="kpi-lbl">Valgfrit livstidskøb</div>
       </div>
       <div class="kpi-item">
@@ -349,7 +407,7 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="pricing">
       <div class="container">
         <div class="section-head">
           <p class="eyebrow">Gennemsigtige vilkår</p>
@@ -359,26 +417,28 @@
         <div class="pricing-grid">
           <div class="plan">
             <div class="plan-tag">Gratis</div>
-            <div class="plan-price nums">$0</div>
+            <div class="plan-price nums">US$0</div>
             <p>Op til 10 poster (aktiver, kontantkonti og forpligtelser samlet). Alle funktioner uden prøvefælder.</p>
           </div>
           <div class="plan">
             <div class="plan-tag">Pro-abonnement</div>
-            <div class="plan-price nums">$19,99 <span>/ år</span></div>
-            <p>Ubegrænsede aktiver og forpligtelser. Også månedligt til $2,99/md. (lokale DKK-priser i App Store).</p>
+            <div class="plan-price nums">US$19.99 <span>/ år</span></div>
+            <p>Ubegrænsede aktiver og forpligtelser. Også månedligt til US$2.99/md.</p>
           </div>
           <div class="plan featured">
             <div class="plan-tag">Pro Livstid</div>
-            <div class="plan-price nums">$49,99 <span>engangskøb</span></div>
-            <p>Betal én gang for ubegrænsede aktiver for altid. Regionale priser tilpasses af Apple i 175 butikker.</p>
+            <div class="plan-price nums">US$49.99 <span>engangskøb</span></div>
+            <p>Betal én gang for ubegrænsede aktiver for altid.</p>
           </div>
         </div>
+        <p class="pricing-note">Amerikanske referencepriser. Priserne i App Store kan variere efter region, valutakurs og skatter. Prisen i App Store er gældende.</p>
       </div>
     </section>
 
     <section class="section-compact">
       <div class="container">
         <h2>Udforsk mere</h2>
+        <p><a href="/da/guides/">Vejledninger til investeringer og MCP</a></p>
         <ul>
           <li><a href="/da/faq/">Ofte stillede spørgsmål &amp; produktfakta</a> — aktivdækning, datakilder, privatliv og priser.</li>
           <li><a href="/da/vs/">WorthTrail vs Monarch Money, Copilot Money, Kubera &amp; regneark</a> — ærlig sammenligning side om side.</li>
@@ -401,6 +461,7 @@
         <a href="/da/mcp/">Lokal MCP</a>
         <a href="/da/privacy/">Privatlivspolitik</a>
         <a href="/da/support/">Support</a>
+        <a href="/da/guides/">Vejledninger</a>
         <a href="/da/mcp/tools/">Oversigt over MCP-værktøjer</a>
         <a href="/da/changelog/">Versionshistorik</a>
         <a href="/da/llms.txt">llms.txt</a>

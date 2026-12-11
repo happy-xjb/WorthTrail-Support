@@ -5,7 +5,7 @@ Suivi du patrimoine et des placements
 # Suivez votre patrimoine sans connexion bancaire
 
 Rassemblez positions, liquidités, dépôts à terme et dettes dans un registre sur votre appareil. Suivez les gains et pertes, les dividendes et votre objectif FIRE dans plusieurs devises.
-[Télécharger sur l’App Store](https://apps.apple.com/app/id6777620163) [Comparer les alternatives](https://worthtrail.app/fr/vs/) Sans connexion bancaire ni Plaid Toutes les fonctions gratuites (jusqu’à 10 éléments) Option achat unique (49,99 $) WorthTrail 1.4.69 (iOS) Zéro Plaid Aucun identifiant bancaire ou courtier 45+ langues Conversion multidevise automatique 49,99 $ unique Déblocage à vie en un seul paiement MCP local Serveur d’agents IA (Mac & LAN iOS)
+[Télécharger sur l’App Store](https://apps.apple.com/app/id6777620163) [Comparer les alternatives](https://worthtrail.app/fr/vs/) Sans connexion bancaire ni Plaid Toutes les fonctions gratuites (jusqu’à 10 éléments) Option achat unique (US$49.99) WorthTrail 1.4.69 (iOS) Zéro Plaid Aucun identifiant bancaire ou courtier 44 langues Conversion multidevise automatique US$49.99 unique Déblocage à vie en un seul paiement MCP local Serveur d’agents IA (Mac & LAN iOS)
 
 Dans WorthTrail
 
@@ -50,17 +50,21 @@ Tarification transparente
 ## Toutes les fonctions sont gratuites. Payez uniquement au-delà de 10 éléments.
 
 Synchro iCloud, dividendes, FIRE, rééquilibrage, rapports, widgets et MCP local sont inclus gratuitement. WorthTrail Pro lève uniquement la limite de 10 éléments.
-Gratuit 0 $
+Gratuit US$0
 
 Jusqu’à 10 éléments (actifs, comptes espèces et dettes cumulés). Toutes les fonctions incluses, sans piège d’essai.
-Abonnement Pro 19,99 $ / an
+Abonnement Pro US$19.99 / an
 
-Actifs et dettes illimités. Aussi disponible à 2,99 $/mois (prix en euros ajustés dans l’App Store).
-Pro À vie 49,99 $ une fois
+Actifs et dettes illimités. Aussi disponible à US$2.99/mois.
+Pro À vie US$49.99 une fois
 
-Paiement unique pour des actifs illimités à vie. Tarifs régionaux harmonisés par Apple dans 175 pays.
+Paiement unique pour des actifs illimités à vie.
+
+Tarifs de référence aux États-Unis. Les prix varient selon la région, le taux de change et les taxes de l’App Store. Le prix affiché dans l’App Store fait foi.
 
 ## Aller plus loin
+
+[Guides du suivi des placements et de MCP](https://worthtrail.app/fr/guides/)
 
 - [Questions fréquentes et faits produit](https://worthtrail.app/fr/faq/) — actifs pris en charge, sources de données, confidentialité et tarifs.
 - [WorthTrail vs Monarch Money, Copilot Money, Kubera et tableurs](https://worthtrail.app/fr/vs/) — comparatif objectif côte à côte.

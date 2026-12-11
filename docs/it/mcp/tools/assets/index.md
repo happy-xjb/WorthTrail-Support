@@ -64,7 +64,7 @@ Questo strumento mostra un'anteprima prima di registrare la seguente modifica: c
 Campi dei risultati (se applicabile) · `status` · `preview` · `change_id` · `can_undo` · `asset_id`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `currency` | string Obbligatorio | Codice valuta ISO. |
 | `name` | string Obbligatorio | Nome della risorsa. maxLength = 100 / minLength = 1 |
 | `price` | number Obbligatorio | Valore attuale per unità. exclusiveMinimum = 0 |
@@ -99,7 +99,7 @@ Questo strumento mostra un'anteprima prima di registrare la seguente modifica: a
 Campi dei risultati (se applicabile) · `status` · `preview` · `change_id` · `can_undo` · `asset_id`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `quantity` | number Obbligatorio | Unità detenute. exclusiveMinimum = 0 |
 | `result_id` | string Obbligatorio | Da search_assets, come yahooFinance-ETN. |
 | `allow_duplicate` | boolean Facoltativo | Il valore predefinito è false, che rifiuta un elenco già detenuto. true aggiunge una posizione separata della stessa inserzione, come quella in un altro account. |
@@ -134,7 +134,7 @@ Controlli prima della registrazione fino a 50 posizioni di apertura quotate. Un 
 Campi dei risultati (se applicabile) · `status` · `preview` · `change_id` · `can_undo` · `asset_ids`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `items` | array[object] Obbligatorio |  maxItems = 50 / minItems = 1 |
 | `items[].quantity` | number Obbligatorio | Unità detenute. exclusiveMinimum = 0 |
 | `items[].result_id` | string Obbligatorio | Da search_assets, come yahooFinance-ETN. |
@@ -174,7 +174,7 @@ Questo strumento mostra un'anteprima prima di registrare la seguente modifica: c
 Campi dei risultati (se applicabile) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obbligatorio | Una posizione aperta (non contanti o deposito a termine), da list_positions. |
 | `cash_account_id` | string Facoltativo | Conto contanti opzionale nella stessa valuta in cui vengono ricevuti i proventi. |
 | `date` | string Facoltativo | Quando è successo: ISO 8601 (ora locale se non c'è differenza), o YYYY-MM-DD per mezzogiorno di quel giorno. Impostazioni predefinite ad ora. Non può essere nel futuro. |
@@ -204,7 +204,7 @@ Questo strumento mostra un'anteprima prima di registrare la seguente modifica: c
 Campi dei risultati (se applicabile) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obbligatorio | Da list_positions. |
 | `confirmation` | string Facoltativo | Il codice dall'anteprima di questo strumento. Omettilo per ottenere l'anteprima. |
 
@@ -228,7 +228,7 @@ Questo strumento mostra un'anteprima prima di registrare la seguente modifica: e
 Campi dei risultati (se applicabile) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obbligatorio | Il bene valutato manualmente. |
 | `record_id` | string Obbligatorio | Da list_asset_prices. |
 | `confirmation` | string Facoltativo | Il codice dall'anteprima di questo strumento. Omettilo per ottenere l'anteprima. |
@@ -254,7 +254,7 @@ Questo strumento mostra un'anteprima prima di registrare la seguente modifica: e
 Campi dei risultati (se applicabile) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `group_id` | string Obbligatorio | Da list_tags. |
 | `confirmation` | string Facoltativo | Il codice dall'anteprima di questo strumento. Omettilo per ottenere l'anteprima. |
 
@@ -278,7 +278,7 @@ La risposta contiene la cronologia dei prezzi e gli ID record per un bene valuta
 Campi dei risultati (se applicabile) · `asset` · `currency` · `current_price` · `prices`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obbligatorio | Un bene valutato manualmente, da list_positions. |
 
 ### Esempio di chiamata · tools/call
@@ -301,7 +301,7 @@ La risposta contiene posizioni chiuse e depositi regolati con date di chiusura e
 Campi dei risultati (se applicabile) · `positions` · `next_offset`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `end_date` | string Facoltativo | Chiuso entro questo giorno. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `limit` | integer Facoltativo | Il valore predefinito è 200. maximum = 2000 / minimum = 1 |
 | `offset` | integer Facoltativo | Righe da saltare, per la pagina successiva. Il valore predefinito è 0. minimum = 0 |
@@ -327,7 +327,7 @@ La risposta contiene una cronologia per pagine delle attività e passività elim
 Campi dei risultati (se applicabile) · `records` · `next_offset`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `limit` | integer Facoltativo | Il valore predefinito è 200. maximum = 2000 / minimum = 1 |
 | `offset` | integer Facoltativo | Righe da saltare, per la pagina successiva. Il valore predefinito è 0. minimum = 0 |
 
@@ -370,7 +370,7 @@ Questo strumento mostra un'anteprima prima di registrare la seguente modifica: u
 Campi dei risultati (se applicabile) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obbligatorio | Un bene valutato manualmente, da list_positions. |
 | `price` | number Obbligatorio | Valore per unità nella valuta dell'asset. exclusiveMinimum = 0 |
 | `date` | string Facoltativo | Il giorno, YYYY-MM-DD. Impostazioni predefinite ad oggi; non può essere in futuro o prima che la risorsa fosse aggiunta. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -397,7 +397,7 @@ Questo strumento mostra un'anteprima prima di registrare la seguente modifica: c
 Campi dei risultati (se applicabile) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `name` | string Obbligatorio | Nome del gruppo, ad esempio Conto o Rischio. maxLength = 50 / minLength = 1 |
 | `tags` | array[string] Obbligatorio | I tag del gruppo, in ordine. maxItems = 50 / minItems = 1 |
 | `group_id` | string Facoltativo | Gruppo opzionale da modificare, da list_tags. |
@@ -427,7 +427,7 @@ La risposta contiene strumenti di mercato abbinati e ID dei risultati. La fonte 
 Campi dei risultati (se applicabile) · `results`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `query` | string Obbligatorio | Un simbolo o un nome, ad esempio AAPL, D o 贵州茅台. maxLength = 100 / minLength = 1 |
 | `currency` | string Facoltativo | Filtro valuta opzionale nei risultati di ricerca. |
 | `source` | string Facoltativo | Filtro opzionale dell'origine dati per cercare solo tale origine. yahooFinance · webull · binance · okx · twse · sinaFinance · bankWealth |
@@ -453,7 +453,7 @@ Questo strumento mostra un'anteprima prima di registrare la seguente modifica: m
 Campi dei risultati (se applicabile) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obbligatorio | Da list_positions. |
 | `added_date` | string Facoltativo | Quando hai iniziato a detenere il bene (inizio del saldo di un conto in contanti), ISO 8601 o YYYY-MM-DD (mezzogiorno ora locale). Può muoversi prima o dopo solo fino alla prima operazione o entrata in contanti. Lo spostamento non sposta l'operazione che ha aperto la posizione; cambialo con update_transaction. |
 | `name` | string Facoltativo | Nuovo nome. Per un asset di mercato una stringa vuota rimanda al nome del mercato. maxLength = 100 |
@@ -482,7 +482,7 @@ Questo strumento mostra un'anteprima prima di registrare la seguente modifica: m
 Campi dei risultati (se applicabile) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obbligatorio | Una posizione chiusa, da list_closed_positions. |
 | `date` | string Facoltativo | Quando è successo: ISO 8601 (ora locale se non c'è differenza), o YYYY-MM-DD per mezzogiorno di quel giorno. Impostazioni predefinite ad ora. Non può essere nel futuro. |
 | `fee` | number | null Facoltativo | Commissione di transazione di chiusura aggiornata nella valuta della posizione; passa null per cancellare. Si applica solo quando esiste un'operazione di chiusura. minimum = 0 |

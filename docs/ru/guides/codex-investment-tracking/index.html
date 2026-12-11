@@ -27,6 +27,7 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:locale" content="ru_RU">
   <meta property="og:title" content="Как записать сделки с акциями и фондами через Codex | WorthTrail">
   <meta property="og:description" content="Настройте локальное соединение Codex MCP, проверьте свой портфель и просмотрите исторические транзакции с фондами, прежде чем они будут записаны.">
   <meta property="og:url" content="https://worthtrail.app/ru/guides/codex-investment-tracking/">
@@ -39,6 +40,7 @@
   <meta name="twitter:title" content="Как записать сделки с акциями и фондами через Codex | WorthTrail">
   <meta name="twitter:description" content="Настройте локальное соединение Codex MCP, проверьте свой портфель и просмотрите исторические транзакции с фондами, прежде чем они будут записаны.">
   <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
+  <meta name="twitter:image:alt" content="WorthTrail">
   <link rel="stylesheet" href="/assets/style.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -59,25 +61,7 @@
         "@id": "https://worthtrail.app/#application"
       },
       "datePublished": "2026-12-11",
-      "dateModified": "2026-12-11"
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Обзор",
-          "item": "https://worthtrail.app/ru/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Как записать сделки с акциями и фондами через Codex",
-          "item": "https://worthtrail.app/ru/guides/codex-investment-tracking/"
-        }
-      ],
-      "@id": "https://worthtrail.app/ru/guides/codex-investment-tracking/#breadcrumbs"
+      "dateModified": "2026-12-12"
     },
     {
       "@type": "FAQPage",
@@ -114,7 +98,31 @@
         "@id": "https://worthtrail.app/ru/guides/codex-investment-tracking/#breadcrumbs"
       },
       "datePublished": "2026-12-11",
-      "dateModified": "2026-12-11"
+      "dateModified": "2026-12-12"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Обзор",
+          "item": "https://worthtrail.app/ru/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Руководства",
+          "item": "https://worthtrail.app/ru/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Как записать сделки с акциями и фондами через Codex",
+          "item": "https://worthtrail.app/ru/guides/codex-investment-tracking/"
+        }
+      ],
+      "@id": "https://worthtrail.app/ru/guides/codex-investment-tracking/#breadcrumbs"
     }
   ]
 }</script>
@@ -189,7 +197,7 @@
       </details>
     </div>
   </header>
-<div class="container-narrow crumbs"><a href="/ru/">Обзор</a> / <span aria-current="page">Как записать сделки с акциями и фондами через Codex</span></div>
+<div class="container-narrow crumbs"><a href="/ru/">Обзор</a> / <a href="/ru/guides/">Руководства</a> / <span aria-current="page">Как записать сделки с акциями и фондами через Codex</span></div>
 <main>
   <header class="hero"><div class="hero-compact">
     <h1>Как записать сделки с акциями и фондами через Codex</h1>
@@ -198,10 +206,10 @@
   <div class="page-sections container-narrow"><section><h2>Настройте Codex на своем компьютере</h2><ol><li>Откройте Доступ агентов в WorthTrail. Скопируйте конечную точку и поместите ее токен в переменную среды <code>WORTHTRAIL_MCP_TOKEN</code>, доступную вашему процессу Codex.</li><li>Добавьте следующее в вашу пользовательскую конфигурацию Codex (<code>~/.codex/config.toml</code>). Для iPhone или iPad используйте отображаемый адрес вместо localhost. Сохраните учетные данные на своем компьютере.</li><li>Откройте локальный сеанс Codex и проверьте <code>codex mcp list</code>. Попросите его перечислить позиции и их валюты, прежде чем что-либо записывать.</li></ol><pre><code>[mcp_servers.worthtrail]
 url = "http://127.0.0.1:47821/mcp"
 bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"</code></pre></section>
-<section><h2>Предварительный просмотр погашения фонда</h2><p>Спросите: «Сопоставьте этот отчет с моим фондом под управлением брокера B. Предварительный погашение 50 паев по цене 1.20, комиссия 0.50 в валюте фонда». Codex передает совпадающий идентификатор в <code>record_sell</code>. Проверьте дату выполнения и оставшиеся единицы. Включив запись, подтвердите предварительный просмотр и попросите Codex проверить сохраненную строку.</p><p>Для локального файла операторов предоставьте клиентскому приложению доступ только к соответствующему файлу. Прежде чем отправлять запросы на запись, попросите черновик неоднозначных строк. <a href="https://developers.openai.com/codex/mcp/">Codex MCP конфигурация</a>.</p></section><section><h2>Часто задаваемые вопросы</h2><h3>Дает ли подключение Codex торговые полномочия?</h3><p>Он может запрашивать и, при включенной записи, обновлять ваш реестр WorthTrail. Сервис не имеет учетных данных брокерской торговли.</p><h3>Почему срок действия подтвержденного звонка истек?</h3><p>Проверьте текущий сеанс и токен. Запросите новый предварительный просмотр, еще раз просмотрите строки и отправьте новый код с неизмененными аргументами.</p></section><p class="availability">Собственные пакеты транзакций прибыли на Mac в 1.4.64. Сеансы iPhone и iPad LAN прибыли в 1.4.65. Правила проверены на соответствие 1.4.69.</p><section><h2>Материалы по теме</h2><ul><li><a href="/ru/mcp/">Просмотр активов и учёт инвестиционных сделок</a></li><li><a href="/ru/guides/ai-investment-tracker/">Как записать сделки с акциями и фондами с помощью ИИ</a></li><li><a href="/ru/guides/bulk-investment-transactions/">Как внести сделки из брокерского отчёта одним пакетом</a></li><li><a href="/ru/mcp/tools/transactions/">Сделки и движение денежных средств</a></li></ul></section>
+<section><h2>Предварительный просмотр погашения фонда</h2><p>Спросите: «Сопоставьте этот отчет с моим фондом под управлением брокера B. Предварительный погашение 50 паев по цене 1.20, комиссия 0.50 в валюте фонда». Codex передает совпадающий идентификатор в <code>record_sell</code>. Проверьте дату выполнения и оставшиеся единицы. Включив запись, подтвердите предварительный просмотр и попросите Codex проверить сохраненную строку.</p><p>Для локального файла операторов предоставьте клиентскому приложению доступ только к соответствующему файлу. Прежде чем отправлять запросы на запись, попросите черновик неоднозначных строк. <a href="https://developers.openai.com/codex/mcp/">Codex MCP конфигурация</a>.</p></section><section><h2>Часто задаваемые вопросы</h2><div class="faq-item"><h3>Дает ли подключение Codex торговые полномочия?</h3><p>Он может запрашивать и, при включенной записи, обновлять ваш реестр WorthTrail. Сервис не имеет учетных данных брокерской торговли.</p></div><div class="faq-item"><h3>Почему срок действия подтвержденного звонка истек?</h3><p>Проверьте текущий сеанс и токен. Запросите новый предварительный просмотр, еще раз просмотрите строки и отправьте новый код с неизмененными аргументами.</p></div></section><p class="availability">Собственные пакеты транзакций прибыли на Mac в 1.4.64. Сеансы iPhone и iPad LAN прибыли в 1.4.65. Правила проверены на соответствие 1.4.69.</p><section><h2>Материалы по теме</h2><ul><li><a href="/ru/mcp/">Просмотр активов и учёт инвестиционных сделок</a></li><li><a href="/ru/guides/ai-investment-tracker/">Как записать сделки с акциями и фондами с помощью ИИ</a></li><li><a href="/ru/guides/bulk-investment-transactions/">Как внести сделки из брокерского отчёта одним пакетом</a></li><li><a href="/ru/mcp/tools/transactions/">Сделки и движение денежных средств</a></li></ul></section>
     <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163">Скачать в App Store</a></p>
   </div>
-<p class="page-updated container-narrow">Обновлено <time datetime="2026-12-11">2026-12-11</time></p>
+<p class="page-updated container-narrow">Обновлено <time datetime="2026-12-12">2026-12-12</time></p>
 </main>
   <footer class="site-footer">
     <div class="container">
@@ -213,6 +221,7 @@ bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"</code></pre></section>
         <a href="/ru/mcp/">Локальный MCP</a>
         <a href="/ru/privacy/">Политика конфиденциальности</a>
         <a href="/ru/support/">Поддержка</a>
+        <a href="/ru/guides/">Руководства</a>
         <a href="/ru/mcp/tools/">Справочник инструментов MCP</a>
         <a href="/ru/changelog/">История версий</a>
         <a href="/ru/llms.txt">llms.txt</a>

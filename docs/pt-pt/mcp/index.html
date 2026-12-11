@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Consultar o património e registar operações de investimento | WorthTrail MCP</title>
-  <meta name="description" content="O WorthTrail inclui um servidor MCP Streamable HTTP local no Mac (localhost) e no iPhone/iPad (sessão LAN para Windows ou Mac) para Claude Code e Codex com confirmação em dois passos.">
+  <title>Ligar Claude e Codex localmente | WorthTrail MCP</title>
+  <meta name="description" content="Ligue Claude ou Codex ao WorthTrail por MCP no Mac ou na rede privada no iPhone e iPad. Reveja a pré-visualização antes de registar alterações.">
   <link rel="canonical" href="https://worthtrail.app/pt-pt/mcp/">
   <link rel="alternate" hreflang="en" href="https://worthtrail.app/mcp/">
   <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/mcp/">
@@ -27,8 +27,9 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="WorthTrail">
-  <meta property="og:title" content="Consultar o património e registar operações de investimento | WorthTrail MCP">
-  <meta property="og:description" content="O WorthTrail inclui um servidor MCP Streamable HTTP local no Mac (localhost) e no iPhone/iPad (sessão LAN para Windows ou Mac) para Claude Code e Codex com confirmação em dois passos.">
+  <meta property="og:locale" content="pt_PT">
+  <meta property="og:title" content="Ligar Claude e Codex localmente | WorthTrail MCP">
+  <meta property="og:description" content="Ligue Claude ou Codex ao WorthTrail por MCP no Mac ou na rede privada no iPhone e iPad. Reveja a pré-visualização antes de registar alterações.">
   <meta property="og:url" content="https://worthtrail.app/pt-pt/mcp/">
   <meta property="og:image" content="https://worthtrail.app/assets/share.png">
   <meta property="og:image:type" content="image/png">
@@ -36,9 +37,10 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="WorthTrail">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Consultar o património e registar operações de investimento | WorthTrail MCP">
-  <meta name="twitter:description" content="O WorthTrail inclui um servidor MCP Streamable HTTP local no Mac (localhost) e no iPhone/iPad (sessão LAN para Windows ou Mac) para Claude Code e Codex com confirmação em dois passos.">
+  <meta name="twitter:title" content="Ligar Claude e Codex localmente | WorthTrail MCP">
+  <meta name="twitter:description" content="Ligue Claude ou Codex ao WorthTrail por MCP no Mac ou na rede privada no iPhone e iPad. Reveja a pré-visualização antes de registar alterações.">
   <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
+  <meta name="twitter:image:alt" content="WorthTrail">
   <link rel="stylesheet" href="/assets/style.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -47,7 +49,7 @@
       "@type": "TechArticle",
       "inLanguage": "pt-PT",
       "headline": "Consultar o património e registar operações de investimento",
-      "description": "O WorthTrail inclui um servidor MCP Streamable HTTP local no Mac (localhost) e no iPhone/iPad (sessão LAN para Windows ou Mac) para Claude Code e Codex com confirmação em dois passos.",
+      "description": "Ligue Claude ou Codex ao WorthTrail por MCP no Mac ou na rede privada no iPhone e iPad. Reveja a pré-visualização antes de registar alterações.",
       "url": "https://worthtrail.app/pt-pt/mcp/",
       "@id": "https://worthtrail.app/pt-pt/mcp/#article",
       "mainEntityOfPage": {
@@ -63,17 +65,38 @@
       "dateModified": "2026-12-12"
     },
     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Visão geral",
+          "item": "https://worthtrail.app/pt-pt/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Consultar o património e registar operações de investimento",
+          "item": "https://worthtrail.app/pt-pt/mcp/"
+        }
+      ],
+      "@id": "https://worthtrail.app/pt-pt/mcp/#breadcrumbs"
+    },
+    {
       "@type": "WebPage",
       "@id": "https://worthtrail.app/pt-pt/mcp/#page",
       "url": "https://worthtrail.app/pt-pt/mcp/",
-      "name": "Consultar o património e registar operações de investimento | WorthTrail MCP",
-      "description": "O WorthTrail inclui um servidor MCP Streamable HTTP local no Mac (localhost) e no iPhone/iPad (sessão LAN para Windows ou Mac) para Claude Code e Codex com confirmação em dois passos.",
+      "name": "Ligar Claude e Codex localmente | WorthTrail MCP",
+      "description": "Ligue Claude ou Codex ao WorthTrail por MCP no Mac ou na rede privada no iPhone e iPad. Reveja a pré-visualização antes de registar alterações.",
       "inLanguage": "pt-PT",
       "isPartOf": {
         "@id": "https://worthtrail.app/#website"
       },
       "about": {
         "@id": "https://worthtrail.app/#application"
+      },
+      "breadcrumb": {
+        "@id": "https://worthtrail.app/pt-pt/mcp/#breadcrumbs"
       },
       "datePublished": "2026-11-27",
       "dateModified": "2026-12-12"
@@ -214,15 +237,11 @@
     <section>
       <h2>Como ligar</h2>
       <p>Abra <strong>WorthTrail &rarr; Definições &rarr; Acesso de agentes</strong> no Mac, iPhone ou iPad, ative o acesso e copie o prompt de configuração (ou partilhe-o com o computador). No Mac use <code>http://127.0.0.1:47821/mcp</code>; ao ligar de Windows ou Mac para iPhone/iPad substitua <code>127.0.0.1</code> pelo IP local mostrado em Definições (no Windows: <code>%USERPROFILE%\.claude.json</code> ou <code>%USERPROFILE%\.codex\config.toml</code>). Para o Codex, guarde o token na variável de ambiente <code>WORTHTRAIL_MCP_TOKEN</code>.</p>
-
-      <h3>Claude Code</h3>
-      <pre><code>claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/mcp \
-  --header "Authorization: Bearer YOUR_TOKEN"</code></pre>
-
-      <h3>Codex (<code>~/.codex/config.toml</code>)</h3>
-      <pre><code>[mcp_servers.worthtrail]
-url = "http://127.0.0.1:47821/mcp"
-bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"</code></pre>
+      <h3>Claude Code</h3><pre><code>claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/mcp \
+  --header &quot;Authorization: Bearer YOUR_TOKEN&quot;</code></pre>
+<h3>Codex</h3><p><code>~/.codex/config.toml</code> · <code>%USERPROFILE%\.codex\config.toml</code></p><pre><code>[mcp_servers.worthtrail]
+url = &quot;http://127.0.0.1:47821/mcp&quot;
+bearer_token_env_var = &quot;WORTHTRAIL_MCP_TOKEN&quot;</code></pre>
     </section>
 
     <section>
@@ -282,6 +301,7 @@ bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"</code></pre>
         <a href="/pt-pt/vs/">Comparar</a>
         <a href="/pt-pt/privacy/">Política de Privacidade</a>
         <a href="/pt-pt/support/">Suporte</a>
+        <a href="/pt-pt/guides/">Guias</a>
         <a href="/pt-pt/mcp/tools/">Referência das ferramentas MCP</a>
         <a href="/pt-pt/changelog/">Histórico de versões</a>
         <a href="/pt-pt/llms.txt">llms.txt</a>
@@ -290,5 +310,6 @@ bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"</code></pre>
       <p class="disclaimer">O WorthTrail destina-se apenas ao registo e análise pessoal do património e não presta aconselhamento financeiro. Os dados de mercado podem estar atrasados, incompletos ou imprecisos. Consulte sempre as suas contas e extratos oficiais.</p>
     </div>
   </footer>
+
 </body>
 </html>

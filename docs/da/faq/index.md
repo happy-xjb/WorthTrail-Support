@@ -48,7 +48,7 @@ Dine data gemmes lokalt på din enhed via Apple SwiftData. Valgfri synkroniserin
 
 ## Hvordan fungerer priserne? Findes der et engangskøb?
 
-Ja. Gratisversionen indeholder alle funktioner op til 10 poster (aktiver, kontanter og forpligtelser samlet). WorthTrail Pro fjerner kun 10-postersgrænsen: US$2,99/md., US$19,99/år eller US$49,99 engangskøb (lokale DKK-priser i App Store).
+Ja. Gratisversionen indeholder alle funktioner op til 10 poster (aktiver, kontanter og forpligtelser samlet). WorthTrail Pro fjerner kun 10-postersgrænsen: US$2.99/md., US$19.99/år eller US$49.99 engangskøb. Amerikanske referencepriser. Priserne i App Store kan variere efter region, valutakurs og skatter. Prisen i App Store er gældende.
 
 ## Hvilke aktivtyper og markeder understøttes?
 

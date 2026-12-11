@@ -48,7 +48,7 @@ Tietosi tallennetaan paikallisesti laitteellesi Apple SwiftDatalla. Valinnainen 
 
 ## Miten hinnoittelu toimii? Onko kertaosto mahdollinen?
 
-Kyllä. Ilmaisversio sisältää kaikki ominaisuudet enintään 10 kohteelle (omaisuuserät, käteinen ja velat yhteensä). WorthTrail Pro poistaa vain 10 kohteen rajan: US$2,99/kk, US$19,99/vuosi tai US$49,99 elinikäinen kertaosto (eurohinnat App Storessa).
+Kyllä. Ilmaisversio sisältää kaikki ominaisuudet enintään 10 kohteelle (omaisuuserät, käteinen ja velat yhteensä). WorthTrail Pro poistaa vain 10 kohteen rajan: US$2.99/kk, US$19.99/vuosi tai US$49.99 elinikäinen kertaosto. Yhdysvaltain viitehinnat. App Storen hinnat voivat vaihdella alueittain valuuttakurssien ja verojen vuoksi. App Storessa näkyvä hinta on voimassa.
 
 ## Mitä omaisuuslajeja ja markkinoita tuetaan?
 

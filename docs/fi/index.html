@@ -30,6 +30,7 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:locale" content="fi_FI">
   <meta property="og:title" content="Nettovarallisuus ja sijoitukset | WorthTrail">
   <meta property="og:description" content="Kokoa omistukset, käteisvarat, määräaikaistalletukset ja velat laitteellesi. Seuraa tuottoa, osinkoja ja FIRE-tavoitetta eri valuutoissa.">
   <meta property="og:url" content="https://worthtrail.app/fi/">
@@ -42,6 +43,7 @@
   <meta name="twitter:title" content="Nettovarallisuus ja sijoitukset | WorthTrail">
   <meta name="twitter:description" content="Kokoa omistukset, käteisvarat, määräaikaistalletukset ja velat laitteellesi. Seuraa tuottoa, osinkoja ja FIRE-tavoitetta eri valuutoissa.">
   <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
+  <meta name="twitter:image:alt" content="WorthTrail">
   <link rel="stylesheet" href="/assets/style.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -49,14 +51,14 @@
     {
       "@type": "SoftwareApplication",
       "@id": "https://worthtrail.app/#application",
+      "alternateName": "WorthTrail: Net Worth Tracker",
       "releaseNotes": "https://worthtrail.app/fi/changelog/",
       "publisher": {
         "@id": "https://worthtrail.app/#publisher"
       },
       "name": "WorthTrail",
-      "inLanguage": "fi",
       "applicationCategory": "FinanceApplication",
-      "operatingSystem": "iOS 17+, iPadOS 17+, macOS 14+",
+      "operatingSystem": "iOS, iPadOS, macOS",
       "url": "https://worthtrail.app/",
       "downloadUrl": "https://apps.apple.com/app/id6777620163",
       "installUrl": "https://apps.apple.com/app/id6777620163",
@@ -85,12 +87,68 @@
         "Jakauma & Tasapainotus: Ryhmittele tilin, perheenjäsenen, toimialan tai alueen mukaan ja laske tavoitepainot.",
         "Paikalliset AI-agentit (MCP): Tarkista varallisuus ja kirjaa sijoitustapahtumat (MCP)."
       ],
-      "offers": {
-        "@type": "Offer",
-        "name": "Ilmainen (Kaikki ominaisuudet, enintään 10 kohdetta)",
-        "price": "0",
-        "priceCurrency": "USD"
-      }
+      "offers": [
+        {
+          "@type": "Offer",
+          "@id": "https://worthtrail.app/#offer-us-free",
+          "name": "Ilmainen (Kaikki ominaisuudet, enintään 10 kohdetta)",
+          "price": "0",
+          "priceCurrency": "USD",
+          "eligibleRegion": {
+            "@type": "Country",
+            "name": "US"
+          },
+          "url": "https://apps.apple.com/us/app/id6777620163"
+        },
+        {
+          "@type": "Offer",
+          "@id": "https://worthtrail.app/#offer-us-monthly",
+          "name": "WorthTrail Pro Kuukausi (Rajattomasti omaisuuseriä)",
+          "price": "2.99",
+          "priceCurrency": "USD",
+          "eligibleRegion": {
+            "@type": "Country",
+            "name": "US"
+          },
+          "url": "https://apps.apple.com/us/app/id6777620163",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "2.99",
+            "priceCurrency": "USD",
+            "billingDuration": "P1M"
+          }
+        },
+        {
+          "@type": "Offer",
+          "@id": "https://worthtrail.app/#offer-us-yearly",
+          "name": "WorthTrail Pro Vuosi (Rajattomasti omaisuuseriä)",
+          "price": "19.99",
+          "priceCurrency": "USD",
+          "eligibleRegion": {
+            "@type": "Country",
+            "name": "US"
+          },
+          "url": "https://apps.apple.com/us/app/id6777620163",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "19.99",
+            "priceCurrency": "USD",
+            "billingDuration": "P1Y"
+          }
+        },
+        {
+          "@type": "Offer",
+          "@id": "https://worthtrail.app/#offer-us-lifetime",
+          "name": "WorthTrail Pro Elinikäinen (Kertaosto, rajattomasti)",
+          "price": "49.99",
+          "priceCurrency": "USD",
+          "eligibleRegion": {
+            "@type": "Country",
+            "name": "US"
+          },
+          "url": "https://apps.apple.com/us/app/id6777620163"
+        }
+      ]
     },
     {
       "@type": "WebSite",
@@ -219,7 +277,7 @@
         <div class="hero-trust">
           <span>Ei pankkikirjautumista / ei Plaidia</span>
           <span>Kaikki ominaisuudet ilmaiseksi (enintään 10 kohdetta)</span>
-          <span>Kertaosto saatavilla ($49,99)</span>
+          <span>Kertaosto saatavilla (US$49.99)</span>
           <span>WorthTrail 1.4.69 (iOS)</span>
         </div>
       </div>
@@ -238,11 +296,11 @@
         <div class="kpi-lbl">Ei koskaan pankki- tai välittäjätunnuksia</div>
       </div>
       <div class="kpi-item">
-        <div class="kpi-val nums">45+ kieltä</div>
+        <div class="kpi-val nums">44 kieltä</div>
         <div class="kpi-lbl">Automaattinen valuuttamuunnos</div>
       </div>
       <div class="kpi-item">
-        <div class="kpi-val nums">$49,99 kerran</div>
+        <div class="kpi-val nums">US$49.99 kerran</div>
         <div class="kpi-lbl">Valinnainen elinikäinen kertaosto</div>
       </div>
       <div class="kpi-item">
@@ -349,7 +407,7 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="pricing">
       <div class="container">
         <div class="section-head">
           <p class="eyebrow">Selkeä hinnoittelu</p>
@@ -359,26 +417,28 @@
         <div class="pricing-grid">
           <div class="plan">
             <div class="plan-tag">Ilmainen</div>
-            <div class="plan-price nums">$0</div>
+            <div class="plan-price nums">US$0</div>
             <p>Enintään 10 kohdetta (omaisuuserät, käteistilit ja velat yhteensä). Kaikki ominaisuudet ilman kokeiluansoja.</p>
           </div>
           <div class="plan">
             <div class="plan-tag">Pro-tilaus</div>
-            <div class="plan-price nums">$19,99 <span>/ vuosi</span></div>
-            <p>Rajattomasti omaisuuseriä ja velkoja. Saatavilla myös $2,99/kk (eurohinnat App Storessa).</p>
+            <div class="plan-price nums">US$19.99 <span>/ vuosi</span></div>
+            <p>Rajattomasti omaisuuseriä ja velkoja. Saatavilla myös US$2.99/kk.</p>
           </div>
           <div class="plan featured">
             <div class="plan-tag">Pro Elinikäinen</div>
-            <div class="plan-price nums">$49,99 <span>kertaosto</span></div>
-            <p>Yksi maksu, rajattomasti kohteita pysyvästi. Apple mukauttaa alueelliset hinnat 175 kaupassa.</p>
+            <div class="plan-price nums">US$49.99 <span>kertaosto</span></div>
+            <p>Yksi maksu, rajattomasti kohteita pysyvästi.</p>
           </div>
         </div>
+        <p class="pricing-note">Yhdysvaltain viitehinnat. App Storen hinnat voivat vaihdella alueittain valuuttakurssien ja verojen vuoksi. App Storessa näkyvä hinta on voimassa.</p>
       </div>
     </section>
 
     <section class="section-compact">
       <div class="container">
         <h2>Tutustu lisää</h2>
+        <p><a href="/fi/guides/">Sijoittamisen ja MCP:n oppaat</a></p>
         <ul>
           <li><a href="/fi/faq/">Usein kysytyt kysymykset &amp; tuotetiedot</a> — omaisuuslajit, tietolähteet, tietosuoja ja hinnoittelu.</li>
           <li><a href="/fi/vs/">WorthTrail vs Monarch Money, Copilot Money, Kubera &amp; taulukkolaskenta</a> — rehellinen vertailu rinnakkain.</li>
@@ -401,6 +461,7 @@
         <a href="/fi/mcp/">Paikallinen MCP</a>
         <a href="/fi/privacy/">Tietosuojakäytäntö</a>
         <a href="/fi/support/">Tuki</a>
+        <a href="/fi/guides/">Oppaat</a>
         <a href="/fi/mcp/tools/">MCP-työkalujen viiteopas</a>
         <a href="/fi/changelog/">Versiohistoria</a>
         <a href="/fi/llms.txt">llms.txt</a>

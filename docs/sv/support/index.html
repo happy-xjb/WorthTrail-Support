@@ -27,6 +27,7 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:locale" content="sv_SE">
   <meta property="og:title" content="WorthTrail Support — Hjälp, felsökning &amp; kontakt">
   <meta property="og:description" content="Få hjälp med WorthTrail, rapportera ett problem, begär saknad tillgång eller datakälla, exportera krypterad diagnostikfil eller mejla support@worthtrail.app.">
   <meta property="og:url" content="https://worthtrail.app/sv/support/">
@@ -39,10 +40,29 @@
   <meta name="twitter:title" content="WorthTrail Support — Hjälp, felsökning &amp; kontakt">
   <meta name="twitter:description" content="Få hjälp med WorthTrail, rapportera ett problem, begär saknad tillgång eller datakälla, exportera krypterad diagnostikfil eller mejla support@worthtrail.app.">
   <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
+  <meta name="twitter:image:alt" content="WorthTrail">
   <link rel="stylesheet" href="/assets/style.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Översikt",
+          "item": "https://worthtrail.app/sv/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Hur kan vi hjälpa dig?",
+          "item": "https://worthtrail.app/sv/support/"
+        }
+      ],
+      "@id": "https://worthtrail.app/sv/support/#breadcrumbs"
+    },
     {
       "@type": "WebPage",
       "@id": "https://worthtrail.app/sv/support/#page",
@@ -55,6 +75,9 @@
       },
       "about": {
         "@id": "https://worthtrail.app/#application"
+      },
+      "breadcrumb": {
+        "@id": "https://worthtrail.app/sv/support/#breadcrumbs"
       },
       "datePublished": "2026-11-27",
       "dateModified": "2026-12-11"
@@ -264,6 +287,7 @@
         <a href="/sv/vs/">Jämför</a>
         <a href="/sv/mcp/">Lokal MCP</a>
         <a href="/sv/privacy/">Integritetspolicy</a>
+        <a href="/sv/guides/">Guider</a>
         <a href="/sv/mcp/tools/">Referens för MCP-verktyg</a>
         <a href="/sv/changelog/">Versionshistorik</a>
         <a href="/sv/llms.txt">llms.txt</a>

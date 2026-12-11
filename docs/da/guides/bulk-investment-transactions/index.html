@@ -27,6 +27,7 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:locale" content="da_DK">
   <meta property="og:title" content="Registrer handlerne fra et kontoudtog samlet | WorthTrail">
   <meta property="og:description" content="Importer aktie- og fondstransaktionshistorik gennem en AI-klient. Se de seks understøttede rækketyper, 100-rækkegrænsen, fejlhåndtering og dobbelttjek.">
   <meta property="og:url" content="https://worthtrail.app/da/guides/bulk-investment-transactions/">
@@ -39,6 +40,7 @@
   <meta name="twitter:title" content="Registrer handlerne fra et kontoudtog samlet | WorthTrail">
   <meta name="twitter:description" content="Importer aktie- og fondstransaktionshistorik gennem en AI-klient. Se de seks understøttede rækketyper, 100-rækkegrænsen, fejlhåndtering og dobbelttjek.">
   <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
+  <meta name="twitter:image:alt" content="WorthTrail">
   <link rel="stylesheet" href="/assets/style.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -60,24 +62,6 @@
       },
       "datePublished": "2026-12-11",
       "dateModified": "2026-12-12"
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Overblik",
-          "item": "https://worthtrail.app/da/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Registrer handlerne fra et kontoudtog samlet",
-          "item": "https://worthtrail.app/da/guides/bulk-investment-transactions/"
-        }
-      ],
-      "@id": "https://worthtrail.app/da/guides/bulk-investment-transactions/#breadcrumbs"
     },
     {
       "@type": "FAQPage",
@@ -115,6 +99,30 @@
       },
       "datePublished": "2026-12-11",
       "dateModified": "2026-12-12"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Overblik",
+          "item": "https://worthtrail.app/da/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Vejledninger",
+          "item": "https://worthtrail.app/da/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Registrer handlerne fra et kontoudtog samlet",
+          "item": "https://worthtrail.app/da/guides/bulk-investment-transactions/"
+        }
+      ],
+      "@id": "https://worthtrail.app/da/guides/bulk-investment-transactions/#breadcrumbs"
     }
   ]
 }</script>
@@ -189,7 +197,7 @@
       </details>
     </div>
   </header>
-<div class="container-narrow crumbs"><a href="/da/">Overblik</a> / <span aria-current="page">Registrer handlerne fra et kontoudtog samlet</span></div>
+<div class="container-narrow crumbs"><a href="/da/">Overblik</a> / <a href="/da/guides/">Vejledninger</a> / <span aria-current="page">Registrer handlerne fra et kontoudtog samlet</span></div>
 <main>
   <header class="hero"><div class="hero-compact">
     <h1>Registrer handlerne fra et kontoudtog samlet</h1>
@@ -198,7 +206,7 @@
   <div class="page-sections container-narrow"><section><h2>Vælg det rigtige udgangspunkt</h2><p>Et holding CSV eller skærmbillede giver dig positioner, mængder og omkostninger på et tidspunkt. Brug Masseimport til at kortlægge kolonner eller gennemgå de lokalt anerkendte bedrifter. En handelsbekræftelse eller mæglererklæring har udført handler med datoer og kontantbevægelser. Giv filen til et klientprogram, der kan læse den, og bed om en dateret tabel. WorthTrail MCP accepterer transaktionsobjekter. Den har ikke noget argument for upload af erklæringsfil.</p></section>
 <section><h2>Genopbyg hovedbogen i datorækkefølge</h2><ol><li>Start med de åbningsbeholdninger og kontanter, der faktisk ligger før den første række. Match valutaer og konto-tags. Tjek eksisterende historik for allerede indtastede rækker. Et øjebliksbillede af aktuelle beholdninger plus de samme historiske køb ville dobbelttælle enheder.</li><li>Få klientapplikationen til at sortere efter handelstid og vise enheder, udførelsespris, gebyrer, valuta og afviklingskonto. Hold ugenkendte linjer til side. Udelad en separat kommissionsrække, hvis det samme gebyr allerede er på en handel.</li><li>Send op til 100 rækker til <code>record_batch_transactions</code>. Den forstår <code>buy</code>, <code>sell</code>, <code>cash_change</code>, <code>cash_fee</code>, <code>cash_interest</code> og <code>cash_transfer</code>. Udbytte bruger separate udbytte- eller afstemningsværktøjer.</li><li>Sammenlign forhåndsvisningen med opgørelsen, godkend hele partiet og check beholdninger og luk kontanter. Mere end 100 rækker kræver flere godkendelser. Brug mindre successive batches, hvis en række afhænger af en tidligere ændring, der endnu ikke er registreret.</li></ol></section>
 <section><h2>Bearbejdet eksempel</h2><p>En erklæring viser et køb af fem ETF enheder til $80, et separat $2 depotgebyr og $4 kontante renter. På en eksisterende holding og matchende kontantkonto bliver disse et køb afregnet for $400, et kontantgebyr og kontante renter. Den forventede kontantændring er -$398. Klientapplikationen indsender rækkerne i den rækkefølge, du har markeret.</p></section>
-<section><h2>Fejl og sikre genforsøg</h2><p>En afvist forhåndsvisning identificerer rækkeindekser og returnerer ingen kode. Ret rækkerne og se forhåndsvisningen igen. Ved en commit-fejl gendanner batchhandleren den tidligere porteføljetilstand. En accepteret batch har ét ændrings-id, der skal fortrydes. En timeout kan skjule en vellykket commit. Tjek agentændringer og transaktionshistorik, før du indsender igen. Dette værktøj har ingen generel duplikatnøgle eller garanti for holdbarhed ved nedbrud på tværs af separate batches.</p></section><section><h2>Ofte stillede spørgsmål</h2><h3>Kan jeg indgå handler fra flere år siden?</h3><p>Ja, inden for hovedbogens datoregler. En handel kan ikke gå forud for investeringspositionens åbningsdato. Rekonstruer åbningspositionen, tjek datoer og afstem hver erklæringsperiode, før du fortsætter.</p><h3>Dækker én bekræftelse hele filen?</h3><p>Det dækker præcis én indsendt batch med de samme argumenter. En fil kan kræve flere batches eller andre værktøjer, hver med sit eget preview.</p></section><p class="availability">Native transaktionspartier ankom til Mac i 1.4.64. iPhone og iPad LAN-sessioner ankom i 1.4.65. Regler kontrolleret mod 1.4.69.</p><section><h2>Relaterede vejledninger</h2><ul><li><a href="/da/guides/ai-investment-tracker/">Registrer aktie- og fondshandler med en AI-assistent</a></li><li><a href="/da/mcp/tools/transactions/">Værdipapirhandler og kontobevægelser</a></li><li><a href="/da/mcp/tools/income/">Udbytte og afstemning af kontoudtog</a></li><li><a href="/da/guides/claude-mcp-net-worth-tracker/">Se porteføljen og registrer handler med Claude Code</a></li><li><a href="/da/guides/codex-investment-tracking/">Registrer aktie- og fondshandler med Codex</a></li><li><a href="/da/changelog/">Udgivelseshistorik</a></li></ul></section>
+<section><h2>Fejl og sikre genforsøg</h2><p>En afvist forhåndsvisning identificerer rækkeindekser og returnerer ingen kode. Ret rækkerne og se forhåndsvisningen igen. Ved en commit-fejl gendanner batchhandleren den tidligere porteføljetilstand. En accepteret batch har ét ændrings-id, der skal fortrydes. En timeout kan skjule en vellykket commit. Tjek agentændringer og transaktionshistorik, før du indsender igen. Dette værktøj har ingen generel duplikatnøgle eller garanti for holdbarhed ved nedbrud på tværs af separate batches.</p></section><section><h2>Ofte stillede spørgsmål</h2><div class="faq-item"><h3>Kan jeg indgå handler fra flere år siden?</h3><p>Ja, inden for hovedbogens datoregler. En handel kan ikke gå forud for investeringspositionens åbningsdato. Rekonstruer åbningspositionen, tjek datoer og afstem hver erklæringsperiode, før du fortsætter.</p></div><div class="faq-item"><h3>Dækker én bekræftelse hele filen?</h3><p>Det dækker præcis én indsendt batch med de samme argumenter. En fil kan kræve flere batches eller andre værktøjer, hver med sit eget preview.</p></div></section><p class="availability">Native transaktionspartier ankom til Mac i 1.4.64. iPhone og iPad LAN-sessioner ankom i 1.4.65. Regler kontrolleret mod 1.4.69.</p><section><h2>Relaterede vejledninger</h2><ul><li><a href="/da/guides/ai-investment-tracker/">Registrer aktie- og fondshandler med en AI-assistent</a></li><li><a href="/da/mcp/tools/transactions/">Værdipapirhandler og kontobevægelser</a></li><li><a href="/da/mcp/tools/income/">Udbytte og afstemning af kontoudtog</a></li><li><a href="/da/guides/claude-mcp-net-worth-tracker/">Se porteføljen og registrer handler med Claude Code</a></li><li><a href="/da/guides/codex-investment-tracking/">Registrer aktie- og fondshandler med Codex</a></li><li><a href="/da/changelog/">Udgivelseshistorik</a></li></ul></section>
     <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163">Hent i App Store</a></p>
   </div>
 <p class="page-updated container-narrow">Opdateret <time datetime="2026-12-12">2026-12-12</time></p>
@@ -213,6 +221,7 @@
         <a href="/da/mcp/">Lokal MCP</a>
         <a href="/da/privacy/">Privatlivspolitik</a>
         <a href="/da/support/">Support</a>
+        <a href="/da/guides/">Vejledninger</a>
         <a href="/da/mcp/tools/">Oversigt over MCP-værktøjer</a>
         <a href="/da/changelog/">Versionshistorik</a>
         <a href="/da/llms.txt">llms.txt</a>

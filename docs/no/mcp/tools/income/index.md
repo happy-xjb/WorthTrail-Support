@@ -101,7 +101,7 @@ Svaret inneholder leverandørutbyttehendelser og beløp per enhet for beholdning
 Resultatfelt (som aktuelt) · `holdings`
 
 | Parameter | Type og krav | Betydning, standarder og begrensninger |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Valgfritt | Bare denne ressursens hendelser. |
 
 ### Eksempel på kall · tools/call
@@ -124,7 +124,7 @@ Svaret inneholder sideførte utbytteposter etter ex-dato, inkludert beløp og be
 Resultatfelt (som aktuelt) · `records` · `next_offset`
 
 | Parameter | Type og krav | Betydning, standarder og begrensninger |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Valgfritt | Bare denne eiendelens utbytte. |
 | `end_date` | string Valgfritt | Eks-utbytte på eller før denne dagen. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `limit` | integer Valgfritt | Standard er 200. maximum = 5000 / minimum = 1 |
@@ -153,7 +153,7 @@ Dette verktøyet viser en forhåndsvisning før det registrerer følgende endrin
 Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type og krav | Betydning, standarder og begrensninger |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `batch_id` | string Obligatorisk | Unik, stabil uttalelse eller korrigerings-ID. |
 | `cash_entries` | array[object] Valgfritt | — |
 | `cash_entries[].amount` | number Obligatorisk | — |
@@ -212,7 +212,7 @@ Dette verktøyet viser en forhåndsvisning før det registrerer følgende endrin
 Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type og krav | Betydning, standarder og begrensninger |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obligatorisk | Åpen eller lukket beholdning. |
 | `ex_dividend_date` | string Obligatorisk | Eks-utbyttedato som vist på oppgaven. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `gross_amount` | number Obligatorisk |  exclusiveMinimum = 0 |
@@ -254,7 +254,7 @@ Dette verktøyet viser en forhåndsvisning før det registrerer følgende endrin
 Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type og krav | Betydning, standarder og begrensninger |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `tag_group_id` | string | null Obligatorisk | Fra list_tags; null for ingen. |
 | `confirmation` | string Valgfritt | Koden fra dette verktøyets forhåndsvisning. Utelat det for å få forhåndsvisningen. |
 
@@ -278,7 +278,7 @@ Dette verktøyet viser en forhåndsvisning før det registrerer følgende endrin
 Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type og krav | Betydning, standarder og begrensninger |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `ignored` | boolean Obligatorisk | — |
 | `record_id` | string Obligatorisk | Fra list_dividends. |
 | `confirmation` | string Valgfritt | Koden fra dette verktøyets forhåndsvisning. Utelat det for å få forhåndsvisningen. |
@@ -304,7 +304,7 @@ Dette verktøyet viser en forhåndsvisning før det registrerer følgende endrin
 Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type og krav | Betydning, standarder og begrensninger |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `default_id` | string Obligatorisk | Bruk en tag-ID fra gruppen som bestemmer utbytteinnstillingene, eller den bokstavelige untagged. Se get_dividend_settings. |
 | `cash_accounts` | object Valgfritt | Valutakode → kontantkonto-ID i den valutaen, eller null for å slette den. Valutaer som er utelatt, beholder deres. additionalProperties = {"type": ["string", "null"]} |
 | `receipt_method` | string Valgfritt |  cash · reinvested |
@@ -333,7 +333,7 @@ Dette verktøyet viser en forhåndsvisning før det registrerer følgende endrin
 Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type og krav | Betydning, standarder og begrensninger |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `record_id` | string Obligatorisk | Fra list_dividends. |
 | `accept_provider_revision` | boolean Valgfritt | Ta datakildens nyere verdier i stedet; ikke passere noe annet. |
 | `amount_per_unit` | number Valgfritt | Utbytte per enhet før skatt, i postens valuta. minimum = 0 |
@@ -369,7 +369,7 @@ Dette verktøyet viser en forhåndsvisning før det registrerer følgende endrin
 Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type og krav | Betydning, standarder og begrensninger |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obligatorisk | En beholdning med utbytte, fra get_dividend_settings. |
 | `cash_account_id` | string | null Valgfritt | Med kontanter: kontoen i investeringsposisjonens valuta; null registrerer bare utbytte som inntekt. |
 | `receipt_method` | string Valgfritt |  cash · reinvested |

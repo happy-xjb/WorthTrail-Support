@@ -15,9 +15,9 @@
 ## Why WorthTrail
 
 - **Privacy-first, no bank login**: No Plaid, no bank or brokerage credentials, no vendor cloud server, no ads, and no third-party analytics SDKs. Data stays on-device (Apple SwiftData) with optional sync via your private Apple iCloud (CloudKit) database and password-encrypted local backups.
-- **Complete multi-currency net worth**: Track global stocks (US, HK, CN A-shares, TW, and international markets), ETFs, mutual funds, crypto, options, fixed-term deposits (CDs/GICs/term deposits), bank wealth products, cash, custom assets (real estate, gold, bonds), and liabilities/loans in 45+ languages.
+- **Complete multi-currency net worth**: Track global stocks (US, HK, CN A-shares, TW, and international markets), ETFs, mutual funds, crypto, options, fixed-term deposits (CDs/GICs/term deposits), bank wealth products, cash, custom assets (real estate, gold, bonds), and liabilities/loans. See [supported languages](https://worthtrail.app/faq/).
 - **Returns, dividends & FIRE planning**: Daily/weekly/monthly/yearly P&L calendar, cost basis, drawdowns, stock split adjustments, dividend calendar & after-tax passive income, recurring investment (DCA) plans, target allocation rebalancing, FIRE sustainability estimates, Home Screen privacy widgets, and Excel/PDF exports.
-- **Transparent pricing**: **Free** includes **all features** (including iCloud sync, FIRE, dividends, rebalancing, reports, widgets, and local MCP) for up to **10 total items**. **WorthTrail Pro** unlocks unlimited assets only: **US$2.99/month**, **US$19.99/year**, or **US$49.99 one-time Lifetime** (CN: ¥22/mo, ¥148/yr, ¥328 Lifetime).
+- **Transparent pricing**: **Free** includes all features within the item limit. **WorthTrail Pro** removes that limit. See [pricing and storefront terms](https://worthtrail.app/?lang=en#pricing).
 
 ---
 
@@ -48,6 +48,7 @@ This repository hosts the static website and public support documentation for **
 - `/` (or `/<lang>/`) — Overview (`SoftwareApplication` with `featureList` & `Organization` JSON-LD)
 - `/faq/` — FAQ & Product Facts (`FAQPage` JSON-LD)
 - `/vs/` — Investment tracker comparisons. The Simplified Chinese edition compares 有知有行、雪球、随手记、钱迹、Excel and fund holding views from 支付宝 and 天天基金.
+- `/guides/` — Localized guide index
 - `/mcp/` — Local MCP server guide for iPhone, iPad & Mac (`TechArticle` JSON-LD)
 - `/changelog/` — Published versions and changes by platform
 - `/support/` — Support hub, topic mailto cards, encrypted diagnostics (`.wtdiag`), and troubleshooting
@@ -57,7 +58,7 @@ The 14 full editions also include the MCP tool directory, seven tool families, s
 
 ### Editing & Building
 
-Edit the content and templates to change the generated files under `docs/`.
+Edit the content and templates to change the generated files under `docs/`. Update shared product facts and storefront prices in `content/site-facts.json`. Simplified Chinese pages use the China mainland storefront. Locale files supply the surrounding copy and regional price notices. Check storefront prices against the [U.S. listing](https://apps.apple.com/us/app/id6777620163) and [China mainland listing](https://apps.apple.com/cn/app/id6777620163).
 
 1. Edit `content/<lang>.json` (or `scripts/build_site.py` / `docs/assets/style.css`).
 2. When editing page content, record the editorial update date and rebuild. Use the date of the substantive change.
@@ -108,5 +109,6 @@ python3 scripts/submit_indexnow.py
 - Build command: *(empty — static files in `docs/` are committed directly)*
 - Output directory: `docs` (`wrangler.jsonc`)
 - Custom domain: `worthtrail.app`
+- Generated `docs/_redirects` sends directory-page aliases to their canonical trailing-slash URLs with HTTP 308.
 - The zone redirects HTTP to HTTPS and `www.worthtrail.app` to the apex, preserving paths and query strings.
 - The custom rule **Allow Python urllib on public crawler files** skips Browser Integrity Check for `Python-urllib/` GET/HEAD requests to the robots file, sitemap, public tool schema, and localized LLM indexes on the apex.

@@ -63,7 +63,7 @@ Deze tool toont een voorbeeld voordat het de volgende wijziging registreert: per
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `liability_id` | string Vereist | Vanaf list_liabilities. |
 | `confirmation` | string Optioneel | De code uit de preview van deze tool. Laat het weg om het voorbeeld te krijgen. |
 
@@ -87,7 +87,7 @@ Het antwoord bevat het passiefsaldo en gegevens over aflossingen, verhogingen en
 Resultaatvelden (indien van toepassing) · `liability` · `balance` · `state` · `transactions`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `liability_id` | string Vereist | Vanaf list_liabilities. |
 | `limit` | integer Optioneel | Standaard ingesteld op 50. maximum = 500 / minimum = 1 |
 
@@ -111,7 +111,7 @@ Het antwoord bevat pagina's met investerings- en aflossingsplannen.
 Resultaatvelden (indien van toepassing) · `runs` · `next_offset`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `end_date` | string Optioneel | Verschijnt op of vóór deze dag. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `limit` | integer Optioneel | Standaard ingesteld op 200. maximum = 5000 / minimum = 1 |
 | `offset` | integer Optioneel | Rijen om over te slaan, voor de volgende pagina. Standaard ingesteld op 0. minimum = 0 |
@@ -139,7 +139,7 @@ Het antwoord bevat investerings- en aflossingsplannen, eventueel inclusief beëi
 Resultaatvelden (indien van toepassing) · `plans`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `include_ended` | boolean Optioneel | Vermeld ook beëindigde plannen. Standaard ingesteld op false. |
 
 ### Voorbeeldaanroep · tools/call
@@ -162,7 +162,7 @@ Het antwoord bevat op pagina's weergegeven levenscyclusgebeurtenissen van deposi
 Resultaatvelden (indien van toepassing) · `events` · `next_offset`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Optioneel | Alleen de gebeurtenissen van deze storting. |
 | `limit` | integer Optioneel | Standaard ingesteld op 200. maximum = 5000 / minimum = 1 |
 | `offset` | integer Optioneel | Rijen om over te slaan, voor de volgende pagina. Standaard ingesteld op 0. minimum = 0 |
@@ -187,7 +187,7 @@ Het antwoord bevat details over termijndeposito's, hoofdsom, tarieven, looptijd 
 Resultaatvelden (indien van toepassing) · `term_deposits`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `include_closed` | boolean Optioneel | Vermeld ook de vervallen, ingetrokken en hernieuwde deposito's. Standaard ingesteld op false. |
 
 ### Voorbeeldaanroep · tools/call
@@ -208,7 +208,7 @@ Deze tool toont een voorbeeld voordat hij de volgende wijziging registreert: het
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `annual_rate` | number Vereist | Nominaal jaartarief als breuk: 0.0215 is 2.15%. maximum = 1 / minimum = 0 |
 | `currency` | string Vereist | ISO-valutacode. |
 | `name` | string Vereist | Productnaam. maxLength = 100 / minLength = 1 |
@@ -251,7 +251,7 @@ Deze tool toont een voorbeeld voordat de volgende wijziging wordt vastgelegd: ee
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Vereist | Bedrag toegevoegd aan de schuld. exclusiveMinimum = 0 |
 | `liability_id` | string Vereist | Een actieve verplichting, vanaf list_liabilities. |
 | `date` | string Optioneel | Wanneer het gebeurde: ISO 8601 (lokale tijd als er geen tijdsverschil is), of YYYY-MM-DD voor de middag van die dag. Standaard ingesteld op nu. Kan niet in de toekomst. |
@@ -279,7 +279,7 @@ Deze tool toont een voorbeeld voordat hij de volgende wijziging registreert: een
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Vereist | Bedrag terugbetaald; niet meer dan verschuldigd is. exclusiveMinimum = 0 |
 | `liability_id` | string Vereist | Een actieve verplichting, vanaf list_liabilities. |
 | `cash_account_id` | string Optioneel | Optionele geldrekening waar de terugbetaling vandaan komt. |
@@ -308,7 +308,7 @@ Deze tool toont een preview voordat hij de volgende wijziging vastlegt: een nieu
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Optioneel | Geld per aankoop, of eenheden met fixed_quantity. Vereist voor een nieuw plan. exclusiveMinimum = 0 |
 | `amount_mode` | string Optioneel | Investeer een vast bedrag (standaard) of koop een vast aantal eenheden. fixed_amount · fixed_quantity |
 | `asset_id` | string Optioneel | De positie om te kopen, vanaf list_positions. Vereist voor een nieuw plan. |
@@ -345,7 +345,7 @@ Deze tool toont een preview voordat hij de volgende wijziging vastlegt: een nieu
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `allows_negative_cash` | boolean Optioneel | Blijf betalen als de geldrekening onder nul zou gaan. Standaard ingesteld op false. |
 | `amount` | number Optioneel | Bedrag telkens terugbetaald. Vereist voor een nieuw plan. exclusiveMinimum = 0 |
 | `cash_account_id` | string Optioneel | Optionele geldrekening in dezelfde valuta die betaalt; null verwijdert het tijdens het bewerken. |
@@ -381,7 +381,7 @@ Deze tool toont een voorbeeld voordat hij de volgende wijziging registreert: een
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `balance` | number Vereist | Het op die datum verschuldigde bedrag. minimum = 0 |
 | `liability_id` | string Vereist | Vanaf list_liabilities. |
 | `date` | string Optioneel | Wanneer het gebeurde: ISO 8601 (lokale tijd als er geen tijdsverschil is), of YYYY-MM-DD voor de middag van die dag. Standaard ingesteld op nu. Kan niet in de toekomst. |
@@ -409,7 +409,7 @@ Deze tool toont een voorbeeld voordat de volgende wijziging wordt vastgelegd: he
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `plan_id` | string Vereist | Vanaf list_recurring_plans. |
 | `state` | string Vereist |  paused · active · ended |
 | `confirmation` | string Optioneel | De code uit de preview van deze tool. Laat het weg om het voorbeeld te krijgen. |
@@ -435,7 +435,7 @@ Deze tool toont een voorbeeld voordat de volgende wijziging wordt vastgelegd: lo
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Vereist | De aanbetaling is asset_id, vanaf list_term_deposits. |
 | `kind` | string Vereist |  maturity · full_withdrawal · partial_withdrawal |
 | `cash_account_id` | string Optioneel | Optionele geldrekening in dezelfde valuta waarin het geld wordt ontvangen. |
@@ -469,7 +469,7 @@ Deze tool toont een voorbeeld voordat de volgende wijziging wordt vastgelegd: he
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `liability_id` | string Vereist | Vanaf list_liabilities. |
 | `name` | string Optioneel | Nieuwe naam. maxLength = 100 / minLength = 1 |
 | `notes` | string Optioneel | Optionele opmerkingen getoond in WorthTrail. maxLength = 500 |

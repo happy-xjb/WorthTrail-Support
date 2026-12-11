@@ -62,7 +62,7 @@ Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung aufzeichnet:
 Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `transaction_id` | string Erforderlich | Ab list_transactions oder list_liability_transactions. |
 | `confirmation` | string Optional | Der Code aus der Vorschau dieses Tools. Lassen Sie es weg, um die Vorschau zu erhalten. |
 
@@ -86,7 +86,7 @@ Die Antwort enthält eine seitenweise Portfolio-weite Zeitleiste, gefiltert nach
 Ergebnisfelder (sofern zutreffend) · `records` · `next_offset`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Optional | Nur Datensätze, die diesen Vermögenswert betreffen, offen oder geschlossen. |
 | `category` | string Optional |  trades · corporateActions · cash · income · liabilities · termDeposits |
 | `end_date` | string Optional | An oder vor diesem Tag. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -117,7 +117,7 @@ Die Antwort enthält Transaktionen und Korrekturen für einen Bestand oder Eintr
 Ergebnisfelder (sofern zutreffend) · `asset` · `cash_account` · `currency` · `trades` · `entries`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Erforderlich | Ein offenes oder geschlossenes Bestands- oder Geldkonto, ab list_positions oder list_closed_positions. |
 | `limit` | integer Optional | Standardmäßig ist 50. maximum = 500 / minimum = 1 |
 
@@ -141,7 +141,7 @@ Schreiben · Erfassung erlauben und Vorschau bestätigen
 Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `items` | array[object] Erforderlich | Liste der Transaktionen in Ausführungsreihenfolge. Jede Zeile erfordert type (cash_change, cash_interest, cash_fee, cash_transfer, buy oder sell) und die Parameter des entsprechenden Einzelwerkzeugs. Lassen Sie confirmation in jeder Zeile weg. maxItems = 100 / minItems = 1 |
 | `confirmation` | string Optional | Der Code aus der Vorschau dieses Tools. Lassen Sie es weg, um die Vorschau zu erhalten. |
 
@@ -186,7 +186,7 @@ Zeigt eine Vorschau eines Aktienkaufs oder einer bestätigten Zeichnung von Fond
 Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Erforderlich | Der Bestand, ab list_positions. |
 | `quantity` | number Erforderlich | Gehandelte Einheiten. exclusiveMinimum = 0 |
 | `cash_account_id` | string Optional | Optionales Geldkonto in derselben Währung, mit der ein Kauf bezahlt oder ein Verkauf entgegengenommen wird. |
@@ -221,7 +221,7 @@ Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung erfasst: ein
 Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Erforderlich | Unterzeichneter Betrag in der Währung des Kontos. |
 | `cash_account_id` | string Erforderlich | ID des Geldkontos. Benutzen Sie list_positions und wählen Sie mit kind = cash einen Datensatz aus. |
 | `date` | string Optional | Als es passierte: ISO 8601 (Ortszeit, wenn kein Versatz) oder YYYY-MM-DD für Mittag an diesem Tag. Der Standardwert ist „jetzt“. Kann nicht in der Zukunft liegen. |
@@ -249,7 +249,7 @@ Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung aufzeichnet:
 Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Erforderlich | Positiver Gebührenbetrag in der Währung des Kontos. exclusiveMinimum = 0 |
 | `cash_account_id` | string Erforderlich | ID des Kontos, von dem die Gebühr abgebucht wird. Benutzen Sie list_positions und wählen Sie mit kind = cash einen Datensatz aus. |
 | `asset_id` | string Optional | Auf das optionale Halten bezieht sich diese Gebühr (z. B. eine ADR-Verwahrungsgebühr). |
@@ -278,7 +278,7 @@ Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung erfasst: pos
 Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Erforderlich | Positiver Zinsbetrag in der Währung des Kontos. exclusiveMinimum = 0 |
 | `cash_account_id` | string Erforderlich | ID des Kontos, auf dem Zinsen gutgeschrieben werden. Benutzen Sie list_positions und wählen Sie mit kind = cash einen Datensatz aus. |
 | `date` | string Optional | Als es passierte: ISO 8601 (Ortszeit, wenn kein Versatz) oder YYYY-MM-DD für Mittag an diesem Tag. Der Standardwert ist „jetzt“. Kann nicht in der Zukunft liegen. |
@@ -306,7 +306,7 @@ Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung aufzeichnet:
 Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Erforderlich | Betrag, der das Quellkonto verlässt, in der Quellwährung. exclusiveMinimum = 0 |
 | `from_cash_account_id` | string Erforderlich | Das Konto, das das Geld hinterlässt. |
 | `to_cash_account_id` | string Erforderlich | Das Konto, auf dem das Geld eingeht. |
@@ -341,7 +341,7 @@ Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung aufzeichnet:
 Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Erforderlich | Ein börsennotierter Betrieb, ab list_positions. |
 | `denominator` | integer Erforderlich | Anzahl der Aktien vor der Kapitalmaßnahme: 1 für einen 3-für-1-Split, 5 für einen 1-für-5-Reverse-Split oder 10 für 2 Bonusaktien pro gehaltenen 10. Muss sich von numerator unterscheiden. minimum = 1 |
 | `ex_date` | string Erforderlich | Das Ex-Datum (YYYY-MM-DD), an dem die Split- oder Bonusausgabe wirksam wird. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -373,7 +373,7 @@ Zeigt eine Vorschau eines Verkaufs von Anteilen oder einer Rücknahme von Fondsa
 Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Erforderlich | Der Bestand, ab list_positions. |
 | `quantity` | number Erforderlich | Gehandelte Einheiten. exclusiveMinimum = 0 |
 | `cash_account_id` | string Optional | Optionales Geldkonto in derselben Währung, mit der ein Kauf bezahlt oder ein Verkauf entgegengenommen wird. |
@@ -406,7 +406,7 @@ Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung aufzeichnet:
 Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Erforderlich | Ein Bestand, ab list_positions. |
 | `quantity` | number Erforderlich | Erhaltene Einheiten. exclusiveMinimum = 0 |
 | `date` | string Optional | Als es passierte: ISO 8601 (Ortszeit, wenn kein Versatz) oder YYYY-MM-DD für Mittag an diesem Tag. Der Standardwert ist „jetzt“. Kann nicht in der Zukunft liegen. |
@@ -434,7 +434,7 @@ Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung aufzeichnet:
 Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `transaction_id` | string Erforderlich | Eine Bargeldeintrags-ID von list_transactions. |
 | `amount` | number Optional | Neuer Betrag in der Währung des Eintrags. Verwenden Sie für manualAdjustment einen vorzeichenbehafteten Betrag. Verwenden Sie für openingBalance Null oder einen positiven Betrag. Für Überweisungen und Währungsumtausch ist ein positiver Betrag erforderlich. |
 | `date` | string Optional | Als es passierte: ISO 8601 (Ortszeit, wenn kein Versatz) oder YYYY-MM-DD für Mittag an diesem Tag. Der Standardwert ist „jetzt“. Kann nicht in der Zukunft liegen. |
@@ -465,7 +465,7 @@ Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung aufzeichnet:
 Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `transaction_id` | string Erforderlich | Eine Kauf-, Verkaufs- oder Haltekorrektur ab list_transactions. |
 | `action` | string Optional | Wenn es weggelassen wird, bleibt die bestehende Handelsrichtung erhalten. Lassen Sie dieses Feld für eine Positionskorrektur weg. buy · sell |
 | `average_cost` | number | null Optional | Die durchschnittlichen Kosten pro Einheit einer Bestandskorrektur; null lässt die Berechnung zum Marktpreis zu. Nur für eine Korrektur der Anlageposition. minimum = 0 |

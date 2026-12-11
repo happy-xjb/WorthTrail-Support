@@ -63,7 +63,7 @@ Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung aufzeichnet:
 Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `liability_id` | string Erforderlich | Ab list_liabilities. |
 | `confirmation` | string Optional | Der Code aus der Vorschau dieses Tools. Lassen Sie es weg, um die Vorschau zu erhalten. |
 
@@ -87,7 +87,7 @@ Die Antwort enthält den Verbindlichkeitssaldo sowie Aufzeichnungen zu Rückzahl
 Ergebnisfelder (sofern zutreffend) · `liability` · `balance` · `state` · `transactions`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `liability_id` | string Erforderlich | Ab list_liabilities. |
 | `limit` | integer Optional | Standardmäßig ist 50. maximum = 500 / minimum = 1 |
 
@@ -111,7 +111,7 @@ Die Antwort enthält seitenweise Vorkommen von Investitions- und Rückzahlungspl
 Ergebnisfelder (sofern zutreffend) · `runs` · `next_offset`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `end_date` | string Optional | Fällig an oder vor diesem Tag. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `limit` | integer Optional | Standardmäßig ist 200. maximum = 5000 / minimum = 1 |
 | `offset` | integer Optional | Zu überspringende Zeilen für die nächste Seite. Standardmäßig ist 0. minimum = 0 |
@@ -139,7 +139,7 @@ Die Antwort enthält Investitions- und Rückzahlungspläne, optional auch beende
 Ergebnisfelder (sofern zutreffend) · `plans`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `include_ended` | boolean Optional | Listen Sie auch beendete Pläne auf. Standardmäßig ist false. |
 
 ### Beispielaufruf · tools/call
@@ -162,7 +162,7 @@ Die Antwort enthält seitenweise Ereignisse im Einzahlungslebenszyklus, einschli
 Ergebnisfelder (sofern zutreffend) · `events` · `next_offset`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Optional | Nur die Ereignisse dieser Einzahlung. |
 | `limit` | integer Optional | Standardmäßig ist 200. maximum = 5000 / minimum = 1 |
 | `offset` | integer Optional | Zu überspringende Zeilen für die nächste Seite. Standardmäßig ist 0. minimum = 0 |
@@ -187,7 +187,7 @@ Die Antwort enthält Termineinlagen, Kapital, Zinssätze, Laufzeit und Abwicklun
 Ergebnisfelder (sofern zutreffend) · `term_deposits`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `include_closed` | boolean Optional | Listen Sie auch fällige, abgehobene und erneuerte Einlagen auf. Standardmäßig ist false. |
 
 ### Beispielaufruf · tools/call
@@ -208,7 +208,7 @@ Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung aufzeichnet:
 Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `annual_rate` | number Erforderlich | Nomineller Jahreszins als Bruch: 0.0215 ist 2.15%. maximum = 1 / minimum = 0 |
 | `currency` | string Erforderlich | ISO-Währungscode. |
 | `name` | string Erforderlich | Produktname. maxLength = 100 / minLength = 1 |
@@ -251,7 +251,7 @@ Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung aufzeichnet:
 Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Erforderlich | Zur Schuld hinzugerechneter Betrag. exclusiveMinimum = 0 |
 | `liability_id` | string Erforderlich | Eine aktive Verbindlichkeit, ab list_liabilities. |
 | `date` | string Optional | Als es passierte: ISO 8601 (Ortszeit, wenn kein Versatz) oder YYYY-MM-DD für Mittag an diesem Tag. Der Standardwert ist „jetzt“. Kann nicht in der Zukunft liegen. |
@@ -279,7 +279,7 @@ Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung erfasst: ein
 Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Erforderlich | Zurückgezahlter Betrag; nicht mehr als geschuldet wird. exclusiveMinimum = 0 |
 | `liability_id` | string Erforderlich | Eine aktive Verbindlichkeit, ab list_liabilities. |
 | `cash_account_id` | string Optional | Optionales Geldkonto, von dem die Rückzahlung erfolgt. |
@@ -308,7 +308,7 @@ Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung aufzeichnet:
 Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Optional | Geld pro Einkauf oder Einheiten mit fixed_quantity. Erforderlich für einen neuen Plan. exclusiveMinimum = 0 |
 | `amount_mode` | string Optional | Investieren Sie einen festen Geldbetrag (Standard) oder kaufen Sie eine feste Anzahl an Einheiten. fixed_amount · fixed_quantity |
 | `asset_id` | string Optional | Die Kaufposition ab list_positions. Erforderlich für einen neuen Plan. |
@@ -345,7 +345,7 @@ Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung aufzeichnet:
 Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `allows_negative_cash` | boolean Optional | Zahlen Sie weiter, wenn das Geldkonto unter Null sinken würde. Standardmäßig ist false. |
 | `amount` | number Optional | Jedes Mal wird der Betrag zurückgezahlt. Erforderlich für einen neuen Plan. exclusiveMinimum = 0 |
 | `cash_account_id` | string Optional | Optionales Geldkonto in derselben Währung, in der die Zahlung erfolgt; null entfernt es beim Bearbeiten. |
@@ -381,7 +381,7 @@ Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung erfasst: ein
 Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `balance` | number Erforderlich | Der an diesem Tag geschuldete Betrag. minimum = 0 |
 | `liability_id` | string Erforderlich | Ab list_liabilities. |
 | `date` | string Optional | Als es passierte: ISO 8601 (Ortszeit, wenn kein Versatz) oder YYYY-MM-DD für Mittag an diesem Tag. Der Standardwert ist „jetzt“. Kann nicht in der Zukunft liegen. |
@@ -409,7 +409,7 @@ Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung aufzeichnet:
 Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `plan_id` | string Erforderlich | Ab list_recurring_plans. |
 | `state` | string Erforderlich |  paused · active · ended |
 | `confirmation` | string Optional | Der Code aus der Vorschau dieses Tools. Lassen Sie es weg, um die Vorschau zu erhalten. |
@@ -435,7 +435,7 @@ Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung erfasst: Fä
 Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Erforderlich | Die Anzahlung beträgt asset_id, ab list_term_deposits. |
 | `kind` | string Erforderlich |  maturity · full_withdrawal · partial_withdrawal |
 | `cash_account_id` | string Optional | Optionales Geldkonto in derselben Währung, in der das Geld eingeht. |
@@ -469,7 +469,7 @@ Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung aufzeichnet:
 Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `liability_id` | string Erforderlich | Ab list_liabilities. |
 | `name` | string Optional | Neuer Name. maxLength = 100 / minLength = 1 |
 | `notes` | string Optional | Optionale Hinweise siehe WorthTrail. maxLength = 500 |

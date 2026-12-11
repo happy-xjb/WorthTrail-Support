@@ -48,7 +48,7 @@ Vos données sont stockées localement sur votre appareil via Apple SwiftData. L
 
 ## Comment fonctionne la tarification ? Y a-t-il un achat unique ?
 
-Oui. La version gratuite inclut toutes les fonctionnalités jusqu’à 10 éléments (actifs, comptes espèces et dettes cumulés). WorthTrail Pro supprime uniquement cette limite : 2,99 $ US/mois, 19,99 $ US/an ou 49,99 $ US en achat unique à vie (tarifs locaux dans l’App Store).
+Oui. La version gratuite inclut toutes les fonctionnalités jusqu’à 10 éléments (actifs, comptes espèces et dettes cumulés). WorthTrail Pro supprime uniquement cette limite : US$2.99/mois, US$19.99/an ou US$49.99 en achat unique à vie. Tarifs de référence aux États-Unis. Les prix varient selon la région, le taux de change et les taxes de l’App Store. Le prix affiché dans l’App Store fait foi.
 
 ## Quels types d’actifs et de marchés sont pris en charge ?
 

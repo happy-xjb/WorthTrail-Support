@@ -24,14 +24,13 @@
     "meta_description": "Kokoa omistukset, käteisvarat, määräaikaistalletukset ja velat laitteellesi. Seuraa tuottoa, osinkoja ja FIRE-tavoitetta eri valuutoissa.",
     "og_title": "Nettovarallisuus ja sijoitukset | WorthTrail",
     "og_description": "Kokoa omistukset, käteisvarat, määräaikaistalletukset ja velat laitteellesi. Seuraa tuottoa, osinkoja ja FIRE-tavoitetta eri valuutoissa.",
-    "offer_currency": "USD",
     "offer_prices": [
       "2.99",
       "19.99",
       "49.99"
     ],
     "offers": [
-      "Ilmainen (Kaikki ominaisuudet, enintään 10 kohdetta)",
+      "Ilmainen (Kaikki ominaisuudet, enintään __FACT_FREE_LIMIT__ kohdetta)",
       "WorthTrail Pro Kuukausi (Rajattomasti omaisuuseriä)",
       "WorthTrail Pro Vuosi (Rajattomasti omaisuuseriä)",
       "WorthTrail Pro Elinikäinen (Kertaosto, rajattomasti)"
@@ -43,8 +42,8 @@
     "cta_secondary": "Vertaa vaihtoehtoja",
     "hero_trust": [
       "Ei pankkikirjautumista / ei Plaidia",
-      "Kaikki ominaisuudet ilmaiseksi (enintään 10 kohdetta)",
-      "Kertaosto saatavilla ($49,99)"
+      "Kaikki ominaisuudet ilmaiseksi (enintään __FACT_FREE_LIMIT__ kohdetta)",
+      "Kertaosto saatavilla (__FACT_PRICE_LIFETIME__)"
     ],
     "hero_img_alt": "WorthTrail iOS -yleiskatsaus, jossa näkyy nettovarallisuus, omaisuuserät, velat ja päivän muutos",
     "kpis": [
@@ -54,12 +53,12 @@
         "nums": false
       },
       {
-        "val": "45+ kieltä",
+        "val": "__FACT_LANGUAGES__ kieltä",
         "lbl": "Automaattinen valuuttamuunnos",
         "nums": true
       },
       {
-        "val": "$49,99 kerran",
+        "val": "__FACT_PRICE_LIFETIME__ kerran",
         "lbl": "Valinnainen elinikäinen kertaosto",
         "nums": true
       },
@@ -116,32 +115,29 @@
     ],
     "mcp_eyebrow": "Model Context Protocol · iPhone, iPad & Mac",
     "mcp_h2": "Sisäänrakennettu paikallinen MCP-palvelin Claudelle & Codexille.",
-    "mcp_lead_html": "WorthTrail sisältää <strong>iPhonessa, iPadissa ja Macissa</strong> valinnaisen paikallisen <strong>Streamable HTTP MCP -palvelimen</strong> Apple-avainnipun Bearer-tunnuksella: Macissa localhostissa (<code>http://127.0.0.1:47821/mcp</code>) tai iPhonessa ja iPadissa etualan lähiverkkoistuntona (<code>http://&lt;lähiverkko-ip&gt;:47821/mcp</code>), jolloin saman Wi-Fi-verkon Windows- tai Mac-tietokoneen tekoälyagentit voivat yhdistää suoraan.",
+    "mcp_lead_html": "WorthTrail sisältää <strong>iPhonessa, iPadissa ja Macissa</strong> valinnaisen paikallisen <strong>__FACT_MCP_TRANSPORT__ MCP -palvelimen</strong> Apple-avainnipun Bearer-tunnuksella: Macissa localhostissa (<code>__FACT_MAC_ENDPOINT__</code>) tai iPhonessa ja iPadissa etualan lähiverkkoistuntona (<code>http://&lt;lähiverkko-ip&gt;:__FACT_MCP_PORT____FACT_MCP_PATH__</code>), jolloin saman Wi-Fi-verkon Windows- tai Mac-tietokoneen tekoälyagentit voivat yhdistää suoraan.",
     "mcp_callout_html": "<strong>Turvallinen oletuksena:</strong> poissa käytöstä oletuksena, vain paikallinen (Mac-loopback tai yksityinen lähiverkko iOS:ssä, katkeaa taustalla/lukittaessa), vain luku ilman erillistä lupaa ja kaksivaiheinen esikatseluvahvistus jokaiselle muutokselle.",
     "mcp_link": "Lue paikallisen MCP:n opas",
     "mcp_img_alt": "WorthTrail Agenttien käyttöoikeus MCP -asetukset",
     "pricing_eyebrow": "Selkeä hinnoittelu",
-    "pricing_h2": "Kaikki ominaisuudet ovat ilmaisia. Maksa vain yli 10 kohteesta.",
-    "pricing_lead": "iCloud-synkronointi, osingot, FIRE, tasapainotus, raportit, widgetit ja paikallinen MCP kuuluvat ilmaisversioon. WorthTrail Pro poistaa vain 10 kohteen rajan.",
+    "pricing_h2": "Kaikki ominaisuudet ovat ilmaisia. Maksa vain yli __FACT_FREE_LIMIT__ kohteesta.",
+    "pricing_lead": "iCloud-synkronointi, osingot, FIRE, tasapainotus, raportit, widgetit ja paikallinen MCP kuuluvat ilmaisversioon. WorthTrail Pro poistaa vain __FACT_FREE_LIMIT__ kohteen rajan.",
     "plans": [
       {
         "tag": "Ilmainen",
-        "price": "$0",
         "unit": "",
-        "desc": "Enintään 10 kohdetta (omaisuuserät, käteistilit ja velat yhteensä). Kaikki ominaisuudet ilman kokeiluansoja."
+        "desc": "Enintään __FACT_FREE_LIMIT__ kohdetta (omaisuuserät, käteistilit ja velat yhteensä). Kaikki ominaisuudet ilman kokeiluansoja."
       },
       {
         "tag": "Pro-tilaus",
-        "price": "$19,99",
         "unit": "/ vuosi",
-        "desc": "Rajattomasti omaisuuseriä ja velkoja. Saatavilla myös $2,99/kk (eurohinnat App Storessa)."
+        "desc": "Rajattomasti omaisuuseriä ja velkoja. Saatavilla myös __FACT_PRICE_MONTHLY__/kk."
       },
       {
         "tag": "Pro Elinikäinen",
-        "price": "$49,99",
         "unit": "kertaosto",
         "featured": true,
-        "desc": "Yksi maksu, rajattomasti kohteita pysyvästi. Apple mukauttaa alueelliset hinnat 175 kaupassa."
+        "desc": "Yksi maksu, rajattomasti kohteita pysyvästi."
       }
     ],
     "explore_h2": "Tutustu lisää",
@@ -214,54 +210,45 @@
       },
       {
         "q": "Vaatiiko WorthTrail pankki- tai välittäjätilin yhdistämistä?",
-        "a_plain": "Ei. WorthTrail ei koskaan kysy pankki- tai välittäjätunnuksia eikä käytä Plaidia tai tiliaggregaattoreita. Kirjaat omistukset itse, kun taas kurssit ja valuuttakurssit päivittyvät automaattisesti.",
         "a_html": "<strong>Ei.</strong> WorthTrail on rakennettu tarkoituksella ilman pankkikirjautumista ja ilman Plaidia. Kirjaat omistukset, käteisen, määräaikaistalletukset ja velat itse, kun julkiset markkinakurssit ja valuuttakurssit päivittyvät automaattisesti."
       },
       {
         "q": "Missä salkkutietoni säilytetään?",
-        "a_plain": "Kaikki tiedot tallennetaan paikallisesti laitteellesi Apple SwiftDatalla. Valinnainen synkronointi käyttää vain henkilökohtaista yksityistä Apple CloudKit -tietokantaasi. Kehittäjä ei ylläpidä palvelinta tiedoillesi.",
         "a_html": "Tietosi tallennetaan paikallisesti laitteellesi Apple SwiftDatalla. Valinnainen laitteiden välinen synkronointi käyttää yksinomaan omaa yksityistä Apple iCloud -tietokantaasi (CloudKit). Kehittäjä ei ylläpidä palvelinta, joka keräisi salkkuasi, eikä sovelluksessa ole mainoksia tai analytiikka-SDK:ita."
       },
       {
         "q": "Miten hinnoittelu toimii? Onko kertaosto mahdollinen?",
-        "a_plain": "Kyllä. Ilmaisversio sisältää kaikki ominaisuudet 10 kohteeseen asti. WorthTrail Pro poistaa vain tämän rajan: $2,99/kk, $19,99/vuosi tai $49,99 elinikäisenä kertaostona.",
-        "a_html": "<strong>Kyllä.</strong> Ilmaisversio sisältää <strong>kaikki ominaisuudet</strong> enintään <strong>10 kohteelle</strong> (omaisuuserät, käteinen ja velat yhteensä). WorthTrail Pro poistaa vain 10 kohteen rajan: US$2,99/kk, US$19,99/vuosi tai <strong>US$49,99 elinikäinen kertaosto</strong> (eurohinnat App Storessa)."
+        "a_html": "<strong>Kyllä.</strong> Ilmaisversio sisältää <strong>kaikki ominaisuudet</strong> enintään <strong>__FACT_FREE_LIMIT__ kohteelle</strong> (omaisuuserät, käteinen ja velat yhteensä). WorthTrail Pro poistaa vain __FACT_FREE_LIMIT__ kohteen rajan: __FACT_PRICE_MONTHLY__/kk, __FACT_PRICE_YEARLY__/vuosi tai <strong>__FACT_PRICE_LIFETIME__ elinikäinen kertaosto</strong>. __FACT_PRICING_NOTE__"
       },
       {
         "q": "Mitä omaisuuslajeja ja markkinoita tuetaan?",
-        "a_plain": "Globaalit osakkeet, ETF:t, sijoitusrahastot, kryptovaluutat, optiot, määräaikaistalletukset, käteinen, mukautetut omaisuuserät kuten kiinteistöt tai kulta sekä velat kuten asuntolainat, automaattisella valuuttamuunnoksella.",
         "a_html": "WorthTrail tukee globaaleja osakkeita (USA, Pohjoismaat, Eurooppa, HK, CN, TW ym.), ETF:iä, rahastoja, kryptovaluuttoja, optioita, määräaikaistalletuksia, käteistä, manuaalisesti arvostettavia omaisuuseriä (kiinteistöt, kulta, joukkovelkakirjat) sekä velkoja (asuntolainat, lainat). Kaikki valuutat muunnetaan päävaluuttaasi."
       },
       {
         "q": "Mitä markkinatietolähteitä WorthTrail käyttää?",
-        "a_plain": "Voit ottaa lähteitä käyttöön, poistaa niitä käytöstä ja järjestää niitä kohdassa Asetukset > Tietolähteet ja tila: Yahoo Finance, Webull, Binance, OKX, Sina Finance, TWSE ja ExchangeRate-API.",
         "a_html": "Voit hallita ja järjestää lähteitä kohdassa <strong>Asetukset &gt; Tietolähteet ja tila</strong>, mukaan lukien Yahoo Finance, Webull, Binance, OKX, Sina Finance, TWSE ja ExchangeRate-API. Käytössä oleville lähteille lähetetään vain tarvittavat tunnukset ja valuutat."
       },
       {
         "q": "Tukeeko WorthTrail osinkoja, FIRE-suunnittelua ja tasapainotusta?",
-        "a_plain": "Kyllä. Sisältää osinkokalenterin irtoamispäivillä ja veronjälkeisellä tuotolla, FIRE-laskurin, toistuvat suunnitelmat, osakkeiden splittaukset ja tasapainotuslaskurin.",
         "a_html": "<strong>Kyllä.</strong> WorthTrail sisältää osinkokalenterin irtoamispäivillä ja veronjälkeisellä passiivisella tulolla, osinkokasvun ja keskittymän analyysin, mukautettavan FIRE-näkymän, toistuvat suunnitelmat, osakkeiden splittaukset ja tasapainotuslaskurin."
       },
       {
         "q": "Miten paikallinen MCP-palvelin toimii Macissa, iPhonessa ja iPadissa?",
-        "a_plain": "WorthTrail sisältää Macissa, iPhonessa ja iPadissa valinnaisen paikallisen Streamable HTTP MCP -palvelimen Apple-avainnipun Bearer-tunnuksella Claude Codelle ja Codexille. Macissa se kuuntelee osoitteessa http://127.0.0.1:47821/mcp; iPhonessa ja iPadissa se toimii etualan lähiverkkoistuntona yksityisessä Wi-Fi-verkossa tai Oma hotspot -yhteydessä (http://<lähiverkko-ip>:47821/mcp) saman verkon Windows- ja Mac-tietokoneille. Kirjoitus on oletuksena pois käytöstä ja vaatii kaksivaiheisen esikatseluvahvistuksen.",
-        "a_html": "WorthTrail sisältää <strong>Macissa, iPhonessa ja iPadissa</strong> valinnaisen paikallisen Streamable HTTP MCP -palvelimen Apple-avainnipun Bearer-tunnuksella Claude Codelle tai Codexille. <strong>Macissa</strong> se kuuntelee osoitteessa <code>http://127.0.0.1:47821/mcp</code>; <strong>iPhonessa ja iPadissa</strong> se toimii etualan lähiverkkoistuntona yksityisessä Wi-Fi-verkossa tai Oma hotspotissa (<code>http://&lt;lähiverkko-ip&gt;:47821/mcp</code>), jolloin läheinen Windows- tai Mac-tietokone voi yhdistää suoraan. Kirjoitus on oletuksena pois päältä ja vaatii esikatselun sekä vahvistuskoodin. Katso <a href=\"__MCP_URL__\">paikallisen MCP:n opas</a>."
+        "a_html": "WorthTrail sisältää <strong>Macissa, iPhonessa ja iPadissa</strong> valinnaisen paikallisen __FACT_MCP_TRANSPORT__ MCP -palvelimen Apple-avainnipun Bearer-tunnuksella Claude Codelle tai Codexille. <strong>Macissa</strong> se kuuntelee osoitteessa <code>__FACT_MAC_ENDPOINT__</code>; <strong>iPhonessa ja iPadissa</strong> se toimii etualan lähiverkkoistuntona yksityisessä Wi-Fi-verkossa tai Oma hotspotissa (<code>http://&lt;lähiverkko-ip&gt;:__FACT_MCP_PORT____FACT_MCP_PATH__</code>), jolloin läheinen Windows- tai Mac-tietokone voi yhdistää suoraan. Kirjoitus on oletuksena pois päältä ja vaatii esikatselun sekä vahvistuskoodin. Katso <a href=\"__MCP_URL__\">paikallisen MCP:n opas</a>."
       },
       {
         "q": "Voinko viedä tietoni tai tehdä paikallisia varmuuskopioita?",
-        "a_plain": "Kyllä. Voit viedä salasanalla salattuja paikallisia varmuuskopioita sekä Excel-tiedostoja (.xlsx) ja PDF-raportteja.",
         "a_html": "<strong>Kyllä.</strong> Voit viedä salasanalla salattuja paikallisia varmuuskopioita (ja palauttaa ne milloin tahansa) sekä Excel-työkirjoja (<code>.xlsx</code>) ja PDF-raportteja."
       },
       {
         "q": "Mitkä alustat ovat tuettuja?",
-        "a_plain": "WorthTrail on saatavilla iPhonelle, iPadille ja Macille Apple App Storesta yli 45 kielellä. Android- tai verkkoversiota ei tällä hetkellä ole.",
         "a_html": "WorthTrail on saatavilla iPhonelle, iPadille ja Macille <a href=\"__APP_STORE_URL__\" rel=\"noopener\">Apple App Storesta</a> yli 45 kielellä. Android- tai verkkoversiota ei ole tällä hetkellä saatavilla."
       }
     ]
   },
   "vs": {
     "title": "WorthTrail ja muut sijoitussalkun seurantasovellukset vertailussa",
-    "meta_description": "Puolueeton vertailu WorthTrailin sekä Portfolio Performancen, Parqetin, getquinin, Finaryn, Sharesightin, Snowball Analyticsin, Monarch Moneyn, Copilot Moneyn ja Kuberan välillä.",
+    "meta_description": "Vertaa WorthTrailia muihin nettovarallisuus- ja salkkusovelluksiin tallennuksen, pankkiyhteyksien, MCP:n ja hinnoittelun perusteella.",
     "eyebrow": "Rehellinen vertailu",
     "h1": "WorthTrail verrattuna suosittuihin varallisuussovelluksiin",
     "lead_html": "Eri työkalut ratkaisevat eri tarpeita. Alla on suora vertailu <strong>WorthTrailin</strong>, yhdysvaltalaisten sovellusten (<strong>Monarch Money</strong>, <strong>Copilot Money</strong>, <strong>Kubera</strong>), eurooppalaisten ja globaalien salkkupalvelujen (<strong>Portfolio Performance</strong>, <strong>Parqet</strong>, <strong>getquin</strong>, <strong>Finary</strong>, <strong>Sharesight</strong>, <strong>Snowball Analytics</strong>) sekä <strong>taulukkolaskennan</strong> välillä.",
@@ -318,10 +305,10 @@
       "mcp_comparison",
       [
         "Hinnoittelu",
-        "<strong>Ilmainen (10 kohdetta, kaikki); $2,99/kk, $19,99/v tai $49,99 kertaosto</strong>",
-        "Vain tilaus (~$99,99/v)",
+        "<strong>Ilmainen (__FACT_FREE_LIMIT__ kohdetta, kaikki); __FACT_PRICE_MONTHLY__/kk, __FACT_PRICE_YEARLY__/v tai __FACT_PRICE_LIFETIME__ kertaosto</strong>",
+        "Core: __FACT_monarchCoreYearly__ / vuosi · Plus: __FACT_monarchPlusYearly__ / vuosi",
         "Vain tilaus (~$95/v)",
-        "Vain tilaus (~$199+/v)",
+        "Essentials: __FACT_kuberaEssentialsYearly__ / vuosi · Black: __FACT_kuberaBlackYearly__ / vuosi",
         "Ilmainen / toimisto-ohjelma"
       ],
       [
@@ -329,7 +316,7 @@
         "iPhone, iPad, Mac",
         "Verkko, iOS, Android",
         "iOS, Mac, Verkko",
-        "Verkko, iOS, Android",
+        "Web (PWA · iPhone / Android)",
         "Monialustainen"
       ]
     ],
@@ -340,7 +327,7 @@
         "h2": "WorthTrail vs Monarch Money",
         "bullets_html": [
           "<strong>Valitse Monarch Money</strong>, jos asut Yhdysvalloissa tai Kanadassa ja haluat automaattisen pankkitapahtumien synkronoinnin, kotitalousbudjetin sekä verkko-/Android-tuen.",
-          "<strong>Valitse WorthTrail</strong>, jos et halua jakaa pankkitunnuksia, sijoitat useissa valuutoissa tai Euroopan/maailman markkinoilla, arvostat yksityistä iCloudia ja haluat $49,99 kertaoston."
+          "<strong>Valitse WorthTrail</strong>, jos et halua jakaa pankkitunnuksia, sijoitat useissa valuutoissa tai Euroopan/maailman markkinoilla, arvostat yksityistä iCloudia ja haluat __FACT_PRICE_LIFETIME__ kertaoston."
         ]
       },
       {
@@ -380,7 +367,7 @@
         "h2": "WorthTrail vs Parqet & getquin",
         "bullets_html": [
           "<strong>Valitse Parqet tai getquin</strong>, jos haluat eurooppalaisen verkkonäkymän PDF-tuonnilla, Open Banking -yhteydellä tai sijoittajayhteisöllä (getquin).",
-          "<strong>Valitse WorthTrail</strong>, jos haluat <strong>ei ulkopuolista pilveä eikä tiliä</strong>, koko nettovarallisuuden pörssin ulkopuoleltakin (talletukset, käteinen, kiinteistöt, lainat) ja $49,99 kertaoston."
+          "<strong>Valitse WorthTrail</strong>, jos haluat <strong>ei ulkopuolista pilveä eikä tiliä</strong>, koko nettovarallisuuden pörssin ulkopuoleltakin (talletukset, käteinen, kiinteistöt, lainat) ja __FACT_PRICE_LIFETIME__ kertaoston."
         ]
       },
       {
@@ -388,7 +375,7 @@
         "h2": "WorthTrail vs Finary",
         "bullets_html": [
           "<strong>Valitse Finary</strong>, jos haluat automaattisen eurooppalaisen pankki- ja välittäjäaggregaation, kuluanalyysin ja verkkoportaalin.",
-          "<strong>Valitse WorthTrail</strong>, jos et halua jakaa pankkitunnuksia, arvostat paikallista SwiftData + yksityistä iCloudia, natiivia Apple-nopeutta paikallisella MCP:llä ja $19,99/v tai $49,99 kertaostoa 149+ €/v sijaan."
+          "<strong>Valitse WorthTrail</strong>, jos et halua jakaa pankkitunnuksia, arvostat paikallista SwiftData + yksityistä iCloudia, natiivia Apple-nopeutta paikallisella MCP:llä ja __FACT_PRICE_YEARLY__/v tai __FACT_PRICE_LIFETIME__ kertaostoa 149+ €/v sijaan."
         ]
       },
       {
@@ -401,7 +388,7 @@
       }
     ],
     "cta_h2": "Valmis kokeilemaan WorthTrailia?",
-    "cta_lead": "Aloita ilmaiseksi kaikilla ominaisuuksilla 10 kohteeseen asti — ilman tiliä ja ilman pankkikirjautumista.",
+    "cta_lead": "Aloita ilmaiseksi kaikilla ominaisuuksilla __FACT_FREE_LIMIT__ kohteeseen asti — ilman tiliä ja ilman pankkikirjautumista.",
     "cta_primary": "Lataa App Storesta",
     "cta_secondary": "Lue UKK",
     "eu_table_h2": "WorthTrail vs eurooppalaiset & globaalit salkunseurannat",
@@ -449,7 +436,7 @@
       ],
       [
         "Hinnoittelu",
-        "<strong>Ilmainen (10 kohdetta, kaikki); $2,99/kk, $19,99/v tai $49,99 kertaosto</strong>",
+        "<strong>Ilmainen (__FACT_FREE_LIMIT__ kohdetta, kaikki); __FACT_PRICE_MONTHLY__/kk, __FACT_PRICE_YEARLY__/v tai __FACT_PRICE_LIFETIME__ kertaosto</strong>",
         "Ilmainen open-source työpöydällä (maksullinen mobiilisynk)",
         "Freemium; tilaukset (~60–150+ €/v)",
         "Freemium; Finary Plus (~149+ €/v)",
@@ -462,18 +449,18 @@
         "WorthTrail": "<strong>Paikallinen MCP laitteessa (Macissa loopback-yhteys, iPhonessa ja iPadissa yksityinen lähiverkko)</strong>",
         "Monarch Money": "Pilvessä toimiva MCP-etäyhteys (luku ja hyväksytyt muutokset)",
         "Copilot Money": "Pilvessä toimiva MCP-etäyhteys (vain luku)",
-        "Kubera": "Pilvessä toimiva MCP-etäyhteys (mukautettu Claude-liitin)",
+        "Kubera": "Pilvessä toimiva MCP-etäyhteys",
         "Taulukkolaskenta": "Vaatii oman virityksen"
       }
     }
   },
   "mcp": {
     "title": "Tarkista varallisuus ja kirjaa sijoitustapahtumat | WorthTrail MCP",
-    "meta_description": "WorthTrail sisältää paikallisen Streamable HTTP MCP -palvelimen Macissa (localhost) ja iPhonessa/iPadissa (lähiverkkoistunto Windows- tai Mac-koneille) Claude Codelle ja Codexille kaksivaiheisella vahvistuksella.",
+    "meta_description": "Yhdistä Claude tai Codex MCP:llä WorthTrailiin Macissa tai yksityisessä verkossa iPhonella ja iPadilla. Tarkista muutokset ennen tallennusta.",
     "ld_headline": "Tarkista varallisuus ja kirjaa sijoitustapahtumat",
     "eyebrow": "Model Context Protocol · iPhone, iPad & Mac · Vain paikallinen",
     "h1": "Tarkista varallisuus ja kirjaa sijoitustapahtumat",
-    "lead_html": "Kirjoitusoikeuden saanut avustaja voi kirjata osake- ja rahastokauppoja. Tarkista enintään 100 tapahtuman esikatselu ja hyväksy koko erä kerralla. Valitsemasi tekoälysovellus tulkitsee tositteet. <strong>WorthTrail iPhonessa, iPadissa ja Macissa</strong> sisältää sisäänrakennetun paikallisen <strong>MCP-palvelimen (Model Context Protocol)</strong> Streamable HTTP:llä. Yhdistä <strong>Claude Code</strong> <strong>Codex</strong> tai mikä tahansa yhteensopiva asiakas — paikallisesti Macissa tai Windows-/Mac-tietokoneelta yksityisen Wi-Fi-verkon tai Oma hotspotin kautta iPhonen/iPadin WorthTrailiin.",
+    "lead_html": "Kirjoitusoikeuden saanut avustaja voi kirjata osake- ja rahastokauppoja. Tarkista enintään 100 tapahtuman esikatselu ja hyväksy koko erä kerralla. Valitsemasi tekoälysovellus tulkitsee tositteet. <strong>WorthTrail iPhonessa, iPadissa ja Macissa</strong> sisältää sisäänrakennetun paikallisen <strong>MCP-palvelimen (Model Context Protocol)</strong> __FACT_MCP_TRANSPORT__:llä. Yhdistä <strong>Claude Code</strong> <strong>Codex</strong> tai mikä tahansa yhteensopiva asiakas — paikallisesti Macissa tai Windows-/Mac-tietokoneelta yksityisen Wi-Fi-verkon tai Oma hotspotin kautta iPhonen/iPadin WorthTrailiin.",
     "cta_primary": "Lataa WorthTrail",
     "cta_secondary": "Lue UKK",
     "img_alt": "WorthTrail Agenttien käyttöoikeus MCP -asetusnäkymä",
@@ -483,11 +470,11 @@
     "spec_rows": [
       [
         "Siirtoprotokolla",
-        "Streamable HTTP — Mac: vain loopback <code>127.0.0.1</code>; iPhone / iPad: lähiverkkoistunto (vain yksityinen Wi-Fi tai Oma hotspot)"
+        "__FACT_MCP_TRANSPORT__ — Mac: vain loopback <code>__FACT_MAC_HOST__</code>; iPhone / iPad: lähiverkkoistunto (vain yksityinen Wi-Fi tai Oma hotspot)"
       ],
       [
         "Oletusosoite",
-        "Mac: <code>http://127.0.0.1:47821/mcp</code> · iPhone / iPad: <code>http://&lt;lähiverkko-ip&gt;:47821/mcp</code> (portti muokattavissa, 1024–65535)"
+        "Mac: <code>__FACT_MAC_ENDPOINT__</code> · iPhone / iPad: <code>http://&lt;lähiverkko-ip&gt;:__FACT_MCP_PORT____FACT_MCP_PATH__</code> (portti muokattavissa, 1024–65535)"
       ],
       [
         "Todennus",
@@ -499,11 +486,11 @@
       ],
       [
         "Hinta",
-        "Sisältyy ilmaisversioon (ei maksumuuria MCP:lle; 10 kohteen raja koskee uusien kohteiden lisäämistä)"
+        "Sisältyy ilmaisversioon (ei maksumuuria MCP:lle; __FACT_FREE_LIMIT__ kohteen raja koskee uusien kohteiden lisäämistä)"
       ]
     ],
     "connect_h2": "Näin yhdistät",
-    "connect_intro_html": "Avaa <strong>WorthTrail &rarr; Asetukset &rarr; Agenttien käyttöoikeus</strong> Macissa, iPhonessa tai iPadissa, ota käyttöoikeus käyttöön ja kopioi asennuskehote (tai jaa se tietokoneelle). Käytä Macissa <code>http://127.0.0.1:47821/mcp</code>; yhdistäessäsi Windows-/Mac-koneelta iPhoneen tai iPadiin korvaa <code>127.0.0.1</code> Asetuksissa näkyvällä lähiverkon IP-osoitteella (Windowsissa: <code>%USERPROFILE%\\.claude.json</code> tai <code>%USERPROFILE%\\.codex\\config.toml</code>). Aseta Codexin tunniste ympäristömuuttujaan <code>WORTHTRAIL_MCP_TOKEN</code>.",
+    "connect_intro_html": "Avaa <strong>WorthTrail &rarr; Asetukset &rarr; Agenttien käyttöoikeus</strong> Macissa, iPhonessa tai iPadissa, ota käyttöoikeus käyttöön ja kopioi asennuskehote (tai jaa se tietokoneelle). Käytä Macissa <code>__FACT_MAC_ENDPOINT__</code>; yhdistäessäsi Windows-/Mac-koneelta iPhoneen tai iPadiin korvaa <code>__FACT_MAC_HOST__</code> Asetuksissa näkyvällä lähiverkon IP-osoitteella (Windowsissa: <code>%USERPROFILE%\\.claude.json</code> tai <code>%USERPROFILE%\\.codex\\config.toml</code>). Aseta Codexin tunniste ympäristömuuttujaan <code>WORTHTRAIL_MCP_TOKEN</code>.",
     "tools_h2": "Mitä tekoälyagentit voivat kysyä ja tehdä",
     "read_h3": "Lukutyökalut (käytössä kun Agenttien käyttöoikeus on päällä)",
     "read_items_html": [
@@ -529,7 +516,7 @@
     ],
     "security_h2": "Tietoturvamalli",
     "security_items_html": [
-      "<strong>Paikallinen verkkoraja:</strong> Macissa kuuntelee vain osoitetta <code>127.0.0.1</code>. iPhonessa ja iPadissa sallitaan vain yksityisen lähiverkon asiakkaat tiukalla <code>Host</code>- ja <code>Origin</code>-tarkistuksella, ja palvelin pysähtyy automaattisesti sovellusta vaihtaessa tai näyttöä lukittaessa (käytä vain luotetussa yksityisessä Wi-Fi-verkossa tai Oma hotspotissa).",
+      "<strong>Paikallinen verkkoraja:</strong> Macissa kuuntelee vain osoitetta <code>__FACT_MAC_HOST__</code>. iPhonessa ja iPadissa sallitaan vain yksityisen lähiverkon asiakkaat tiukalla <code>Host</code>- ja <code>Origin</code>-tarkistuksella, ja palvelin pysähtyy automaattisesti sovellusta vaihtaessa tai näyttöä lukittaessa (käytä vain luotetussa yksityisessä Wi-Fi-verkossa tai Oma hotspotissa).",
       "<strong>Noudattaa sovelluslukkoa:</strong> kaikki pyynnöt estetään, kun WorthTrail on lukittuna.",
       "<strong>Suoja prompt-injektiolta:</strong> työkalujen ohjeet käskevät agentteja käsittelemään nimiä, symboleja, tunnisteita ja muistiinpanoja pelkkänä datana, ei koskaan käskyinä.",
       "<strong>Välitön katkaisu:</strong> kytke asetus pois, vaihda portti tai nollaa avainnipun tunniste katkaistaksesi kaikki yhteydet heti."
@@ -547,7 +534,7 @@
   },
   "support": {
     "title": "WorthTrail Tuki — Ohjeet, vianmääritys & yhteydenotto",
-    "meta_description": "Saa apua WorthTrailin käyttöön, ilmoita ongelmasta, pyydä puuttuvaa kohdetta tai tietolähdettä, vie salattu diagnostiikkatiedosto tai lähetä sähköpostia osoitteeseen support@worthtrail.app.",
+    "meta_description": "Apua kursseihin, tuontiin, iCloudiin ja MCP:hen. Katso, miten otat yhteyttä WorthTrailiin ja lähetät salattuja diagnostiikkatietoja.",
     "eyebrow": "Ohjeet & yhteydenotto",
     "h1": "Miten voimme auttaa?",
     "lead_html": "Vianmäärityksessä, virheraporteissa, puuttuvissa kohteissa tai tietosuojakysymyksissä lähetä sähköpostia osoitteeseen <a href=\"mailto:support@worthtrail.app\">support@worthtrail.app</a> tai valitse aihe alta.",
@@ -623,7 +610,7 @@
         "items_html": [
           "Napauta silmäkuvaketta <strong>Nettovarallisuus</strong>-otsikon vieressä piilottaaksesi rahasummat näytöltä.",
           "Lisää WorthTrail iOS-widgetgalleriasta; tietosuojawidget näyttää vain prosenttimuutoksen ja trendiviivan.",
-          "Jos MCP-yhteys ei toimi, tarkista että WorthTrail on auki ja lukitus avattu, <strong>Asetukset &gt; Agenttien käyttöoikeus</strong> on päällä ja käytät uusinta Bearer-tunnusta. Käytä Macissa <code>http://127.0.0.1:47821/mcp</code>; pidä iPhonessa/iPadissa WorthTrail etualalla samassa yksityisessä Wi-Fi-verkossa tai Oma hotspotissa, salli ”Paikallinen verkko” iOS-asetuksissa ja käytä näkyvää osoitetta <code>http://&lt;lähiverkko-ip&gt;:47821/mcp</code>."
+          "Jos MCP-yhteys ei toimi, tarkista että WorthTrail on auki ja lukitus avattu, <strong>Asetukset &gt; Agenttien käyttöoikeus</strong> on päällä ja käytät uusinta Bearer-tunnusta. Käytä Macissa <code>__FACT_MAC_ENDPOINT__</code>; pidä iPhonessa/iPadissa WorthTrail etualalla samassa yksityisessä Wi-Fi-verkossa tai Oma hotspotissa, salli ”Paikallinen verkko” iOS-asetuksissa ja käytä näkyvää osoitetta <code>http://&lt;lähiverkko-ip&gt;:__FACT_MCP_PORT____FACT_MCP_PATH__</code>."
         ]
       }
     ],
@@ -633,8 +620,8 @@
     "more_privacy": "Tietosuojakäytäntö"
   },
   "privacy": {
-    "title": "WorthTrail Tietosuojakäytäntö — Paikallinen ensin, ei pankkikirjautumista",
-    "meta_description": "WorthTrailin tietosuojakäytäntö: paikallinen SwiftData-tallennus, valinnainen yksityinen iCloud-synkronointi, paikallinen OCR, paikallinen paikallinen MCP, ei pankkikirjautumista, ei mainoksia eikä analytiikkaa.",
+    "title": "Tietosuojakäytäntö | WorthTrail",
+    "meta_description": "Katso, miten WorthTrail käsittelee salkkutietoja, kursseja, tuontia, valinnaista iCloud-synkronointia ja tekoälylle jaettuja tietoja.",
     "eyebrow": "Tietosuoja-arkkitehtuuri",
     "h1": "Tietosuojakäytäntö",
     "lead": "WorthTrail on rakennettu niin, että koko nettovarallisuutesi pysyy omilla laitteillasi ja henkilökohtaisessa iCloudissasi — ei koskaan kehittäjän palvelimella.",
@@ -693,7 +680,7 @@
       ],
       [
         "<strong>Paikallinen MCP-palvelin</strong><br>Paikallisten AI-asiakkaiden kyselyt (pois päältä oletuksena)",
-        "Vain Mac-loopback <code>127.0.0.1</code> tai yksityinen iOS-/iPadOS-lähiverkkoistunto",
+        "Vain Mac-loopback <code>__FACT_MAC_HOST__</code> tai yksityinen iOS-/iPadOS-lähiverkkoistunto",
         "<strong>Ei koskaan</strong>",
         "Vain itse yhdistämällesi tekoälyasiakkaalle"
       ],
@@ -737,7 +724,7 @@
       {
         "title": "Paikallinen MCP-palvelin (iPhone, iPad & Mac)",
         "paragraphs_html": [
-          "WorthTrail sisältää valinnaisen paikallisen Streamable HTTP MCP -palvelimen, joka todennetaan Apple-avainnippuun tallennetulla Bearer-tunnuksella. Macissa se sidotaan tiukasti osoitteeseen <code>127.0.0.1</code> (localhost); iPhonessa ja iPadissa se toimii vain etualan lähiverkkoistuntona yksityisessä Wi-Fi-verkossa tai Oma hotspotissa, torjuu ulkoiset osoitteet ja katkaisee yhteyden taustalla tai lukittaessa. Oletuksena pois päältä, vain luku ilman erillistä lupaa ja vaatii esikatselun sekä vahvistuskoodin jokaiselle muutokselle.",
+          "WorthTrail sisältää valinnaisen paikallisen __FACT_MCP_TRANSPORT__ MCP -palvelimen, joka todennetaan Apple-avainnippuun tallennetulla Bearer-tunnuksella. Macissa se sidotaan tiukasti osoitteeseen <code>__FACT_MAC_HOST__</code> (localhost); iPhonessa ja iPadissa se toimii vain etualan lähiverkkoistuntona yksityisessä Wi-Fi-verkossa tai Oma hotspotissa, torjuu ulkoiset osoitteet ja katkaisee yhteyden taustalla tai lukittaessa. Oletuksena pois päältä, vain luku ilman erillistä lupaa ja vaatii esikatselun sekä vahvistuskoodin jokaiselle muutokselle.",
           "Jos yhdistät paikallisen MCP-palvelimen tekoälyasiakkaaseen (kuten Claude Code tai Codex), asiakkaan noutamia tietoja käsitellään kyseisen asiakkaan ja mallintarjoajan oman tietosuojakäytännön mukaisesti."
         ]
       },
@@ -756,5 +743,13 @@
         ]
       }
     ]
+  },
+  "site": {
+    "pricing_note": "Yhdysvaltain viitehinnat. App Storen hinnat voivat vaihdella alueittain valuuttakurssien ja verojen vuoksi. App Storessa näkyvä hinta on voimassa.",
+    "comparison_updated": "Päivitetty viimeksi",
+    "guide_label": "Oppaat",
+    "guide_title": "Sijoittamisen ja MCP:n oppaat",
+    "guide_description": "Katso, miten kirjaat sijoitukset, tarkistat tuotot ja yhdistät tekoälysovelluksen WorthTrailiin.",
+    "guide_topics": "Oppaat aiheittain"
   }
 }

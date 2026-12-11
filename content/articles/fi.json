@@ -81,7 +81,7 @@
     "availability": "Natiivitapahtumaerät saapuivat Macille vuonna 1.4.64. iPhone ja iPad LAN-istunnot saapuivat vuonna 1.4.65. Säännöt tarkistettu {version} mukaan."
   },
   "guides/multi-account-portfolio": {
-    "title": "Tarkastele eri tilien omistuksia, käteisvaroja ja velkoja | WorthTrail",
+    "title": "Kokoa usean sijoitustilin tiedot | WorthTrail",
     "h1": "Tarkastele eri tilien omistuksia, käteisvaroja ja velkoja",
     "description": "Ryhmittele osakkeet, varat ja käteisvarat tilikohtaisesti, vertaile eri alustojen positioita ja muunna ne perusvaluuttaksi konsolidoitua nettovarallisuutta varten.",
     "lead": "Voit seurata useita välittäjiä, rahastoalustaa, talletuksia ja asuntolainaa yhdessä yhdistämättä mitään näistä tileistä. Tilitunnisteet säilyttävät kunkin sijainnin. Markkinakurssit ja FX -kurssit arvostavat tallentamiasi sijoituspositioita.",
@@ -116,7 +116,7 @@
   "guides/investment-performance": {
     "title": "Selvitä, miten omistukset ja tuotto ovat muuttuneet | WorthTrail",
     "h1": "Selvitä, miten omistukset ja tuotto ovat muuttuneet",
-    "description": "Seuraa kustannusperusteita, myyntivoittoja ja realisoitumattomia voittoja avoimissa osake- ja rahastopositioissa. Vertaa ajanjakson tuloja nettovarallisuuteen ja kassavirtoihin.",
+    "description": "Seuraa kustannusperusteita, myyntivoittoja ja realisoitumattomia voittoja avoimissa osake- ja rahastopositioissa.",
     "lead": "WorthTrail näyttää, mitä omistat tänään ja kuinka se on toiminut ajan mittaan. Avauskustannus ja hinnoitellut kaupat tukevat kustannusperusteista raportointia. Päivittäiset tietueet ja kassavirrat tukevat tuloskalenteria ja tuloskäyrää.",
     "sections": [
       {
@@ -149,12 +149,12 @@
   "guides/claude-mcp-net-worth-tracker": {
     "title": "Tarkastele salkkua ja kirjaa kauppa Claude Codella | WorthTrail",
     "h1": "Tarkastele salkkua ja kirjaa kauppa Claude Codella",
-    "description": "Yhdistä Claude Code kohtaan WorthTrail Macissa tai etualaan iPhone tai iPad. Tarkista ensin nettovarallisuus ja esikatsele sitten osaketta tai rahastomerkintää.",
+    "description": "Yhdistä Claude Code kohtaan WorthTrail Macissa tai etualaan iPhone tai iPad.",
     "lead": "Käytä numeroa Claude Code tietokoneessa, joka voi tavoittaa numeron WorthTrail. Aloita lukemalla esimerkiksi \"Mitä varojani ja velkojani ovat yhteensä?\" Ota tallennus käyttöön, kun haluat Claude laatia ja käyttää pääkirjamerkintöjä.",
     "sections": [
       {
         "heading": "Yhdistä terminaalista",
-        "body": "<ol><li>Avaa Macissa Agenttien käyttöoikeus. Aloita istunto iPhone tai iPad, salli pääsy paikalliseen verkkoon ja pysy näytöllä Agenttien käyttöoikeus luotetussa Wi-Fi-yhteydessä tai henkilökohtaisessa hotspotissa.</li><li>Käytä tietokoneessa URL-osoitetta ja tunnusta, jotka näkyvät merkillä WorthTrail. Mac-oletusportille alla oleva komento rekisteröi käyttäjäkohtaisen palvelimen. Korvaa LAN-istunto puhelimen näkyvällä URL-osoitteella.</li><li>Avaa kohdassa Claude Code <code>/mcp</code> tarkistaaksesi yhteyden. Pyydä <code>get_net_worth</code> ja <code>list_positions</code> ennen kuin otat kirjoitusten käyttöön.</li></ol><pre><code>claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/mcp --header \"Authorization: Bearer YOUR_TOKEN\"</code></pre>"
+        "body": "<ol><li>Avaa Macissa Agenttien käyttöoikeus. Aloita istunto iPhone tai iPad, salli pääsy paikalliseen verkkoon ja pysy näytöllä Agenttien käyttöoikeus luotetussa Wi-Fi-yhteydessä tai henkilökohtaisessa hotspotissa.</li><li>Käytä tietokoneessa URL-osoitetta ja tunnusta, jotka näkyvät merkillä WorthTrail. Mac-oletusportille alla oleva komento rekisteröi käyttäjäkohtaisen palvelimen. Korvaa LAN-istunto puhelimen näkyvällä URL-osoitteella.</li><li>Avaa kohdassa Claude Code <code>/mcp</code> tarkistaaksesi yhteyden. Pyydä <code>get_net_worth</code> ja <code>list_positions</code> ennen kuin otat kirjoitusten käyttöön.</li></ol><pre><code>claude mcp add --transport http --scope user worthtrail __FACT_MAC_ENDPOINT__ --header \"Authorization: Bearer YOUR_TOKEN\"</code></pre>"
       },
       {
         "heading": "Ensimmäisestä lukemisesta vahvistettuun merkintään",
@@ -168,7 +168,7 @@
     "faq": [
       [
         "Puhelimeni näyttää osoitteen, mutta Claude ei voi muodostaa yhteyttä. Mitä minun pitäisi tarkistaa?",
-        "Käytä näytössä näkyvää LAN-osoitetta ja porttia, pidä näyttö auki ja käytä nykyistä merkkiä. Tietokoneessa 127.0.0.1 osoittaa itse tietokonetta."
+        "Käytä näytössä näkyvää LAN-osoitetta ja porttia, pidä näyttö auki ja käytä nykyistä merkkiä. Tietokoneessa __FACT_MAC_HOST__ osoittaa itse tietokonetta."
       ]
     ],
     "related": [
@@ -183,11 +183,11 @@
     "title": "Kirjaa osake- ja rahastokaupat Codexilla | WorthTrail",
     "h1": "Kirjaa osake- ja rahastokaupat Codexilla",
     "description": "Määritä paikallinen Codex MCP-yhteys, tarkista salkkusi ja tarkista historiallinen rahastotapahtuma ennen sen kirjaamista.",
-    "lead": "Paikallinen Codex asiakas voi lukea WorthTrail yli Streamable HTTP ja valmistella tapahtumamerkintöjä. Käytä tietokonetta, jolla on pääsy Macin takaisinkytkentäpäätepisteeseen tai iPhone tai iPad:n aktiiviseen yksityisen verkon istuntoon.",
+    "lead": "Paikallinen Codex asiakas voi lukea WorthTrail yli __FACT_MCP_TRANSPORT__ ja valmistella tapahtumamerkintöjä. Käytä tietokonetta, jolla on pääsy Macin takaisinkytkentäpäätepisteeseen tai iPhone tai iPad:n aktiiviseen yksityisen verkon istuntoon.",
     "sections": [
       {
         "heading": "Määritä Codex tietokoneellasi",
-        "body": "<ol><li>Avaa Agenttien käyttöoikeus kohdassa WorthTrail. Kopioi päätepiste ja aseta sen tunnus ympäristömuuttujaan <code>WORTHTRAIL_MCP_TOKEN</code> prosessisi Codex käyttöön.</li><li>Lisää seuraava Codex-käyttäjämääritykseen (<code>~/.codex/config.toml</code>). Jos kyseessä on iPhone tai iPad, käytä sen näkyvää osoitetta localhost-osoitteen sijaan. Pidä kirjautumistiedot tietokoneellasi.</li><li>Avaa paikallinen Codex-istunto ja tarkista <code>codex mcp list</code>. Pyydä sitä listaamaan paikat ja niiden valuutat ennen kuin tallennat mitään.</li></ol><pre><code>[mcp_servers.worthtrail]\nurl = \"http://127.0.0.1:47821/mcp\"\nbearer_token_env_var = \"WORTHTRAIL_MCP_TOKEN\"</code></pre>"
+        "body": "<ol><li>Avaa Agenttien käyttöoikeus kohdassa WorthTrail. Kopioi päätepiste ja aseta sen tunnus ympäristömuuttujaan <code>WORTHTRAIL_MCP_TOKEN</code> prosessisi Codex käyttöön.</li><li>Lisää seuraava Codex-käyttäjämääritykseen (<code>~/.codex/config.toml</code>). Jos kyseessä on iPhone tai iPad, käytä sen näkyvää osoitetta localhost-osoitteen sijaan. Pidä kirjautumistiedot tietokoneellasi.</li><li>Avaa paikallinen Codex-istunto ja tarkista <code>codex mcp list</code>. Pyydä sitä listaamaan paikat ja niiden valuutat ennen kuin tallennat mitään.</li></ol><pre><code>[mcp_servers.worthtrail]\nurl = \"__FACT_MAC_ENDPOINT__\"\nbearer_token_env_var = \"WORTHTRAIL_MCP_TOKEN\"</code></pre>"
       },
       {
         "heading": "Esikatsele rahaston lunastusta",
@@ -215,7 +215,7 @@
   "guides/no-bank-login-net-worth-tracker": {
     "title": "Seuraa sijoituksia ilman pankkiyhteyttä | WorthTrail",
     "h1": "Seuraa sijoituksia ilman pankkiyhteyttä",
-    "description": "Seuraa sijoituksia, talletuksia ja velkoja laitteellasi. Katso, mikä pysyy paikallisena, mitkä valinnaiset iCloud synkronointiosuudet ja mitä yhdistetty AI-asiakas voi nähdä.",
+    "description": "Seuraa sijoituksia ilman pankkitunnuksia. Katso, mitkä tiedot jäävät laitteelle ja miten iCloud-synkronointi ja tekoälyn käyttö toimivat.",
     "lead": "Voit käyttää numeroa WorthTrail ilman pankin tai välittäjän tunnistetietoja. Salkkusi tallennetaan paikallisesti SwiftDatan avulla. Voit valita, synkronoidaanko yksityisen iCloud-tietokantasi kautta vai myönnetäänkö tekoälyasiakkaalle käyttöoikeus.",
     "sections": [
       {

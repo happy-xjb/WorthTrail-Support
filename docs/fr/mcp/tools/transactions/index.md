@@ -62,7 +62,7 @@ Cet outil affiche un aperçu avant d'enregistrer le changement suivant : suppres
 Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `transaction_id` | string Obligatoire | À partir du list_transactions ou du list_liability_transactions. |
 | `confirmation` | string Facultatif | Le code de l'aperçu de cet outil. Omettez-le pour obtenir l’aperçu. |
 
@@ -86,7 +86,7 @@ La réponse contient une chronologie paginée à l’échelle du portefeuille fi
 Champs de résultat (le cas échéant) · `records` · `next_offset`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Facultatif | Uniquement les enregistrements impliquant cet actif, ouverts ou fermés. |
 | `category` | string Facultatif |  trades · corporateActions · cash · income · liabilities · termDeposits |
 | `end_date` | string Facultatif | Au plus tard ce jour. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -117,7 +117,7 @@ La réponse contient des transactions et des corrections pour un avoir ou des en
 Champs de résultat (le cas échéant) · `asset` · `cash_account` · `currency` · `trades` · `entries`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obligatoire | Un compte de dépôt ou d'espèces ouvert ou fermé, à partir du list_positions ou du list_closed_positions. |
 | `limit` | integer Facultatif | La valeur par défaut est 50. maximum = 500 / minimum = 1 |
 
@@ -141,7 +141,7 @@ Vérifie les transactions 1–100 dans l'ordre fourni. Le résultat contient un 
 Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `items` | array[object] Obligatoire | Liste des transactions par ordre d'exécution. Chaque ligne nécessite type (cash_change, cash_interest, cash_fee, cash_transfer, buy ou sell) et les paramètres de l'outil individuel correspondant. Omettez confirmation à l’intérieur de chaque ligne. maxItems = 100 / minItems = 1 |
 | `confirmation` | string Facultatif | Le code de l'aperçu de cet outil. Omettez-le pour obtenir l’aperçu. |
 
@@ -186,7 +186,7 @@ Affiche un aperçu d'un achat d'actions ou d'une souscription confirmée à des 
 Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obligatoire | La holding, à partir du list_positions. |
 | `quantity` | number Obligatoire | Unités échangées. exclusiveMinimum = 0 |
 | `cash_account_id` | string Facultatif | Compte espèces facultatif dans la même devise qui paie un achat ou reçoit une vente. |
@@ -221,7 +221,7 @@ Cet outil affiche un aperçu avant d'enregistrer le changement suivant : un dép
 Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Obligatoire | Montant signé dans la devise du compte. |
 | `cash_account_id` | string Obligatoire | Identifiant du compte espèces. Utilisez list_positions et sélectionnez un enregistrement avec kind = cash. |
 | `date` | string Facultatif | Quand cela s'est produit : ISO 8601 (heure locale s'il n'y a pas de décalage), ou YYYY-MM-DD pour midi ce jour-là. La valeur par défaut est maintenant. Cela ne peut pas être dans le futur. |
@@ -249,7 +249,7 @@ Cet outil affiche un aperçu avant d'enregistrer le changement suivant : une dé
 Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Obligatoire | Montant des frais positif dans la devise du compte. exclusiveMinimum = 0 |
 | `cash_account_id` | string Obligatoire | ID du compte sur lequel les frais sont déduits. Utilisez list_positions et sélectionnez un enregistrement avec kind = cash. |
 | `asset_id` | string Facultatif | La détention facultative concerne ces frais (par exemple, des frais de garde ADR). |
@@ -278,7 +278,7 @@ Cet outil affiche un aperçu avant d'enregistrer le changement suivant : des int
 Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Obligatoire | Montant des intérêts positifs dans la devise du compte. exclusiveMinimum = 0 |
 | `cash_account_id` | string Obligatoire | Identifiant du compte crédité des intérêts. Utilisez list_positions et sélectionnez un enregistrement avec kind = cash. |
 | `date` | string Facultatif | Quand cela s'est produit : ISO 8601 (heure locale s'il n'y a pas de décalage), ou YYYY-MM-DD pour midi ce jour-là. La valeur par défaut est maintenant. Cela ne peut pas être dans le futur. |
@@ -306,7 +306,7 @@ Cet outil affiche un aperçu avant d'enregistrer le changement suivant : transfe
 Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Obligatoire | Montant sortant du compte source dans la devise source. exclusiveMinimum = 0 |
 | `from_cash_account_id` | string Obligatoire | Le compte où l'argent sort. |
 | `to_cash_account_id` | string Obligatoire | Le compte sur lequel l’argent arrive. |
@@ -341,7 +341,7 @@ Cet outil affiche un aperçu avant d'enregistrer l'évolution suivante : un frac
 Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obligatoire | Une holding cotée, à partir du list_positions. |
 | `denominator` | integer Obligatoire | Nombre d'actions avant l'OST : 1 pour un fractionnement de 3 pour 1, 5 pour un regroupement de 1 pour 5, ou 10 pour 2 actions gratuites pour 10 détenues. Doit différer de numerator. minimum = 1 |
 | `ex_date` | string Obligatoire | La date ex-date (YYYY-MM-DD) à laquelle l'émission du partage ou du bonus prend effet. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -373,7 +373,7 @@ Affiche un aperçu d'une vente d'actions ou d'un rachat de parts de fonds. La qu
 Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obligatoire | La holding, à partir du list_positions. |
 | `quantity` | number Obligatoire | Unités échangées. exclusiveMinimum = 0 |
 | `cash_account_id` | string Facultatif | Compte espèces facultatif dans la même devise qui paie un achat ou reçoit une vente. |
@@ -406,7 +406,7 @@ Cet outil affiche un aperçu avant d'enregistrer la modification suivante : les 
 Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obligatoire | Une exploitation, à partir de list_positions. |
 | `quantity` | number Obligatoire | Unités reçues. exclusiveMinimum = 0 |
 | `date` | string Facultatif | Quand cela s'est produit : ISO 8601 (heure locale s'il n'y a pas de décalage), ou YYYY-MM-DD pour midi ce jour-là. La valeur par défaut est maintenant. Cela ne peut pas être dans le futur. |
@@ -434,7 +434,7 @@ Cet outil affiche un aperçu avant d'enregistrer la modification suivante : modi
 Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `transaction_id` | string Obligatoire | Un identifiant d'entrée de fonds de list_transactions. |
 | `amount` | number Facultatif | Nouveau montant dans la devise de l'entrée. Pour manualAdjustment, utilisez un montant signé. Pour openingBalance, utilisez zéro ou un montant positif. Les virements et échanges de devises nécessitent un montant positif. |
 | `date` | string Facultatif | Quand cela s'est produit : ISO 8601 (heure locale s'il n'y a pas de décalage), ou YYYY-MM-DD pour midi ce jour-là. La valeur par défaut est maintenant. Cela ne peut pas être dans le futur. |
@@ -465,7 +465,7 @@ Cet outil affiche un aperçu avant d'enregistrer le changement suivant : modific
 Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
 | Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `transaction_id` | string Obligatoire | Une correction d'achat, de vente ou de détention, à partir du list_transactions. |
 | `action` | string Facultatif | En cas d'omission, la direction commerciale existante est conservée. Omettez ce champ pour une correction de position. buy · sell |
 | `average_cost` | number | null Facultatif | Le coût moyen par unité d'une correction de détention ; null laisse à déterminer au prix du marché. Uniquement pour une correction de position d'investissement. minimum = 0 |

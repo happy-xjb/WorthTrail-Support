@@ -5,7 +5,7 @@ Nettoformue og investeringer
 # Følg nettoformuen uten å koble til banken
 
 Samle beholdninger, kontanter, fastrenteinnskudd og gjeld på enheten. Følg avkastning, utbytte og FIRE-målet ditt på tvers av valutaer.
-[Last ned i App Store](https://apps.apple.com/app/id6777620163) [Sammenlign alternativer](https://worthtrail.app/no/vs/) Ingen bankinnlogging / ingen Plaid Alle funksjoner gratis (opptil 10 poster) Engangskjøp tilgjengelig ($49,99) WorthTrail 1.4.69 (iOS) Ingen Plaid Aldri bank- eller meglerinnlogging 45+ språk Automatisk valutaomregning $49,99 én gang Valgfritt livstidskjøp Lokal MCP AI-agentserver (Mac & iOS-LAN)
+[Last ned i App Store](https://apps.apple.com/app/id6777620163) [Sammenlign alternativer](https://worthtrail.app/no/vs/) Ingen bankinnlogging / ingen Plaid Alle funksjoner gratis (opptil 10 poster) Engangskjøp tilgjengelig (US$49.99) WorthTrail 1.4.69 (iOS) Ingen Plaid Aldri bank- eller meglerinnlogging 44 språk Automatisk valutaomregning US$49.99 én gang Valgfritt livstidskjøp Lokal MCP AI-agentserver (Mac & iOS-LAN)
 
 Inni WorthTrail
 
@@ -50,17 +50,21 @@ Gjennomsiktige vilkår
 ## Alle funksjoner er gratis. Betal bare hvis du har over 10 poster.
 
 iCloud-synk, utbytte, FIRE, rebalansering, rapporter, widgeter og lokal MCP er inkludert gratis. WorthTrail Pro fjerner bare grensen på 10 poster.
-Gratis $0
+Gratis US$0
 
 Opptil 10 poster (eiendeler, kontantkontoer og forpliktelser samlet). Alle funksjoner uten prøvefeller.
-Pro-abonnement $19,99 / år
+Pro-abonnement US$19.99 / år
 
-Ubegrensede eiendeler og forpliktelser. Også månedlig til $2,99/mnd (lokale NOK-priser i App Store).
-Pro Livstid $49,99 engangskjøp
+Ubegrensede eiendeler og forpliktelser. Også månedlig til US$2.99/mnd.
+Pro Livstid US$49.99 engangskjøp
 
-Betal én gang for ubegrensede eiendeler for alltid. Regionale priser justeres av Apple i 175 butikker.
+Betal én gang for ubegrensede eiendeler for alltid.
+
+Amerikanske referansepriser. App Store-prisene kan variere mellom regioner på grunn av valutakurser og avgifter. Prisen som vises i App Store, gjelder.
 
 ## Utforsk mer
+
+[Veiledninger til investeringer og MCP](https://worthtrail.app/no/guides/)
 
 - [Ofte stilte spørsmål & produktfakta](https://worthtrail.app/no/faq/) — eiendelstyper, datakilder, personvern og priser.
 - [WorthTrail vs Monarch Money, Copilot Money, Kubera & regneark](https://worthtrail.app/no/vs/) — ærlig sammenligning side om side.

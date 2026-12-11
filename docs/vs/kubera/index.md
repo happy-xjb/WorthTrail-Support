@@ -14,33 +14,36 @@ Both WorthTrail and Kubera are built for people who care about complete, multi-c
 - Zero bank or brokerage logins—no Plaid, Yodlee, or third-party account aggregators.
 - On-device portfolio storage with optional sync through your private iCloud account.
 - Native iPhone, iPad, and Mac speed with P&L calendar, dividend calendar, fixed-term deposits, rebalancing, FIRE projections, and a built-in local MCP server (Mac loopback or iPhone/iPad on a private LAN).
-- All features free up to 10 items, and US$19.99/year or US$49.99 one-time Lifetime for unlimited assets.
+- Use every feature free for up to 10 items, with optional monthly, annual or Lifetime Pro for unlimited items.
 
 ### Choose Kubera if you want…
 
 - Automated multi-aggregator syncing across US and international banks and brokerages.
 - A cross-platform web app that works on Windows, Linux, and Android in addition to iOS.
-- A cloud-hosted Remote MCP connector that lets Claude read your Kubera account and apply supported updates after you approve them.
+- Cloud-hosted MCP for authorized AI clients that can query Kubera and make supported updates.
 - Built-in estate planning / beneficiary dead-man’s-switch sharing for family handoff.
-- You are comfortable storing your net worth in a vendor cloud and paying an annual subscription (~$199+/year).
 
 ## Side-by-Side Comparison
+
+Last updated: 2026-12
+
+Third-party pricing and features are approximate and may change; check Kubera’s official website for current terms.
+
+U.S. reference prices. Prices vary by region due to App Store exchange rates and taxes. Check the App Store for your actual price.
 
 | Dimension | WorthTrail | Kubera |
 | --- | --- | --- |
 | Bank & Broker Login | None (no bank login / no Plaid) | Core feature (multiple aggregators) |
 | Data Storage | Local SwiftData + optional private iCloud | Vendor cloud |
-| Platforms | Native iPhone, iPad, Mac | Web, iOS, Android |
+| Platforms | Native iPhone, iPad, Mac | Web app (including on iPhone and Android) |
 | Multi-Currency & Assets | US/HK/CN/TW/global stocks, ETFs, funds, crypto, options, term deposits, property, debts | Global stocks, crypto, banks, property, vehicles, domains |
 | Returns, Dividends & FIRE | P&L calendar, dividend calendar, DCA, rebalancing & FIRE planner | Net worth history, IRR & recaps |
-| MCP connection | Local MCP on your device (Mac loopback or iPhone/iPad over a private LAN) | Cloud-hosted Remote MCP (custom Claude connector) |
-| Pricing | Free (10 items, all features); $2.99/mo, $19.99/yr, or $49.99 Lifetime | Subscription only (~$199+/yr) |
-
-Third-party pricing and features are approximate and may change; check Kubera’s official website for current terms.
+| MCP connection | On-device MCP with no WorthTrail cloud relay (Mac loopback or foreground iPhone/iPad on a private LAN) | Cloud-hosted Remote MCP (read and supported updates in authorized AI clients) |
+| Pricing | Free: all features, up to 10 items. Pro: US$2.99/month, US$19.99/year, or US$49.99 one-time Lifetime. | Essentials: US$250/year; Black: US$2,500/year |
 
 ## Privacy & Data Ownership
 
-Kubera’s main convenience is automated account linking through third-party financial aggregators. That requires granting ongoing read access to your bank and brokerage connections and storing your consolidated balance sheet on Kubera’s cloud servers.
+Kubera offers automated bank and brokerage connections through financial aggregators. It stores the consolidated portfolio in its hosted service and also supports manual entries.
 
 WorthTrail stores your holdings and transactions on your device, with optional sync through your private iCloud account. Public market prices and exchange rates refresh separately from configurable providers.
 
@@ -48,13 +51,9 @@ WorthTrail stores your holdings and transactions on your device, with optional s
 
 WorthTrail Local MCP runs inside the app without a WorthTrail cloud relay. On Mac it uses loopback on the same Mac. On iPhone and iPad it hosts a foreground session over trusted Wi-Fi or Personal Hotspot so a nearby Windows PC or Mac can connect directly. See the [Local MCP setup guide](https://worthtrail.app/mcp/).
 
-Kubera Remote MCP runs on Kubera’s cloud infrastructure. Connect Claude with Kubera’s custom connector and authorize your account. Claude can read your portfolio data and propose supported updates for you to approve.
+Kubera Remote MCP connects authorized AI clients to Kubera’s cloud service. Kubera documents setup for Claude, ChatGPT, Gemini and other clients, with tools to read data and make supported updates.
 
 When you use a cloud AI service with either product, its own data handling settings apply to the information it receives.
-
-## Cost Over 5 Years
-
-Because WorthTrail has no aggregator API fees or central user-portfolio servers to fund, it does not need a high recurring fee. You can test every single feature free for up to 10 items, then unlock unlimited items with a US$49.99 one-time Lifetime purchase (or US$19.99/year) instead of spending roughly $1,000+ over five years on a cloud subscription.
 
 ## Frequently Asked Questions
 
@@ -64,15 +63,15 @@ Yes. WorthTrail is specifically built as a privacy-first, no-bank-login net wort
 
 ### Do WorthTrail and Kubera both support MCP?
 
-Yes. WorthTrail offers on-device Local MCP on Mac loopback or a private iPhone or iPad LAN session, without a WorthTrail cloud relay. Kubera offers cloud-hosted Remote MCP through an authorized Claude connector.
+Yes. WorthTrail hosts MCP on the device, on Mac loopback or in a private foreground iPhone or iPad LAN session. Kubera provides cloud-hosted MCP to authorized AI clients.
 
 ### Does WorthTrail support multi-currency portfolios like Kubera?
 
 Yes. WorthTrail natively tracks multi-currency holdings across global stocks, ETFs, funds, crypto, term deposits, cash, real estate, and liabilities, converting everything automatically into your chosen base currency.
 
-### How much cheaper is WorthTrail than Kubera?
+### What plans do WorthTrail and Kubera offer?
 
-WorthTrail includes every feature for free up to 10 items, and WorthTrail Pro for unlimited assets is US$2.99/month, US$19.99/year, or US$49.99 one-time Lifetime—compared to Kubera’s annual-only subscription of roughly $199+/year.
+WorthTrail includes all features free for up to 10 items. Pro removes that limit with monthly, annual or Lifetime options. Kubera offers annual Essentials and Black subscriptions. See the comparison table for reference prices.
 
 ## Explore Related Pages
 

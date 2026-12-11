@@ -65,7 +65,7 @@
 傳回欄位（依紀錄類型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string 必填 | 來自 list_positions 的未平倉選擇權持倉。 |
 | `adjust_stock_cost_by_premium` | boolean 可選 | 取得股票時將淨權利金計入股票成本，對應選擇權已實現損益記為 0。預設 true。 |
 | `cash_account_id` | string 可選 | 用於支付接收股票的款項或接收賣股款的同幣別現金帳戶。 |
@@ -100,7 +100,7 @@
 傳回欄位（依紀錄類型） · `status` · `preview` · `change_id` · `can_undo`
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string 必填 | 來自 list_positions 的未平倉選擇權持倉。 |
 | `date` | string 可選 | 發生時間。ISO 8601 未帶偏移時按裝置本機時間，YYYY-MM-DD 表示當地當天中午。預設當前時間，不可填未來日期。 |
 | `fee` | number 可選 | 合約幣別的到期結算費用。 minimum = 0 |
@@ -128,7 +128,7 @@
 傳回欄位（依紀錄類型） · `underlying` · `expirations` · `contracts`
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `underlying` | string 必填 | 標的證券程式碼，例如 AMD、KO 或 AAPL。 maxLength = 30 / minLength = 1 |
 | `expiration` | string 可選 | 可選到期日 YYYY-MM-DD；省略時列出可用到期日及最近的選擇權鏈。 pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `max_strike` | number 可選 | 行權價上限。 minimum = 0 |

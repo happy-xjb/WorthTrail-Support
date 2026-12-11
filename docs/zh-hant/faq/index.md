@@ -48,7 +48,7 @@
 
 ## 定價如何計算？支援一次性永久買斷嗎？
 
-支援。免費版開放全部功能，最多可記錄 10 項（資產、現金帳戶與負債合計）。WorthTrail Pro 僅移除 10 項上限：US$2.99/月、US$19.99/年或 US$49.99 一次性永久買斷（實際當地幣別價格以 App Store 為準）。
+免費版開放全部功能，最多記錄 10 項（資產、現金帳戶與負債合計）。Pro 僅解除數量上限，支援月繳、年繳及一次買斷。 各地區價格可能因 App Store 匯率與稅費調整，實際價格以當地 App Store 顯示為準。
 
 ## 支援哪些資產類型、市場與幣別？
 
@@ -72,6 +72,6 @@ WorthTrail 在 Mac、iPhone 與 iPad 皆內建本機 Streamable HTTP MCP 服務�
 
 ## 支援哪些平台？
 
-WorthTrail 支援 iPhone、iPad 與 Mac，可於 [Apple App Store](https://apps.apple.com/app/id6777620163) 下載，內建 45+ 種語言。目前暫不提供 Android 或網頁版。
+WorthTrail 支援 iPhone、iPad 與 Mac，可於 [Apple App Store](https://apps.apple.com/app/id6777620163) 下載，內建 44 種語言。目前暫不提供 Android 或網頁版。
 
 最後更新 2026-12-12

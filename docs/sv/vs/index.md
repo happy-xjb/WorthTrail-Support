@@ -8,6 +8,12 @@ Olika verktyg löser olika behov. Här är en rak jämförelse av WorthTrail mot
 
 ## Jämförelse sida vid sida
 
+Senast uppdaterad: 2026-12
+
+Obs: Priser och funktioner hos tredje part är ungefärliga och kan ändras; kontrollera respektive leverantörs webbplats.
+
+Amerikanska referenspriser. App Store-priser kan variera mellan regioner på grund av växelkurser och skatter. Priset som visas i App Store gäller.
+
 | Dimension | WorthTrail | Monarch Money | Copilot Money | Kubera | Kalkylblad |
 | --- | --- | --- | --- | --- | --- |
 | Bankinloggning / Plaid | Ingen (utan bankinloggning) | Kärnfunktion (Plaid / MX / Finicity) | Kärnfunktion (Plaid / aggregatorer) | Kärnfunktion (flera aggregatorer) | Manuell (om ej skriptat) |
@@ -15,11 +21,9 @@ Olika verktyg löser olika behov. Här är en rak jämförelse av WorthTrail mot
 | Flera valutor & globala börser | Inbyggd multivaluta; globala aktier, ETF:er, krypto, bundet | Främst USA / Kanada | Främst USA | Stark globalt & multivaluta | Manuellt / egna formler |
 | Budget & bankutgifter | Ingen budgetapp | Stark | Stark | Ingen budgetapp | Manuellt |
 | Utdelningar, FIRE & ombalansering | Inbyggt | Enkla mål | Enkla investeringar | Fokus förmögenhet & IRR | Egna formler |
-| MCP-anslutning | Lokal MCP på enheten (loopback på Mac eller privat nätverk på iPhone och iPad) | Molnbaserad fjärr-MCP (läsning och godkända ändringar) | Molnbaserad fjärr-MCP (endast läsning) | Molnbaserad fjärr-MCP (anpassad Claude-anslutning) | Egen konfigurering |
-| Prismodell | Gratis (10 poster, allt); $2,99/m, $19,99/år eller $49,99 livstid | Endast prenumeration (~$99,99/år) | Endast prenumeration (~$95/år) | Endast prenumeration (~$199+/år) | Gratis / kontorspaket |
-| Plattformar | iPhone, iPad, Mac | Webb, iOS, Android | iOS, Mac, Webb | Webb, iOS, Android | Plattformsoberoende |
-
-Obs: Priser och funktioner hos tredje part är ungefärliga och kan ändras; kontrollera respektive leverantörs webbplats.
+| MCP-anslutning | Lokal MCP på enheten (loopback på Mac eller privat nätverk på iPhone och iPad) | Molnbaserad fjärr-MCP (läsning och godkända ändringar) | Molnbaserad fjärr-MCP (endast läsning) | Molnbaserad fjärr-MCP | Egen konfigurering |
+| Prismodell | Gratis (10 poster, allt); US$2.99/m, US$19.99/år eller US$49.99 livstid | Core: US$99.99 / år · Plus: US$199.99 / år | Endast prenumeration (~$95/år) | Essentials: US$250 / år · Black: US$2,500 / år | Gratis / kontorspaket |
+| Plattformar | iPhone, iPad, Mac | Webb, iOS, Android | iOS, Mac, Webb | Web (PWA · iPhone / Android) | Plattformsoberoende |
 
 ## WorthTrail vs europeiska & globala portföljverktyg
 
@@ -31,12 +35,12 @@ Så står sig WorthTrail mot populära europeiska och internationella investerin
 | Datalagring | Lokal SwiftData + valfri privat iCloud | Lokal XML-fil på datorn | Leverantörens moln | Leverantörens moln | Leverantörens moln |
 | Förmögenhetsomfattning | Hel nettoförmögenhet: aktier, ETF:er, krypto, bundet sparande, kontanter, bostad & skulder | Detaljerad portföljbokföring | Främst aktieportföljer & utdelning | Hel förmögenhet + avgiftsskanner | Främst aktier, ETF:er & utdelning |
 | Mobil- &amp; Mac-upplevelse | Inbyggd iPhone, iPad, Mac + lokal MCP | Skrivbord först (Java); kompletterande mobilapp | Webb + mobilappar | Webb + mobilappar | Webb först + mobilappar |
-| Prismodell | Gratis (10 poster, allt); $2,99/m, $19,99/år eller $49,99 livstid | Gratis open-source på dator (betald mobilsynk) | Freemium; prenumeration (~60–150+ €/år) | Freemium; Finary Plus (~149+ €/år) | Freemium; prenumeration (~150–300+ $/år) |
+| Prismodell | Gratis (10 poster, allt); US$2.99/m, US$19.99/år eller US$49.99 livstid | Gratis open-source på dator (betald mobilsynk) | Freemium; prenumeration (~60–150+ €/år) | Freemium; Finary Plus (~149+ €/år) | Freemium; prenumeration (~150–300+ $/år) |
 
 ## WorthTrail vs Monarch Money
 
 - Välj Monarch Money om du bor i USA eller Kanada och vill ha automatisk bank- och korttransaktionssynk, hushållsbudget och webb/Android.
-- Välj WorthTrail om du inte vill lämna ut bankinloggning, investerar i flera valutor eller europeiska/globala marknader, föredrar privat iCloud och vill ha ett engångsköp på $49,99.
+- Välj WorthTrail om du inte vill lämna ut bankinloggning, investerar i flera valutor eller europeiska/globala marknader, föredrar privat iCloud och vill ha ett engångsköp på US$49.99.
 
 ## WorthTrail vs Copilot Money
 
@@ -61,12 +65,12 @@ Så står sig WorthTrail mot populära europeiska och internationella investerin
 ## WorthTrail vs Parqet & getquin
 
 - Välj Parqet eller getquin om du vill ha en europeisk webbpanel med PDF-import från mäklare, Open Banking eller investeringscommunity (getquin).
-- Välj WorthTrail om du vill ha inget tredjepartsmoln och inget konto, komplett nettoförmögenhet utöver börsen (bundet sparande, kontanter, bostad, bolån) och engångsköp för $49,99.
+- Välj WorthTrail om du vill ha inget tredjepartsmoln och inget konto, komplett nettoförmögenhet utöver börsen (bundet sparande, kontanter, bostad, bolån) och engångsköp för US$49.99.
 
 ## WorthTrail vs Finary
 
 - Välj Finary om du vill ha automatisk europeisk bank- och mäklaraggregering, avgiftsanalys och webbportal.
-- Välj WorthTrail om du inte vill dela bankinloggning, föredrar lokal SwiftData + privat iCloud, inbyggd Apple-hastighet med lokal MCP och $19,99/år eller $49,99 livstid i stället för 149+ €/år.
+- Välj WorthTrail om du inte vill dela bankinloggning, föredrar lokal SwiftData + privat iCloud, inbyggd Apple-hastighet med lokal MCP och US$19.99/år eller US$49.99 livstid i stället för 149+ €/år.
 
 ## WorthTrail vs Sharesight & Snowball Analytics
 

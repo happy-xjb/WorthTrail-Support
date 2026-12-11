@@ -101,7 +101,7 @@ Die Antwort enthält Anbieterdividendenereignisse und Beträge pro Einheit für 
 Ergebnisfelder (sofern zutreffend) · `holdings`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Optional | Nur die Ereignisse dieses Assets. |
 
 ### Beispielaufruf · tools/call
@@ -124,7 +124,7 @@ Die Antwort enthält ausgelagerte Dividendendatensätze nach Ex-Datum, einschlie
 Ergebnisfelder (sofern zutreffend) · `records` · `next_offset`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Optional | Nur die Dividenden dieses Vermögenswerts. |
 | `end_date` | string Optional | Ex-Dividende an oder vor diesem Tag. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `limit` | integer Optional | Standardmäßig ist 200. maximum = 5000 / minimum = 1 |
@@ -153,7 +153,7 @@ Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung aufzeichnet:
 Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `batch_id` | string Erforderlich | Eindeutige, stabile Anweisungs- oder Korrektur-ID. |
 | `cash_entries` | array[object] Optional | — |
 | `cash_entries[].amount` | number Erforderlich | — |
@@ -212,7 +212,7 @@ Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung aufzeichnet:
 Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Erforderlich | Offener oder geschlossener Betrieb. |
 | `ex_dividend_date` | string Erforderlich | Ex-Dividende-Datum, wie auf dem Kontoauszug angegeben. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `gross_amount` | number Erforderlich |  exclusiveMinimum = 0 |
@@ -254,7 +254,7 @@ Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung aufzeichnet:
 Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `tag_group_id` | string | null Erforderlich | Ab list_tags; null für keine. |
 | `confirmation` | string Optional | Der Code aus der Vorschau dieses Tools. Lassen Sie es weg, um die Vorschau zu erhalten. |
 
@@ -278,7 +278,7 @@ Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung aufzeichnet:
 Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `ignored` | boolean Erforderlich | — |
 | `record_id` | string Erforderlich | Ab list_dividends. |
 | `confirmation` | string Optional | Der Code aus der Vorschau dieses Tools. Lassen Sie es weg, um die Vorschau zu erhalten. |
@@ -304,7 +304,7 @@ Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung aufzeichnet:
 Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `default_id` | string Erforderlich | Verwenden Sie eine Tag-ID aus der Gruppe, die die Dividendeneinstellungen bestimmt, oder das Literal untagged. Siehe get_dividend_settings. |
 | `cash_accounts` | object Optional | Währungscode → Geldkonto-ID in dieser Währung oder null zum Löschen. Ausgelassene Währungen behalten ihre. additionalProperties = {"type": ["string", "null"]} |
 | `receipt_method` | string Optional |  cash · reinvested |
@@ -333,7 +333,7 @@ Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung aufzeichnet:
 Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `record_id` | string Erforderlich | Ab list_dividends. |
 | `accept_provider_revision` | boolean Optional | Nehmen Sie stattdessen die neueren Werte der Datenquelle. nichts anderes passieren. |
 | `amount_per_unit` | number Optional | Dividende pro Anteil vor Steuern, in der Währung des Datensatzes. minimum = 0 |
@@ -369,7 +369,7 @@ Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung aufzeichnet:
 Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Erforderlich | Eine Beteiligung mit Dividenden, ab get_dividend_settings. |
 | `cash_account_id` | string | null Optional | Bei Bargeld: das Konto in der Währung der Anlageposition; null erfasst Dividenden nur als Einkommen. |
 | `receipt_method` | string Optional |  cash · reinvested |

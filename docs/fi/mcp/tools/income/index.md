@@ -101,7 +101,7 @@ Vastaus sisältää palveluntarjoajan osinkotapahtumat ja omistusten yksikkökoh
 Tuloskentät (soveltuvin osin) · `holdings`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Valinnainen | Vain tämän omaisuuden tapahtumat. |
 
 ### Esimerkkikutsu · tools/call
@@ -124,7 +124,7 @@ Vastaus sisältää sivutut osinkotietueet ex-päivämäärän mukaan, mukaan lu
 Tuloskentät (soveltuvin osin) · `records` · `next_offset`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Valinnainen | Vain tämän omaisuuden osingot. |
 | `end_date` | string Valinnainen | Entinen osinko tänä päivänä tai sitä ennen. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `limit` | integer Valinnainen | Oletusarvo on 200. maximum = 5000 / minimum = 1 |
@@ -153,7 +153,7 @@ Tämä työkalu näyttää esikatselun, ennen kuin se tallentaa seuraavan muutok
 Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `batch_id` | string Pakollinen | Ainutlaatuinen, vakaa lausunto tai korjaustunnus. |
 | `cash_entries` | array[object] Valinnainen | — |
 | `cash_entries[].amount` | number Pakollinen | — |
@@ -212,7 +212,7 @@ Tämä työkalu näyttää esikatselun, ennen kuin se tallentaa seuraavan muutok
 Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Pakollinen | Avoin tai suljettu tila. |
 | `ex_dividend_date` | string Pakollinen | Osinkopäivämäärä tiliotteen mukaisesti. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `gross_amount` | number Pakollinen |  exclusiveMinimum = 0 |
@@ -254,7 +254,7 @@ Tämä työkalu näyttää esikatselun, ennen kuin se tallentaa seuraavan muutok
 Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `tag_group_id` | string | null Pakollinen | Alkaen list_tags; null ei yhtään. |
 | `confirmation` | string Valinnainen | Koodi tämän työkalun esikatselusta. Jätä se pois saadaksesi esikatselun. |
 
@@ -278,7 +278,7 @@ Tämä työkalu näyttää esikatselun, ennen kuin se tallentaa seuraavan muutok
 Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `ignored` | boolean Pakollinen | — |
 | `record_id` | string Pakollinen | Alkaen list_dividends. |
 | `confirmation` | string Valinnainen | Koodi tämän työkalun esikatselusta. Jätä se pois saadaksesi esikatselun. |
@@ -304,7 +304,7 @@ Tämä työkalu näyttää esikatselun, ennen kuin se tallentaa seuraavan muutok
 Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `default_id` | string Pakollinen | Käytä tunnistetunnusta ryhmästä, joka määrittää osinkoasetukset, tai kirjaimellista untagged. Katso get_dividend_settings. |
 | `cash_accounts` | object Valinnainen | Valuuttakoodi → käteistilin tunnus kyseisessä valuutassa tai null tyhjentääksesi sen. Pois jätetyt valuutat säilyttävät omansa. additionalProperties = {"type": ["string", "null"]} |
 | `receipt_method` | string Valinnainen |  cash · reinvested |
@@ -333,7 +333,7 @@ Tämä työkalu näyttää esikatselun, ennen kuin se tallentaa seuraavan muutok
 Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `record_id` | string Pakollinen | Alkaen list_dividends. |
 | `accept_provider_revision` | boolean Valinnainen | Ota sen sijaan tietolähteen uudemmat arvot; jätä mitään muuta. |
 | `amount_per_unit` | number Valinnainen | Osinko yksikköä kohden ennen veroja tietueen valuutassa. minimum = 0 |
@@ -369,7 +369,7 @@ Tämä työkalu näyttää esikatselun, ennen kuin se tallentaa seuraavan muutok
 Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Pakollinen | Osingot, alkaen get_dividend_settings. |
 | `cash_account_id` | string | null Valinnainen | Käteisellä: tili sijoitusaseman valuutassa; null kirjaa osingot vain tuloiksi. |
 | `receipt_method` | string Valinnainen |  cash · reinvested |

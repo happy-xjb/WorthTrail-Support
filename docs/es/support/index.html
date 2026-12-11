@@ -27,6 +27,7 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:locale" content="es_ES">
   <meta property="og:title" content="Soporte de WorthTrail — Ayuda, resolución de problemas y contacto">
   <meta property="og:description" content="Obtén ayuda con WorthTrail, informa de un problema, solicita un activo o fuente de datos, exporta diagnósticos cifrados o escribe a support@worthtrail.app.">
   <meta property="og:url" content="https://worthtrail.app/es/support/">
@@ -39,10 +40,29 @@
   <meta name="twitter:title" content="Soporte de WorthTrail — Ayuda, resolución de problemas y contacto">
   <meta name="twitter:description" content="Obtén ayuda con WorthTrail, informa de un problema, solicita un activo o fuente de datos, exporta diagnósticos cifrados o escribe a support@worthtrail.app.">
   <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
+  <meta name="twitter:image:alt" content="WorthTrail">
   <link rel="stylesheet" href="/assets/style.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Resumen",
+          "item": "https://worthtrail.app/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "¿En qué podemos ayudarte?",
+          "item": "https://worthtrail.app/es/support/"
+        }
+      ],
+      "@id": "https://worthtrail.app/es/support/#breadcrumbs"
+    },
     {
       "@type": "WebPage",
       "@id": "https://worthtrail.app/es/support/#page",
@@ -55,6 +75,9 @@
       },
       "about": {
         "@id": "https://worthtrail.app/#application"
+      },
+      "breadcrumb": {
+        "@id": "https://worthtrail.app/es/support/#breadcrumbs"
       },
       "datePublished": "2026-11-27",
       "dateModified": "2026-12-11"
@@ -264,6 +287,7 @@
         <a href="/es/vs/">Comparar</a>
         <a href="/es/mcp/">MCP local</a>
         <a href="/es/privacy/">Política de privacidad</a>
+        <a href="/es/guides/">Guías</a>
         <a href="/es/mcp/tools/">Referencia de herramientas MCP</a>
         <a href="/es/changelog/">Historial de versiones</a>
         <a href="/es/llms.txt">llms.txt</a>

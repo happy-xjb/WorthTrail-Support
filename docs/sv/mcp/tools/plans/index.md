@@ -63,7 +63,7 @@ Det här verktyget visar en förhandsgranskning innan det registrerar följande 
 Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `liability_id` | string Obligatoriskt | Från list_liabilities. |
 | `confirmation` | string Valfritt | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
 
@@ -87,7 +87,7 @@ Svaret innehåller skuldsaldo och register för återbetalningar, höjningar och
 Resultatfält (i tillämpliga fall) · `liability` · `balance` · `state` · `transactions`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `liability_id` | string Obligatoriskt | Från list_liabilities. |
 | `limit` | integer Valfritt | Standard är 50. maximum = 500 / minimum = 1 |
 
@@ -111,7 +111,7 @@ Svaret innehåller sökta förekomster av investerings- och återbetalningsplane
 Resultatfält (i tillämpliga fall) · `runs` · `next_offset`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `end_date` | string Valfritt | Förfaller denna dag eller före. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `limit` | integer Valfritt | Standard är 200. maximum = 5000 / minimum = 1 |
 | `offset` | integer Valfritt | Rader att hoppa över, för nästa sida. Standard är 0. minimum = 0 |
@@ -139,7 +139,7 @@ Svaret innehåller investerings- och återbetalningsplaner, eventuellt inklusive
 Resultatfält (i tillämpliga fall) · `plans`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `include_ended` | boolean Valfritt | Lista också avslutade planer. Standard är false. |
 
 ### Anropsexempel · tools/call
@@ -162,7 +162,7 @@ Svaret innehåller sökta insättningslivscykelhändelser inklusive ränta och a
 Resultatfält (i tillämpliga fall) · `events` · `next_offset`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Valfritt | Endast denna insättnings händelser. |
 | `limit` | integer Valfritt | Standard är 200. maximum = 5000 / minimum = 1 |
 | `offset` | integer Valfritt | Rader att hoppa över, för nästa sida. Standard är 0. minimum = 0 |
@@ -187,7 +187,7 @@ Svaret innehåller tidsbundna insättningar, kapitalbelopp, räntor, löptid och
 Resultatfält (i tillämpliga fall) · `term_deposits`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `include_closed` | boolean Valfritt | Lista även förfallna, uttagna och förnyade insättningar. Standard är false. |
 
 ### Anropsexempel · tools/call
@@ -208,7 +208,7 @@ Det här verktyget visar en förhandsgranskning innan det registrerar följande 
 Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `annual_rate` | number Obligatoriskt | Nominell årlig ränta som en bråkdel: 0.0215 är 2.15%. maximum = 1 / minimum = 0 |
 | `currency` | string Obligatoriskt | ISO valutakod. |
 | `name` | string Obligatoriskt | Produktnamn. maxLength = 100 / minLength = 1 |
@@ -251,7 +251,7 @@ Det här verktyget visar en förhandsgranskning innan det registrerar följande 
 Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Obligatoriskt | Belopp som lagts till skulden. exclusiveMinimum = 0 |
 | `liability_id` | string Obligatoriskt | En aktiv skuld, från list_liabilities. |
 | `date` | string Valfritt | När det hände: ISO 8601 (lokal tid om ingen offset), eller YYYY-MM-DD för middag den dagen. Standard till nu. Kan inte vara i framtiden. |
@@ -279,7 +279,7 @@ Det här verktyget visar en förhandsgranskning innan det registrerar följande 
 Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Obligatoriskt | Återbetalat belopp; inte mer än vad som är skyldigt. exclusiveMinimum = 0 |
 | `liability_id` | string Obligatoriskt | En aktiv skuld, från list_liabilities. |
 | `cash_account_id` | string Valfritt | Valfritt kassakonto återbetalningen kommer från. |
@@ -308,7 +308,7 @@ Det här verktyget visar en förhandsgranskning innan det registrerar följande 
 Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `amount` | number Valfritt | Pengar per köp, eller enheter med fixed_quantity. Krävs för en ny plan. exclusiveMinimum = 0 |
 | `amount_mode` | string Valfritt | Investera en fast summa pengar (standard) eller köp ett fast antal enheter. fixed_amount · fixed_quantity |
 | `asset_id` | string Valfritt | Positionen att köpa, från list_positions. Krävs för en ny plan. |
@@ -345,7 +345,7 @@ Det här verktyget visar en förhandsgranskning innan det registrerar följande 
 Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `allows_negative_cash` | boolean Valfritt | Fortsätt betala när kontantkontot skulle gå under noll. Standard är false. |
 | `amount` | number Valfritt | Belopp som återbetalas varje gång. Krävs för en ny plan. exclusiveMinimum = 0 |
 | `cash_account_id` | string Valfritt | Valfritt kontantkonto i samma valuta som betalar; null tar bort det vid redigering. |
@@ -381,7 +381,7 @@ Det här verktyget visar en förhandsgranskning innan det registrerar följande 
 Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `balance` | number Obligatoriskt | Beloppet som var skyldigt det datumet. minimum = 0 |
 | `liability_id` | string Obligatoriskt | Från list_liabilities. |
 | `date` | string Valfritt | När det hände: ISO 8601 (lokal tid om ingen offset), eller YYYY-MM-DD för middag den dagen. Standard till nu. Kan inte vara i framtiden. |
@@ -409,7 +409,7 @@ Det här verktyget visar en förhandsgranskning innan det registrerar följande 
 Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `plan_id` | string Obligatoriskt | Från list_recurring_plans. |
 | `state` | string Obligatoriskt |  paused · active · ended |
 | `confirmation` | string Valfritt | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
@@ -435,7 +435,7 @@ Det här verktyget visar en förhandsgranskning innan det registrerar följande 
 Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `asset_id` | string Obligatoriskt | Insättningen är asset_id, från list_term_deposits. |
 | `kind` | string Obligatoriskt |  maturity · full_withdrawal · partial_withdrawal |
 | `cash_account_id` | string Valfritt | Valfritt kontantkonto i samma valuta som tar emot pengarna. |
@@ -469,7 +469,7 @@ Det här verktyget visar en förhandsgranskning innan det registrerar följande 
 Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ och krav | Mening, standardvärden och begränsningar |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | --- |
 | `liability_id` | string Obligatoriskt | Från list_liabilities. |
 | `name` | string Valfritt | Nytt namn. maxLength = 100 / minLength = 1 |
 | `notes` | string Valfritt | Valfria anteckningar visas i WorthTrail. maxLength = 500 |

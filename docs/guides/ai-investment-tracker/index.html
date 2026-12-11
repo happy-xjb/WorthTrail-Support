@@ -27,6 +27,7 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:locale" content="en_US">
   <meta property="og:title" content="AI investment journal for stocks, ETFs and funds | WorthTrail">
   <meta property="og:description" content="Turn a trade in your own words into a portfolio entry. Match the holding, check units, fees and cash settlement, then approve the write in your MCP client.">
   <meta property="og:url" content="https://worthtrail.app/guides/ai-investment-tracker/">
@@ -39,6 +40,7 @@
   <meta name="twitter:title" content="AI investment journal for stocks, ETFs and funds | WorthTrail">
   <meta name="twitter:description" content="Turn a trade in your own words into a portfolio entry. Match the holding, check units, fees and cash settlement, then approve the write in your MCP client.">
   <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
+  <meta name="twitter:image:alt" content="WorthTrail">
   <link rel="stylesheet" href="/assets/style.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -60,24 +62,6 @@
       },
       "datePublished": "2026-12-11",
       "dateModified": "2026-12-12"
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Overview",
-          "item": "https://worthtrail.app/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Record stock and fund trades with an AI assistant",
-          "item": "https://worthtrail.app/guides/ai-investment-tracker/"
-        }
-      ],
-      "@id": "https://worthtrail.app/guides/ai-investment-tracker/#breadcrumbs"
     },
     {
       "@type": "FAQPage",
@@ -115,6 +99,30 @@
       },
       "datePublished": "2026-12-11",
       "dateModified": "2026-12-12"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Overview",
+          "item": "https://worthtrail.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://worthtrail.app/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Record stock and fund trades with an AI assistant",
+          "item": "https://worthtrail.app/guides/ai-investment-tracker/"
+        }
+      ],
+      "@id": "https://worthtrail.app/guides/ai-investment-tracker/#breadcrumbs"
     }
   ]
 }</script>
@@ -189,7 +197,7 @@
       </details>
     </div>
   </header>
-<div class="container-narrow crumbs"><a href="/">Overview</a> / <span aria-current="page">Record stock and fund trades with an AI assistant</span></div>
+<div class="container-narrow crumbs"><a href="/">Overview</a> / <a href="/guides/">Guides</a> / <span aria-current="page">Record stock and fund trades with an AI assistant</span></div>
 <main>
   <header class="hero"><div class="hero-compact">
     <h1>Record stock and fund trades with an AI assistant</h1>
@@ -197,7 +205,7 @@
   </div></header>
   <div class="page-sections container-narrow"><section><h2>Start with the contract note</h2><p>For a stock purchase you need the holding, trade date and number of shares. Include the fill price and commission to track cost. For a mutual fund, use the confirmed units and dealing NAV on the confirmation. An amount debited from your bank alone may include a fee or cover an order still awaiting allocation.</p></section>
 <section><h2>From a sentence to a recorded trade</h2><ol><li>Enable Agent Access in WorthTrail and connect your client. Ask it to list positions. Match the symbol, currency and account tag. If this is a new holding, establish its opening position first.</li><li>For an existing USD position, try “Record my June 2 purchase of 10 shares at $125, with a $1 commission. Show me the preview first.” The agent uses <code>record_buy</code> with your holding ID, quantity, price, fee and date. A linked cash account must be in USD.</li><li>Check the 10-share increase and the fee. With ordinary shares and linked settlement, cash outflow is $1,251. Approve in the conversation. The client repeats the call with the confirmation code. Check the entry with <code>list_transactions</code>.</li></ol></section>
-<section><h2>A fund subscription and redemption</h2><p>For an existing CNY fund, “Subscribe for 800 confirmed units at NAV 1.25, with a ¥2 fee” maps to <code>record_buy</code>. “Redeem 300 units at NAV 1.30, fee ¥1” maps to <code>record_sell</code>. Supply the actual execution dates. Review these separately or ask for one batch preview. Selling requires sufficient units on the trade date.</p></section><section><h2>Frequently asked questions</h2><h3>Can my assistant read a screenshot?</h3><p>That depends on the client and the file format. Ask it to extract a draft table and flag unreadable fields. WorthTrail MCP receives structured arguments. The app’s separate on-device screenshot importer creates holdings.</p><h3>Does it place a live order?</h3><p>No. The change updates your personal ledger. Quotes can refresh independently. A broker login and order-routing connection are outside this workflow.</p></section><p class="availability">Native transaction batches arrived on Mac in 1.4.64. iPhone and iPad LAN sessions arrived in 1.4.65. Rules checked against 1.4.69.</p><section><h2>Related guides</h2><ul><li><a href="/mcp/">Read your portfolio and record investment transactions with MCP</a></li><li><a href="/guides/bulk-investment-transactions/">Enter a statement of historical trades in one reviewed batch</a></li><li><a href="/guides/investment-performance/">Understand what changed your holdings and your returns</a></li><li><a href="/mcp/tools/transactions/">Investment transactions and cash</a></li><li><a href="/changelog/">Release history</a></li></ul></section>
+<section><h2>A fund subscription and redemption</h2><p>For an existing CNY fund, “Subscribe for 800 confirmed units at NAV 1.25, with a ¥2 fee” maps to <code>record_buy</code>. “Redeem 300 units at NAV 1.30, fee ¥1” maps to <code>record_sell</code>. Supply the actual execution dates. Review these separately or ask for one batch preview. Selling requires sufficient units on the trade date.</p></section><section><h2>Frequently asked questions</h2><div class="faq-item"><h3>Can my assistant read a screenshot?</h3><p>That depends on the client and the file format. Ask it to extract a draft table and flag unreadable fields. WorthTrail MCP receives structured arguments. The app’s separate on-device screenshot importer creates holdings.</p></div><div class="faq-item"><h3>Does it place a live order?</h3><p>No. The change updates your personal ledger. Quotes can refresh independently. A broker login and order-routing connection are outside this workflow.</p></div></section><p class="availability">Native transaction batches arrived on Mac in 1.4.64. iPhone and iPad LAN sessions arrived in 1.4.65. Rules checked against 1.4.69.</p><section><h2>Related guides</h2><ul><li><a href="/mcp/">Read your portfolio and record investment transactions with MCP</a></li><li><a href="/guides/bulk-investment-transactions/">Enter a statement of historical trades in one reviewed batch</a></li><li><a href="/guides/investment-performance/">Understand what changed your holdings and your returns</a></li><li><a href="/mcp/tools/transactions/">Investment transactions and cash</a></li><li><a href="/changelog/">Release history</a></li></ul></section>
     <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163">Download on the App Store</a></p>
   </div>
 <p class="page-updated container-narrow">Updated <time datetime="2026-12-12">2026-12-12</time></p>
@@ -213,6 +221,7 @@
         <a href="/mcp/">Local MCP</a>
         <a href="/privacy/">Privacy Policy</a>
         <a href="/support/">Support</a>
+        <a href="/guides/">Guides</a>
         <a href="/mcp/tools/">MCP tool reference</a>
         <a href="/changelog/">Release history</a>
         <a href="/llms.txt">llms.txt</a>

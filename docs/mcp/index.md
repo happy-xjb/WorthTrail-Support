@@ -11,7 +11,7 @@ WorthTrail has a built-in Model Context Protocol (MCP) server. Claude Code, Code
 
 The client interprets your words and, if it supports the format, extracts rows from screenshots or files. MCP receives structured numbers, dates and holding IDs. Mac accepts loopback connections. A nearby computer can reach iPhone or iPad (1.4.65+) on trusted Wi-Fi or Personal Hotspot while the Agent Access screen is open. Claude Code and local Codex support HTTP with a Bearer token. Cloud-hosted Claude remote connectors cannot reach this private endpoint directly.
 
-The ledger is stored on your device with optional private iCloud sync. Your client can pass results to its model provider. The free plan includes MCP for up to ten assets, cash accounts and liabilities combined. Requires iOS/iPadOS 17+ or macOS 14+. [Browse the tool reference](https://worthtrail.app/mcp/tools/).
+The ledger is stored on your device with optional private iCloud sync. Your client can pass results to its model provider. The free plan includes MCP for up to 10 assets, cash accounts and liabilities combined. Requires iOS/iPadOS 17+ or macOS 14+. [Browse the tool reference](https://worthtrail.app/mcp/tools/).
 
 ## From trade confirmation to ledger entry
 
@@ -32,21 +32,47 @@ The ledger is stored on your device with optional private iCloud sync. Your clie
 
 ## How to Connect
 
-Open Settings → Agent Access. Use the default address below on Mac. From a Windows or Mac computer connected to an iPhone or iPad, use the LAN URL shown in the app. Put the token in the Claude Code header or supply it in the `WORTHTRAIL_MCP_TOKEN` environment variable available to the Codex process.
+In WorthTrail, go to Settings → Agent Access and enable the connection. Use the address shown there. The examples below start with the Mac default `http://127.0.0.1:47821/mcp`. For iPhone or iPad, keep Agent Access on-screen and replace the full URL with the one shown on the device. The computer must use the same trusted Wi-Fi or Personal Hotspot. Replace `YOUR_KEYCHAIN_TOKEN` with the Bearer token shown in WorthTrail. Keep credentials in your local client configuration.
+
+### Claude Desktop
+
+Install Node.js so Claude Desktop can run `npx`. Merge the `worthtrail` entry into `mcpServers` in `~/Library/Application Support/Claude/claude_desktop_config.json` (Mac) or `%APPDATA%\Claude\claude_desktop_config.json` (Windows), then restart Claude Desktop. This example uses the third-party `mcp-remote` bridge on your computer. The cloud custom connector cannot reach this local address.
+
+````
+{
+  "mcpServers": {
+    "worthtrail": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote@0.18.1",
+        "http://127.0.0.1:47821/mcp",
+        "--transport",
+        "http-only",
+        "--allow-http",
+        "--header",
+        "Authorization:Bearer YOUR_KEYCHAIN_TOKEN"
+      ]
+    }
+  }
+}
+````
 
 ### Claude Code
 
 ````
 claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/mcp \
-  --header "Authorization: Bearer YOUR_TOKEN"
+  --header "Authorization: Bearer YOUR_KEYCHAIN_TOKEN"
 ````
 
-### Codex (`~/.codex/config.toml`)
+### Codex
+
+`~/.codex/config.toml` · `%USERPROFILE%\.codex\config.toml`
 
 ````
 [mcp_servers.worthtrail]
 url = "http://127.0.0.1:47821/mcp"
-bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"
+http_headers = { Authorization = "Bearer YOUR_KEYCHAIN_TOKEN" }
 ````
 
 ## What AI Agents Can Query & Do
@@ -73,6 +99,12 @@ bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"
 - “Preview adding 10 shares of AAPL at $225 executed today, and wait for my approval before recording it.”
 
 ## Security Model
+
+Four safeguards
+| Off by default | Turn on Agent Access in WorthTrail before a client can connect. |
+| Keychain Bearer token | The client must send the token shown in WorthTrail. You can reset it in Settings. |
+| Read-only by default | Allow recording separately before the client can propose changes. |
+| Preview and confirmation code | Review the proposed change. The client submits the same request with the one-time code after you approve it. |
 
 - Local-only network boundary: On Mac, listens strictly on `127.0.0.1`. On iPhone and iPad, accepts only private local-network IPv4/IPv6 clients with strict `Host` and `Origin` allowlists, and stops automatically when you switch apps or lock your screen (use only on trusted private Wi-Fi or Personal Hotspot).
 - The LAN endpoint uses HTTP. Its Bearer token authenticates the client. Use trusted private Wi-Fi or Personal Hotspot. Tool results received by your client can be sent to its model provider under that client’s settings and terms.
