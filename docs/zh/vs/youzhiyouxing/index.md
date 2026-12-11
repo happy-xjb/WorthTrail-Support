@@ -19,8 +19,4 @@
 
 [前往 App Store 下载](https://apps.apple.com/cn/app/id6777620163)
 
-查看比较依据
-
-- [有知有行记账使用指南](https://youzhiyouxing.cn/n/materials/1408)
-
 最后更新 2026-12-12

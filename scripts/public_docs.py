@@ -70,7 +70,7 @@ class MarkdownReader(HTMLParser):
         attrs = dict(attrs)
         if re.fullmatch(r"h[1-6]", tag):
             self.parts.append("\n\n" + "#" * int(tag[1]) + " ")
-        elif tag in ("p", "table", "ul", "ol") or (tag == "details" and attrs.get("class") == "source-links"):
+        elif tag in ("p", "table", "ul", "ol"):
             self.parts.append("\n\n")
         elif tag == "li":
             self.parts.append("\n- ")

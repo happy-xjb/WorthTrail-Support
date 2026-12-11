@@ -39,12 +39,4 @@
 先选定同一个估值日期，把股票、基金、现金与负债分开登记，再按需要补录交易。
 [下载 WorthTrail](https://apps.apple.com/cn/app/id6777620163) [查看常见问题](https://worthtrail.app/zh/faq/)
 
-查看比较依据
-
-- [有知有行记账使用指南](https://youzhiyouxing.cn/n/materials/1408)
-- [雪球模拟盈亏帮助](https://xueqiu.com/about/faq/3/5)
-- [随手记功能说明](https://www.sui.com/about/index.jsp)
-- [钱迹功能说明](https://www.qianji.app/)
-- [天天基金持仓收益说明](https://fundtest.eastmoney.com/help/question_1222.html)
-
 最后更新 2026-12-12

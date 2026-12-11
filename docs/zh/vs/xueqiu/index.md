@@ -19,8 +19,4 @@
 
 [前往 App Store 下载](https://apps.apple.com/cn/app/id6777620163)
 
-查看比较依据
-
-- [雪球模拟盈亏帮助](https://xueqiu.com/about/faq/3/5)
-
 最后更新 2026-12-12
