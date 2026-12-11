@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>资产、收益与历史快照 | WorthTrail MCP 工具参考</title>
+  <meta name="description" content="本页列出资产、收益与历史快照工具的权限、入参、结果和调用示例。">
+  <link rel="canonical" href="https://worthtrail.app/zh/mcp/tools/portfolio/">
+  <link rel="alternate" hreflang="en" href="https://worthtrail.app/mcp/tools/portfolio/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/mcp/tools/portfolio/">
+  <link rel="alternate" hreflang="x-default" href="https://worthtrail.app/mcp/tools/portfolio/">
+  <link rel="icon" type="image/png" href="/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:title" content="资产、收益与历史快照 | WorthTrail MCP 工具参考">
+  <meta property="og:description" content="本页列出资产、收益与历史快照工具的权限、入参、结果和调用示例。">
+  <meta property="og:url" content="https://worthtrail.app/zh/mcp/tools/portfolio/">
+  <meta property="og:image" content="https://worthtrail.app/assets/screens/zh-overview.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="资产、收益与历史快照 | WorthTrail MCP 工具参考">
+  <meta name="twitter:description" content="本页列出资产、收益与历史快照工具的权限、入参、结果和调用示例。">
+  <meta name="twitter:image" content="https://worthtrail.app/assets/screens/zh-overview.webp">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "资产、收益与历史快照",
+      "description": "本页列出资产、收益与历史快照工具的权限、入参、结果和调用示例。",
+      "inLanguage": "zh-Hans",
+      "@id": "https://worthtrail.app/zh/mcp/tools/portfolio/#article",
+      "mainEntityOfPage": {
+        "@id": "https://worthtrail.app/zh/mcp/tools/portfolio/#page"
+      },
+      "author": {
+        "@id": "https://worthtrail.app/#publisher"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "概览",
+          "item": "https://worthtrail.app/zh/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "本地 MCP",
+          "item": "https://worthtrail.app/zh/mcp/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "工具参考",
+          "item": "https://worthtrail.app/zh/mcp/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "资产、收益与历史快照",
+          "item": "https://worthtrail.app/zh/mcp/tools/portfolio/"
+        }
+      ],
+      "@id": "https://worthtrail.app/zh/mcp/tools/portfolio/#breadcrumbs"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://worthtrail.app/zh/mcp/tools/portfolio/#page",
+      "url": "https://worthtrail.app/zh/mcp/tools/portfolio/",
+      "name": "资产、收益与历史快照 | WorthTrail MCP 工具参考",
+      "description": "本页列出资产、收益与历史快照工具的权限、入参、结果和调用示例。",
+      "inLanguage": "zh-Hans",
+      "isPartOf": {
+        "@id": "https://worthtrail.app/#website"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      },
+      "breadcrumb": {
+        "@id": "https://worthtrail.app/zh/mcp/tools/portfolio/#breadcrumbs"
+      }
+    }
+  ]
+}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="/zh/">
+        <img src="/assets/icon-192.png" alt="WorthTrail 图标" width="28" height="28">
+        <span>WorthTrail</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="/zh/">概览</a>
+        <a href="/zh/faq/">常见问题</a>
+        <a href="/zh/vs/">对比评测</a>
+        <a href="/zh/mcp/">本地 MCP</a>
+        <a href="/zh/support/">支持</a>
+        <a href="/zh/privacy/">隐私政策</a>
+        <details class="lang-menu">
+          <summary aria-label="语言">简中 &#9662;</summary>
+          <div class="lang-menu-panel">
+            <a href="/mcp/tools/portfolio/"><span>English</span><span class="lang-code">EN</span></a>
+            <a href="/zh/mcp/tools/portfolio/" aria-current="true"><span>简体中文</span><span class="lang-code">简中</span></a>
+          </div>
+        </details>
+        <a class="nav-cta" href="https://apps.apple.com/cn/app/id6777620163" rel="noopener">App Store</a>
+      </nav>
+      <details class="mobile-nav">
+        <summary>菜单</summary>
+        <div class="mobile-menu-panel">
+          <a href="/zh/">概览</a>
+          <a href="/zh/faq/">常见问题</a>
+          <a href="/zh/vs/">产品对比</a>
+          <a href="/zh/mcp/">本地 MCP 服务</a>
+          <a href="/zh/support/">支持</a>
+          <a href="/zh/privacy/">隐私政策</a>
+          <details class="mobile-lang">
+            <summary>语言 · 简体中文</summary>
+            <div class="mobile-lang-grid">
+              <a href="/mcp/tools/portfolio/">English</a>
+              <a href="/zh/mcp/tools/portfolio/" aria-current="true">简体中文</a>
+            </div>
+          </details>
+          <a class="btn btn-primary" href="https://apps.apple.com/cn/app/id6777620163" rel="noopener">前往 App Store 下载</a>
+        </div>
+      </details>
+    </div>
+  </header>
+<div class="container-narrow crumbs"><a href="/zh/">概览</a> / <a href="/zh/mcp/">本地 MCP</a> / <a href="/zh/mcp/tools/">工具参考</a> / <span aria-current="page">资产、收益与历史快照</span></div>
+<main>
+  <header class="hero"><div class="hero-compact">
+    <h1>资产、收益与历史快照</h1>
+    <p class="lead">本页列出资产、收益与历史快照工具的权限、入参、结果和调用示例。 核对版本 v1.4.69。先读<a href="/zh/mcp/tools/#protocol">通用权限、结果、错误和重试规则</a>。</p>
+  </div></header>
+  <div class="page-sections container-narrow"><section><h2>本页工具</h2><ul class="tool-index"><li><a href="#create_snapshot"><code>create_snapshot</code></a></li><li><a href="#delete_snapshots"><code>delete_snapshots</code></a></li><li><a href="#get_allocation"><code>get_allocation</code></a></li><li><a href="#get_asset_history"><code>get_asset_history</code></a></li><li><a href="#get_cost_basis"><code>get_cost_basis</code></a></li><li><a href="#get_daily_earnings"><code>get_daily_earnings</code></a></li><li><a href="#get_data_status"><code>get_data_status</code></a></li><li><a href="#get_drawdown"><code>get_drawdown</code></a></li><li><a href="#get_exchange_rates"><code>get_exchange_rates</code></a></li><li><a href="#get_fire"><code>get_fire</code></a></li><li><a href="#get_net_worth"><code>get_net_worth</code></a></li><li><a href="#get_performance"><code>get_performance</code></a></li><li><a href="#get_snapshot_detail"><code>get_snapshot_detail</code></a></li><li><a href="#get_snapshots"><code>get_snapshots</code></a></li><li><a href="#list_liabilities"><code>list_liabilities</code></a></li><li><a href="#list_positions"><code>list_positions</code></a></li><li><a href="#list_snapshot_records"><code>list_snapshot_records</code></a></li><li><a href="#set_base_currency"><code>set_base_currency</code></a></li><li><a href="#update_fire_settings"><code>update_fire_settings</code></a></li></ul></section><section id="create_snapshot" class="tool"><h2><code>create_snapshot</code></h2><p>写入 · 需开启记录并确认预览</p><p>预览并保存今天的手动快照，可替换今日已有手动快照。</p><p>返回字段（按记录类型） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">参数</th><th scope="col">类型与必填项</th><th scope="col">含义、默认值与限制</th></tr></thead><tbody><tr><th scope="row"><code>confirmation</code></th><td>string<br>可选</td><td>本工具预览返回的确认码。首次请求预览时省略。</td></tr></tbody></table></div><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;create_snapshot&quot;,
+  &quot;arguments&quot;: {}
+}</code></pre></section>
+<section id="delete_snapshots" class="tool"><h2><code>delete_snapshots</code></h2><p>写入 · 需开启记录并确认预览</p><p>预览按 ID 删除历史记录。此操作不可撤销，自动历史可能再次补齐。</p><p>返回字段（按记录类型） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">参数</th><th scope="col">类型与必填项</th><th scope="col">含义、默认值与限制</th></tr></thead><tbody><tr><th scope="row"><code>snapshot_ids</code></th><td>array[string]<br>必填</td><td>list_snapshot_records 返回的记录 ID 列表。<div class="parameter-rule">maxItems = 500 / minItems = 1</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>可选</td><td>本工具预览返回的确认码。首次请求预览时省略。</td></tr></tbody></table></div><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;delete_snapshots&quot;,
+  &quot;arguments&quot;: {
+    &quot;snapshot_ids&quot;: [
+      &quot;00000000-0000-4000-8000-000000000004&quot;
+    ]
+  }
+}</code></pre></section>
+<section id="get_allocation" class="tool"><h2><code>get_allocation</code></h2><p>读取 · 需开启 Agent 访问并解锁</p><p>按标签组汇总成员、资产、负债、净额与占比，包含未标记项。</p><p>返回字段（按记录类型） · <code>tag_group</code> · <code>total_assets</code> · <code>groups</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">参数</th><th scope="col">类型与必填项</th><th scope="col">含义、默认值与限制</th></tr></thead><tbody><tr><th scope="row"><code>tag_group_id</code></th><td>string<br>必填</td><td>从 list_tags 获取。</td></tr><tr><th scope="row"><code>currency</code></th><td>string<br>可选</td><td>展示金额使用的 ISO 币种代码，默认组合主币种。</td></tr></tbody></table></div><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;get_allocation&quot;,
+  &quot;arguments&quot;: {
+    &quot;tag_group_id&quot;: &quot;00000000-0000-4000-8000-000000000006&quot;
+  }
+}</code></pre></section>
+<section id="get_asset_history" class="tool"><h2><code>get_asset_history</code></h2><p>读取 · 需开启 Agent 访问并解锁</p><p>返回某资产在已记录日期的份额、价格、成本、市值与待派股息，支持翻页。</p><p>返回字段（按记录类型） · <code>asset_id</code> · <code>days</code> · <code>next_offset</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">参数</th><th scope="col">类型与必填项</th><th scope="col">含义、默认值与限制</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>必填</td><td>从 list_positions、list_closed_positions 或历史快照获取。</td></tr><tr><th scope="row"><code>currency</code></th><td>string<br>可选</td><td>展示金额使用的 ISO 币种代码，默认组合主币种。</td></tr><tr><th scope="row"><code>end_date</code></th><td>string<br>可选</td><td>截止日，包含当日。<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>limit</code></th><td>integer<br>可选</td><td>默认 500。<div class="parameter-rule">maximum = 5000 / minimum = 1</div></td></tr><tr><th scope="row"><code>offset</code></th><td>integer<br>可选</td><td>翻页时要跳过的行数，默认 0。<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>start_date</code></th><td>string<br>可选</td><td>起始日，包含当日。<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr></tbody></table></div><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;get_asset_history&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;,
+    &quot;limit&quot;: 30
+  }
+}</code></pre></section>
+<section id="get_cost_basis" class="tool"><h2><code>get_cost_basis</code></h2><p>读取 · 需开启 Agent 访问并解锁</p><p>返回有成本持仓的成本、市值、已实现及浮动盈亏和已平仓结果。</p><p>返回字段（按记录类型） · <code>holdings</code> · <code>cost_basis</code> · <code>unrealized_gain</code> · <code>closed_positions_realized_gain</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">参数</th><th scope="col">类型与必填项</th><th scope="col">含义、默认值与限制</th></tr></thead><tbody><tr><th scope="row"><code>currency</code></th><td>string<br>可选</td><td>展示金额使用的 ISO 币种代码，默认组合主币种。</td></tr></tbody></table></div><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;get_cost_basis&quot;,
+  &quot;arguments&quot;: {}
+}</code></pre></section>
+<section id="get_daily_earnings" class="tool"><h2><code>get_daily_earnings</code></h2><p>读取 · 需开启 Agent 访问并解锁</p><p>返回各期盈亏、收益率和期末价值；可按持仓拆分收益贡献。</p><p>返回字段（按记录类型） · <code>period</code> · <code>scope</code> · <code>periods</code> · <code>next_offset</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">参数</th><th scope="col">类型与必填项</th><th scope="col">含义、默认值与限制</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>可选</td><td>统计范围为 asset 时使用。</td></tr><tr><th scope="row"><code>currency</code></th><td>string<br>可选</td><td>展示金额使用的 ISO 币种代码，默认组合主币种。</td></tr><tr><th scope="row"><code>end_date</code></th><td>string<br>可选</td><td>仅返回开始日期不晚于此日的期间。<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>include_contributions</code></th><td>boolean<br>可选</td><td>分列各资产和负债的收益贡献，每次最多 400 个期间。</td></tr><tr><th scope="row"><code>limit</code></th><td>integer<br>可选</td><td>默认 400。<div class="parameter-rule">maximum = 5000 / minimum = 1</div></td></tr><tr><th scope="row"><code>offset</code></th><td>integer<br>可选</td><td>翻页时要跳过的行数，默认 0。<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>period</code></th><td>string<br>可选</td><td>默认 day，按日统计。<div class="parameter-rule">day · week · month · year</div></td></tr><tr><th scope="row"><code>scope</code></th><td>string<br>可选</td><td>默认 net_worth。按资产需 asset_id，可为未平仓或已平仓持仓；按标签需 tag_group_id，限定其中一个标签时再给 tag_id。<div class="parameter-rule">net_worth · total_assets · asset · tag</div></td></tr><tr><th scope="row"><code>start_date</code></th><td>string<br>可选</td><td>仅返回开始日期不早于此日的期间。<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>tag_group_id</code></th><td>string<br>可选</td><td>范围为 tag 时填写，从 list_tags 获取。</td></tr><tr><th scope="row"><code>tag_id</code></th><td>string<br>可选</td><td>限定组内的一个标签。省略时统计整组。</td></tr></tbody></table></div><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;get_daily_earnings&quot;,
+  &quot;arguments&quot;: {
+    &quot;period&quot;: &quot;month&quot;,
+    &quot;include_contributions&quot;: true,
+    &quot;limit&quot;: 12
+  }
+}</code></pre></section>
+<section id="get_data_status" class="tool"><h2><code>get_data_status</code></h2><p>读取 · 需开启 Agent 访问并解锁</p><p>返回报价刷新状态、行情源、历史缺口以及回填进度。</p><p>返回字段（按记录类型） · <code>quotes</code> · <code>incomplete_history_days</code> · <code>price_history_gaps</code></p><p>无输入参数。</p><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;get_data_status&quot;,
+  &quot;arguments&quot;: {}
+}</code></pre></section>
+<section id="get_drawdown" class="tool"><h2><code>get_drawdown</code></h2><p>读取 · 需开启 Agent 访问并解锁</p><p>返回当前与最大回撤以及各段高点、低点、恢复日。</p><p>返回字段（按记录类型） · <code>current_drawdown</code> · <code>maximum_drawdown</code> · <code>declines</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">参数</th><th scope="col">类型与必填项</th><th scope="col">含义、默认值与限制</th></tr></thead><tbody><tr><th scope="row"><code>range</code></th><td>string<br>必填</td><td>1W、1M、3M、6M、1Y 为截至目前的区间；MTD 和 YTD 为本月和本年至今；ALL 为全部历史；CUSTOM 需起止日期。<div class="parameter-rule">1W · 1M · MTD · 3M · YTD · 6M · 1Y · ALL · CUSTOM</div></td></tr><tr><th scope="row"><code>asset_id</code></th><td>string<br>可选</td><td>统计范围为 asset 时使用。</td></tr><tr><th scope="row"><code>currency</code></th><td>string<br>可选</td><td>展示金额使用的 ISO 币种代码，默认组合主币种。</td></tr><tr><th scope="row"><code>end_date</code></th><td>string<br>可选</td><td>CUSTOM 区间的结束日期。<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>include_points</code></th><td>boolean<br>可选</td><td>同时返回逐日回撤，默认 false。</td></tr><tr><th scope="row"><code>scope</code></th><td>string<br>可选</td><td>默认 net_worth。按资产需 asset_id，可为未平仓或已平仓持仓；按标签需 tag_group_id，限定其中一个标签时再给 tag_id。<div class="parameter-rule">net_worth · total_assets · asset · tag</div></td></tr><tr><th scope="row"><code>start_date</code></th><td>string<br>可选</td><td>CUSTOM 区间的开始日期。<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>tag_group_id</code></th><td>string<br>可选</td><td>范围为 tag 时填写，从 list_tags 获取。</td></tr><tr><th scope="row"><code>tag_id</code></th><td>string<br>可选</td><td>限定组内的一个标签。省略时统计整组。</td></tr></tbody></table></div><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;get_drawdown&quot;,
+  &quot;arguments&quot;: {
+    &quot;range&quot;: &quot;1Y&quot;
+  }
+}</code></pre></section>
+<section id="get_exchange_rates" class="tool"><h2><code>get_exchange_rates</code></h2><p>读取 · 需开启 Agent 访问并解锁</p><p>返回相对美元与主币种的汇率及来源；指定日期时使用该日历史记录。</p><p>返回字段（按记录类型） · <code>units_per_usd</code> · <code>value_in_base_currency</code> · <code>base_currency</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">参数</th><th scope="col">类型与必填项</th><th scope="col">含义、默认值与限制</th></tr></thead><tbody><tr><th scope="row"><code>date</code></th><td>string<br>可选</td><td>过去某一天，读取当天保存的汇率。<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr></tbody></table></div><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;get_exchange_rates&quot;,
+  &quot;arguments&quot;: {}
+}</code></pre></section>
+<section id="get_fire" class="tool"><h2><code>get_fire</code></h2><p>读取 · 需开启 Agent 访问并解锁</p><p>返回 FIRE 设置、统计范围、目标、被动收入与达成时间估算。</p><p>返回字段（按记录类型） · <code>settings</code> · <code>counted_scope</code> · <code>counted</code> · <code>passive_income</code></p><p>无输入参数。</p><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;get_fire&quot;,
+  &quot;arguments&quot;: {}
+}</code></pre></section>
+<section id="get_net_worth" class="tool"><h2><code>get_net_worth</code></h2><p>读取 · 需开启 Agent 访问并解锁</p><p>返回报告币种的净资产、总资产、总负债、持仓数量与有成本部分的浮动盈亏。</p><p>返回字段（按记录类型） · <code>net_worth</code> · <code>total_assets</code> · <code>total_liabilities</code> · <code>positions_with_cost</code> · <code>unrealized_gain</code> · <code>today_change</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">参数</th><th scope="col">类型与必填项</th><th scope="col">含义、默认值与限制</th></tr></thead><tbody><tr><th scope="row"><code>currency</code></th><td>string<br>可选</td><td>展示金额使用的 ISO 币种代码，默认组合主币种。</td></tr></tbody></table></div><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;get_net_worth&quot;,
+  &quot;arguments&quot;: {
+    &quot;currency&quot;: &quot;USD&quot;
+  }
+}</code></pre></section>
+<section id="get_performance" class="tool"><h2><code>get_performance</code></h2><p>读取 · 需开启 Agent 访问并解锁</p><p>返回所选范围的起止价值、变化及收益率；历史不足时相关字段可为空。CUSTOM 需起止日期。</p><p>返回字段（按记录类型） · <code>scope</code> · <code>range</code> · <code>current_value</code> · <code>start_value</code> · <code>end_value</code> · <code>change</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">参数</th><th scope="col">类型与必填项</th><th scope="col">含义、默认值与限制</th></tr></thead><tbody><tr><th scope="row"><code>range</code></th><td>string<br>必填</td><td>1W、1M、3M、6M、1Y 为截至目前的区间；MTD 和 YTD 为本月和本年至今；ALL 为全部历史；CUSTOM 需起止日期。<div class="parameter-rule">1W · 1M · MTD · 3M · YTD · 6M · 1Y · ALL · CUSTOM</div></td></tr><tr><th scope="row"><code>asset_id</code></th><td>string<br>可选</td><td>统计范围为 asset 时使用。</td></tr><tr><th scope="row"><code>currency</code></th><td>string<br>可选</td><td>展示金额使用的 ISO 币种代码，默认组合主币种。</td></tr><tr><th scope="row"><code>curve</code></th><td>string<br>可选</td><td>value 为价值曲线（默认），earnings 为从区间起点累计的盈亏曲线。<div class="parameter-rule">value · earnings</div></td></tr><tr><th scope="row"><code>end_date</code></th><td>string<br>可选</td><td>CUSTOM 区间的结束日期。<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>include_points</code></th><td>boolean<br>可选</td><td>同时返回图上各数据点，默认 false。</td></tr><tr><th scope="row"><code>scope</code></th><td>string<br>可选</td><td>默认 net_worth。按资产需 asset_id，可为未平仓或已平仓持仓；按标签需 tag_group_id，限定其中一个标签时再给 tag_id。<div class="parameter-rule">net_worth · total_assets · asset · tag</div></td></tr><tr><th scope="row"><code>start_date</code></th><td>string<br>可选</td><td>CUSTOM 区间的开始日期。<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>tag_group_id</code></th><td>string<br>可选</td><td>范围为 tag 时填写，从 list_tags 获取。</td></tr><tr><th scope="row"><code>tag_id</code></th><td>string<br>可选</td><td>限定组内的一个标签。省略时统计整组。</td></tr></tbody></table></div><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;get_performance&quot;,
+  &quot;arguments&quot;: {
+    &quot;range&quot;: &quot;1M&quot;,
+    &quot;include_points&quot;: true
+  }
+}</code></pre></section>
+<section id="get_snapshot_detail" class="tool"><h2><code>get_snapshot_detail</code></h2><p>读取 · 需开启 Agent 访问并解锁</p><p>返回一份历史记录的资产、负债、汇率、数量、价格来源和完整性。</p><p>返回字段（按记录类型） · <code>date</code> · <code>assets</code> · <code>liabilities</code> · <code>exchange_rates_to_usd</code> · <code>completeness</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">参数</th><th scope="col">类型与必填项</th><th scope="col">含义、默认值与限制</th></tr></thead><tbody><tr><th scope="row"><code>currency</code></th><td>string<br>可选</td><td>展示金额使用的 ISO 币种代码，默认组合主币种。</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>可选</td><td>选择对应日期的每日记录。<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>snapshot_id</code></th><td>string<br>可选</td><td>来自 list_snapshot_records 的记录。</td></tr></tbody></table></div><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;get_snapshot_detail&quot;,
+  &quot;arguments&quot;: {
+    &quot;date&quot;: &quot;2026-06-02&quot;
+  }
+}</code></pre></section>
+<section id="get_snapshots" class="tool"><h2><code>get_snapshots</code></h2><p>读取 · 需开启 Agent 访问并解锁</p><p>返回净资产与资产负债历史点及日期数。max_points 控制抽样。</p><p>返回字段（按记录类型） · <code>currency</code> · <code>day_count</code> · <code>points</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">参数</th><th scope="col">类型与必填项</th><th scope="col">含义、默认值与限制</th></tr></thead><tbody><tr><th scope="row"><code>currency</code></th><td>string<br>可选</td><td>展示金额使用的 ISO 币种代码，默认组合主币种。</td></tr><tr><th scope="row"><code>end_date</code></th><td>string<br>可选</td><td>截止日，含当日，默认为今天。<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>max_points</code></th><td>integer<br>可选</td><td>默认 120。<div class="parameter-rule">maximum = 20000 / minimum = 2</div></td></tr><tr><th scope="row"><code>start_date</code></th><td>string<br>可选</td><td>起始日，含当日，默认最早记录日。<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr></tbody></table></div><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;get_snapshots&quot;,
+  &quot;arguments&quot;: {
+    &quot;max_points&quot;: 30
+  }
+}</code></pre></section>
+<section id="list_liabilities" class="tool"><h2><code>list_liabilities</code></h2><p>读取 · 需开启 Agent 访问并解锁</p><p>返回负债合计及各项负债的余额、状态和标签。</p><p>返回字段（按记录类型） · <code>currency</code> · <code>total</code> · <code>liabilities</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">参数</th><th scope="col">类型与必填项</th><th scope="col">含义、默认值与限制</th></tr></thead><tbody><tr><th scope="row"><code>currency</code></th><td>string<br>可选</td><td>展示金额使用的 ISO 币种代码，默认组合主币种。</td></tr></tbody></table></div><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;list_liabilities&quot;,
+  &quot;arguments&quot;: {}
+}</code></pre></section>
+<section id="list_positions" class="tool"><h2><code>list_positions</code></h2><p>读取 · 需开启 Agent 访问并解锁</p><p>返回未平仓持仓和现金的 ID、原币、数量、市值、成本、标签与权重。报告币种用于估值，category 可筛选品类。</p><p>返回字段（按记录类型） · <code>currency</code> · <code>as_of</code> · <code>positions</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">参数</th><th scope="col">类型与必填项</th><th scope="col">含义、默认值与限制</th></tr></thead><tbody><tr><th scope="row"><code>category</code></th><td>string<br>可选</td><td>按品类筛选。custom 包含现金、定存和手动估值资产。<div class="parameter-rule">stock · bond · option · future · fund · crypto · custom</div></td></tr><tr><th scope="row"><code>currency</code></th><td>string<br>可选</td><td>展示金额使用的 ISO 币种代码，默认组合主币种。</td></tr></tbody></table></div><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;list_positions&quot;,
+  &quot;arguments&quot;: {
+    &quot;currency&quot;: &quot;CNY&quot;
+  }
+}</code></pre></section>
+<section id="list_snapshot_records" class="tool"><h2><code>list_snapshot_records</code></h2><p>读取 · 需开启 Agent 访问并解锁</p><p>返回可按 ID 查阅的历史记录、日期和来源。</p><p>返回字段（按记录类型） · <code>currency</code> · <code>records</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">参数</th><th scope="col">类型与必填项</th><th scope="col">含义、默认值与限制</th></tr></thead><tbody><tr><th scope="row"><code>end_date</code></th><td>string<br>可选</td><td>结束日期，YYYY-MM-DD。<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>limit</code></th><td>integer<br>可选</td><td>默认 100。<div class="parameter-rule">maximum = 500 / minimum = 1</div></td></tr><tr><th scope="row"><code>start_date</code></th><td>string<br>可选</td><td>开始日期，YYYY-MM-DD。<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr></tbody></table></div><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;list_snapshot_records&quot;,
+  &quot;arguments&quot;: {
+    &quot;limit&quot;: 10
+  }
+}</code></pre></section>
+<section id="set_base_currency" class="tool"><h2><code>set_base_currency</code></h2><p>写入 · 需开启记录并确认预览</p><p>预览并修改组合的主币种，影响汇总展示。</p><p>返回字段（按记录类型） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">参数</th><th scope="col">类型与必填项</th><th scope="col">含义、默认值与限制</th></tr></thead><tbody><tr><th scope="row"><code>currency</code></th><td>string<br>必填</td><td>ISO 4217 币种代码，例如 USD 或 CNY。</td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>可选</td><td>本工具预览返回的确认码。首次请求预览时省略。</td></tr></tbody></table></div><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;set_base_currency&quot;,
+  &quot;arguments&quot;: {
+    &quot;currency&quot;: &quot;USD&quot;
+  }
+}</code></pre></section>
+<section id="update_fire_settings" class="tool"><h2><code>update_fire_settings</code></h2><p>写入 · 需开启记录并确认预览</p><p>调整 FIRE 支出和收益率等假设，预览修改后的设置。</p><p>返回字段（按记录类型） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">参数</th><th scope="col">类型与必填项</th><th scope="col">含义、默认值与限制</th></tr></thead><tbody><tr><th scope="row"><code>annual_contribution</code></th><td>number | null<br>可选</td><td>每年追加投入的主币种金额；null 时按过去十二个月外部净流入自动估算。<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>annual_spending</code></th><td>number<br>可选</td><td>以主币种计的一年支出。<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>birth_year</code></th><td>integer | null<br>可选</td><td>与 plan_to_age 同用；两者均为 null 时只按提取率规划。</td></tr><tr><th scope="row"><code>expected_return</code></th><td>number<br>可选</td><td>仅用于预测的年收益率，以小数填写。<div class="parameter-rule">exclusiveMinimum = -1 / maximum = 1</div></td></tr><tr><th scope="row"><code>include_dividends</code></th><td>boolean<br>可选</td><td>将未来十二个月的股息计入被动收入。</td></tr><tr><th scope="row"><code>include_interest</code></th><td>boolean<br>可选</td><td>将未来十二个月的定存利息计入被动收入。</td></tr><tr><th scope="row"><code>plan_to_age</code></th><td>integer | null<br>可选</td><td>规划的目标年龄，须晚于当前年龄。</td></tr><tr><th scope="row"><code>withdrawal_rate</code></th><td>number<br>可选</td><td>提取率按小数填写，例如 0.04 表示 4%。可用 0.03、0.035、0.04 或其他有效值。<div class="parameter-rule">exclusiveMaximum = 1 / exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>可选</td><td>本工具预览返回的确认码。首次请求预览时省略。</td></tr></tbody></table></div><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;update_fire_settings&quot;,
+  &quot;arguments&quot;: {
+    &quot;annual_spending&quot;: 36000,
+    &quot;withdrawal_rate&quot;: 0.04
+  }
+}</code></pre></section><section><h2>延伸阅读</h2><ul><li><a href="/zh/mcp/tools/">WorthTrail MCP 工具参考</a></li><li><a href="/zh/mcp/">用 MCP 查询资产、预览并录入投资交易</a></li><li><a href="/zh/changelog/">投资记账与 MCP 更新记录</a></li></ul></section>
+    <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/cn/app/id6777620163">前往 App Store 下载</a></p>
+  </div>
+</main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://apps.apple.com/cn/app/id6777620163" rel="noopener">App Store</a>
+        <a href="/zh/">概览</a>
+        <a href="/zh/faq/">常见问题</a>
+        <a href="/zh/vs/">对比评测</a>
+        <a href="/zh/mcp/">本地 MCP</a>
+        <a href="/zh/privacy/">隐私政策</a>
+        <a href="/zh/support/">支持</a>
+        <a href="/zh/mcp/tools/">MCP 工具参考</a>
+        <a href="/zh/changelog/">版本更新</a>
+        <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
+      </div>
+      <p class="disclaimer">WorthTrail 仅用于个人资产记录与分析，不提供任何投资建议。市场数据可能存在延迟、不完整或不准确，请以您的实际账户及官方账单为准。</p>
+    </div>
+  </footer>
+</body></html>

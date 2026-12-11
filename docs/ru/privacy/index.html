@@ -23,7 +23,36 @@
   <link rel="alternate" hreflang="x-default" href="https://worthtrail.app/privacy/">
   <link rel="icon" type="image/png" href="/assets/icon-192.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:title" content="Политика конфиденциальности WorthTrail — Локальное хранение, без входа в банк">
+  <meta property="og:description" content="Политика конфиденциальности WorthTrail: локальное хранение SwiftData, опциональный личный iCloud, локальное OCR, локальный локальный MCP, без входа в банк, рекламы и аналитики.">
+  <meta property="og:url" content="https://worthtrail.app/ru/privacy/">
+  <meta property="og:image" content="https://worthtrail.app/assets/screens/ru-overview.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Политика конфиденциальности WorthTrail — Локальное хранение, без входа в банк">
+  <meta name="twitter:description" content="Политика конфиденциальности WorthTrail: локальное хранение SwiftData, опциональный личный iCloud, локальное OCR, локальный локальный MCP, без входа в банк, рекламы и аналитики.">
+  <meta name="twitter:image" content="https://worthtrail.app/assets/screens/ru-overview.webp">
   <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://worthtrail.app/ru/privacy/#page",
+      "url": "https://worthtrail.app/ru/privacy/",
+      "name": "Политика конфиденциальности WorthTrail — Локальное хранение, без входа в банк",
+      "description": "Политика конфиденциальности WorthTrail: локальное хранение SwiftData, опциональный личный iCloud, локальное OCR, локальный локальный MCP, без входа в банк, рекламы и аналитики.",
+      "inLanguage": "ru",
+      "isPartOf": {
+        "@id": "https://worthtrail.app/#website"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      }
+    }
+  ]
+}</script>
 </head>
 <body>
   <header class="site-header">
@@ -94,6 +123,7 @@
     </div>
   </header>
 
+  <main>
   <div class="hero">
     <div class="hero-compact">
       <p class="eyebrow">Архитектура приватности</p>
@@ -143,7 +173,7 @@
     </div>
   </div>
 
-  <main class="container-narrow">
+  <div class="page-sections container-narrow">
     <section class="section-compact">
       <h2>Движение данных в одном обзоре</h2>
       <p>Где хранится каждая категория данных и покидает ли она ваше устройство.</p>
@@ -193,7 +223,7 @@
       <div class="policy-num">05</div>
       <h2>Локальный MCP-сервер (iPhone, iPad и Mac)</h2>
       <p>WorthTrail включает опциональный локальный Streamable HTTP MCP-сервер с аутентификацией по Bearer-токену из Связки ключей Apple. На Mac он привязан строго к <code>127.0.0.1</code> (localhost); на iPhone и iPad работает только как активная LAN-сессия в частной сети Wi-Fi или режиме модема, отклоняет внешние адреса и автоматически отключается в фоне или при блокировке. Отключён по умолчанию, работает в режиме только чтения без отдельного разрешения и требует предпросмотра и кода подтверждения для каждой записи.</p>
-      <p>Если вы подключаете локальный MCP-сервер к ИИ-клиенту (например, Claude Code, Claude Desktop или Codex), данные, которые вы поручаете этому клиенту запросить, обрабатываются в соответствии с политикой конфиденциальности самого ИИ-клиента и поставщика модели.</p>
+      <p>Если вы подключаете локальный MCP-сервер к ИИ-клиенту (например, Claude Code или Codex), данные, которые вы поручаете этому клиенту запросить, обрабатываются в соответствии с политикой конфиденциальности самого ИИ-клиента и поставщика модели.</p>
     </section>
     <section class="policy-section">
       <div class="policy-num">06</div>
@@ -207,6 +237,7 @@
       <p>Вы можете удалить все локальные данные в любой момент, удалив WorthTrail с устройства. Синхронизированные данные управляются и удаляются в настройках Apple iCloud, а экспортированные резервные копии, файлы Excel, PDF или диагностики — там, где вы их сохранили.</p>
       <p>Настоящая политика может обновляться при изменении возможностей приложения. По вопросам конфиденциальности обращайтесь через страницу <a href="/ru/support/">Поддержки</a> или на <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>.</p>
     </section>
+  </div>
   </main>
 
   <footer class="site-footer">

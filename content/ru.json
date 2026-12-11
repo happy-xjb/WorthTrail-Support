@@ -91,7 +91,7 @@
       {
         "alt": "Локальный MCP-сервер WorthTrail для ИИ-агентов на iPhone, iPad и Mac",
         "title": "Локальные ИИ-агенты (MCP)",
-        "desc": "Запрашивайте капитал и позиции из Claude или Codex локально на Mac или по локальной сети с Windows/Mac на iPhone/iPad."
+        "desc": "Просмотр активов и учёт инвестиционных сделок (MCP)."
       }
     ],
     "pillars_eyebrow": "Архитектура ясности",
@@ -159,7 +159,7 @@
       {
         "page": "mcp",
         "title": "Руководство по локальному MCP-серверу",
-        "desc": "подключите Claude Code, Claude Desktop или Codex на Mac или по LAN с iPhone/iPad."
+        "desc": "подключите Claude Code или Codex на Mac или по LAN с iPhone/iPad."
       },
       {
         "page": "support",
@@ -212,8 +212,8 @@
       },
       {
         "q": "Как работает локальный MCP-сервер на Mac, iPhone и iPad?",
-        "a_plain": "WorthTrail на Mac, iPhone и iPad включает опциональный локальный Streamable HTTP MCP-сервер с Bearer-токеном в Связке ключей Apple для Claude Code, Claude Desktop и Codex. На Mac он слушает http://127.0.0.1:47821/mcp; на iPhone и iPad работает как активная сессия в локальной сети (частный Wi-Fi или режим модема, http://<локальный-ip>:47821/mcp) для компьютеров Windows и Mac в той же сети. Запись отключена по умолчанию и требует двухэтапного подтверждения.",
-        "a_html": "WorthTrail на <strong>Mac, iPhone и iPad</strong> включает опциональный локальный Streamable HTTP MCP-сервер с Bearer-токеном в Связке ключей Apple для Claude Code, Claude Desktop или Codex. На <strong>Mac</strong> он слушает <code>http://127.0.0.1:47821/mcp</code>; на <strong>iPhone и iPad</strong> работает как активная LAN-сессия в частном Wi-Fi или режиме модема (<code>http://&lt;локальный-ip&gt;:47821/mcp</code>), позволяя подключиться напрямую с компьютера Windows или Mac. Запись отключена по умолчанию и всегда требует предпросмотра и кода подтверждения. Подробнее — в <a href=\"__MCP_URL__\">руководстве по локальному MCP</a>."
+        "a_plain": "WorthTrail на Mac, iPhone и iPad включает опциональный локальный Streamable HTTP MCP-сервер с Bearer-токеном в Связке ключей Apple для Claude Code и Codex. На Mac он слушает http://127.0.0.1:47821/mcp; на iPhone и iPad работает как активная сессия в локальной сети (частный Wi-Fi или режим модема, http://<локальный-ip>:47821/mcp) для компьютеров Windows и Mac в той же сети. Запись отключена по умолчанию и требует двухэтапного подтверждения.",
+        "a_html": "WorthTrail на <strong>Mac, iPhone и iPad</strong> включает опциональный локальный Streamable HTTP MCP-сервер с Bearer-токеном в Связке ключей Apple для Claude Code или Codex. На <strong>Mac</strong> он слушает <code>http://127.0.0.1:47821/mcp</code>; на <strong>iPhone и iPad</strong> работает как активная LAN-сессия в частном Wi-Fi или режиме модема (<code>http://&lt;локальный-ip&gt;:47821/mcp</code>), позволяя подключиться напрямую с компьютера Windows или Mac. Запись отключена по умолчанию и всегда требует предпросмотра и кода подтверждения. Подробнее — в <a href=\"__MCP_URL__\">руководстве по локальному MCP</a>."
       },
       {
         "q": "Можно ли экспортировать данные или делать локальные резервные копии?",
@@ -433,12 +433,12 @@
     ]
   },
   "mcp": {
-    "title": "Локальный MCP-сервер WorthTrail — Подключите Claude и ИИ-агентов на Mac, iPhone и iPad",
-    "meta_description": "WorthTrail включает локальный Streamable HTTP MCP-сервер на Mac (localhost) и на iPhone/iPad (LAN-сессия для Windows или Mac) для Claude Code, Claude Desktop и Codex с двухэтапным подтверждением записи.",
-    "ld_headline": "Локальный MCP-сервер WorthTrail для ИИ-агентов (iPhone, iPad и Mac)",
+    "title": "Просмотр активов и учёт инвестиционных сделок | WorthTrail MCP",
+    "meta_description": "WorthTrail включает локальный Streamable HTTP MCP-сервер на Mac (localhost) и на iPhone/iPad (LAN-сессия для Windows или Mac) для Claude Code и Codex с двухэтапным подтверждением записи.",
+    "ld_headline": "Просмотр активов и учёт инвестиционных сделок",
     "eyebrow": "Model Context Protocol · iPhone, iPad и Mac · Только локально",
-    "h1": "Спрашивайте ИИ о своём капитале — не загружая его в облако.",
-    "lead_html": "<strong>WorthTrail на iPhone, iPad и Mac</strong> включает встроенный локальный <strong>MCP-сервер (Model Context Protocol)</strong> поверх Streamable HTTP. Подключайте <strong>Claude Code</strong>, <strong>Claude Desktop</strong>, <strong>Codex</strong> или любой совместимый клиент — локально на Mac или с компьютера Windows/Mac к WorthTrail на iPhone/iPad через частный Wi-Fi или режим модема.",
+    "h1": "Просмотр активов и учёт инвестиционных сделок",
+    "lead_html": "С разрешением на запись помощник может внести покупки и продажи акций и паёв фондов. Проверьте до 100 операций в предварительном просмотре и подтвердите весь пакет. Выписки разбирает выбранный ИИ-клиент. <strong>WorthTrail на iPhone, iPad и Mac</strong> включает встроенный локальный <strong>MCP-сервер (Model Context Protocol)</strong> поверх Streamable HTTP. Подключайте <strong>Claude Code</strong> <strong>Codex</strong> или любой совместимый клиент — локально на Mac или с компьютера Windows/Mac к WorthTrail на iPhone/iPad через частный Wi-Fi или режим модема.",
     "cta_primary": "Скачать WorthTrail",
     "cta_secondary": "Читать FAQ",
     "img_alt": "Экран настроек Доступа агентов MCP в WorthTrail",
@@ -468,7 +468,7 @@
       ]
     ],
     "connect_h2": "Как подключиться",
-    "connect_intro_html": "Откройте <strong>WorthTrail &rarr; Настройки &rarr; Доступ агентов</strong> на Mac, iPhone или iPad, включите доступ и скопируйте промпт настройки (или отправьте его на компьютер). На Mac используйте <code>http://127.0.0.1:47821/mcp</code>; при подключении с Windows/Mac к iPhone или iPad замените <code>127.0.0.1</code> на локальный IP из Настроек (в Windows: <code>%USERPROFILE%\\.claude.json</code> или <code>%USERPROFILE%\\.codex\\config.toml</code>).",
+    "connect_intro_html": "Откройте <strong>WorthTrail &rarr; Настройки &rarr; Доступ агентов</strong> на Mac, iPhone или iPad, включите доступ и скопируйте промпт настройки (или отправьте его на компьютер). На Mac используйте <code>http://127.0.0.1:47821/mcp</code>; при подключении с Windows/Mac к iPhone или iPad замените <code>127.0.0.1</code> на локальный IP из Настроек (в Windows: <code>%USERPROFILE%\\.claude.json</code> или <code>%USERPROFILE%\\.codex\\config.toml</code>). Для Codex сохраните токен в переменной окружения <code>WORTHTRAIL_MCP_TOKEN</code>.",
     "tools_h2": "Что умеют ИИ-агенты",
     "read_h3": "Инструменты чтения (доступны при включении Доступа агентов)",
     "read_items_html": [
@@ -482,7 +482,8 @@
     "write_items_html": [
       "Выключены по умолчанию — включение чтения никогда не открывает запись автоматически.",
       "<strong>Двухэтапное подтверждение:</strong> первый вызов возвращает читаемый предпросмотр и временный код. Изменение применяется только после вашего согласия и повторного вызова с этим кодом.",
-      "Поддержка сделок, корректировки позиций, активов, долгов, планов и отмены действий — с журналом изменений в Настройках."
+      "Поддержка сделок, корректировки позиций, активов, долгов, планов и отмены действий — с журналом изменений в Настройках.",
+      "<code>record_batch_transactions</code> · 1–100. <a hreflang=\"en\" href=\"/mcp/tools/transactions/#record_batch_transactions\">MCP Tool Reference (EN)</a>."
     ],
     "examples_h2": "Примеры вопросов",
     "example_questions": [
@@ -692,7 +693,7 @@
         "title": "Локальный MCP-сервер (iPhone, iPad и Mac)",
         "paragraphs_html": [
           "WorthTrail включает опциональный локальный Streamable HTTP MCP-сервер с аутентификацией по Bearer-токену из Связки ключей Apple. На Mac он привязан строго к <code>127.0.0.1</code> (localhost); на iPhone и iPad работает только как активная LAN-сессия в частной сети Wi-Fi или режиме модема, отклоняет внешние адреса и автоматически отключается в фоне или при блокировке. Отключён по умолчанию, работает в режиме только чтения без отдельного разрешения и требует предпросмотра и кода подтверждения для каждой записи.",
-          "Если вы подключаете локальный MCP-сервер к ИИ-клиенту (например, Claude Code, Claude Desktop или Codex), данные, которые вы поручаете этому клиенту запросить, обрабатываются в соответствии с политикой конфиденциальности самого ИИ-клиента и поставщика модели."
+          "Если вы подключаете локальный MCP-сервер к ИИ-клиенту (например, Claude Code или Codex), данные, которые вы поручаете этому клиенту запросить, обрабатываются в соответствии с политикой конфиденциальности самого ИИ-клиента и поставщика модели."
         ]
       },
       {

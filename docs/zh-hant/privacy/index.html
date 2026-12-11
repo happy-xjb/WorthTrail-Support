@@ -23,7 +23,36 @@
   <link rel="alternate" hreflang="x-default" href="https://worthtrail.app/privacy/">
   <link rel="icon" type="image/png" href="/assets/icon-192.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:title" content="WorthTrail 隱私權政策 — 本機優先、零銀行登入">
+  <meta property="og:description" content="WorthTrail 隱私權政策：本機 SwiftData 儲存、選用個人 iCloud 私有同步、裝置端 OCR、本機 本機 MCP、零銀行登入、零廣告與零第三方分析 SDK。">
+  <meta property="og:url" content="https://worthtrail.app/zh-hant/privacy/">
+  <meta property="og:image" content="https://worthtrail.app/assets/screens/zh-hant-overview.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="WorthTrail 隱私權政策 — 本機優先、零銀行登入">
+  <meta name="twitter:description" content="WorthTrail 隱私權政策：本機 SwiftData 儲存、選用個人 iCloud 私有同步、裝置端 OCR、本機 本機 MCP、零銀行登入、零廣告與零第三方分析 SDK。">
+  <meta name="twitter:image" content="https://worthtrail.app/assets/screens/zh-hant-overview.webp">
   <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://worthtrail.app/zh-hant/privacy/#page",
+      "url": "https://worthtrail.app/zh-hant/privacy/",
+      "name": "WorthTrail 隱私權政策 — 本機優先、零銀行登入",
+      "description": "WorthTrail 隱私權政策：本機 SwiftData 儲存、選用個人 iCloud 私有同步、裝置端 OCR、本機 本機 MCP、零銀行登入、零廣告與零第三方分析 SDK。",
+      "inLanguage": "zh-Hant",
+      "isPartOf": {
+        "@id": "https://worthtrail.app/#website"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      }
+    }
+  ]
+}</script>
 </head>
 <body>
   <header class="site-header">
@@ -94,6 +123,7 @@
     </div>
   </header>
 
+  <main>
   <div class="hero">
     <div class="hero-compact">
       <p class="eyebrow">隱私架構</p>
@@ -143,7 +173,7 @@
     </div>
   </div>
 
-  <main class="container-narrow">
+  <div class="page-sections container-narrow">
     <section class="section-compact">
       <h2>資料流向一覽</h2>
       <p>清楚說明各類資料的儲存位置，以及是否會離開你的裝置。</p>
@@ -193,7 +223,7 @@
       <div class="policy-num">05</div>
       <h2>本機 MCP 服務（iPhone、iPad 與 Mac）</h2>
       <p>WorthTrail 提供選用的本機 Streamable HTTP MCP 服務，並以儲存於 Apple 鑰匙圈的 Bearer Token 驗證。Mac 端嚴格綁定本機回環位址 <code>127.0.0.1</code>；iPhone 與 iPad 端僅於使用者手動開啟且 App 保持在前景時，在私人 Wi-Fi 或個人熱點以區網工作階段運行，拒絕非區網來源並在切背景或鎖定時自動中斷。該服務預設關閉、預設唯讀，寫入須另行開啟並經預覽與確認碼兩步驟驗證。</p>
-      <p>若你主動將本機 MCP 服務連線至外部 AI 用戶端（如 Claude Code、Claude Desktop 或 Codex），你指示該用戶端查詢的資料將遵循該用戶端與模型供應商自身的隱私權政策。</p>
+      <p>若你主動將本機 MCP 服務連線至外部 AI 用戶端（如 Claude Code 或 Codex），你指示該用戶端查詢的資料將遵循該用戶端與模型供應商自身的隱私權政策。</p>
     </section>
     <section class="policy-section">
       <div class="policy-num">06</div>
@@ -207,6 +237,7 @@
       <p>刪除 WorthTrail 即可移除裝置本機所有資料；iCloud 同步資料可於 Apple iCloud 設定中管理或刪除；匯出的備份、Excel、PDF 或診斷檔案可於其儲存位置刪除。</p>
       <p>當 App 行為有所變更時，本政策可能隨之更新。如有任何隱私疑問，請透過<a href="/zh-hant/support/">支援頁面</a>聯絡我們，或寄信至 <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>。</p>
     </section>
+  </div>
   </main>
 
   <footer class="site-footer">

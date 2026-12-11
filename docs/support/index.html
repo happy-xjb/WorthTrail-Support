@@ -23,7 +23,36 @@
   <link rel="alternate" hreflang="x-default" href="https://worthtrail.app/support/">
   <link rel="icon" type="image/png" href="/assets/icon-192.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:title" content="WorthTrail Support — Help, Troubleshooting &amp; Contact">
+  <meta property="og:description" content="Get help with WorthTrail, report a problem, request a missing asset or data source, export encrypted diagnostics, or contact support@worthtrail.app.">
+  <meta property="og:url" content="https://worthtrail.app/support/">
+  <meta property="og:image" content="https://worthtrail.app/assets/screens/en-overview.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="WorthTrail Support — Help, Troubleshooting &amp; Contact">
+  <meta name="twitter:description" content="Get help with WorthTrail, report a problem, request a missing asset or data source, export encrypted diagnostics, or contact support@worthtrail.app.">
+  <meta name="twitter:image" content="https://worthtrail.app/assets/screens/en-overview.webp">
   <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://worthtrail.app/support/#page",
+      "url": "https://worthtrail.app/support/",
+      "name": "WorthTrail Support — Help, Troubleshooting & Contact",
+      "description": "Get help with WorthTrail, report a problem, request a missing asset or data source, export encrypted diagnostics, or contact support@worthtrail.app.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://worthtrail.app/#website"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      }
+    }
+  ]
+}</script>
 </head>
 <body>
   <header class="site-header">
@@ -94,6 +123,7 @@
     </div>
   </header>
 
+  <main>
   <div class="hero">
     <div class="hero-compact">
       <p class="eyebrow">Help &amp; Contact</p>
@@ -106,7 +136,7 @@
     </div>
   </div>
 
-  <main class="container-narrow">
+  <div class="page-sections container-narrow">
     <section class="section-compact">
       <h2>Choose a Topic</h2>
       <p>Picking a topic pre-fills the email subject so we can route and answer your message faster.</p>
@@ -200,6 +230,15 @@
             </ul>
           </div>
         </details>
+        <details>
+          <summary>Trade entry and reconciliation</summary>
+          <div class="help-body">
+            <ul>
+              <li>Use CSV or screenshot import for opening holdings. Ask a capable client to extract transaction rows from a statement.</li>
+            <li><a href="/guides/bulk-investment-transactions/">Enter a statement of historical trades in one reviewed batch</a> · <a href="/mcp/tools/">WorthTrail MCP tool reference</a></li>
+            </ul>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -211,17 +250,21 @@
         <li><a href="/privacy/">Privacy Policy</a></li>
       </ul>
     </section>
+  </div>
   </main>
 
   <footer class="site-footer">
     <div class="container">
       <div class="footer-links">
         <a href="https://apps.apple.com/app/id6777620163" rel="noopener">App Store</a>
+        <a lang="zh-Hans" href="https://apps.apple.com/cn/app/id6777620163">App Store（中国大陆）</a>
         <a href="/">Overview</a>
         <a href="/faq/">FAQ</a>
         <a href="/vs/">Compare</a>
         <a href="/mcp/">Local MCP</a>
         <a href="/privacy/">Privacy Policy</a>
+        <a href="/mcp/tools/">MCP tool reference</a>
+        <a href="/changelog/">Release history</a>
         <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
       </div>
       <p class="disclaimer">WorthTrail is for personal asset recording and analysis only and does not provide investment advice. Market data may be delayed, incomplete, or inaccurate. Please refer to your actual accounts and official statements.</p>

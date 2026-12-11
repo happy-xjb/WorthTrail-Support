@@ -23,88 +23,110 @@
   <link rel="alternate" hreflang="x-default" href="https://worthtrail.app/faq/">
   <link rel="icon" type="image/png" href="/assets/icon-192.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:title" content="WorthTrail 常見問題與產品資訊 — 無需連結銀行的淨資產工具">
+  <meta property="og:description" content="關於 WorthTrail 的常見問題：無需連結銀行的隱私架構、多幣別資產、買斷定價、股利、FIRE、資料來源與 本機 MCP 服務。">
+  <meta property="og:url" content="https://worthtrail.app/zh-hant/faq/">
+  <meta property="og:image" content="https://worthtrail.app/assets/screens/zh-hant-overview.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="WorthTrail 常見問題與產品資訊 — 無需連結銀行的淨資產工具">
+  <meta name="twitter:description" content="關於 WorthTrail 的常見問題：無需連結銀行的隱私架構、多幣別資產、買斷定價、股利、FIRE、資料來源與 本機 MCP 服務。">
+  <meta name="twitter:image" content="https://worthtrail.app/assets/screens/zh-hant-overview.webp">
   <link rel="stylesheet" href="/assets/style.css">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "inLanguage": "zh-Hant",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "WorthTrail 需要連結銀行或券商帳號嗎？",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "不需要。WorthTrail 從不索取銀行或券商登入憑證，也不串接 Plaid 或第三方聚合服務。你直接記錄持倉與餘額，公開市場報價與匯率會自動更新。"
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "FAQPage",
+      "inLanguage": "zh-Hant",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "WorthTrail 需要連結銀行或券商帳號嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不需要。WorthTrail 專為不願交出銀行或券商憑證的使用者設計。你直接記錄持倉、現金、定存與負債，公開市場報價與匯率會自動刷新。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "我的投資組合資料儲存在哪裡？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "所有資料預設使用 Apple SwiftData 儲存在你的裝置本機。選用的跨裝置同步僅透過你個人的 Apple iCloud（CloudKit）私有資料庫進行。開發者不營運接收你資產的伺服器，App 內也無廣告或第三方分析 SDK。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "定價如何計算？支援一次性永久買斷嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "支援。免費版開放全部功能，最多可記錄 10 項（資產、現金帳戶與負債合計）。WorthTrail Pro 僅移除 10 項上限：US$2.99/月、US$19.99/年或 US$49.99 一次性永久買斷（實際當地幣別價格以 App Store 為準）。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "支援哪些資產類型、市場與幣別？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "支援全球股票（美股、台股、港股、A股及國際市場）、ETF、基金、加密貨幣、期權、定期存款、現金、手動估值的自訂資產（房產、黃金、債券），以及房貸、貸款與信用卡等負債。所有外幣會自動換算為你的主幣別。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "WorthTrail 使用哪些市場資料來源？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "你可在 設定 > 資料來源與狀態 中自由啟用、停用與排序資料來源，包括 Yahoo Finance、Webull、Binance、OKX、新浪財經、TWSE（台灣證交所）與 ExchangeRate-API。查詢報價時僅會向已啟用的來源傳送必要代碼與幣別。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "支援股利、FIRE 規劃與再平衡試算嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "全部支援。包含股利日曆（除息入帳與稅後被動收入）、成長與集中度分析、可自訂的 FIRE 儀表板（目標、覆蓋率、預計達成日與規劃年齡續航）、定投計劃、股票分割調整與目標配置再平衡試算。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "本機 MCP 服務在 Mac、iPhone 與 iPad 上如何運作？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "WorthTrail 在 Mac、iPhone 與 iPad 皆內建本機 Streamable HTTP MCP 服務，使用 Apple 鑰匙圈儲存的 Bearer Token 驗證，可連線 Claude Code 或 Codex 查詢淨資產、持倉、報酬、股利與 FIRE 指標。Mac 端監聽本機回環（http://127.0.0.1:47821/mcp）；iPhone / iPad 端以區域網路前景工作階段運行（http://\u003c區網IP>:47821/mcp），讓同一私人 Wi-Fi 或個人熱點下的 Windows / Mac 電腦免安裝直連，切背景或鎖定自動中斷。寫入預設停用並強制兩步驟預覽與確認碼。詳情見 本機 MCP 指南。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "可以匯出資料或進行本機備份嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以。你可以匯出受密碼加密保護的本機備份檔案（隨時可還原），也能匯出 Excel（.xlsx）活頁簿與 PDF 報表以便歸檔或進一步分析。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "支援哪些平台？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "WorthTrail 支援 iPhone、iPad 與 Mac，可於 Apple App Store 下載，內建 45+ 種語言。目前暫不提供 Android 或網頁版。"
+          }
         }
+      ],
+      "@id": "https://worthtrail.app/zh-hant/faq/#page",
+      "url": "https://worthtrail.app/zh-hant/faq/",
+      "name": "WorthTrail 常見問題與產品資訊 — 無需連結銀行的淨資產工具",
+      "description": "關於 WorthTrail 的常見問題：無需連結銀行的隱私架構、多幣別資產、買斷定價、股利、FIRE、資料來源與 本機 MCP 服務。",
+      "isPartOf": {
+        "@id": "https://worthtrail.app/#website"
       },
-      {
-        "@type": "Question",
-        "name": "我的投資組合資料儲存在哪裡？",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "所有資料預設透過 Apple SwiftData 儲存在你的裝置本機。開啟 iCloud 同步後，資料僅存在你個人的 Apple CloudKit 私有資料庫。開發者不營運儲存你資料的伺服器。"
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "定價如何計算？支援一次性永久買斷嗎？",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "支援。免費版開放全部功能，上限 10 項（資產、現金與負債合計）。WorthTrail Pro 僅解除上限：US$2.99/月、US$19.99/年或 US$49.99 一次性永久買斷。"
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "支援哪些資產類型、市場與幣別？",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "支援美股、台股、港股、A股及全球股票、ETF、共同基金、加密貨幣、期權、定期存款、現金、房產/黃金/債券等自訂資產與房貸等負債，支援多幣別自動換算。"
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "WorthTrail 使用哪些市場資料來源？",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "你可在設定 > 資料來源與狀態中自由啟用、停用與排序資料來源，包括 Yahoo Finance、Webull、Binance、OKX、新浪財經、TWSE 與 ExchangeRate-API。"
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "支援股利、FIRE 規劃與再平衡試算嗎？",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "全部支援。包含股利日曆與稅後被動收入、成長與集中度分析、FIRE 儀表板、定投計劃、股票分割調整與目標配置再平衡試算。"
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "本機 MCP 服務在 Mac、iPhone 與 iPad 上如何運作？",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "WorthTrail 在 Mac、iPhone 與 iPad 上皆內建本機 Streamable HTTP MCP 服務，使用 Apple 鑰匙圈 Bearer Token 驗證，支援 Claude Code、Claude Desktop 與 Codex。Mac 端監聽本機 127.0.0.1；iPhone / iPad 端以區域網路前景工作階段運行於私人 Wi-Fi 或個人熱點下，讓同一區網的 Windows 或 Mac 電腦直接連線，切背景或鎖定自動停止。寫入預設停用，且每次寫入皆須經兩步驟預覽確認。"
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "可以匯出資料或進行本機備份嗎？",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "可以。你可匯出密碼加密的本機備份檔案並隨時還原，亦可匯出 Excel（.xlsx）活頁簿與 PDF 報表。"
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "支援哪些平台？",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "WorthTrail 支援 iPhone、iPad 與 Mac，可於 Apple App Store 下載，內建 45+ 種語言。目前暫無 Android 或網頁版。"
-        }
+      "about": {
+        "@id": "https://worthtrail.app/#application"
       }
-    ]
-  }
-  </script>
+    }
+  ]
+}</script>
 </head>
 <body>
   <header class="site-header">
@@ -175,6 +197,7 @@
     </div>
   </header>
 
+  <main>
   <div class="hero">
     <div class="hero-compact">
       <p class="eyebrow">事實與解答</p>
@@ -183,53 +206,54 @@
     </div>
   </div>
 
-  <main class="container-narrow">
+  <div class="page-sections container-narrow">
     <section class="section-compact">
       <div class="faq-item">
-        <h3>WorthTrail 需要連結銀行或券商帳號嗎？</h3>
+        <h2>WorthTrail 需要連結銀行或券商帳號嗎？</h2>
         <p><strong>不需要。</strong>WorthTrail 專為不願交出銀行或券商憑證的使用者設計。你直接記錄持倉、現金、定存與負債，公開市場報價與匯率會自動刷新。</p>
       </div>
 
       <div class="faq-item">
-        <h3>我的投資組合資料儲存在哪裡？</h3>
+        <h2>我的投資組合資料儲存在哪裡？</h2>
         <p>所有資料預設使用 Apple SwiftData 儲存在你的裝置本機。選用的跨裝置同步僅透過你個人的 Apple iCloud（CloudKit）私有資料庫進行。開發者不營運接收你資產的伺服器，App 內也無廣告或第三方分析 SDK。</p>
       </div>
 
       <div class="faq-item">
-        <h3>定價如何計算？支援一次性永久買斷嗎？</h3>
+        <h2>定價如何計算？支援一次性永久買斷嗎？</h2>
         <p><strong>支援。</strong>免費版開放<strong>全部功能</strong>，最多可記錄 <strong>10 項</strong>（資產、現金帳戶與負債合計）。WorthTrail Pro 僅移除 10 項上限：US$2.99/月、US$19.99/年或 <strong>US$49.99 一次性永久買斷</strong>（實際當地幣別價格以 App Store 為準）。</p>
       </div>
 
       <div class="faq-item">
-        <h3>支援哪些資產類型、市場與幣別？</h3>
+        <h2>支援哪些資產類型、市場與幣別？</h2>
         <p>支援全球股票（美股、台股、港股、A股及國際市場）、ETF、基金、加密貨幣、期權、定期存款、現金、手動估值的自訂資產（房產、黃金、債券），以及房貸、貸款與信用卡等負債。所有外幣會自動換算為你的主幣別。</p>
       </div>
 
       <div class="faq-item">
-        <h3>WorthTrail 使用哪些市場資料來源？</h3>
+        <h2>WorthTrail 使用哪些市場資料來源？</h2>
         <p>你可在 <strong>設定 &gt; 資料來源與狀態</strong> 中自由啟用、停用與排序資料來源，包括 Yahoo Finance、Webull、Binance、OKX、新浪財經、TWSE（台灣證交所）與 ExchangeRate-API。查詢報價時僅會向已啟用的來源傳送必要代碼與幣別。</p>
       </div>
 
       <div class="faq-item">
-        <h3>支援股利、FIRE 規劃與再平衡試算嗎？</h3>
+        <h2>支援股利、FIRE 規劃與再平衡試算嗎？</h2>
         <p><strong>全部支援。</strong>包含股利日曆（除息入帳與稅後被動收入）、成長與集中度分析、可自訂的 FIRE 儀表板（目標、覆蓋率、預計達成日與規劃年齡續航）、定投計劃、股票分割調整與目標配置再平衡試算。</p>
       </div>
 
       <div class="faq-item">
-        <h3>本機 MCP 服務在 Mac、iPhone 與 iPad 上如何運作？</h3>
-        <p>WorthTrail 在 <strong>Mac、iPhone 與 iPad</strong> 皆內建本機 Streamable HTTP MCP 服務，使用 Apple 鑰匙圈儲存的 Bearer Token 驗證，可連線 Claude Code、Claude Desktop 或 Codex 查詢淨資產、持倉、報酬、股利與 FIRE 指標。<strong>Mac 端</strong>監聽本機回環（<code>http://127.0.0.1:47821/mcp</code>）；<strong>iPhone / iPad 端</strong>以區域網路前景工作階段運行（<code>http://&lt;區網IP&gt;:47821/mcp</code>），讓同一私人 Wi-Fi 或個人熱點下的 Windows / Mac 電腦免安裝直連，切背景或鎖定自動中斷。寫入預設停用並強制兩步驟預覽與確認碼。詳情見 <a href="/zh-hant/mcp/">本機 MCP 指南</a>。</p>
+        <h2>本機 MCP 服務在 Mac、iPhone 與 iPad 上如何運作？</h2>
+        <p>WorthTrail 在 <strong>Mac、iPhone 與 iPad</strong> 皆內建本機 Streamable HTTP MCP 服務，使用 Apple 鑰匙圈儲存的 Bearer Token 驗證，可連線 Claude Code 或 Codex 查詢淨資產、持倉、報酬、股利與 FIRE 指標。<strong>Mac 端</strong>監聽本機回環（<code>http://127.0.0.1:47821/mcp</code>）；<strong>iPhone / iPad 端</strong>以區域網路前景工作階段運行（<code>http://&lt;區網IP&gt;:47821/mcp</code>），讓同一私人 Wi-Fi 或個人熱點下的 Windows / Mac 電腦免安裝直連，切背景或鎖定自動中斷。寫入預設停用並強制兩步驟預覽與確認碼。詳情見 <a href="/zh-hant/mcp/">本機 MCP 指南</a>。</p>
       </div>
 
       <div class="faq-item">
-        <h3>可以匯出資料或進行本機備份嗎？</h3>
+        <h2>可以匯出資料或進行本機備份嗎？</h2>
         <p><strong>可以。</strong>你可以匯出受密碼加密保護的本機備份檔案（隨時可還原），也能匯出 Excel（<code>.xlsx</code>）活頁簿與 PDF 報表以便歸檔或進一步分析。</p>
       </div>
 
       <div class="faq-item">
-        <h3>支援哪些平台？</h3>
+        <h2>支援哪些平台？</h2>
         <p>WorthTrail 支援 iPhone、iPad 與 Mac，可於 <a href="https://apps.apple.com/app/id6777620163" rel="noopener">Apple App Store</a> 下載，內建 45+ 種語言。目前暫不提供 Android 或網頁版。</p>
       </div>
     </section>
+  </div>
   </main>
 
   <footer class="site-footer">

@@ -23,88 +23,110 @@
   <link rel="alternate" hreflang="x-default" href="https://worthtrail.app/faq/">
   <link rel="icon" type="image/png" href="/assets/icon-192.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:title" content="WorthTrail UKK — Nettovarallisuuden seuranta ilman pankkikirjautumista">
+  <meta property="og:description" content="Vastauksia yleisiin kysymyksiin WorthTrailista: tietosuoja ilman pankkikirjautumista, useat valuutat, kertaosto, osingot, FIRE, tietolähteet ja paikallinen MCP.">
+  <meta property="og:url" content="https://worthtrail.app/fi/faq/">
+  <meta property="og:image" content="https://worthtrail.app/assets/screens/fi-overview.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="WorthTrail UKK — Nettovarallisuuden seuranta ilman pankkikirjautumista">
+  <meta name="twitter:description" content="Vastauksia yleisiin kysymyksiin WorthTrailista: tietosuoja ilman pankkikirjautumista, useat valuutat, kertaosto, osingot, FIRE, tietolähteet ja paikallinen MCP.">
+  <meta name="twitter:image" content="https://worthtrail.app/assets/screens/fi-overview.webp">
   <link rel="stylesheet" href="/assets/style.css">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "inLanguage": "fi",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Vaatiiko WorthTrail pankki- tai välittäjätilin yhdistämistä?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Ei. WorthTrail ei koskaan kysy pankki- tai välittäjätunnuksia eikä käytä Plaidia tai tiliaggregaattoreita. Kirjaat omistukset itse, kun taas kurssit ja valuuttakurssit päivittyvät automaattisesti."
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "FAQPage",
+      "inLanguage": "fi",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Vaatiiko WorthTrail pankki- tai välittäjätilin yhdistämistä?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ei. WorthTrail on rakennettu tarkoituksella ilman pankkikirjautumista ja ilman Plaidia. Kirjaat omistukset, käteisen, määräaikaistalletukset ja velat itse, kun julkiset markkinakurssit ja valuuttakurssit päivittyvät automaattisesti."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Missä salkkutietoni säilytetään?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tietosi tallennetaan paikallisesti laitteellesi Apple SwiftDatalla. Valinnainen laitteiden välinen synkronointi käyttää yksinomaan omaa yksityistä Apple iCloud -tietokantaasi (CloudKit). Kehittäjä ei ylläpidä palvelinta, joka keräisi salkkuasi, eikä sovelluksessa ole mainoksia tai analytiikka-SDK:ita."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Miten hinnoittelu toimii? Onko kertaosto mahdollinen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Kyllä. Ilmaisversio sisältää kaikki ominaisuudet enintään 10 kohteelle (omaisuuserät, käteinen ja velat yhteensä). WorthTrail Pro poistaa vain 10 kohteen rajan: US$2,99/kk, US$19,99/vuosi tai US$49,99 elinikäinen kertaosto (eurohinnat App Storessa)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Mitä omaisuuslajeja ja markkinoita tuetaan?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "WorthTrail tukee globaaleja osakkeita (USA, Pohjoismaat, Eurooppa, HK, CN, TW ym.), ETF:iä, rahastoja, kryptovaluuttoja, optioita, määräaikaistalletuksia, käteistä, manuaalisesti arvostettavia omaisuuseriä (kiinteistöt, kulta, joukkovelkakirjat) sekä velkoja (asuntolainat, lainat). Kaikki valuutat muunnetaan päävaluuttaasi."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Mitä markkinatietolähteitä WorthTrail käyttää?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Voit hallita ja järjestää lähteitä kohdassa Asetukset > Tietolähteet ja tila, mukaan lukien Yahoo Finance, Webull, Binance, OKX, Sina Finance, TWSE ja ExchangeRate-API. Käytössä oleville lähteille lähetetään vain tarvittavat tunnukset ja valuutat."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Tukeeko WorthTrail osinkoja, FIRE-suunnittelua ja tasapainotusta?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Kyllä. WorthTrail sisältää osinkokalenterin irtoamispäivillä ja veronjälkeisellä passiivisella tulolla, osinkokasvun ja keskittymän analyysin, mukautettavan FIRE-näkymän, toistuvat suunnitelmat, osakkeiden splittaukset ja tasapainotuslaskurin."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Miten paikallinen MCP-palvelin toimii Macissa, iPhonessa ja iPadissa?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "WorthTrail sisältää Macissa, iPhonessa ja iPadissa valinnaisen paikallisen Streamable HTTP MCP -palvelimen Apple-avainnipun Bearer-tunnuksella Claude Codelle tai Codexille. Macissa se kuuntelee osoitteessa http://127.0.0.1:47821/mcp; iPhonessa ja iPadissa se toimii etualan lähiverkkoistuntona yksityisessä Wi-Fi-verkossa tai Oma hotspotissa (http://\u003clähiverkko-ip>:47821/mcp), jolloin läheinen Windows- tai Mac-tietokone voi yhdistää suoraan. Kirjoitus on oletuksena pois päältä ja vaatii esikatselun sekä vahvistuskoodin. Katso paikallisen MCP:n opas."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Voinko viedä tietoni tai tehdä paikallisia varmuuskopioita?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Kyllä. Voit viedä salasanalla salattuja paikallisia varmuuskopioita (ja palauttaa ne milloin tahansa) sekä Excel-työkirjoja (.xlsx) ja PDF-raportteja."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Mitkä alustat ovat tuettuja?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "WorthTrail on saatavilla iPhonelle, iPadille ja Macille Apple App Storesta yli 45 kielellä. Android- tai verkkoversiota ei ole tällä hetkellä saatavilla."
+          }
         }
+      ],
+      "@id": "https://worthtrail.app/fi/faq/#page",
+      "url": "https://worthtrail.app/fi/faq/",
+      "name": "WorthTrail UKK — Nettovarallisuuden seuranta ilman pankkikirjautumista",
+      "description": "Vastauksia yleisiin kysymyksiin WorthTrailista: tietosuoja ilman pankkikirjautumista, useat valuutat, kertaosto, osingot, FIRE, tietolähteet ja paikallinen MCP.",
+      "isPartOf": {
+        "@id": "https://worthtrail.app/#website"
       },
-      {
-        "@type": "Question",
-        "name": "Missä salkkutietoni säilytetään?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Kaikki tiedot tallennetaan paikallisesti laitteellesi Apple SwiftDatalla. Valinnainen synkronointi käyttää vain henkilökohtaista yksityistä Apple CloudKit -tietokantaasi. Kehittäjä ei ylläpidä palvelinta tiedoillesi."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Miten hinnoittelu toimii? Onko kertaosto mahdollinen?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Kyllä. Ilmaisversio sisältää kaikki ominaisuudet 10 kohteeseen asti. WorthTrail Pro poistaa vain tämän rajan: $2,99/kk, $19,99/vuosi tai $49,99 elinikäisenä kertaostona."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Mitä omaisuuslajeja ja markkinoita tuetaan?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Globaalit osakkeet, ETF:t, sijoitusrahastot, kryptovaluutat, optiot, määräaikaistalletukset, käteinen, mukautetut omaisuuserät kuten kiinteistöt tai kulta sekä velat kuten asuntolainat, automaattisella valuuttamuunnoksella."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Mitä markkinatietolähteitä WorthTrail käyttää?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Voit ottaa lähteitä käyttöön, poistaa niitä käytöstä ja järjestää niitä kohdassa Asetukset > Tietolähteet ja tila: Yahoo Finance, Webull, Binance, OKX, Sina Finance, TWSE ja ExchangeRate-API."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Tukeeko WorthTrail osinkoja, FIRE-suunnittelua ja tasapainotusta?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Kyllä. Sisältää osinkokalenterin irtoamispäivillä ja veronjälkeisellä tuotolla, FIRE-laskurin, toistuvat suunnitelmat, osakkeiden splittaukset ja tasapainotuslaskurin."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Miten paikallinen MCP-palvelin toimii Macissa, iPhonessa ja iPadissa?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "WorthTrail sisältää Macissa, iPhonessa ja iPadissa valinnaisen paikallisen Streamable HTTP MCP -palvelimen Apple-avainnipun Bearer-tunnuksella Claude Codelle, Claude Desktopille ja Codexille. Macissa se kuuntelee osoitteessa http://127.0.0.1:47821/mcp; iPhonessa ja iPadissa se toimii etualan lähiverkkoistuntona yksityisessä Wi-Fi-verkossa tai Oma hotspot -yhteydessä (http://<lähiverkko-ip>:47821/mcp) saman verkon Windows- ja Mac-tietokoneille. Kirjoitus on oletuksena pois käytöstä ja vaatii kaksivaiheisen esikatseluvahvistuksen."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Voinko viedä tietoni tai tehdä paikallisia varmuuskopioita?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Kyllä. Voit viedä salasanalla salattuja paikallisia varmuuskopioita sekä Excel-tiedostoja (.xlsx) ja PDF-raportteja."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Mitkä alustat ovat tuettuja?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "WorthTrail on saatavilla iPhonelle, iPadille ja Macille Apple App Storesta yli 45 kielellä. Android- tai verkkoversiota ei tällä hetkellä ole."
-        }
+      "about": {
+        "@id": "https://worthtrail.app/#application"
       }
-    ]
-  }
-  </script>
+    }
+  ]
+}</script>
 </head>
 <body>
   <header class="site-header">
@@ -175,6 +197,7 @@
     </div>
   </header>
 
+  <main>
   <div class="hero">
     <div class="hero-compact">
       <p class="eyebrow">Faktat &amp; vastaukset</p>
@@ -183,53 +206,54 @@
     </div>
   </div>
 
-  <main class="container-narrow">
+  <div class="page-sections container-narrow">
     <section class="section-compact">
       <div class="faq-item">
-        <h3>Vaatiiko WorthTrail pankki- tai välittäjätilin yhdistämistä?</h3>
+        <h2>Vaatiiko WorthTrail pankki- tai välittäjätilin yhdistämistä?</h2>
         <p><strong>Ei.</strong> WorthTrail on rakennettu tarkoituksella ilman pankkikirjautumista ja ilman Plaidia. Kirjaat omistukset, käteisen, määräaikaistalletukset ja velat itse, kun julkiset markkinakurssit ja valuuttakurssit päivittyvät automaattisesti.</p>
       </div>
 
       <div class="faq-item">
-        <h3>Missä salkkutietoni säilytetään?</h3>
+        <h2>Missä salkkutietoni säilytetään?</h2>
         <p>Tietosi tallennetaan paikallisesti laitteellesi Apple SwiftDatalla. Valinnainen laitteiden välinen synkronointi käyttää yksinomaan omaa yksityistä Apple iCloud -tietokantaasi (CloudKit). Kehittäjä ei ylläpidä palvelinta, joka keräisi salkkuasi, eikä sovelluksessa ole mainoksia tai analytiikka-SDK:ita.</p>
       </div>
 
       <div class="faq-item">
-        <h3>Miten hinnoittelu toimii? Onko kertaosto mahdollinen?</h3>
+        <h2>Miten hinnoittelu toimii? Onko kertaosto mahdollinen?</h2>
         <p><strong>Kyllä.</strong> Ilmaisversio sisältää <strong>kaikki ominaisuudet</strong> enintään <strong>10 kohteelle</strong> (omaisuuserät, käteinen ja velat yhteensä). WorthTrail Pro poistaa vain 10 kohteen rajan: US$2,99/kk, US$19,99/vuosi tai <strong>US$49,99 elinikäinen kertaosto</strong> (eurohinnat App Storessa).</p>
       </div>
 
       <div class="faq-item">
-        <h3>Mitä omaisuuslajeja ja markkinoita tuetaan?</h3>
+        <h2>Mitä omaisuuslajeja ja markkinoita tuetaan?</h2>
         <p>WorthTrail tukee globaaleja osakkeita (USA, Pohjoismaat, Eurooppa, HK, CN, TW ym.), ETF:iä, rahastoja, kryptovaluuttoja, optioita, määräaikaistalletuksia, käteistä, manuaalisesti arvostettavia omaisuuseriä (kiinteistöt, kulta, joukkovelkakirjat) sekä velkoja (asuntolainat, lainat). Kaikki valuutat muunnetaan päävaluuttaasi.</p>
       </div>
 
       <div class="faq-item">
-        <h3>Mitä markkinatietolähteitä WorthTrail käyttää?</h3>
+        <h2>Mitä markkinatietolähteitä WorthTrail käyttää?</h2>
         <p>Voit hallita ja järjestää lähteitä kohdassa <strong>Asetukset &gt; Tietolähteet ja tila</strong>, mukaan lukien Yahoo Finance, Webull, Binance, OKX, Sina Finance, TWSE ja ExchangeRate-API. Käytössä oleville lähteille lähetetään vain tarvittavat tunnukset ja valuutat.</p>
       </div>
 
       <div class="faq-item">
-        <h3>Tukeeko WorthTrail osinkoja, FIRE-suunnittelua ja tasapainotusta?</h3>
+        <h2>Tukeeko WorthTrail osinkoja, FIRE-suunnittelua ja tasapainotusta?</h2>
         <p><strong>Kyllä.</strong> WorthTrail sisältää osinkokalenterin irtoamispäivillä ja veronjälkeisellä passiivisella tulolla, osinkokasvun ja keskittymän analyysin, mukautettavan FIRE-näkymän, toistuvat suunnitelmat, osakkeiden splittaukset ja tasapainotuslaskurin.</p>
       </div>
 
       <div class="faq-item">
-        <h3>Miten paikallinen MCP-palvelin toimii Macissa, iPhonessa ja iPadissa?</h3>
-        <p>WorthTrail sisältää <strong>Macissa, iPhonessa ja iPadissa</strong> valinnaisen paikallisen Streamable HTTP MCP -palvelimen Apple-avainnipun Bearer-tunnuksella Claude Codelle, Claude Desktopille tai Codexille. <strong>Macissa</strong> se kuuntelee osoitteessa <code>http://127.0.0.1:47821/mcp</code>; <strong>iPhonessa ja iPadissa</strong> se toimii etualan lähiverkkoistuntona yksityisessä Wi-Fi-verkossa tai Oma hotspotissa (<code>http://&lt;lähiverkko-ip&gt;:47821/mcp</code>), jolloin läheinen Windows- tai Mac-tietokone voi yhdistää suoraan. Kirjoitus on oletuksena pois päältä ja vaatii esikatselun sekä vahvistuskoodin. Katso <a href="/fi/mcp/">paikallisen MCP:n opas</a>.</p>
+        <h2>Miten paikallinen MCP-palvelin toimii Macissa, iPhonessa ja iPadissa?</h2>
+        <p>WorthTrail sisältää <strong>Macissa, iPhonessa ja iPadissa</strong> valinnaisen paikallisen Streamable HTTP MCP -palvelimen Apple-avainnipun Bearer-tunnuksella Claude Codelle tai Codexille. <strong>Macissa</strong> se kuuntelee osoitteessa <code>http://127.0.0.1:47821/mcp</code>; <strong>iPhonessa ja iPadissa</strong> se toimii etualan lähiverkkoistuntona yksityisessä Wi-Fi-verkossa tai Oma hotspotissa (<code>http://&lt;lähiverkko-ip&gt;:47821/mcp</code>), jolloin läheinen Windows- tai Mac-tietokone voi yhdistää suoraan. Kirjoitus on oletuksena pois päältä ja vaatii esikatselun sekä vahvistuskoodin. Katso <a href="/fi/mcp/">paikallisen MCP:n opas</a>.</p>
       </div>
 
       <div class="faq-item">
-        <h3>Voinko viedä tietoni tai tehdä paikallisia varmuuskopioita?</h3>
+        <h2>Voinko viedä tietoni tai tehdä paikallisia varmuuskopioita?</h2>
         <p><strong>Kyllä.</strong> Voit viedä salasanalla salattuja paikallisia varmuuskopioita (ja palauttaa ne milloin tahansa) sekä Excel-työkirjoja (<code>.xlsx</code>) ja PDF-raportteja.</p>
       </div>
 
       <div class="faq-item">
-        <h3>Mitkä alustat ovat tuettuja?</h3>
+        <h2>Mitkä alustat ovat tuettuja?</h2>
         <p>WorthTrail on saatavilla iPhonelle, iPadille ja Macille <a href="https://apps.apple.com/app/id6777620163" rel="noopener">Apple App Storesta</a> yli 45 kielellä. Android- tai verkkoversiota ei ole tällä hetkellä saatavilla.</p>
       </div>
     </section>
+  </div>
   </main>
 
   <footer class="site-footer">

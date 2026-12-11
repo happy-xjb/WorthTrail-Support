@@ -23,7 +23,36 @@
   <link rel="alternate" hreflang="x-default" href="https://worthtrail.app/privacy/">
   <link rel="icon" type="image/png" href="/assets/icon-192.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:title" content="WorthTrail Tietosuojakäytäntö — Paikallinen ensin, ei pankkikirjautumista">
+  <meta property="og:description" content="WorthTrailin tietosuojakäytäntö: paikallinen SwiftData-tallennus, valinnainen yksityinen iCloud-synkronointi, paikallinen OCR, paikallinen paikallinen MCP, ei pankkikirjautumista, ei mainoksia eikä analytiikkaa.">
+  <meta property="og:url" content="https://worthtrail.app/fi/privacy/">
+  <meta property="og:image" content="https://worthtrail.app/assets/screens/fi-overview.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="WorthTrail Tietosuojakäytäntö — Paikallinen ensin, ei pankkikirjautumista">
+  <meta name="twitter:description" content="WorthTrailin tietosuojakäytäntö: paikallinen SwiftData-tallennus, valinnainen yksityinen iCloud-synkronointi, paikallinen OCR, paikallinen paikallinen MCP, ei pankkikirjautumista, ei mainoksia eikä analytiikkaa.">
+  <meta name="twitter:image" content="https://worthtrail.app/assets/screens/fi-overview.webp">
   <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://worthtrail.app/fi/privacy/#page",
+      "url": "https://worthtrail.app/fi/privacy/",
+      "name": "WorthTrail Tietosuojakäytäntö — Paikallinen ensin, ei pankkikirjautumista",
+      "description": "WorthTrailin tietosuojakäytäntö: paikallinen SwiftData-tallennus, valinnainen yksityinen iCloud-synkronointi, paikallinen OCR, paikallinen paikallinen MCP, ei pankkikirjautumista, ei mainoksia eikä analytiikkaa.",
+      "inLanguage": "fi",
+      "isPartOf": {
+        "@id": "https://worthtrail.app/#website"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      }
+    }
+  ]
+}</script>
 </head>
 <body>
   <header class="site-header">
@@ -94,6 +123,7 @@
     </div>
   </header>
 
+  <main>
   <div class="hero">
     <div class="hero-compact">
       <p class="eyebrow">Tietosuoja-arkkitehtuuri</p>
@@ -143,7 +173,7 @@
     </div>
   </div>
 
-  <main class="container-narrow">
+  <div class="page-sections container-narrow">
     <section class="section-compact">
       <h2>Tietovirta yhdellä silmäyksellä</h2>
       <p>Missä kukin tietoluokka sijaitsee ja poistuuko se koskaan laitteeltasi.</p>
@@ -193,7 +223,7 @@
       <div class="policy-num">05</div>
       <h2>Paikallinen MCP-palvelin (iPhone, iPad &amp; Mac)</h2>
       <p>WorthTrail sisältää valinnaisen paikallisen Streamable HTTP MCP -palvelimen, joka todennetaan Apple-avainnippuun tallennetulla Bearer-tunnuksella. Macissa se sidotaan tiukasti osoitteeseen <code>127.0.0.1</code> (localhost); iPhonessa ja iPadissa se toimii vain etualan lähiverkkoistuntona yksityisessä Wi-Fi-verkossa tai Oma hotspotissa, torjuu ulkoiset osoitteet ja katkaisee yhteyden taustalla tai lukittaessa. Oletuksena pois päältä, vain luku ilman erillistä lupaa ja vaatii esikatselun sekä vahvistuskoodin jokaiselle muutokselle.</p>
-      <p>Jos yhdistät paikallisen MCP-palvelimen tekoälyasiakkaaseen (kuten Claude Code, Claude Desktop tai Codex), asiakkaan noutamia tietoja käsitellään kyseisen asiakkaan ja mallintarjoajan oman tietosuojakäytännön mukaisesti.</p>
+      <p>Jos yhdistät paikallisen MCP-palvelimen tekoälyasiakkaaseen (kuten Claude Code tai Codex), asiakkaan noutamia tietoja käsitellään kyseisen asiakkaan ja mallintarjoajan oman tietosuojakäytännön mukaisesti.</p>
     </section>
     <section class="policy-section">
       <div class="policy-num">06</div>
@@ -207,6 +237,7 @@
       <p>Voit poistaa kaikki paikalliset tiedot poistamalla WorthTrailin laitteeltasi. Synkronoidut tiedot hallitaan tai poistetaan Applen iCloud-asetuksista, ja viedyt varmuuskopiot, Excel-, PDF- tai diagnostiikkatiedostot tallennuspaikastaan.</p>
       <p>Tätä käytäntöä voidaan päivittää sovelluksen ominaisuuksien muuttuessa. Tietosuojakysymyksissä ota yhteyttä <a href="/fi/support/">Tukisivun</a> kautta tai sähköpostitse osoitteeseen <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>.</p>
     </section>
+  </div>
   </main>
 
   <footer class="site-footer">

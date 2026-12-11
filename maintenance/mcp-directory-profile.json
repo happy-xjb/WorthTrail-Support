@@ -1,0 +1,52 @@
+{
+  "name": "WorthTrail",
+  "title": "WorthTrail — built-in MCP for net worth and portfolio tracking",
+  "name_zh": "WorthTrail - 净资产管理、投资持仓与收益记账",
+  "catalog_release": "1.4.69",
+  "description_en": "Local-first net worth and investment tracker for iPhone, iPad and Mac. Its built-in MCP server lets an authorized client read holdings, gains, cash and debt, and preview stock, fund and cash ledger entries. An approved batch can contain up to 100 supported transactions.",
+  "description_zh": "本地优先的净资产与投资持仓管理 App。内置 MCP 支持查询持仓、收益、现金和负债，也能在授权后记录股票、基金与现金流水。原生交易批次最多 100 行，整批预览后确认。",
+  "distribution": "Commercial application distributed by Apple App Store",
+  "platforms": [
+    "iOS 17+",
+    "iPadOS 17+",
+    "macOS 14+"
+  ],
+  "categories": [
+    "Personal finance",
+    "Portfolio management"
+  ],
+  "tags": [
+    "net worth",
+    "investment journal",
+    "local-first",
+    "MCP",
+    "Streamable HTTP",
+    "reviewed writes"
+  ],
+  "website": "https://worthtrail.app/",
+  "documentation": [
+    "https://worthtrail.app/mcp/",
+    "https://worthtrail.app/zh/mcp/",
+    "https://worthtrail.app/mcp/tools/",
+    "https://worthtrail.app/mcp/tools/schema.json"
+  ],
+  "download": [
+    "https://apps.apple.com/app/id6777620163",
+    "https://apps.apple.com/cn/app/id6777620163"
+  ],
+  "privacy": "https://worthtrail.app/privacy/",
+  "access_controls": "https://worthtrail.app/mcp/#security",
+  "transport": "Streamable HTTP",
+  "connection": {
+    "mac": "Loopback on the same Mac. Default endpoint http://127.0.0.1:47821/mcp.",
+    "mobile": "Private Wi-Fi or Personal Hotspot. Use the full device address displayed by the active Agent Access screen. Windows or Mac can host the client.",
+    "authentication": "Device-issued Bearer token in Apple Keychain, passed in the Authorization header.",
+    "client": "Claude Code, local Codex, or another client with local routing and custom Bearer headers.",
+    "installation": [
+      "Install WorthTrail from the App Store and open Settings → Agent Access.",
+      "Enable access, keep the app unlocked, and copy the address shown on the device into the local client. Configure its token privately.",
+      "List tools and test a read. For ledger changes enable recording separately. Inspect the preview and approve in the client before the confirmation call."
+    ]
+  },
+  "limits": "Free for 10 combined assets, cash accounts and liabilities. MCP is included. Pro removes the item cap. AI file interpretation is performed by the selected client. Ledger writes do not execute brokerage orders."
+}

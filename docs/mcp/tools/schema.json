@@ -1,0 +1,3992 @@
+{
+  "tools": [
+    {
+      "name": "add_cash_account",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "balance": {
+            "description": "Balance in that currency.",
+            "type": "number"
+          },
+          "confirmation": {
+            "description": "The code from this tool's preview. Omit it to get the preview.",
+            "type": "string"
+          },
+          "currency": {
+            "description": "ISO currency code, such as CNY or USD.",
+            "type": "string"
+          },
+          "date": {
+            "description": "When it happened: ISO 8601 (local time if no offset), or YYYY-MM-DD for noon that day. Defaults to now. Cannot be in the future.",
+            "type": "string"
+          },
+          "name": {
+            "description": "Account name.",
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          },
+          "notes": {
+            "description": "Optional notes shown in WorthTrail.",
+            "maxLength": 500,
+            "type": "string"
+          },
+          "tags": {
+            "additionalProperties": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "description": "Optional tags as {\"tag group\": \"tag\"}, by name or id from list_tags; null clears a group and groups left out keep their tag. A group or tag that does not exist yet is created first with save_tag_group.",
+            "type": "object"
+          }
+        },
+        "required": [
+          "name",
+          "currency",
+          "balance"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "add_liability",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "balance": {
+            "description": "Amount owed (0 is allowed for a paid-off credit card or line of credit).",
+            "minimum": 0,
+            "type": "number"
+          },
+          "confirmation": {
+            "description": "The code from this tool's preview. Omit it to get the preview.",
+            "type": "string"
+          },
+          "currency": {
+            "description": "ISO currency code.",
+            "type": "string"
+          },
+          "date": {
+            "description": "When it happened: ISO 8601 (local time if no offset), or YYYY-MM-DD for noon that day. Defaults to now. Cannot be in the future.",
+            "type": "string"
+          },
+          "name": {
+            "description": "Liability name.",
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          },
+          "notes": {
+            "description": "Optional notes shown in WorthTrail.",
+            "maxLength": 500,
+            "type": "string"
+          },
+          "tags": {
+            "additionalProperties": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "description": "Optional tags as {\"tag group\": \"tag\"}, by name or id from list_tags; null clears a group and groups left out keep their tag. A group or tag that does not exist yet is created first with save_tag_group.",
+            "type": "object"
+          }
+        },
+        "required": [
+          "name",
+          "currency",
+          "balance"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "add_manual_asset",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "average_cost": {
+            "description": "Optional cost per unit.",
+            "minimum": 0,
+            "type": "number"
+          },
+          "confirmation": {
+            "description": "The code from this tool's preview. Omit it to get the preview.",
+            "type": "string"
+          },
+          "currency": {
+            "description": "ISO currency code.",
+            "type": "string"
+          },
+          "date": {
+            "description": "When it happened: ISO 8601 (local time if no offset), or YYYY-MM-DD for noon that day. Defaults to now. Cannot be in the future.",
+            "type": "string"
+          },
+          "name": {
+            "description": "Asset name.",
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          },
+          "notes": {
+            "description": "Optional notes shown in WorthTrail.",
+            "maxLength": 500,
+            "type": "string"
+          },
+          "price": {
+            "description": "Current value per unit.",
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "quantity": {
+            "description": "Units held; 1 for a single item.",
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "symbol": {
+            "description": "Optional short code; defaults to the name.",
+            "maxLength": 20,
+            "type": "string"
+          },
+          "tags": {
+            "additionalProperties": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "description": "Optional tags as {\"tag group\": \"tag\"}, by name or id from list_tags; null clears a group and groups left out keep their tag. A group or tag that does not exist yet is created first with save_tag_group.",
+            "type": "object"
+          }
+        },
+        "required": [
+          "name",
+          "currency",
+          "quantity",
+          "price"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "add_market_asset",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "allow_duplicate": {
+            "description": "Defaults to false, which refuses a listing already held. true adds a separate position of the same listing, such as one in another account.",
+            "type": "boolean"
+          },
+          "average_cost": {
+            "description": "Optional average cost per unit in the asset's currency. Without it, no cost or gain is tracked. Required with cash_account_id, where it is the purchase price.",
+            "minimum": 0,
+            "type": "number"
+          },
+          "cash_account_id": {
+            "description": "Optional cash account in the same currency that paid for it.",
+            "type": "string"
+          },
+          "confirmation": {
+            "description": "The code from this tool's preview. Omit it to get the preview.",
+            "type": "string"
+          },
+          "date": {
+            "description": "When you started holding the asset: ISO 8601, or YYYY-MM-DD for noon local time. Defaults to now.",
+            "type": "string"
+          },
+          "fee": {
+            "description": "Optional opening transaction fee in the asset's currency. Adds to initial cost basis and cash outflow. Requires average_cost.",
+            "minimum": 0,
+            "type": "number"
+          },
+          "name": {
+            "description": "Optional name to show instead of the market name.",
+            "maxLength": 100,
+            "type": "string"
+          },
+          "notes": {
+            "description": "Optional notes shown in WorthTrail.",
+            "maxLength": 500,
+            "type": "string"
+          },
+          "quantity": {
+            "description": "Units held.",
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "result_id": {
+            "description": "From search_assets, such as yahooFinance-ETN.",
+            "type": "string"
+          },
+          "tags": {
+            "additionalProperties": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "description": "Optional tags as {\"tag group\": \"tag\"}, by name or id from list_tags; null clears a group and groups left out keep their tag. A group or tag that does not exist yet is created first with save_tag_group.",
+            "type": "object"
+          }
+        },
+        "required": [
+          "result_id",
+          "quantity"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "add_market_assets",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "confirmation": {
+            "description": "The code from this tool's preview. Omit it to get the preview.",
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "allow_duplicate": {
+                  "description": "Defaults to false, which refuses a listing already held. true adds a separate position of the same listing, such as one in another account.",
+                  "type": "boolean"
+                },
+                "average_cost": {
+                  "description": "Optional average cost per unit in the asset's currency. Without it, no cost or gain is tracked. Required with cash_account_id, where it is the purchase price.",
+                  "minimum": 0,
+                  "type": "number"
+                },
+                "cash_account_id": {
+                  "description": "Optional cash account in the same currency that paid for it.",
+                  "type": "string"
+                },
+                "date": {
+                  "description": "When you started holding the asset: ISO 8601, or YYYY-MM-DD for noon local time. Defaults to now.",
+                  "type": "string"
+                },
+                "fee": {
+                  "description": "Optional opening transaction fee in the asset's currency. Adds to initial cost basis and cash outflow. Requires average_cost.",
+                  "minimum": 0,
+                  "type": "number"
+                },
+                "name": {
+                  "description": "Optional name to show instead of the market name.",
+                  "maxLength": 100,
+                  "type": "string"
+                },
+                "notes": {
+                  "description": "Optional notes shown in WorthTrail.",
+                  "maxLength": 500,
+                  "type": "string"
+                },
+                "quantity": {
+                  "description": "Units held.",
+                  "exclusiveMinimum": 0,
+                  "type": "number"
+                },
+                "result_id": {
+                  "description": "From search_assets, such as yahooFinance-ETN.",
+                  "type": "string"
+                },
+                "tags": {
+                  "additionalProperties": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "description": "Optional tags as {\"tag group\": \"tag\"}, by name or id from list_tags; null clears a group and groups left out keep their tag. A group or tag that does not exist yet is created first with save_tag_group.",
+                  "type": "object"
+                }
+              },
+              "required": [
+                "result_id",
+                "quantity"
+              ],
+              "type": "object"
+            },
+            "maxItems": 50,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "add_option_position",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "cash_account_id": {
+            "description": "Optional same-currency cash account. Long pays (qty × premium × multiplier + fee); short receives (|qty| × premium × multiplier − fee).",
+            "type": "string"
+          },
+          "confirmation": {
+            "description": "The code from this tool's preview. Omit it to get the preview.",
+            "type": "string"
+          },
+          "currency": {
+            "description": "Contract currency ISO code when entering manually. Defaults to USD.",
+            "type": "string"
+          },
+          "current_price": {
+            "description": "Optional current mark premium per share for manual/historical contracts. Defaults to premium.",
+            "minimum": 0,
+            "type": "number"
+          },
+          "date": {
+            "description": "When it happened: ISO 8601 (local time if no offset), or YYYY-MM-DD for noon that day. Defaults to now. Cannot be in the future.",
+            "type": "string"
+          },
+          "expiration": {
+            "description": "Expiration date YYYY-MM-DD (required when result_id is omitted). Past dates are allowed for historical backfill.",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "type": "string"
+          },
+          "fee": {
+            "description": "Optional opening commission/fee in the contract currency.",
+            "minimum": 0,
+            "type": "number"
+          },
+          "multiplier": {
+            "description": "Contract multiplier (shares per contract) when entering manually. Defaults to 100.",
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "name": {
+            "description": "Optional display name override.",
+            "maxLength": 100,
+            "type": "string"
+          },
+          "notes": {
+            "description": "Optional notes shown in WorthTrail.",
+            "maxLength": 500,
+            "type": "string"
+          },
+          "premium": {
+            "description": "Execution premium per share in the contract currency.",
+            "minimum": 0,
+            "type": "number"
+          },
+          "quantity": {
+            "description": "Non-zero whole number of contracts. Positive = long (buy to open), negative = short (sell to open).",
+            "type": "integer"
+          },
+          "result_id": {
+            "description": "From search_option_chain for live market-tracked contracts. Omit when entering contract fields manually.",
+            "type": "string"
+          },
+          "side": {
+            "description": "Option type: call or put (required when result_id is omitted).",
+            "enum": [
+              "call",
+              "put"
+            ],
+            "type": "string"
+          },
+          "strike": {
+            "description": "Strike price per share (required when result_id is omitted).",
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "tags": {
+            "additionalProperties": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "description": "Optional tags as {\"tag group\": \"tag\"}, by name or id from list_tags; null clears a group and groups left out keep their tag. A group or tag that does not exist yet is created first with save_tag_group.",
+            "type": "object"
+          },
+          "underlying": {
+            "description": "Underlying symbol (required when result_id is omitted), e.g. AMD.",
+            "maxLength": 30,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "quantity",
+          "premium"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "close_position",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "asset_id": {
+            "description": "An open position (not cash or a term deposit), from list_positions.",
+            "type": "string"
+          },
+          "cash_account_id": {
+            "description": "Optional cash account in the same currency that receives the proceeds.",
+            "type": "string"
+          },
+          "confirmation": {
+            "description": "The code from this tool's preview. Omit it to get the preview.",
+            "type": "string"
+          },
+          "date": {
+            "description": "When it happened: ISO 8601 (local time if no offset), or YYYY-MM-DD for noon that day. Defaults to now. Cannot be in the future.",
+            "type": "string"
+          },
+          "fee": {
+            "description": "Optional closing transaction fee in the position's currency.",
+            "minimum": 0,
+            "type": "number"
+          },
+          "note": {
+            "description": "Optional note shown in WorthTrail.",
+            "maxLength": 500,
+            "type": "string"
+          },
+          "price": {
+            "description": "Price per unit; defaults to the current price.",
+            "minimum": 0,
+            "type": "number"
+          }
+        },
+        "required": [
+          "asset_id"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "correct_holding",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "asset_id": {
+            "description": "A holding, from list_positions.",
+            "type": "string"
+          },
+          "average_cost": {
+            "description": "Average cost per unit in the asset's currency.",
+            "minimum": 0,
+            "type": "number"
+          },
+          "confirmation": {
+            "description": "The code from this tool's preview. Omit it to get the preview.",
+            "type": "string"
+          },
+          "date": {
+            "description": "When it happened: ISO 8601 (local time if no offset), or YYYY-MM-DD for noon that day. Defaults to now. Cannot be in the future.",
+            "type": "string"
+          },
+          "diluted_cost": {
+            "description": "Diluted cost per unit in the asset's currency, instead of average_cost.",
+            "minimum": 0,
+            "type": "number"
+          },
+          "note": {
+            "description": "Optional note shown in WorthTrail.",
+            "maxLength": 500,
+            "type": "string"
+          },
+          "quantity": {
+            "description": "The total the holding should have at date. Defaults to what it holds now (a cost-only correction).",
+            "type": "number"
+          }
+        },
+        "required": [
+          "asset_id"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "create_snapshot",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "confirmation": {
+            "description": "The code from this tool's preview. Omit it to get the preview.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "delete_asset",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "asset_id": {
+            "description": "From list_positions.",
+            "type": "string"
+          },
+          "confirmation": {
+            "description": "The code from this tool's preview. Omit it to get the preview.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "asset_id"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "delete_asset_price",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "asset_id": {
+            "description": "The manually valued asset.",
+            "type": "string"
+          },
+          "confirmation": {
+            "description": "The code from this tool's preview. Omit it to get the preview.",
+            "type": "string"
+          },
+          "record_id": {
+            "description": "From list_asset_prices.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "asset_id",
+          "record_id"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "delete_liability",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "confirmation": {
+            "description": "The code from this tool's preview. Omit it to get the preview.",
+            "type": "string"
+          },
+          "liability_id": {
+            "description": "From list_liabilities.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "liability_id"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "delete_snapshots",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "confirmation": {
+            "description": "The code from this tool's preview. Omit it to get the preview.",
+            "type": "string"
+          },
+          "snapshot_ids": {
+            "description": "Ids from list_snapshot_records.",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 500,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "snapshot_ids"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "delete_tag_group",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "confirmation": {
+            "description": "The code from this tool's preview. Omit it to get the preview.",
+            "type": "string"
+          },
+          "group_id": {
+            "description": "From list_tags.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "group_id"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "delete_transaction",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "confirmation": {
+            "description": "The code from this tool's preview. Omit it to get the preview.",
+            "type": "string"
+          },
+          "transaction_id": {
+            "description": "From list_transactions or list_liability_transactions.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "transaction_id"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "get_allocation",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "currency": {
+            "description": "ISO currency code to report amounts in. Defaults to the user's base currency.",
+            "type": "string"
+          },
+          "tag_group_id": {
+            "description": "From list_tags.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "tag_group_id"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_asset_history",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "asset_id": {
+            "description": "From list_positions, list_closed_positions or a snapshot.",
+            "type": "string"
+          },
+          "currency": {
+            "description": "ISO currency code to report amounts in. Defaults to the user's base currency.",
+            "type": "string"
+          },
+          "end_date": {
+            "description": "Last day, inclusive.",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Defaults to 500.",
+            "maximum": 5000,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "offset": {
+            "description": "Rows to skip, for the next page. Defaults to 0.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "start_date": {
+            "description": "First day, inclusive.",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "asset_id"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_backup_status",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_cost_basis",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "currency": {
+            "description": "ISO currency code to report amounts in. Defaults to the user's base currency.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_daily_earnings",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "asset_id": {
+            "description": "With scope asset.",
+            "type": "string"
+          },
+          "currency": {
+            "description": "ISO currency code to report amounts in. Defaults to the user's base currency.",
+            "type": "string"
+          },
+          "end_date": {
+            "description": "Only periods starting on or before this day.",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "type": "string"
+          },
+          "include_contributions": {
+            "description": "Also list what each asset and liability contributed. Up to 400 periods per call.",
+            "type": "boolean"
+          },
+          "limit": {
+            "description": "Defaults to 400.",
+            "maximum": 5000,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "offset": {
+            "description": "Rows to skip, for the next page. Defaults to 0.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "period": {
+            "description": "Defaults to day.",
+            "enum": [
+              "day",
+              "week",
+              "month",
+              "year"
+            ],
+            "type": "string"
+          },
+          "scope": {
+            "description": "Defaults to net_worth. asset needs asset_id (an open or closed position); tag needs tag_group_id and, for one tag rather than the whole group, tag_id.",
+            "enum": [
+              "net_worth",
+              "total_assets",
+              "asset",
+              "tag"
+            ],
+            "type": "string"
+          },
+          "start_date": {
+            "description": "Only periods starting on or after this day.",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "type": "string"
+          },
+          "tag_group_id": {
+            "description": "With scope tag, from list_tags.",
+            "type": "string"
+          },
+          "tag_id": {
+            "description": "With scope tag: one tag of the group. Omit for the whole group.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_data_status",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_dividend_forecast",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_dividend_settings",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_drawdown",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "asset_id": {
+            "description": "With scope asset.",
+            "type": "string"
+          },
+          "currency": {
+            "description": "ISO currency code to report amounts in. Defaults to the user's base currency.",
+            "type": "string"
+          },
+          "end_date": {
+            "description": "Last day of a CUSTOM range.",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "type": "string"
+          },
+          "include_points": {
+            "description": "Also return the drawdown of every day. Defaults to false.",
+            "type": "boolean"
+          },
+          "range": {
+            "description": "1W, 1M, 3M, 6M and 1Y end now; MTD and YTD start at the month or year; ALL covers the whole history; CUSTOM needs start_date and end_date.",
+            "enum": [
+              "1W",
+              "1M",
+              "MTD",
+              "3M",
+              "YTD",
+              "6M",
+              "1Y",
+              "ALL",
+              "CUSTOM"
+            ],
+            "type": "string"
+          },
+          "scope": {
+            "description": "Defaults to net_worth. asset needs asset_id (an open or closed position); tag needs tag_group_id and, for one tag rather than the whole group, tag_id.",
+            "enum": [
+              "net_worth",
+              "total_assets",
+              "asset",
+              "tag"
+            ],
+            "type": "string"
+          },
+          "start_date": {
+            "description": "First day of a CUSTOM range.",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "type": "string"
+          },
+          "tag_group_id": {
+            "description": "With scope tag, from list_tags.",
+            "type": "string"
+          },
+          "tag_id": {
+            "description": "With scope tag: one tag of the group. Omit for the whole group.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "range"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_exchange_rates",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "date": {
+            "description": "A past day; its daily record's rates.",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_fire",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_net_worth",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "currency": {
+            "description": "ISO currency code to report amounts in. Defaults to the user's base currency.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_performance",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "asset_id": {
+            "description": "With scope asset.",
+            "type": "string"
+          },
+          "currency": {
+            "description": "ISO currency code to report amounts in. Defaults to the user's base currency.",
+            "type": "string"
+          },
+          "curve": {
+            "description": "value (default) plots what the scope was worth; earnings plots the profit and loss from the first day, as the 盈亏 chart does.",
+            "enum": [
+              "value",
+              "earnings"
+            ],
+            "type": "string"
+          },
+          "end_date": {
+            "description": "Last day of a CUSTOM range.",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "type": "string"
+          },
+          "include_points": {
+            "description": "Also return every chart point. Defaults to false.",
+            "type": "boolean"
+          },
+          "range": {
+            "description": "1W, 1M, 3M, 6M and 1Y end now; MTD and YTD start at the month or year; ALL covers the whole history; CUSTOM needs start_date and end_date.",
+            "enum": [
+              "1W",
+              "1M",
+              "MTD",
+              "3M",
+              "YTD",
+              "6M",
+              "1Y",
+              "ALL",
+              "CUSTOM"
+            ],
+            "type": "string"
+          },
+          "scope": {
+            "description": "Defaults to net_worth. asset needs asset_id (an open or closed position); tag needs tag_group_id and, for one tag rather than the whole group, tag_id.",
+            "enum": [
+              "net_worth",
+              "total_assets",
+              "asset",
+              "tag"
+            ],
+            "type": "string"
+          },
+          "start_date": {
+            "description": "First day of a CUSTOM range.",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "type": "string"
+          },
+          "tag_group_id": {
+            "description": "With scope tag, from list_tags.",
+            "type": "string"
+          },
+          "tag_id": {
+            "description": "With scope tag: one tag of the group. Omit for the whole group.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "range"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_reconciliation",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "cash_account_id": {
+            "description": "Limit cash to this account; without a tag, include securities settled through it.",
+            "type": "string"
+          },
+          "date": {
+            "description": "Statement closing day, inclusive.",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "type": "string"
+          },
+          "expected_cash": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "description": "Account ID to expected ending balance.",
+            "type": "object"
+          },
+          "expected_quantities": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "description": "Asset ID to expected ending units. Omitted positions are left uncompared.",
+            "type": "object"
+          },
+          "limit": {
+            "description": "Defaults to 200.",
+            "maximum": 2000,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "offset": {
+            "description": "Rows to skip, for the next page. Defaults to 0.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "start_date": {
+            "description": "First day of supporting ledger entries, inclusive.",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "type": "string"
+          },
+          "tag_id": {
+            "description": "Tag from list_tags.",
+            "type": "string"
+          },
+          "time_zone": {
+            "description": "IANA time zone, such as America/New_York. Defaults to the portfolio reporting time zone.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "date"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_snapshot_detail",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "currency": {
+            "description": "ISO currency code to report amounts in. Defaults to the user's base currency.",
+            "type": "string"
+          },
+          "date": {
+            "description": "A day; its daily record is used.",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "type": "string"
+          },
+          "snapshot_id": {
+            "description": "A record from list_snapshot_records.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_snapshots",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "currency": {
+            "description": "ISO currency code to report amounts in. Defaults to the user's base currency.",
+            "type": "string"
+          },
+          "end_date": {
+            "description": "Last day, inclusive. Defaults to today.",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "type": "string"
+          },
+          "max_points": {
+            "description": "Defaults to 120.",
+            "maximum": 20000,
+            "minimum": 2,
+            "type": "integer"
+          },
+          "start_date": {
+            "description": "First day, inclusive. Defaults to the earliest record.",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "list_agent_changes",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "limit": {
+            "description": "Defaults to 20.",
+            "maximum": 200,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "list_asset_prices",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "asset_id": {
+            "description": "A manually valued asset, from list_positions.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "asset_id"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "list_closed_positions",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "end_date": {
+            "description": "Closed on or before this day.",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Defaults to 200.",
+            "maximum": 2000,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "offset": {
+            "description": "Rows to skip, for the next page. Defaults to 0.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "start_date": {
+            "description": "Closed on or after this day.",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "list_deleted_records",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "limit": {
+            "description": "Defaults to 200.",
+            "maximum": 2000,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "offset": {
+            "description": "Rows to skip, for the next page. Defaults to 0.",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "list_dividend_events",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "asset_id": {
+            "description": "Only this asset's events.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "list_dividends",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "asset_id": {
+            "description": "Only this asset's dividends.",
+            "type": "string"
+          },
+          "end_date": {
+            "description": "Ex-dividend on or before this day.",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Defaults to 200.",
+            "maximum": 5000,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "offset": {
+            "description": "Rows to skip, for the next page. Defaults to 0.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "start_date": {
+            "description": "Ex-dividend on or after this day.",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "type": "string"
+          },
+          "state": {
+            "enum": [
+              "pending",
+              "paid",
+              "ignored"
+            ],
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "list_history",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "asset_id": {
+            "description": "Only records involving this asset, open or closed.",
+            "type": "string"
+          },
+          "category": {
+            "enum": [
+              "trades",
+              "corporateActions",
+              "cash",
+              "income",
+              "liabilities",
+              "termDeposits"
+            ],
+            "type": "string"
+          },
+          "end_date": {
+            "description": "On or before this day.",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "buy",
+              "sell",
+              "closePosition",
+              "setQuantity",
+              "cashIn",
+              "cashOut",
+              "transfer",
+              "openingBalance",
+              "dividend",
+              "interest",
+              "unitYield",
+              "liabilityRepayment",
+              "liabilityIncrease",
+              "liabilityAdjustment",
+              "liabilityOpening",
+              "depositOpening",
+              "depositTopUp",
+              "depositInterest",
+              "depositWithdrawal",
+              "depositMaturity",
+              "depositSale",
+              "depositRenewal",
+              "split",
+              "reverseSplit",
+              "bonusIssue"
+            ],
+            "type": "string"
+          },
+          "liability_id": {
+            "description": "Only records involving this liability.",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Defaults to 200.",
+            "maximum": 5000,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "offset": {
+            "description": "Rows to skip, for the next page. Defaults to 0.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "start_date": {
+            "description": "On or after this day.",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "list_liabilities",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "currency": {
+            "description": "ISO currency code to report amounts in. Defaults to the user's base currency.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "list_liability_transactions",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "liability_id": {
+            "description": "From list_liabilities.",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Defaults to 50.",
+            "maximum": 500,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "liability_id"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "list_plan_occurrences",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "end_date": {
+            "description": "Due on or before this day.",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Defaults to 200.",
+            "maximum": 5000,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "offset": {
+            "description": "Rows to skip, for the next page. Defaults to 0.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "plan_id": {
+            "description": "Only this plan's runs, from list_recurring_plans.",
+            "type": "string"
+          },
+          "plan_kind": {
+            "enum": [
+              "investment",
+              "repayment"
+            ],
+            "type": "string"
+          },
+          "start_date": {
+            "description": "Due on or after this day.",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "list_positions",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "description": "Only positions of this category. `custom` covers cash, deposits and manually valued assets.",
+            "enum": [
+              "stock",
+              "bond",
+              "option",
+              "future",
+              "fund",
+              "crypto",
+              "custom"
+            ],
+            "type": "string"
+          },
+          "currency": {
+            "description": "ISO currency code to report amounts in. Defaults to the user's base currency.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "list_recurring_plans",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "include_ended": {
+            "description": "Also list ended plans. Defaults to false.",
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "list_snapshot_records",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "end_date": {
+            "description": "Last day, YYYY-MM-DD.",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Defaults to 100.",
+            "maximum": 500,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "start_date": {
+            "description": "First day, YYYY-MM-DD.",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "list_tags",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "list_term_deposit_events",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "asset_id": {
+            "description": "Only this deposit's events.",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Defaults to 200.",
+            "maximum": 5000,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "offset": {
+            "description": "Rows to skip, for the next page. Defaults to 0.",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "list_term_deposits",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "include_closed": {
+            "description": "Also list matured, withdrawn and renewed deposits. Defaults to false.",
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "list_transactions",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "asset_id": {
+            "description": "An open or closed holding or cash account, from list_positions or list_closed_positions.",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Defaults to 50.",
+            "maximum": 500,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "asset_id"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "open_term_deposit",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "annual_rate": {
+            "description": "Nominal annual rate as a fraction: 0.0215 is 2.15%.",
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number"
+          },
+          "at_maturity": {
+            "description": "Defaults to confirm_manually: WorthTrail asks the user to confirm the amount.",
+            "enum": [
+              "confirm_manually",
+              "pay_out_automatically",
+              "renew_automatically"
+            ],
+            "type": "string"
+          },
+          "cash_account_id": {
+            "description": "Optional cash account the principal comes from.",
+            "type": "string"
+          },
+          "confirmation": {
+            "description": "The code from this tool's preview. Omit it to get the preview.",
+            "type": "string"
+          },
+          "currency": {
+            "description": "ISO currency code.",
+            "type": "string"
+          },
+          "institution": {
+            "description": "Optional bank or provider.",
+            "maxLength": 100,
+            "type": "string"
+          },
+          "interest_destination": {
+            "description": "Where interest goes; cash_account needs payout_cash_account_id. Defaults to add_to_deposit.",
+            "enum": [
+              "add_to_deposit",
+              "cash_account",
+              "external"
+            ],
+            "type": "string"
+          },
+          "interest_frequency": {
+            "description": "Defaults to at_maturity.",
+            "enum": [
+              "at_maturity",
+              "monthly",
+              "quarterly",
+              "semiannual",
+              "annual"
+            ],
+            "type": "string"
+          },
+          "maturity_date": {
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "type": "string"
+          },
+          "name": {
+            "description": "Product name.",
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          },
+          "notes": {
+            "description": "Optional notes shown in WorthTrail.",
+            "maxLength": 500,
+            "type": "string"
+          },
+          "payout_cash_account_id": {
+            "description": "Cash account that receives interest and the payout at maturity.",
+            "type": "string"
+          },
+          "principal": {
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "start_date": {
+            "description": "YYYY-MM-DD; defaults to today. Cannot be in the future.",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "type": "string"
+          },
+          "tags": {
+            "additionalProperties": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "description": "Optional tags as {\"tag group\": \"tag\"}, by name or id from list_tags; null clears a group and groups left out keep their tag. A group or tag that does not exist yet is created first with save_tag_group.",
+            "type": "object"
+          },
+          "term_days": {
+            "maximum": 18250,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "term_months": {
+            "maximum": 600,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "name",
+          "currency",
+          "principal",
+          "annual_rate"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "record_asset_price",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "asset_id": {
+            "description": "A manually valued asset, from list_positions.",
+            "type": "string"
+          },
+          "confirmation": {
+            "description": "The code from this tool's preview. Omit it to get the preview.",
+            "type": "string"
+          },
+          "date": {
+            "description": "The day, YYYY-MM-DD. Defaults to today; cannot be in the future or before the asset was added.",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "type": "string"
+          },
+          "price": {
+            "description": "Value per unit in the asset's currency.",
+            "exclusiveMinimum": 0,
+            "type": "number"
+          }
+        },
+        "required": [
+          "asset_id",
+          "price"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "record_batch_transactions",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "confirmation": {
+            "description": "The code from this tool's preview. Omit it to get the preview.",
+            "type": "string"
+          },
+          "items": {
+            "description": "Ordered list of transaction objects. Each object requires `type` (one of: cash_change, cash_interest, cash_fee, cash_transfer, buy, sell) plus the same fields as the corresponding single tool (without confirmation).",
+            "items": {
+              "type": "object"
+            },
+            "maxItems": 100,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "record_buy",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "asset_id": {
+            "description": "The holding, from list_positions.",
+            "type": "string"
+          },
+          "cash_account_id": {
+            "description": "Optional cash account in the same currency that pays for a buy or receives a sale.",
+            "type": "string"
+          },
+          "confirmation": {
+            "description": "The code from this tool's preview. Omit it to get the preview.",
+            "type": "string"
+          },
+          "date": {
+            "description": "When it happened: ISO 8601 (local time if no offset), or YYYY-MM-DD for noon that day. Defaults to now. Cannot be in the future.",
+            "type": "string"
+          },
+          "fee": {
+            "description": "Optional transaction fee (commission/tax) in the holding's currency. Adds to buy cost basis and cash outflow; subtracts from sell realized gain and cash proceeds. Requires price.",
+            "minimum": 0,
+            "type": "number"
+          },
+          "note": {
+            "description": "Optional note shown in WorthTrail.",
+            "maxLength": 500,
+            "type": "string"
+          },
+          "price": {
+            "description": "Optional price per unit in the holding's currency. Without it the holding changes but its average cost does not, and a sale records no realized gain. Required with cash_account_id.",
+            "minimum": 0,
+            "type": "number"
+          },
+          "quantity": {
+            "description": "Units traded.",
+            "exclusiveMinimum": 0,
+            "type": "number"
+          }
+        },
+        "required": [
+          "asset_id",
+          "quantity"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "record_cash_change",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "amount": {
+            "description": "Signed amount in the account's currency.",
+            "type": "number"
+          },
+          "cash_account_id": {
+            "description": "The cash account, from list_positions (kind cash).",
+            "type": "string"
+          },
+          "confirmation": {
+            "description": "The code from this tool's preview. Omit it to get the preview.",
+            "type": "string"
+          },
+          "date": {
+            "description": "When it happened: ISO 8601 (local time if no offset), or YYYY-MM-DD for noon that day. Defaults to now. Cannot be in the future.",
+            "type": "string"
+          },
+          "note": {
+            "description": "Optional note shown in WorthTrail.",
+            "maxLength": 500,
+            "type": "string"
+          }
+        },
+        "required": [
+          "cash_account_id",
+          "amount"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "record_cash_fee",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "amount": {
+            "description": "Positive fee amount in the account's currency.",
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "asset_id": {
+            "description": "Optional holding this fee relates to (for example, an ADR custody fee).",
+            "type": "string"
+          },
+          "cash_account_id": {
+            "description": "The cash account paying the fee, from list_positions (kind cash).",
+            "type": "string"
+          },
+          "confirmation": {
+            "description": "The code from this tool's preview. Omit it to get the preview.",
+            "type": "string"
+          },
+          "date": {
+            "description": "When it happened: ISO 8601 (local time if no offset), or YYYY-MM-DD for noon that day. Defaults to now. Cannot be in the future.",
+            "type": "string"
+          },
+          "note": {
+            "description": "Optional note shown in WorthTrail.",
+            "maxLength": 500,
+            "type": "string"
+          }
+        },
+        "required": [
+          "cash_account_id",
+          "amount"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "record_cash_interest",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "amount": {
+            "description": "Positive interest amount in the account's currency.",
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "cash_account_id": {
+            "description": "The cash account earning the interest, from list_positions (kind cash).",
+            "type": "string"
+          },
+          "confirmation": {
+            "description": "The code from this tool's preview. Omit it to get the preview.",
+            "type": "string"
+          },
+          "date": {
+            "description": "When it happened: ISO 8601 (local time if no offset), or YYYY-MM-DD for noon that day. Defaults to now. Cannot be in the future.",
+            "type": "string"
+          },
+          "note": {
+            "description": "Optional note shown in WorthTrail.",
+            "maxLength": 500,
+            "type": "string"
+          }
+        },
+        "required": [
+          "cash_account_id",
+          "amount"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "record_cash_transfer",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "amount": {
+            "description": "Amount leaving the source account in the source currency.",
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "confirmation": {
+            "description": "The code from this tool's preview. Omit it to get the preview.",
+            "type": "string"
+          },
+          "date": {
+            "description": "When it happened: ISO 8601 (local time if no offset), or YYYY-MM-DD for noon that day. Defaults to now. Cannot be in the future.",
+            "type": "string"
+          },
+          "fee": {
+            "description": "Optional transfer or FX commission paid in the fee account's currency. Counts as an investment expense and undoes atomically with the transfer.",
+            "minimum": 0,
+            "type": "number"
+          },
+          "fee_account": {
+            "description": "Which account pays the fee. Defaults to destination for cross-currency exchanges and source for same-currency transfers.",
+            "enum": [
+              "source",
+              "destination"
+            ],
+            "type": "string"
+          },
+          "fee_cash_account_id": {
+            "description": "Optional third-party cash account paying the fee (e.g. USD commission on an HKD→CNY exchange). Overrides fee_account.",
+            "type": "string"
+          },
+          "from_cash_account_id": {
+            "description": "The account the money leaves.",
+            "type": "string"
+          },
+          "note": {
+            "description": "Optional note shown in WorthTrail.",
+            "maxLength": 500,
+            "type": "string"
+          },
+          "received_amount": {
+            "description": "Amount arriving in the destination account in its currency. Required for cross-currency exchanges; omit (or match amount) for same-currency transfers.",
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "to_cash_account_id": {
+            "description": "The account the money arrives in.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "from_cash_account_id",
+          "to_cash_account_id",
+          "amount"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "record_corporate_action",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "asset_id": {
+            "description": "A listed holding, from list_positions.",
+            "type": "string"
+          },
+          "confirmation": {
+            "description": "The code from this tool's preview. Omit it to get the preview.",
+            "type": "string"
+          },
+          "denominator": {
+            "description": "Pre-action shares (e.g. 1 for a 3-for-1 split, 5 for a 1-for-5 reverse split, 10 for 10-for-2 bonus). Must differ from numerator.",
+            "minimum": 1,
+            "type": "integer"
+          },
+          "ex_date": {
+            "description": "The ex-date (YYYY-MM-DD) when the split or bonus issue takes effect.",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "type": "string"
+          },
+          "kind": {
+            "description": "Optional action type; defaults to split when numerator > denominator, reverse_split otherwise.",
+            "enum": [
+              "split",
+              "reverse_split",
+              "bonus_issue"
+            ],
+            "type": "string"
+          },
+          "note": {
+            "description": "Optional note shown in WorthTrail.",
+            "maxLength": 500,
+            "type": "string"
+          },
+          "numerator": {
+            "description": "Post-action shares (e.g. 3 for a 3-for-1 split, 1 for a 1-for-5 reverse split, 12 for 10-for-2 bonus).",
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "asset_id",
+          "ex_date",
+          "numerator",
+          "denominator"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "record_liability_increase",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "amount": {
+            "description": "Amount added to the debt.",
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "confirmation": {
+            "description": "The code from this tool's preview. Omit it to get the preview.",
+            "type": "string"
+          },
+          "date": {
+            "description": "When it happened: ISO 8601 (local time if no offset), or YYYY-MM-DD for noon that day. Defaults to now. Cannot be in the future.",
+            "type": "string"
+          },
+          "liability_id": {
+            "description": "An active liability, from list_liabilities.",
+            "type": "string"
+          },
+          "note": {
+            "description": "Optional note shown in WorthTrail.",
+            "maxLength": 500,
+            "type": "string"
+          }
+        },
+        "required": [
+          "liability_id",
+          "amount"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "record_liability_repayment",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "amount": {
+            "description": "Amount repaid; no more than is owed.",
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "cash_account_id": {
+            "description": "Optional cash account the repayment comes out of.",
+            "type": "string"
+          },
+          "confirmation": {
+            "description": "The code from this tool's preview. Omit it to get the preview.",
+            "type": "string"
+          },
+          "date": {
+            "description": "When it happened: ISO 8601 (local time if no offset), or YYYY-MM-DD for noon that day. Defaults to now. Cannot be in the future.",
+            "type": "string"
+          },
+          "liability_id": {
+            "description": "An active liability, from list_liabilities.",
+            "type": "string"
+          },
+          "note": {
+            "description": "Optional note shown in WorthTrail.",
+            "maxLength": 500,
+            "type": "string"
+          }
+        },
+        "required": [
+          "liability_id",
+          "amount"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "record_option_assignment",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "adjust_stock_cost_by_premium": {
+            "description": "When buying shares, roll the option's net premium into the stock's cost basis (IBKR convention) and set option realized P&L to 0. Defaults to true.",
+            "type": "boolean"
+          },
+          "asset_id": {
+            "description": "The open option position, from list_positions.",
+            "type": "string"
+          },
+          "cash_account_id": {
+            "description": "Optional same-currency cash account that pays for acquired shares or receives sale proceeds.",
+            "type": "string"
+          },
+          "confirmation": {
+            "description": "The code from this tool's preview. Omit it to get the preview.",
+            "type": "string"
+          },
+          "create_manual_underlying": {
+            "description": "Set to true to create a manually valued stock holding (no market data source) when buying shares without underlying_asset_id or underlying_result_id. Defaults to false.",
+            "type": "boolean"
+          },
+          "date": {
+            "description": "When it happened: ISO 8601 (local time if no offset), or YYYY-MM-DD for noon that day. Defaults to now. Cannot be in the future.",
+            "type": "string"
+          },
+          "kind": {
+            "description": "Defaults to assignment for short options and exercise for long options.",
+            "enum": [
+              "assignment",
+              "exercise"
+            ],
+            "type": "string"
+          },
+          "note": {
+            "description": "Optional note shown in WorthTrail.",
+            "maxLength": 500,
+            "type": "string"
+          },
+          "stock_fee": {
+            "description": "Optional commission on the stock delivery leg.",
+            "minimum": 0,
+            "type": "number"
+          },
+          "underlying_asset_id": {
+            "description": "Existing open holding of the underlying stock to add shares to or sell shares from. Required when selling shares; when buying shares, pass one of underlying_asset_id, underlying_result_id, or create_manual_underlying: true.",
+            "type": "string"
+          },
+          "underlying_result_id": {
+            "description": "From search_assets, used when buying shares creates a new market-tracked stock position (exact exchange and data source).",
+            "type": "string"
+          }
+        },
+        "required": [
+          "asset_id"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "record_option_expiration",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "asset_id": {
+            "description": "The open option position, from list_positions.",
+            "type": "string"
+          },
+          "confirmation": {
+            "description": "The code from this tool's preview. Omit it to get the preview.",
+            "type": "string"
+          },
+          "date": {
+            "description": "When it happened: ISO 8601 (local time if no offset), or YYYY-MM-DD for noon that day. Defaults to now. Cannot be in the future.",
+            "type": "string"
+          },
+          "fee": {
+            "description": "Optional expiration/settlement fee in the contract currency.",
+            "minimum": 0,
+            "type": "number"
+          },
+          "note": {
+            "description": "Optional note shown in WorthTrail.",
+            "maxLength": 500,
+            "type": "string"
+          }
+        },
+        "required": [
+          "asset_id"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "record_reconciliation",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "batch_id": {
+            "description": "Unique, stable statement or correction ID.",
+            "type": "string"
+          },
+          "cash_entries": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "amount": {
+                  "type": "number"
+                },
+                "cash_account_id": {
+                  "description": "Cash account for a new adjustment.",
+                  "type": "string"
+                },
+                "cash_entry_id": {
+                  "description": "Existing manual cash adjustment to edit.",
+                  "type": "string"
+                },
+                "date": {
+                  "description": "When it happened: ISO 8601 (local time if no offset), or YYYY-MM-DD for noon that day. Defaults to now. Cannot be in the future.",
+                  "type": "string"
+                },
+                "note": {
+                  "description": "Optional note shown in WorthTrail.",
+                  "maxLength": 500,
+                  "type": "string"
+                },
+                "reference": {
+                  "description": "Unique, stable ID for a new adjustment.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "amount",
+                "date"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "confirmation": {
+            "description": "The code from this tool's preview. Omit it to get the preview.",
+            "type": "string"
+          },
+          "date": {
+            "description": "Statement cutoff day for the cash preview.",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "type": "string"
+          },
+          "dividend_edits": {
+            "items": {
+              "description": "Cash-dividend arguments from update_dividend_record, without confirmation or accept_provider_revision.",
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "dividends": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "asset_id": {
+                  "description": "Open or closed holding.",
+                  "type": "string"
+                },
+                "cash_account_id": {
+                  "description": "Cash receipt account. Omit for income only.",
+                  "type": "string"
+                },
+                "currency": {
+                  "description": "ISO currency code to report amounts in. Defaults to the user's base currency.",
+                  "type": "string"
+                },
+                "eligible_quantity": {
+                  "exclusiveMinimum": 0,
+                  "type": "number"
+                },
+                "ex_dividend_date": {
+                  "description": "Ex-dividend date as shown on the statement.",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                  "type": "string"
+                },
+                "existing_cash_entry_ids": {
+                  "description": "Existing manual adjustments for gross, withholding and fees, in that order. Omit zero legs.",
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "fees": {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                "gross_amount": {
+                  "exclusiveMinimum": 0,
+                  "type": "number"
+                },
+                "kind": {
+                  "enum": [
+                    "regular",
+                    "special"
+                  ],
+                  "type": "string"
+                },
+                "payment_date": {
+                  "description": "Payment date as shown on the statement.",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                  "type": "string"
+                },
+                "record_id": {
+                  "description": "Existing provider record to replace if necessary.",
+                  "type": "string"
+                },
+                "reference": {
+                  "description": "Unique, stable dividend ID.",
+                  "type": "string"
+                },
+                "withholding_amount": {
+                  "minimum": 0,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "asset_id",
+                "reference",
+                "ex_dividend_date",
+                "payment_date",
+                "gross_amount",
+                "withholding_amount"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "expected_cash": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "description": "Cash account ID to expected ending balance.",
+            "type": "object"
+          },
+          "repair_closed_dividends": {
+            "description": "Ignore unedited provider records whose ex-day is after the close. Applies to all holdings unless tag_id is given.",
+            "type": "boolean"
+          },
+          "tag_id": {
+            "description": "Restrict affected assets and accounts to this tag from list_tags.",
+            "type": "string"
+          },
+          "time_zone": {
+            "description": "Statement IANA time zone, such as America/New_York.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "batch_id"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "record_sell",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "asset_id": {
+            "description": "The holding, from list_positions.",
+            "type": "string"
+          },
+          "cash_account_id": {
+            "description": "Optional cash account in the same currency that pays for a buy or receives a sale.",
+            "type": "string"
+          },
+          "confirmation": {
+            "description": "The code from this tool's preview. Omit it to get the preview.",
+            "type": "string"
+          },
+          "date": {
+            "description": "When it happened: ISO 8601 (local time if no offset), or YYYY-MM-DD for noon that day. Defaults to now. Cannot be in the future.",
+            "type": "string"
+          },
+          "fee": {
+            "description": "Optional transaction fee (commission/tax) in the holding's currency. Adds to buy cost basis and cash outflow; subtracts from sell realized gain and cash proceeds. Requires price.",
+            "minimum": 0,
+            "type": "number"
+          },
+          "note": {
+            "description": "Optional note shown in WorthTrail.",
+            "maxLength": 500,
+            "type": "string"
+          },
+          "price": {
+            "description": "Optional price per unit in the holding's currency. Without it the holding changes but its average cost does not, and a sale records no realized gain. Required with cash_account_id.",
+            "minimum": 0,
+            "type": "number"
+          },
+          "quantity": {
+            "description": "Units traded.",
+            "exclusiveMinimum": 0,
+            "type": "number"
+          }
+        },
+        "required": [
+          "asset_id",
+          "quantity"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "record_statement_dividend",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "asset_id": {
+            "description": "Open or closed holding.",
+            "type": "string"
+          },
+          "cash_account_id": {
+            "description": "Cash receipt account. Omit for income only.",
+            "type": "string"
+          },
+          "confirmation": {
+            "description": "The code from this tool's preview. Omit it to get the preview.",
+            "type": "string"
+          },
+          "currency": {
+            "description": "ISO currency code to report amounts in. Defaults to the user's base currency.",
+            "type": "string"
+          },
+          "eligible_quantity": {
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "ex_dividend_date": {
+            "description": "Ex-dividend date as shown on the statement.",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "type": "string"
+          },
+          "existing_cash_entry_ids": {
+            "description": "Existing manual adjustments for gross, withholding and fees, in that order. Omit zero legs.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "fees": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "gross_amount": {
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "kind": {
+            "enum": [
+              "regular",
+              "special"
+            ],
+            "type": "string"
+          },
+          "payment_date": {
+            "description": "Payment date as shown on the statement.",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "type": "string"
+          },
+          "record_id": {
+            "description": "Existing provider record to replace if necessary.",
+            "type": "string"
+          },
+          "reference": {
+            "description": "Unique, stable dividend ID.",
+            "type": "string"
+          },
+          "withholding_amount": {
+            "minimum": 0,
+            "type": "number"
+          }
+        },
+        "required": [
+          "asset_id",
+          "reference",
+          "ex_dividend_date",
+          "payment_date",
+          "gross_amount",
+          "withholding_amount"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "record_unit_yield",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "asset_id": {
+            "description": "A holding, from list_positions.",
+            "type": "string"
+          },
+          "confirmation": {
+            "description": "The code from this tool's preview. Omit it to get the preview.",
+            "type": "string"
+          },
+          "date": {
+            "description": "When it happened: ISO 8601 (local time if no offset), or YYYY-MM-DD for noon that day. Defaults to now. Cannot be in the future.",
+            "type": "string"
+          },
+          "note": {
+            "description": "Optional note shown in WorthTrail.",
+            "maxLength": 500,
+            "type": "string"
+          },
+          "quantity": {
+            "description": "Units received.",
+            "exclusiveMinimum": 0,
+            "type": "number"
+          }
+        },
+        "required": [
+          "asset_id",
+          "quantity"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "save_investment_plan",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "amount": {
+            "description": "Money per purchase, or units with fixed_quantity. Required for a new plan.",
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "amount_mode": {
+            "description": "Invest a fixed amount of money (default) or buy a fixed number of units.",
+            "enum": [
+              "fixed_amount",
+              "fixed_quantity"
+            ],
+            "type": "string"
+          },
+          "asset_id": {
+            "description": "The position to buy, from list_positions. Required for a new plan.",
+            "type": "string"
+          },
+          "cash_account_id": {
+            "description": "Optional cash account in the same currency that pays; null removes it when editing.",
+            "type": "string"
+          },
+          "confirmation": {
+            "description": "The code from this tool's preview. Omit it to get the preview.",
+            "type": "string"
+          },
+          "day_of_month": {
+            "description": "For monthly; a shorter month uses its last day. Defaults to the start date's day.",
+            "maximum": 31,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "end_date": {
+            "description": "Optional last day, YYYY-MM-DD; null removes it when editing.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "fixed_price": {
+            "description": "Buy at this price every time instead of the market price. Required for manually valued assets.",
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "frequency": {
+            "description": "Required for a new plan.",
+            "enum": [
+              "daily",
+              "weekly",
+              "biweekly",
+              "monthly"
+            ],
+            "type": "string"
+          },
+          "plan_id": {
+            "description": "Optional plan to edit, from list_recurring_plans.",
+            "type": "string"
+          },
+          "start_date": {
+            "description": "First day, YYYY-MM-DD; today or later. Defaults to today for a new plan.",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "type": "string"
+          },
+          "time": {
+            "description": "Local time HH:mm. Defaults to 09:00.",
+            "pattern": "^\\d{2}:\\d{2}$",
+            "type": "string"
+          },
+          "weekday": {
+            "description": "1 is Sunday … 7 is Saturday, for weekly and biweekly. Defaults to the start date's weekday.",
+            "maximum": 7,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "save_repayment_plan",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "allows_negative_cash": {
+            "description": "Keep paying when the cash account would go below zero. Defaults to false.",
+            "type": "boolean"
+          },
+          "amount": {
+            "description": "Amount repaid each time. Required for a new plan.",
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "cash_account_id": {
+            "description": "Optional cash account in the same currency that pays; null removes it when editing.",
+            "type": "string"
+          },
+          "confirmation": {
+            "description": "The code from this tool's preview. Omit it to get the preview.",
+            "type": "string"
+          },
+          "day_of_month": {
+            "description": "For monthly; a shorter month uses its last day. Defaults to the start date's day.",
+            "maximum": 31,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "end_date": {
+            "description": "Optional last day, YYYY-MM-DD; null removes it when editing.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "frequency": {
+            "description": "Required for a new plan.",
+            "enum": [
+              "daily",
+              "weekly",
+              "biweekly",
+              "monthly"
+            ],
+            "type": "string"
+          },
+          "liability_id": {
+            "description": "From list_liabilities. Required for a new plan.",
+            "type": "string"
+          },
+          "plan_id": {
+            "description": "Optional plan to edit, from list_recurring_plans.",
+            "type": "string"
+          },
+          "start_date": {
+            "description": "First day, YYYY-MM-DD; today or later. Defaults to today for a new plan.",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "type": "string"
+          },
+          "time": {
+            "description": "Local time HH:mm. Defaults to 09:00.",
+            "pattern": "^\\d{2}:\\d{2}$",
+            "type": "string"
+          },
+          "weekday": {
+            "description": "1 is Sunday … 7 is Saturday, for weekly and biweekly. Defaults to the start date's weekday.",
+            "maximum": 7,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "save_tag_group",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "confirmation": {
+            "description": "The code from this tool's preview. Omit it to get the preview.",
+            "type": "string"
+          },
+          "group_id": {
+            "description": "Optional group to edit, from list_tags.",
+            "type": "string"
+          },
+          "name": {
+            "description": "Group name, such as Account or Risk.",
+            "maxLength": 50,
+            "minLength": 1,
+            "type": "string"
+          },
+          "tags": {
+            "description": "The group's tags, in order.",
+            "items": {
+              "maxLength": 50,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 50,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "name",
+          "tags"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "search_assets",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "currency": {
+            "description": "ISO currency code to report amounts in. Defaults to the user's base currency.",
+            "type": "string"
+          },
+          "query": {
+            "description": "A symbol or name, such as AAPL, D or 贵州茅台.",
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          },
+          "source": {
+            "description": "Optional data source filter to search only that source.",
+            "enum": [
+              "yahooFinance",
+              "webull",
+              "binance",
+              "okx",
+              "twse",
+              "sinaFinance",
+              "bankWealth"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "search_option_chain",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "expiration": {
+            "description": "Optional expiration date (YYYY-MM-DD). Omit to list available expirations and the nearest chain.",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "type": "string"
+          },
+          "max_strike": {
+            "description": "Optional maximum strike price filter.",
+            "minimum": 0,
+            "type": "number"
+          },
+          "min_strike": {
+            "description": "Optional minimum strike price filter.",
+            "minimum": 0,
+            "type": "number"
+          },
+          "side": {
+            "description": "Optional filter for call or put contracts.",
+            "enum": [
+              "call",
+              "put"
+            ],
+            "type": "string"
+          },
+          "source": {
+            "description": "Option data source. Defaults to yahooFinance.",
+            "enum": [
+              "yahooFinance",
+              "webull"
+            ],
+            "type": "string"
+          },
+          "underlying": {
+            "description": "Underlying ticker symbol, such as AMD, KO, META or AAPL.",
+            "maxLength": 30,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "underlying"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "set_base_currency",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "confirmation": {
+            "description": "The code from this tool's preview. Omit it to get the preview.",
+            "type": "string"
+          },
+          "currency": {
+            "description": "ISO 4217 currency code, such as USD or CNY.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "currency"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "set_dividend_basis_tag_group",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "confirmation": {
+            "description": "The code from this tool's preview. Omit it to get the preview.",
+            "type": "string"
+          },
+          "tag_group_id": {
+            "description": "From list_tags; null for none.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "tag_group_id"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "set_dividend_ignored",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "confirmation": {
+            "description": "The code from this tool's preview. Omit it to get the preview.",
+            "type": "string"
+          },
+          "ignored": {
+            "type": "boolean"
+          },
+          "record_id": {
+            "description": "From list_dividends.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "record_id",
+          "ignored"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "set_liability_balance",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "balance": {
+            "description": "The amount owed on that date.",
+            "minimum": 0,
+            "type": "number"
+          },
+          "confirmation": {
+            "description": "The code from this tool's preview. Omit it to get the preview.",
+            "type": "string"
+          },
+          "date": {
+            "description": "When it happened: ISO 8601 (local time if no offset), or YYYY-MM-DD for noon that day. Defaults to now. Cannot be in the future.",
+            "type": "string"
+          },
+          "liability_id": {
+            "description": "From list_liabilities.",
+            "type": "string"
+          },
+          "note": {
+            "description": "Optional note shown in WorthTrail.",
+            "maxLength": 500,
+            "type": "string"
+          }
+        },
+        "required": [
+          "liability_id",
+          "balance"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "set_plan_state",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "confirmation": {
+            "description": "The code from this tool's preview. Omit it to get the preview.",
+            "type": "string"
+          },
+          "plan_id": {
+            "description": "From list_recurring_plans.",
+            "type": "string"
+          },
+          "state": {
+            "enum": [
+              "paused",
+              "active",
+              "ended"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "plan_id",
+          "state"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "settle_term_deposit",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "asset_id": {
+            "description": "The deposit's asset_id, from list_term_deposits.",
+            "type": "string"
+          },
+          "cash_account_id": {
+            "description": "Optional cash account in the same currency that receives the money.",
+            "type": "string"
+          },
+          "confirmation": {
+            "description": "The code from this tool's preview. Omit it to get the preview.",
+            "type": "string"
+          },
+          "date": {
+            "description": "When it happened: ISO 8601 (local time if no offset), or YYYY-MM-DD for noon that day. Defaults to now. Cannot be in the future.",
+            "type": "string"
+          },
+          "fee": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "interest": {
+            "description": "Interest received with it.",
+            "minimum": 0,
+            "type": "number"
+          },
+          "kind": {
+            "enum": [
+              "maturity",
+              "full_withdrawal",
+              "partial_withdrawal"
+            ],
+            "type": "string"
+          },
+          "note": {
+            "description": "Optional note shown in WorthTrail.",
+            "maxLength": 500,
+            "type": "string"
+          },
+          "penalty": {
+            "description": "Early-withdrawal penalty, if any.",
+            "minimum": 0,
+            "type": "number"
+          },
+          "principal": {
+            "description": "Principal taken out; defaults to all of it. Required for partial_withdrawal.",
+            "exclusiveMinimum": 0,
+            "type": "number"
+          }
+        },
+        "required": [
+          "asset_id",
+          "kind"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "undo_agent_change",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "change_id": {
+            "description": "From list_agent_changes.",
+            "type": "string"
+          },
+          "confirmation": {
+            "description": "The code from this tool's preview. Omit it to get the preview.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "change_id"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "update_asset",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "added_date": {
+            "description": "When you started holding the asset (a cash account's balance start), ISO 8601 or YYYY-MM-DD (noon local time). It can move earlier, or later only up to its first trade or cash entry. Moving it does not move the trade that opened the position; change that with update_transaction.",
+            "type": "string"
+          },
+          "asset_id": {
+            "description": "From list_positions.",
+            "type": "string"
+          },
+          "confirmation": {
+            "description": "The code from this tool's preview. Omit it to get the preview.",
+            "type": "string"
+          },
+          "name": {
+            "description": "New name. For a market asset an empty string goes back to the market name.",
+            "maxLength": 100,
+            "type": "string"
+          },
+          "notes": {
+            "description": "Optional notes shown in WorthTrail.",
+            "maxLength": 500,
+            "type": "string"
+          },
+          "tags": {
+            "additionalProperties": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "description": "Optional tags as {\"tag group\": \"tag\"}, by name or id from list_tags; null clears a group and groups left out keep their tag. A group or tag that does not exist yet is created first with save_tag_group.",
+            "type": "object"
+          }
+        },
+        "required": [
+          "asset_id"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "update_cash_transaction",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "amount": {
+            "description": "New amount in this entry's currency (signed for manualAdjustment, >= 0 for openingBalance, > 0 for transfers/FX).",
+            "type": "number"
+          },
+          "confirmation": {
+            "description": "The code from this tool's preview. Omit it to get the preview.",
+            "type": "string"
+          },
+          "date": {
+            "description": "When it happened: ISO 8601 (local time if no offset), or YYYY-MM-DD for noon that day. Defaults to now. Cannot be in the future.",
+            "type": "string"
+          },
+          "fee": {
+            "description": "For transfers or FX exchanges only: new fee amount in the fee account's currency; null or 0 removes the attached fee.",
+            "minimum": 0,
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "note": {
+            "description": "Optional note shown in WorthTrail.",
+            "maxLength": 500,
+            "type": "string"
+          },
+          "received_amount": {
+            "description": "For cross-currency FX exchanges only: new amount received in the destination currency.",
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "sent_amount": {
+            "description": "For cross-currency FX exchanges only: new amount sent in the source currency.",
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "transaction_id": {
+            "description": "A cash entry id from list_transactions.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "transaction_id"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "update_closing_record",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "asset_id": {
+            "description": "A closed position, from list_closed_positions.",
+            "type": "string"
+          },
+          "confirmation": {
+            "description": "The code from this tool's preview. Omit it to get the preview.",
+            "type": "string"
+          },
+          "date": {
+            "description": "When it happened: ISO 8601 (local time if no offset), or YYYY-MM-DD for noon that day. Defaults to now. Cannot be in the future.",
+            "type": "string"
+          },
+          "fee": {
+            "description": "Updated closing transaction fee in the position's currency; pass null to clear. Only applies when a closing trade exists.",
+            "minimum": 0,
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "note": {
+            "description": "Optional note shown in WorthTrail.",
+            "maxLength": 500,
+            "type": "string"
+          },
+          "price": {
+            "description": "Updated closing price per unit in the position's currency.",
+            "minimum": 0,
+            "type": "number"
+          }
+        },
+        "required": [
+          "asset_id"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "update_dividend_default",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "cash_accounts": {
+            "additionalProperties": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "description": "Currency code → cash account id in that currency, or null to clear it. Currencies left out keep theirs.",
+            "type": "object"
+          },
+          "confirmation": {
+            "description": "The code from this tool's preview. Omit it to get the preview.",
+            "type": "string"
+          },
+          "default_id": {
+            "description": "A tag id of the basis tag group, or untagged; from get_dividend_settings.",
+            "type": "string"
+          },
+          "receipt_method": {
+            "enum": [
+              "cash",
+              "reinvested"
+            ],
+            "type": "string"
+          },
+          "update_existing_records": {
+            "description": "Also recalculate existing records at the previous rate. Defaults to false.",
+            "type": "boolean"
+          },
+          "withholding_rate": {
+            "description": "A fraction; null withholds nothing.",
+            "maximum": 1,
+            "minimum": 0,
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "default_id"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "update_dividend_record",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "accept_provider_revision": {
+            "description": "Take the data source's newer values instead; pass nothing else.",
+            "type": "boolean"
+          },
+          "amount_per_unit": {
+            "description": "Dividend per unit before tax, in the record's currency.",
+            "minimum": 0,
+            "type": "number"
+          },
+          "cash_account_id": {
+            "description": "With cash: the cash account it is paid into, in the record's currency; null records it as income only. A receipt that differs from the holding's setting applies to this record alone.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "confirmation": {
+            "description": "The code from this tool's preview. Omit it to get the preview.",
+            "type": "string"
+          },
+          "eligible_quantity": {
+            "description": "Units that qualified on the ex-dividend day.",
+            "minimum": 0,
+            "type": "number"
+          },
+          "fees": {
+            "description": "Exact fees on a statement dividend.",
+            "minimum": 0,
+            "type": "number"
+          },
+          "gross_amount": {
+            "description": "Exact total on a statement dividend.",
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "payment_date": {
+            "description": "The payment day.",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "type": "string"
+          },
+          "receipt_method": {
+            "enum": [
+              "cash",
+              "reinvested"
+            ],
+            "type": "string"
+          },
+          "record_id": {
+            "description": "From list_dividends.",
+            "type": "string"
+          },
+          "reinvested_quantity": {
+            "description": "With reinvested: the units it bought; null works them out from the payment day's close.",
+            "exclusiveMinimum": 0,
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "withholding_amount": {
+            "description": "Exact tax on a statement dividend.",
+            "minimum": 0,
+            "type": "number"
+          },
+          "withholding_rate": {
+            "description": "Tax withheld, as a fraction (0.1 is 10 %).",
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number"
+          }
+        },
+        "required": [
+          "record_id"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "update_dividend_setting",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "asset_id": {
+            "description": "A holding with dividends, from get_dividend_settings.",
+            "type": "string"
+          },
+          "cash_account_id": {
+            "description": "With cash: the account in the holding's currency; null records dividends as income only.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "confirmation": {
+            "description": "The code from this tool's preview. Omit it to get the preview.",
+            "type": "string"
+          },
+          "receipt_method": {
+            "enum": [
+              "cash",
+              "reinvested"
+            ],
+            "type": "string"
+          },
+          "update_existing_records": {
+            "description": "Also recalculate existing records at the previous rate. Defaults to false (future dividends only).",
+            "type": "boolean"
+          },
+          "withholding_rate": {
+            "description": "A fraction; null withholds nothing.",
+            "maximum": 1,
+            "minimum": 0,
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "asset_id"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "update_fire_settings",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "annual_contribution": {
+            "description": "Added each year, in the base currency; null is automatic (what came in from outside over the past twelve months).",
+            "minimum": 0,
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "annual_spending": {
+            "description": "What a year costs, in the base currency.",
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "birth_year": {
+            "description": "With plan_to_age, plan to that age; both null to plan by the withdrawal rate alone.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "confirmation": {
+            "description": "The code from this tool's preview. Omit it to get the preview.",
+            "type": "string"
+          },
+          "expected_return": {
+            "description": "Yearly return as a fraction, for the projection only.",
+            "exclusiveMinimum": -1,
+            "maximum": 1,
+            "type": "number"
+          },
+          "include_dividends": {
+            "description": "Count the next twelve months' dividends as passive income.",
+            "type": "boolean"
+          },
+          "include_interest": {
+            "description": "Count the next twelve months' term-deposit interest as passive income.",
+            "type": "boolean"
+          },
+          "plan_to_age": {
+            "description": "The age to plan to; must be ahead.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "withdrawal_rate": {
+            "description": "A fraction; 0.04 is the 4 % rule. The page offers 0.03, 0.035 and 0.04, and any other rate.",
+            "exclusiveMaximum": 1,
+            "exclusiveMinimum": 0,
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "update_liability",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "confirmation": {
+            "description": "The code from this tool's preview. Omit it to get the preview.",
+            "type": "string"
+          },
+          "liability_id": {
+            "description": "From list_liabilities.",
+            "type": "string"
+          },
+          "name": {
+            "description": "New name.",
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          },
+          "notes": {
+            "description": "Optional notes shown in WorthTrail.",
+            "maxLength": 500,
+            "type": "string"
+          },
+          "start_date": {
+            "description": "Opening balance start time: ISO 8601 (local time without an offset), or YYYY-MM-DD for noon. Omit to keep the current start. Cannot be later than now, the first subsequent entry or any automatic repayment plan start.",
+            "type": "string"
+          },
+          "tags": {
+            "additionalProperties": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "description": "Optional tags as {\"tag group\": \"tag\"}, by name or id from list_tags; null clears a group and groups left out keep their tag. A group or tag that does not exist yet is created first with save_tag_group.",
+            "type": "object"
+          }
+        },
+        "required": [
+          "liability_id"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "update_transaction",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "description": "Defaults to the current one. Not for a holding correction.",
+            "enum": [
+              "buy",
+              "sell"
+            ],
+            "type": "string"
+          },
+          "average_cost": {
+            "description": "A holding correction's average cost per unit; null leaves it to be worked out at the market price. Only for a holding correction.",
+            "minimum": 0,
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "confirmation": {
+            "description": "The code from this tool's preview. Omit it to get the preview.",
+            "type": "string"
+          },
+          "date": {
+            "description": "When it happened: ISO 8601 (local time if no offset), or YYYY-MM-DD for noon that day. Defaults to now. Cannot be in the future.",
+            "type": "string"
+          },
+          "fee": {
+            "description": "Transaction fee in the asset's currency; null or 0 clears it. Defaults to the current fee. Not for a holding correction.",
+            "minimum": 0,
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "note": {
+            "description": "Optional note shown in WorthTrail.",
+            "maxLength": 500,
+            "type": "string"
+          },
+          "price": {
+            "description": "Price per unit in the asset's currency; null clears it. Defaults to the current price. Not for a holding correction.",
+            "minimum": 0,
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "quantity": {
+            "description": "A trade's units (above zero), or the holding a correction sets. Defaults to the current one.",
+            "type": "number"
+          },
+          "transaction_id": {
+            "description": "A buy, sell or holding correction, from list_transactions.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "transaction_id"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "upload_backup",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "confirmation": {
+            "description": "The code from this tool's preview. Omit it to get the preview.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      }
+    }
+  ]
+}

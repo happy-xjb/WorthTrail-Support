@@ -1,0 +1,330 @@
+{
+  "guides/ai-investment-tracker": {
+    "title": "AI 股票基金投资记账：从一句话到成交记录 | WorthTrail",
+    "h1": "让 AI 帮你记一笔股票或基金交易",
+    "description": "用自然语言说明买卖方向、成交份额、价格和手续费，让 AI 匹配已有持仓、预览现金变动，经你同意后记入投资账本。",
+    "lead": "可以把一笔已成交的股票买卖或基金申赎告诉 AI。客户端整理成交信息，WorthTrail 计算持仓和现金如何变化。你核对预览并同意后，这笔记录才会进入账本，与存款、现金和负债一起计入净资产。",
+    "sections": [
+      {
+        "heading": "先找齐成交凭证上的数字",
+        "body": "<p>股票看成交日期、股数、成交价和费用。场外基金看确认份额和成交净值。只有银行卡扣款金额时，申购费和待确认份额都可能影响结果。请先让客户端列出缺少的字段，拿到确认单后再记。</p>"
+      },
+      {
+        "heading": "用一句话记录股票买入",
+        "body": "<ol><li>打开「设置 → Agent 访问」并连接客户端。先让它列出持仓，按证券代码、币种和券商标签确认是哪一笔。新持仓需先建仓。</li><li>例如对已有美元持仓说「6 月 2 日每股 125 美元买入 10 股，佣金 1 美元，从美元现金账户结算，先给我看预览」。客户端用持仓 ID、日期、数量、单价、费用和现金账户 ID 调用 <code>record_buy</code>。</li><li>核对持仓增加 10 股，普通股票这笔支出合计 1,251 美元。你在对话里同意后，客户端带上确认码提交，再用 <code>list_transactions</code> 核对实际记录。</li></ol>"
+      },
+      {
+        "heading": "申购与赎回怎样记",
+        "body": "<p>对已有人民币基金说「按确认净值 1.25 元申购 800 份，申购费 2 元」或「按 1.30 元赎回 300 份，赎回费 1 元」，并附实际成交日期。前者用 <code>record_buy</code>，后者用 <code>record_sell</code>。赎回日须有足够份额。两笔可以分别预览，也可以放进一个批次。</p>"
+      }
+    ],
+    "faq": [
+      [
+        "能直接给 AI 发成交截图吗？",
+        "取决于所用客户端能读取哪些图片或文件。让它先列出识别结果和不确定项。MCP 接收结构化参数。App 自带的本地截图识别用于导入持仓。"
+      ],
+      [
+        "会向券商发起申购或下单吗？",
+        "不会。这里记录的是你已经完成的交易，影响 WorthTrail 账本。公开行情另行更新。"
+      ]
+    ],
+    "related": [
+      "mcp",
+      "guides/bulk-investment-transactions",
+      "guides/investment-performance",
+      "mcp/tools/transactions",
+      "changelog"
+    ],
+    "availability": "Mac 从 1.4.64 起支持原生交易批次，iPhone 和 iPad 从 1.4.65 起支持局域网连接。规则按 {version} 核对。"
+  },
+  "guides/bulk-investment-transactions": {
+    "title": "股票基金历史交易批量录入与交割单核对 | WorthTrail",
+    "h1": "把历史交割单整理成一批投资交易",
+    "description": "了解持仓 CSV、券商持仓截图和交割单的不同录入方式。通过 AI 客户端整理交易，按批预览最多 100 笔，核对成交、费用和现金。",
+    "lead": "交割单里有连续多笔成交时，可以让能读取该文件的 AI 客户端先整理流水，再调用 WorthTrail 的原生批量工具。每批 1–100 笔，核对整批预览后确认一次。只有当前持仓表时，可以直接使用 App 的 CSV 或持仓截图导入。",
+    "sections": [
+      {
+        "heading": "先分清持仓表和历史流水",
+        "body": "<p>持仓表回答某一天持有多少份、成本是多少。在「批量导入」里映射 CSV 列或检查本地识别出的持仓即可。交割单记录每天买卖、费用及资金进出，把文件交给支持该格式的客户端，让它先列逐笔明细。MCP 接收明细对象，没有直接上传券商 PDF 的参数。</p>"
+      },
+      {
+        "heading": "从期初余额开始补录",
+        "body": "<ol><li>先建立首笔成交前的真实持仓与现金余额，匹配券商标签和币种。用已有流水排重。直接在今天的持仓数量上再加过去的买入，会把份额算两次。</li><li>让客户端按成交时间排好顺序，列出方向、数量、成交价、手续费和结算账户。看不清的行单独列出。已随买卖计入的佣金无需再记一次费用。</li><li>每批最多 100 行。<code>record_batch_transactions</code> 支持买入、卖出、现金存取、现金利息、独立费用及现金划转。分红需用股息或对账工具单独处理。</li><li>核对每行预览后确认整批，再比较期末份额与现金余额。超出 100 行时分批。依赖前一笔新状态的交易若预检失败，可先确认并核对前一批，再预览下一批。</li></ol>"
+      },
+      {
+        "heading": "三行交割单如何落账",
+        "body": "<p>例如某美元账户以 80 美元买入 5 份 ETF，另扣托管费 2 美元，收到现金利息 4 美元。对应一笔关联美元现金账户的买入、一笔现金费用、一笔利息。这三行的现金净变动应为 −398 美元。请逐项核对实际凭证。</p>"
+      },
+      {
+        "heading": "出错或超时时怎样处理",
+        "body": "<p>预检发现错误会列出行号，整批没有确认码。修正后重新预览。提交中某行抛错时，处理器恢复本批提交前的组合状态。成功后可用一个变更 ID 撤销整批。普通批量工具没有通用幂等键；如果响应超时，先查变更日志与流水，再决定是否补录。跨批次不提供整体回滚或崩溃恢复保证。</p>"
+      }
+    ],
+    "faq": [
+      [
+        "能让 AI 补录过去几年的交易吗？",
+        "可以。成交日期不能早于对应持仓的建仓日期。先还原期初持仓和余额，再按对账周期补录，逐期核对。"
+      ],
+      [
+        "一个确认码能覆盖整个文件吗？",
+        "一个码对应同一工具、同一组参数的一次批量调用。一个文件若拆成多批或使用分红等其他工具，每次写入都要单独核对。"
+      ]
+    ],
+    "related": [
+      "guides/ai-investment-tracker",
+      "mcp/tools/transactions",
+      "mcp/tools/income",
+      "guides/claude-mcp-net-worth-tracker",
+      "guides/codex-investment-tracking",
+      "changelog"
+    ],
+    "availability": "Mac 从 1.4.64 起支持原生交易批次，iPhone 和 iPad 从 1.4.65 起支持局域网连接。规则按 {version} 核对。"
+  },
+  "guides/multi-account-portfolio": {
+    "title": "多平台股票基金资产汇总与多券商持仓管理 | WorthTrail",
+    "h1": "把不同券商和基金平台的资产汇总到一处",
+    "description": "用账户标签区分多平台持仓与现金，以主币种统一查看总资产和净资产，保留各券商持仓成本，无需绑定账户。",
+    "lead": "可以把不同券商的股票、基金平台的份额、银行存款和贷款放在同一个总览里。账户标签标记每笔资产放在哪里，系统按主币种汇总市值。你决定何时更新持仓数量或补录交易。",
+    "sections": [
+      {
+        "heading": "按账户建立视图",
+        "body": "<ol><li>创建一个账户标签组，为每个券商、银行或基金平台设置标签。每笔持仓和结算现金只录一次，贷款单独记在负债里。</li><li>同一只 ETF 在两个券商持有且成本不同，可以分成两笔持仓，各自加标签。通过 MCP 建仓时，先核对已有同代码持仓，再决定是否允许重复代码。</li><li>选择主币种，在总览看资产和负债，再按账户标签查看各组。自己两个现金账户之间的划转可以记作一笔关联转账。</li></ol>"
+      },
+      {
+        "heading": "两个账户怎么核对",
+        "body": "<p>把美元 ETF 和美元现金标记为「券商 A」，人民币基金和现金标记为「平台 B」。汇总用同一主币种，单笔仍能核对原币份额和成本。加入定存和未还贷款后，可查看家庭净资产。让 AI 先用 <code>list_tags</code> 找到账户标签组，再用 <code>get_allocation</code> 查看各账户的资产、负债和净额。</p>"
+      }
+    ],
+    "faq": [
+      [
+        "券商里的新成交会自动出现吗？",
+        "你需要录入或导入成交。自动更新行情会重估已录入的持仓。可选的私人 iCloud 同步则在自己的 Apple 设备之间同步 WorthTrail 账本。"
+      ],
+      [
+        "有没有单独查询券商账户的工具？",
+        "账户视图由标签组、持仓 ID 和现金账户 ID 组成。MCP 可以查询这些数据及分组汇总，没有券商登录接口。"
+      ]
+    ],
+    "related": [
+      "guides/investment-performance",
+      "guides/no-bank-login-net-worth-tracker",
+      "guides/ai-investment-tracker",
+      "mcp/tools/portfolio"
+    ],
+    "availability": "本文按 WorthTrail {version} 核对，适用于 iOS/iPadOS 17 及以上和 macOS 14 及以上。"
+  },
+  "guides/investment-performance": {
+    "title": "投资持仓与收益记账：成本、已实现和浮动盈亏 | WorthTrail",
+    "h1": "看清股票基金持仓、成本与交易盈亏",
+    "description": "从买卖成交价与费用追踪持仓成本、已实现和浮动盈亏，按期间查看收益日历，理解入金、汇率与净资产变化之间的关系。",
+    "lead": "持仓告诉你现在有多少，成本和已成交记录用来计算赚亏。WorthTrail 将卖出的已实现盈亏、剩余持仓的浮动盈亏和按日累计的期间收益分别展示。",
+    "sections": [
+      {
+        "heading": "卖出后还剩多少成本",
+        "body": "<p>假设 10 股的单位成本为 100 美元，按每股 110 美元卖出 4 股，卖出手续费 2 美元。在没有其他调整的情况下，这笔已实现收益是 38 美元。剩下 6 股，若报价仍为 110 美元，浮动收益为 60 美元。后续股价影响的是剩余持仓。</p>"
+      },
+      {
+        "heading": "从账本找到相应数字",
+        "body": "<ol><li>填好期初份额和成本，按实际成交价、手续费记录买卖。只有数量的卖出记录无法计算该次已实现收益。</li><li>打开「盈亏表现」，按需要查看成本、收益日历或期间曲线。对比时确认统计范围、日期与币种一致。</li><li>通过 MCP，<code>get_cost_basis</code> 可以查看有成本记录的持仓与已平仓结果；<code>get_daily_earnings</code> 查看日历盈亏；<code>get_performance</code> 选 <code>1M</code> 可查近一个月表现。</li></ol>"
+      },
+      {
+        "heading": "入金之后为什么净资产和收益不同",
+        "body": "<p>新增本金会提高余额，计算期间收益时会调整资金流入流出的影响。净资产还会受到负债和外币折算的影响。与券商核对时，同时检查币种、历史价格是否齐全和报告期间。</p>"
+      }
+    ],
+    "faq": [
+      [
+        "为什么有市值却没有盈亏？",
+        "没有记录成本的资产可以有市值，但不能据此推算买入成本。成本页会单列有成本的持仓；历史记录不足时，区间变化也可能为空。"
+      ]
+    ],
+    "related": [
+      "guides/multi-account-portfolio",
+      "guides/ai-investment-tracker",
+      "mcp/tools/portfolio",
+      "changelog"
+    ],
+    "availability": "本文按 WorthTrail {version} 核对，适用于 iOS/iPadOS 17 及以上和 macOS 14 及以上。"
+  },
+  "guides/claude-mcp-net-worth-tracker": {
+    "title": "Claude Code 投资记账教程：查询持仓与确认成交 | WorthTrail",
+    "h1": "用 Claude Code 查询资产并记一笔交易",
+    "description": "从 Mac 本机或 iPhone、iPad 局域网连接 Claude Code，先核对净资产，再预览并确认一笔股票买入或基金申购。",
+    "lead": "在能连接 WorthTrail 的电脑上运行 Claude Code。先问「我的总资产和负债各是多少」，确认读到了自己的账本，再按需开启记录变动。",
+    "sections": [
+      {
+        "heading": "在电脑上建立连接",
+        "body": "<ol><li>Mac 打开「Agent 访问」。iPhone 或 iPad 先允许本地网络权限，开启前台会话，停留在该页面，并与电脑连到同一可信 Wi-Fi 或个人热点。</li><li>从设置页复制端点和令牌。下面是 Mac 默认地址的示例。连接手机时改为手机上显示的完整网址，令牌替换为自己的值。</li><li>在 Claude Code 里用 <code>/mcp</code> 检查连接。先请它调用 <code>get_net_worth</code> 和 <code>list_positions</code>。</li></ol><pre><code>claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/mcp --header \"Authorization: Bearer YOUR_TOKEN\"</code></pre>"
+      },
+      {
+        "heading": "从查询到确认",
+        "body": "<p>先问「我的哪些基金有成本记录？」随后打开「允许 Agent 记录变动」，让它「给这笔持仓按每份 8.50 的成交价增加 12 份，先给我看预览」。核对持仓、成交日期、币种和现金账户。你同意后，Claude 用相同参数和确认码提交，再查该持仓的流水。</p>"
+      },
+      {
+        "heading": "Claude Desktop 与远程连接器",
+        "body": "<p>上述终端命令配置 Claude Code。Claude Desktop 聊天中的远程自定义连接器由 Anthropic 云端发起连接，无法直接访问你的回环或私网地址。请选能从本机访问端点的客户端运行方式。<a href=\"https://code.claude.com/docs/en/mcp\">Claude Code MCP 文档</a> · <a href=\"https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp\">Anthropic 连接器要求</a>。</p>"
+      }
+    ],
+    "faq": [
+      [
+        "手机显示了网址，为什么还是连不上？",
+        "使用页面显示的局域网地址和端口，保持前台会话，并确认令牌仍有效。在电脑上填 127.0.0.1 只会连到电脑自身。"
+      ]
+    ],
+    "related": [
+      "mcp",
+      "guides/bulk-investment-transactions",
+      "guides/codex-investment-tracking",
+      "mcp/tools/transactions"
+    ],
+    "availability": "Mac 从 1.4.64 起支持原生交易批次，iPhone 和 iPad 从 1.4.65 起支持局域网连接。规则按 {version} 核对。"
+  },
+  "guides/codex-investment-tracking": {
+    "title": "Codex MCP 投资记账教程：读取持仓与录入基金交易 | WorthTrail",
+    "h1": "用 Codex 核对持仓、录入股票基金交易",
+    "description": "配置 Codex 的本地 MCP 连接与令牌环境变量，查询持仓后，按确认份额预览基金赎回，再核查已记入的流水。",
+    "lead": "在本机运行的 Codex 可以通过 Streamable HTTP 查询 WorthTrail，也可以在授权后记录交易。电脑需要能访问本机 Mac 的回环地址，或 iPhone、iPad 正在运行的局域网会话。",
+    "sections": [
+      {
+        "heading": "配置本地 Codex",
+        "body": "<ol><li>打开 WorthTrail 的「Agent 访问」，复制端点，把令牌放入启动 Codex 时可读取的环境变量 <code>WORTHTRAIL_MCP_TOKEN</code>。</li><li>在用户配置文件 <code>~/.codex/config.toml</code> 中加入下方配置。连接 iPhone 或 iPad 时，将本机地址改为设备上显示的地址。令牌保存在自己的电脑上。</li><li>用 <code>codex mcp list</code> 检查配置，在本地会话中让 Codex 列出持仓与币种，先验证读取。</li></ol><pre><code>[mcp_servers.worthtrail]\nurl = \"http://127.0.0.1:47821/mcp\"\nbearer_token_env_var = \"WORTHTRAIL_MCP_TOKEN\"</code></pre>"
+      },
+      {
+        "heading": "预览一笔基金赎回",
+        "body": "<p>例如「找到平台 B 里的这只基金，按 1.20 元预览赎回 50 份，手续费 0.50 元」。Codex 用匹配到的 ID 调用 <code>record_sell</code>。检查成交日期、剩余份额和结算账户。允许写入后，在对话中明确确认，最后让它回查流水。</p><p>如需解析交割单，可将相关文件交给能读取该格式的客户端，先让它列出有疑问的行。<a href=\"https://developers.openai.com/codex/mcp/\">Codex MCP 配置文档</a>。</p>"
+      }
+    ],
+    "faq": [
+      [
+        "连接后能操作真实证券账户吗？",
+        "只能查询和更新你授权访问的 WorthTrail 账本。该服务没有券商下单权限。"
+      ],
+      [
+        "确认码过期怎么办？",
+        "检查会话与令牌，重新请求预览，核对后再用新确认码和原参数提交。"
+      ]
+    ],
+    "related": [
+      "mcp",
+      "guides/ai-investment-tracker",
+      "guides/bulk-investment-transactions",
+      "mcp/tools/transactions"
+    ],
+    "availability": "Mac 从 1.4.64 起支持原生交易批次，iPhone 和 iPad 从 1.4.65 起支持局域网连接。规则按 {version} 核对。"
+  },
+  "guides/no-bank-login-net-worth-tracker": {
+    "title": "本地优先的净资产管理：不绑银行卡也能追踪投资 | WorthTrail",
+    "h1": "不绑定银行卡，如何在本机管理资产",
+    "description": "用本地账本记录股票、基金、存款和负债，了解持仓截图识别、私人 iCloud 同步，以及连接外部 AI 时的数据范围。",
+    "lead": "WorthTrail 支持直接记录资产，不需要银行卡或券商登录凭据。组合数据通过 SwiftData 保存在设备上。你可以自行决定是否启用私人 iCloud 同步，以及是否让 AI 客户端读取账本。",
+    "sections": [
+      {
+        "heading": "建立自己的资产负债表",
+        "body": "<ol><li>先录入一笔现金、一只股票或基金和一项负债。已有较多持仓时，可映射持仓 CSV 的列，或让 App 在本地识别持仓截图，检查后再导入。</li><li>选择主币种，在总览查看合计。支持的标的和汇率可从行情源更新，房产等手动估值资产可自行录入估值。</li><li>需要离线副本时导出密码加密的本地备份。希望多台 Apple 设备共用账本时，可开启私人 iCloud 同步。</li></ol>"
+      },
+      {
+        "heading": "决定哪些数据交给 AI",
+        "body": "<p>「Agent 访问」默认关闭。连接后，所选客户端会收到你让它查询的结果。若使用云端模型，客户端可能根据其自身政策传送这些结果或你提供的文件。交割单中无关的信息可以先删去。只查余额时只需读取权限，需要记账时再开启写入。</p>"
+      }
+    ],
+    "faq": [
+      [
+        "不连券商能更新股价吗？",
+        "可以。行情和汇率更新依赖标的和币种。券商余额、份额和交易流水由你录入或导入。"
+      ],
+      [
+        "哪些设备可用？免费版有什么限制？",
+        "支持 iOS、iPadOS 17 及以上或 macOS 14 及以上。免费版允许资产、现金账户和负债合计 10 项，可使用 MCP。Pro 解除数量上限。"
+      ]
+    ],
+    "related": [
+      "privacy",
+      "guides/multi-account-portfolio",
+      "mcp",
+      "guides/claude-mcp-net-worth-tracker"
+    ],
+    "availability": "本文按 WorthTrail {version} 核对，适用于 iOS/iPadOS 17 及以上和 macOS 14 及以上。"
+  },
+  "mcp/tools": {
+    "title": "WorthTrail MCP 工具参考：参数、权限与返回结果",
+    "h1": "WorthTrail MCP 工具参考",
+    "description": "按任务查阅已发布 MCP 工具的输入 Schema、读写权限、返回值、调用示例与校验规则，了解批量交易的确认、回滚和重试。",
+    "lead": "本参考依据 WorthTrail {version} 的 <code>tools/list</code> 生成。按任务选择工具；先从查询结果取得本账本的持仓或现金账户 ID，再构造写入请求。",
+    "sections": [
+      {
+        "heading": "连接、权限与返回结果",
+        "body": "<p>开启 Agent 访问，解锁 App，等待数据加载。Mac 使用回环地址，iPhone 或 iPad 使用设置页显示的前台局域网地址。每次 POST 到 <code>/mcp</code> 均需当前 Bearer 令牌，写入另需「允许 Agent 记录变动」。<code>tools/list</code> 可列出全部定义，写入权限决定能否执行。免费版的 10 项上限对新建资产、现金和负债生效，已有持仓上的交易笔数不占此额度。</p><p>调用示例展示 JSON-RPC <code>tools/call</code> 的 <code>params</code>。示例 UUID、日期和金额为演示值，请替换成自己查询的对象和真实成交信息。成功查询的 JSON 在 <code>result.structuredContent</code>，同时提供 <code>content</code> 文本。读工具的用途说明列出所返回的数据。可翻页的工具用 <code>next_offset</code> 继续查询，直至为空。</p><p>写工具第一次返回 <code>status: needs_confirmation</code>、<code>preview</code>、<code>confirmation</code>、<code>expires_in_seconds</code>。客户端展示预览，等你同意后，用相同工具、相同参数附上一次性码。默认 10 分钟，可设 2、5、10、30 或 60 分钟。确认由客户端向用户取得，服务端校验令牌、开关、参数和确认码，不弹出独立的券商或设备授权单。成功通常返回 <code>status: recorded</code>、预览、<code>change_id</code> 和 <code>can_undo</code>；撤销本身没有新的变更 ID。</p><p>无效令牌会收到 HTTP 401，被拒绝的来源或 Host 会收到 403。工具参数或锁定错误在 <code>result.isError</code> 与文本消息中，未注册的工具名是 JSON-RPC −32602。批量预检失败还须检查结构化的 <code>status</code>。修正参数后重新预览，过期或已使用的码不可重用。</p><p>HTTP 请求体上限为 1 MiB，超出时返回 413。交易的行数上限还会单独校验。</p>",
+        "id": "protocol"
+      },
+      {
+        "heading": "日期、币种与条件参数",
+        "body": "<p>交易金额、单价、数量和费用用 JSON 数字，不附币种符号。币种使用支持的 ISO 代码；读取汇总默认用主币种。买卖使用持仓原币，现金结算须为同币种。交易日期可用带偏移的 ISO 8601；省略偏移按设备本地时间解释；仅给 YYYY-MM-DD 按当天当地中午。查询的起止日用 YYYY-MM-DD。账单对账支持 IANA 时区。百分比按小数填写，0.05 表示 5%。</p><p>表格标出顶层必填项、嵌套对象和 Schema 声明的限制。省略字段时，表格说明的默认值或该工具的业务规则生效。例如新建计划须指定频率，CUSTOM 区间须同时提供两端，定存期限三选一。各工具适用资产见用途与参数说明。设备实际版本可在 <code>initialize</code> 的 <code>serverInfo.version</code> 中核对。<a href=\"/mcp/tools/schema.json\">机器可读的全部输入 Schema 与权限标记</a>。</p><p>原始 Schema 的 currency 通用说明有两处需按工具理解。search_assets 的 currency 是可选的搜索筛选，省略时不限定币种。账单分红省略 currency 时使用该持仓的币种，包含对账批次内的股息。参数表按处理器行为说明，下载的 Schema 保留服务实际返回的字段定义。</p>"
+      },
+      {
+        "heading": "批量、失败与幂等",
+        "body": "<p><code>record_batch_transactions</code> 接收 1–100 个对象，每行有 <code>type</code> 及对应单笔工具的参数。支持 <code>buy</code>、<code>sell</code>、<code>cash_change</code>、<code>cash_interest</code>、<code>cash_fee</code>、<code>cash_transfer</code>。顺序由调用者提供，不自动按日期排序。一行失败会返回 <code>validation_failed</code>、从 0 起的行号、明细与错误，无确认码。整批确认后顺序提交；处理中抛错会恢复之前的组合状态。一个成功批次对应一个可整体撤销的变更。不能据此推断跨文件、跨批次或进程崩溃时的数据库原子性。</p><p>普通买卖和批量流水没有通用的外部交易 ID、去重或幂等键。确认码防止同码重放；重新预览同一流水仍可能重复入账。响应丢失时先查日志与流水。分红账单的 <code>reference</code> 和对账工具的 <code>batch_id</code> 有专用重试语义：相同内容可返回 <code>already_recorded</code> 和 <code>operation_id</code>，内容不同会拒绝。对账的每个明细数组最多 1,000 行。批量建仓 <code>add_market_assets</code> 每次最多 50 笔，使用独立的同代码检查。</p>"
+      },
+      {
+        "heading": "一笔买入的完整确认流程",
+        "id": "confirm-a-trade",
+        "body": "<p>前提是该示例 ID 已替换为实际持仓 ID，建仓早于成交日。先发预览请求。</p><pre><code>{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"record_buy\",\n    \"arguments\": {\n      \"asset_id\": \"00000000-0000-4000-8000-000000000001\",\n      \"quantity\": 10,\n      \"price\": 125,\n      \"fee\": 1,\n      \"date\": \"2026-06-02T10:30:00-04:00\"\n    }\n  }\n}</code></pre><p>查看 structuredContent.preview 中的数量、价格、费用、成交时间和持仓变化。用户同意后，把 CODE_FROM_PREVIEW 替换为上次响应中尚有效的 confirmation 值。资产 ID 和交易参数保持一致。</p><pre><code>{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 2,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"record_buy\",\n    \"arguments\": {\n      \"asset_id\": \"00000000-0000-4000-8000-000000000001\",\n      \"quantity\": 10,\n      \"price\": 125,\n      \"fee\": 1,\n      \"date\": \"2026-06-02T10:30:00-04:00\",\n      \"confirmation\": \"CODE_FROM_PREVIEW\"\n    }\n  }\n}</code></pre><p>成功后核对 status 与 change_id，再用 list_transactions 查询同一 asset_id。批量调用采用同样的两步流程，items 数组与行顺序也须一致。</p>"
+      }
+    ],
+    "faq": [],
+    "related": [
+      "mcp",
+      "guides/bulk-investment-transactions",
+      "changelog"
+    ]
+  },
+  "changelog": {
+    "title": "WorthTrail 功能更新记录：MCP、批量交易与收益统计",
+    "h1": "投资记账与 MCP 更新记录",
+    "description": "按已发布版本查看 Mac MCP 的读写、交易批量录入、手机局域网会话和收益统计更新，并查找对应操作指南。",
+    "lead": "以下里程碑注明适用平台。近期条目采用 Apple 版本历史的 UTC 日期；Mac 首版标注德国区历史页显示的日期。 <a href=\"https://apps.apple.com/cn/app/id6777620163\">Apple 版本历史</a>.",
+    "sections": [
+      {
+        "heading": "1.4.69 · 2026-12-10 · iPhone 与 iPad",
+        "body": "<p>盈亏表现页简化统计范围选择，可在页底调整模块顺序；CSV 示例使用地区币种，导入预览按地区格式显示金额。</p>",
+        "id": "v1-4-69"
+      },
+      {
+        "heading": "1.4.68 · 2026-12-09 · iPhone 与 iPad",
+        "body": "<p>可按币种查看资产构成和历史变化，并筛选资产、业绩和交易记录。参阅<a href=\"/zh/guides/investment-performance/\">持仓与收益核对指南</a>。</p>",
+        "id": "v1-4-68"
+      },
+      {
+        "heading": "1.4.65 · 2026-12-04 · iPhone、iPad 与 Mac",
+        "body": "<p>iPhone 和 iPad 可在可信局域网内提供 MCP 前台会话。批量导入新增 AI Agent 入口。Mac 继续通过本机回环地址连接。<a href=\"/zh/mcp/\">查看设备连接与授权说明</a>。</p>",
+        "id": "v1-4-65"
+      },
+      {
+        "heading": "1.4.64 · 2026-12-03 · Mac",
+        "body": "<p>已发布的工具增加原生混合流水批量录入，一次预览并确认整批；交易和换汇支持费用，期权可记录到期或交割。<a href=\"/zh/mcp/tools/transactions/#record_batch_transactions\">查看批量交易参数</a>。</p>",
+        "id": "v1-4-64"
+      },
+      {
+        "heading": "1.4.57 · 2026-11-18 · iPhone 与 iPad",
+        "body": "<p>截图本地识别与 CSV 列映射可用于批量添加持仓。<a href=\"/zh/guides/bulk-investment-transactions/\">按文件内容选择导入方式</a>。</p>",
+        "id": "v1-4-57"
+      },
+      {
+        "heading": "1.4.46 · 2026-11-03 · Mac",
+        "body": "<p>新增累计盈亏曲线。本地 Agent 可查询每日历史、持仓和交易记录。</p>",
+        "id": "v1-4-46"
+      },
+      {
+        "heading": "1.4.31 · 2026-10-10 · Mac 首版 MCP",
+        "body": "<p>Mac 首版即提供内置 MCP 查询和授权后的交易写入。独立写入开关、预览和确认码一并提供。同期 iPhone 的页面介绍 Mac 配置；手机本地会话在 1.4.65 推出。<a href=\"/zh/mcp/#security\">查看安全与权限说明</a>。</p><p>2026-10-06 的 iPhone 1.4.31 发布记录介绍了 Mac 端功能。此日期对应 iPhone 版本。</p><p><a href=\"https://apps.apple.com/de/app/worthtrail-verm%C3%B6gen-schulden/id6777620163?platform=mac\">德国区 Mac App Store 历史记录</a></p>",
+        "id": "v1-4-31"
+      }
+    ],
+    "faq": [],
+    "related": [
+      "mcp",
+      "mcp/tools",
+      "guides/bulk-investment-transactions"
+    ],
+    "type": "Article"
+  }
+}

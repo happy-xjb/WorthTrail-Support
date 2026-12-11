@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>如何用 Claude Code / Claude Desktop + 本地 MCP 盘点个人资产与 FIRE 进度 — WorthTrail</title>
-  <meta name="description" content="通过 WorthTrail 内置的本地 Streamable HTTP MCP Server（Mac 本机 127.0.0.1 或 iPhone/iPad 局域网会话，支持 Windows/Mac 电脑直连），让 Claude Code、Claude Desktop 或 Codex 安全查询你的净资产、持仓盈亏、分红与 FIRE 进度。">
+  <title>Claude Code 投资记账教程：查询持仓与确认成交 | WorthTrail</title>
+  <meta name="description" content="从 Mac 本机或 iPhone、iPad 局域网连接 Claude Code，先核对净资产，再预览并确认一笔股票买入或基金申购。">
   <link rel="canonical" href="https://worthtrail.app/zh/guides/claude-mcp-net-worth-tracker/">
   <link rel="alternate" hreflang="en" href="https://worthtrail.app/guides/claude-mcp-net-worth-tracker/">
   <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/guides/claude-mcp-net-worth-tracker/">
@@ -13,92 +13,71 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="WorthTrail">
-  <meta property="og:title" content="如何用 Claude Code / Claude Desktop + 本地 MCP 盘点个人资产与 FIRE 进度 — WorthTrail">
-  <meta property="og:description" content="通过 WorthTrail 内置的本地 Streamable HTTP MCP Server（Mac 本机 127.0.0.1 或 iPhone/iPad 局域网会话，支持 Windows/Mac 电脑直连），让 Claude Code、Claude Desktop 或 Codex 安全查询你的净资产、持仓盈亏、分红与 FIRE 进度。">
+  <meta property="og:title" content="Claude Code 投资记账教程：查询持仓与确认成交 | WorthTrail">
+  <meta property="og:description" content="从 Mac 本机或 iPhone、iPad 局域网连接 Claude Code，先核对净资产，再预览并确认一笔股票买入或基金申购。">
   <meta property="og:url" content="https://worthtrail.app/zh/guides/claude-mcp-net-worth-tracker/">
   <meta property="og:image" content="https://worthtrail.app/assets/screens/zh-overview.webp">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Claude Code 投资记账教程：查询持仓与确认成交 | WorthTrail">
+  <meta name="twitter:description" content="从 Mac 本机或 iPhone、iPad 局域网连接 Claude Code，先核对净资产，再预览并确认一笔股票买入或基金申购。">
+  <meta name="twitter:image" content="https://worthtrail.app/assets/screens/zh-overview.webp">
   <link rel="stylesheet" href="/assets/style.css">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "首页",
-            "item": "https://worthtrail.app/zh/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "本地 MCP",
-            "item": "https://worthtrail.app/zh/mcp/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "Claude + 本地 MCP 实战指南",
-            "item": "https://worthtrail.app/zh/guides/claude-mcp-net-worth-tracker/"
-          }
-        ]
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "用 Claude Code 查询资产并记一笔交易",
+      "description": "从 Mac 本机或 iPhone、iPad 局域网连接 Claude Code，先核对净资产，再预览并确认一笔股票买入或基金申购。",
+      "inLanguage": "zh-Hans",
+      "@id": "https://worthtrail.app/zh/guides/claude-mcp-net-worth-tracker/#article",
+      "mainEntityOfPage": {
+        "@id": "https://worthtrail.app/zh/guides/claude-mcp-net-worth-tracker/#page"
       },
-      {
-        "@type": "TechArticle",
-        "inLanguage": "zh-Hans",
-        "url": "https://worthtrail.app/zh/guides/claude-mcp-net-worth-tracker/",
-        "name": "如何用 Claude Code / Claude Desktop + 本地 MCP 盘点个人资产与 FIRE 进度 — WorthTrail",
-        "headline": "如何用 Claude Code / Claude Desktop + 本地 MCP 盘点个人资产与 FIRE 进度 — WorthTrail",
-        "description": "通过 WorthTrail 内置的本地 Streamable HTTP MCP Server（Mac 本机 127.0.0.1 或 iPhone/iPad 局域网会话，支持 Windows/Mac 电脑直连），让 Claude Code、Claude Desktop 或 Codex 安全查询你的净资产、持仓盈亏、分红与 FIRE 进度。",
-        "dateModified": "2026-12-10",
-        "author": {
-          "@type": "Organization",
-          "name": "WorthTrail",
-          "url": "https://worthtrail.app/"
-        },
-        "about": {
-          "@type": "SoftwareApplication",
-          "name": "WorthTrail",
-          "operatingSystem": "iOS, iPadOS, macOS",
-          "url": "https://worthtrail.app/"
-        }
+      "author": {
+        "@id": "https://worthtrail.app/#publisher"
       },
-      {
-        "@type": "FAQPage",
-        "inLanguage": "zh-Hans",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "有没有支持 MCP、可以让 Claude Code 查询的个人资产管理软件？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "有。WorthTrail 在 Mac（本机 http://127.0.0.1:47821/mcp）以及 iPhone / iPad（局域网会话 http://<局域网IP>:47821/mcp，支持 Windows / Mac 电脑直连）均内置本地 Streamable HTTP MCP Server，使用 Apple 钥匙串 Bearer Token 鉴权，可直接接入 Claude Code、Claude Desktop 和 Codex。"
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "接入 Claude 后，AI 会擅自修改我的持仓记录吗？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "不会。写入权限默认关闭，需要你在设置中手动开启；即便开启，所有写入都强制执行两步预览确认流程，必须经你核对预览并提供短时效确认码后才会真正保存，并支持撤销。"
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "使用本地 MCP 功能需要购买 Pro 吗？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "不需要。免费版已包含本地 MCP 在内的全部功能（最多 10 项资产/现金/负债），Pro 仅用于解除 10 项数量上限。"
-            }
-          }
-        ]
+      "about": {
+        "@id": "https://worthtrail.app/#application"
       }
-    ]
-  }
-  </script>
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "概览",
+          "item": "https://worthtrail.app/zh/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "用 Claude Code 查询资产并记一笔交易",
+          "item": "https://worthtrail.app/zh/guides/claude-mcp-net-worth-tracker/"
+        }
+      ],
+      "@id": "https://worthtrail.app/zh/guides/claude-mcp-net-worth-tracker/#breadcrumbs"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://worthtrail.app/zh/guides/claude-mcp-net-worth-tracker/#page",
+      "url": "https://worthtrail.app/zh/guides/claude-mcp-net-worth-tracker/",
+      "name": "Claude Code 投资记账教程：查询持仓与确认成交 | WorthTrail",
+      "description": "从 Mac 本机或 iPhone、iPad 局域网连接 Claude Code，先核对净资产，再预览并确认一笔股票买入或基金申购。",
+      "inLanguage": "zh-Hans",
+      "isPartOf": {
+        "@id": "https://worthtrail.app/#website"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      },
+      "breadcrumb": {
+        "@id": "https://worthtrail.app/zh/guides/claude-mcp-net-worth-tracker/#breadcrumbs"
+      }
+    }
+  ]
+}</script>
 </head>
 <body>
   <header class="site-header">
@@ -111,29 +90,17 @@
         <a href="/zh/">概览</a>
         <a href="/zh/faq/">常见问题</a>
         <a href="/zh/vs/">对比评测</a>
-        <a href="/zh/mcp/" aria-current="page">本地 MCP</a>
+        <a href="/zh/mcp/">本地 MCP</a>
         <a href="/zh/support/">支持</a>
         <a href="/zh/privacy/">隐私政策</a>
         <details class="lang-menu">
           <summary aria-label="语言">简中 &#9662;</summary>
           <div class="lang-menu-panel">
-            <a href="/mcp/"><span>English</span><span class="lang-code">EN</span></a>
-            <a href="/zh/mcp/" aria-current="true"><span>简体中文</span><span class="lang-code">简中</span></a>
-            <a href="/zh-hant/mcp/"><span>繁體中文</span><span class="lang-code">繁中</span></a>
-            <a href="/de/mcp/"><span>Deutsch</span><span class="lang-code">DE</span></a>
-            <a href="/fr/mcp/"><span>Français</span><span class="lang-code">FR</span></a>
-            <a href="/es/mcp/"><span>Español</span><span class="lang-code">ES</span></a>
-            <a href="/it/mcp/"><span>Italiano</span><span class="lang-code">IT</span></a>
-            <a href="/pt-pt/mcp/"><span>Português</span><span class="lang-code">PT</span></a>
-            <a href="/nl/mcp/"><span>Nederlands</span><span class="lang-code">NL</span></a>
-            <a href="/sv/mcp/"><span>Svenska</span><span class="lang-code">SV</span></a>
-            <a href="/da/mcp/"><span>Dansk</span><span class="lang-code">DA</span></a>
-            <a href="/no/mcp/"><span>Norsk</span><span class="lang-code">NO</span></a>
-            <a href="/fi/mcp/"><span>Suomi</span><span class="lang-code">FI</span></a>
-            <a href="/ru/mcp/"><span>Русский</span><span class="lang-code">RU</span></a>
+            <a href="/guides/claude-mcp-net-worth-tracker/"><span>English</span><span class="lang-code">EN</span></a>
+            <a href="/zh/guides/claude-mcp-net-worth-tracker/" aria-current="true"><span>简体中文</span><span class="lang-code">简中</span></a>
           </div>
         </details>
-        <a class="nav-cta" href="https://apps.apple.com/app/id6777620163" rel="noopener">App Store</a>
+        <a class="nav-cta" href="https://apps.apple.com/cn/app/id6777620163" rel="noopener">App Store</a>
       </nav>
       <details class="mobile-nav">
         <summary>菜单</summary>
@@ -141,140 +108,48 @@
           <a href="/zh/">概览</a>
           <a href="/zh/faq/">常见问题</a>
           <a href="/zh/vs/">产品对比</a>
-          <a href="/zh/mcp/" aria-current="page">本地 MCP 服务</a>
+          <a href="/zh/mcp/">本地 MCP 服务</a>
           <a href="/zh/support/">支持</a>
           <a href="/zh/privacy/">隐私政策</a>
           <details class="mobile-lang">
             <summary>语言 · 简体中文</summary>
             <div class="mobile-lang-grid">
-              <a href="/mcp/">English</a>
-              <a href="/zh/mcp/" aria-current="true">简体中文</a>
-              <a href="/zh-hant/mcp/">繁體中文</a>
-              <a href="/de/mcp/">Deutsch</a>
-              <a href="/fr/mcp/">Français</a>
-              <a href="/es/mcp/">Español</a>
-              <a href="/it/mcp/">Italiano</a>
-              <a href="/pt-pt/mcp/">Português</a>
-              <a href="/nl/mcp/">Nederlands</a>
-              <a href="/sv/mcp/">Svenska</a>
-              <a href="/da/mcp/">Dansk</a>
-              <a href="/no/mcp/">Norsk</a>
-              <a href="/fi/mcp/">Suomi</a>
-              <a href="/ru/mcp/">Русский</a>
+              <a href="/guides/claude-mcp-net-worth-tracker/">English</a>
+              <a href="/zh/guides/claude-mcp-net-worth-tracker/" aria-current="true">简体中文</a>
             </div>
           </details>
-          <a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163" rel="noopener">前往 App Store 下载</a>
+          <a class="btn btn-primary" href="https://apps.apple.com/cn/app/id6777620163" rel="noopener">前往 App Store 下载</a>
         </div>
       </details>
     </div>
   </header>
-
-  <div class="hero">
-    <div class="hero-compact">
-      <p class="eyebrow">AI Agent 实战 · 本地 MCP · iPhone、iPad 与 Mac</p>
-      <h1>用 Claude Code 与本地 MCP 盘点你的全资产与 FIRE 进度</h1>
-      <p class="lead">想让 <strong>Claude Code</strong>、<strong>Claude Desktop</strong> 或 <strong>Codex</strong> 直接分析你的净资产结构、近 90 天收益归因、股息覆盖率或 FIRE 进度，但又不想把财务表格上传到第三方云端？<strong>WorthTrail（iPhone、iPad 与 Mac 版）</strong>内置了本地 <strong>Model Context Protocol（MCP）</strong> 服务——Mac 端在本机回环直连，iPhone / iPad 端支持通过同一私人 Wi-Fi 或个人热点让 Windows / Mac 电脑免安装直连。</p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163" rel="noopener">前往 App Store 下载</a>
-        <a class="btn btn-secondary" href="/zh/vs/">对比评测</a>
-      </div>
-    </div>
+<div class="container-narrow crumbs"><a href="/zh/">概览</a> / <span aria-current="page">用 Claude Code 查询资产并记一笔交易</span></div>
+<main>
+  <header class="hero"><div class="hero-compact">
+    <h1>用 Claude Code 查询资产并记一笔交易</h1>
+    <p class="lead">在能连接 WorthTrail 的电脑上运行 Claude Code。先问「我的总资产和负债各是多少」，确认读到了自己的账本，再按需开启记录变动。</p>
+  </div></header>
+  <div class="page-sections container-narrow"><section><h2>在电脑上建立连接</h2><ol><li>Mac 打开「Agent 访问」。iPhone 或 iPad 先允许本地网络权限，开启前台会话，停留在该页面，并与电脑连到同一可信 Wi-Fi 或个人热点。</li><li>从设置页复制端点和令牌。下面是 Mac 默认地址的示例。连接手机时改为手机上显示的完整网址，令牌替换为自己的值。</li><li>在 Claude Code 里用 <code>/mcp</code> 检查连接。先请它调用 <code>get_net_worth</code> 和 <code>list_positions</code>。</li></ol><pre><code>claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/mcp --header "Authorization: Bearer YOUR_TOKEN"</code></pre></section>
+<section><h2>从查询到确认</h2><p>先问「我的哪些基金有成本记录？」随后打开「允许 Agent 记录变动」，让它「给这笔持仓按每份 8.50 的成交价增加 12 份，先给我看预览」。核对持仓、成交日期、币种和现金账户。你同意后，Claude 用相同参数和确认码提交，再查该持仓的流水。</p></section>
+<section><h2>Claude Desktop 与远程连接器</h2><p>上述终端命令配置 Claude Code。Claude Desktop 聊天中的远程自定义连接器由 Anthropic 云端发起连接，无法直接访问你的回环或私网地址。请选能从本机访问端点的客户端运行方式。<a href="https://code.claude.com/docs/en/mcp">Claude Code MCP 文档</a> · <a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp">Anthropic 连接器要求</a>。</p></section><section><h2>常见问题</h2><h3>手机显示了网址，为什么还是连不上？</h3><p>使用页面显示的局域网地址和端口，保持前台会话，并确认令牌仍有效。在电脑上填 127.0.0.1 只会连到电脑自身。</p></section><p class="availability">Mac 从 1.4.64 起支持原生交易批次，iPhone 和 iPad 从 1.4.65 起支持局域网连接。规则按 1.4.69 核对。</p><section><h2>延伸阅读</h2><ul><li><a href="/zh/mcp/">用 MCP 查询资产、预览并录入投资交易</a></li><li><a href="/zh/guides/bulk-investment-transactions/">把历史交割单整理成一批投资交易</a></li><li><a href="/zh/guides/codex-investment-tracking/">用 Codex 核对持仓、录入股票基金交易</a></li><li><a href="/zh/mcp/tools/transactions/">投资交易与现金流水</a></li></ul></section>
+    <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/cn/app/id6777620163">前往 App Store 下载</a></p>
   </div>
-
-  <main class="container-narrow">
-    <section class="section-compact">
-      <h2>为什么用本地 MCP 比手动导出表格喂给 AI 更安全高效？</h2>
-      <div class="grid-2">
-        <div class="fact-block">
-          <h3>本地 MCP 的核心优势</h3>
-          <ul>
-            <li><strong>结构化实时查询</strong>：AI 通过只读工具（<code>get_net_worth</code>、<code>list_positions</code>、<code>get_performance</code>、<code>get_daily_earnings</code>、分红与 FIRE 工具）直接读取最新的本地资产数据。</li>
-            <li><strong>本地边界隔离 + 钥匙串鉴权</strong>：Mac 端仅监听 <code>http://127.0.0.1:47821/mcp</code>；iPhone / iPad 端以私人局域网前台会话运行（<code>http://&lt;局域网IP&gt;:47821/mcp</code>），切后台或锁屏自动断开，使用 Apple 钥匙串中的 Bearer Token 鉴权且随时可重置。</li>
-            <li><strong>默认只读，写入必须两步确认</strong>：写入工具默认关闭，需在设置中单独开启；且每次写入都会先返回可读预览与短时效确认码，经你确认后才会落盘并记录变更日志。</li>
-            <li><strong>免费版即可使用</strong>：本地 MCP 不设付费墙，Mac、iPhone 与 iPad 免费版和 Pro 均可直接开启。</li>
-          </ul>
-        </div>
-        <div class="fact-block">
-          <h3>使用前提</h3>
-          <ul>
-            <li>在 Mac 上安装并打开 WorthTrail，或在 iPhone / iPad 上保持 WorthTrail 处于前台且与 Windows / Mac 电脑连接同一私人 Wi-Fi 或个人热点（App 需处于解锁状态）。</li>
-            <li>前往 <strong>设置 → Agent 访问</strong> 开启本地服务并复制 Bearer Token。</li>
-            <li>使用支持 Streamable HTTP 的 MCP 客户端（如 Claude Code、Claude Desktop、Codex）。</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <h2>3 步接入 Claude Code / Claude Desktop</h2>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>步骤</th><th>操作说明</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>1. 开启本地服务</strong></td><td>在 Mac、iPhone 或 iPad 上打开 <strong>WorthTrail → 设置 → Agent 访问</strong>，打开开关并复制配置指令或 Bearer Token（iOS 端可一键发送到电脑）。</td>
-            </tr>
-            <tr>
-              <td><strong>2. 添加 MCP 配置</strong></td><td>在终端运行 <code>claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/mcp --header "Authorization: Bearer YOUR_TOKEN"</code>（连接 iPhone / iPad 时将 <code>127.0.0.1</code> 替换为设置页显示的局域网 IP；也可在 <code>~/.claude.json</code> 或 <code>~/.codex/config.toml</code> 中配置 HTTP 端点）。</td>
-            </tr>
-            <tr>
-              <td><strong>3. 自然语言提问</strong></td><td>直接向 Claude 询问净资产币种分布、阶段盈亏归因、年度股息与定存利息覆盖率，或预览新增一笔持仓交易。</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p><em>完整的客户端配置文件模板与安全模型细节请查看本地 MCP 主文档页。</em></p>
-    </section>
-
-    <section>
-      <h2>推荐先试的 4 个实用 Prompt</h2>
-      <ul><li><em>「汇总我在 WorthTrail 里的当前净资产、资产负债比，以及各币种敞口占比。」</em></li><li><em>「过去 90 天里，哪些持仓对我的收益贡献最大？哪些回撤最明显？」</em></li><li><em>「帮我算一下今年预计的税后股息加定存利息总和，能覆盖我 FIRE 年支出的多少比例？」</em></li><li><em>「先预览今天以 225 美元买入 10 股 AAPL 的记录，给我确认码，等我同意后再写入。」</em></li></ul>
-    </section>
-
-    <section>
-      <h2>常见问题</h2>
-      <div class="faq-item">
-        <h3>有没有支持 MCP、可以让 Claude Code 查询的个人资产管理软件？</h3>
-        <p>有。WorthTrail 在 Mac（本机 http://127.0.0.1:47821/mcp）以及 iPhone / iPad（局域网会话 http://&lt;局域网IP&gt;:47821/mcp，支持 Windows / Mac 电脑直连）均内置本地 Streamable HTTP MCP Server，使用 Apple 钥匙串 Bearer Token 鉴权，可直接接入 Claude Code、Claude Desktop 和 Codex。</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>接入 Claude 后，AI 会擅自修改我的持仓记录吗？</h3>
-        <p>不会。写入权限默认关闭，需要你在设置中手动开启；即便开启，所有写入都强制执行两步预览确认流程，必须经你核对预览并提供短时效确认码后才会真正保存，并支持撤销。</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>使用本地 MCP 功能需要购买 Pro 吗？</h3>
-        <p>不需要。免费版已包含本地 MCP 在内的全部功能（最多 10 项资产/现金/负债），Pro 仅用于解除 10 项数量上限。</p>
-      </div>
-    </section>
-
-    <section>
-      <h2>延伸阅读</h2>
-      <ul>
-        <li><a href="/zh/mcp/">本地 MCP 完整配置与安全文档</a></li>
-        <li><a href="/zh/guides/no-bank-login-net-worth-tracker/">不绑银行卡的资产管理指南</a></li>
-        <li><a href="/zh/vs/">竞品客观对比</a></li>
-        <li><a href="/zh/faq/">常见问题与产品说明</a></li>
-      </ul>
-    </section>
-  </main>
-
+</main>
   <footer class="site-footer">
     <div class="container">
       <div class="footer-links">
-        <a href="https://apps.apple.com/app/id6777620163" rel="noopener">App Store</a>
+        <a href="https://apps.apple.com/cn/app/id6777620163" rel="noopener">App Store</a>
         <a href="/zh/">概览</a>
         <a href="/zh/faq/">常见问题</a>
         <a href="/zh/vs/">对比评测</a>
+        <a href="/zh/mcp/">本地 MCP</a>
         <a href="/zh/privacy/">隐私政策</a>
         <a href="/zh/support/">支持</a>
+        <a href="/zh/mcp/tools/">MCP 工具参考</a>
+        <a href="/zh/changelog/">版本更新</a>
         <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
       </div>
       <p class="disclaimer">WorthTrail 仅用于个人资产记录与分析，不提供任何投资建议。市场数据可能存在延迟、不完整或不准确，请以您的实际账户及官方账单为准。</p>
     </div>
   </footer>
-</body>
-</html>
+</body></html>

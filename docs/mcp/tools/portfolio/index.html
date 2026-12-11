@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio, performance and snapshots | WorthTrail MCP reference</title>
+  <meta name="description" content="Permissions, inputs, results and example calls for portfolio, performance and snapshots tools.">
+  <link rel="canonical" href="https://worthtrail.app/mcp/tools/portfolio/">
+  <link rel="alternate" hreflang="en" href="https://worthtrail.app/mcp/tools/portfolio/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/mcp/tools/portfolio/">
+  <link rel="alternate" hreflang="x-default" href="https://worthtrail.app/mcp/tools/portfolio/">
+  <link rel="icon" type="image/png" href="/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:title" content="Portfolio, performance and snapshots | WorthTrail MCP reference">
+  <meta property="og:description" content="Permissions, inputs, results and example calls for portfolio, performance and snapshots tools.">
+  <meta property="og:url" content="https://worthtrail.app/mcp/tools/portfolio/">
+  <meta property="og:image" content="https://worthtrail.app/assets/screens/en-overview.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Portfolio, performance and snapshots | WorthTrail MCP reference">
+  <meta name="twitter:description" content="Permissions, inputs, results and example calls for portfolio, performance and snapshots tools.">
+  <meta name="twitter:image" content="https://worthtrail.app/assets/screens/en-overview.webp">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Portfolio, performance and snapshots",
+      "description": "Permissions, inputs, results and example calls for portfolio, performance and snapshots tools.",
+      "inLanguage": "en",
+      "@id": "https://worthtrail.app/mcp/tools/portfolio/#article",
+      "mainEntityOfPage": {
+        "@id": "https://worthtrail.app/mcp/tools/portfolio/#page"
+      },
+      "author": {
+        "@id": "https://worthtrail.app/#publisher"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Overview",
+          "item": "https://worthtrail.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Local MCP",
+          "item": "https://worthtrail.app/mcp/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Tool reference",
+          "item": "https://worthtrail.app/mcp/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Portfolio, performance and snapshots",
+          "item": "https://worthtrail.app/mcp/tools/portfolio/"
+        }
+      ],
+      "@id": "https://worthtrail.app/mcp/tools/portfolio/#breadcrumbs"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://worthtrail.app/mcp/tools/portfolio/#page",
+      "url": "https://worthtrail.app/mcp/tools/portfolio/",
+      "name": "Portfolio, performance and snapshots | WorthTrail MCP reference",
+      "description": "Permissions, inputs, results and example calls for portfolio, performance and snapshots tools.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://worthtrail.app/#website"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      },
+      "breadcrumb": {
+        "@id": "https://worthtrail.app/mcp/tools/portfolio/#breadcrumbs"
+      }
+    }
+  ]
+}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="/">
+        <img src="/assets/icon-192.png" alt="WorthTrail icon" width="28" height="28">
+        <span>WorthTrail</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/">Overview</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/vs/">Compare</a>
+        <a href="/mcp/">Local MCP</a>
+        <a href="/support/">Support</a>
+        <a href="/privacy/">Privacy</a>
+        <details class="lang-menu">
+          <summary aria-label="Language">EN &#9662;</summary>
+          <div class="lang-menu-panel">
+            <a href="/mcp/tools/portfolio/" aria-current="true"><span>English</span><span class="lang-code">EN</span></a>
+            <a href="/zh/mcp/tools/portfolio/"><span>简体中文</span><span class="lang-code">简中</span></a>
+          </div>
+        </details>
+        <a class="nav-cta" href="https://apps.apple.com/app/id6777620163" rel="noopener">App Store</a>
+      </nav>
+      <details class="mobile-nav">
+        <summary>Menu</summary>
+        <div class="mobile-menu-panel">
+          <a href="/">Overview</a>
+          <a href="/faq/">FAQ &amp; Facts</a>
+          <a href="/vs/">Compare Alternatives</a>
+          <a href="/mcp/">Local MCP Server</a>
+          <a href="/support/">Support</a>
+          <a href="/privacy/">Privacy Policy</a>
+          <details class="mobile-lang">
+            <summary>Language · English</summary>
+            <div class="mobile-lang-grid">
+              <a href="/mcp/tools/portfolio/" aria-current="true">English</a>
+              <a href="/zh/mcp/tools/portfolio/">简体中文</a>
+            </div>
+          </details>
+          <a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163" rel="noopener">Download on the App Store</a>
+        </div>
+      </details>
+    </div>
+  </header>
+<div class="container-narrow crumbs"><a href="/">Overview</a> / <a href="/mcp/">Local MCP</a> / <a href="/mcp/tools/">Tool reference</a> / <span aria-current="page">Portfolio, performance and snapshots</span></div>
+<main>
+  <header class="hero"><div class="hero-compact">
+    <h1>Portfolio, performance and snapshots</h1>
+    <p class="lead">Permissions, inputs, results and example calls for portfolio, performance and snapshots tools. Verified against v1.4.69. Read the <a href="/mcp/tools/#protocol">shared permission, response, error and retry rules</a>.</p>
+  </div></header>
+  <div class="page-sections container-narrow"><section><h2>Tools on this page</h2><ul class="tool-index"><li><a href="#create_snapshot"><code>create_snapshot</code></a></li><li><a href="#delete_snapshots"><code>delete_snapshots</code></a></li><li><a href="#get_allocation"><code>get_allocation</code></a></li><li><a href="#get_asset_history"><code>get_asset_history</code></a></li><li><a href="#get_cost_basis"><code>get_cost_basis</code></a></li><li><a href="#get_daily_earnings"><code>get_daily_earnings</code></a></li><li><a href="#get_data_status"><code>get_data_status</code></a></li><li><a href="#get_drawdown"><code>get_drawdown</code></a></li><li><a href="#get_exchange_rates"><code>get_exchange_rates</code></a></li><li><a href="#get_fire"><code>get_fire</code></a></li><li><a href="#get_net_worth"><code>get_net_worth</code></a></li><li><a href="#get_performance"><code>get_performance</code></a></li><li><a href="#get_snapshot_detail"><code>get_snapshot_detail</code></a></li><li><a href="#get_snapshots"><code>get_snapshots</code></a></li><li><a href="#list_liabilities"><code>list_liabilities</code></a></li><li><a href="#list_positions"><code>list_positions</code></a></li><li><a href="#list_snapshot_records"><code>list_snapshot_records</code></a></li><li><a href="#set_base_currency"><code>set_base_currency</code></a></li><li><a href="#update_fire_settings"><code>update_fire_settings</code></a></li></ul></section><section id="create_snapshot" class="tool"><h2><code>create_snapshot</code></h2><p>Write · recording permission and confirmed preview</p><p>Previews saving today’s manual snapshot, replacing an earlier manual record for today.</p><p>Result fields (as applicable) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Argument</th><th scope="col">Type and presence</th><th scope="col">Meaning, defaults and constraints</th></tr></thead><tbody><tr><th scope="row"><code>confirmation</code></th><td>string<br>Optional</td><td>The code from this tool&#x27;s preview. Omit it to get the preview.</td></tr></tbody></table></div><h3>Example call · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;create_snapshot&quot;,
+  &quot;arguments&quot;: {}
+}</code></pre></section>
+<section id="delete_snapshots" class="tool"><h2><code>delete_snapshots</code></h2><p>Write · recording permission and confirmed preview</p><p>Previews deletion by snapshot IDs. It cannot be undone. Automatic history can refill.</p><p>Result fields (as applicable) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Argument</th><th scope="col">Type and presence</th><th scope="col">Meaning, defaults and constraints</th></tr></thead><tbody><tr><th scope="row"><code>snapshot_ids</code></th><td>array[string]<br>Required</td><td>Ids from list_snapshot_records.<div class="parameter-rule">maxItems = 500 / minItems = 1</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Optional</td><td>The code from this tool&#x27;s preview. Omit it to get the preview.</td></tr></tbody></table></div><h3>Example call · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;delete_snapshots&quot;,
+  &quot;arguments&quot;: {
+    &quot;snapshot_ids&quot;: [
+      &quot;00000000-0000-4000-8000-000000000004&quot;
+    ]
+  }
+}</code></pre></section>
+<section id="get_allocation" class="tool"><h2><code>get_allocation</code></h2><p>Read · Agent Access enabled and app unlocked</p><p>Returns member assets and liabilities, net value and weights for each tag in a group, including untagged items.</p><p>Result fields (as applicable) · <code>tag_group</code> · <code>total_assets</code> · <code>groups</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Argument</th><th scope="col">Type and presence</th><th scope="col">Meaning, defaults and constraints</th></tr></thead><tbody><tr><th scope="row"><code>tag_group_id</code></th><td>string<br>Required</td><td>From list_tags.</td></tr><tr><th scope="row"><code>currency</code></th><td>string<br>Optional</td><td>ISO currency code to report amounts in. Defaults to the user&#x27;s base currency.</td></tr></tbody></table></div><h3>Example call · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;get_allocation&quot;,
+  &quot;arguments&quot;: {
+    &quot;tag_group_id&quot;: &quot;00000000-0000-4000-8000-000000000006&quot;
+  }
+}</code></pre></section>
+<section id="get_asset_history" class="tool"><h2><code>get_asset_history</code></h2><p>Read · Agent Access enabled and app unlocked</p><p>Returns dated quantities, prices, cost, value and pending dividends for an open, closed or deleted asset.</p><p>Result fields (as applicable) · <code>asset_id</code> · <code>days</code> · <code>next_offset</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Argument</th><th scope="col">Type and presence</th><th scope="col">Meaning, defaults and constraints</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>Required</td><td>From list_positions, list_closed_positions or a snapshot.</td></tr><tr><th scope="row"><code>currency</code></th><td>string<br>Optional</td><td>ISO currency code to report amounts in. Defaults to the user&#x27;s base currency.</td></tr><tr><th scope="row"><code>end_date</code></th><td>string<br>Optional</td><td>Last day, inclusive.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>limit</code></th><td>integer<br>Optional</td><td>Defaults to 500.<div class="parameter-rule">maximum = 5000 / minimum = 1</div></td></tr><tr><th scope="row"><code>offset</code></th><td>integer<br>Optional</td><td>Rows to skip, for the next page. Defaults to 0.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>start_date</code></th><td>string<br>Optional</td><td>First day, inclusive.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr></tbody></table></div><h3>Example call · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;get_asset_history&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;,
+    &quot;limit&quot;: 30
+  }
+}</code></pre></section>
+<section id="get_cost_basis" class="tool"><h2><code>get_cost_basis</code></h2><p>Read · Agent Access enabled and app unlocked</p><p>Returns costed positions, their cost, value and realized and unrealized results, plus closed-position gains.</p><p>Result fields (as applicable) · <code>holdings</code> · <code>cost_basis</code> · <code>unrealized_gain</code> · <code>closed_positions_realized_gain</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Argument</th><th scope="col">Type and presence</th><th scope="col">Meaning, defaults and constraints</th></tr></thead><tbody><tr><th scope="row"><code>currency</code></th><td>string<br>Optional</td><td>ISO currency code to report amounts in. Defaults to the user&#x27;s base currency.</td></tr></tbody></table></div><h3>Example call · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;get_cost_basis&quot;,
+  &quot;arguments&quot;: {}
+}</code></pre></section>
+<section id="get_daily_earnings" class="tool"><h2><code>get_daily_earnings</code></h2><p>Read · Agent Access enabled and app unlocked</p><p>Returns calendar periods with earnings, return and ending value, optionally including contributions.</p><p>Result fields (as applicable) · <code>period</code> · <code>scope</code> · <code>periods</code> · <code>next_offset</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Argument</th><th scope="col">Type and presence</th><th scope="col">Meaning, defaults and constraints</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>Optional</td><td>With scope asset.</td></tr><tr><th scope="row"><code>currency</code></th><td>string<br>Optional</td><td>ISO currency code to report amounts in. Defaults to the user&#x27;s base currency.</td></tr><tr><th scope="row"><code>end_date</code></th><td>string<br>Optional</td><td>Only periods starting on or before this day.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>include_contributions</code></th><td>boolean<br>Optional</td><td>Also list what each asset and liability contributed. Up to 400 periods per call.</td></tr><tr><th scope="row"><code>limit</code></th><td>integer<br>Optional</td><td>Defaults to 400.<div class="parameter-rule">maximum = 5000 / minimum = 1</div></td></tr><tr><th scope="row"><code>offset</code></th><td>integer<br>Optional</td><td>Rows to skip, for the next page. Defaults to 0.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>period</code></th><td>string<br>Optional</td><td>Defaults to day.<div class="parameter-rule">day · week · month · year</div></td></tr><tr><th scope="row"><code>scope</code></th><td>string<br>Optional</td><td>Defaults to net_worth. asset needs asset_id (an open or closed position); tag needs tag_group_id and, for one tag rather than the whole group, tag_id.<div class="parameter-rule">net_worth · total_assets · asset · tag</div></td></tr><tr><th scope="row"><code>start_date</code></th><td>string<br>Optional</td><td>Only periods starting on or after this day.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>tag_group_id</code></th><td>string<br>Optional</td><td>With scope tag, from list_tags.</td></tr><tr><th scope="row"><code>tag_id</code></th><td>string<br>Optional</td><td>With scope tag: one tag of the group. Omit for the whole group.</td></tr></tbody></table></div><h3>Example call · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;get_daily_earnings&quot;,
+  &quot;arguments&quot;: {
+    &quot;period&quot;: &quot;month&quot;,
+    &quot;include_contributions&quot;: true,
+    &quot;limit&quot;: 12
+  }
+}</code></pre></section>
+<section id="get_data_status" class="tool"><h2><code>get_data_status</code></h2><p>Read · Agent Access enabled and app unlocked</p><p>Returns quote status, enabled sources, historical gaps and backfill progress.</p><p>Result fields (as applicable) · <code>quotes</code> · <code>incomplete_history_days</code> · <code>price_history_gaps</code></p><p>No arguments.</p><h3>Example call · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;get_data_status&quot;,
+  &quot;arguments&quot;: {}
+}</code></pre></section>
+<section id="get_drawdown" class="tool"><h2><code>get_drawdown</code></h2><p>Read · Agent Access enabled and app unlocked</p><p>Returns current and maximum drawdown and decline episodes with peak, trough and recovery dates.</p><p>Result fields (as applicable) · <code>current_drawdown</code> · <code>maximum_drawdown</code> · <code>declines</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Argument</th><th scope="col">Type and presence</th><th scope="col">Meaning, defaults and constraints</th></tr></thead><tbody><tr><th scope="row"><code>range</code></th><td>string<br>Required</td><td>1W, 1M, 3M, 6M and 1Y end now; MTD and YTD start at the month or year; ALL covers the whole history; CUSTOM needs start_date and end_date.<div class="parameter-rule">1W · 1M · MTD · 3M · YTD · 6M · 1Y · ALL · CUSTOM</div></td></tr><tr><th scope="row"><code>asset_id</code></th><td>string<br>Optional</td><td>With scope asset.</td></tr><tr><th scope="row"><code>currency</code></th><td>string<br>Optional</td><td>ISO currency code to report amounts in. Defaults to the user&#x27;s base currency.</td></tr><tr><th scope="row"><code>end_date</code></th><td>string<br>Optional</td><td>Last day of a CUSTOM range.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>include_points</code></th><td>boolean<br>Optional</td><td>Also return the drawdown of every day. Defaults to false.</td></tr><tr><th scope="row"><code>scope</code></th><td>string<br>Optional</td><td>Defaults to net_worth. asset needs asset_id (an open or closed position); tag needs tag_group_id and, for one tag rather than the whole group, tag_id.<div class="parameter-rule">net_worth · total_assets · asset · tag</div></td></tr><tr><th scope="row"><code>start_date</code></th><td>string<br>Optional</td><td>First day of a CUSTOM range.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>tag_group_id</code></th><td>string<br>Optional</td><td>With scope tag, from list_tags.</td></tr><tr><th scope="row"><code>tag_id</code></th><td>string<br>Optional</td><td>With scope tag: one tag of the group. Omit for the whole group.</td></tr></tbody></table></div><h3>Example call · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;get_drawdown&quot;,
+  &quot;arguments&quot;: {
+    &quot;range&quot;: &quot;1Y&quot;
+  }
+}</code></pre></section>
+<section id="get_exchange_rates" class="tool"><h2><code>get_exchange_rates</code></h2><p>Read · Agent Access enabled and app unlocked</p><p>Returns rates per USD and in the base currency with source information. A date selects stored rates.</p><p>Result fields (as applicable) · <code>units_per_usd</code> · <code>value_in_base_currency</code> · <code>base_currency</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Argument</th><th scope="col">Type and presence</th><th scope="col">Meaning, defaults and constraints</th></tr></thead><tbody><tr><th scope="row"><code>date</code></th><td>string<br>Optional</td><td>A past day; its daily record&#x27;s rates.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr></tbody></table></div><h3>Example call · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;get_exchange_rates&quot;,
+  &quot;arguments&quot;: {}
+}</code></pre></section>
+<section id="get_fire" class="tool"><h2><code>get_fire</code></h2><p>Read · Agent Access enabled and app unlocked</p><p>Returns FIRE assumptions, scope, target, passive income and progress estimates.</p><p>Result fields (as applicable) · <code>settings</code> · <code>counted_scope</code> · <code>counted</code> · <code>passive_income</code></p><p>No arguments.</p><h3>Example call · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;get_fire&quot;,
+  &quot;arguments&quot;: {}
+}</code></pre></section>
+<section id="get_net_worth" class="tool"><h2><code>get_net_worth</code></h2><p>Read · Agent Access enabled and app unlocked</p><p>Returns net worth, assets, liabilities, counts and gains on positions with a recorded cost.</p><p>Result fields (as applicable) · <code>net_worth</code> · <code>total_assets</code> · <code>total_liabilities</code> · <code>positions_with_cost</code> · <code>unrealized_gain</code> · <code>today_change</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Argument</th><th scope="col">Type and presence</th><th scope="col">Meaning, defaults and constraints</th></tr></thead><tbody><tr><th scope="row"><code>currency</code></th><td>string<br>Optional</td><td>ISO currency code to report amounts in. Defaults to the user&#x27;s base currency.</td></tr></tbody></table></div><h3>Example call · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;get_net_worth&quot;,
+  &quot;arguments&quot;: {
+    &quot;currency&quot;: &quot;USD&quot;
+  }
+}</code></pre></section>
+<section id="get_performance" class="tool"><h2><code>get_performance</code></h2><p>Read · Agent Access enabled and app unlocked</p><p>Returns start and end values, change and investment return. Insufficient history can yield nulls. CUSTOM requires both dates.</p><p>Result fields (as applicable) · <code>scope</code> · <code>range</code> · <code>current_value</code> · <code>start_value</code> · <code>end_value</code> · <code>change</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Argument</th><th scope="col">Type and presence</th><th scope="col">Meaning, defaults and constraints</th></tr></thead><tbody><tr><th scope="row"><code>range</code></th><td>string<br>Required</td><td>1W, 1M, 3M, 6M and 1Y end now; MTD and YTD start at the month or year; ALL covers the whole history; CUSTOM needs start_date and end_date.<div class="parameter-rule">1W · 1M · MTD · 3M · YTD · 6M · 1Y · ALL · CUSTOM</div></td></tr><tr><th scope="row"><code>asset_id</code></th><td>string<br>Optional</td><td>With scope asset.</td></tr><tr><th scope="row"><code>currency</code></th><td>string<br>Optional</td><td>ISO currency code to report amounts in. Defaults to the user&#x27;s base currency.</td></tr><tr><th scope="row"><code>curve</code></th><td>string<br>Optional</td><td>value (default) plots what the scope was worth; earnings plots the profit and loss from the first day, as the 盈亏 chart does.<div class="parameter-rule">value · earnings</div></td></tr><tr><th scope="row"><code>end_date</code></th><td>string<br>Optional</td><td>Last day of a CUSTOM range.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>include_points</code></th><td>boolean<br>Optional</td><td>Also return every chart point. Defaults to false.</td></tr><tr><th scope="row"><code>scope</code></th><td>string<br>Optional</td><td>Defaults to net_worth. asset needs asset_id (an open or closed position); tag needs tag_group_id and, for one tag rather than the whole group, tag_id.<div class="parameter-rule">net_worth · total_assets · asset · tag</div></td></tr><tr><th scope="row"><code>start_date</code></th><td>string<br>Optional</td><td>First day of a CUSTOM range.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>tag_group_id</code></th><td>string<br>Optional</td><td>With scope tag, from list_tags.</td></tr><tr><th scope="row"><code>tag_id</code></th><td>string<br>Optional</td><td>With scope tag: one tag of the group. Omit for the whole group.</td></tr></tbody></table></div><h3>Example call · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;get_performance&quot;,
+  &quot;arguments&quot;: {
+    &quot;range&quot;: &quot;1M&quot;,
+    &quot;include_points&quot;: true
+  }
+}</code></pre></section>
+<section id="get_snapshot_detail" class="tool"><h2><code>get_snapshot_detail</code></h2><p>Read · Agent Access enabled and app unlocked</p><p>Returns one snapshot’s holdings, debt, rates, price provenance and completeness.</p><p>Result fields (as applicable) · <code>date</code> · <code>assets</code> · <code>liabilities</code> · <code>exchange_rates_to_usd</code> · <code>completeness</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Argument</th><th scope="col">Type and presence</th><th scope="col">Meaning, defaults and constraints</th></tr></thead><tbody><tr><th scope="row"><code>currency</code></th><td>string<br>Optional</td><td>ISO currency code to report amounts in. Defaults to the user&#x27;s base currency.</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>Optional</td><td>A day; its daily record is used.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>snapshot_id</code></th><td>string<br>Optional</td><td>A record from list_snapshot_records.</td></tr></tbody></table></div><h3>Example call · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;get_snapshot_detail&quot;,
+  &quot;arguments&quot;: {
+    &quot;date&quot;: &quot;2026-06-02&quot;
+  }
+}</code></pre></section>
+<section id="get_snapshots" class="tool"><h2><code>get_snapshots</code></h2><p>Read · Agent Access enabled and app unlocked</p><p>Returns dated net worth, asset and liability values and the source day count. max_points controls sampling.</p><p>Result fields (as applicable) · <code>currency</code> · <code>day_count</code> · <code>points</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Argument</th><th scope="col">Type and presence</th><th scope="col">Meaning, defaults and constraints</th></tr></thead><tbody><tr><th scope="row"><code>currency</code></th><td>string<br>Optional</td><td>ISO currency code to report amounts in. Defaults to the user&#x27;s base currency.</td></tr><tr><th scope="row"><code>end_date</code></th><td>string<br>Optional</td><td>Last day, inclusive. Defaults to today.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>max_points</code></th><td>integer<br>Optional</td><td>Defaults to 120.<div class="parameter-rule">maximum = 20000 / minimum = 2</div></td></tr><tr><th scope="row"><code>start_date</code></th><td>string<br>Optional</td><td>First day, inclusive. Defaults to the earliest record.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr></tbody></table></div><h3>Example call · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;get_snapshots&quot;,
+  &quot;arguments&quot;: {
+    &quot;max_points&quot;: 30
+  }
+}</code></pre></section>
+<section id="list_liabilities" class="tool"><h2><code>list_liabilities</code></h2><p>Read · Agent Access enabled and app unlocked</p><p>Returns the total liability balance in the reporting currency and individual liability records.</p><p>Result fields (as applicable) · <code>currency</code> · <code>total</code> · <code>liabilities</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Argument</th><th scope="col">Type and presence</th><th scope="col">Meaning, defaults and constraints</th></tr></thead><tbody><tr><th scope="row"><code>currency</code></th><td>string<br>Optional</td><td>ISO currency code to report amounts in. Defaults to the user&#x27;s base currency.</td></tr></tbody></table></div><h3>Example call · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;list_liabilities&quot;,
+  &quot;arguments&quot;: {}
+}</code></pre></section>
+<section id="list_positions" class="tool"><h2><code>list_positions</code></h2><p>Read · Agent Access enabled and app unlocked</p><p>Returns open positions and cash with IDs, native currency, units, values, costs, weights and tags. Currency controls reporting values.</p><p>Result fields (as applicable) · <code>currency</code> · <code>as_of</code> · <code>positions</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Argument</th><th scope="col">Type and presence</th><th scope="col">Meaning, defaults and constraints</th></tr></thead><tbody><tr><th scope="row"><code>category</code></th><td>string<br>Optional</td><td>Only positions of this category. `custom` covers cash, deposits and manually valued assets.<div class="parameter-rule">stock · bond · option · future · fund · crypto · custom</div></td></tr><tr><th scope="row"><code>currency</code></th><td>string<br>Optional</td><td>ISO currency code to report amounts in. Defaults to the user&#x27;s base currency.</td></tr></tbody></table></div><h3>Example call · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;list_positions&quot;,
+  &quot;arguments&quot;: {
+    &quot;currency&quot;: &quot;CNY&quot;
+  }
+}</code></pre></section>
+<section id="list_snapshot_records" class="tool"><h2><code>list_snapshot_records</code></h2><p>Read · Agent Access enabled and app unlocked</p><p>Returns dated record identifiers and sources for snapshot detail or deletion.</p><p>Result fields (as applicable) · <code>currency</code> · <code>records</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Argument</th><th scope="col">Type and presence</th><th scope="col">Meaning, defaults and constraints</th></tr></thead><tbody><tr><th scope="row"><code>end_date</code></th><td>string<br>Optional</td><td>Last day, YYYY-MM-DD.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>limit</code></th><td>integer<br>Optional</td><td>Defaults to 100.<div class="parameter-rule">maximum = 500 / minimum = 1</div></td></tr><tr><th scope="row"><code>start_date</code></th><td>string<br>Optional</td><td>First day, YYYY-MM-DD.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr></tbody></table></div><h3>Example call · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;list_snapshot_records&quot;,
+  &quot;arguments&quot;: {
+    &quot;limit&quot;: 10
+  }
+}</code></pre></section>
+<section id="set_base_currency" class="tool"><h2><code>set_base_currency</code></h2><p>Write · recording permission and confirmed preview</p><p>Previews switching the portfolio’s reporting currency.</p><p>Result fields (as applicable) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Argument</th><th scope="col">Type and presence</th><th scope="col">Meaning, defaults and constraints</th></tr></thead><tbody><tr><th scope="row"><code>currency</code></th><td>string<br>Required</td><td>ISO 4217 currency code, such as USD or CNY.</td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Optional</td><td>The code from this tool&#x27;s preview. Omit it to get the preview.</td></tr></tbody></table></div><h3>Example call · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;set_base_currency&quot;,
+  &quot;arguments&quot;: {
+    &quot;currency&quot;: &quot;USD&quot;
+  }
+}</code></pre></section>
+<section id="update_fire_settings" class="tool"><h2><code>update_fire_settings</code></h2><p>Write · recording permission and confirmed preview</p><p>Previews a change to FIRE assumptions. Use annual spending in base currency and rates as fractions.</p><p>Result fields (as applicable) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Argument</th><th scope="col">Type and presence</th><th scope="col">Meaning, defaults and constraints</th></tr></thead><tbody><tr><th scope="row"><code>annual_contribution</code></th><td>number | null<br>Optional</td><td>Added each year, in the base currency; null is automatic (what came in from outside over the past twelve months).<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>annual_spending</code></th><td>number<br>Optional</td><td>What a year costs, in the base currency.<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>birth_year</code></th><td>integer | null<br>Optional</td><td>With plan_to_age, plan to that age; both null to plan by the withdrawal rate alone.</td></tr><tr><th scope="row"><code>expected_return</code></th><td>number<br>Optional</td><td>Yearly return as a fraction, for the projection only.<div class="parameter-rule">exclusiveMinimum = -1 / maximum = 1</div></td></tr><tr><th scope="row"><code>include_dividends</code></th><td>boolean<br>Optional</td><td>Count the next twelve months&#x27; dividends as passive income.</td></tr><tr><th scope="row"><code>include_interest</code></th><td>boolean<br>Optional</td><td>Count the next twelve months&#x27; term-deposit interest as passive income.</td></tr><tr><th scope="row"><code>plan_to_age</code></th><td>integer | null<br>Optional</td><td>The age to plan to; must be ahead.</td></tr><tr><th scope="row"><code>withdrawal_rate</code></th><td>number<br>Optional</td><td>A fraction; 0.04 is the 4 % rule. The page offers 0.03, 0.035 and 0.04, and any other rate.<div class="parameter-rule">exclusiveMaximum = 1 / exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Optional</td><td>The code from this tool&#x27;s preview. Omit it to get the preview.</td></tr></tbody></table></div><h3>Example call · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;update_fire_settings&quot;,
+  &quot;arguments&quot;: {
+    &quot;annual_spending&quot;: 36000,
+    &quot;withdrawal_rate&quot;: 0.04
+  }
+}</code></pre></section><section><h2>Related guides</h2><ul><li><a href="/mcp/tools/">WorthTrail MCP tool reference</a></li><li><a href="/mcp/">Read your portfolio and record investment transactions with MCP</a></li><li><a href="/changelog/">Investment tracking and MCP release history</a></li></ul></section>
+    <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163">Download on the App Store</a></p>
+  </div>
+</main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://apps.apple.com/app/id6777620163" rel="noopener">App Store</a>
+        <a lang="zh-Hans" href="https://apps.apple.com/cn/app/id6777620163">App Store（中国大陆）</a>
+        <a href="/">Overview</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/vs/">Compare</a>
+        <a href="/mcp/">Local MCP</a>
+        <a href="/privacy/">Privacy Policy</a>
+        <a href="/support/">Support</a>
+        <a href="/mcp/tools/">MCP tool reference</a>
+        <a href="/changelog/">Release history</a>
+        <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
+      </div>
+      <p class="disclaimer">WorthTrail is for personal asset recording and analysis only and does not provide investment advice. Market data may be delayed, incomplete, or inaccurate. Please refer to your actual accounts and official statements.</p>
+    </div>
+  </footer>
+</body></html>

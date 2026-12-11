@@ -525,13 +525,13 @@ h1 {
 }
 
 .section-compact,
-main > section:not(.section) {
+.page-sections > section:not(.section) {
   padding: 40px 0;
   border-bottom: 0.7px solid var(--line);
 }
 
 .section-compact:last-of-type,
-main > section:not(.section):last-of-type {
+.page-sections > section:not(.section):last-of-type {
   border-bottom: none;
 }
 
@@ -814,7 +814,8 @@ pre code {
   border-bottom: none;
 }
 
-.faq-item h3 {
+.faq-item h2, .faq-item h3 {
+  font-size: 1.12rem;
   margin: 0 0 8px;
 }
 
@@ -1069,4 +1070,21 @@ pre code {
   .btn {
     width: 100%;
   }
+}
+
+/* Documentation follows the site's existing article width and color palette. */
+.crumbs { padding-block: 12px; font-size: .875rem; }
+.crumbs, .tool-index, .tool h2, .parameter-rule { overflow-wrap: anywhere; }
+.tool-index li { margin-block: .55em; }
+.tool:target, section[id], h2[id] { scroll-margin-top: 5rem; }
+.parameters th { text-align: left; }
+.parameters td { vertical-align: top; }
+.availability { margin-block: 1.5rem; color: var(--ink-2); }
+
+.container-narrow :not(pre) > code { overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .parameters { min-width: 0; table-layout: fixed; }
+  .parameters th, .parameters td { padding: 10px 8px; overflow-wrap: anywhere; }
+  .parameters thead th:first-child { width: 27%; }
+  .parameters thead th:nth-child(2) { width: 22%; }
 }

@@ -13,6 +13,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import http.client
 import json
 import pathlib
 import sys
@@ -50,8 +51,8 @@ def verify_key_live(wait_seconds: int) -> bool:
                 body = resp.read().decode("utf-8", errors="replace").strip()
                 if resp.status == 200 and body == INDEXNOW_KEY:
                     return True
-        except Exception:
-            pass
+        except (OSError, http.client.HTTPException) as error:
+            print(f"IndexNow key check failed ({type(error).__name__}).", file=sys.stderr)
         if time.monotonic() >= deadline:
             return False
         time.sleep(5)
@@ -110,14 +111,13 @@ def main() -> int:
             print(f"  ... ({len(urls) - 10} more)")
         return 0
 
-    if not args.skip_key_check:
-        if not verify_key_live(args.wait):
-            print(
-                f"ERROR: {KEY_LOCATION} is not live yet (expected body '{INDEXNOW_KEY}'). "
-                "Push and deploy docs/ first, or re-run with --wait 60.",
-                file=sys.stderr,
-            )
-            return 1
+    if not args.skip_key_check and not verify_key_live(args.wait):
+        print(
+            "ERROR: the deployed IndexNow verification file could not be verified. "
+            "Deploy docs/ first, or re-run with --wait 60.",
+            file=sys.stderr,
+        )
+        return 1
 
     status, body = submit(urls)
     if status in (200, 202):

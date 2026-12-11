@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Option contracts and settlement | WorthTrail MCP reference</title>
+  <meta name="description" content="Permissions, inputs, results and example calls for option contracts and settlement tools.">
+  <link rel="canonical" href="https://worthtrail.app/mcp/tools/options/">
+  <link rel="alternate" hreflang="en" href="https://worthtrail.app/mcp/tools/options/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/mcp/tools/options/">
+  <link rel="alternate" hreflang="x-default" href="https://worthtrail.app/mcp/tools/options/">
+  <link rel="icon" type="image/png" href="/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:title" content="Option contracts and settlement | WorthTrail MCP reference">
+  <meta property="og:description" content="Permissions, inputs, results and example calls for option contracts and settlement tools.">
+  <meta property="og:url" content="https://worthtrail.app/mcp/tools/options/">
+  <meta property="og:image" content="https://worthtrail.app/assets/screens/en-overview.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Option contracts and settlement | WorthTrail MCP reference">
+  <meta name="twitter:description" content="Permissions, inputs, results and example calls for option contracts and settlement tools.">
+  <meta name="twitter:image" content="https://worthtrail.app/assets/screens/en-overview.webp">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Option contracts and settlement",
+      "description": "Permissions, inputs, results and example calls for option contracts and settlement tools.",
+      "inLanguage": "en",
+      "@id": "https://worthtrail.app/mcp/tools/options/#article",
+      "mainEntityOfPage": {
+        "@id": "https://worthtrail.app/mcp/tools/options/#page"
+      },
+      "author": {
+        "@id": "https://worthtrail.app/#publisher"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Overview",
+          "item": "https://worthtrail.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Local MCP",
+          "item": "https://worthtrail.app/mcp/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Tool reference",
+          "item": "https://worthtrail.app/mcp/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Option contracts and settlement",
+          "item": "https://worthtrail.app/mcp/tools/options/"
+        }
+      ],
+      "@id": "https://worthtrail.app/mcp/tools/options/#breadcrumbs"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://worthtrail.app/mcp/tools/options/#page",
+      "url": "https://worthtrail.app/mcp/tools/options/",
+      "name": "Option contracts and settlement | WorthTrail MCP reference",
+      "description": "Permissions, inputs, results and example calls for option contracts and settlement tools.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://worthtrail.app/#website"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      },
+      "breadcrumb": {
+        "@id": "https://worthtrail.app/mcp/tools/options/#breadcrumbs"
+      }
+    }
+  ]
+}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="/">
+        <img src="/assets/icon-192.png" alt="WorthTrail icon" width="28" height="28">
+        <span>WorthTrail</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/">Overview</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/vs/">Compare</a>
+        <a href="/mcp/">Local MCP</a>
+        <a href="/support/">Support</a>
+        <a href="/privacy/">Privacy</a>
+        <details class="lang-menu">
+          <summary aria-label="Language">EN &#9662;</summary>
+          <div class="lang-menu-panel">
+            <a href="/mcp/tools/options/" aria-current="true"><span>English</span><span class="lang-code">EN</span></a>
+            <a href="/zh/mcp/tools/options/"><span>简体中文</span><span class="lang-code">简中</span></a>
+          </div>
+        </details>
+        <a class="nav-cta" href="https://apps.apple.com/app/id6777620163" rel="noopener">App Store</a>
+      </nav>
+      <details class="mobile-nav">
+        <summary>Menu</summary>
+        <div class="mobile-menu-panel">
+          <a href="/">Overview</a>
+          <a href="/faq/">FAQ &amp; Facts</a>
+          <a href="/vs/">Compare Alternatives</a>
+          <a href="/mcp/">Local MCP Server</a>
+          <a href="/support/">Support</a>
+          <a href="/privacy/">Privacy Policy</a>
+          <details class="mobile-lang">
+            <summary>Language · English</summary>
+            <div class="mobile-lang-grid">
+              <a href="/mcp/tools/options/" aria-current="true">English</a>
+              <a href="/zh/mcp/tools/options/">简体中文</a>
+            </div>
+          </details>
+          <a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163" rel="noopener">Download on the App Store</a>
+        </div>
+      </details>
+    </div>
+  </header>
+<div class="container-narrow crumbs"><a href="/">Overview</a> / <a href="/mcp/">Local MCP</a> / <a href="/mcp/tools/">Tool reference</a> / <span aria-current="page">Option contracts and settlement</span></div>
+<main>
+  <header class="hero"><div class="hero-compact">
+    <h1>Option contracts and settlement</h1>
+    <p class="lead">Permissions, inputs, results and example calls for option contracts and settlement tools. Verified against v1.4.69. Read the <a href="/mcp/tools/#protocol">shared permission, response, error and retry rules</a>.</p>
+  </div></header>
+  <div class="page-sections container-narrow"><section><h2>Tools on this page</h2><ul class="tool-index"><li><a href="#add_option_position"><code>add_option_position</code></a></li><li><a href="#record_option_assignment"><code>record_option_assignment</code></a></li><li><a href="#record_option_expiration"><code>record_option_expiration</code></a></li><li><a href="#search_option_chain"><code>search_option_chain</code></a></li></ul></section><section id="add_option_position" class="tool"><h2><code>add_option_position</code></h2><p>Write · recording permission and confirmed preview</p><p>Previews a long or short position from a search result or supplied contract terms. Returns asset_id.</p><p>Result fields (as applicable) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code> · <code>asset_id</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Argument</th><th scope="col">Type and presence</th><th scope="col">Meaning, defaults and constraints</th></tr></thead><tbody><tr><th scope="row"><code>premium</code></th><td>number<br>Required</td><td>Execution premium per share in the contract currency.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>quantity</code></th><td>integer<br>Required</td><td>Non-zero whole number of contracts. Positive = long (buy to open), negative = short (sell to open).</td></tr><tr><th scope="row"><code>cash_account_id</code></th><td>string<br>Optional</td><td>Optional same-currency cash account. Long pays (qty × premium × multiplier + fee); short receives (|qty| × premium × multiplier − fee).</td></tr><tr><th scope="row"><code>currency</code></th><td>string<br>Optional</td><td>Contract currency ISO code when entering manually. Defaults to USD.</td></tr><tr><th scope="row"><code>current_price</code></th><td>number<br>Optional</td><td>Optional current mark premium per share for manual/historical contracts. Defaults to premium.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>date</code></th><td>string<br>Optional</td><td>When it happened: ISO 8601 (local time if no offset), or YYYY-MM-DD for noon that day. Defaults to now. Cannot be in the future.</td></tr><tr><th scope="row"><code>expiration</code></th><td>string<br>Optional</td><td>Expiration date YYYY-MM-DD (required when result_id is omitted). Past dates are allowed for historical backfill.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>fee</code></th><td>number<br>Optional</td><td>Optional opening commission/fee in the contract currency.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>multiplier</code></th><td>number<br>Optional</td><td>Contract multiplier (shares per contract) when entering manually. Defaults to 100.<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>name</code></th><td>string<br>Optional</td><td>Optional display name override.<div class="parameter-rule">maxLength = 100</div></td></tr><tr><th scope="row"><code>notes</code></th><td>string<br>Optional</td><td>Optional notes shown in WorthTrail.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>result_id</code></th><td>string<br>Optional</td><td>From search_option_chain for live market-tracked contracts. Omit when entering contract fields manually.</td></tr><tr><th scope="row"><code>side</code></th><td>string<br>Optional</td><td>Option type: call or put (required when result_id is omitted).<div class="parameter-rule">call · put</div></td></tr><tr><th scope="row"><code>strike</code></th><td>number<br>Optional</td><td>Strike price per share (required when result_id is omitted).<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>tags</code></th><td>object<br>Optional</td><td>Optional tags as {&quot;tag group&quot;: &quot;tag&quot;}, by name or id from list_tags; null clears a group and groups left out keep their tag. A group or tag that does not exist yet is created first with save_tag_group.<div class="parameter-rule">additionalProperties = {&quot;type&quot;: [&quot;string&quot;, &quot;null&quot;]}</div></td></tr><tr><th scope="row"><code>underlying</code></th><td>string<br>Optional</td><td>Underlying symbol (required when result_id is omitted), e.g. AMD.<div class="parameter-rule">maxLength = 30 / minLength = 1</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Optional</td><td>The code from this tool&#x27;s preview. Omit it to get the preview.</td></tr></tbody></table></div><h3>Example call · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;add_option_position&quot;,
+  &quot;arguments&quot;: {
+    &quot;underlying&quot;: &quot;AAPL&quot;,
+    &quot;expiration&quot;: &quot;2027-01-15&quot;,
+    &quot;side&quot;: &quot;put&quot;,
+    &quot;strike&quot;: 100,
+    &quot;currency&quot;: &quot;USD&quot;,
+    &quot;quantity&quot;: -1,
+    &quot;premium&quot;: 2
+  }
+}</code></pre></section>
+<section id="record_option_assignment" class="tool"><h2><code>record_option_assignment</code></h2><p>Write · recording permission and confirmed preview</p><p>Previews assignment or exercise, underlying delivery and optional cash settlement. Match the underlying and contract direction.</p><p>Result fields (as applicable) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Argument</th><th scope="col">Type and presence</th><th scope="col">Meaning, defaults and constraints</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>Required</td><td>The open option position, from list_positions.</td></tr><tr><th scope="row"><code>adjust_stock_cost_by_premium</code></th><td>boolean<br>Optional</td><td>When buying shares, roll the option&#x27;s net premium into the stock&#x27;s cost basis (IBKR convention) and set option realized P&amp;L to 0. Defaults to true.</td></tr><tr><th scope="row"><code>cash_account_id</code></th><td>string<br>Optional</td><td>Optional same-currency cash account that pays for acquired shares or receives sale proceeds.</td></tr><tr><th scope="row"><code>create_manual_underlying</code></th><td>boolean<br>Optional</td><td>Set to true to create a manually valued stock holding (no market data source) when buying shares without underlying_asset_id or underlying_result_id. Defaults to false.</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>Optional</td><td>When it happened: ISO 8601 (local time if no offset), or YYYY-MM-DD for noon that day. Defaults to now. Cannot be in the future.</td></tr><tr><th scope="row"><code>kind</code></th><td>string<br>Optional</td><td>Defaults to assignment for short options and exercise for long options.<div class="parameter-rule">assignment · exercise</div></td></tr><tr><th scope="row"><code>note</code></th><td>string<br>Optional</td><td>Optional note shown in WorthTrail.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>stock_fee</code></th><td>number<br>Optional</td><td>Optional commission on the stock delivery leg.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>underlying_asset_id</code></th><td>string<br>Optional</td><td>Existing open holding of the underlying stock to add shares to or sell shares from. Required when selling shares; when buying shares, pass one of underlying_asset_id, underlying_result_id, or create_manual_underlying: true.</td></tr><tr><th scope="row"><code>underlying_result_id</code></th><td>string<br>Optional</td><td>From search_assets, used when buying shares creates a new market-tracked stock position (exact exchange and data source).</td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Optional</td><td>The code from this tool&#x27;s preview. Omit it to get the preview.</td></tr></tbody></table></div><h3>Example call · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_option_assignment&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000008&quot;,
+    &quot;kind&quot;: &quot;assignment&quot;,
+    &quot;underlying_asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;
+  }
+}</code></pre></section>
+<section id="record_option_expiration" class="tool"><h2><code>record_option_expiration</code></h2><p>Write · recording permission and confirmed preview</p><p>Previews closing an expired option worthless, optionally with a fee.</p><p>Result fields (as applicable) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Argument</th><th scope="col">Type and presence</th><th scope="col">Meaning, defaults and constraints</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>Required</td><td>The open option position, from list_positions.</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>Optional</td><td>When it happened: ISO 8601 (local time if no offset), or YYYY-MM-DD for noon that day. Defaults to now. Cannot be in the future.</td></tr><tr><th scope="row"><code>fee</code></th><td>number<br>Optional</td><td>Optional expiration/settlement fee in the contract currency.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>note</code></th><td>string<br>Optional</td><td>Optional note shown in WorthTrail.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Optional</td><td>The code from this tool&#x27;s preview. Omit it to get the preview.</td></tr></tbody></table></div><h3>Example call · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_option_expiration&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000008&quot;,
+    &quot;fee&quot;: 1
+  }
+}</code></pre></section>
+<section id="search_option_chain" class="tool"><h2><code>search_option_chain</code></h2><p>Read · Agent Access enabled and app unlocked</p><p>Returns option expirations and matching contracts for an underlying, with search result IDs.</p><p>Result fields (as applicable) · <code>underlying</code> · <code>expirations</code> · <code>contracts</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Argument</th><th scope="col">Type and presence</th><th scope="col">Meaning, defaults and constraints</th></tr></thead><tbody><tr><th scope="row"><code>underlying</code></th><td>string<br>Required</td><td>Underlying ticker symbol, such as AMD, KO, META or AAPL.<div class="parameter-rule">maxLength = 30 / minLength = 1</div></td></tr><tr><th scope="row"><code>expiration</code></th><td>string<br>Optional</td><td>Optional expiration date (YYYY-MM-DD). Omit to list available expirations and the nearest chain.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>max_strike</code></th><td>number<br>Optional</td><td>Optional maximum strike price filter.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>min_strike</code></th><td>number<br>Optional</td><td>Optional minimum strike price filter.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>side</code></th><td>string<br>Optional</td><td>Optional filter for call or put contracts.<div class="parameter-rule">call · put</div></td></tr><tr><th scope="row"><code>source</code></th><td>string<br>Optional</td><td>Option data source. Defaults to yahooFinance.<div class="parameter-rule">yahooFinance · webull</div></td></tr></tbody></table></div><h3>Example call · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;search_option_chain&quot;,
+  &quot;arguments&quot;: {
+    &quot;underlying&quot;: &quot;AAPL&quot;,
+    &quot;side&quot;: &quot;put&quot;
+  }
+}</code></pre></section><section><h2>Related guides</h2><ul><li><a href="/mcp/tools/">WorthTrail MCP tool reference</a></li><li><a href="/mcp/">Read your portfolio and record investment transactions with MCP</a></li><li><a href="/changelog/">Investment tracking and MCP release history</a></li></ul></section>
+    <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163">Download on the App Store</a></p>
+  </div>
+</main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://apps.apple.com/app/id6777620163" rel="noopener">App Store</a>
+        <a lang="zh-Hans" href="https://apps.apple.com/cn/app/id6777620163">App Store（中国大陆）</a>
+        <a href="/">Overview</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/vs/">Compare</a>
+        <a href="/mcp/">Local MCP</a>
+        <a href="/privacy/">Privacy Policy</a>
+        <a href="/support/">Support</a>
+        <a href="/mcp/tools/">MCP tool reference</a>
+        <a href="/changelog/">Release history</a>
+        <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
+      </div>
+      <p class="disclaimer">WorthTrail is for personal asset recording and analysis only and does not provide investment advice. Market data may be delayed, incomplete, or inaccurate. Please refer to your actual accounts and official statements.</p>
+    </div>
+  </footer>
+</body></html>

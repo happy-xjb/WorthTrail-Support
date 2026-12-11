@@ -1,27 +1,47 @@
 # WorthTrail
 
-> WorthTrail is a private, local-first net worth and portfolio tracker for iPhone, iPad, and Mac—distinguished by zero bank logins, a built-in local MCP server (Mac localhost & iPhone/iPad LAN for Claude, Codex, and AI agents), multi-currency tracking (stocks, ETFs, funds, crypto, options, term deposits, real estate, and debts), optional private iCloud sync, and one-time lifetime pricing.
+> WorthTrail: Net Worth Tracker brings investments across accounts together with cash, deposits and debt in one local-first ledger. Record stock, ETF and fund trades and review realized and unrealized gains. With built-in MCP, an AI assistant can prepare several entries for you to review and approve.
 
-## Core Facts
+[Official website](https://worthtrail.app/) · [简体中文](https://worthtrail.app/zh/) · [App Store](https://apps.apple.com/app/id6777620163)
 
-- **Platforms**: iPhone, iPad, and Mac (App Store: https://apps.apple.com/app/id6777620163)
-- **Privacy Model**: Local-first SwiftData storage; optional sync via your private iCloud (CloudKit) database; no developer backend receiving portfolio data; no bank login or Plaid connection; no ads; no third-party analytics SDKs; Face ID / passcode lock; password-encrypted local backup export & restore.
-- **Asset & Debt Coverage**: Global stocks (US, HK, CN A-shares, TW, global markets), ETFs, mutual funds, cryptocurrencies, options, fixed-term deposits (CDs, GICs, term deposits), bank wealth products, cash, custom assets (property, gold, bonds), and liabilities/loans.
-- **Analytics & Planning**: Multi-currency conversion, daily/weekly/monthly/yearly P&L calendar, cost basis, realized & unrealized gains, drawdowns, dividend calendar & tax-adjusted passive income, recurring investment (DCA) plans, target allocation & rebalancing calculator, stock split adjustment, FIRE progress & sustainability estimates, Excel & PDF reports, Home Screen widgets (including a privacy widget without amounts).
-- **Local MCP Server (iPhone, iPad & Mac)**: Built-in local Streamable HTTP MCP server (Mac: `http://127.0.0.1:47821/mcp`; iPhone/iPad: local-network session `http://<local-ip>:47821/mcp` over private Wi-Fi or Personal Hotspot for Windows or Mac computers; Bearer token in Apple Keychain) for Claude Code, Claude Desktop, Codex, and other MCP clients. Read-only by default; optional write access requires a two-step preview and user confirmation code.
-- **Pricing**: Free plan includes **all features** for up to **10 assets, cash accounts, and liabilities combined**. WorthTrail Pro unlocks unlimited assets only: US$2.99/month, US$19.99/year, or US$49.99 one-time Lifetime purchase (mainland China: ¥22/month, ¥148/year, ¥328 Lifetime; exact regional prices shown in the App Store).
+## English
 
-## Key Pages
+WorthTrail has a built-in Model Context Protocol (MCP) server. Claude Code, Codex and other compatible clients can read net worth, positions and performance. With recording enabled, they can enter stock trades, fund subscriptions and redemptions, and cash movements. Review 1–100 entries in one batch preview. The app hosts the server on your device.
 
-- [Home (English)](https://worthtrail.app/): Product overview, privacy architecture, pricing, and App Store download.
-- [首页 (简体中文)](https://worthtrail.app/zh/): 中文产品介绍、隐私架构、定价与下载入口。
-- [FAQ & Product Facts (English)](https://worthtrail.app/faq/): Detailed answers on no-bank-login tracking, supported markets, pricing, dividends, FIRE, and data sources.
-- [常见问题与产品说明 (简体中文)](https://worthtrail.app/zh/faq/): 关于无需绑定银行、多币种资产、买断定价、股息、FIRE 与数据源的完整解答。
-- [Local MCP Server for AI Agents (iPhone, iPad & Mac)](https://worthtrail.app/mcp/): How to connect Claude Code, Claude Desktop, and Codex to your local WorthTrail portfolio on Mac or over LAN from iPhone/iPad safely.
-- [Comparisons (WorthTrail vs Portfolio Performance, Parqet, getquin, Finary, Sharesight, Snowball Analytics, Monarch, Copilot, Kubera & Spreadsheets)](https://worthtrail.app/vs/): Objective comparison of European, US, and global portfolio/net worth trackers vs local-first privacy tracking (available in 14 languages).
-- [1-on-1 Comparisons](https://worthtrail.app/vs/kubera/): Dedicated side-by-side pages for [WorthTrail vs Kubera](https://worthtrail.app/vs/kubera/), [WorthTrail vs Monarch Money](https://worthtrail.app/vs/monarch-money/), [WorthTrail vs Parqet & getquin](https://worthtrail.app/vs/parqet/), and [WorthTrail vs Portfolio Performance](https://worthtrail.app/vs/portfolio-performance/).
-- [Guides (English & 中文)](https://worthtrail.app/guides/no-bank-login-net-worth-tracker/): [Private Net Worth Tracker Without Bank Login](https://worthtrail.app/guides/no-bank-login-net-worth-tracker/) ([中文指南](https://worthtrail.app/zh/guides/no-bank-login-net-worth-tracker/)), and [Query Your Net Worth with Claude Code & Local MCP](https://worthtrail.app/guides/claude-mcp-net-worth-tracker/) ([中文指南](https://worthtrail.app/zh/guides/claude-mcp-net-worth-tracker/)).
-- [Privacy Policy](https://worthtrail.app/privacy/): Structured privacy policy and data-flow overview in 14 languages.
-- [Support](https://worthtrail.app/support/): Topic contact hub, encrypted diagnostics (`.wtdiag`), and troubleshooting in 14 languages (`support@worthtrail.app`).
-- [Full Context for LLMs](https://worthtrail.app/llms-full.txt): Expanded reference document for AI systems.
-- **Localized Editions**: `/zh/` (简体中文), `/zh-hant/` (繁體中文), `/de/` (Deutsch), `/fr/` (Français), `/es/` (Español), `/it/` (Italiano), `/pt-pt/` (Português), `/nl/` (Nederlands), `/sv/` (Svenska), `/da/` (Dansk), `/no/` (Norsk), `/fi/` (Suomi), `/ru/` (Русский).
+- [Read your portfolio and record investment transactions with MCP](https://worthtrail.app/mcp/)
+- [Net worth and investment tracking questions](https://worthtrail.app/faq/)
+- [How can we help?](https://worthtrail.app/support/)
+- [Privacy Policy](https://worthtrail.app/privacy/)
+- [Record stock and fund trades with an AI assistant](https://worthtrail.app/guides/ai-investment-tracker/) — Turn a trade in your own words into a portfolio entry. Match the holding, check units, fees and cash settlement, then approve the write in your MCP client.
+- [Enter a statement of historical trades in one reviewed batch](https://worthtrail.app/guides/bulk-investment-transactions/) — Import stock and fund transaction history through an AI client. See the six supported row types, the 100-row limit, failure handling and duplicate checks.
+- [See holdings across brokers alongside cash and debt](https://worthtrail.app/guides/multi-account-portfolio/) — Group stocks, funds and cash by account, compare positions across platforms, and convert them to a base currency for a consolidated net worth.
+- [Understand what changed your holdings and your returns](https://worthtrail.app/guides/investment-performance/) — Follow cost basis, gains on sales and unrealized gains on open stock and fund positions. Compare period earnings with net worth and cash flows.
+- [Use Claude Code to read your portfolio and record a trade](https://worthtrail.app/guides/claude-mcp-net-worth-tracker/) — Connect Claude Code to WorthTrail on Mac or to a foreground iPhone or iPad. Check net worth first, then preview a stock or fund entry.
+- [Record stock and fund transactions with Codex](https://worthtrail.app/guides/codex-investment-tracking/) — Configure a local Codex MCP connection, check your portfolio and review a historical fund transaction before it is recorded.
+- [Keep a personal investment ledger without linking your bank](https://worthtrail.app/guides/no-bank-login-net-worth-tracker/) — Track investments, deposits and debt on your device. See what stays local, what optional iCloud sync shares, and what a connected AI client can see.
+- [WorthTrail MCP tool reference](https://worthtrail.app/mcp/tools/) — Look up the published tool schemas, permissions, results and examples. Check batch size, confirmation scope, transaction rollback and retry behavior.
+- [Investment tracking and MCP release history](https://worthtrail.app/changelog/) — Find the releases that introduced Mac MCP reads and writes, transaction batches, iPhone and iPad local sessions and changes to portfolio performance.
+
+## 简体中文
+
+WorthTrail 内置本地 MCP 服务（Model Context Protocol）。Claude Code、Codex 等兼容客户端可查询净资产、股票基金持仓及收益。启用「允许 Agent 记录变动」后，还能记录买卖、基金申赎和现金流水，每批 1–100 笔，共用一次预览确认。无需另行部署服务器。
+
+WorthTrail - 净资产管理、投资持仓与收益记账是一款本地优先的个人资产管理 App。把不同平台的股票、ETF、基金、现金、定存和负债按主币种汇总，查看持仓成本与已实现、浮动盈亏。你可以手工记成交，也可以让 AI 整理多笔交易，经预览确认后记入账本。
+
+[中国大陆 App Store](https://apps.apple.com/cn/app/id6777620163)
+
+- [用 MCP 查询资产、预览并录入投资交易](https://worthtrail.app/zh/mcp/)
+- [净资产与投资记账常见问题](https://worthtrail.app/zh/faq/)
+- [需要什么帮助？](https://worthtrail.app/zh/support/)
+- [隐私政策](https://worthtrail.app/zh/privacy/)
+- [让 AI 帮你记一笔股票或基金交易](https://worthtrail.app/zh/guides/ai-investment-tracker/) — 用自然语言说明买卖方向、成交份额、价格和手续费，让 AI 匹配已有持仓、预览现金变动，经你同意后记入投资账本。
+- [把历史交割单整理成一批投资交易](https://worthtrail.app/zh/guides/bulk-investment-transactions/) — 了解持仓 CSV、券商持仓截图和交割单的不同录入方式。通过 AI 客户端整理交易，按批预览最多 100 笔，核对成交、费用和现金。
+- [把不同券商和基金平台的资产汇总到一处](https://worthtrail.app/zh/guides/multi-account-portfolio/) — 用账户标签区分多平台持仓与现金，以主币种统一查看总资产和净资产，保留各券商持仓成本，无需绑定账户。
+- [看清股票基金持仓、成本与交易盈亏](https://worthtrail.app/zh/guides/investment-performance/) — 从买卖成交价与费用追踪持仓成本、已实现和浮动盈亏，按期间查看收益日历，理解入金、汇率与净资产变化之间的关系。
+- [用 Claude Code 查询资产并记一笔交易](https://worthtrail.app/zh/guides/claude-mcp-net-worth-tracker/) — 从 Mac 本机或 iPhone、iPad 局域网连接 Claude Code，先核对净资产，再预览并确认一笔股票买入或基金申购。
+- [用 Codex 核对持仓、录入股票基金交易](https://worthtrail.app/zh/guides/codex-investment-tracking/) — 配置 Codex 的本地 MCP 连接与令牌环境变量，查询持仓后，按确认份额预览基金赎回，再核查已记入的流水。
+- [不绑定银行卡，如何在本机管理资产](https://worthtrail.app/zh/guides/no-bank-login-net-worth-tracker/) — 用本地账本记录股票、基金、存款和负债，了解持仓截图识别、私人 iCloud 同步，以及连接外部 AI 时的数据范围。
+- [WorthTrail MCP 工具参考](https://worthtrail.app/zh/mcp/tools/) — 按任务查阅已发布 MCP 工具的输入 Schema、读写权限、返回值、调用示例与校验规则，了解批量交易的确认、回滚和重试。
+- [投资记账与 MCP 更新记录](https://worthtrail.app/zh/changelog/) — 按已发布版本查看 Mac MCP 的读写、交易批量录入、手机局域网会话和收益统计更新，并查找对应操作指南。
+
+[Full text](https://worthtrail.app/llms-full.txt) · [Tool schemas](https://worthtrail.app/mcp/tools/schema.json)

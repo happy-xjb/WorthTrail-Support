@@ -1,0 +1,330 @@
+{
+  "guides/ai-investment-tracker": {
+    "title": "AI investment journal for stocks, ETFs and funds | WorthTrail",
+    "h1": "Record stock and fund trades with an AI assistant",
+    "description": "Turn a trade in your own words into a portfolio entry. Match the holding, check units, fees and cash settlement, then approve the write in your MCP client.",
+    "lead": "Tell a connected assistant what you bought or sold. WorthTrail finds the effect on your investment journal and returns a preview. You decide whether to record it. The resulting holding sits alongside your cash, deposits and debts in net worth.",
+    "sections": [
+      {
+        "heading": "Start with the contract note",
+        "body": "<p>For a stock purchase you need the holding, trade date and number of shares. Include the fill price and commission to track cost. For a mutual fund, use the confirmed units and dealing NAV on the confirmation. An amount debited from your bank alone may include a fee or cover an order still awaiting allocation.</p>"
+      },
+      {
+        "heading": "From a sentence to a recorded trade",
+        "body": "<ol><li>Enable Agent Access in WorthTrail and connect your client. Ask it to list positions. Match the symbol, currency and account tag. If this is a new holding, establish its opening position first.</li><li>For an existing USD position, try “Record my June 2 purchase of 10 shares at $125, with a $1 commission. Show me the preview first.” The agent uses <code>record_buy</code> with your holding ID, quantity, price, fee and date. A linked cash account must be in USD.</li><li>Check the 10-share increase and the fee. With ordinary shares and linked settlement, cash outflow is $1,251. Approve in the conversation. The client repeats the call with the confirmation code. Check the entry with <code>list_transactions</code>.</li></ol>"
+      },
+      {
+        "heading": "A fund subscription and redemption",
+        "body": "<p>For an existing CNY fund, “Subscribe for 800 confirmed units at NAV 1.25, with a ¥2 fee” maps to <code>record_buy</code>. “Redeem 300 units at NAV 1.30, fee ¥1” maps to <code>record_sell</code>. Supply the actual execution dates. Review these separately or ask for one batch preview. Selling requires sufficient units on the trade date.</p>"
+      }
+    ],
+    "faq": [
+      [
+        "Can my assistant read a screenshot?",
+        "That depends on the client and the file format. Ask it to extract a draft table and flag unreadable fields. WorthTrail MCP receives structured arguments. The app’s separate on-device screenshot importer creates holdings."
+      ],
+      [
+        "Does it place a live order?",
+        "No. The change updates your personal ledger. Quotes can refresh independently. A broker login and order-routing connection are outside this workflow."
+      ]
+    ],
+    "related": [
+      "mcp",
+      "guides/bulk-investment-transactions",
+      "guides/investment-performance",
+      "mcp/tools/transactions",
+      "changelog"
+    ],
+    "availability": "Native transaction batches arrived on Mac in 1.4.64. iPhone and iPad LAN sessions arrived in 1.4.65. Rules checked against {version}."
+  },
+  "guides/bulk-investment-transactions": {
+    "title": "Bulk entry of historical investment transactions | WorthTrail",
+    "h1": "Enter a statement of historical trades in one reviewed batch",
+    "description": "Import stock and fund transaction history through an AI client. See the six supported row types, the 100-row limit, failure handling and duplicate checks.",
+    "lead": "An assistant can read a statement you share, prepare rows and call WorthTrail’s native batch tool. One approval covers 1–100 rows. Use the CSV and on-device screenshot importers when you have a list of current holdings.",
+    "sections": [
+      {
+        "heading": "Choose the right starting point",
+        "body": "<p>A holdings CSV or screenshot gives you positions, quantities and costs at one point in time. Use Batch Import to map columns or review the locally recognised holdings. A contract note or broker statement has dated fills and cash movements. Give that file to a client that can read it and ask for a dated table. WorthTrail MCP accepts transaction objects. It has no statement-file upload argument.</p>"
+      },
+      {
+        "heading": "Rebuild the ledger in date order",
+        "body": "<ol><li>Start with the opening holdings and cash actually held before the first row. Match currencies and account tags. Check existing history for rows already entered. A current holdings snapshot plus the same historical buys would double-count units.</li><li>Have the client sort by trade time and show units, execution price, fees, currency and settlement account. Keep unrecognised lines aside. Omit a separate commission row if the same fee is already on a trade.</li><li>Send up to 100 rows to <code>record_batch_transactions</code>. It understands <code>buy</code>, <code>sell</code>, <code>cash_change</code>, <code>cash_fee</code>, <code>cash_interest</code> and <code>cash_transfer</code>. Dividends use separate dividend or reconciliation tools.</li><li>Compare the preview to the statement, approve the whole batch and check holdings and closing cash. More than 100 rows need multiple approvals. Use smaller successive batches if a row depends on an earlier change that has yet to be recorded.</li></ol>"
+      },
+      {
+        "heading": "Worked example",
+        "body": "<p>A statement lists a purchase of five ETF units at $80, a separate $2 custody charge and $4 of cash interest. On an existing holding and matching cash account, these become a buy settled for $400, a cash fee and cash interest. The expected cash change is −$398. The client submits the rows in the order you checked.</p>"
+      },
+      {
+        "heading": "Errors and safe retries",
+        "body": "<p>A rejected preview identifies row indexes and returns no code. Correct the rows and preview again. On a commit error the batch handler restores the prior portfolio state. An accepted batch has one change ID for undo. A timeout can hide a successful commit. Check agent changes and transaction history before submitting again. This tool has no general duplicate key or crash-durability guarantee across separate batches.</p>"
+      }
+    ],
+    "faq": [
+      [
+        "Can I enter trades from several years ago?",
+        "Yes, within the ledger’s date rules. A trade cannot precede the holding’s opening date. Reconstruct the opening position, check dates and reconcile each statement period before proceeding."
+      ],
+      [
+        "Does one confirmation cover the entire file?",
+        "It covers exactly one submitted batch with the same arguments. A file can require several batches or other tools, each with its own preview."
+      ]
+    ],
+    "related": [
+      "guides/ai-investment-tracker",
+      "mcp/tools/transactions",
+      "mcp/tools/income",
+      "guides/claude-mcp-net-worth-tracker",
+      "guides/codex-investment-tracking",
+      "changelog"
+    ],
+    "availability": "Native transaction batches arrived on Mac in 1.4.64. iPhone and iPad LAN sessions arrived in 1.4.65. Rules checked against {version}."
+  },
+  "guides/multi-account-portfolio": {
+    "title": "Multi-account portfolio and net worth tracker | WorthTrail",
+    "h1": "See holdings across brokers alongside cash and debt",
+    "description": "Group stocks, funds and cash by account, compare positions across platforms, and convert them to a base currency for a consolidated net worth.",
+    "lead": "You can track several brokers, a fund platform, deposits and a mortgage together without connecting any of those accounts. Account tags preserve where each position belongs. Market quotes and FX rates value the holdings you record.",
+    "sections": [
+      {
+        "heading": "Set up an account view",
+        "body": "<ol><li>Create a tag group for accounts and a tag for each brokerage, bank or fund platform. Record each holding and settlement balance once. Add liabilities separately.</li><li>Tag positions and cash with the corresponding account. If the same ETF is held at two brokers with different costs, keep two tagged positions. In MCP, check existing matches before choosing to allow a duplicate symbol.</li><li>Choose your reporting currency. Review assets and liabilities in the overview, then compare account groups. Transfers between your tracked cash accounts can be recorded as one linked transfer.</li></ol>"
+      },
+      {
+        "heading": "Example with two brokers",
+        "body": "<p>Place a USD ETF and its USD balance under Broker A. Tag a CNY fund and its cash under Broker B. The portfolio values both in your base currency. Add your deposit and outstanding loan to see household net worth. Use <code>list_tags</code> and <code>get_allocation</code> with the account tag group to read each group’s assets, liabilities and net value.</p>"
+      }
+    ],
+    "faq": [
+      [
+        "Will my broker’s new trades appear automatically?",
+        "You record or import the trades. Automatic price updates change valuations. Optional private iCloud sync carries your WorthTrail data across your devices."
+      ],
+      [
+        "Is there a separate brokerage-account connection tool?",
+        "Use account tags and the IDs of holdings and cash accounts. MCP can list these and their allocation. It does not log in to brokers."
+      ]
+    ],
+    "related": [
+      "guides/investment-performance",
+      "guides/no-bank-login-net-worth-tracker",
+      "guides/ai-investment-tracker",
+      "mcp/tools/portfolio"
+    ],
+    "availability": "Verified with WorthTrail {version} for iOS/iPadOS 17+ and macOS 14+."
+  },
+  "guides/investment-performance": {
+    "title": "Track portfolio cost, realized gains and unrealized P&L | WorthTrail",
+    "h1": "Understand what changed your holdings and your returns",
+    "description": "Follow cost basis, gains on sales and unrealized gains on open stock and fund positions. Compare period earnings with net worth and cash flows.",
+    "lead": "WorthTrail shows what you own today and how it performed over time. Opening cost and priced trades support cost-basis reporting. Daily records and cash flows support the earnings calendar and performance curve.",
+    "sections": [
+      {
+        "heading": "Read a sale against the remaining holding",
+        "body": "<p>Start with 10 shares at a recorded cost of $100 each. Sell four for $110 each with a $2 sale fee. With no other adjustments, the realized gain is $38. Six shares remain. At a quote of $110 their unrealized gain is $60. Later quote changes affect the open six shares.</p>"
+      },
+      {
+        "heading": "Find the figures",
+        "body": "<ol><li>Enter the opening units and cost, then record buys and sells with the actual prices and fees. A quantity-only sale cannot establish a realized gain.</li><li>Open Performance to review the cost breakdown, calendar or period curve. Check that the date range and scope match the question.</li><li>Through MCP ask for <code>get_cost_basis</code> for costed holdings and closed results, or <code>get_daily_earnings</code> for calendar P&amp;L. Use <code>get_performance</code> with <code>range: 1M</code> for a monthly view.</li></ol>"
+      },
+      {
+        "heading": "Separate investment return from money added",
+        "body": "<p>A deposit raises the account balance. The earnings calculation adjusts for capital flows. A change in net worth can also include liabilities and exchange-rate movements. Check the base currency, price history and reporting period when reconciling figures.</p>"
+      }
+    ],
+    "faq": [
+      [
+        "Why is a gain missing?",
+        "Holdings without a recorded cost can still have a market value. The cost report identifies positions with cost. A period change can be unavailable when there is insufficient history."
+      ]
+    ],
+    "related": [
+      "guides/multi-account-portfolio",
+      "guides/ai-investment-tracker",
+      "mcp/tools/portfolio",
+      "changelog"
+    ],
+    "availability": "Verified with WorthTrail {version} for iOS/iPadOS 17+ and macOS 14+."
+  },
+  "guides/claude-mcp-net-worth-tracker": {
+    "title": "Track investments with Claude Code and local MCP | WorthTrail",
+    "h1": "Use Claude Code to read your portfolio and record a trade",
+    "description": "Connect Claude Code to WorthTrail on Mac or to a foreground iPhone or iPad. Check net worth first, then preview a stock or fund entry.",
+    "lead": "Use Claude Code on the computer that can reach WorthTrail. Start with a read such as “What are my total assets and liabilities?” Enable recording when you want Claude to draft and apply ledger entries.",
+    "sections": [
+      {
+        "heading": "Connect from the terminal",
+        "body": "<ol><li>On Mac, open Agent Access. On iPhone or iPad, start the session, permit Local Network access and stay on the Agent Access screen on trusted Wi-Fi or Personal Hotspot.</li><li>On the computer use the URL and token displayed by WorthTrail. For the default Mac port the command below registers a user-scoped server. Substitute the phone’s displayed URL for a LAN session.</li><li>In Claude Code open <code>/mcp</code> to inspect the connection. Ask for <code>get_net_worth</code> and <code>list_positions</code> before enabling writes.</li></ol><pre><code>claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/mcp --header \"Authorization: Bearer YOUR_TOKEN\"</code></pre>"
+      },
+      {
+        "heading": "From the first read to a confirmed entry",
+        "body": "<p>Try “Which of my funds has a recorded cost?” Then enable Allow Agents to Record Changes and ask “Preview a purchase of 12 more units in this holding at 8.50 in its own currency.” Check the holding, execution date, price and cash account. After approval, Claude sends the same arguments with the code. Ask for the holding’s transaction list to check the result.</p>"
+      },
+      {
+        "heading": "Claude Desktop and remote connectors",
+        "body": "<p>The terminal command configures Claude Code. Anthropic’s remote custom connectors connect from its cloud, including when added in Desktop chat. A device-local HTTP endpoint requires a client runtime with a local route. Check which Claude surface is running the server connection before using a setup recipe. <a href=\"https://code.claude.com/docs/en/mcp\">Claude Code MCP documentation</a> · <a href=\"https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp\">Anthropic connector requirements</a>.</p>"
+      }
+    ],
+    "faq": [
+      [
+        "My phone shows an address but Claude cannot connect. What should I check?",
+        "Use the displayed LAN address and port, keep the screen open and use the current token. On a computer, 127.0.0.1 points to the computer itself."
+      ]
+    ],
+    "related": [
+      "mcp",
+      "guides/bulk-investment-transactions",
+      "guides/codex-investment-tracking",
+      "mcp/tools/transactions"
+    ],
+    "availability": "Native transaction batches arrived on Mac in 1.4.64. iPhone and iPad LAN sessions arrived in 1.4.65. Rules checked against {version}."
+  },
+  "guides/codex-investment-tracking": {
+    "title": "Connect Codex to an investment ledger over MCP | WorthTrail",
+    "h1": "Record stock and fund transactions with Codex",
+    "description": "Configure a local Codex MCP connection, check your portfolio and review a historical fund transaction before it is recorded.",
+    "lead": "A local Codex client can read WorthTrail over Streamable HTTP and prepare transaction entries. Use a computer with access to the Mac loopback endpoint or to the iPhone or iPad’s active private-network session.",
+    "sections": [
+      {
+        "heading": "Configure Codex on your computer",
+        "body": "<ol><li>Open Agent Access in WorthTrail. Copy the endpoint and place its token in the environment variable <code>WORTHTRAIL_MCP_TOKEN</code> available to your Codex process.</li><li>Add the following to your Codex user config (<code>~/.codex/config.toml</code>). For an iPhone or iPad, use its displayed address instead of localhost. Keep credentials on your computer.</li><li>Open a local Codex session and check <code>codex mcp list</code>. Ask it to list positions and their currencies before recording anything.</li></ol><pre><code>[mcp_servers.worthtrail]\nurl = \"http://127.0.0.1:47821/mcp\"\nbearer_token_env_var = \"WORTHTRAIL_MCP_TOKEN\"</code></pre>"
+      },
+      {
+        "heading": "Preview a fund redemption",
+        "body": "<p>Ask “Match this statement to my fund under Broker B. Preview redemption of 50 units at 1.20, fee 0.50, in the fund’s currency.” Codex supplies the matched ID to <code>record_sell</code>. Check the execution date and remaining units. With recording enabled, approve the preview and ask Codex to verify the stored row.</p><p>For a local statement file, grant the client access only to the relevant file. Ask for a draft of ambiguous rows before sending any write calls. <a href=\"https://developers.openai.com/codex/mcp/\">Codex MCP configuration</a>.</p>"
+      }
+    ],
+    "faq": [
+      [
+        "Does connecting Codex give it trading authority?",
+        "It can query and, with recording enabled, update your WorthTrail ledger. The service holds no brokerage trading credentials."
+      ],
+      [
+        "Why did a confirmed call expire?",
+        "Check the current session and token. Request a fresh preview, review the rows again and send the new code with unchanged arguments."
+      ]
+    ],
+    "related": [
+      "mcp",
+      "guides/ai-investment-tracker",
+      "guides/bulk-investment-transactions",
+      "mcp/tools/transactions"
+    ],
+    "availability": "Native transaction batches arrived on Mac in 1.4.64. iPhone and iPad LAN sessions arrived in 1.4.65. Rules checked against {version}."
+  },
+  "guides/no-bank-login-net-worth-tracker": {
+    "title": "Local-first net worth tracking without a bank connection | WorthTrail",
+    "h1": "Keep a personal investment ledger without linking your bank",
+    "description": "Track investments, deposits and debt on your device. See what stays local, what optional iCloud sync shares, and what a connected AI client can see.",
+    "lead": "You can use WorthTrail with no bank or brokerage credentials. Your portfolio is stored locally with SwiftData. You choose whether to sync through your private iCloud database or grant an AI client access.",
+    "sections": [
+      {
+        "heading": "Build a local balance sheet",
+        "body": "<ol><li>Add a cash balance, a stock or fund, and a liability. Use a holdings CSV or the on-device screenshot importer for a larger starting portfolio.</li><li>Set the reporting currency and review the overview. Supported symbols and currencies can refresh from market-data providers. For property or other manually valued assets, enter a valuation yourself.</li><li>Use a password-encrypted local backup for a portable copy. Enable private iCloud sync when you want your own Apple devices to share the ledger.</li></ol>"
+      },
+      {
+        "heading": "Choose what your AI client receives",
+        "body": "<p>Agent Access is optional. A local connection delivers requested tool results to the client you authorise. A hosted model can receive those results or any file you give the client under its own terms. For statement extraction, remove irrelevant personal details before sharing. Use read access for a balance check and enable recording only for changes you intend to review.</p>"
+      }
+    ],
+    "faq": [
+      [
+        "Can I track prices without bank login?",
+        "Yes. Public quote and FX updates value the holdings you supply. A price feed does not import balances, trades or cash movements from a bank."
+      ],
+      [
+        "Which devices and limits apply?",
+        "Use iOS or iPadOS 17 or later, or macOS 14 or later. All features are available for up to ten combined assets, cash accounts and liabilities. Pro lifts the item limit."
+      ]
+    ],
+    "related": [
+      "privacy",
+      "guides/multi-account-portfolio",
+      "mcp",
+      "guides/claude-mcp-net-worth-tracker"
+    ],
+    "availability": "Verified with WorthTrail {version} for iOS/iPadOS 17+ and macOS 14+."
+  },
+  "mcp/tools": {
+    "title": "WorthTrail MCP tool reference | Schemas, permissions and results",
+    "h1": "WorthTrail MCP tool reference",
+    "description": "Look up the published tool schemas, permissions, results and examples. Check batch size, confirmation scope, transaction rollback and retry behavior.",
+    "lead": "This reference uses the <code>tools/list</code> catalog from WorthTrail {version}. Find a tool by task, then use IDs from your own portfolio to build the call.",
+    "sections": [
+      {
+        "heading": "Connection, permissions and responses",
+        "body": "<p>Turn on Agent Access, unlock WorthTrail and wait for the ledger to load. Send authenticated requests to the Mac loopback endpoint or the active iPhone or iPad LAN endpoint. Each POST to <code>/mcp</code> requires the current Bearer token. Writes also require Allow Agents to Record Changes. Discovery lists all tool definitions even with recording off. The free allowance covers ten combined assets, cash accounts and liabilities. Transactions on existing positions do not consume an item.</p><p>Examples show the <code>params</code> of a JSON-RPC <code>tools/call</code>. Replace illustrative UUIDs, dates and amounts with looked-up IDs and actual statement details. Successful reads return JSON in <code>result.structuredContent</code> and a text rendering in <code>content</code>. Each tool entry describes its result. For paged reads, pass <code>next_offset</code> as the next offset until null.</p><p>A write preview returns <code>status: needs_confirmation</code>, <code>preview</code>, <code>confirmation</code> and <code>expires_in_seconds</code>. The client shows the preview, obtains your approval and sends the same tool and arguments plus the one-use code. Codes default to ten minutes, with 2, 5, 10, 30 and 60 minutes available. The server checks the token, settings, arguments and code. Human approval takes place in the client. A successful change normally returns <code>status: recorded</code>, its preview, <code>change_id</code> and <code>can_undo</code>. Undo itself does not create a new change ID.</p><p>An invalid token returns HTTP 401. A rejected origin or host returns 403. Tool argument and lock failures return <code>result.isError</code> and a message. An unknown tool name is JSON-RPC −32602. Inspect the structured status for batch validation errors too. Fix the input and preview again after an expired or used code.</p><p>The HTTP request body is limited to 1 MiB. Larger requests return 413. The transaction row limit is checked separately.</p>",
+        "id": "protocol"
+      },
+      {
+        "heading": "Date, currency and argument conventions",
+        "body": "<p>Use JSON numbers for amounts, prices, quantities and fees. Use supported ISO currency codes. Reporting defaults to the base currency. Trades use the holding currency and optional cash settlement requires a matching account currency. Use ISO 8601 with an offset for a trade timestamp. Without an offset, local device time applies. A bare YYYY-MM-DD on a trade means local noon. Date-range filters accept YYYY-MM-DD. Statement reconciliation also accepts an IANA time zone. Percentages are fractions, so 0.05 means 5%.</p><p>Tables include required and optional fields, nested types and advertised constraints. Omitted values follow the stated defaults or the handler’s conditional rules. New plans need a frequency, CUSTOM ranges need two dates, and a deposit needs exactly one term or maturity specification. Check the tool purpose for the relevant asset or record kind. On your device, <code>initialize</code> returns <code>serverInfo.version</code>. <a href=\"/mcp/tools/schema.json\">Download the input schemas and annotations</a>.</p><p>Two handlers specialize the shared currency field description in the raw schema. On search_assets it filters results, with no currency restriction when omitted. A statement dividend uses the holding currency by default, including inside a reconciliation batch. The tables document these handler rules. The downloadable schemas preserve the advertised definitions.</p>"
+      },
+      {
+        "heading": "Transaction batches, failures and retries",
+        "body": "<p><code>record_batch_transactions</code> accepts 1–100 objects. Each has a <code>type</code> and the corresponding single-tool arguments. Supported types are <code>buy</code>, <code>sell</code>, <code>cash_change</code>, <code>cash_interest</code>, <code>cash_fee</code> and <code>cash_transfer</code>. The caller supplies the order. Any invalid row returns <code>validation_failed</code>, zero-based row indexes and errors with no code. Confirmation commits the rows in order. A thrown commit error restores the prior portfolio state. A successful batch is logged and can be undone as a unit. Cross-batch atomicity and recovery from process termination are outside this guarantee.</p><p>Ordinary trades and transaction batches have no general external trade ID, duplicate filter or idempotency key. The confirmation code prevents replay of that code. A new preview can record the same trades twice. Check the log and ledger after a lost response. Statement dividends and reconciliation have specific retry semantics for <code>reference</code> and <code>batch_id</code>. A matching retry can return <code>already_recorded</code> with <code>operation_id</code>. Conflicting arguments are rejected. Each reconciliation row array accepts at most 1,000 entries. <code>add_market_assets</code> opens up to 50 quoted holdings with its own duplicate-symbol checks.</p>"
+      },
+      {
+        "heading": "One purchase, from preview to confirmation",
+        "id": "confirm-a-trade",
+        "body": "<p>Replace the sample UUID with an actual holding opened before the trade date. Send the preview request first.</p><pre><code>{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"record_buy\",\n    \"arguments\": {\n      \"asset_id\": \"00000000-0000-4000-8000-000000000001\",\n      \"quantity\": 10,\n      \"price\": 125,\n      \"fee\": 1,\n      \"date\": \"2026-06-02T10:30:00-04:00\"\n    }\n  }\n}</code></pre><p>Check units, price, fees, time and the holding change in structuredContent.preview. After approval, replace CODE_FROM_PREVIEW with the unexpired confirmation from that response. Keep the holding ID and all trade arguments identical.</p><pre><code>{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 2,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"record_buy\",\n    \"arguments\": {\n      \"asset_id\": \"00000000-0000-4000-8000-000000000001\",\n      \"quantity\": 10,\n      \"price\": 125,\n      \"fee\": 1,\n      \"date\": \"2026-06-02T10:30:00-04:00\",\n      \"confirmation\": \"CODE_FROM_PREVIEW\"\n    }\n  }\n}</code></pre><p>On success, check status and change_id, then call list_transactions with the same asset_id. For batch entry the same two steps apply to the entire items array, including its order.</p>"
+      }
+    ],
+    "faq": [],
+    "related": [
+      "mcp",
+      "guides/bulk-investment-transactions",
+      "changelog"
+    ]
+  },
+  "changelog": {
+    "title": "WorthTrail release history | MCP, batch entries and performance",
+    "h1": "Investment tracking and MCP release history",
+    "description": "Find the releases that introduced Mac MCP reads and writes, transaction batches, iPhone and iPad local sessions and changes to portfolio performance.",
+    "lead": "These milestones identify the platform that shipped each capability. Recent entries use UTC dates from Apple’s version history. The first Mac release uses the date shown on the German storefront. <a href=\"https://apps.apple.com/app/id6777620163\">Apple version history</a>.",
+    "sections": [
+      {
+        "heading": "1.4.69 · December 10, 2026 · iPhone and iPad",
+        "body": "<p>Performance has a simpler scope selector and module ordering. The CSV example uses the regional currency and import previews use local number formats.</p>",
+        "id": "v1-4-69"
+      },
+      {
+        "heading": "1.4.68 · December 9, 2026 · iPhone and iPad",
+        "body": "<p>Explore composition over time by currency and filter assets, performance and history by currency. <a href=\"/guides/investment-performance/\">Read the performance guide</a>.</p>",
+        "id": "v1-4-68"
+      },
+      {
+        "heading": "1.4.65 · December 4, 2026 · iPhone, iPad and Mac",
+        "body": "<p>Foreground local-network Agent Access arrived on iPhone and iPad. Batch Import gained an AI Agent entry point. Mac retains its loopback connection. <a href=\"/mcp/\">Compare device setup and permissions</a>.</p>",
+        "id": "v1-4-65"
+      },
+      {
+        "heading": "1.4.64 · December 3, 2026 · Mac",
+        "body": "<p>The released tool set includes native mixed transaction batches with one preview and confirmation. Trade and FX fees and option lifecycle records are supported. <a href=\"/mcp/tools/transactions/#record_batch_transactions\">See the batch transaction schema</a>.</p>",
+        "id": "v1-4-64"
+      },
+      {
+        "heading": "1.4.57 · November 18, 2026 · iPhone and iPad",
+        "body": "<p>On-device screenshot recognition and column-mapped CSV import added opening holdings in bulk. <a href=\"/guides/bulk-investment-transactions/\">Choose the workflow for your file</a>.</p>",
+        "id": "v1-4-57"
+      },
+      {
+        "heading": "1.4.46 · November 3, 2026 · Mac",
+        "body": "<p>A cumulative earnings curve was added. Local agents gained access to daily history, holdings and transaction records.</p>",
+        "id": "v1-4-46"
+      },
+      {
+        "heading": "1.4.31 · October 10, 2026 · First Mac MCP release",
+        "body": "<p>The first Mac release shipped local portfolio queries and authorized ledger writes together. Recording required a separate switch, preview and confirmation code. The contemporary iPhone screen explained Mac setup. The mobile server followed in 1.4.65. <a href=\"/mcp/#security\">Read about access and confirmation</a>.</p><p>The October 6, 2026 iPhone release notes introduced the Mac feature to iPhone users. That date identifies the iPhone release.</p><p><a href=\"https://apps.apple.com/de/app/worthtrail-verm%C3%B6gen-schulden/id6777620163?platform=mac\">German Mac App Store version history</a></p>",
+        "id": "v1-4-31"
+      }
+    ],
+    "faq": [],
+    "related": [
+      "mcp",
+      "mcp/tools",
+      "guides/bulk-investment-transactions"
+    ],
+    "type": "Article"
+  }
+}

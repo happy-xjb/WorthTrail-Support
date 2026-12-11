@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>WorthTrail — 隐私优先的多币种净资产与投资组合记录工具（无需绑定银行）</title>
-  <meta name="description" content="WorthTrail 是面向 iPhone、iPad 与 Mac 的隐私净资产与持仓管理工具：不绑银行卡，内置本地 MCP 可连接 Claude 等 AI 助手查账复盘，统一追踪股票、基金、定存与负债，支持买断。">
+  <title>WorthTrail - 净资产管理、投资持仓与收益记账</title>
+  <meta name="description" content="把多个券商的股票、ETF 和基金与现金、存款、负债汇总到一个本地账本。记录交易、查看成本和盈亏，也可用 AI 经 MCP 预览并批量录入。">
   <link rel="canonical" href="https://worthtrail.app/zh/">
   <link rel="alternate" hreflang="en" href="https://worthtrail.app/">
   <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/">
@@ -25,92 +25,98 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WorthTrail">
-  <meta property="og:title" content="WorthTrail — 无需绑定银行的净资产与持仓记录工具">
-  <meta property="og:description" content="统一管理股票、ETF、基金、加密货币、定期存款、银行理财、房产与负债；本地存储与私人 iCloud 同步，支持 ¥328 一次性买断与本地 MCP 服务（支持 Mac 本机及 iPhone/iPad 局域网直连）。">
+  <meta property="og:title" content="WorthTrail - 净资产管理、投资持仓与收益记账">
+  <meta property="og:description" content="把多个券商的股票、ETF 和基金与现金、存款、负债汇总到一个本地账本。记录交易、查看成本和盈亏，也可用 AI 经 MCP 预览并批量录入。">
   <meta property="og:url" content="https://worthtrail.app/zh/">
   <meta property="og:image" content="https://worthtrail.app/assets/screens/zh-overview.webp">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="WorthTrail - 净资产管理、投资持仓与收益记账">
+  <meta name="twitter:description" content="把多个券商的股票、ETF 和基金与现金、存款、负债汇总到一个本地账本。记录交易、查看成本和盈亏，也可用 AI 经 MCP 预览并批量录入。">
+  <meta name="twitter:image" content="https://worthtrail.app/assets/screens/zh-overview.webp">
   <link rel="stylesheet" href="/assets/style.css">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "SoftwareApplication",
-        "name": "WorthTrail",
-        "inLanguage": "zh-Hans",
-        "applicationCategory": "FinanceApplication",
-        "operatingSystem": "iOS, iPadOS, macOS",
-        "url": "https://worthtrail.app/zh/",
-        "downloadUrl": "https://apps.apple.com/app/id6777620163",
-        "installUrl": "https://apps.apple.com/app/id6777620163",
-        "softwareHelp": {
-          "@type": "CreativeWork",
-          "url": "https://worthtrail.app/zh/support/"
-        },
-        "sameAs": [
-          "https://apps.apple.com/app/id6777620163",
-          "https://github.com/happy-xjb/WorthTrail-Support"
-        ],
-        "image": "https://worthtrail.app/assets/screens/zh-overview.webp",
-        "screenshot": [
-          "https://worthtrail.app/assets/screens/zh-overview.webp",
-          "https://worthtrail.app/assets/screens/zh-returns.webp",
-          "https://worthtrail.app/assets/screens/zh-dividends.webp",
-          "https://worthtrail.app/assets/screens/zh-composition.webp",
-          "https://worthtrail.app/assets/screens/zh-ai.webp"
-        ],
-        "description": "WorthTrail 是面向 iPhone、iPad 与 Mac 的隐私净资产与持仓管理工具：不绑银行卡，内置本地 MCP 可连接 Claude 等 AI 助手查账复盘，统一追踪股票、基金、定存与负债，支持买断。",
-        "featureList": [
-          "本机 SwiftData + 私人 iCloud: 所有持仓、快照与备注默认存在你的设备上，开启同步后仅存入你个人的 Apple CloudKit 私有数据库。开发者不运营存储你数据的服务器，零广告、零第三方分析 SDK。",
-          "跨市场投资与定期存款: 支持美股、港股、A股、台股、ETF、基金、加密货币、期权、定期存款与大额存单、支持的部分银行理财产品、房产黄金及各类负债，多币种自动换算。",
-          "FIRE、定投、拆股与报表: 支持自定义年支出与提取率的 FIRE 进度及资产够用年限测算、定投计划、拆股调整、隐私小组件，以及 Excel 工作簿与 PDF 报告导出。",
-          "收益与盈亏日历: 日、周、月、年盈亏摊在一张日历上，看清持仓成本、已实现与浮动盈亏及回撤。",
-          "分红与被动收入: 追踪除息入账、税后股息与定存利息，直观衡量被动收入对支出的覆盖率。",
-          "资产构成与再平衡: 按账户、家庭成员、行业或策略多维打标，无需重复录入，并支持目标再平衡测算。",
-          "本地 AI 助手（MCP）: 支持 Mac 本机或 iPhone/iPad 局域网接入 Claude 与 Codex，自然语言查账，写入需经预览确认。"
-        ],
-        "offers": [
-          {
-            "@type": "Offer",
-            "name": "免费版（10 项资产/现金/负债，全功能开放）",
-            "price": "0",
-            "priceCurrency": "CNY"
-          },
-          {
-            "@type": "Offer",
-            "name": "WorthTrail Pro 月度（无限资产）",
-            "price": "22",
-            "priceCurrency": "CNY"
-          },
-          {
-            "@type": "Offer",
-            "name": "WorthTrail Pro 年度（无限资产）",
-            "price": "148",
-            "priceCurrency": "CNY"
-          },
-          {
-            "@type": "Offer",
-            "name": "WorthTrail Pro 永久买断（无限资产）",
-            "price": "328",
-            "priceCurrency": "CNY"
-          }
-        ]
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://worthtrail.app/#application",
+      "alternateName": "WorthTrail - 净资产管理、投资持仓与收益记账",
+      "softwareVersion": "1.4.69",
+      "publisher": {
+        "@id": "https://worthtrail.app/#publisher"
       },
-      {
-        "@type": "Organization",
-        "name": "WorthTrail",
-        "url": "https://worthtrail.app/",
-        "logo": "https://worthtrail.app/assets/icon-192.png",
-        "email": "support@worthtrail.app",
-        "sameAs": [
-          "https://apps.apple.com/app/id6777620163",
-          "https://github.com/happy-xjb/WorthTrail-Support"
-        ]
+      "name": "WorthTrail",
+      "inLanguage": "zh-Hans",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "iOS 17+, iPadOS 17+, macOS 14+",
+      "url": "https://worthtrail.app/",
+      "downloadUrl": "https://apps.apple.com/cn/app/id6777620163",
+      "installUrl": "https://apps.apple.com/cn/app/id6777620163",
+      "softwareHelp": {
+        "@type": "CreativeWork",
+        "url": "https://worthtrail.app/zh/support/"
+      },
+      "sameAs": [
+        "https://apps.apple.com/app/id6777620163"
+      ],
+      "image": "https://worthtrail.app/assets/screens/zh-overview.webp",
+      "screenshot": [
+        "https://worthtrail.app/assets/screens/zh-overview.webp",
+        "https://worthtrail.app/assets/screens/zh-returns.webp",
+        "https://worthtrail.app/assets/screens/zh-dividends.webp",
+        "https://worthtrail.app/assets/screens/zh-composition.webp",
+        "https://worthtrail.app/assets/screens/zh-ai.webp"
+      ],
+      "description": "把多个券商的股票、ETF 和基金与现金、存款、负债汇总到一个本地账本。记录交易、查看成本和盈亏，也可用 AI 经 MCP 预览并批量录入。",
+      "featureList": [
+        "本机 SwiftData + 私人 iCloud: 所有持仓、快照与备注默认存在你的设备上，开启同步后仅存入你个人的 Apple CloudKit 私有数据库。开发者不运营存储你数据的服务器，零广告、零第三方分析 SDK。",
+        "跨市场投资与定期存款: 支持美股、港股、A股、台股、ETF、基金、加密货币、期权、定期存款与大额存单、支持的部分银行理财产品、房产黄金及各类负债，多币种自动换算。",
+        "FIRE、定投、拆股与报表: 支持自定义年支出与提取率的 FIRE 进度及资产够用年限测算、定投计划、拆股调整、隐私小组件，以及 Excel 工作簿与 PDF 报告导出。",
+        "收益与盈亏日历: 日、周、月、年盈亏摊在一张日历上，看清持仓成本、已实现与浮动盈亏及回撤。",
+        "分红与被动收入: 追踪除息入账、税后股息与定存利息，直观衡量被动收入对支出的覆盖率。",
+        "资产构成与再平衡: 按账户、家庭成员、行业或策略多维打标，无需重复录入，并支持目标再平衡测算。",
+        "本地 AI 助手（MCP）: 先查持仓，再用 MCP 预览成交并确认写入。"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "name": "免费版（10 项资产/现金/负债，全功能开放）",
+        "price": "0",
+        "priceCurrency": "CNY"
       }
-    ]
-  }
-  </script>
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://worthtrail.app/#website",
+      "name": "WorthTrail",
+      "url": "https://worthtrail.app/",
+      "publisher": {
+        "@id": "https://worthtrail.app/#publisher"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://worthtrail.app/#publisher",
+      "name": "WorthTrail",
+      "url": "https://worthtrail.app/",
+      "logo": "https://worthtrail.app/assets/icon-192.png",
+      "email": "support@worthtrail.app"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://worthtrail.app/zh/#page",
+      "url": "https://worthtrail.app/zh/",
+      "name": "WorthTrail - 净资产管理、投资持仓与收益记账",
+      "description": "把多个券商的股票、ETF 和基金与现金、存款、负债汇总到一个本地账本。记录交易、查看成本和盈亏，也可用 AI 经 MCP 预览并批量录入。",
+      "inLanguage": "zh-Hans",
+      "isPartOf": {
+        "@id": "https://worthtrail.app/#website"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      }
+    }
+  ]
+}</script>
 </head>
 <body>
   <header class="site-header">
@@ -145,7 +151,7 @@
             <a href="/ru/"><span>Русский</span><span class="lang-code">RU</span></a>
           </div>
         </details>
-        <a class="nav-cta" href="https://apps.apple.com/app/id6777620163" rel="noopener">App Store</a>
+        <a class="nav-cta" href="https://apps.apple.com/cn/app/id6777620163" rel="noopener">App Store</a>
       </nav>
       <details class="mobile-nav">
         <summary>菜单</summary>
@@ -175,26 +181,28 @@
               <a href="/ru/">Русский</a>
             </div>
           </details>
-          <a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163" rel="noopener">前往 App Store 下载</a>
+          <a class="btn btn-primary" href="https://apps.apple.com/cn/app/id6777620163" rel="noopener">前往 App Store 下载</a>
         </div>
       </details>
     </div>
   </header>
 
-  <section class="hero">
+  <main>
+  <header class="hero">
     <div class="hero-grid">
       <div>
         <p class="eyebrow">私密净资产账本 · iPhone · iPad · Mac</p>
-        <h1>把全部资产与负债，装进一个静谧私密的地方。</h1>
-        <p class="lead"><strong>WorthTrail</strong> 是一款本地优先的净资产与投资组合记录工具。无需绑定任何银行或券商账号，在一处统一追踪美股、港股、A股、台股、ETF、基金、加密货币、定期存款、银行理财、房产与负债，自动按多币种折算为主币种，并可通过内置本地 MCP 安全连接 Claude 等 AI 助手查账与复盘。</p>
+        <h1>汇总净资产，记清每一笔投资</h1>
+        <p class="lead"><strong>WorthTrail - 净资产管理、投资持仓与收益记账</strong>是一款本地优先的个人资产管理 App。把不同平台的股票、ETF、基金、现金、定存和负债按主币种汇总，查看持仓成本与已实现、浮动盈亏。你可以手工记成交，也可以让 AI 整理多笔交易，经预览确认后记入账本。</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163" rel="noopener">前往 App Store 下载</a>
+          <a class="btn btn-primary" href="https://apps.apple.com/cn/app/id6777620163" rel="noopener">前往 App Store 下载</a>
           <a class="btn btn-secondary" href="/zh/vs/">查看产品对比</a>
         </div>
         <div class="hero-trust">
           <span>无需绑定银行卡</span>
           <span>免费版 10 项全功能开放</span>
           <span>支持 ¥328 永久买断</span>
+          <span>WorthTrail 1.4.69 (iOS)</span>
         </div>
       </div>
       <div class="hero-visual">
@@ -203,7 +211,7 @@
         </div>
       </div>
     </div>
-  </section>
+  </header>
 
   <div class="kpi-strip">
     <div class="kpi-inner">
@@ -226,7 +234,7 @@
     </div>
   </div>
 
-  <main>
+  <div class="page-sections">
     <section class="section">
       <div class="container">
         <div class="section-head">
@@ -268,7 +276,7 @@
             </div>
             <figcaption>
               <strong>本地 AI 助手（MCP）</strong>
-              <span>支持 Mac 本机或 iPhone/iPad 局域网接入 Claude 与 Codex，自然语言查账，写入需经预览确认。</span>
+              <span>先查持仓，再用 MCP 预览成交并确认写入。</span>
             </figcaption>
           </figure>
         </div>
@@ -307,12 +315,12 @@
         <div class="split-feature">
           <div>
             <p class="eyebrow">Model Context Protocol · iPhone、iPad 与 Mac</p>
-            <h2>内置本地 MCP 服务，让 AI 安全读懂你的资产。</h2>
-            <p>WorthTrail 在 <strong>iPhone、iPad 与 Mac</strong> 均内置本地 <strong>Streamable HTTP MCP 服务</strong>，使用 Apple 钥匙串存储的 Bearer Token 鉴权。Mac 端绑定本机回环地址（<code>http://127.0.0.1:47821/mcp</code>）；iPhone / iPad 端支持前台局域网会话模式（<code>http://&lt;局域网IP&gt;:47821/mcp</code>），让同一 Wi-Fi 或个人热点下的 <strong>Windows 或 Mac</strong> 电脑上的 <strong>Claude Code</strong>、<strong>Claude Desktop</strong> 或 <strong>Codex</strong> 直接连接查询。</p>
+            <h2>让 AI 查持仓，也能记成交</h2>
+            <p>连接本机的 Claude Code、Codex 等客户端，先查询账户标签和持仓，再把交易整理成逐行预览。WorthTrail 内置 MCP，可以一次确认最多 100 笔支持的交易。Mac 使用回环地址，iPhone 和 iPad 提供前台局域网会话。</p>
             <div class="callout">
               <p><strong>安全机制：</strong>默认关闭，仅限本机（Mac）或可信私人局域网前台会话（iOS 切后台或锁屏自动断开）；读写权限分离，任何写入都必须先返回预览与确认码，经你同意后才会执行，全程保留变更日志。</p>
             </div>
-            <p><a href="/zh/mcp/">查看本地 MCP 接入指南 &rarr;</a></p>
+            <p><a href="/zh/mcp/">查看 MCP 读写、交易示例与授权 &rarr;</a></p>
           </div>
           <div class="hero-visual">
             <div class="device-frame" style="max-width: 260px;">
@@ -352,27 +360,38 @@
 
     <section class="section-compact">
       <div class="container">
-        <h2>继续了解</h2>
+        <h2>按你的记账需求开始</h2>
         <ul>
           <li><a href="/zh/faq/">常见问题与产品说明</a> — 资产覆盖、数据源、隐私架构与定价明细。</li>
           <li><a href="/zh/vs/">WorthTrail vs Monarch Money、Copilot Money、Kubera 与电子表格</a> — 客观对比银行直连型与本地隐私型工具的取舍。</li>
-          <li><a href="/zh/mcp/">本地 MCP 服务接入指南</a> — 通过 Mac 本机或 iPhone/iPad 局域网安全连接 Claude Code、Claude Desktop 与 Codex。</li>
           <li><a href="/zh/support/">支持与故障排查</a> — 反馈入口、加密诊断文件说明与常见问题排查。</li>
-          <li><a href="/llms.txt">llms.txt</a> — 面向 AI 工具与搜索引擎的结构化产品摘要。</li>
+          <li><a href="/zh/guides/multi-account-portfolio/">把不同券商和基金平台的资产汇总到一处</a> — 用账户标签区分多平台持仓与现金，以主币种统一查看总资产和净资产，保留各券商持仓成本，无需绑定账户。</li>
+          <li><a href="/zh/guides/investment-performance/">看清股票基金持仓、成本与交易盈亏</a> — 从买卖成交价与费用追踪持仓成本、已实现和浮动盈亏，按期间查看收益日历，理解入金、汇率与净资产变化之间的关系。</li>
+          <li><a href="/zh/guides/ai-investment-tracker/">让 AI 帮你记一笔股票或基金交易</a> — 用自然语言说明买卖方向、成交份额、价格和手续费，让 AI 匹配已有持仓、预览现金变动，经你同意后记入投资账本。</li>
+          <li><a href="/zh/mcp/">MCP 读写与权限</a> — 设备、客户端和确认流程。</li>
+          <li><a href="/zh/guides/bulk-investment-transactions/">把历史交割单整理成一批投资交易</a> — 了解持仓 CSV、券商持仓截图和交割单的不同录入方式。通过 AI 客户端整理交易，按批预览最多 100 笔，核对成交、费用和现金。</li>
+          <li><a href="/zh/guides/claude-mcp-net-worth-tracker/">用 Claude Code 查询资产并记一笔交易</a> — 从 Mac 本机或 iPhone、iPad 局域网连接 Claude Code，先核对净资产，再预览并确认一笔股票买入或基金申购。</li>
+          <li><a href="/zh/guides/codex-investment-tracking/">用 Codex 核对持仓、录入股票基金交易</a> — 配置 Codex 的本地 MCP 连接与令牌环境变量，查询持仓后，按确认份额预览基金赎回，再核查已记入的流水。</li>
+          <li><a href="/zh/guides/no-bank-login-net-worth-tracker/">不绑定银行卡，如何在本机管理资产</a> — 用本地账本记录股票、基金、存款和负债，了解持仓截图识别、私人 iCloud 同步，以及连接外部 AI 时的数据范围。</li>
+          <li><a href="/zh/mcp/tools/">WorthTrail MCP 工具参考</a> — 按任务查阅已发布 MCP 工具的输入 Schema、读写权限、返回值、调用示例与校验规则，了解批量交易的确认、回滚和重试。</li>
+          <li><a href="/zh/changelog/">投资记账与 MCP 更新记录</a> — 按已发布版本查看 Mac MCP 的读写、交易批量录入、手机局域网会话和收益统计更新，并查找对应操作指南。</li>
         </ul>
       </div>
     </section>
+  </div>
   </main>
 
   <footer class="site-footer">
     <div class="container">
       <div class="footer-links">
-        <a href="https://apps.apple.com/app/id6777620163" rel="noopener">App Store</a>
+        <a href="https://apps.apple.com/cn/app/id6777620163" rel="noopener">App Store</a>
         <a href="/zh/faq/">常见问题</a>
         <a href="/zh/vs/">对比评测</a>
         <a href="/zh/mcp/">本地 MCP</a>
         <a href="/zh/privacy/">隐私政策</a>
         <a href="/zh/support/">支持</a>
+        <a href="/zh/mcp/tools/">MCP 工具参考</a>
+        <a href="/zh/changelog/">版本更新</a>
         <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
       </div>
       <p class="disclaimer">WorthTrail 仅用于个人资产记录与分析，不提供任何投资建议。市场数据可能存在延迟、不完整或不准确，请以您的实际账户及官方账单为准。</p>

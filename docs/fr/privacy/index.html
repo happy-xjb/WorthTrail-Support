@@ -23,7 +23,36 @@
   <link rel="alternate" hreflang="x-default" href="https://worthtrail.app/privacy/">
   <link rel="icon" type="image/png" href="/assets/icon-192.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:title" content="Politique de confidentialité WorthTrail — Local-first, sans connexion bancaire">
+  <meta property="og:description" content="Politique de confidentialité de WorthTrail : stockage local SwiftData, synchro iCloud privée optionnelle, OCR sur l’appareil, MCP local, zéro connexion bancaire, zéro pub ni suivi.">
+  <meta property="og:url" content="https://worthtrail.app/fr/privacy/">
+  <meta property="og:image" content="https://worthtrail.app/assets/screens/fr-overview.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Politique de confidentialité WorthTrail — Local-first, sans connexion bancaire">
+  <meta name="twitter:description" content="Politique de confidentialité de WorthTrail : stockage local SwiftData, synchro iCloud privée optionnelle, OCR sur l’appareil, MCP local, zéro connexion bancaire, zéro pub ni suivi.">
+  <meta name="twitter:image" content="https://worthtrail.app/assets/screens/fr-overview.webp">
   <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://worthtrail.app/fr/privacy/#page",
+      "url": "https://worthtrail.app/fr/privacy/",
+      "name": "Politique de confidentialité WorthTrail — Local-first, sans connexion bancaire",
+      "description": "Politique de confidentialité de WorthTrail : stockage local SwiftData, synchro iCloud privée optionnelle, OCR sur l’appareil, MCP local, zéro connexion bancaire, zéro pub ni suivi.",
+      "inLanguage": "fr",
+      "isPartOf": {
+        "@id": "https://worthtrail.app/#website"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      }
+    }
+  ]
+}</script>
 </head>
 <body>
   <header class="site-header">
@@ -94,6 +123,7 @@
     </div>
   </header>
 
+  <main>
   <div class="hero">
     <div class="hero-compact">
       <p class="eyebrow">Architecture de confidentialité</p>
@@ -143,7 +173,7 @@
     </div>
   </div>
 
-  <main class="container-narrow">
+  <div class="page-sections container-narrow">
     <section class="section-compact">
       <h2>Flux de données en un coup d’œil</h2>
       <p>Où réside chaque catégorie de données et si elle quitte votre appareil.</p>
@@ -193,7 +223,7 @@
       <div class="policy-num">05</div>
       <h2>Serveur MCP local (iPhone, iPad et Mac)</h2>
       <p>WorthTrail intègre un serveur MCP Streamable HTTP local optionnel authentifié par un jeton Bearer stocké dans votre trousseau Apple. Sur Mac, il se lie strictement à <code>127.0.0.1</code> (localhost) ; sur iPhone et iPad, il fonctionne uniquement en session réseau local au premier plan sur Wi-Fi privé ou partage de connexion, rejette les adresses externes et se déconnecte automatiquement en arrière-plan ou au verrouillage. Désactivé par défaut, lecture seule sauf autorisation explicite, et confirmation en deux étapes avec aperçu pour chaque écriture.</p>
-      <p>Si vous connectez ce serveur local à un client IA (tel que Claude Code, Claude Desktop ou Codex), les données que vous demandez à ce client de consulter sont régies par la politique de confidentialité de ce client et de son fournisseur de modèle.</p>
+      <p>Si vous connectez ce serveur local à un client IA (tel que Claude Code ou Codex), les données que vous demandez à ce client de consulter sont régies par la politique de confidentialité de ce client et de son fournisseur de modèle.</p>
     </section>
     <section class="policy-section">
       <div class="policy-num">06</div>
@@ -207,6 +237,7 @@
       <p>Supprimez l’app pour effacer toutes les données locales. Gérez ou supprimez les données synchronisées depuis les réglages iCloud de votre appareil, et supprimez vos fichiers exportés (sauvegardes, Excel, PDF ou diagnostics) là où vous les avez enregistrés.</p>
       <p>Cette politique peut être mise à jour lors d’évolutions de l’app. Pour toute question, consultez la page <a href="/fr/support/">Assistance</a> ou écrivez à <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>.</p>
     </section>
+  </div>
   </main>
 
   <footer class="site-footer">

@@ -91,7 +91,7 @@
       {
         "alt": "WorthTrail lokal MCP-server for AI-agenter på iPhone, iPad og Mac",
         "title": "Lokale AI-agenter (MCP)",
-        "desc": "Spør om nettoformue og beholdninger fra Claude eller Codex lokalt på Mac eller over lokalt nettverk fra Windows/Mac til iPhone/iPad."
+        "desc": "Se formuen og registrer handler (MCP)."
       }
     ],
     "pillars_eyebrow": "Arkitektur for klarhet",
@@ -159,7 +159,7 @@
       {
         "page": "mcp",
         "title": "Guide for lokal MCP-server",
-        "desc": "koble til Claude Code, Claude Desktop eller Codex på Mac eller over LAN fra iPhone/iPad."
+        "desc": "koble til Claude Code eller Codex på Mac eller over LAN fra iPhone/iPad."
       },
       {
         "page": "support",
@@ -212,8 +212,8 @@
       },
       {
         "q": "Hvordan fungerer den lokale MCP-serveren på Mac, iPhone og iPad?",
-        "a_plain": "WorthTrail har på Mac, iPhone og iPad en valgfri lokal Streamable HTTP MCP-server beskyttet med Bearer-token i Apple Nøkkelring for Claude Code, Claude Desktop og Codex. På Mac lytter den på http://127.0.0.1:47821/mcp; på iPhone og iPad kjører den som en forgrunnsøkt på privat Wi-Fi eller delt internett (http://<lokal-ip>:47821/mcp) for Windows- og Mac-datamaskiner på samme nettverk. Skriving er slått av som standard og krever totrinnsbekreftelse.",
-        "a_html": "WorthTrail har på <strong>Mac, iPhone og iPad</strong> en valgfri lokal Streamable HTTP MCP-server beskyttet med Bearer-token i Apple Nøkkelring for Claude Code, Claude Desktop eller Codex. På <strong>Mac</strong> lytter den på <code>http://127.0.0.1:47821/mcp</code>; på <strong>iPhone og iPad</strong> kjører den som en forgrunnsøkt på privat Wi-Fi eller delt internett (<code>http://&lt;lokal-ip&gt;:47821/mcp</code>) slik at en Windows- eller Mac-datamaskin i nærheten kan koble til direkte. Skriving er slått av som standard og krever forhåndsvisning og bekreftelseskode. Se <a href=\"__MCP_URL__\">guiden for lokal MCP</a>."
+        "a_plain": "WorthTrail har på Mac, iPhone og iPad en valgfri lokal Streamable HTTP MCP-server beskyttet med Bearer-token i Apple Nøkkelring for Claude Code og Codex. På Mac lytter den på http://127.0.0.1:47821/mcp; på iPhone og iPad kjører den som en forgrunnsøkt på privat Wi-Fi eller delt internett (http://<lokal-ip>:47821/mcp) for Windows- og Mac-datamaskiner på samme nettverk. Skriving er slått av som standard og krever totrinnsbekreftelse.",
+        "a_html": "WorthTrail har på <strong>Mac, iPhone og iPad</strong> en valgfri lokal Streamable HTTP MCP-server beskyttet med Bearer-token i Apple Nøkkelring for Claude Code eller Codex. På <strong>Mac</strong> lytter den på <code>http://127.0.0.1:47821/mcp</code>; på <strong>iPhone og iPad</strong> kjører den som en forgrunnsøkt på privat Wi-Fi eller delt internett (<code>http://&lt;lokal-ip&gt;:47821/mcp</code>) slik at en Windows- eller Mac-datamaskin i nærheten kan koble til direkte. Skriving er slått av som standard og krever forhåndsvisning og bekreftelseskode. Se <a href=\"__MCP_URL__\">guiden for lokal MCP</a>."
       },
       {
         "q": "Kan jeg eksportere data eller ta lokale sikkerhetskopier?",
@@ -228,7 +228,7 @@
     ]
   },
   "vs": {
-    "title": "WorthTrail vs Portfolio Performance, Parqet, getquin, Finary, Sharesight & Monarch",
+    "title": "Sammenlign WorthTrail med andre verktøy for formue og investeringer",
     "meta_description": "Objektiv sammenligning av WorthTrail med Portfolio Performance, Parqet, getquin, Finary, Sharesight, Snowball Analytics, Monarch Money, Copilot Money og Kubera.",
     "eyebrow": "Ærlig sammenligning",
     "h1": "WorthTrail sammenlignet med populære formuesapper",
@@ -433,12 +433,12 @@
     ]
   },
   "mcp": {
-    "title": "WorthTrail Lokal MCP-server — Koble Claude & AI-agenter på Mac, iPhone & iPad",
-    "meta_description": "WorthTrail har en lokal Streamable HTTP MCP-server på Mac (localhost) og iPhone/iPad (LAN-økt for Windows eller Mac) for Claude Code, Claude Desktop og Codex med totrinnsbekreftelse.",
-    "ld_headline": "WorthTrail Lokal MCP-server for AI-agenter (iPhone, iPad & Mac)",
+    "title": "Se formuen og registrer handler | WorthTrail MCP",
+    "meta_description": "WorthTrail har en lokal Streamable HTTP MCP-server på Mac (localhost) og iPhone/iPad (LAN-økt for Windows eller Mac) for Claude Code og Codex med totrinnsbekreftelse.",
+    "ld_headline": "Se formuen og registrer handler",
     "eyebrow": "Model Context Protocol · iPhone, iPad & Mac · Kun lokalt",
-    "h1": "Spør AI om nettoformuen din — uten å laste den opp til skyen.",
-    "lead_html": "<strong>WorthTrail på iPhone, iPad og Mac</strong> har en innebygd lokal <strong>MCP-server (Model Context Protocol)</strong> over Streamable HTTP. Koble til <strong>Claude Code</strong>, <strong>Claude Desktop</strong>, <strong>Codex</strong> eller en hvilken som helst kompatibel klient — lokalt på Mac eller fra en Windows-/Mac-datamaskin over privat Wi-Fi eller delt internett til WorthTrail på iPhone/iPad.",
+    "h1": "Se formuen og registrer handler",
+    "lead_html": "Med skrivetilgang kan assistenten registrere kjøp og salg av aksjer og fondsandeler. Se gjennom opptil 100 posteringer og godkjenn dem samlet. Den valgte KI-klienten leser bilagene. <strong>WorthTrail på iPhone, iPad og Mac</strong> har en innebygd lokal <strong>MCP-server (Model Context Protocol)</strong> over Streamable HTTP. Koble til <strong>Claude Code</strong> <strong>Codex</strong> eller en hvilken som helst kompatibel klient — lokalt på Mac eller fra en Windows-/Mac-datamaskin over privat Wi-Fi eller delt internett til WorthTrail på iPhone/iPad.",
     "cta_primary": "Last ned WorthTrail",
     "cta_secondary": "Les FAQ",
     "img_alt": "WorthTrail innstillingsskjerm for Agenttilgang MCP",
@@ -468,7 +468,7 @@
       ]
     ],
     "connect_h2": "Slik kobler du til",
-    "connect_intro_html": "Åpne <strong>WorthTrail &rarr; Innstillinger &rarr; Agenttilgang</strong> på Mac, iPhone eller iPad, slå på tilgang og kopier oppsettsprompten (eller del den til datamaskinen). Bruk <code>http://127.0.0.1:47821/mcp</code> på Mac; ved tilkobling fra Windows/Mac til iPhone eller iPad bytter du ut <code>127.0.0.1</code> med den lokale IP-adressen i Innstillinger (på Windows: <code>%USERPROFILE%\\.claude.json</code> eller <code>%USERPROFILE%\\.codex\\config.toml</code>).",
+    "connect_intro_html": "Åpne <strong>WorthTrail &rarr; Innstillinger &rarr; Agenttilgang</strong> på Mac, iPhone eller iPad, slå på tilgang og kopier oppsettsprompten (eller del den til datamaskinen). Bruk <code>http://127.0.0.1:47821/mcp</code> på Mac; ved tilkobling fra Windows/Mac til iPhone eller iPad bytter du ut <code>127.0.0.1</code> med den lokale IP-adressen i Innstillinger (på Windows: <code>%USERPROFILE%\\.claude.json</code> eller <code>%USERPROFILE%\\.codex\\config.toml</code>). Angi tokenet for Codex i miljøvariabelen <code>WORTHTRAIL_MCP_TOKEN</code>.",
     "tools_h2": "Hva AI-agenter kan spørre om og gjøre",
     "read_h3": "Leseverktøy (aktive når Agenttilgang er på)",
     "read_items_html": [
@@ -482,7 +482,8 @@
     "write_items_html": [
       "Av som standard — å slå på lesetilgang aktiverer aldri skriving automatisk.",
       "<strong>Totrinnsbekreftelse:</strong> første kall returnerer en lesbar forhåndsvisning og en kortvarig kode. Endringen lagres først når du godkjenner og agenten sender andre kall med koden.",
-      "Støtter handler, beholdningsjusteringer, eiendeler, forpliktelser, planer og angre — med innebygd endringslogg i Innstillinger."
+      "Støtter handler, beholdningsjusteringer, eiendeler, forpliktelser, planer og angre — med innebygd endringslogg i Innstillinger.",
+      "<code>record_batch_transactions</code> · 1–100. <a hreflang=\"en\" href=\"/mcp/tools/transactions/#record_batch_transactions\">MCP Tool Reference (EN)</a>."
     ],
     "examples_h2": "Eksempelspørsmål",
     "example_questions": [
@@ -692,7 +693,7 @@
         "title": "Lokal MCP-server (iPhone, iPad & Mac)",
         "paragraphs_html": [
           "WorthTrail inneholder en valgfri lokal Streamable HTTP MCP-server autentisert med Bearer-token i Apple Nøkkelring. På Mac bindes den strengt til <code>127.0.0.1</code> (localhost); på iPhone og iPad kjører den kun som forgrunnsøkt på privat Wi-Fi eller delt internett, avviser eksterne adresser og kobler fra automatisk i bakgrunnen eller ved låsing. Slått av som standard, skrivebeskyttet med mindre skriving aktiveres separat, og krever forhåndsvisning + bekreftelseskode for hver endring.",
-          "Hvis du kobler den lokale MCP-serveren til en AI-klient (f.eks. Claude Code, Claude Desktop eller Codex), håndteres dataene du ber klienten hente i henhold til denne klientens og modellleverandørens egen personvernerklæring."
+          "Hvis du kobler den lokale MCP-serveren til en AI-klient (f.eks. Claude Code eller Codex), håndteres dataene du ber klienten hente i henhold til denne klientens og modellleverandørens egen personvernerklæring."
         ]
       },
       {

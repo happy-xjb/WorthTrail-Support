@@ -1,6 +1,6 @@
 # WorthTrail — Private Net Worth & Portfolio Tracker (iOS, iPadOS & macOS) + Local MCP Server
 
-> **WorthTrail** is a private, local-first net worth and investment portfolio tracker for **iPhone, iPad, and Mac**—with **zero bank logins**, multi-currency tracking, dividend & FIRE planning, a one-time Lifetime purchase option, and a **built-in local MCP (Model Context Protocol) server on iPhone, iPad, and Mac** (loopback on Mac, local-network session on iPhone/iPad for Windows or Mac computers) for Claude Code, Claude Desktop, Codex, and other AI agents.
+> WorthTrail tracks net worth, investments, cash and debt across accounts on iPhone, iPad and Mac. Its built-in MCP server can read holdings and performance and record approved stock, fund and cash entries in a local-first ledger. The current mainland China listing is **WorthTrail - 净资产管理、投资持仓与收益记账**.
 
 - **Website**: [https://worthtrail.app](https://worthtrail.app/) ([简体中文](https://worthtrail.app/zh/))
 - **App Store (iPhone, iPad & Mac)**: [https://apps.apple.com/app/id6777620163](https://apps.apple.com/app/id6777620163)
@@ -21,76 +21,16 @@
 
 ---
 
-## Built-in Local MCP Server (iPhone, iPad & Mac — for Claude Code, Claude Desktop & Codex)
+## Built-in MCP
 
-WorthTrail on **iPhone, iPad, and Mac** includes an optional **local Streamable HTTP MCP server** so you can query your net worth, holdings, returns, dividends, and FIRE progress in plain language without uploading your portfolio to a third-party cloud. On Mac it listens on localhost (`127.0.0.1`); on iPhone and iPad it runs as a foreground local-network session over Wi-Fi or Personal Hotspot so AI agents on a nearby Windows or Mac computer can connect directly.
+Mac listens on loopback. iPhone and iPad host a foreground session while the Agent Access screen is open on trusted Wi-Fi or Personal Hotspot. The default port is 47821, the transport is Streamable HTTP and the client sends a Keychain-backed Bearer token. A local Claude Code or Codex client can reach the device. The client and its model provider handle any files or data shared with them.
 
-### Specifications
+Read tools can report net worth, positions, realized and unrealized results and history. The user can enable recording separately. The client shows the preview and obtains approval before submitting the same arguments with the one-use confirmation code. The native transaction batch accepts 1–100 rows and commits them in supplied order. A commit error restores the prior portfolio state. Undo eligibility is reported per change.
 
-| Property | Value |
-| --- | --- |
-| **Transport** | Streamable HTTP — Mac: `127.0.0.1` loopback only; iPhone / iPad: local-network session (private Wi-Fi or Personal Hotspot only) |
-| **Default Endpoint** | Mac: `http://127.0.0.1:47821/mcp` · iPhone / iPad: `http://<local-ip>:47821/mcp` (port configurable in Settings, `1024–65535`) |
-| **Authentication** | `Authorization: Bearer <token>` (stored in Apple Keychain; resettable anytime) |
-| **Availability** | Mac: runs while WorthTrail is open and **Settings → Agent Access** is enabled · iPhone / iPad: explicit foreground session while **Agent Access** is on (stops automatically on background or lock) |
-| **Pricing** | Included in the Free plan (no paywall on MCP) |
-
-### Quick Connect
-
-Open **WorthTrail → Settings → Agent Access** on Mac, iPhone, or iPad, turn on agent access, and copy your setup prompt or Keychain Bearer token. On Mac use `http://127.0.0.1:47821/mcp`; when connecting from a Windows or Mac computer to WorthTrail on iPhone/iPad, replace `127.0.0.1` with the local IP shown in Settings (and on Windows use `%USERPROFILE%\.claude.json` or `%USERPROFILE%\.codex\config.toml`).
-
-#### Claude Code
-
-```sh
-claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/mcp \
-  --header "Authorization: Bearer YOUR_TOKEN"
-```
-
-#### Claude Desktop (`~/.claude.json`)
-
-```json
-{
-  "mcpServers": {
-    "worthtrail": {
-      "type": "http",
-      "url": "http://127.0.0.1:47821/mcp",
-      "headers": {
-        "Authorization": "Bearer YOUR_TOKEN"
-      }
-    }
-  }
-}
-```
-
-#### Codex (`~/.codex/config.toml`)
-
-```toml
-[mcp_servers.worthtrail]
-url = "http://127.0.0.1:47821/mcp"
-http_headers = { "Authorization" = "Bearer YOUR_TOKEN" }
-```
-
-### Capabilities & Safety Model
-
-- **Read tools (enabled when Agent Access is on)**:
-  - `get_net_worth` — current net worth, total assets, liabilities, cost basis, and daily change
-  - `list_positions`, `list_liabilities` — open positions and liabilities by category or currency
-  - `get_snapshots`, `get_snapshot_detail` — historical snapshots and daily holding breakdowns
-  - `get_performance`, `get_daily_earnings` — period investment performance, money-weighted return curves, and daily earnings by holding
-  - Dividends, recurring plans, transaction history, and FIRE projections
-- **Write tools (separate opt-in switch)**:
-  - Disabled by default; enabling read access never enables writes automatically.
-  - **Two-step preview confirmation**: The first call returns a human-readable preview and a short-lived confirmation code. Changes are applied only after you approve the preview and the agent submits the second call with that code. Every change is logged and supports undo.
-- **Security guarantees**: Localhost-only (`127.0.0.1`) on Mac; private-LAN-only foreground session with source-IP and `Host`/`Origin` validation on iPhone/iPad; respects App Lock, prompt-injection hygiene on user-entered fields, and instant revocation via toggle, port change, or token reset.
-
-### Example Prompts
-
-- *"What is my current net worth in USD, and how much did my portfolio change this month?"*
-- *"Which holdings contributed the most to my P&L over the past 90 days?"*
-- *"How much annual dividend and deposit interest income am I projected to receive, and what share of my FIRE spending does it cover?"*
-- *"Preview adding 10 shares of AAPL at $225 executed today, and wait for my approval before recording it."*
-
----
+- [MCP setup, permissions and examples](https://worthtrail.app/mcp/)
+- [Tool reference and input schemas](https://worthtrail.app/mcp/tools/)
+- [Historical statement entry](https://worthtrail.app/guides/bulk-investment-transactions/)
+- [Release history](https://worthtrail.app/changelog/)
 
 ## About This Repository (`worthtrail.app`)
 
@@ -122,7 +62,29 @@ Do not hand-edit generated HTML files under `docs/`. Instead:
 python3 scripts/build_site.py
 ```
 
-This regenerates all 92 HTML pages (84 core + 8 long-tail), `docs/robots.txt`, and `docs/sitemap.xml` with full `hreflang` alternates.
+The build reads the 14 locale files, comparison pages, bilingual guides and a checked-in release catalog. It generates static pages, the language-aware sitemap, robots file, Markdown indexes and public input schemas without requiring an app checkout or third-party Python dependencies.
+
+The read-only pull request check rebuilds and compares the published files and page inventory. To run the checks locally:
+
+```sh
+python3 scripts/check_site.py --inventory maintenance/page-inventory.json
+```
+
+The PR workflow also runs `--strict` with html5lib and jsonschema to check HTML5 and example values, including the rows inside a native transaction batch.
+
+For a release that changes MCP, run the public catalog test on the corresponding app source (keep the output bundle outside the repository):
+
+```sh
+cd ../WorthTrail
+xcodebuild -project WorthTrail.xcodeproj -scheme WorthTrail \\
+  -destination 'id=1C36D22C-9243-49B4-B444-98432148C33A' \\
+  -only-testing:WorthTrailTests/AgentAccessMCPTests/testPublicToolCatalog \\
+  -resultBundlePath /tmp/worthtrail-verify/catalog-release.xcresult test
+cd ../WorthTrail-Support
+python3 scripts/sync_tool_catalog.py /tmp/worthtrail-verify/catalog-release.xcresult
+```
+
+The last command compares the public snapshot with the real JSON-RPC `tools/list` test attachment. Use `--write` for a reviewed release update, update examples and field translations, then rebuild. Use a fresh result-bundle path on a repeat run. [Directory materials, search checks and release checklist](maintenance/discovery-operations.md).
 
 ### IndexNow Auto-Submission
 

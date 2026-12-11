@@ -91,7 +91,7 @@
       {
         "alt": "WorthTrail 本機 MCP 服務與 AI 助手存取介面（iPhone、iPad 與 Mac）",
         "title": "本機 AI 助手（MCP）",
-        "desc": "透過 Mac 本機或 iPhone/iPad 區域網路連線 Claude 與 Codex，自然語言查帳，寫入需預覽確認。"
+        "desc": "用 AI 查詢資產並確認投資交易 (MCP)."
       }
     ],
     "pillars_eyebrow": "產品架構",
@@ -116,7 +116,7 @@
     ],
     "mcp_eyebrow": "Model Context Protocol · iPhone、iPad 與 Mac",
     "mcp_h2": "內建本機 MCP 服務，讓 AI 安全讀懂你的資產。",
-    "mcp_lead_html": "WorthTrail 在 <strong>iPhone、iPad 與 Mac</strong> 皆內建本機 <strong>Streamable HTTP MCP 服務</strong>，以 Apple 鑰匙圈儲存的 Bearer Token 驗證。Mac 端綁定本機回環位址（<code>http://127.0.0.1:47821/mcp</code>）；iPhone / iPad 端支援前景區域網路工作階段（<code>http://&lt;區網IP&gt;:47821/mcp</code>），讓同一私人 Wi-Fi 或個人熱點下的 <strong>Windows 或 Mac</strong> 電腦上的 <strong>Claude Code</strong>、<strong>Claude Desktop</strong> 或 <strong>Codex</strong> 直接連線查詢。",
+    "mcp_lead_html": "WorthTrail 在 <strong>iPhone、iPad 與 Mac</strong> 皆內建本機 <strong>Streamable HTTP MCP 服務</strong>，以 Apple 鑰匙圈儲存的 Bearer Token 驗證。Mac 端綁定本機回環位址（<code>http://127.0.0.1:47821/mcp</code>）；iPhone / iPad 端支援前景區域網路工作階段（<code>http://&lt;區網IP&gt;:47821/mcp</code>），讓同一私人 Wi-Fi 或個人熱點下的 <strong>Windows 或 Mac</strong> 電腦上的 <strong>Claude Code</strong> 或 <strong>Codex</strong> 直接連線查詢。",
     "mcp_callout_html": "<strong>安全設計：</strong>預設關閉，僅限本機（Mac）或受信任私人區域網路前景工作階段（iOS 切至背景或鎖定螢幕即自動中斷）；讀寫權限分離，任何寫入都必須先回傳預覽與確認碼，經你同意後才會執行。",
     "mcp_link": "查看本機 MCP 設定指南",
     "mcp_img_alt": "WorthTrail Agent 存取（MCP）設定介面",
@@ -159,7 +159,7 @@
       {
         "page": "mcp",
         "title": "本機 MCP 服務設定指南",
-        "desc": "透過 Mac 本機或 iPhone/iPad 區域網路安全連線 Claude Code、Claude Desktop 與 Codex。"
+        "desc": "透過 Mac 本機或 iPhone/iPad 區域網路安全連線 Claude Code 與 Codex。"
       },
       {
         "page": "support",
@@ -212,8 +212,8 @@
       },
       {
         "q": "本機 MCP 服務在 Mac、iPhone 與 iPad 上如何運作？",
-        "a_plain": "WorthTrail 在 Mac、iPhone 與 iPad 上皆內建本機 Streamable HTTP MCP 服務，使用 Apple 鑰匙圈 Bearer Token 驗證，支援 Claude Code、Claude Desktop 與 Codex。Mac 端監聽本機 127.0.0.1；iPhone / iPad 端以區域網路前景工作階段運行於私人 Wi-Fi 或個人熱點下，讓同一區網的 Windows 或 Mac 電腦直接連線，切背景或鎖定自動停止。寫入預設停用，且每次寫入皆須經兩步驟預覽確認。",
-        "a_html": "WorthTrail 在 <strong>Mac、iPhone 與 iPad</strong> 皆內建本機 Streamable HTTP MCP 服務，使用 Apple 鑰匙圈儲存的 Bearer Token 驗證，可連線 Claude Code、Claude Desktop 或 Codex 查詢淨資產、持倉、報酬、股利與 FIRE 指標。<strong>Mac 端</strong>監聽本機回環（<code>http://127.0.0.1:47821/mcp</code>）；<strong>iPhone / iPad 端</strong>以區域網路前景工作階段運行（<code>http://&lt;區網IP&gt;:47821/mcp</code>），讓同一私人 Wi-Fi 或個人熱點下的 Windows / Mac 電腦免安裝直連，切背景或鎖定自動中斷。寫入預設停用並強制兩步驟預覽與確認碼。詳情見 <a href=\"__MCP_URL__\">本機 MCP 指南</a>。"
+        "a_plain": "WorthTrail 在 Mac、iPhone 與 iPad 上皆內建本機 Streamable HTTP MCP 服務，使用 Apple 鑰匙圈 Bearer Token 驗證，支援 Claude Code 與 Codex。Mac 端監聽本機 127.0.0.1；iPhone / iPad 端以區域網路前景工作階段運行於私人 Wi-Fi 或個人熱點下，讓同一區網的 Windows 或 Mac 電腦直接連線，切背景或鎖定自動停止。寫入預設停用，且每次寫入皆須經兩步驟預覽確認。",
+        "a_html": "WorthTrail 在 <strong>Mac、iPhone 與 iPad</strong> 皆內建本機 Streamable HTTP MCP 服務，使用 Apple 鑰匙圈儲存的 Bearer Token 驗證，可連線 Claude Code 或 Codex 查詢淨資產、持倉、報酬、股利與 FIRE 指標。<strong>Mac 端</strong>監聽本機回環（<code>http://127.0.0.1:47821/mcp</code>）；<strong>iPhone / iPad 端</strong>以區域網路前景工作階段運行（<code>http://&lt;區網IP&gt;:47821/mcp</code>），讓同一私人 Wi-Fi 或個人熱點下的 Windows / Mac 電腦免安裝直連，切背景或鎖定自動中斷。寫入預設停用並強制兩步驟預覽與確認碼。詳情見 <a href=\"__MCP_URL__\">本機 MCP 指南</a>。"
       },
       {
         "q": "可以匯出資料或進行本機備份嗎？",
@@ -433,12 +433,12 @@
     "cta_secondary": "查看常見問題"
   },
   "mcp": {
-    "title": "WorthTrail 本機 MCP 服務 — 在 Mac、iPhone 與 iPad 上連線 Claude 與 AI 助手",
-    "meta_description": "WorthTrail 在 Mac（本機回環）與 iPhone/iPad（區域網路工作階段，支援 Windows/Mac 電腦直連）均內建本機 Streamable HTTP MCP 服務，支援 Claude Code、Claude Desktop 與 Codex，寫入需兩步驟預覽確認。",
-    "ld_headline": "WorthTrail 本機 MCP 服務設定指南（iPhone、iPad 與 Mac）",
+    "title": "用 AI 查詢資產並確認投資交易 | WorthTrail MCP",
+    "meta_description": "WorthTrail 在 Mac（本機回環）與 iPhone/iPad（區域網路工作階段，支援 Windows/Mac 電腦直連）均內建本機 Streamable HTTP MCP 服務，支援 Claude Code 與 Codex，寫入需兩步驟預覽確認。",
+    "ld_headline": "用 AI 查詢資產並確認投資交易",
     "eyebrow": "Model Context Protocol · iPhone、iPad 與 Mac · 本機直連",
-    "h1": "讓 AI 回答你的淨資產問題，而無需將帳本上傳至雲端。",
-    "lead_html": "<strong>WorthTrail（iPhone、iPad 與 Mac 版）</strong>內建基於 Streamable HTTP 的本機 <strong>MCP（Model Context Protocol）</strong> 服務。無論在 Mac 本機，或透過同一私人 Wi-Fi / 個人熱點從 <strong>Windows 或 Mac 電腦</strong>連線 iPhone / iPad 上的 WorthTrail，皆可安全接入 <strong>Claude Code</strong>、<strong>Claude Desktop</strong>、<strong>Codex</strong> 或其他相容用戶端。",
+    "h1": "用 AI 查詢資產並確認投資交易",
+    "lead_html": "開啟寫入權限後，AI 可記錄股票與基金交易。每批可放入 1 至 100 筆，逐筆核對預覽後一次確認。截圖或檔案由你選用的 AI 用戶端解析。 <strong>WorthTrail（iPhone、iPad 與 Mac 版）</strong>內建基於 Streamable HTTP 的本機 <strong>MCP（Model Context Protocol）</strong> 服務。無論在 Mac 本機，或透過同一私人 Wi-Fi / 個人熱點從 <strong>Windows 或 Mac 電腦</strong>連線 iPhone / iPad 上的 WorthTrail，皆可安全接入 <strong>Claude Code</strong>、<strong>Codex</strong> 或其他相容用戶端。",
     "cta_primary": "下載 WorthTrail",
     "cta_secondary": "查看常見問題",
     "img_alt": "WorthTrail Mac 本機 Agent 存取設定畫面",
@@ -468,7 +468,7 @@
       ]
     ],
     "connect_h2": "如何連線",
-    "connect_intro_html": "在 Mac、iPhone 或 iPad 開啟 <strong>WorthTrail &rarr; 設定 &rarr; Agent 存取</strong>，開啟開關並複製設定提示詞（iOS 端可一鍵分享至電腦）。Mac 本機使用 <code>http://127.0.0.1:47821/mcp</code>；從 Windows 或 Mac 電腦連線 iPhone / iPad 時，請將下方 <code>127.0.0.1</code> 替換為設定頁顯示的區網 IP（Windows 設定檔路徑為 <code>%USERPROFILE%\\.claude.json</code> 與 <code>%USERPROFILE%\\.codex\\config.toml</code>）。",
+    "connect_intro_html": "在 Mac、iPhone 或 iPad 開啟 <strong>WorthTrail &rarr; 設定 &rarr; Agent 存取</strong>，開啟開關並複製設定提示詞（iOS 端可一鍵分享至電腦）。Mac 本機使用 <code>http://127.0.0.1:47821/mcp</code>；從 Windows 或 Mac 電腦連線 iPhone / iPad 時，請將下方 <code>127.0.0.1</code> 替換為設定頁顯示的區網 IP（Windows 設定檔路徑為 <code>%USERPROFILE%\\.claude.json</code> 與 <code>%USERPROFILE%\\.codex\\config.toml</code>）。 將權杖設為啟動 Codex 時可用的環境變數 <code>WORTHTRAIL_MCP_TOKEN</code>.",
     "tools_h2": "AI 代理可以查詢與執行什麼",
     "read_h3": "唯讀工具（開啟 Agent 存取即啟用）",
     "read_items_html": [
@@ -482,7 +482,8 @@
     "write_items_html": [
       "預設關閉——開啟唯讀存取絕不會自動開放寫入權限。",
       "<strong>兩步驟確認：</strong>首次工具呼叫僅回傳可讀預覽與短時效確認碼；唯有你同意並由 AI 攜帶該確認碼發起第二次呼叫才會真正寫入。",
-      "支援記錄交易、持倉調整、新增資產/負債、定投計劃與復原操作，並於設定保留變更紀錄。"
+      "支援記錄交易、持倉調整、新增資產/負債、定投計劃與復原操作，並於設定保留變更紀錄。",
+      "<code>record_batch_transactions</code> · 1–100. <a hreflang=\"en\" href=\"/mcp/tools/transactions/#record_batch_transactions\">MCP Tool Reference (EN)</a>."
     ],
     "examples_h2": "試著這樣提問",
     "example_questions": [
@@ -692,7 +693,7 @@
         "title": "本機 MCP 服務（iPhone、iPad 與 Mac）",
         "paragraphs_html": [
           "WorthTrail 提供選用的本機 Streamable HTTP MCP 服務，並以儲存於 Apple 鑰匙圈的 Bearer Token 驗證。Mac 端嚴格綁定本機回環位址 <code>127.0.0.1</code>；iPhone 與 iPad 端僅於使用者手動開啟且 App 保持在前景時，在私人 Wi-Fi 或個人熱點以區網工作階段運行，拒絕非區網來源並在切背景或鎖定時自動中斷。該服務預設關閉、預設唯讀，寫入須另行開啟並經預覽與確認碼兩步驟驗證。",
-          "若你主動將本機 MCP 服務連線至外部 AI 用戶端（如 Claude Code、Claude Desktop 或 Codex），你指示該用戶端查詢的資料將遵循該用戶端與模型供應商自身的隱私權政策。"
+          "若你主動將本機 MCP 服務連線至外部 AI 用戶端（如 Claude Code 或 Codex），你指示該用戶端查詢的資料將遵循該用戶端與模型供應商自身的隱私權政策。"
         ]
       },
       {

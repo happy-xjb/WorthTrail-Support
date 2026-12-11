@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>投资交易与现金流水 | WorthTrail MCP 工具参考</title>
+  <meta name="description" content="本页列出投资交易与现金流水工具的权限、入参、结果和调用示例。">
+  <link rel="canonical" href="https://worthtrail.app/zh/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="en" href="https://worthtrail.app/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="x-default" href="https://worthtrail.app/mcp/tools/transactions/">
+  <link rel="icon" type="image/png" href="/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:title" content="投资交易与现金流水 | WorthTrail MCP 工具参考">
+  <meta property="og:description" content="本页列出投资交易与现金流水工具的权限、入参、结果和调用示例。">
+  <meta property="og:url" content="https://worthtrail.app/zh/mcp/tools/transactions/">
+  <meta property="og:image" content="https://worthtrail.app/assets/screens/zh-overview.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="投资交易与现金流水 | WorthTrail MCP 工具参考">
+  <meta name="twitter:description" content="本页列出投资交易与现金流水工具的权限、入参、结果和调用示例。">
+  <meta name="twitter:image" content="https://worthtrail.app/assets/screens/zh-overview.webp">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "投资交易与现金流水",
+      "description": "本页列出投资交易与现金流水工具的权限、入参、结果和调用示例。",
+      "inLanguage": "zh-Hans",
+      "@id": "https://worthtrail.app/zh/mcp/tools/transactions/#article",
+      "mainEntityOfPage": {
+        "@id": "https://worthtrail.app/zh/mcp/tools/transactions/#page"
+      },
+      "author": {
+        "@id": "https://worthtrail.app/#publisher"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "概览",
+          "item": "https://worthtrail.app/zh/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "本地 MCP",
+          "item": "https://worthtrail.app/zh/mcp/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "工具参考",
+          "item": "https://worthtrail.app/zh/mcp/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "投资交易与现金流水",
+          "item": "https://worthtrail.app/zh/mcp/tools/transactions/"
+        }
+      ],
+      "@id": "https://worthtrail.app/zh/mcp/tools/transactions/#breadcrumbs"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://worthtrail.app/zh/mcp/tools/transactions/#page",
+      "url": "https://worthtrail.app/zh/mcp/tools/transactions/",
+      "name": "投资交易与现金流水 | WorthTrail MCP 工具参考",
+      "description": "本页列出投资交易与现金流水工具的权限、入参、结果和调用示例。",
+      "inLanguage": "zh-Hans",
+      "isPartOf": {
+        "@id": "https://worthtrail.app/#website"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      },
+      "breadcrumb": {
+        "@id": "https://worthtrail.app/zh/mcp/tools/transactions/#breadcrumbs"
+      }
+    }
+  ]
+}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="/zh/">
+        <img src="/assets/icon-192.png" alt="WorthTrail 图标" width="28" height="28">
+        <span>WorthTrail</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="/zh/">概览</a>
+        <a href="/zh/faq/">常见问题</a>
+        <a href="/zh/vs/">对比评测</a>
+        <a href="/zh/mcp/">本地 MCP</a>
+        <a href="/zh/support/">支持</a>
+        <a href="/zh/privacy/">隐私政策</a>
+        <details class="lang-menu">
+          <summary aria-label="语言">简中 &#9662;</summary>
+          <div class="lang-menu-panel">
+            <a href="/mcp/tools/transactions/"><span>English</span><span class="lang-code">EN</span></a>
+            <a href="/zh/mcp/tools/transactions/" aria-current="true"><span>简体中文</span><span class="lang-code">简中</span></a>
+          </div>
+        </details>
+        <a class="nav-cta" href="https://apps.apple.com/cn/app/id6777620163" rel="noopener">App Store</a>
+      </nav>
+      <details class="mobile-nav">
+        <summary>菜单</summary>
+        <div class="mobile-menu-panel">
+          <a href="/zh/">概览</a>
+          <a href="/zh/faq/">常见问题</a>
+          <a href="/zh/vs/">产品对比</a>
+          <a href="/zh/mcp/">本地 MCP 服务</a>
+          <a href="/zh/support/">支持</a>
+          <a href="/zh/privacy/">隐私政策</a>
+          <details class="mobile-lang">
+            <summary>语言 · 简体中文</summary>
+            <div class="mobile-lang-grid">
+              <a href="/mcp/tools/transactions/">English</a>
+              <a href="/zh/mcp/tools/transactions/" aria-current="true">简体中文</a>
+            </div>
+          </details>
+          <a class="btn btn-primary" href="https://apps.apple.com/cn/app/id6777620163" rel="noopener">前往 App Store 下载</a>
+        </div>
+      </details>
+    </div>
+  </header>
+<div class="container-narrow crumbs"><a href="/zh/">概览</a> / <a href="/zh/mcp/">本地 MCP</a> / <a href="/zh/mcp/tools/">工具参考</a> / <span aria-current="page">投资交易与现金流水</span></div>
+<main>
+  <header class="hero"><div class="hero-compact">
+    <h1>投资交易与现金流水</h1>
+    <p class="lead">本页列出投资交易与现金流水工具的权限、入参、结果和调用示例。 核对版本 v1.4.69。先读<a href="/zh/mcp/tools/#protocol">通用权限、结果、错误和重试规则</a>。</p>
+  </div></header>
+  <div class="page-sections container-narrow"><section><h2>本页工具</h2><ul class="tool-index"><li><a href="#correct_holding"><code>correct_holding</code></a></li><li><a href="#delete_transaction"><code>delete_transaction</code></a></li><li><a href="#list_history"><code>list_history</code></a></li><li><a href="#list_transactions"><code>list_transactions</code></a></li><li><a href="#record_batch_transactions"><code>record_batch_transactions</code></a></li><li><a href="#record_buy"><code>record_buy</code></a></li><li><a href="#record_cash_change"><code>record_cash_change</code></a></li><li><a href="#record_cash_fee"><code>record_cash_fee</code></a></li><li><a href="#record_cash_interest"><code>record_cash_interest</code></a></li><li><a href="#record_cash_transfer"><code>record_cash_transfer</code></a></li><li><a href="#record_corporate_action"><code>record_corporate_action</code></a></li><li><a href="#record_sell"><code>record_sell</code></a></li><li><a href="#record_unit_yield"><code>record_unit_yield</code></a></li><li><a href="#update_cash_transaction"><code>update_cash_transaction</code></a></li><li><a href="#update_transaction"><code>update_transaction</code></a></li></ul></section><section id="correct_holding" class="tool"><h2><code>correct_holding</code></h2><p>写入 · 需开启记录并确认预览</p><p>按日期设置实有数量或成本，预览校正值。</p><p>返回字段（按记录类型） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">参数</th><th scope="col">类型与必填项</th><th scope="col">含义、默认值与限制</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>必填</td><td>来自 list_positions 的持仓。</td></tr><tr><th scope="row"><code>average_cost</code></th><td>number<br>可选</td><td>资产原币的单位平均成本。<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>date</code></th><td>string<br>可选</td><td>发生时间。ISO 8601 未带偏移时按设备本地时间，YYYY-MM-DD 表示当地当天中午。默认当前时间，不可填未来日期。</td></tr><tr><th scope="row"><code>diluted_cost</code></th><td>number<br>可选</td><td>资产原币的单位摊薄成本，与 average_cost 择一填写。<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>note</code></th><td>string<br>可选</td><td>账本中显示的备注。<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>quantity</code></th><td>number<br>可选</td><td>指定日应有的实际总数量。省略时沿用现有数量，仅校正成本。</td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>可选</td><td>本工具预览返回的确认码。首次请求预览时省略。</td></tr></tbody></table></div><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;correct_holding&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;,
+    &quot;quantity&quot;: 20,
+    &quot;average_cost&quot;: 125
+  }
+}</code></pre></section>
+<section id="delete_transaction" class="tool"><h2><code>delete_transaction</code></h2><p>写入 · 需开启记录并确认预览</p><p>按流水 ID 预览删除支持的持仓、现金或负债流水，重新计算余额。删除不能用变更日志撤销。</p><p>返回字段（按记录类型） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">参数</th><th scope="col">类型与必填项</th><th scope="col">含义、默认值与限制</th></tr></thead><tbody><tr><th scope="row"><code>transaction_id</code></th><td>string<br>必填</td><td>从 list_transactions 或 list_liability_transactions 获取。</td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>可选</td><td>本工具预览返回的确认码。首次请求预览时省略。</td></tr></tbody></table></div><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;delete_transaction&quot;,
+  &quot;arguments&quot;: {
+    &quot;transaction_id&quot;: &quot;00000000-0000-4000-8000-000000000004&quot;
+  }
+}</code></pre></section>
+<section id="list_history" class="tool"><h2><code>list_history</code></h2><p>读取 · 需开启 Agent 访问并解锁</p><p>分页返回跨资产的交易时间线，可筛选日期、持仓、负债、类别或操作。</p><p>返回字段（按记录类型） · <code>records</code> · <code>next_offset</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">参数</th><th scope="col">类型与必填项</th><th scope="col">含义、默认值与限制</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>可选</td><td>仅查询涉及该资产的流水，支持未平仓和已平仓持仓。</td></tr><tr><th scope="row"><code>category</code></th><td>string<br>可选</td><td><div class="parameter-rule">trades · corporateActions · cash · income · liabilities · termDeposits</div></td></tr><tr><th scope="row"><code>end_date</code></th><td>string<br>可选</td><td>当日或之前。<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>kind</code></th><td>string<br>可选</td><td><div class="parameter-rule">buy · sell · closePosition · setQuantity · cashIn · cashOut · transfer · openingBalance · dividend · interest · unitYield · liabilityRepayment · liabilityIncrease · liabilityAdjustment · liabilityOpening · depositOpening · depositTopUp · depositInterest · depositWithdrawal · depositMaturity · depositSale · depositRenewal · split · reverseSplit · bonusIssue</div></td></tr><tr><th scope="row"><code>liability_id</code></th><td>string<br>可选</td><td>仅查询涉及该负债的记录。</td></tr><tr><th scope="row"><code>limit</code></th><td>integer<br>可选</td><td>默认 200。<div class="parameter-rule">maximum = 5000 / minimum = 1</div></td></tr><tr><th scope="row"><code>offset</code></th><td>integer<br>可选</td><td>翻页时要跳过的行数，默认 0。<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>start_date</code></th><td>string<br>可选</td><td>当日或之后。<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr></tbody></table></div><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;list_history&quot;,
+  &quot;arguments&quot;: {
+    &quot;start_date&quot;: &quot;2026-06-01&quot;,
+    &quot;end_date&quot;: &quot;2026-06-30&quot;
+  }
+}</code></pre></section>
+<section id="list_transactions" class="tool"><h2><code>list_transactions</code></h2><p>读取 · 需开启 Agent 访问并解锁</p><p>返回指定持仓的买卖与校正，或现金账户的流水及记录 ID。</p><p>返回字段（按记录类型） · <code>asset</code> · <code>cash_account</code> · <code>currency</code> · <code>trades</code> · <code>entries</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">参数</th><th scope="col">类型与必填项</th><th scope="col">含义、默认值与限制</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>必填</td><td>未平仓或已平仓持仓、现金账户，从 list_positions 或 list_closed_positions 获取。</td></tr><tr><th scope="row"><code>limit</code></th><td>integer<br>可选</td><td>默认 50。<div class="parameter-rule">maximum = 500 / minimum = 1</div></td></tr></tbody></table></div><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;list_transactions&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;
+  }
+}</code></pre></section>
+<section id="record_batch_transactions" class="tool"><h2><code>record_batch_transactions</code></h2><p>写入 · 需开启记录并确认预览</p><p>按提交顺序预检 1–100 行，返回逐行预览或 validation_failed。整批一个确认码、一个变更 ID。</p><p>返回字段（按记录类型） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">参数</th><th scope="col">类型与必填项</th><th scope="col">含义、默认值与限制</th></tr></thead><tbody><tr><th scope="row"><code>items</code></th><td>array[object]<br>必填</td><td>按提交顺序排列的交易对象数组。每行含 type（cash_change、cash_interest、cash_fee、cash_transfer、buy、sell）及相应单笔工具的参数，行内省略 confirmation。<div class="parameter-rule">maxItems = 100 / minItems = 1</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>可选</td><td>本工具预览返回的确认码。首次请求预览时省略。</td></tr></tbody></table></div><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_batch_transactions&quot;,
+  &quot;arguments&quot;: {
+    &quot;items&quot;: [
+      {
+        &quot;type&quot;: &quot;buy&quot;,
+        &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;,
+        &quot;quantity&quot;: 5,
+        &quot;price&quot;: 80,
+        &quot;cash_account_id&quot;: &quot;00000000-0000-4000-8000-000000000002&quot;,
+        &quot;date&quot;: &quot;2026-06-02&quot;
+      },
+      {
+        &quot;type&quot;: &quot;cash_fee&quot;,
+        &quot;cash_account_id&quot;: &quot;00000000-0000-4000-8000-000000000002&quot;,
+        &quot;amount&quot;: 2,
+        &quot;date&quot;: &quot;2026-06-03&quot;
+      },
+      {
+        &quot;type&quot;: &quot;cash_interest&quot;,
+        &quot;cash_account_id&quot;: &quot;00000000-0000-4000-8000-000000000002&quot;,
+        &quot;amount&quot;: 4,
+        &quot;date&quot;: &quot;2026-06-04&quot;
+      }
+    ]
+  }
+}</code></pre></section>
+<section id="record_buy" class="tool"><h2><code>record_buy</code></h2><p>写入 · 需开启记录并确认预览</p><p>预览增加已有持仓份额，随后记录买入或已确认的基金申购。费用需有成交价，结算账户须同币种。</p><p>返回字段（按记录类型） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">参数</th><th scope="col">类型与必填项</th><th scope="col">含义、默认值与限制</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>必填</td><td>从 list_positions 获取的持仓。</td></tr><tr><th scope="row"><code>quantity</code></th><td>number<br>必填</td><td>交易股数或份额。<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>cash_account_id</code></th><td>string<br>可选</td><td>买入时付款或卖出时收款的同币种现金账户。</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>可选</td><td>发生时间。ISO 8601 未带偏移时按设备本地时间，YYYY-MM-DD 表示当地当天中午。默认当前时间，不可填未来日期。</td></tr><tr><th scope="row"><code>fee</code></th><td>number<br>可选</td><td>原币交易费用，包括佣金或税费。买入增加成本和现金支出，卖出扣减已实现盈亏和实收款。需要 price。<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>note</code></th><td>string<br>可选</td><td>账本中显示的备注。<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>price</code></th><td>number<br>可选</td><td>资产原币的成交单价。省略时只改数量，不调整平均成本，卖出也不记已实现盈亏。关联现金账户时必填。<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>可选</td><td>本工具预览返回的确认码。首次请求预览时省略。</td></tr></tbody></table></div><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_buy&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;,
+    &quot;quantity&quot;: 10,
+    &quot;price&quot;: 125,
+    &quot;fee&quot;: 1,
+    &quot;cash_account_id&quot;: &quot;00000000-0000-4000-8000-000000000002&quot;,
+    &quot;date&quot;: &quot;2026-06-02T10:30:00-04:00&quot;
+  }
+}</code></pre></section>
+<section id="record_cash_change" class="tool"><h2><code>record_cash_change</code></h2><p>写入 · 需开启记录并确认预览</p><p>预览现金存取与余额。存入为正，支出为负。</p><p>返回字段（按记录类型） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">参数</th><th scope="col">类型与必填项</th><th scope="col">含义、默认值与限制</th></tr></thead><tbody><tr><th scope="row"><code>amount</code></th><td>number<br>必填</td><td>账户币种的带符号金额。</td></tr><tr><th scope="row"><code>cash_account_id</code></th><td>string<br>必填</td><td>来自 list_positions 的现金账户，kind 为 cash。</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>可选</td><td>发生时间。ISO 8601 未带偏移时按设备本地时间，YYYY-MM-DD 表示当地当天中午。默认当前时间，不可填未来日期。</td></tr><tr><th scope="row"><code>note</code></th><td>string<br>可选</td><td>账本中显示的备注。<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>可选</td><td>本工具预览返回的确认码。首次请求预览时省略。</td></tr></tbody></table></div><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_cash_change&quot;,
+  &quot;arguments&quot;: {
+    &quot;cash_account_id&quot;: &quot;00000000-0000-4000-8000-000000000002&quot;,
+    &quot;amount&quot;: 500
+  }
+}</code></pre></section>
+<section id="record_cash_fee" class="tool"><h2><code>record_cash_fee</code></h2><p>写入 · 需开启记录并确认预览</p><p>记录独立现金费用，金额为正数，作为投资费用扣减余额。</p><p>返回字段（按记录类型） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">参数</th><th scope="col">类型与必填项</th><th scope="col">含义、默认值与限制</th></tr></thead><tbody><tr><th scope="row"><code>amount</code></th><td>number<br>必填</td><td>账户原币的正数费用。<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>cash_account_id</code></th><td>string<br>必填</td><td>支付费用的现金账户，来自 list_positions。</td></tr><tr><th scope="row"><code>asset_id</code></th><td>string<br>可选</td><td>费用关联的持仓，例如 ADR 托管费对应的股票。</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>可选</td><td>发生时间。ISO 8601 未带偏移时按设备本地时间，YYYY-MM-DD 表示当地当天中午。默认当前时间，不可填未来日期。</td></tr><tr><th scope="row"><code>note</code></th><td>string<br>可选</td><td>账本中显示的备注。<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>可选</td><td>本工具预览返回的确认码。首次请求预览时省略。</td></tr></tbody></table></div><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_cash_fee&quot;,
+  &quot;arguments&quot;: {
+    &quot;cash_account_id&quot;: &quot;00000000-0000-4000-8000-000000000002&quot;,
+    &quot;amount&quot;: 2
+  }
+}</code></pre></section>
+<section id="record_cash_interest" class="tool"><h2><code>record_cash_interest</code></h2><p>写入 · 需开启记录并确认预览</p><p>记录正数现金利息，计入投资收入并预览余额。</p><p>返回字段（按记录类型） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">参数</th><th scope="col">类型与必填项</th><th scope="col">含义、默认值与限制</th></tr></thead><tbody><tr><th scope="row"><code>amount</code></th><td>number<br>必填</td><td>账户原币的正数利息。<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>cash_account_id</code></th><td>string<br>必填</td><td>收到利息的现金账户，来自 list_positions。</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>可选</td><td>发生时间。ISO 8601 未带偏移时按设备本地时间，YYYY-MM-DD 表示当地当天中午。默认当前时间，不可填未来日期。</td></tr><tr><th scope="row"><code>note</code></th><td>string<br>可选</td><td>账本中显示的备注。<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>可选</td><td>本工具预览返回的确认码。首次请求预览时省略。</td></tr></tbody></table></div><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_cash_interest&quot;,
+  &quot;arguments&quot;: {
+    &quot;cash_account_id&quot;: &quot;00000000-0000-4000-8000-000000000002&quot;,
+    &quot;amount&quot;: 4
+  }
+}</code></pre></section>
+<section id="record_cash_transfer" class="tool"><h2><code>record_cash_transfer</code></h2><p>写入 · 需开启记录并确认预览</p><p>预览同币种划转或跨币种兑换，可关联佣金；跨币种需提供目标账户实收金额。</p><p>返回字段（按记录类型） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">参数</th><th scope="col">类型与必填项</th><th scope="col">含义、默认值与限制</th></tr></thead><tbody><tr><th scope="row"><code>amount</code></th><td>number<br>必填</td><td>源账户实际付出的金额，以源账户币种填写。<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>from_cash_account_id</code></th><td>string<br>必填</td><td>转出资金的账户。</td></tr><tr><th scope="row"><code>to_cash_account_id</code></th><td>string<br>必填</td><td>接收资金的账户。</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>可选</td><td>发生时间。ISO 8601 未带偏移时按设备本地时间，YYYY-MM-DD 表示当地当天中午。默认当前时间，不可填未来日期。</td></tr><tr><th scope="row"><code>fee</code></th><td>number<br>可选</td><td>划转或换汇佣金，使用付费账户币种。计入投资费用，和该笔划转一同撤销。<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>fee_account</code></th><td>string<br>可选</td><td>承担费用的账户。跨币种默认 destination，同币种默认 source。<div class="parameter-rule">source · destination</div></td></tr><tr><th scope="row"><code>fee_cash_account_id</code></th><td>string<br>可选</td><td>另付费用的现金账户，例如港币兑人民币时从美元账户扣佣金。优先于 fee_account。</td></tr><tr><th scope="row"><code>note</code></th><td>string<br>可选</td><td>账本中显示的备注。<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>received_amount</code></th><td>number<br>可选</td><td>目标账户的实收金额。跨币种必填，使用目标币种；同币种可省略或与 amount 相同。<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>可选</td><td>本工具预览返回的确认码。首次请求预览时省略。</td></tr></tbody></table></div><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_cash_transfer&quot;,
+  &quot;arguments&quot;: {
+    &quot;from_cash_account_id&quot;: &quot;00000000-0000-4000-8000-000000000002&quot;,
+    &quot;to_cash_account_id&quot;: &quot;00000000-0000-4000-8000-000000000003&quot;,
+    &quot;amount&quot;: 100,
+    &quot;received_amount&quot;: 720
+  }
+}</code></pre></section>
+<section id="record_corporate_action" class="tool"><h2><code>record_corporate_action</code></h2><p>写入 · 需开启记录并确认预览</p><p>针对支持的股票或 ETF，按除权日与比例预览拆股、合股或送转。</p><p>返回字段（按记录类型） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">参数</th><th scope="col">类型与必填项</th><th scope="col">含义、默认值与限制</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>必填</td><td>来自 list_positions 的上市证券持仓。</td></tr><tr><th scope="row"><code>denominator</code></th><td>integer<br>必填</td><td>变动前份数。例如一拆三取 1，五合一取 5，十送二取 10。不得与 numerator 相同。<div class="parameter-rule">minimum = 1</div></td></tr><tr><th scope="row"><code>ex_date</code></th><td>string<br>必填</td><td>拆股或送转生效的除权日，YYYY-MM-DD。<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>numerator</code></th><td>integer<br>必填</td><td>变动后份数。例如一拆三取 3，五合一取 1，十送二取 12。<div class="parameter-rule">minimum = 1</div></td></tr><tr><th scope="row"><code>kind</code></th><td>string<br>可选</td><td>可选的操作类型。分子大于分母时默认 split，否则默认 reverse_split。<div class="parameter-rule">split · reverse_split · bonus_issue</div></td></tr><tr><th scope="row"><code>note</code></th><td>string<br>可选</td><td>账本中显示的备注。<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>可选</td><td>本工具预览返回的确认码。首次请求预览时省略。</td></tr></tbody></table></div><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_corporate_action&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;,
+    &quot;ex_date&quot;: &quot;2026-06-02&quot;,
+    &quot;numerator&quot;: 3,
+    &quot;denominator&quot;: 1
+  }
+}</code></pre></section>
+<section id="record_sell" class="tool"><h2><code>record_sell</code></h2><p>写入 · 需开启记录并确认预览</p><p>预览卖出或基金赎回；数量需在可卖份额内。有成交价和成本时可计算已实现盈亏。</p><p>返回字段（按记录类型） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">参数</th><th scope="col">类型与必填项</th><th scope="col">含义、默认值与限制</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>必填</td><td>从 list_positions 获取的持仓。</td></tr><tr><th scope="row"><code>quantity</code></th><td>number<br>必填</td><td>交易股数或份额。<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>cash_account_id</code></th><td>string<br>可选</td><td>买入时付款或卖出时收款的同币种现金账户。</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>可选</td><td>发生时间。ISO 8601 未带偏移时按设备本地时间，YYYY-MM-DD 表示当地当天中午。默认当前时间，不可填未来日期。</td></tr><tr><th scope="row"><code>fee</code></th><td>number<br>可选</td><td>原币交易费用，包括佣金或税费。买入增加成本和现金支出，卖出扣减已实现盈亏和实收款。需要 price。<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>note</code></th><td>string<br>可选</td><td>账本中显示的备注。<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>price</code></th><td>number<br>可选</td><td>资产原币的成交单价。省略时只改数量，不调整平均成本，卖出也不记已实现盈亏。关联现金账户时必填。<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>可选</td><td>本工具预览返回的确认码。首次请求预览时省略。</td></tr></tbody></table></div><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_sell&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;,
+    &quot;quantity&quot;: 3,
+    &quot;price&quot;: 130,
+    &quot;fee&quot;: 1
+  }
+}</code></pre></section>
+<section id="record_unit_yield" class="tool"><h2><code>record_unit_yield</code></h2><p>写入 · 需开启记录并确认预览</p><p>预览以新增份额到账的收益及对持仓的影响。</p><p>返回字段（按记录类型） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">参数</th><th scope="col">类型与必填项</th><th scope="col">含义、默认值与限制</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>必填</td><td>来自 list_positions 的持仓。</td></tr><tr><th scope="row"><code>quantity</code></th><td>number<br>必填</td><td>收到的份额。<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>date</code></th><td>string<br>可选</td><td>发生时间。ISO 8601 未带偏移时按设备本地时间，YYYY-MM-DD 表示当地当天中午。默认当前时间，不可填未来日期。</td></tr><tr><th scope="row"><code>note</code></th><td>string<br>可选</td><td>账本中显示的备注。<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>可选</td><td>本工具预览返回的确认码。首次请求预览时省略。</td></tr></tbody></table></div><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_unit_yield&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;,
+    &quot;quantity&quot;: 0.5
+  }
+}</code></pre></section>
+<section id="update_cash_transaction" class="tool"><h2><code>update_cash_transaction</code></h2><p>写入 · 需开启记录并确认预览</p><p>预览修改现金流水或换汇关联金额，按类型更新相应记录。</p><p>返回字段（按记录类型） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">参数</th><th scope="col">类型与必填项</th><th scope="col">含义、默认值与限制</th></tr></thead><tbody><tr><th scope="row"><code>transaction_id</code></th><td>string<br>必填</td><td>list_transactions 返回的现金流水 ID。</td></tr><tr><th scope="row"><code>amount</code></th><td>number<br>可选</td><td>流水原币的新金额。手动调整可正可负，期初余额须非负，划转和换汇须大于 0。</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>可选</td><td>发生时间。ISO 8601 未带偏移时按设备本地时间，YYYY-MM-DD 表示当地当天中午。默认当前时间，不可填未来日期。</td></tr><tr><th scope="row"><code>fee</code></th><td>number | null<br>可选</td><td>仅用于划转或换汇。以付费账户币种填写新费用，null 或 0 清除关联费用。<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>note</code></th><td>string<br>可选</td><td>账本中显示的备注。<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>received_amount</code></th><td>number<br>可选</td><td>仅用于跨币种换汇，以目标币种填写新实收金额。<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>sent_amount</code></th><td>number<br>可选</td><td>仅用于跨币种换汇，以源币种填写新付出金额。<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>可选</td><td>本工具预览返回的确认码。首次请求预览时省略。</td></tr></tbody></table></div><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;update_cash_transaction&quot;,
+  &quot;arguments&quot;: {
+    &quot;transaction_id&quot;: &quot;00000000-0000-4000-8000-000000000004&quot;,
+    &quot;amount&quot;: 480
+  }
+}</code></pre></section>
+<section id="update_transaction" class="tool"><h2><code>update_transaction</code></h2><p>写入 · 需开启记录并确认预览</p><p>按流水 ID 修改可编辑的持仓变动。普通买卖、持仓校正和份额收益各自接受的字段不同。</p><p>返回字段（按记录类型） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">参数</th><th scope="col">类型与必填项</th><th scope="col">含义、默认值与限制</th></tr></thead><tbody><tr><th scope="row"><code>transaction_id</code></th><td>string<br>必填</td><td>list_transactions 返回的买入、卖出或持仓校正 ID。</td></tr><tr><th scope="row"><code>action</code></th><td>string<br>可选</td><td>默认沿用现有买卖方向。持仓校正不接受该字段。<div class="parameter-rule">buy · sell</div></td></tr><tr><th scope="row"><code>average_cost</code></th><td>number | null<br>可选</td><td>持仓校正的单位平均成本；null 时按市价推算。仅用于持仓校正。<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>date</code></th><td>string<br>可选</td><td>发生时间。ISO 8601 未带偏移时按设备本地时间，YYYY-MM-DD 表示当地当天中午。默认当前时间，不可填未来日期。</td></tr><tr><th scope="row"><code>fee</code></th><td>number | null<br>可选</td><td>持仓原币的交易费用。null 或 0 清除，省略沿用原值。持仓校正不接受该字段。<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>note</code></th><td>string<br>可选</td><td>账本中显示的备注。<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>price</code></th><td>number | null<br>可选</td><td>资产原币的单位成交价。null 清除，省略沿用原值。持仓校正不接受该字段。<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>quantity</code></th><td>number<br>可选</td><td>交易数量须为正数；对持仓校正表示目标数量。省略沿用原值。</td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>可选</td><td>本工具预览返回的确认码。首次请求预览时省略。</td></tr></tbody></table></div><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;update_transaction&quot;,
+  &quot;arguments&quot;: {
+    &quot;transaction_id&quot;: &quot;00000000-0000-4000-8000-000000000004&quot;,
+    &quot;quantity&quot;: 4,
+    &quot;price&quot;: 120
+  }
+}</code></pre></section><section><h2>延伸阅读</h2><ul><li><a href="/zh/mcp/tools/">WorthTrail MCP 工具参考</a></li><li><a href="/zh/mcp/">用 MCP 查询资产、预览并录入投资交易</a></li><li><a href="/zh/changelog/">投资记账与 MCP 更新记录</a></li></ul></section>
+    <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/cn/app/id6777620163">前往 App Store 下载</a></p>
+  </div>
+</main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://apps.apple.com/cn/app/id6777620163" rel="noopener">App Store</a>
+        <a href="/zh/">概览</a>
+        <a href="/zh/faq/">常见问题</a>
+        <a href="/zh/vs/">对比评测</a>
+        <a href="/zh/mcp/">本地 MCP</a>
+        <a href="/zh/privacy/">隐私政策</a>
+        <a href="/zh/support/">支持</a>
+        <a href="/zh/mcp/tools/">MCP 工具参考</a>
+        <a href="/zh/changelog/">版本更新</a>
+        <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
+      </div>
+      <p class="disclaimer">WorthTrail 仅用于个人资产记录与分析，不提供任何投资建议。市场数据可能存在延迟、不完整或不准确，请以您的实际账户及官方账单为准。</p>
+    </div>
+  </footer>
+</body></html>

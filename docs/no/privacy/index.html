@@ -23,7 +23,36 @@
   <link rel="alternate" hreflang="x-default" href="https://worthtrail.app/privacy/">
   <link rel="icon" type="image/png" href="/assets/icon-192.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:title" content="WorthTrail Personvernerklæring — Lokal-først, uten bankinnlogging">
+  <meta property="og:description" content="WorthTrail personvernerklæring: lokal SwiftData-lagring, valgfri privat iCloud-synk, lokal OCR, lokal lokal MCP, ingen bankinnlogging, ingen reklame og ingen analyse-SDK-er.">
+  <meta property="og:url" content="https://worthtrail.app/no/privacy/">
+  <meta property="og:image" content="https://worthtrail.app/assets/screens/no-overview.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="WorthTrail Personvernerklæring — Lokal-først, uten bankinnlogging">
+  <meta name="twitter:description" content="WorthTrail personvernerklæring: lokal SwiftData-lagring, valgfri privat iCloud-synk, lokal OCR, lokal lokal MCP, ingen bankinnlogging, ingen reklame og ingen analyse-SDK-er.">
+  <meta name="twitter:image" content="https://worthtrail.app/assets/screens/no-overview.webp">
   <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://worthtrail.app/no/privacy/#page",
+      "url": "https://worthtrail.app/no/privacy/",
+      "name": "WorthTrail Personvernerklæring — Lokal-først, uten bankinnlogging",
+      "description": "WorthTrail personvernerklæring: lokal SwiftData-lagring, valgfri privat iCloud-synk, lokal OCR, lokal lokal MCP, ingen bankinnlogging, ingen reklame og ingen analyse-SDK-er.",
+      "inLanguage": "no",
+      "isPartOf": {
+        "@id": "https://worthtrail.app/#website"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      }
+    }
+  ]
+}</script>
 </head>
 <body>
   <header class="site-header">
@@ -94,6 +123,7 @@
     </div>
   </header>
 
+  <main>
   <div class="hero">
     <div class="hero-compact">
       <p class="eyebrow">Personvernarkitektur</p>
@@ -143,7 +173,7 @@
     </div>
   </div>
 
-  <main class="container-narrow">
+  <div class="page-sections container-narrow">
     <section class="section-compact">
       <h2>Dataflyt på et øyeblikk</h2>
       <p>Hvor hver datakategori ligger og om den noen gang forlater enheten din.</p>
@@ -193,7 +223,7 @@
       <div class="policy-num">05</div>
       <h2>Lokal MCP-server (iPhone, iPad &amp; Mac)</h2>
       <p>WorthTrail inneholder en valgfri lokal Streamable HTTP MCP-server autentisert med Bearer-token i Apple Nøkkelring. På Mac bindes den strengt til <code>127.0.0.1</code> (localhost); på iPhone og iPad kjører den kun som forgrunnsøkt på privat Wi-Fi eller delt internett, avviser eksterne adresser og kobler fra automatisk i bakgrunnen eller ved låsing. Slått av som standard, skrivebeskyttet med mindre skriving aktiveres separat, og krever forhåndsvisning + bekreftelseskode for hver endring.</p>
-      <p>Hvis du kobler den lokale MCP-serveren til en AI-klient (f.eks. Claude Code, Claude Desktop eller Codex), håndteres dataene du ber klienten hente i henhold til denne klientens og modellleverandørens egen personvernerklæring.</p>
+      <p>Hvis du kobler den lokale MCP-serveren til en AI-klient (f.eks. Claude Code eller Codex), håndteres dataene du ber klienten hente i henhold til denne klientens og modellleverandørens egen personvernerklæring.</p>
     </section>
     <section class="policy-section">
       <div class="policy-num">06</div>
@@ -207,6 +237,7 @@
       <p>Du fjerner alle lokale data ved å slette WorthTrail fra enheten. Synkroniserte data administreres eller slettes i Apples iCloud-innstillinger, og eksporterte sikkerhetskopier, Excel-, PDF- eller diagnostikkfiler der du lagret dem.</p>
       <p>Denne erklæringen kan oppdateres ved endringer i appen. Ved spørsmål om personvern kan du bruke <a href="/no/support/">Støttesiden</a> eller skrive til <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>.</p>
     </section>
+  </div>
   </main>
 
   <footer class="site-footer">

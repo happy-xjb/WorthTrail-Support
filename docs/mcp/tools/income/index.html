@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dividends and statement reconciliation | WorthTrail MCP reference</title>
+  <meta name="description" content="Permissions, inputs, results and example calls for dividends and statement reconciliation tools.">
+  <link rel="canonical" href="https://worthtrail.app/mcp/tools/income/">
+  <link rel="alternate" hreflang="en" href="https://worthtrail.app/mcp/tools/income/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/mcp/tools/income/">
+  <link rel="alternate" hreflang="x-default" href="https://worthtrail.app/mcp/tools/income/">
+  <link rel="icon" type="image/png" href="/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:title" content="Dividends and statement reconciliation | WorthTrail MCP reference">
+  <meta property="og:description" content="Permissions, inputs, results and example calls for dividends and statement reconciliation tools.">
+  <meta property="og:url" content="https://worthtrail.app/mcp/tools/income/">
+  <meta property="og:image" content="https://worthtrail.app/assets/screens/en-overview.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dividends and statement reconciliation | WorthTrail MCP reference">
+  <meta name="twitter:description" content="Permissions, inputs, results and example calls for dividends and statement reconciliation tools.">
+  <meta name="twitter:image" content="https://worthtrail.app/assets/screens/en-overview.webp">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Dividends and statement reconciliation",
+      "description": "Permissions, inputs, results and example calls for dividends and statement reconciliation tools.",
+      "inLanguage": "en",
+      "@id": "https://worthtrail.app/mcp/tools/income/#article",
+      "mainEntityOfPage": {
+        "@id": "https://worthtrail.app/mcp/tools/income/#page"
+      },
+      "author": {
+        "@id": "https://worthtrail.app/#publisher"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Overview",
+          "item": "https://worthtrail.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Local MCP",
+          "item": "https://worthtrail.app/mcp/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Tool reference",
+          "item": "https://worthtrail.app/mcp/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Dividends and statement reconciliation",
+          "item": "https://worthtrail.app/mcp/tools/income/"
+        }
+      ],
+      "@id": "https://worthtrail.app/mcp/tools/income/#breadcrumbs"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://worthtrail.app/mcp/tools/income/#page",
+      "url": "https://worthtrail.app/mcp/tools/income/",
+      "name": "Dividends and statement reconciliation | WorthTrail MCP reference",
+      "description": "Permissions, inputs, results and example calls for dividends and statement reconciliation tools.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://worthtrail.app/#website"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      },
+      "breadcrumb": {
+        "@id": "https://worthtrail.app/mcp/tools/income/#breadcrumbs"
+      }
+    }
+  ]
+}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="/">
+        <img src="/assets/icon-192.png" alt="WorthTrail icon" width="28" height="28">
+        <span>WorthTrail</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/">Overview</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/vs/">Compare</a>
+        <a href="/mcp/">Local MCP</a>
+        <a href="/support/">Support</a>
+        <a href="/privacy/">Privacy</a>
+        <details class="lang-menu">
+          <summary aria-label="Language">EN &#9662;</summary>
+          <div class="lang-menu-panel">
+            <a href="/mcp/tools/income/" aria-current="true"><span>English</span><span class="lang-code">EN</span></a>
+            <a href="/zh/mcp/tools/income/"><span>简体中文</span><span class="lang-code">简中</span></a>
+          </div>
+        </details>
+        <a class="nav-cta" href="https://apps.apple.com/app/id6777620163" rel="noopener">App Store</a>
+      </nav>
+      <details class="mobile-nav">
+        <summary>Menu</summary>
+        <div class="mobile-menu-panel">
+          <a href="/">Overview</a>
+          <a href="/faq/">FAQ &amp; Facts</a>
+          <a href="/vs/">Compare Alternatives</a>
+          <a href="/mcp/">Local MCP Server</a>
+          <a href="/support/">Support</a>
+          <a href="/privacy/">Privacy Policy</a>
+          <details class="mobile-lang">
+            <summary>Language · English</summary>
+            <div class="mobile-lang-grid">
+              <a href="/mcp/tools/income/" aria-current="true">English</a>
+              <a href="/zh/mcp/tools/income/">简体中文</a>
+            </div>
+          </details>
+          <a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163" rel="noopener">Download on the App Store</a>
+        </div>
+      </details>
+    </div>
+  </header>
+<div class="container-narrow crumbs"><a href="/">Overview</a> / <a href="/mcp/">Local MCP</a> / <a href="/mcp/tools/">Tool reference</a> / <span aria-current="page">Dividends and statement reconciliation</span></div>
+<main>
+  <header class="hero"><div class="hero-compact">
+    <h1>Dividends and statement reconciliation</h1>
+    <p class="lead">Permissions, inputs, results and example calls for dividends and statement reconciliation tools. Verified against v1.4.69. Read the <a href="/mcp/tools/#protocol">shared permission, response, error and retry rules</a>.</p>
+  </div></header>
+  <div class="page-sections container-narrow"><section><h2>Tools on this page</h2><ul class="tool-index"><li><a href="#get_dividend_forecast"><code>get_dividend_forecast</code></a></li><li><a href="#get_dividend_settings"><code>get_dividend_settings</code></a></li><li><a href="#get_reconciliation"><code>get_reconciliation</code></a></li><li><a href="#list_dividend_events"><code>list_dividend_events</code></a></li><li><a href="#list_dividends"><code>list_dividends</code></a></li><li><a href="#record_reconciliation"><code>record_reconciliation</code></a></li><li><a href="#record_statement_dividend"><code>record_statement_dividend</code></a></li><li><a href="#set_dividend_basis_tag_group"><code>set_dividend_basis_tag_group</code></a></li><li><a href="#set_dividend_ignored"><code>set_dividend_ignored</code></a></li><li><a href="#update_dividend_default"><code>update_dividend_default</code></a></li><li><a href="#update_dividend_record"><code>update_dividend_record</code></a></li><li><a href="#update_dividend_setting"><code>update_dividend_setting</code></a></li></ul></section><section id="get_dividend_forecast" class="tool"><h2><code>get_dividend_forecast</code></h2><p>Read · Agent Access enabled and app unlocked</p><p>Returns announced and estimated dividends over the next twelve months by month, payment and holding.</p><p>Result fields (as applicable) · <code>currency</code> · <code>next_twelve_months</code> · <code>months</code> · <code>payments</code> · <code>holdings</code></p><p>No arguments.</p><h3>Example call · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;get_dividend_forecast&quot;,
+  &quot;arguments&quot;: {}
+}</code></pre></section>
+<section id="get_dividend_settings" class="tool"><h2><code>get_dividend_settings</code></h2><p>Read · Agent Access enabled and app unlocked</p><p>Returns holding-level and tag-default dividend booking settings.</p><p>Result fields (as applicable) · <code>basis_tag_group</code> · <code>defaults</code> · <code>holdings</code></p><p>No arguments.</p><h3>Example call · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;get_dividend_settings&quot;,
+  &quot;arguments&quot;: {}
+}</code></pre></section>
+<section id="get_reconciliation" class="tool"><h2><code>get_reconciliation</code></h2><p>Read · Agent Access enabled and app unlocked</p><p>Returns quantities and cash at statement cutoff and differences against supplied expectations.</p><p>Result fields (as applicable) · <code>time_zone</code> · <code>cutoff_exclusive</code> · <code>positions</code> · <code>cash_accounts</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Argument</th><th scope="col">Type and presence</th><th scope="col">Meaning, defaults and constraints</th></tr></thead><tbody><tr><th scope="row"><code>date</code></th><td>string<br>Required</td><td>Statement closing day, inclusive.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>cash_account_id</code></th><td>string<br>Optional</td><td>Limit cash to this account; without a tag, include securities settled through it.</td></tr><tr><th scope="row"><code>expected_cash</code></th><td>object<br>Optional</td><td>Account ID to expected ending balance.<div class="parameter-rule">additionalProperties = {&quot;type&quot;: &quot;number&quot;}</div></td></tr><tr><th scope="row"><code>expected_quantities</code></th><td>object<br>Optional</td><td>Asset ID to expected ending units. Omitted positions are left uncompared.<div class="parameter-rule">additionalProperties = {&quot;type&quot;: &quot;number&quot;}</div></td></tr><tr><th scope="row"><code>limit</code></th><td>integer<br>Optional</td><td>Defaults to 200.<div class="parameter-rule">maximum = 2000 / minimum = 1</div></td></tr><tr><th scope="row"><code>offset</code></th><td>integer<br>Optional</td><td>Rows to skip, for the next page. Defaults to 0.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>start_date</code></th><td>string<br>Optional</td><td>First day of supporting ledger entries, inclusive.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>tag_id</code></th><td>string<br>Optional</td><td>Tag from list_tags.</td></tr><tr><th scope="row"><code>time_zone</code></th><td>string<br>Optional</td><td>IANA time zone, such as America/New_York. Defaults to the portfolio reporting time zone.</td></tr></tbody></table></div><h3>Example call · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;get_reconciliation&quot;,
+  &quot;arguments&quot;: {
+    &quot;date&quot;: &quot;2026-06-30&quot;,
+    &quot;time_zone&quot;: &quot;America/New_York&quot;,
+    &quot;expected_cash&quot;: {
+      &quot;00000000-0000-4000-8000-000000000002&quot;: 500
+    }
+  }
+}</code></pre></section>
+<section id="list_dividend_events" class="tool"><h2><code>list_dividend_events</code></h2><p>Read · Agent Access enabled and app unlocked</p><p>Returns provider dividend events and per-unit amounts for holdings.</p><p>Result fields (as applicable) · <code>holdings</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Argument</th><th scope="col">Type and presence</th><th scope="col">Meaning, defaults and constraints</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>Optional</td><td>Only this asset&#x27;s events.</td></tr></tbody></table></div><h3>Example call · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;list_dividend_events&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;
+  }
+}</code></pre></section>
+<section id="list_dividends" class="tool"><h2><code>list_dividends</code></h2><p>Read · Agent Access enabled and app unlocked</p><p>Returns paged dividend records by ex-date, including amounts and booking state.</p><p>Result fields (as applicable) · <code>records</code> · <code>next_offset</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Argument</th><th scope="col">Type and presence</th><th scope="col">Meaning, defaults and constraints</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>Optional</td><td>Only this asset&#x27;s dividends.</td></tr><tr><th scope="row"><code>end_date</code></th><td>string<br>Optional</td><td>Ex-dividend on or before this day.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>limit</code></th><td>integer<br>Optional</td><td>Defaults to 200.<div class="parameter-rule">maximum = 5000 / minimum = 1</div></td></tr><tr><th scope="row"><code>offset</code></th><td>integer<br>Optional</td><td>Rows to skip, for the next page. Defaults to 0.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>start_date</code></th><td>string<br>Optional</td><td>Ex-dividend on or after this day.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>state</code></th><td>string<br>Optional</td><td><div class="parameter-rule">pending · paid · ignored</div></td></tr></tbody></table></div><h3>Example call · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;list_dividends&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;,
+    &quot;limit&quot;: 20
+  }
+}</code></pre></section>
+<section id="record_reconciliation" class="tool"><h2><code>record_reconciliation</code></h2><p>Write · recording permission and confirmed preview</p><p>Previews statement corrections together. A stable batch_id permits a matching retry. Reusing it with different arguments fails.</p><p>Result fields (as applicable) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Argument</th><th scope="col">Type and presence</th><th scope="col">Meaning, defaults and constraints</th></tr></thead><tbody><tr><th scope="row"><code>batch_id</code></th><td>string<br>Required</td><td>Unique, stable statement or correction ID.</td></tr><tr><th scope="row"><code>cash_entries</code></th><td>array[object]<br>Optional</td><td>—</td></tr><tr><th scope="row"><code>cash_entries[].amount</code></th><td>number<br>Required</td><td>—</td></tr><tr><th scope="row"><code>cash_entries[].date</code></th><td>string<br>Required</td><td>When it happened: ISO 8601 (local time if no offset), or YYYY-MM-DD for noon that day. Defaults to now. Cannot be in the future.</td></tr><tr><th scope="row"><code>cash_entries[].cash_account_id</code></th><td>string<br>Optional</td><td>Cash account for a new adjustment.</td></tr><tr><th scope="row"><code>cash_entries[].cash_entry_id</code></th><td>string<br>Optional</td><td>Existing manual cash adjustment to edit.</td></tr><tr><th scope="row"><code>cash_entries[].note</code></th><td>string<br>Optional</td><td>Optional note shown in WorthTrail.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>cash_entries[].reference</code></th><td>string<br>Optional</td><td>Unique, stable ID for a new adjustment.</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>Optional</td><td>Statement cutoff day for the cash preview.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>dividend_edits</code></th><td>array[object]<br>Optional</td><td><div class="parameter-rule">Cash-dividend arguments from update_dividend_record, without confirmation or accept_provider_revision.</div></td></tr><tr><th scope="row"><code>dividends</code></th><td>array[object]<br>Optional</td><td>—</td></tr><tr><th scope="row"><code>dividends[].asset_id</code></th><td>string<br>Required</td><td>Open or closed holding.</td></tr><tr><th scope="row"><code>dividends[].ex_dividend_date</code></th><td>string<br>Required</td><td>Ex-dividend date as shown on the statement.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>dividends[].gross_amount</code></th><td>number<br>Required</td><td><div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>dividends[].payment_date</code></th><td>string<br>Required</td><td>Payment date as shown on the statement.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>dividends[].reference</code></th><td>string<br>Required</td><td>Unique, stable dividend ID.</td></tr><tr><th scope="row"><code>dividends[].withholding_amount</code></th><td>number<br>Required</td><td><div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>dividends[].cash_account_id</code></th><td>string<br>Optional</td><td>Cash receipt account. Omit for income only.</td></tr><tr><th scope="row"><code>dividends[].currency</code></th><td>string<br>Optional</td><td>Dividend currency. Defaults to the holding currency.</td></tr><tr><th scope="row"><code>dividends[].eligible_quantity</code></th><td>number<br>Optional</td><td><div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>dividends[].existing_cash_entry_ids</code></th><td>array[string]<br>Optional</td><td>Existing manual adjustments for gross, withholding and fees, in that order. Omit zero legs.</td></tr><tr><th scope="row"><code>dividends[].fees</code></th><td>number<br>Optional</td><td><div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>dividends[].kind</code></th><td>string<br>Optional</td><td><div class="parameter-rule">regular · special</div></td></tr><tr><th scope="row"><code>dividends[].record_id</code></th><td>string<br>Optional</td><td>Existing provider record to replace if necessary.</td></tr><tr><th scope="row"><code>expected_cash</code></th><td>object<br>Optional</td><td>Cash account ID to expected ending balance.<div class="parameter-rule">additionalProperties = {&quot;type&quot;: &quot;number&quot;}</div></td></tr><tr><th scope="row"><code>repair_closed_dividends</code></th><td>boolean<br>Optional</td><td>Ignore unedited provider records whose ex-day is after the close. Applies to all holdings unless tag_id is given.</td></tr><tr><th scope="row"><code>tag_id</code></th><td>string<br>Optional</td><td>Restrict affected assets and accounts to this tag from list_tags.</td></tr><tr><th scope="row"><code>time_zone</code></th><td>string<br>Optional</td><td>Statement IANA time zone, such as America/New_York.</td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Optional</td><td>The code from this tool&#x27;s preview. Omit it to get the preview.</td></tr></tbody></table></div><h3>Example call · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_reconciliation&quot;,
+  &quot;arguments&quot;: {
+    &quot;batch_id&quot;: &quot;example-june-cash&quot;,
+    &quot;cash_entries&quot;: [
+      {
+        &quot;cash_account_id&quot;: &quot;00000000-0000-4000-8000-000000000002&quot;,
+        &quot;amount&quot;: 5,
+        &quot;date&quot;: &quot;2026-06-02&quot;,
+        &quot;reference&quot;: &quot;example-cash-01&quot;
+      }
+    ]
+  }
+}</code></pre></section>
+<section id="record_statement_dividend" class="tool"><h2><code>record_statement_dividend</code></h2><p>Write · recording permission and confirmed preview</p><p>Previews an exact statement dividend with gross amount, withholding and fees, optionally replacing a matched provider record.</p><p>Result fields (as applicable) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Argument</th><th scope="col">Type and presence</th><th scope="col">Meaning, defaults and constraints</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>Required</td><td>Open or closed holding.</td></tr><tr><th scope="row"><code>ex_dividend_date</code></th><td>string<br>Required</td><td>Ex-dividend date as shown on the statement.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>gross_amount</code></th><td>number<br>Required</td><td><div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>payment_date</code></th><td>string<br>Required</td><td>Payment date as shown on the statement.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>reference</code></th><td>string<br>Required</td><td>Unique, stable dividend ID.</td></tr><tr><th scope="row"><code>withholding_amount</code></th><td>number<br>Required</td><td><div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>cash_account_id</code></th><td>string<br>Optional</td><td>Cash receipt account. Omit for income only.</td></tr><tr><th scope="row"><code>currency</code></th><td>string<br>Optional</td><td>Dividend currency. Defaults to the holding currency.</td></tr><tr><th scope="row"><code>eligible_quantity</code></th><td>number<br>Optional</td><td><div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>existing_cash_entry_ids</code></th><td>array[string]<br>Optional</td><td>Existing manual adjustments for gross, withholding and fees, in that order. Omit zero legs.</td></tr><tr><th scope="row"><code>fees</code></th><td>number<br>Optional</td><td><div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>kind</code></th><td>string<br>Optional</td><td><div class="parameter-rule">regular · special</div></td></tr><tr><th scope="row"><code>record_id</code></th><td>string<br>Optional</td><td>Existing provider record to replace if necessary.</td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Optional</td><td>The code from this tool&#x27;s preview. Omit it to get the preview.</td></tr></tbody></table></div><h3>Example call · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_statement_dividend&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;,
+    &quot;reference&quot;: &quot;example-dividend-01&quot;,
+    &quot;ex_dividend_date&quot;: &quot;2026-05-15&quot;,
+    &quot;payment_date&quot;: &quot;2026-06-02&quot;,
+    &quot;gross_amount&quot;: 20,
+    &quot;withholding_amount&quot;: 3,
+    &quot;cash_account_id&quot;: &quot;00000000-0000-4000-8000-000000000002&quot;
+  }
+}</code></pre></section>
+<section id="set_dividend_basis_tag_group" class="tool"><h2><code>set_dividend_basis_tag_group</code></h2><p>Write · recording permission and confirmed preview</p><p>Previews selecting the tag group that determines dividend defaults.</p><p>Result fields (as applicable) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Argument</th><th scope="col">Type and presence</th><th scope="col">Meaning, defaults and constraints</th></tr></thead><tbody><tr><th scope="row"><code>tag_group_id</code></th><td>string | null<br>Required</td><td>From list_tags; null for none.</td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Optional</td><td>The code from this tool&#x27;s preview. Omit it to get the preview.</td></tr></tbody></table></div><h3>Example call · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;set_dividend_basis_tag_group&quot;,
+  &quot;arguments&quot;: {
+    &quot;tag_group_id&quot;: &quot;00000000-0000-4000-8000-000000000006&quot;
+  }
+}</code></pre></section>
+<section id="set_dividend_ignored" class="tool"><h2><code>set_dividend_ignored</code></h2><p>Write · recording permission and confirmed preview</p><p>Previews ignoring or restoring a dividend record.</p><p>Result fields (as applicable) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Argument</th><th scope="col">Type and presence</th><th scope="col">Meaning, defaults and constraints</th></tr></thead><tbody><tr><th scope="row"><code>ignored</code></th><td>boolean<br>Required</td><td>—</td></tr><tr><th scope="row"><code>record_id</code></th><td>string<br>Required</td><td>From list_dividends.</td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Optional</td><td>The code from this tool&#x27;s preview. Omit it to get the preview.</td></tr></tbody></table></div><h3>Example call · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;set_dividend_ignored&quot;,
+  &quot;arguments&quot;: {
+    &quot;record_id&quot;: &quot;00000000-0000-4000-8000-000000000004&quot;,
+    &quot;ignored&quot;: true
+  }
+}</code></pre></section>
+<section id="update_dividend_default" class="tool"><h2><code>update_dividend_default</code></h2><p>Write · recording permission and confirmed preview</p><p>Previews changing default dividend settings for a tag or untagged holdings.</p><p>Result fields (as applicable) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Argument</th><th scope="col">Type and presence</th><th scope="col">Meaning, defaults and constraints</th></tr></thead><tbody><tr><th scope="row"><code>default_id</code></th><td>string<br>Required</td><td>A tag id of the basis tag group, or untagged; from get_dividend_settings.</td></tr><tr><th scope="row"><code>cash_accounts</code></th><td>object<br>Optional</td><td>Currency code → cash account id in that currency, or null to clear it. Currencies left out keep theirs.<div class="parameter-rule">additionalProperties = {&quot;type&quot;: [&quot;string&quot;, &quot;null&quot;]}</div></td></tr><tr><th scope="row"><code>receipt_method</code></th><td>string<br>Optional</td><td><div class="parameter-rule">cash · reinvested</div></td></tr><tr><th scope="row"><code>update_existing_records</code></th><td>boolean<br>Optional</td><td>Also recalculate existing records at the previous rate. Defaults to false.</td></tr><tr><th scope="row"><code>withholding_rate</code></th><td>number | null<br>Optional</td><td>A fraction; null withholds nothing.<div class="parameter-rule">maximum = 1 / minimum = 0</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Optional</td><td>The code from this tool&#x27;s preview. Omit it to get the preview.</td></tr></tbody></table></div><h3>Example call · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;update_dividend_default&quot;,
+  &quot;arguments&quot;: {
+    &quot;default_id&quot;: &quot;untagged&quot;,
+    &quot;withholding_rate&quot;: 0.15
+  }
+}</code></pre></section>
+<section id="update_dividend_record" class="tool"><h2><code>update_dividend_record</code></h2><p>Write · recording permission and confirmed preview</p><p>Previews editing a dividend’s dates, booking or amounts. Statement records also accept exact gross, withholding and fees.</p><p>Result fields (as applicable) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Argument</th><th scope="col">Type and presence</th><th scope="col">Meaning, defaults and constraints</th></tr></thead><tbody><tr><th scope="row"><code>record_id</code></th><td>string<br>Required</td><td>From list_dividends.</td></tr><tr><th scope="row"><code>accept_provider_revision</code></th><td>boolean<br>Optional</td><td>Take the data source&#x27;s newer values instead; pass nothing else.</td></tr><tr><th scope="row"><code>amount_per_unit</code></th><td>number<br>Optional</td><td>Dividend per unit before tax, in the record&#x27;s currency.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>cash_account_id</code></th><td>string | null<br>Optional</td><td>With cash: the cash account it is paid into, in the record&#x27;s currency; null records it as income only. A receipt that differs from the holding&#x27;s setting applies to this record alone.</td></tr><tr><th scope="row"><code>eligible_quantity</code></th><td>number<br>Optional</td><td>Units that qualified on the ex-dividend day.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>fees</code></th><td>number<br>Optional</td><td>Exact fees on a statement dividend.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>gross_amount</code></th><td>number<br>Optional</td><td>Exact total on a statement dividend.<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>payment_date</code></th><td>string<br>Optional</td><td>The payment day.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>receipt_method</code></th><td>string<br>Optional</td><td><div class="parameter-rule">cash · reinvested</div></td></tr><tr><th scope="row"><code>reinvested_quantity</code></th><td>number | null<br>Optional</td><td>With reinvested: the units it bought; null works them out from the payment day&#x27;s close.<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>withholding_amount</code></th><td>number<br>Optional</td><td>Exact tax on a statement dividend.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>withholding_rate</code></th><td>number<br>Optional</td><td>Tax withheld, as a fraction (0.1 is 10 %).<div class="parameter-rule">maximum = 1 / minimum = 0</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Optional</td><td>The code from this tool&#x27;s preview. Omit it to get the preview.</td></tr></tbody></table></div><h3>Example call · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;update_dividend_record&quot;,
+  &quot;arguments&quot;: {
+    &quot;record_id&quot;: &quot;00000000-0000-4000-8000-000000000004&quot;,
+    &quot;payment_date&quot;: &quot;2026-06-03&quot;
+  }
+}</code></pre></section>
+<section id="update_dividend_setting" class="tool"><h2><code>update_dividend_setting</code></h2><p>Write · recording permission and confirmed preview</p><p>Previews changing dividend treatment or withholding for a holding.</p><p>Result fields (as applicable) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Argument</th><th scope="col">Type and presence</th><th scope="col">Meaning, defaults and constraints</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>Required</td><td>A holding with dividends, from get_dividend_settings.</td></tr><tr><th scope="row"><code>cash_account_id</code></th><td>string | null<br>Optional</td><td>With cash: the account in the holding&#x27;s currency; null records dividends as income only.</td></tr><tr><th scope="row"><code>receipt_method</code></th><td>string<br>Optional</td><td><div class="parameter-rule">cash · reinvested</div></td></tr><tr><th scope="row"><code>update_existing_records</code></th><td>boolean<br>Optional</td><td>Also recalculate existing records at the previous rate. Defaults to false (future dividends only).</td></tr><tr><th scope="row"><code>withholding_rate</code></th><td>number | null<br>Optional</td><td>A fraction; null withholds nothing.<div class="parameter-rule">maximum = 1 / minimum = 0</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Optional</td><td>The code from this tool&#x27;s preview. Omit it to get the preview.</td></tr></tbody></table></div><h3>Example call · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;update_dividend_setting&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;,
+    &quot;withholding_rate&quot;: 0.15
+  }
+}</code></pre></section><section><h2>Related guides</h2><ul><li><a href="/mcp/tools/">WorthTrail MCP tool reference</a></li><li><a href="/mcp/">Read your portfolio and record investment transactions with MCP</a></li><li><a href="/changelog/">Investment tracking and MCP release history</a></li></ul></section>
+    <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163">Download on the App Store</a></p>
+  </div>
+</main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://apps.apple.com/app/id6777620163" rel="noopener">App Store</a>
+        <a lang="zh-Hans" href="https://apps.apple.com/cn/app/id6777620163">App Store（中国大陆）</a>
+        <a href="/">Overview</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/vs/">Compare</a>
+        <a href="/mcp/">Local MCP</a>
+        <a href="/privacy/">Privacy Policy</a>
+        <a href="/support/">Support</a>
+        <a href="/mcp/tools/">MCP tool reference</a>
+        <a href="/changelog/">Release history</a>
+        <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
+      </div>
+      <p class="disclaimer">WorthTrail is for personal asset recording and analysis only and does not provide investment advice. Market data may be delayed, incomplete, or inaccurate. Please refer to your actual accounts and official statements.</p>
+    </div>
+  </footer>
+</body></html>

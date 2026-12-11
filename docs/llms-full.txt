@@ -1,69 +1,810 @@
-# WorthTrail — Full Reference for AI Systems
+# WorthTrail
 
-Canonical Website: https://worthtrail.app/
-App Store URL: https://apps.apple.com/app/id6777620163
-Support Email: support@worthtrail.app
+> WorthTrail: Net Worth Tracker brings investments across accounts together with cash, deposits and debt in one local-first ledger. Record stock, ETF and fund trades and review realized and unrealized gains. With built-in MCP, an AI assistant can prepare several entries for you to review and approve.
 
-## 1. What WorthTrail Is
+[Official website](https://worthtrail.app/) · [简体中文](https://worthtrail.app/zh/) · [App Store](https://apps.apple.com/app/id6777620163)
 
-WorthTrail is a private, local-first net worth and investment portfolio tracker for iPhone, iPad, and Mac—uniquely combining zero bank logins with a built-in local MCP server (localhost on Mac and private LAN session on iPhone/iPad for Windows or Mac computers) so users can privately query or log portfolio data from Claude Code, Claude Desktop, Codex, and other AI assistants. It is designed for individuals and households who want a complete picture of their net worth, returns, dividends, and FIRE progress without linking bank or brokerage credentials to third-party aggregators such as Plaid.
+## English
 
-WorthTrail is localized in 45+ languages and supports multi-currency portfolios converted automatically into the user's chosen base currency.
+WorthTrail has a built-in Model Context Protocol (MCP) server. Claude Code, Codex and other compatible clients can read net worth, positions and performance. With recording enabled, they can enter stock trades, fund subscriptions and redemptions, and cash movements. Review 1–100 entries in one batch preview. The app hosts the server on your device.
 
-## 2. Who WorthTrail Is Best For (and Not For)
+- [Read your portfolio and record investment transactions with MCP](https://worthtrail.app/mcp/)
+- [Net worth and investment tracking questions](https://worthtrail.app/faq/)
+- [How can we help?](https://worthtrail.app/support/)
+- [Privacy Policy](https://worthtrail.app/privacy/)
+- [Record stock and fund trades with an AI assistant](https://worthtrail.app/guides/ai-investment-tracker/) — Turn a trade in your own words into a portfolio entry. Match the holding, check units, fees and cash settlement, then approve the write in your MCP client.
+- [Enter a statement of historical trades in one reviewed batch](https://worthtrail.app/guides/bulk-investment-transactions/) — Import stock and fund transaction history through an AI client. See the six supported row types, the 100-row limit, failure handling and duplicate checks.
+- [See holdings across brokers alongside cash and debt](https://worthtrail.app/guides/multi-account-portfolio/) — Group stocks, funds and cash by account, compare positions across platforms, and convert them to a base currency for a consolidated net worth.
+- [Understand what changed your holdings and your returns](https://worthtrail.app/guides/investment-performance/) — Follow cost basis, gains on sales and unrealized gains on open stock and fund positions. Compare period earnings with net worth and cash flows.
+- [Use Claude Code to read your portfolio and record a trade](https://worthtrail.app/guides/claude-mcp-net-worth-tracker/) — Connect Claude Code to WorthTrail on Mac or to a foreground iPhone or iPad. Check net worth first, then preview a stock or fund entry.
+- [Record stock and fund transactions with Codex](https://worthtrail.app/guides/codex-investment-tracking/) — Configure a local Codex MCP connection, check your portfolio and review a historical fund transaction before it is recorded.
+- [Keep a personal investment ledger without linking your bank](https://worthtrail.app/guides/no-bank-login-net-worth-tracker/) — Track investments, deposits and debt on your device. See what stays local, what optional iCloud sync shares, and what a connected AI client can see.
+- [WorthTrail MCP tool reference](https://worthtrail.app/mcp/tools/) — Look up the published tool schemas, permissions, results and examples. Check batch size, confirmation scope, transaction rollback and retry behavior.
+- [Investment tracking and MCP release history](https://worthtrail.app/changelog/) — Find the releases that introduced Mac MCP reads and writes, transaction batches, iPhone and iPad local sessions and changes to portfolio performance.
 
-**Best for:**
-- Privacy-conscious investors who refuse to share bank or brokerage logins.
-- Multi-currency and cross-market investors holding a mix of stocks, ETFs, funds, crypto, options, fixed-term deposits (CDs/GICs/term deposits), cash, property, and loans.
-- Dividend and FIRE planners who want a dividend calendar, passive income coverage ratio, target allocation rebalancing, and customizable FIRE projections.
-- Users who prefer a generous free tier (all features included up to 10 items) and an affordable one-time lifetime purchase instead of expensive annual-only subscriptions.
-- Users who want to query or log portfolio data from AI agents (Claude Code, Claude Desktop, Codex) via a built-in local MCP server—on Mac locally (`127.0.0.1`) or from a nearby Windows/Mac computer over private Wi-Fi or Personal Hotspot to WorthTrail on iPhone/iPad.
+## 简体中文
 
-**Not ideal for:**
-- Users who primarily want automatic daily bank-transaction syncing, credit card expense categorization, or envelope budgeting (apps like Monarch Money, Copilot Money, or YNAB are built for that workflow).
-- Android or web-only users (WorthTrail is currently native to Apple platforms: iPhone, iPad, and Mac).
+WorthTrail 内置本地 MCP 服务（Model Context Protocol）。Claude Code、Codex 等兼容客户端可查询净资产、股票基金持仓及收益。启用「允许 Agent 记录变动」后，还能记录买卖、基金申赎和现金流水，每批 1–100 笔，共用一次预览确认。无需另行部署服务器。
 
-## 3. Core Capabilities
+WorthTrail - 净资产管理、投资持仓与收益记账是一款本地优先的个人资产管理 App。把不同平台的股票、ETF、基金、现金、定存和负债按主币种汇总，查看持仓成本与已实现、浮动盈亏。你可以手工记成交，也可以让 AI 整理多笔交易，经预览确认后记入账本。
 
-1. **Unified Net Worth & Multi-Currency Tracking**: Net worth, total assets, total liabilities, and daily change in one view; editable exchange rates; custom tag groups (by account, family member, sector, region, or strategy) without duplicating holdings.
-2. **Market Data & Asset Types**:
-   - Standard market-quoted assets: stocks, ETFs, mutual funds, crypto, and options via configurable data sources (Yahoo Finance, Webull, Binance, OKX, Sina Finance, TWSE, and supported bank wealth products).
-   - Fixed-term deposits (maturity reminders, interest calculation, rollover) and recurring investment (DCA) plans.
-   - Custom manually valued assets (real estate, gold, private holdings, cash) and liabilities (mortgages, loans, credit cards).
-3. **Returns, History & Dividends**:
-   - Daily, weekly, monthly, and yearly P&L calendar.
-   - Cost basis, realized and unrealized gains, money-weighted performance, and drawdown tracking.
-   - Historical snapshot backfill reconstructed from position-adjustment records; stock split / reverse split adjustments.
-   - Dividend calendar, ex-date tracking, after-tax passive income, and dividend growth / income concentration views.
-4. **Planning & Reporting**:
-   - FIRE progress toward a customizable target (annual spending, withdrawal rate, plan-to-age sustainability).
-   - Target allocation and rebalancing calculator (rebalance within current total or with new cash).
-   - Excel (.xlsx) workbook and PDF report exports.
-   - Home Screen widgets, including a privacy widget that hides amounts and shows only percentage change and trend curve.
-5. **Local MCP Server (iPhone, iPad & Mac)**:
-   - Off by default; runs locally using Streamable HTTP transport with a Keychain-stored Bearer token (configurable port, default `47821`).
-   - On Mac, binds strictly to `http://127.0.0.1:47821/mcp` while WorthTrail is open. On iPhone and iPad, runs as a foreground local-network session at `http://<local-ip>:47821/mcp` over private Wi-Fi or Personal Hotspot so AI agents on a nearby Windows or Mac computer can connect directly; stops automatically when backgrounded or locked.
-   - Read tools return net worth, open positions, liabilities, historical snapshots, period performance, daily earnings, dividends, plans, and FIRE projections.
-   - Write access is gated by a separate Settings toggle and enforced via a two-step confirmation flow: the first tool call returns a preview and short-lived confirmation code; the second call applies the change only after the user approves the preview. Every change is logged.
+[中国大陆 App Store](https://apps.apple.com/cn/app/id6777620163)
 
-## 4. Privacy & Security Architecture
+- [用 MCP 查询资产、预览并录入投资交易](https://worthtrail.app/zh/mcp/)
+- [净资产与投资记账常见问题](https://worthtrail.app/zh/faq/)
+- [需要什么帮助？](https://worthtrail.app/zh/support/)
+- [隐私政策](https://worthtrail.app/zh/privacy/)
+- [让 AI 帮你记一笔股票或基金交易](https://worthtrail.app/zh/guides/ai-investment-tracker/) — 用自然语言说明买卖方向、成交份额、价格和手续费，让 AI 匹配已有持仓、预览现金变动，经你同意后记入投资账本。
+- [把历史交割单整理成一批投资交易](https://worthtrail.app/zh/guides/bulk-investment-transactions/) — 了解持仓 CSV、券商持仓截图和交割单的不同录入方式。通过 AI 客户端整理交易，按批预览最多 100 笔，核对成交、费用和现金。
+- [把不同券商和基金平台的资产汇总到一处](https://worthtrail.app/zh/guides/multi-account-portfolio/) — 用账户标签区分多平台持仓与现金，以主币种统一查看总资产和净资产，保留各券商持仓成本，无需绑定账户。
+- [看清股票基金持仓、成本与交易盈亏](https://worthtrail.app/zh/guides/investment-performance/) — 从买卖成交价与费用追踪持仓成本、已实现和浮动盈亏，按期间查看收益日历，理解入金、汇率与净资产变化之间的关系。
+- [用 Claude Code 查询资产并记一笔交易](https://worthtrail.app/zh/guides/claude-mcp-net-worth-tracker/) — 从 Mac 本机或 iPhone、iPad 局域网连接 Claude Code，先核对净资产，再预览并确认一笔股票买入或基金申购。
+- [用 Codex 核对持仓、录入股票基金交易](https://worthtrail.app/zh/guides/codex-investment-tracking/) — 配置 Codex 的本地 MCP 连接与令牌环境变量，查询持仓后，按确认份额预览基金赎回，再核查已记入的流水。
+- [不绑定银行卡，如何在本机管理资产](https://worthtrail.app/zh/guides/no-bank-login-net-worth-tracker/) — 用本地账本记录股票、基金、存款和负债，了解持仓截图识别、私人 iCloud 同步，以及连接外部 AI 时的数据范围。
+- [WorthTrail MCP 工具参考](https://worthtrail.app/zh/mcp/tools/) — 按任务查阅已发布 MCP 工具的输入 Schema、读写权限、返回值、调用示例与校验规则，了解批量交易的确认、回滚和重试。
+- [投资记账与 MCP 更新记录](https://worthtrail.app/zh/changelog/) — 按已发布版本查看 Mac MCP 的读写、交易批量录入、手机局域网会话和收益统计更新，并查找对应操作指南。
 
-- Portfolio data is stored locally on-device using Apple SwiftData.
-- Optional multi-device sync uses the user's private Apple iCloud (CloudKit) database. The developer does not operate a server that stores or reads user portfolios.
-- No bank account linking, no Plaid, no ads, and no third-party analytics SDKs.
-- App lock via Face ID or passcode (salted hash stored locally).
-- Password-encrypted local backup export and restore.
-- When refreshing quotes, only the necessary symbols/queries and currencies are sent to the market-data providers enabled by the user.
+[Full text](https://worthtrail.app/llms-full.txt) · [Tool schemas](https://worthtrail.app/mcp/tools/schema.json)
 
-## 5. Pricing Model
 
-- **Free**: Includes every feature in WorthTrail (including iCloud sync, FIRE, dividends, rebalancing, reports, widgets, and local MCP) for up to **10 total items** (assets, cash accounts, and liabilities combined).
-- **WorthTrail Pro** (unlocks unlimited assets only, no feature paywalls, no trial tricks):
-  - Monthly: US$2.99 / month (CN: ¥22 / month)
-  - Yearly: US$19.99 / year (CN: ¥148 / year)
-  - Lifetime (one-time purchase): US$49.99 (CN: ¥328)
-  - Regional equivalents are equalized by Apple across 175 App Store storefronts.
+## Your net worth, from holdings to liabilities
 
-## 6. Disclaimer
+WorthTrail: Net Worth Tracker brings investments across accounts together with cash, deposits and debt in one local-first ledger. Record stock, ETF and fund trades and review realized and unrealized gains. With built-in MCP, an AI assistant can prepare several entries for you to review and approve.
 
-WorthTrail is for personal asset recording and analysis only and does not provide investment, tax, or financial advice. Market data may be delayed, incomplete, or inaccurate.
+### Local-First & Private iCloud
+Stored on your device with Apple SwiftData and synced exclusively through your personal CloudKit database. No developer server, no bank logins, no ads, and no third-party analytics SDKs.
+
+### Global Markets & Fixed Deposits
+Track stocks (US, HK, CN, TW, global), ETFs, funds, crypto, options, CDs/GICs/term deposits, bank wealth products, cash, property, and loans with configurable quote providers.
+
+### FIRE, Dividends & Rebalancing
+Project your FIRE date and portfolio sustainability, monitor after-tax dividend and deposit interest income, run DCA plans, adjust stock splits, and export Excel or PDF reports.
+
+## [Net worth and investment tracking questions](https://worthtrail.app/faq/)
+
+### How do I total assets across several investment platforms?
+Record each position and cash balance once, tag it with its broker and view totals in your base currency. Net worth also deducts liabilities. See holdings across brokers alongside cash and debt.
+
+### Can I log stock and mutual fund trades and calculate gains?
+Yes. Enter opening cost, executed units, prices and fees. Performance shows realized and unrealized results. A market value on its own does not establish cost. Understand what changed your holdings and your returns.
+
+### Can an AI assistant enter my trades?
+Yes. A client turns your words, or a document it can read, into structured entries. WorthTrail previews the effect on positions and cash before you approve recording. Record stock and fund trades with an AI assistant.
+
+### Can MCP write multiple transactions at once?
+Yes. The native batch tool accepts 1–100 rows and needs one approval for that batch. A failed preflight returns the affected rows without a confirmation code. Enter a statement of historical trades in one reviewed batch.
+
+### Can I reconstruct years of historical trades?
+Yes. Rebuild the opening holdings and balances, then reconcile dated statements in batches. Trades cannot precede the holding’s opening date. Enter a statement of historical trades in one reviewed batch.
+
+### Can I track investments with Claude or Codex?
+Yes. Connect a local Claude Code or Codex client to the built-in MCP server. It records ledger entries and has no access to order routing or funds at your broker. Read your portfolio and record investment transactions with MCP.
+
+### Does an AI write need my confirmation?
+Yes. Enable recording and have the client show the preview. After approval it submits unchanged arguments with the one-use code. The result indicates undo eligibility. WorthTrail MCP tool reference.
+
+### Do I need to host a server?
+No. WorthTrail listens on Mac loopback or hosts a foreground LAN session on iPhone or iPad. The client needs a local route to the device. Read your portfolio and record investment transactions with MCP.
+
+### Does WorthTrail require connecting a bank or brokerage account?
+No. WorthTrail is intentionally built without bank login or Plaid. You record your positions, cash, deposits, and liabilities directly, while public market quotes and foreign exchange rates update automatically.
+
+### Where is my portfolio data stored?
+Your data is stored locally on your device using Apple SwiftData. Optional multi-device sync uses your personal Apple iCloud (CloudKit) private database. The developer does not run a server that collects or sees your portfolio, and the app contains no ads or third-party analytics SDKs.
+
+### How does pricing work? Is there a one-time purchase?
+Yes. The free tier includes all features for up to 10 items (assets, cash accounts, and liabilities combined). WorthTrail Pro removes the 10-item cap only: US$2.99/month, US$19.99/year, or US$49.99 one-time Lifetime (equalized across 175 App Store storefronts, e.g., ¥22/month, ¥148/year, ¥328 Lifetime in mainland China).
+
+### What asset types and markets are supported?
+WorthTrail tracks global stocks (US, HK, CN A-shares, TW, and international exchanges), ETFs, mutual funds, cryptocurrencies, options, fixed-term deposits (CDs, GICs, term deposits), supported bank wealth products, cash, custom manually valued assets (real estate, gold, private equity, bonds), and liabilities (mortgages, loans, credit cards). All currencies convert into your chosen base currency.
+
+### Which market data providers does WorthTrail use?
+You can enable, disable, and reorder data sources in Settings > Data Sources & Status, including Yahoo Finance, Webull, Binance, OKX, Sina Finance, TWSE, ExchangeRate-API, and supported bank wealth product feeds. Only the necessary symbol and currency queries are sent to the providers you enable.
+
+### Does WorthTrail support dividends, FIRE, and rebalancing?
+Yes. WorthTrail includes a dividend calendar with ex-date booking and tax-adjusted passive income, dividend growth and concentration analytics, a customizable FIRE dashboard (target, passive income coverage, projected date, and plan-to-age sustainability), recurring investment (DCA) plans, stock split adjustments, and a target allocation rebalancing calculator.
+
+### How does the local MCP server work on Mac, iPhone, and iPad?
+WorthTrail includes an optional local Streamable HTTP MCP server secured with an Apple Keychain Bearer token for Claude Code or Codex. On Mac it listens on localhost (http://127.0.0.1:47821/mcp); on iPhone and iPad it runs as a foreground local-network session over private Wi-Fi or Personal Hotspot (http://<local-ip>:47821/mcp) so AI agents on a nearby Windows or Mac computer can connect directly without installing anything extra. Write actions are disabled by default and always require a two-step preview and confirmation code. See the Local MCP guide.
+
+### Can I export my data or back it up locally?
+Yes. You can export password-encrypted local backups (and restore them anytime), as well as Excel (.xlsx) workbooks and PDF reports for archiving or external analysis.
+
+### Which platforms are supported?
+WorthTrail is available on iPhone, iPad, and Mac via the Apple App Store. It is localized in 45+ languages. Android and web versions are not currently available.
+
+## [Record stock and fund trades with an AI assistant](https://worthtrail.app/guides/ai-investment-tracker/)
+
+Tell a connected assistant what you bought or sold. WorthTrail finds the effect on your investment journal and returns a preview. You decide whether to record it. The resulting holding sits alongside your cash, deposits and debts in net worth.
+
+### Start with the contract note
+
+For a stock purchase you need the holding, trade date and number of shares. Include the fill price and commission to track cost. For a mutual fund, use the confirmed units and dealing NAV on the confirmation. An amount debited from your bank alone may include a fee or cover an order still awaiting allocation.
+
+### From a sentence to a recorded trade
+
+Enable Agent Access in WorthTrail and connect your client. Ask it to list positions. Match the symbol, currency and account tag. If this is a new holding, establish its opening position first.
+For an existing USD position, try “Record my June 2 purchase of 10 shares at $125, with a $1 commission. Show me the preview first.” The agent uses record_buy with your holding ID, quantity, price, fee and date. A linked cash account must be in USD.
+Check the 10-share increase and the fee. With ordinary shares and linked settlement, cash outflow is $1,251. Approve in the conversation. The client repeats the call with the confirmation code. Check the entry with list_transactions.
+
+### A fund subscription and redemption
+
+For an existing CNY fund, “Subscribe for 800 confirmed units at NAV 1.25, with a ¥2 fee” maps to record_buy. “Redeem 300 units at NAV 1.30, fee ¥1” maps to record_sell. Supply the actual execution dates. Review these separately or ask for one batch preview. Selling requires sufficient units on the trade date.
+
+**Can my assistant read a screenshot?**
+That depends on the client and the file format. Ask it to extract a draft table and flag unreadable fields. WorthTrail MCP receives structured arguments. The app’s separate on-device screenshot importer creates holdings.
+
+**Does it place a live order?**
+No. The change updates your personal ledger. Quotes can refresh independently. A broker login and order-routing connection are outside this workflow.
+
+## [Enter a statement of historical trades in one reviewed batch](https://worthtrail.app/guides/bulk-investment-transactions/)
+
+An assistant can read a statement you share, prepare rows and call WorthTrail’s native batch tool. One approval covers 1–100 rows. Use the CSV and on-device screenshot importers when you have a list of current holdings.
+
+### Choose the right starting point
+
+A holdings CSV or screenshot gives you positions, quantities and costs at one point in time. Use Batch Import to map columns or review the locally recognised holdings. A contract note or broker statement has dated fills and cash movements. Give that file to a client that can read it and ask for a dated table. WorthTrail MCP accepts transaction objects. It has no statement-file upload argument.
+
+### Rebuild the ledger in date order
+
+Start with the opening holdings and cash actually held before the first row. Match currencies and account tags. Check existing history for rows already entered. A current holdings snapshot plus the same historical buys would double-count units.
+Have the client sort by trade time and show units, execution price, fees, currency and settlement account. Keep unrecognised lines aside. Omit a separate commission row if the same fee is already on a trade.
+Send up to 100 rows to record_batch_transactions. It understands buy, sell, cash_change, cash_fee, cash_interest and cash_transfer. Dividends use separate dividend or reconciliation tools.
+Compare the preview to the statement, approve the whole batch and check holdings and closing cash. More than 100 rows need multiple approvals. Use smaller successive batches if a row depends on an earlier change that has yet to be recorded.
+
+### Worked example
+
+A statement lists a purchase of five ETF units at $80, a separate $2 custody charge and $4 of cash interest. On an existing holding and matching cash account, these become a buy settled for $400, a cash fee and cash interest. The expected cash change is −$398. The client submits the rows in the order you checked.
+
+### Errors and safe retries
+
+A rejected preview identifies row indexes and returns no code. Correct the rows and preview again. On a commit error the batch handler restores the prior portfolio state. An accepted batch has one change ID for undo. A timeout can hide a successful commit. Check agent changes and transaction history before submitting again. This tool has no general duplicate key or crash-durability guarantee across separate batches.
+
+**Can I enter trades from several years ago?**
+Yes, within the ledger’s date rules. A trade cannot precede the holding’s opening date. Reconstruct the opening position, check dates and reconcile each statement period before proceeding.
+
+**Does one confirmation cover the entire file?**
+It covers exactly one submitted batch with the same arguments. A file can require several batches or other tools, each with its own preview.
+
+## [See holdings across brokers alongside cash and debt](https://worthtrail.app/guides/multi-account-portfolio/)
+
+You can track several brokers, a fund platform, deposits and a mortgage together without connecting any of those accounts. Account tags preserve where each position belongs. Market quotes and FX rates value the holdings you record.
+
+### Set up an account view
+
+Create a tag group for accounts and a tag for each brokerage, bank or fund platform. Record each holding and settlement balance once. Add liabilities separately.
+Tag positions and cash with the corresponding account. If the same ETF is held at two brokers with different costs, keep two tagged positions. In MCP, check existing matches before choosing to allow a duplicate symbol.
+Choose your reporting currency. Review assets and liabilities in the overview, then compare account groups. Transfers between your tracked cash accounts can be recorded as one linked transfer.
+
+### Example with two brokers
+
+Place a USD ETF and its USD balance under Broker A. Tag a CNY fund and its cash under Broker B. The portfolio values both in your base currency. Add your deposit and outstanding loan to see household net worth. Use list_tags and get_allocation with the account tag group to read each group’s assets, liabilities and net value.
+
+**Will my broker’s new trades appear automatically?**
+You record or import the trades. Automatic price updates change valuations. Optional private iCloud sync carries your WorthTrail data across your devices.
+
+**Is there a separate brokerage-account connection tool?**
+Use account tags and the IDs of holdings and cash accounts. MCP can list these and their allocation. It does not log in to brokers.
+
+## [Understand what changed your holdings and your returns](https://worthtrail.app/guides/investment-performance/)
+
+WorthTrail shows what you own today and how it performed over time. Opening cost and priced trades support cost-basis reporting. Daily records and cash flows support the earnings calendar and performance curve.
+
+### Read a sale against the remaining holding
+
+Start with 10 shares at a recorded cost of $100 each. Sell four for $110 each with a $2 sale fee. With no other adjustments, the realized gain is $38. Six shares remain. At a quote of $110 their unrealized gain is $60. Later quote changes affect the open six shares.
+
+### Find the figures
+
+Enter the opening units and cost, then record buys and sells with the actual prices and fees. A quantity-only sale cannot establish a realized gain.
+Open Performance to review the cost breakdown, calendar or period curve. Check that the date range and scope match the question.
+Through MCP ask for get_cost_basis for costed holdings and closed results, or get_daily_earnings for calendar P&L. Use get_performance with range: 1M for a monthly view.
+
+### Separate investment return from money added
+
+A deposit raises the account balance. The earnings calculation adjusts for capital flows. A change in net worth can also include liabilities and exchange-rate movements. Check the base currency, price history and reporting period when reconciling figures.
+
+**Why is a gain missing?**
+Holdings without a recorded cost can still have a market value. The cost report identifies positions with cost. A period change can be unavailable when there is insufficient history.
+
+## [Use Claude Code to read your portfolio and record a trade](https://worthtrail.app/guides/claude-mcp-net-worth-tracker/)
+
+Use Claude Code on the computer that can reach WorthTrail. Start with a read such as “What are my total assets and liabilities?” Enable recording when you want Claude to draft and apply ledger entries.
+
+### Connect from the terminal
+
+On Mac, open Agent Access. On iPhone or iPad, start the session, permit Local Network access and stay on the Agent Access screen on trusted Wi-Fi or Personal Hotspot.
+On the computer use the URL and token displayed by WorthTrail. For the default Mac port the command below registers a user-scoped server. Substitute the phone’s displayed URL for a LAN session.
+In Claude Code open /mcp to inspect the connection. Ask for get_net_worth and list_positions before enabling writes.
+claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/mcp --header "Authorization: Bearer YOUR_TOKEN"
+
+### From the first read to a confirmed entry
+
+Try “Which of my funds has a recorded cost?” Then enable Allow Agents to Record Changes and ask “Preview a purchase of 12 more units in this holding at 8.50 in its own currency.” Check the holding, execution date, price and cash account. After approval, Claude sends the same arguments with the code. Ask for the holding’s transaction list to check the result.
+
+### Claude Desktop and remote connectors
+
+The terminal command configures Claude Code. Anthropic’s remote custom connectors connect from its cloud, including when added in Desktop chat. A device-local HTTP endpoint requires a client runtime with a local route. Check which Claude surface is running the server connection before using a setup recipe. Claude Code MCP documentation · Anthropic connector requirements.
+
+**My phone shows an address but Claude cannot connect. What should I check?**
+Use the displayed LAN address and port, keep the screen open and use the current token. On a computer, 127.0.0.1 points to the computer itself.
+
+## [Record stock and fund transactions with Codex](https://worthtrail.app/guides/codex-investment-tracking/)
+
+A local Codex client can read WorthTrail over Streamable HTTP and prepare transaction entries. Use a computer with access to the Mac loopback endpoint or to the iPhone or iPad’s active private-network session.
+
+### Configure Codex on your computer
+
+Open Agent Access in WorthTrail. Copy the endpoint and place its token in the environment variable WORTHTRAIL_MCP_TOKEN available to your Codex process.
+Add the following to your Codex user config (~/.codex/config.toml). For an iPhone or iPad, use its displayed address instead of localhost. Keep credentials on your computer.
+Open a local Codex session and check codex mcp list. Ask it to list positions and their currencies before recording anything.
+[mcp_servers.worthtrail]
+url = "http://127.0.0.1:47821/mcp"
+bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"
+
+### Preview a fund redemption
+
+Ask “Match this statement to my fund under Broker B. Preview redemption of 50 units at 1.20, fee 0.50, in the fund’s currency.” Codex supplies the matched ID to record_sell. Check the execution date and remaining units. With recording enabled, approve the preview and ask Codex to verify the stored row.
+For a local statement file, grant the client access only to the relevant file. Ask for a draft of ambiguous rows before sending any write calls. Codex MCP configuration.
+
+**Does connecting Codex give it trading authority?**
+It can query and, with recording enabled, update your WorthTrail ledger. The service holds no brokerage trading credentials.
+
+**Why did a confirmed call expire?**
+Check the current session and token. Request a fresh preview, review the rows again and send the new code with unchanged arguments.
+
+## [Keep a personal investment ledger without linking your bank](https://worthtrail.app/guides/no-bank-login-net-worth-tracker/)
+
+You can use WorthTrail with no bank or brokerage credentials. Your portfolio is stored locally with SwiftData. You choose whether to sync through your private iCloud database or grant an AI client access.
+
+### Build a local balance sheet
+
+Add a cash balance, a stock or fund, and a liability. Use a holdings CSV or the on-device screenshot importer for a larger starting portfolio.
+Set the reporting currency and review the overview. Supported symbols and currencies can refresh from market-data providers. For property or other manually valued assets, enter a valuation yourself.
+Use a password-encrypted local backup for a portable copy. Enable private iCloud sync when you want your own Apple devices to share the ledger.
+
+### Choose what your AI client receives
+
+Agent Access is optional. A local connection delivers requested tool results to the client you authorise. A hosted model can receive those results or any file you give the client under its own terms. For statement extraction, remove irrelevant personal details before sharing. Use read access for a balance check and enable recording only for changes you intend to review.
+
+**Can I track prices without bank login?**
+Yes. Public quote and FX updates value the holdings you supply. A price feed does not import balances, trades or cash movements from a bank.
+
+**Which devices and limits apply?**
+Use iOS or iPadOS 17 or later, or macOS 14 or later. All features are available for up to ten combined assets, cash accounts and liabilities. Pro lifts the item limit.
+
+## [WorthTrail MCP tool reference](https://worthtrail.app/mcp/tools/)
+
+This reference uses the tools/list catalog from WorthTrail 1.4.69. Find a tool by task, then use IDs from your own portfolio to build the call.
+
+### Connection, permissions and responses
+
+Turn on Agent Access, unlock WorthTrail and wait for the ledger to load. Send authenticated requests to the Mac loopback endpoint or the active iPhone or iPad LAN endpoint. Each POST to /mcp requires the current Bearer token. Writes also require Allow Agents to Record Changes. Discovery lists all tool definitions even with recording off. The free allowance covers ten combined assets, cash accounts and liabilities. Transactions on existing positions do not consume an item.
+Examples show the params of a JSON-RPC tools/call. Replace illustrative UUIDs, dates and amounts with looked-up IDs and actual statement details. Successful reads return JSON in result.structuredContent and a text rendering in content. Each tool entry describes its result. For paged reads, pass next_offset as the next offset until null.
+A write preview returns status: needs_confirmation, preview, confirmation and expires_in_seconds. The client shows the preview, obtains your approval and sends the same tool and arguments plus the one-use code. Codes default to ten minutes, with 2, 5, 10, 30 and 60 minutes available. The server checks the token, settings, arguments and code. Human approval takes place in the client. A successful change normally returns status: recorded, its preview, change_id and can_undo. Undo itself does not create a new change ID.
+An invalid token returns HTTP 401. A rejected origin or host returns 403. Tool argument and lock failures return result.isError and a message. An unknown tool name is JSON-RPC −32602. Inspect the structured status for batch validation errors too. Fix the input and preview again after an expired or used code.
+The HTTP request body is limited to 1 MiB. Larger requests return 413. The transaction row limit is checked separately.
+
+### Date, currency and argument conventions
+
+Use JSON numbers for amounts, prices, quantities and fees. Use supported ISO currency codes. Reporting defaults to the base currency. Trades use the holding currency and optional cash settlement requires a matching account currency. Use ISO 8601 with an offset for a trade timestamp. Without an offset, local device time applies. A bare YYYY-MM-DD on a trade means local noon. Date-range filters accept YYYY-MM-DD. Statement reconciliation also accepts an IANA time zone. Percentages are fractions, so 0.05 means 5%.
+Tables include required and optional fields, nested types and advertised constraints. Omitted values follow the stated defaults or the handler’s conditional rules. New plans need a frequency, CUSTOM ranges need two dates, and a deposit needs exactly one term or maturity specification. Check the tool purpose for the relevant asset or record kind. On your device, initialize returns serverInfo.version. Download the input schemas and annotations.
+Two handlers specialize the shared currency field description in the raw schema. On search_assets it filters results, with no currency restriction when omitted. A statement dividend uses the holding currency by default, including inside a reconciliation batch. The tables document these handler rules. The downloadable schemas preserve the advertised definitions.
+
+### Transaction batches, failures and retries
+
+record_batch_transactions accepts 1–100 objects. Each has a type and the corresponding single-tool arguments. Supported types are buy, sell, cash_change, cash_interest, cash_fee and cash_transfer. The caller supplies the order. Any invalid row returns validation_failed, zero-based row indexes and errors with no code. Confirmation commits the rows in order. A thrown commit error restores the prior portfolio state. A successful batch is logged and can be undone as a unit. Cross-batch atomicity and recovery from process termination are outside this guarantee.
+Ordinary trades and transaction batches have no general external trade ID, duplicate filter or idempotency key. The confirmation code prevents replay of that code. A new preview can record the same trades twice. Check the log and ledger after a lost response. Statement dividends and reconciliation have specific retry semantics for reference and batch_id. A matching retry can return already_recorded with operation_id. Conflicting arguments are rejected. Each reconciliation row array accepts at most 1,000 entries. add_market_assets opens up to 50 quoted holdings with its own duplicate-symbol checks.
+
+### One purchase, from preview to confirmation
+
+Replace the sample UUID with an actual holding opened before the trade date. Send the preview request first.
+{
+"jsonrpc": "2.0",
+"id": 1,
+"method": "tools/call",
+"params": {
+"name": "record_buy",
+"arguments": {
+"asset_id": "00000000-0000-4000-8000-000000000001",
+"quantity": 10,
+"price": 125,
+"fee": 1,
+"date": "2026-06-02T10:30:00-04:00"
+}
+}
+}
+Check units, price, fees, time and the holding change in structuredContent.preview. After approval, replace CODE_FROM_PREVIEW with the unexpired confirmation from that response. Keep the holding ID and all trade arguments identical.
+{
+"jsonrpc": "2.0",
+"id": 2,
+"method": "tools/call",
+"params": {
+"name": "record_buy",
+"arguments": {
+"asset_id": "00000000-0000-4000-8000-000000000001",
+"quantity": 10,
+"price": 125,
+"fee": 1,
+"date": "2026-06-02T10:30:00-04:00",
+"confirmation": "CODE_FROM_PREVIEW"
+}
+}
+}
+On success, check status and change_id, then call list_transactions with the same asset_id. For batch entry the same two steps apply to the entire items array, including its order.
+
+### Supported currency codes
+
+AED · AFN · ALL · AMD · AOA · ARS · AUD · AZN · BAM · BBD · BDT · BHD · BMD · BND · BOB · BRL · BSD · BTN · BWP · BYN · BZD · CAD · CDF · CHF · CLP · CNY · COP · CRC · CVE · CZK · DKK · DOP · DZD · EGP · EUR · FJD · GBP · GEL · GHS · GMD · GTQ · GYD · HKD · HNL · HUF · IDR · ILS · INR · IQD · ISK · JMD · JOD · JPY · KES · KGS · KHR · KRW · KWD · KYD · KZT · LAK · LBP · LKR · LRD · LYD · MAD · MDL · MGA · MKD · MMK · MNT · MOP · MRU · MUR · MVR · MWK · MXN · MYR · MZN · NAD · NGN · NIO · NOK · NPR · NZD · OMR · PAB · PEN · PGK · PHP · PKR · PLN · PYG · QAR · RON · RSD · RUB · RWF · SAR · SBD · SCR · SEK · SGD · SLE · SRD · STN · SZL · THB · TJS · TMT · TND · TOP · TRY · TTD · TWD · TZS · UAH · UGX · USD · UYU · UZS · VES · VND · VUV · XAF · XCD · XOF · YER · ZAR · ZMW · ZWG
+
+## [Investment tracking and MCP release history](https://worthtrail.app/changelog/)
+
+These milestones identify the platform that shipped each capability. Recent entries use UTC dates from Apple’s version history. The first Mac release uses the date shown on the German storefront. Apple version history.
+
+### 1.4.69 · December 10, 2026 · iPhone and iPad
+
+Performance has a simpler scope selector and module ordering. The CSV example uses the regional currency and import previews use local number formats.
+
+### 1.4.68 · December 9, 2026 · iPhone and iPad
+
+Explore composition over time by currency and filter assets, performance and history by currency. Read the performance guide.
+
+### 1.4.65 · December 4, 2026 · iPhone, iPad and Mac
+
+Foreground local-network Agent Access arrived on iPhone and iPad. Batch Import gained an AI Agent entry point. Mac retains its loopback connection. Compare device setup and permissions.
+
+### 1.4.64 · December 3, 2026 · Mac
+
+The released tool set includes native mixed transaction batches with one preview and confirmation. Trade and FX fees and option lifecycle records are supported. See the batch transaction schema.
+
+### 1.4.57 · November 18, 2026 · iPhone and iPad
+
+On-device screenshot recognition and column-mapped CSV import added opening holdings in bulk. Choose the workflow for your file.
+
+### 1.4.46 · November 3, 2026 · Mac
+
+A cumulative earnings curve was added. Local agents gained access to daily history, holdings and transaction records.
+
+### 1.4.31 · October 10, 2026 · First Mac MCP release
+
+The first Mac release shipped local portfolio queries and authorized ledger writes together. Recording required a separate switch, preview and confirmation code. The contemporary iPhone screen explained Mac setup. The mobile server followed in 1.4.65. Read about access and confirmation.
+The October 6, 2026 iPhone release notes introduced the Mac feature to iPhone users. That date identifies the iPhone release.
+German Mac App Store version history
+
+### What runs where?
+
+The client interprets your words and, if it supports the format, extracts rows from screenshots or files. MCP receives structured numbers, dates and holding IDs. Mac accepts loopback connections. A nearby computer can reach iPhone or iPad (1.4.65+) on trusted Wi-Fi or Personal Hotspot while the Agent Access screen is open. Claude Code and local Codex support HTTP with a Bearer token. Cloud-hosted Claude remote connectors cannot reach this private endpoint directly.
+The ledger is stored on your device with optional private iCloud sync. Your client can pass results to its model provider. The free plan includes MCP for up to ten assets, cash accounts and liabilities combined. Requires iOS/iPadOS 17+ or macOS 14+. Browse the tool reference.
+
+### From trade confirmation to ledger entry
+
+Stock purchase: “On June 2 I bought 10 more shares at $125 with a $1 commission.” Use list_positions to match the holding and any same-currency settlement account, then record_buy.
+Fund dealing: “Subscribe for 800 units at NAV 1.25” and “Redeem 300 units at NAV 1.30.” Supply the confirmed units, dates, fees and currency. For an existing holding these map to record_buy and record_sell.
+Several trades or an old statement: ask a capable client to extract a dated table of fills and cash movements. Compare against existing entries, sort by trade time and send supported rows to record_batch_transactions.
+Read the preview. After your approval, the client repeats the same call with the one-use code. Check the ledger with list_history, cost and gains with get_cost_basis, and total assets and net worth with get_net_worth.
+
+## 汇总净资产，记清每一笔投资
+
+WorthTrail - 净资产管理、投资持仓与收益记账是一款本地优先的个人资产管理 App。把不同平台的股票、ETF、基金、现金、定存和负债按主币种汇总，查看持仓成本与已实现、浮动盈亏。你可以手工记成交，也可以让 AI 整理多笔交易，经预览确认后记入账本。
+
+### 本机 SwiftData + 私人 iCloud
+所有持仓、快照与备注默认存在你的设备上，开启同步后仅存入你个人的 Apple CloudKit 私有数据库。开发者不运营存储你数据的服务器，零广告、零第三方分析 SDK。
+
+### 跨市场投资与定期存款
+支持美股、港股、A股、台股、ETF、基金、加密货币、期权、定期存款与大额存单、支持的部分银行理财产品、房产黄金及各类负债，多币种自动换算。
+
+### FIRE、定投、拆股与报表
+支持自定义年支出与提取率的 FIRE 进度及资产够用年限测算、定投计划、拆股调整、隐私小组件，以及 Excel 工作簿与 PDF 报告导出。
+
+## [净资产与投资记账常见问题](https://worthtrail.app/zh/faq/)
+
+### 我的股票基金分布在多个平台，怎样统计总资产？
+为各券商或平台建立账户标签，把持仓和现金分别录入一次，按主币种汇总。净资产会再扣除负债。 把不同券商和基金平台的资产汇总到一处。
+
+### 能记录股票和基金交易并计算盈亏吗？
+可以。录入期初成本、买卖份额、成交价和费用后，在盈亏表现查看已实现和浮动盈亏。有市值但缺少成本时不会推算成本收益。 看清股票基金持仓、成本与交易盈亏。
+
+### AI 能帮我录入成交吗？
+可以。客户端把自然语言或其能读取的凭证整理成结构化交易，WorthTrail 预览持仓和现金的变化。你确认后才写入。 让 AI 帮你记一笔股票或基金交易。
+
+### MCP 能同时录入多笔交易吗？
+能。原生批量工具每次接收 1–100 行，整批只需一次确认。任一行预检失败就返回错误行，不给出确认码。 把历史交割单整理成一批投资交易。
+
+### 可以补录过去几年的交割单吗？
+可以。先还原期初持仓和余额，按成交时间核对、分批录入。成交不能早于该持仓的开始时间。 把历史交割单整理成一批投资交易。
+
+### 能用 Claude 或 Codex 记账吗？
+能。本地 Claude Code 或 Codex 连接 App 内置的 MCP 即可查询。开户、下单和资金划转指令不会发送到真实券商。 用 MCP 查询资产、预览并录入投资交易。
+
+### AI 写入是否要确认？
+要。先打开「允许 Agent 记录变动」，让客户端展示预览。你同意后，它用相同参数和一次性码提交。提交结果会说明能否撤销。 WorthTrail MCP 工具参考。
+
+### 需要自行部署 MCP 服务器吗？
+无需部署。Mac 监听本机，iPhone 和 iPad 可让同一可信私网的电脑连接前台会话。客户端必须能从本地网络到达该设备。 用 MCP 查询资产、预览并录入投资交易。
+
+### WorthTrail 需要绑定银行卡或券商账号吗？
+不需要。WorthTrail 专门为不想授权银行或券商登录凭证的用户设计。你可以直接记录持仓、现金、定存和负债，公开市场的股价、币价和汇率会自动更新。
+
+### 我的资产数据存在哪里？开发者能看到吗？
+所有数据默认使用 Apple SwiftData 保存在你的设备本地。开启 iCloud 同步后，同步数据仅存在你个人的 Apple CloudKit 私有数据库中。开发者不运营接收你资产数据的服务器，App 内没有任何广告或第三方分析 SDK。
+
+### 怎么收费？支持一次性买断吗？
+支持买断。免费版开放全部功能，可记录最多 10 项（资产、现金与负债合计）。Pro 仅解除 10 项数量限制：中国大陆参考价为 ¥22/月、¥148/年、¥328 永久买断（美区 $2.99/月、$19.99/年、$49.99 永久买断），具体以 App Store 实际显示为准。
+
+### 支持哪些资产类型、市场和币种？
+支持美股、港股、A股、台股及全球股票、ETF、基金、加密货币、期权、定期存款与大额存单、支持的部分银行理财产品、现金、房产/黄金/债券等自定义资产，以及房贷、消费贷和信用卡等负债。所有外币资产会自动按汇率折算为你设定的主币种。
+
+### 行情数据来自哪里？
+你可以在 App 的设置 > 数据源与状态中自由开启、关闭和排序数据源，包括 Yahoo Finance、新浪财经、微牛、Binance、OKX、TWSE、ExchangeRate-API 及支持的部分银行理财数据源。查询行情时仅会向你启用的数据源发送必要的代码与币种请求。
+
+### 支持分红、定投、再平衡和 FIRE 测算吗？
+全部支持。包括分红日历、税后被动收入与集中度分析、定投计划、目标配置与再平衡测算、拆股自动调整，以及可自定义年支出、提取率和规划年龄的 FIRE 进度与资产够用多久估算。
+
+### 本地 MCP 服务在 Mac 和 iPhone / iPad 上怎么用？安全吗？
+WorthTrail 在 Mac、iPhone 与 iPad 上均内置本地 Streamable HTTP MCP 服务，使用 Apple 钥匙串存储的 Bearer Token 鉴权，支持 Claude Code、Codex 等客户端自然语言查询净资产、持仓、阶段收益、分红与 FIRE 进度。Mac 端监听本机回环（http://127.0.0.1:47821/mcp）；iPhone / iPad 端支持前台局域网会话模式（http://<局域网IP>:47821/mcp），让同一私人 Wi-Fi 或个人热点下的 Windows / Mac 电脑免安装直连，切后台或锁屏自动停止。该服务默认关闭、读写权限分离，任何写入都必须先返回预览与确认码、经你同意后才会执行。详情见 本地 MCP 接入指南。
+
+### 支持导出和备份吗？
+支持。你可以导出带密码加密的本地备份文件并随时恢复，也可以导出 Excel（.xlsx）工作簿和 PDF 报告，方便归档或进一步分析。
+
+### 支持哪些设备和系统？
+支持 iPhone、iPad 与 Mac，可在 Apple App Store 下载，内置 45+ 种语言。目前暂不提供 Android 或网页版。
+
+## [让 AI 帮你记一笔股票或基金交易](https://worthtrail.app/zh/guides/ai-investment-tracker/)
+
+可以把一笔已成交的股票买卖或基金申赎告诉 AI。客户端整理成交信息，WorthTrail 计算持仓和现金如何变化。你核对预览并同意后，这笔记录才会进入账本，与存款、现金和负债一起计入净资产。
+
+### 先找齐成交凭证上的数字
+
+股票看成交日期、股数、成交价和费用。场外基金看确认份额和成交净值。只有银行卡扣款金额时，申购费和待确认份额都可能影响结果。请先让客户端列出缺少的字段，拿到确认单后再记。
+
+### 用一句话记录股票买入
+
+打开「设置 → Agent 访问」并连接客户端。先让它列出持仓，按证券代码、币种和券商标签确认是哪一笔。新持仓需先建仓。
+例如对已有美元持仓说「6 月 2 日每股 125 美元买入 10 股，佣金 1 美元，从美元现金账户结算，先给我看预览」。客户端用持仓 ID、日期、数量、单价、费用和现金账户 ID 调用 record_buy。
+核对持仓增加 10 股，普通股票这笔支出合计 1,251 美元。你在对话里同意后，客户端带上确认码提交，再用 list_transactions 核对实际记录。
+
+### 申购与赎回怎样记
+
+对已有人民币基金说「按确认净值 1.25 元申购 800 份，申购费 2 元」或「按 1.30 元赎回 300 份，赎回费 1 元」，并附实际成交日期。前者用 record_buy，后者用 record_sell。赎回日须有足够份额。两笔可以分别预览，也可以放进一个批次。
+
+**能直接给 AI 发成交截图吗？**
+取决于所用客户端能读取哪些图片或文件。让它先列出识别结果和不确定项。MCP 接收结构化参数。App 自带的本地截图识别用于导入持仓。
+
+**会向券商发起申购或下单吗？**
+不会。这里记录的是你已经完成的交易，影响 WorthTrail 账本。公开行情另行更新。
+
+## [把历史交割单整理成一批投资交易](https://worthtrail.app/zh/guides/bulk-investment-transactions/)
+
+交割单里有连续多笔成交时，可以让能读取该文件的 AI 客户端先整理流水，再调用 WorthTrail 的原生批量工具。每批 1–100 笔，核对整批预览后确认一次。只有当前持仓表时，可以直接使用 App 的 CSV 或持仓截图导入。
+
+### 先分清持仓表和历史流水
+
+持仓表回答某一天持有多少份、成本是多少。在「批量导入」里映射 CSV 列或检查本地识别出的持仓即可。交割单记录每天买卖、费用及资金进出，把文件交给支持该格式的客户端，让它先列逐笔明细。MCP 接收明细对象，没有直接上传券商 PDF 的参数。
+
+### 从期初余额开始补录
+
+先建立首笔成交前的真实持仓与现金余额，匹配券商标签和币种。用已有流水排重。直接在今天的持仓数量上再加过去的买入，会把份额算两次。
+让客户端按成交时间排好顺序，列出方向、数量、成交价、手续费和结算账户。看不清的行单独列出。已随买卖计入的佣金无需再记一次费用。
+每批最多 100 行。record_batch_transactions 支持买入、卖出、现金存取、现金利息、独立费用及现金划转。分红需用股息或对账工具单独处理。
+核对每行预览后确认整批，再比较期末份额与现金余额。超出 100 行时分批。依赖前一笔新状态的交易若预检失败，可先确认并核对前一批，再预览下一批。
+
+### 三行交割单如何落账
+
+例如某美元账户以 80 美元买入 5 份 ETF，另扣托管费 2 美元，收到现金利息 4 美元。对应一笔关联美元现金账户的买入、一笔现金费用、一笔利息。这三行的现金净变动应为 −398 美元。请逐项核对实际凭证。
+
+### 出错或超时时怎样处理
+
+预检发现错误会列出行号，整批没有确认码。修正后重新预览。提交中某行抛错时，处理器恢复本批提交前的组合状态。成功后可用一个变更 ID 撤销整批。普通批量工具没有通用幂等键；如果响应超时，先查变更日志与流水，再决定是否补录。跨批次不提供整体回滚或崩溃恢复保证。
+
+**能让 AI 补录过去几年的交易吗？**
+可以。成交日期不能早于对应持仓的建仓日期。先还原期初持仓和余额，再按对账周期补录，逐期核对。
+
+**一个确认码能覆盖整个文件吗？**
+一个码对应同一工具、同一组参数的一次批量调用。一个文件若拆成多批或使用分红等其他工具，每次写入都要单独核对。
+
+## [把不同券商和基金平台的资产汇总到一处](https://worthtrail.app/zh/guides/multi-account-portfolio/)
+
+可以把不同券商的股票、基金平台的份额、银行存款和贷款放在同一个总览里。账户标签标记每笔资产放在哪里，系统按主币种汇总市值。你决定何时更新持仓数量或补录交易。
+
+### 按账户建立视图
+
+创建一个账户标签组，为每个券商、银行或基金平台设置标签。每笔持仓和结算现金只录一次，贷款单独记在负债里。
+同一只 ETF 在两个券商持有且成本不同，可以分成两笔持仓，各自加标签。通过 MCP 建仓时，先核对已有同代码持仓，再决定是否允许重复代码。
+选择主币种，在总览看资产和负债，再按账户标签查看各组。自己两个现金账户之间的划转可以记作一笔关联转账。
+
+### 两个账户怎么核对
+
+把美元 ETF 和美元现金标记为「券商 A」，人民币基金和现金标记为「平台 B」。汇总用同一主币种，单笔仍能核对原币份额和成本。加入定存和未还贷款后，可查看家庭净资产。让 AI 先用 list_tags 找到账户标签组，再用 get_allocation 查看各账户的资产、负债和净额。
+
+**券商里的新成交会自动出现吗？**
+你需要录入或导入成交。自动更新行情会重估已录入的持仓。可选的私人 iCloud 同步则在自己的 Apple 设备之间同步 WorthTrail 账本。
+
+**有没有单独查询券商账户的工具？**
+账户视图由标签组、持仓 ID 和现金账户 ID 组成。MCP 可以查询这些数据及分组汇总，没有券商登录接口。
+
+## [看清股票基金持仓、成本与交易盈亏](https://worthtrail.app/zh/guides/investment-performance/)
+
+持仓告诉你现在有多少，成本和已成交记录用来计算赚亏。WorthTrail 将卖出的已实现盈亏、剩余持仓的浮动盈亏和按日累计的期间收益分别展示。
+
+### 卖出后还剩多少成本
+
+假设 10 股的单位成本为 100 美元，按每股 110 美元卖出 4 股，卖出手续费 2 美元。在没有其他调整的情况下，这笔已实现收益是 38 美元。剩下 6 股，若报价仍为 110 美元，浮动收益为 60 美元。后续股价影响的是剩余持仓。
+
+### 从账本找到相应数字
+
+填好期初份额和成本，按实际成交价、手续费记录买卖。只有数量的卖出记录无法计算该次已实现收益。
+打开「盈亏表现」，按需要查看成本、收益日历或期间曲线。对比时确认统计范围、日期与币种一致。
+通过 MCP，get_cost_basis 可以查看有成本记录的持仓与已平仓结果；get_daily_earnings 查看日历盈亏；get_performance 选 1M 可查近一个月表现。
+
+### 入金之后为什么净资产和收益不同
+
+新增本金会提高余额，计算期间收益时会调整资金流入流出的影响。净资产还会受到负债和外币折算的影响。与券商核对时，同时检查币种、历史价格是否齐全和报告期间。
+
+**为什么有市值却没有盈亏？**
+没有记录成本的资产可以有市值，但不能据此推算买入成本。成本页会单列有成本的持仓；历史记录不足时，区间变化也可能为空。
+
+## [用 Claude Code 查询资产并记一笔交易](https://worthtrail.app/zh/guides/claude-mcp-net-worth-tracker/)
+
+在能连接 WorthTrail 的电脑上运行 Claude Code。先问「我的总资产和负债各是多少」，确认读到了自己的账本，再按需开启记录变动。
+
+### 在电脑上建立连接
+
+Mac 打开「Agent 访问」。iPhone 或 iPad 先允许本地网络权限，开启前台会话，停留在该页面，并与电脑连到同一可信 Wi-Fi 或个人热点。
+从设置页复制端点和令牌。下面是 Mac 默认地址的示例。连接手机时改为手机上显示的完整网址，令牌替换为自己的值。
+在 Claude Code 里用 /mcp 检查连接。先请它调用 get_net_worth 和 list_positions。
+claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/mcp --header "Authorization: Bearer YOUR_TOKEN"
+
+### 从查询到确认
+
+先问「我的哪些基金有成本记录？」随后打开「允许 Agent 记录变动」，让它「给这笔持仓按每份 8.50 的成交价增加 12 份，先给我看预览」。核对持仓、成交日期、币种和现金账户。你同意后，Claude 用相同参数和确认码提交，再查该持仓的流水。
+
+### Claude Desktop 与远程连接器
+
+上述终端命令配置 Claude Code。Claude Desktop 聊天中的远程自定义连接器由 Anthropic 云端发起连接，无法直接访问你的回环或私网地址。请选能从本机访问端点的客户端运行方式。Claude Code MCP 文档 · Anthropic 连接器要求。
+
+**手机显示了网址，为什么还是连不上？**
+使用页面显示的局域网地址和端口，保持前台会话，并确认令牌仍有效。在电脑上填 127.0.0.1 只会连到电脑自身。
+
+## [用 Codex 核对持仓、录入股票基金交易](https://worthtrail.app/zh/guides/codex-investment-tracking/)
+
+在本机运行的 Codex 可以通过 Streamable HTTP 查询 WorthTrail，也可以在授权后记录交易。电脑需要能访问本机 Mac 的回环地址，或 iPhone、iPad 正在运行的局域网会话。
+
+### 配置本地 Codex
+
+打开 WorthTrail 的「Agent 访问」，复制端点，把令牌放入启动 Codex 时可读取的环境变量 WORTHTRAIL_MCP_TOKEN。
+在用户配置文件 ~/.codex/config.toml 中加入下方配置。连接 iPhone 或 iPad 时，将本机地址改为设备上显示的地址。令牌保存在自己的电脑上。
+用 codex mcp list 检查配置，在本地会话中让 Codex 列出持仓与币种，先验证读取。
+[mcp_servers.worthtrail]
+url = "http://127.0.0.1:47821/mcp"
+bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"
+
+### 预览一笔基金赎回
+
+例如「找到平台 B 里的这只基金，按 1.20 元预览赎回 50 份，手续费 0.50 元」。Codex 用匹配到的 ID 调用 record_sell。检查成交日期、剩余份额和结算账户。允许写入后，在对话中明确确认，最后让它回查流水。
+如需解析交割单，可将相关文件交给能读取该格式的客户端，先让它列出有疑问的行。Codex MCP 配置文档。
+
+**连接后能操作真实证券账户吗？**
+只能查询和更新你授权访问的 WorthTrail 账本。该服务没有券商下单权限。
+
+**确认码过期怎么办？**
+检查会话与令牌，重新请求预览，核对后再用新确认码和原参数提交。
+
+## [不绑定银行卡，如何在本机管理资产](https://worthtrail.app/zh/guides/no-bank-login-net-worth-tracker/)
+
+WorthTrail 支持直接记录资产，不需要银行卡或券商登录凭据。组合数据通过 SwiftData 保存在设备上。你可以自行决定是否启用私人 iCloud 同步，以及是否让 AI 客户端读取账本。
+
+### 建立自己的资产负债表
+
+先录入一笔现金、一只股票或基金和一项负债。已有较多持仓时，可映射持仓 CSV 的列，或让 App 在本地识别持仓截图，检查后再导入。
+选择主币种，在总览查看合计。支持的标的和汇率可从行情源更新，房产等手动估值资产可自行录入估值。
+需要离线副本时导出密码加密的本地备份。希望多台 Apple 设备共用账本时，可开启私人 iCloud 同步。
+
+### 决定哪些数据交给 AI
+
+「Agent 访问」默认关闭。连接后，所选客户端会收到你让它查询的结果。若使用云端模型，客户端可能根据其自身政策传送这些结果或你提供的文件。交割单中无关的信息可以先删去。只查余额时只需读取权限，需要记账时再开启写入。
+
+**不连券商能更新股价吗？**
+可以。行情和汇率更新依赖标的和币种。券商余额、份额和交易流水由你录入或导入。
+
+**哪些设备可用？免费版有什么限制？**
+支持 iOS、iPadOS 17 及以上或 macOS 14 及以上。免费版允许资产、现金账户和负债合计 10 项，可使用 MCP。Pro 解除数量上限。
+
+## [WorthTrail MCP 工具参考](https://worthtrail.app/zh/mcp/tools/)
+
+本参考依据 WorthTrail 1.4.69 的 tools/list 生成。按任务选择工具；先从查询结果取得本账本的持仓或现金账户 ID，再构造写入请求。
+
+### 连接、权限与返回结果
+
+开启 Agent 访问，解锁 App，等待数据加载。Mac 使用回环地址，iPhone 或 iPad 使用设置页显示的前台局域网地址。每次 POST 到 /mcp 均需当前 Bearer 令牌，写入另需「允许 Agent 记录变动」。tools/list 可列出全部定义，写入权限决定能否执行。免费版的 10 项上限对新建资产、现金和负债生效，已有持仓上的交易笔数不占此额度。
+调用示例展示 JSON-RPC tools/call 的 params。示例 UUID、日期和金额为演示值，请替换成自己查询的对象和真实成交信息。成功查询的 JSON 在 result.structuredContent，同时提供 content 文本。读工具的用途说明列出所返回的数据。可翻页的工具用 next_offset 继续查询，直至为空。
+写工具第一次返回 status: needs_confirmation、preview、confirmation、expires_in_seconds。客户端展示预览，等你同意后，用相同工具、相同参数附上一次性码。默认 10 分钟，可设 2、5、10、30 或 60 分钟。确认由客户端向用户取得，服务端校验令牌、开关、参数和确认码，不弹出独立的券商或设备授权单。成功通常返回 status: recorded、预览、change_id 和 can_undo；撤销本身没有新的变更 ID。
+无效令牌会收到 HTTP 401，被拒绝的来源或 Host 会收到 403。工具参数或锁定错误在 result.isError 与文本消息中，未注册的工具名是 JSON-RPC −32602。批量预检失败还须检查结构化的 status。修正参数后重新预览，过期或已使用的码不可重用。
+HTTP 请求体上限为 1 MiB，超出时返回 413。交易的行数上限还会单独校验。
+
+### 日期、币种与条件参数
+
+交易金额、单价、数量和费用用 JSON 数字，不附币种符号。币种使用支持的 ISO 代码；读取汇总默认用主币种。买卖使用持仓原币，现金结算须为同币种。交易日期可用带偏移的 ISO 8601；省略偏移按设备本地时间解释；仅给 YYYY-MM-DD 按当天当地中午。查询的起止日用 YYYY-MM-DD。账单对账支持 IANA 时区。百分比按小数填写，0.05 表示 5%。
+表格标出顶层必填项、嵌套对象和 Schema 声明的限制。省略字段时，表格说明的默认值或该工具的业务规则生效。例如新建计划须指定频率，CUSTOM 区间须同时提供两端，定存期限三选一。各工具适用资产见用途与参数说明。设备实际版本可在 initialize 的 serverInfo.version 中核对。机器可读的全部输入 Schema 与权限标记。
+原始 Schema 的 currency 通用说明有两处需按工具理解。search_assets 的 currency 是可选的搜索筛选，省略时不限定币种。账单分红省略 currency 时使用该持仓的币种，包含对账批次内的股息。参数表按处理器行为说明，下载的 Schema 保留服务实际返回的字段定义。
+
+### 批量、失败与幂等
+
+record_batch_transactions 接收 1–100 个对象，每行有 type 及对应单笔工具的参数。支持 buy、sell、cash_change、cash_interest、cash_fee、cash_transfer。顺序由调用者提供，不自动按日期排序。一行失败会返回 validation_failed、从 0 起的行号、明细与错误，无确认码。整批确认后顺序提交；处理中抛错会恢复之前的组合状态。一个成功批次对应一个可整体撤销的变更。不能据此推断跨文件、跨批次或进程崩溃时的数据库原子性。
+普通买卖和批量流水没有通用的外部交易 ID、去重或幂等键。确认码防止同码重放；重新预览同一流水仍可能重复入账。响应丢失时先查日志与流水。分红账单的 reference 和对账工具的 batch_id 有专用重试语义：相同内容可返回 already_recorded 和 operation_id，内容不同会拒绝。对账的每个明细数组最多 1,000 行。批量建仓 add_market_assets 每次最多 50 笔，使用独立的同代码检查。
+
+### 一笔买入的完整确认流程
+
+前提是该示例 ID 已替换为实际持仓 ID，建仓早于成交日。先发预览请求。
+{
+"jsonrpc": "2.0",
+"id": 1,
+"method": "tools/call",
+"params": {
+"name": "record_buy",
+"arguments": {
+"asset_id": "00000000-0000-4000-8000-000000000001",
+"quantity": 10,
+"price": 125,
+"fee": 1,
+"date": "2026-06-02T10:30:00-04:00"
+}
+}
+}
+查看 structuredContent.preview 中的数量、价格、费用、成交时间和持仓变化。用户同意后，把 CODE_FROM_PREVIEW 替换为上次响应中尚有效的 confirmation 值。资产 ID 和交易参数保持一致。
+{
+"jsonrpc": "2.0",
+"id": 2,
+"method": "tools/call",
+"params": {
+"name": "record_buy",
+"arguments": {
+"asset_id": "00000000-0000-4000-8000-000000000001",
+"quantity": 10,
+"price": 125,
+"fee": 1,
+"date": "2026-06-02T10:30:00-04:00",
+"confirmation": "CODE_FROM_PREVIEW"
+}
+}
+}
+成功后核对 status 与 change_id，再用 list_transactions 查询同一 asset_id。批量调用采用同样的两步流程，items 数组与行顺序也须一致。
+
+### 支持的币种代码
+
+AED · AFN · ALL · AMD · AOA · ARS · AUD · AZN · BAM · BBD · BDT · BHD · BMD · BND · BOB · BRL · BSD · BTN · BWP · BYN · BZD · CAD · CDF · CHF · CLP · CNY · COP · CRC · CVE · CZK · DKK · DOP · DZD · EGP · EUR · FJD · GBP · GEL · GHS · GMD · GTQ · GYD · HKD · HNL · HUF · IDR · ILS · INR · IQD · ISK · JMD · JOD · JPY · KES · KGS · KHR · KRW · KWD · KYD · KZT · LAK · LBP · LKR · LRD · LYD · MAD · MDL · MGA · MKD · MMK · MNT · MOP · MRU · MUR · MVR · MWK · MXN · MYR · MZN · NAD · NGN · NIO · NOK · NPR · NZD · OMR · PAB · PEN · PGK · PHP · PKR · PLN · PYG · QAR · RON · RSD · RUB · RWF · SAR · SBD · SCR · SEK · SGD · SLE · SRD · STN · SZL · THB · TJS · TMT · TND · TOP · TRY · TTD · TWD · TZS · UAH · UGX · USD · UYU · UZS · VES · VND · VUV · XAF · XCD · XOF · YER · ZAR · ZMW · ZWG
+
+## [投资记账与 MCP 更新记录](https://worthtrail.app/zh/changelog/)
+
+以下里程碑注明适用平台。近期条目采用 Apple 版本历史的 UTC 日期；Mac 首版标注德国区历史页显示的日期。 Apple 版本历史.
+
+### 1.4.69 · 2026-12-10 · iPhone 与 iPad
+
+盈亏表现页简化统计范围选择，可在页底调整模块顺序；CSV 示例使用地区币种，导入预览按地区格式显示金额。
+
+### 1.4.68 · 2026-12-09 · iPhone 与 iPad
+
+可按币种查看资产构成和历史变化，并筛选资产、业绩和交易记录。参阅持仓与收益核对指南。
+
+### 1.4.65 · 2026-12-04 · iPhone、iPad 与 Mac
+
+iPhone 和 iPad 可在可信局域网内提供 MCP 前台会话。批量导入新增 AI Agent 入口。Mac 继续通过本机回环地址连接。查看设备连接与授权说明。
+
+### 1.4.64 · 2026-12-03 · Mac
+
+已发布的工具增加原生混合流水批量录入，一次预览并确认整批；交易和换汇支持费用，期权可记录到期或交割。查看批量交易参数。
+
+### 1.4.57 · 2026-11-18 · iPhone 与 iPad
+
+截图本地识别与 CSV 列映射可用于批量添加持仓。按文件内容选择导入方式。
+
+### 1.4.46 · 2026-11-03 · Mac
+
+新增累计盈亏曲线。本地 Agent 可查询每日历史、持仓和交易记录。
+
+### 1.4.31 · 2026-10-10 · Mac 首版 MCP
+
+Mac 首版即提供内置 MCP 查询和授权后的交易写入。独立写入开关、预览和确认码一并提供。同期 iPhone 的页面介绍 Mac 配置；手机本地会话在 1.4.65 推出。查看安全与权限说明。
+2026-10-06 的 iPhone 1.4.31 发布记录介绍了 Mac 端功能。此日期对应 iPhone 版本。
+德国区 Mac App Store 历史记录
+
+### 识别、连接和确认分别由谁负责？
+
+AI 客户端解释自然语言，按其自身能力读取截图或交割单；MCP 接收数字、日期与持仓 ID。Mac 通过本机回环地址连接；iPhone、iPad（1.4.65 起）需停留在「Agent 访问」页面，由同一可信 Wi-Fi 或热点下的电脑连接。Claude Code 与本地 Codex 支持 HTTP 加 Bearer 令牌。Claude 云端远程连接器无法直接访问设备私网地址。
+数据保存在本机，可选私人 iCloud 同步。客户端可能将查询结果发给其模型提供商。免费版包含 MCP，资产、现金和负债合计上限为 10 项。系统要求 iOS/iPadOS 17 或 macOS 14 及以上。查看工具参考。
+
+### 从成交凭证到记入账本
+
+股票买入：告诉 AI「6 月 2 日买入已有持仓 10 股，每股 125 美元，佣金 1 美元」。它用 list_positions 匹配同币种账户，交给 record_buy。
+基金申赎：把确认单上的份额和净值交给 AI，如「按 1.25 元申购 800 份」和「按 1.30 元赎回 300 份」。已有持仓分别用 record_buy 与 record_sell，标明各自日期和费用。
+多笔或历史交割单：让能读取文件的客户端先整理时间、份额、成交价与费用。对照已有流水排重，按时间排列可支持的行，通过 record_batch_transactions 预览整批。
+客户端展示预览，等你同意后带一次性确认码和原参数再次调用。只修改 WorthTrail 账本。用 list_history 回查记录、get_cost_basis 核对收益、get_net_worth 核对总资产及净资产。
+
+## Tool directory
+
+- [add_cash_account](https://worthtrail.app/mcp/tools/assets/#add_cash_account) · Write. Previews a cash account with a starting balance and currency. A commit returns asset_id.
+- [add_liability](https://worthtrail.app/mcp/tools/plans/#add_liability) · Write. Previews creating a liability at its opening balance and currency.
+- [add_manual_asset](https://worthtrail.app/mcp/tools/assets/#add_manual_asset) · Write. Previews creating a manually valued asset. Returns asset_id on commit.
+- [add_market_asset](https://worthtrail.app/mcp/tools/assets/#add_market_asset) · Write. Previews opening a quoted position from a search result, including existing symbol matches. Returns asset_id on commit.
+- [add_market_assets](https://worthtrail.app/mcp/tools/assets/#add_market_assets) · Write. Preflights up to 50 quoted opening positions. A successful commit returns asset_ids. A rejected preview returns status rejected with item details and no code.
+- [add_option_position](https://worthtrail.app/mcp/tools/options/#add_option_position) · Write. Previews a long or short position from a search result or supplied contract terms. Returns asset_id.
+- [close_position](https://worthtrail.app/mcp/tools/assets/#close_position) · Write. Previews closing the whole position, optionally settling cash. Its closing date must accommodate prior trades.
+- [correct_holding](https://worthtrail.app/mcp/tools/transactions/#correct_holding) · Write. Previews a dated correction to the actual holding quantity or its broker-reported cost.
+- [create_snapshot](https://worthtrail.app/mcp/tools/portfolio/#create_snapshot) · Write. Previews saving today’s manual snapshot, replacing an earlier manual record for today.
+- [delete_asset](https://worthtrail.app/mcp/tools/assets/#delete_asset) · Write. Previews permanent deletion of a holding, cash account or deposit and its history.
+- [delete_asset_price](https://worthtrail.app/mcp/tools/assets/#delete_asset_price) · Write. Previews deleting one manual price identified by its asset and record ID.
+- [delete_liability](https://worthtrail.app/mcp/tools/plans/#delete_liability) · Write. Previews permanent deletion of a liability, its ledger and automatic repayment plan.
+- [delete_snapshots](https://worthtrail.app/mcp/tools/portfolio/#delete_snapshots) · Write. Previews deletion by snapshot IDs. It cannot be undone. Automatic history can refill.
+- [delete_tag_group](https://worthtrail.app/mcp/tools/assets/#delete_tag_group) · Write. Previews deleting a group and removing its tags from holdings and liabilities. This cannot be undone.
+- [delete_transaction](https://worthtrail.app/mcp/tools/transactions/#delete_transaction) · Write. Previews removal of an eligible holding, cash or liability record and recalculation of its balance. This deletion cannot be undone.
+- [get_allocation](https://worthtrail.app/mcp/tools/portfolio/#get_allocation) · Read. Returns member assets and liabilities, net value and weights for each tag in a group, including untagged items.
+- [get_asset_history](https://worthtrail.app/mcp/tools/portfolio/#get_asset_history) · Read. Returns dated quantities, prices, cost, value and pending dividends for an open, closed or deleted asset.
+- [get_backup_status](https://worthtrail.app/mcp/tools/access/#get_backup_status) · Read. Returns iCloud availability, backup timestamps and local change status for the explicit backup action.
+- [get_cost_basis](https://worthtrail.app/mcp/tools/portfolio/#get_cost_basis) · Read. Returns costed positions, their cost, value and realized and unrealized results, plus closed-position gains.
+- [get_daily_earnings](https://worthtrail.app/mcp/tools/portfolio/#get_daily_earnings) · Read. Returns calendar periods with earnings, return and ending value, optionally including contributions.
+- [get_data_status](https://worthtrail.app/mcp/tools/portfolio/#get_data_status) · Read. Returns quote status, enabled sources, historical gaps and backfill progress.
+- [get_dividend_forecast](https://worthtrail.app/mcp/tools/income/#get_dividend_forecast) · Read. Returns announced and estimated dividends over the next twelve months by month, payment and holding.
+- [get_dividend_settings](https://worthtrail.app/mcp/tools/income/#get_dividend_settings) · Read. Returns holding-level and tag-default dividend booking settings.
+- [get_drawdown](https://worthtrail.app/mcp/tools/portfolio/#get_drawdown) · Read. Returns current and maximum drawdown and decline episodes with peak, trough and recovery dates.
+- [get_exchange_rates](https://worthtrail.app/mcp/tools/portfolio/#get_exchange_rates) · Read. Returns rates per USD and in the base currency with source information. A date selects stored rates.
+- [get_fire](https://worthtrail.app/mcp/tools/portfolio/#get_fire) · Read. Returns FIRE assumptions, scope, target, passive income and progress estimates.
+- [get_net_worth](https://worthtrail.app/mcp/tools/portfolio/#get_net_worth) · Read. Returns net worth, assets, liabilities, counts and gains on positions with a recorded cost.
+- [get_performance](https://worthtrail.app/mcp/tools/portfolio/#get_performance) · Read. Returns start and end values, change and investment return. Insufficient history can yield nulls. CUSTOM requires both dates.
+- [get_reconciliation](https://worthtrail.app/mcp/tools/income/#get_reconciliation) · Read. Returns quantities and cash at statement cutoff and differences against supplied expectations.
+- [get_snapshot_detail](https://worthtrail.app/mcp/tools/portfolio/#get_snapshot_detail) · Read. Returns one snapshot’s holdings, debt, rates, price provenance and completeness.
+- [get_snapshots](https://worthtrail.app/mcp/tools/portfolio/#get_snapshots) · Read. Returns dated net worth, asset and liability values and the source day count. max_points controls sampling.
+- [list_agent_changes](https://worthtrail.app/mcp/tools/access/#list_agent_changes) · Read. Returns recent local agent changes and their undo eligibility.
+- [list_asset_prices](https://worthtrail.app/mcp/tools/assets/#list_asset_prices) · Read. Returns price history and record IDs for a manually valued asset.
+- [list_closed_positions](https://worthtrail.app/mcp/tools/assets/#list_closed_positions) · Read. Returns closed positions and settled deposits with closing dates and available realized results.
+- [list_deleted_records](https://worthtrail.app/mcp/tools/assets/#list_deleted_records) · Read. Returns a paged history of deleted assets and liabilities and associated records.
+- [list_dividend_events](https://worthtrail.app/mcp/tools/income/#list_dividend_events) · Read. Returns provider dividend events and per-unit amounts for holdings.
+- [list_dividends](https://worthtrail.app/mcp/tools/income/#list_dividends) · Read. Returns paged dividend records by ex-date, including amounts and booking state.
+- [list_history](https://worthtrail.app/mcp/tools/transactions/#list_history) · Read. Returns a paged portfolio-wide timeline filtered by date, holding, liability, category or kind.
+- [list_liabilities](https://worthtrail.app/mcp/tools/portfolio/#list_liabilities) · Read. Returns the total liability balance in the reporting currency and individual liability records.
+- [list_liability_transactions](https://worthtrail.app/mcp/tools/plans/#list_liability_transactions) · Read. Returns the liability balance and records for repayments, increases and corrections.
+- [list_plan_occurrences](https://worthtrail.app/mcp/tools/plans/#list_plan_occurrences) · Read. Returns paged occurrences of investment and repayment plans.
+- [list_positions](https://worthtrail.app/mcp/tools/portfolio/#list_positions) · Read. Returns open positions and cash with IDs, native currency, units, values, costs, weights and tags. Currency controls reporting values.
+- [list_recurring_plans](https://worthtrail.app/mcp/tools/plans/#list_recurring_plans) · Read. Returns investment and repayment plans, optionally including ended plans.
+- [list_snapshot_records](https://worthtrail.app/mcp/tools/portfolio/#list_snapshot_records) · Read. Returns dated record identifiers and sources for snapshot detail or deletion.
+- [list_tags](https://worthtrail.app/mcp/tools/assets/#list_tags) · Read. Returns tag groups, tag names and IDs for account or other grouping.
+- [list_term_deposit_events](https://worthtrail.app/mcp/tools/plans/#list_term_deposit_events) · Read. Returns paged deposit lifecycle events including interest and settlement.
+- [list_term_deposits](https://worthtrail.app/mcp/tools/plans/#list_term_deposits) · Read. Returns term deposits, principal, rates, maturity and settlement details.
+- [list_transactions](https://worthtrail.app/mcp/tools/transactions/#list_transactions) · Read. Returns trades and corrections for one holding or entries for one cash account, including record IDs.
+- [open_term_deposit](https://worthtrail.app/mcp/tools/plans/#open_term_deposit) · Write. Previews opening a term deposit. Supply a term or maturity date and a fractional annual rate.
+- [record_asset_price](https://worthtrail.app/mcp/tools/assets/#record_asset_price) · Write. Previews a manual unit price on a date. The latest valuation can set the current price.
+- [record_batch_transactions](https://worthtrail.app/mcp/tools/transactions/#record_batch_transactions) · Write. Preflights 1–100 rows in supplied order, returning per-row previews or validation_failed. One confirmation and one logged change cover the batch.
+- [record_buy](https://worthtrail.app/mcp/tools/transactions/#record_buy) · Write. Previews a purchase or confirmed fund subscription on an existing holding. A price is required with fees or same-currency cash settlement.
+- [record_cash_change](https://worthtrail.app/mcp/tools/transactions/#record_cash_change) · Write. Previews a cash deposit or withdrawal in the account currency. Use a signed amount.
+- [record_cash_fee](https://worthtrail.app/mcp/tools/transactions/#record_cash_fee) · Write. Previews a standalone investment expense deducted from cash. Supply a positive fee amount.
+- [record_cash_interest](https://worthtrail.app/mcp/tools/transactions/#record_cash_interest) · Write. Previews positive interest credited to cash and included in investment income.
+- [record_cash_transfer](https://worthtrail.app/mcp/tools/transactions/#record_cash_transfer) · Write. Previews linked cash transfer or FX legs and commission. Supply destination proceeds for FX.
+- [record_corporate_action](https://worthtrail.app/mcp/tools/transactions/#record_corporate_action) · Write. Previews a split, reverse split or bonus issue on an eligible holding using the ex-date and ratio.
+- [record_liability_increase](https://worthtrail.app/mcp/tools/plans/#record_liability_increase) · Write. Previews increasing an existing liability by a positive amount.
+- [record_liability_repayment](https://worthtrail.app/mcp/tools/plans/#record_liability_repayment) · Write. Previews a repayment and optional funding from a cash account.
+- [record_option_assignment](https://worthtrail.app/mcp/tools/options/#record_option_assignment) · Write. Previews assignment or exercise, underlying delivery and optional cash settlement. Match the underlying and contract direction.
+- [record_option_expiration](https://worthtrail.app/mcp/tools/options/#record_option_expiration) · Write. Previews closing an expired option worthless, optionally with a fee.
+- [record_reconciliation](https://worthtrail.app/mcp/tools/income/#record_reconciliation) · Write. Previews statement corrections together. A stable batch_id permits a matching retry. Reusing it with different arguments fails.
+- [record_sell](https://worthtrail.app/mcp/tools/transactions/#record_sell) · Write. Previews a sale or fund redemption within available units. A priced sale can calculate realized gain when cost is known.
+- [record_statement_dividend](https://worthtrail.app/mcp/tools/income/#record_statement_dividend) · Write. Previews an exact statement dividend with gross amount, withholding and fees, optionally replacing a matched provider record.
+- [record_unit_yield](https://worthtrail.app/mcp/tools/transactions/#record_unit_yield) · Write. Previews income received as additional holding units.
+- [save_investment_plan](https://worthtrail.app/mcp/tools/plans/#save_investment_plan) · Write. Previews a new or updated investment plan. New plans require the holding and an amount or quantity.
+- [save_repayment_plan](https://worthtrail.app/mcp/tools/plans/#save_repayment_plan) · Write. Previews a new or updated repayment plan. New plans require a liability and amount.
+- [save_tag_group](https://worthtrail.app/mcp/tools/assets/#save_tag_group) · Write. Previews creating or changing a tag group and its ordered tags.
+- [search_assets](https://worthtrail.app/mcp/tools/assets/#search_assets) · Read. Returns matched market instruments and result IDs. Source and currency narrow the search.
+- [search_option_chain](https://worthtrail.app/mcp/tools/options/#search_option_chain) · Read. Returns option expirations and matching contracts for an underlying, with search result IDs.
+- [set_base_currency](https://worthtrail.app/mcp/tools/portfolio/#set_base_currency) · Write. Previews switching the portfolio’s reporting currency.
+- [set_dividend_basis_tag_group](https://worthtrail.app/mcp/tools/income/#set_dividend_basis_tag_group) · Write. Previews selecting the tag group that determines dividend defaults.
+- [set_dividend_ignored](https://worthtrail.app/mcp/tools/income/#set_dividend_ignored) · Write. Previews ignoring or restoring a dividend record.
+- [set_liability_balance](https://worthtrail.app/mcp/tools/plans/#set_liability_balance) · Write. Previews a correction to the balance actually owed.
+- [set_plan_state](https://worthtrail.app/mcp/tools/plans/#set_plan_state) · Write. Previews pausing, resuming or ending a recurring plan.
+- [settle_term_deposit](https://worthtrail.app/mcp/tools/plans/#settle_term_deposit) · Write. Previews maturity or early withdrawal. A partial withdrawal requires principal.
+- [undo_agent_change](https://worthtrail.app/mcp/tools/access/#undo_agent_change) · Write. Previews undoing an eligible change. The undo itself does not create a new reversible log entry.
+- [update_asset](https://worthtrail.app/mcp/tools/assets/#update_asset) · Write. Previews changing a holding’s name, tags, note or date added.
+- [update_cash_transaction](https://worthtrail.app/mcp/tools/transactions/#update_cash_transaction) · Write. Previews editing a supported cash entry or linked FX transfer. Valid fields depend on its kind.
+- [update_closing_record](https://worthtrail.app/mcp/tools/assets/#update_closing_record) · Write. Previews editing a closed position and recalculating realized gain and linked cash.
+- [update_dividend_default](https://worthtrail.app/mcp/tools/income/#update_dividend_default) · Write. Previews changing default dividend settings for a tag or untagged holdings.
+- [update_dividend_record](https://worthtrail.app/mcp/tools/income/#update_dividend_record) · Write. Previews editing a dividend’s dates, booking or amounts. Statement records also accept exact gross, withholding and fees.
+- [update_dividend_setting](https://worthtrail.app/mcp/tools/income/#update_dividend_setting) · Write. Previews changing dividend treatment or withholding for a holding.
+- [update_fire_settings](https://worthtrail.app/mcp/tools/portfolio/#update_fire_settings) · Write. Previews a change to FIRE assumptions. Use annual spending in base currency and rates as fractions.
+- [update_liability](https://worthtrail.app/mcp/tools/plans/#update_liability) · Write. Previews editing a liability’s name, start date, notes or tags.
+- [update_transaction](https://worthtrail.app/mcp/tools/transactions/#update_transaction) · Write. Previews editing a trade, holding correction or unit yield. Editable fields depend on record kind.
+- [upload_backup](https://worthtrail.app/mcp/tools/access/#upload_backup) · Write. Previews submitting a backup to the private iCloud database. A newer cloud backup can prevent upload.

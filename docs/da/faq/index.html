@@ -23,88 +23,110 @@
   <link rel="alternate" hreflang="x-default" href="https://worthtrail.app/faq/">
   <link rel="icon" type="image/png" href="/assets/icon-192.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:title" content="WorthTrail FAQ — Formueoversigt uden banklogin">
+  <meta property="og:description" content="Svar på ofte stillede spørgsmål om WorthTrail: privatliv uden banklogin, flere valutaer, engangskøb, udbytte, FIRE, datakilder og lokal MCP.">
+  <meta property="og:url" content="https://worthtrail.app/da/faq/">
+  <meta property="og:image" content="https://worthtrail.app/assets/screens/da-overview.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="WorthTrail FAQ — Formueoversigt uden banklogin">
+  <meta name="twitter:description" content="Svar på ofte stillede spørgsmål om WorthTrail: privatliv uden banklogin, flere valutaer, engangskøb, udbytte, FIRE, datakilder og lokal MCP.">
+  <meta name="twitter:image" content="https://worthtrail.app/assets/screens/da-overview.webp">
   <link rel="stylesheet" href="/assets/style.css">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "inLanguage": "da",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Kræver WorthTrail tilslutning af en bank- eller mæglerkonto?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Nej. WorthTrail beder aldrig om bank- eller mæglerlogin og bruger ikke Plaid eller aggregatorer. Du registrerer beholdninger direkte, mens kurser og valutakurser opdateres automatisk."
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "FAQPage",
+      "inLanguage": "da",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Kræver WorthTrail tilslutning af en bank- eller mæglerkonto?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nej. WorthTrail er bevidst bygget uden banklogin og uden Plaid. Du registrerer beholdninger, kontanter, tidsindskud og forpligtelser direkte, mens offentlige markeds- og valutakurser opdateres automatisk."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hvor gemmes mine porteføljedata?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Dine data gemmes lokalt på din enhed via Apple SwiftData. Valgfri synkronisering mellem enheder bruger udelukkende din private Apple iCloud-database (CloudKit). Udvikleren driver ingen server, der modtager din portefølje, og appen indeholder ingen reklamer eller analyse-SDK'er."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hvordan fungerer priserne? Findes der et engangskøb?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. Gratisversionen indeholder alle funktioner op til 10 poster (aktiver, kontanter og forpligtelser samlet). WorthTrail Pro fjerner kun 10-postersgrænsen: US$2,99/md., US$19,99/år eller US$49,99 engangskøb (lokale DKK-priser i App Store)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hvilke aktivtyper og markeder understøttes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "WorthTrail dækker globale aktier (USA, Norden, Europa, HK, CN, TW m.fl.), ETF'er, fonde, kryptovaluta, optioner, tidsindskud, kontanter, manuelt værdisatte aktiver (ejendom, guld, obligationer) og forpligtelser (realkredit, lån). Alle valutaer omregnes automatisk til din basisvaluta."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hvilke markedsdatakilder bruger WorthTrail?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Du kan aktivere, deaktivere og ændre rækkefølge på kilder under Indstillinger > Datakilder & Status, herunder Yahoo Finance, Webull, Binance, OKX, Sina Finance, TWSE og ExchangeRate-API. Kun nødvendige symboler og valutaer sendes til aktiverede kilder."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Understøtter WorthTrail udbytte, FIRE og rebalancering?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. WorthTrail indeholder udbyttekalender med x-dage og passiv indkomst efter skat, udbyttevækst og koncentration, tilpasseligt FIRE-dashboard, gentagne investeringsplaner, aktiesplit og rebalanceringsberegner."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hvordan fungerer den lokale MCP-server på Mac, iPhone og iPad?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "WorthTrail indeholder på Mac, iPhone og iPad en valgfri lokal Streamable HTTP MCP-server beskyttet med Bearer-token i Apple Nøglering til Claude Code eller Codex. På Mac lytter den på http://127.0.0.1:47821/mcp; på iPhone og iPad kører den som en forgrundssession på privat Wi-Fi eller internetdeling (http://\u003clokal-ip>:47821/mcp), så en Windows- eller Mac-computer i nærheden kan forbinde direkte. Skrivning er slået fra som standard og kræver forhåndsvisning og bekræftelseskode. Se guiden til lokal MCP."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kan jeg eksportere data eller tage lokale sikkerhedskopier?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. Du kan eksportere adgangskodebeskyttede, krypterede lokale sikkerhedskopier (og gendanne når som helst) samt Excel-projektmapper (.xlsx) og PDF-rapporter."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hvilke platforme understøttes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "WorthTrail fås til iPhone, iPad og Mac via Apple App Store på over 45 sprog. Android- og webversioner er i øjeblikket ikke tilgængelige."
+          }
         }
+      ],
+      "@id": "https://worthtrail.app/da/faq/#page",
+      "url": "https://worthtrail.app/da/faq/",
+      "name": "WorthTrail FAQ — Formueoversigt uden banklogin",
+      "description": "Svar på ofte stillede spørgsmål om WorthTrail: privatliv uden banklogin, flere valutaer, engangskøb, udbytte, FIRE, datakilder og lokal MCP.",
+      "isPartOf": {
+        "@id": "https://worthtrail.app/#website"
       },
-      {
-        "@type": "Question",
-        "name": "Hvor gemmes mine porteføljedata?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Alle data gemmes lokalt på din enhed med Apple SwiftData. Valgfri synkronisering bruger udelukkende din personlige private Apple CloudKit-database. Udvikleren driver ingen server med dine data."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Hvordan fungerer priserne? Findes der et engangskøb?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Ja. Gratisversionen inkluderer alle funktioner op til 10 poster. WorthTrail Pro fjerner kun grænsen: $2,99/md., $19,99/år eller $49,99 som engangskøb for livstid."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Hvilke aktivtyper og markeder understøttes?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Globale aktier, ETF'er, investeringsforeninger, kryptovaluta, optioner, tidsindskud, kontanter, brugerdefinerede aktiver som ejendom eller guld samt forpligtelser som boliglån, med automatisk valutaomregning."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Hvilke markedsdatakilder bruger WorthTrail?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Du kan aktivere, deaktivere og sortere kilder under Indstillinger > Datakilder & Status, herunder Yahoo Finance, Webull, Binance, OKX, Sina Finance, TWSE og ExchangeRate-API."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Understøtter WorthTrail udbytte, FIRE og rebalancering?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Ja. Indeholder udbyttekalender med x-dage og passiv indkomst efter skat, FIRE-planlægning, gentagne planer, aktiesplit og rebalanceringsberegner."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Hvordan fungerer den lokale MCP-server på Mac, iPhone og iPad?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "WorthTrail indeholder på Mac, iPhone og iPad en valgfri lokal Streamable HTTP MCP-server beskyttet med Bearer-token i Apple Nøglering til Claude Code, Claude Desktop og Codex. På Mac lytter den på http://127.0.0.1:47821/mcp; på iPhone og iPad kører den som en forgrundssession på privat Wi-Fi eller internetdeling (http://<lokal-ip>:47821/mcp) for Windows- og Mac-computere på samme netværk. Skrivning er slået fra som standard og kræver totrinsbekræftelse."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Kan jeg eksportere data eller tage lokale sikkerhedskopier?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Ja. Du kan eksportere adgangskodekrypterede lokale sikkerhedskopier samt Excel-filer (.xlsx) og PDF-rapporter."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Hvilke platforme understøttes?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "WorthTrail fås til iPhone, iPad og Mac via Apple App Store på over 45 sprog. Der findes i øjeblikket ingen Android- eller webversion."
-        }
+      "about": {
+        "@id": "https://worthtrail.app/#application"
       }
-    ]
-  }
-  </script>
+    }
+  ]
+}</script>
 </head>
 <body>
   <header class="site-header">
@@ -175,6 +197,7 @@
     </div>
   </header>
 
+  <main>
   <div class="hero">
     <div class="hero-compact">
       <p class="eyebrow">Fakta &amp; svar</p>
@@ -183,53 +206,54 @@
     </div>
   </div>
 
-  <main class="container-narrow">
+  <div class="page-sections container-narrow">
     <section class="section-compact">
       <div class="faq-item">
-        <h3>Kræver WorthTrail tilslutning af en bank- eller mæglerkonto?</h3>
+        <h2>Kræver WorthTrail tilslutning af en bank- eller mæglerkonto?</h2>
         <p><strong>Nej.</strong> WorthTrail er bevidst bygget uden banklogin og uden Plaid. Du registrerer beholdninger, kontanter, tidsindskud og forpligtelser direkte, mens offentlige markeds- og valutakurser opdateres automatisk.</p>
       </div>
 
       <div class="faq-item">
-        <h3>Hvor gemmes mine porteføljedata?</h3>
+        <h2>Hvor gemmes mine porteføljedata?</h2>
         <p>Dine data gemmes lokalt på din enhed via Apple SwiftData. Valgfri synkronisering mellem enheder bruger udelukkende din private Apple iCloud-database (CloudKit). Udvikleren driver ingen server, der modtager din portefølje, og appen indeholder ingen reklamer eller analyse-SDK'er.</p>
       </div>
 
       <div class="faq-item">
-        <h3>Hvordan fungerer priserne? Findes der et engangskøb?</h3>
+        <h2>Hvordan fungerer priserne? Findes der et engangskøb?</h2>
         <p><strong>Ja.</strong> Gratisversionen indeholder <strong>alle funktioner</strong> op til <strong>10 poster</strong> (aktiver, kontanter og forpligtelser samlet). WorthTrail Pro fjerner kun 10-postersgrænsen: US$2,99/md., US$19,99/år eller <strong>US$49,99 engangskøb</strong> (lokale DKK-priser i App Store).</p>
       </div>
 
       <div class="faq-item">
-        <h3>Hvilke aktivtyper og markeder understøttes?</h3>
+        <h2>Hvilke aktivtyper og markeder understøttes?</h2>
         <p>WorthTrail dækker globale aktier (USA, Norden, Europa, HK, CN, TW m.fl.), ETF'er, fonde, kryptovaluta, optioner, tidsindskud, kontanter, manuelt værdisatte aktiver (ejendom, guld, obligationer) og forpligtelser (realkredit, lån). Alle valutaer omregnes automatisk til din basisvaluta.</p>
       </div>
 
       <div class="faq-item">
-        <h3>Hvilke markedsdatakilder bruger WorthTrail?</h3>
+        <h2>Hvilke markedsdatakilder bruger WorthTrail?</h2>
         <p>Du kan aktivere, deaktivere og ændre rækkefølge på kilder under <strong>Indstillinger &gt; Datakilder &amp; Status</strong>, herunder Yahoo Finance, Webull, Binance, OKX, Sina Finance, TWSE og ExchangeRate-API. Kun nødvendige symboler og valutaer sendes til aktiverede kilder.</p>
       </div>
 
       <div class="faq-item">
-        <h3>Understøtter WorthTrail udbytte, FIRE og rebalancering?</h3>
+        <h2>Understøtter WorthTrail udbytte, FIRE og rebalancering?</h2>
         <p><strong>Ja.</strong> WorthTrail indeholder udbyttekalender med x-dage og passiv indkomst efter skat, udbyttevækst og koncentration, tilpasseligt FIRE-dashboard, gentagne investeringsplaner, aktiesplit og rebalanceringsberegner.</p>
       </div>
 
       <div class="faq-item">
-        <h3>Hvordan fungerer den lokale MCP-server på Mac, iPhone og iPad?</h3>
-        <p>WorthTrail indeholder på <strong>Mac, iPhone og iPad</strong> en valgfri lokal Streamable HTTP MCP-server beskyttet med Bearer-token i Apple Nøglering til Claude Code, Claude Desktop eller Codex. På <strong>Mac</strong> lytter den på <code>http://127.0.0.1:47821/mcp</code>; på <strong>iPhone og iPad</strong> kører den som en forgrundssession på privat Wi-Fi eller internetdeling (<code>http://&lt;lokal-ip&gt;:47821/mcp</code>), så en Windows- eller Mac-computer i nærheden kan forbinde direkte. Skrivning er slået fra som standard og kræver forhåndsvisning og bekræftelseskode. Se <a href="/da/mcp/">guiden til lokal MCP</a>.</p>
+        <h2>Hvordan fungerer den lokale MCP-server på Mac, iPhone og iPad?</h2>
+        <p>WorthTrail indeholder på <strong>Mac, iPhone og iPad</strong> en valgfri lokal Streamable HTTP MCP-server beskyttet med Bearer-token i Apple Nøglering til Claude Code eller Codex. På <strong>Mac</strong> lytter den på <code>http://127.0.0.1:47821/mcp</code>; på <strong>iPhone og iPad</strong> kører den som en forgrundssession på privat Wi-Fi eller internetdeling (<code>http://&lt;lokal-ip&gt;:47821/mcp</code>), så en Windows- eller Mac-computer i nærheden kan forbinde direkte. Skrivning er slået fra som standard og kræver forhåndsvisning og bekræftelseskode. Se <a href="/da/mcp/">guiden til lokal MCP</a>.</p>
       </div>
 
       <div class="faq-item">
-        <h3>Kan jeg eksportere data eller tage lokale sikkerhedskopier?</h3>
+        <h2>Kan jeg eksportere data eller tage lokale sikkerhedskopier?</h2>
         <p><strong>Ja.</strong> Du kan eksportere adgangskodebeskyttede, krypterede lokale sikkerhedskopier (og gendanne når som helst) samt Excel-projektmapper (<code>.xlsx</code>) og PDF-rapporter.</p>
       </div>
 
       <div class="faq-item">
-        <h3>Hvilke platforme understøttes?</h3>
+        <h2>Hvilke platforme understøttes?</h2>
         <p>WorthTrail fås til iPhone, iPad og Mac via <a href="https://apps.apple.com/app/id6777620163" rel="noopener">Apple App Store</a> på over 45 sprog. Android- og webversioner er i øjeblikket ikke tilgængelige.</p>
       </div>
     </section>
+  </div>
   </main>
 
   <footer class="site-footer">

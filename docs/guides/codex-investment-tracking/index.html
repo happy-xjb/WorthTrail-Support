@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connect Codex to an investment ledger over MCP | WorthTrail</title>
+  <meta name="description" content="Configure a local Codex MCP connection, check your portfolio and review a historical fund transaction before it is recorded.">
+  <link rel="canonical" href="https://worthtrail.app/guides/codex-investment-tracking/">
+  <link rel="alternate" hreflang="en" href="https://worthtrail.app/guides/codex-investment-tracking/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/guides/codex-investment-tracking/">
+  <link rel="alternate" hreflang="x-default" href="https://worthtrail.app/guides/codex-investment-tracking/">
+  <link rel="icon" type="image/png" href="/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:title" content="Connect Codex to an investment ledger over MCP | WorthTrail">
+  <meta property="og:description" content="Configure a local Codex MCP connection, check your portfolio and review a historical fund transaction before it is recorded.">
+  <meta property="og:url" content="https://worthtrail.app/guides/codex-investment-tracking/">
+  <meta property="og:image" content="https://worthtrail.app/assets/screens/en-overview.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Connect Codex to an investment ledger over MCP | WorthTrail">
+  <meta name="twitter:description" content="Configure a local Codex MCP connection, check your portfolio and review a historical fund transaction before it is recorded.">
+  <meta name="twitter:image" content="https://worthtrail.app/assets/screens/en-overview.webp">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Record stock and fund transactions with Codex",
+      "description": "Configure a local Codex MCP connection, check your portfolio and review a historical fund transaction before it is recorded.",
+      "inLanguage": "en",
+      "@id": "https://worthtrail.app/guides/codex-investment-tracking/#article",
+      "mainEntityOfPage": {
+        "@id": "https://worthtrail.app/guides/codex-investment-tracking/#page"
+      },
+      "author": {
+        "@id": "https://worthtrail.app/#publisher"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Overview",
+          "item": "https://worthtrail.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Record stock and fund transactions with Codex",
+          "item": "https://worthtrail.app/guides/codex-investment-tracking/"
+        }
+      ],
+      "@id": "https://worthtrail.app/guides/codex-investment-tracking/#breadcrumbs"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://worthtrail.app/guides/codex-investment-tracking/#page",
+      "url": "https://worthtrail.app/guides/codex-investment-tracking/",
+      "name": "Connect Codex to an investment ledger over MCP | WorthTrail",
+      "description": "Configure a local Codex MCP connection, check your portfolio and review a historical fund transaction before it is recorded.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://worthtrail.app/#website"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      },
+      "breadcrumb": {
+        "@id": "https://worthtrail.app/guides/codex-investment-tracking/#breadcrumbs"
+      }
+    }
+  ]
+}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="/">
+        <img src="/assets/icon-192.png" alt="WorthTrail icon" width="28" height="28">
+        <span>WorthTrail</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/">Overview</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/vs/">Compare</a>
+        <a href="/mcp/">Local MCP</a>
+        <a href="/support/">Support</a>
+        <a href="/privacy/">Privacy</a>
+        <details class="lang-menu">
+          <summary aria-label="Language">EN &#9662;</summary>
+          <div class="lang-menu-panel">
+            <a href="/guides/codex-investment-tracking/" aria-current="true"><span>English</span><span class="lang-code">EN</span></a>
+            <a href="/zh/guides/codex-investment-tracking/"><span>简体中文</span><span class="lang-code">简中</span></a>
+          </div>
+        </details>
+        <a class="nav-cta" href="https://apps.apple.com/app/id6777620163" rel="noopener">App Store</a>
+      </nav>
+      <details class="mobile-nav">
+        <summary>Menu</summary>
+        <div class="mobile-menu-panel">
+          <a href="/">Overview</a>
+          <a href="/faq/">FAQ &amp; Facts</a>
+          <a href="/vs/">Compare Alternatives</a>
+          <a href="/mcp/">Local MCP Server</a>
+          <a href="/support/">Support</a>
+          <a href="/privacy/">Privacy Policy</a>
+          <details class="mobile-lang">
+            <summary>Language · English</summary>
+            <div class="mobile-lang-grid">
+              <a href="/guides/codex-investment-tracking/" aria-current="true">English</a>
+              <a href="/zh/guides/codex-investment-tracking/">简体中文</a>
+            </div>
+          </details>
+          <a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163" rel="noopener">Download on the App Store</a>
+        </div>
+      </details>
+    </div>
+  </header>
+<div class="container-narrow crumbs"><a href="/">Overview</a> / <span aria-current="page">Record stock and fund transactions with Codex</span></div>
+<main>
+  <header class="hero"><div class="hero-compact">
+    <h1>Record stock and fund transactions with Codex</h1>
+    <p class="lead">A local Codex client can read WorthTrail over Streamable HTTP and prepare transaction entries. Use a computer with access to the Mac loopback endpoint or to the iPhone or iPad’s active private-network session.</p>
+  </div></header>
+  <div class="page-sections container-narrow"><section><h2>Configure Codex on your computer</h2><ol><li>Open Agent Access in WorthTrail. Copy the endpoint and place its token in the environment variable <code>WORTHTRAIL_MCP_TOKEN</code> available to your Codex process.</li><li>Add the following to your Codex user config (<code>~/.codex/config.toml</code>). For an iPhone or iPad, use its displayed address instead of localhost. Keep credentials on your computer.</li><li>Open a local Codex session and check <code>codex mcp list</code>. Ask it to list positions and their currencies before recording anything.</li></ol><pre><code>[mcp_servers.worthtrail]
+url = "http://127.0.0.1:47821/mcp"
+bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"</code></pre></section>
+<section><h2>Preview a fund redemption</h2><p>Ask “Match this statement to my fund under Broker B. Preview redemption of 50 units at 1.20, fee 0.50, in the fund’s currency.” Codex supplies the matched ID to <code>record_sell</code>. Check the execution date and remaining units. With recording enabled, approve the preview and ask Codex to verify the stored row.</p><p>For a local statement file, grant the client access only to the relevant file. Ask for a draft of ambiguous rows before sending any write calls. <a href="https://developers.openai.com/codex/mcp/">Codex MCP configuration</a>.</p></section><section><h2>Frequently asked questions</h2><h3>Does connecting Codex give it trading authority?</h3><p>It can query and, with recording enabled, update your WorthTrail ledger. The service holds no brokerage trading credentials.</p><h3>Why did a confirmed call expire?</h3><p>Check the current session and token. Request a fresh preview, review the rows again and send the new code with unchanged arguments.</p></section><p class="availability">Native transaction batches arrived on Mac in 1.4.64. iPhone and iPad LAN sessions arrived in 1.4.65. Rules checked against 1.4.69.</p><section><h2>Related guides</h2><ul><li><a href="/mcp/">Read your portfolio and record investment transactions with MCP</a></li><li><a href="/guides/ai-investment-tracker/">Record stock and fund trades with an AI assistant</a></li><li><a href="/guides/bulk-investment-transactions/">Enter a statement of historical trades in one reviewed batch</a></li><li><a href="/mcp/tools/transactions/">Investment transactions and cash</a></li></ul></section>
+    <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163">Download on the App Store</a></p>
+  </div>
+</main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://apps.apple.com/app/id6777620163" rel="noopener">App Store</a>
+        <a lang="zh-Hans" href="https://apps.apple.com/cn/app/id6777620163">App Store（中国大陆）</a>
+        <a href="/">Overview</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/vs/">Compare</a>
+        <a href="/mcp/">Local MCP</a>
+        <a href="/privacy/">Privacy Policy</a>
+        <a href="/support/">Support</a>
+        <a href="/mcp/tools/">MCP tool reference</a>
+        <a href="/changelog/">Release history</a>
+        <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
+      </div>
+      <p class="disclaimer">WorthTrail is for personal asset recording and analysis only and does not provide investment advice. Market data may be delayed, incomplete, or inaccurate. Please refer to your actual accounts and official statements.</p>
+    </div>
+  </footer>
+</body></html>

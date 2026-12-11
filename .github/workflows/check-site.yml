@@ -1,0 +1,24 @@
+name: Check static website
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and check the published HTML
+        run: |
+          python3 -B scripts/build_site.py
+          python3 -m venv "$RUNNER_TEMP/site-checks"
+          "$RUNNER_TEMP/site-checks/bin/pip" install html5lib==1.1 jsonschema==4.26.0
+          "$RUNNER_TEMP/site-checks/bin/python" -B scripts/check_site.py --strict --inventory maintenance/page-inventory.json
+      - name: Check that generated files match the sources
+        run: |
+          git diff --exit-code -- docs maintenance/page-inventory.json
+          test -z "$(git ls-files --others --exclude-standard -- docs maintenance/page-inventory.json)"

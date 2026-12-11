@@ -23,88 +23,110 @@
   <link rel="alternate" hreflang="x-default" href="https://worthtrail.app/faq/">
   <link rel="icon" type="image/png" href="/assets/icon-192.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:title" content="Preguntas frecuentes de WorthTrail — Patrimonio neto sin conexión bancaria">
+  <meta property="og:description" content="Respuestas a preguntas frecuentes sobre WorthTrail: privacidad sin acceso bancario, activos multidivisa, pago único, dividendos, FIRE, fuentes de datos y MCP local.">
+  <meta property="og:url" content="https://worthtrail.app/es/faq/">
+  <meta property="og:image" content="https://worthtrail.app/assets/screens/es-overview.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Preguntas frecuentes de WorthTrail — Patrimonio neto sin conexión bancaria">
+  <meta name="twitter:description" content="Respuestas a preguntas frecuentes sobre WorthTrail: privacidad sin acceso bancario, activos multidivisa, pago único, dividendos, FIRE, fuentes de datos y MCP local.">
+  <meta name="twitter:image" content="https://worthtrail.app/assets/screens/es-overview.webp">
   <link rel="stylesheet" href="/assets/style.css">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "inLanguage": "es",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "¿WorthTrail exige conectar una cuenta bancaria o de bróker?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "No. WorthTrail nunca pide credenciales bancarias ni integra Plaid u otros agregadores. Registras tus posiciones directamente y las cotizaciones públicas y tipos de cambio se actualizan solos."
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "FAQPage",
+      "inLanguage": "es",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿WorthTrail exige conectar una cuenta bancaria o de bróker?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. WorthTrail está diseñado expresamente sin conexión bancaria ni Plaid. Registras tus posiciones, efectivo, depósitos y deudas directamente, mientras las cotizaciones públicas y tipos de cambio se actualizan automáticamente."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Dónde se guardan los datos de mi cartera?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tus datos se guardan en tu dispositivo con Apple SwiftData. La sincronización opcional entre dispositivos usa tu base de datos privada de Apple iCloud (CloudKit). El desarrollador no gestiona ningún servidor que reciba tu cartera y la app no incluye anuncios ni SDK de analítica."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cómo funcionan los precios? ¿Hay pago único?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. La versión gratuita incluye todas las funciones hasta 10 elementos (activos, efectivo y deudas en conjunto). WorthTrail Pro solo elimina el límite de 10: US$2,99/mes, US$19,99/año o US$49,99 pago único de por vida (equivalencia regional en el App Store)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué tipos de activos y mercados son compatibles?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "WorthTrail controla acciones globales (EE. UU., Europa, HK, CN, TW y bolsas internacionales), ETF, fondos de inversión, criptomonedas, opciones, depósitos a plazo, efectivo, activos manuales personalizados (inmuebles, oro, bonos) y deudas (hipotecas, préstamos, tarjetas). Todas las divisas se convierten a tu divisa principal."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué proveedores de datos de mercado utiliza WorthTrail?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Puedes activar, desactivar y reordenar fuentes en Ajustes > Fuentes y estado, como Yahoo Finance, Webull, Binance, OKX, Sina Finance, TWSE y ExchangeRate-API. Solo se envían los símbolos y divisas necesarios a los proveedores activados."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Incluye dividendos, planificación FIRE y rebalanceo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. Incluye calendario de dividendos con ingresos pasivos tras impuestos, análisis de crecimiento y concentración, panel FIRE personalizable (objetivo, cobertura, fecha estimada y sostenibilidad por edad), planes recurrentes, ajuste de splits y calculadora de rebalanceo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cómo funciona el servidor MCP local en Mac, iPhone y iPad?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "WorthTrail incluye en Mac, iPhone y iPad un servidor MCP Streamable HTTP local protegido con un token Bearer del Llavero de Apple para Claude Code o Codex. En Mac escucha en http://127.0.0.1:47821/mcp; en iPhone y iPad funciona como sesión en red local en primer plano sobre Wi-Fi privado o punto de acceso personal (http://\u003cip-local>:47821/mcp) para que un ordenador Windows o Mac cercano se conecte directamente. La escritura está desactivada por defecto y exige vista previa y código de confirmación. Consulta la guía de MCP local."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Puedo exportar mis datos o hacer copias de seguridad locales?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. Puedes exportar copias de seguridad locales cifradas con contraseña (y restaurarlas cuando quieras), además de libros de Excel (.xlsx) e informes en PDF."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿En qué plataformas está disponible?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "WorthTrail está disponible en iPhone, iPad y Mac mediante el Apple App Store en más de 45 idiomas. Actualmente no dispone de versión Android ni web."
+          }
         }
+      ],
+      "@id": "https://worthtrail.app/es/faq/#page",
+      "url": "https://worthtrail.app/es/faq/",
+      "name": "Preguntas frecuentes de WorthTrail — Patrimonio neto sin conexión bancaria",
+      "description": "Respuestas a preguntas frecuentes sobre WorthTrail: privacidad sin acceso bancario, activos multidivisa, pago único, dividendos, FIRE, fuentes de datos y MCP local.",
+      "isPartOf": {
+        "@id": "https://worthtrail.app/#website"
       },
-      {
-        "@type": "Question",
-        "name": "¿Dónde se guardan los datos de mi cartera?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Todos los datos se guardan en tu dispositivo mediante Apple SwiftData. La sincronización opcional usa exclusivamente tu base privada de Apple CloudKit. El desarrollador no opera ningún servidor que almacene tu cartera."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "¿Cómo funcionan los precios? ¿Hay pago único?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Sí. El plan gratuito incluye todas las funciones hasta 10 elementos. WorthTrail Pro solo quita ese límite: $2,99/mes, $19,99/año o $49,99 en un pago único de por vida."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "¿Qué tipos de activos y mercados son compatibles?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Acciones globales, ETF, fondos de inversión, criptomonedas, opciones, depósitos a plazo, efectivo, activos personalizados como inmuebles u oro, y deudas como hipotecas y préstamos, con conversión multidivisa automática."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "¿Qué proveedores de datos de mercado utiliza WorthTrail?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Puedes activar, desactivar y ordenar fuentes en Ajustes > Fuentes y estado: Yahoo Finance, Webull, Binance, OKX, Sina Finance, TWSE y ExchangeRate-API."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "¿Incluye dividendos, planificación FIRE y rebalanceo?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Sí. Incluye calendario de dividendos con fecha ex-dividendo e ingresos tras impuestos, panel FIRE, planes recurrentes, splits y calculadora de rebalanceo."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "¿Cómo funciona el servidor MCP local en Mac, iPhone y iPad?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "WorthTrail incluye en Mac, iPhone y iPad un servidor MCP Streamable HTTP local protegido con un token Bearer del Llavero de Apple para Claude Code, Claude Desktop y Codex. En Mac escucha en http://127.0.0.1:47821/mcp; en iPhone y iPad funciona como sesión en primer plano en red local (Wi-Fi privado o punto de acceso personal, http://<ip-local>:47821/mcp) para ordenadores Windows o Mac en la misma red. La escritura está desactivada por defecto y requiere confirmación en dos pasos."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "¿Puedo exportar mis datos o hacer copias de seguridad locales?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Sí. Puedes exportar copias locales cifradas con contraseña y restaurarlas en cualquier momento, así como libros Excel (.xlsx) e informes PDF."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "¿En qué plataformas está disponible?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "WorthTrail está disponible para iPhone, iPad y Mac en el Apple App Store en más de 45 idiomas. Actualmente no hay versión para Android ni web."
-        }
+      "about": {
+        "@id": "https://worthtrail.app/#application"
       }
-    ]
-  }
-  </script>
+    }
+  ]
+}</script>
 </head>
 <body>
   <header class="site-header">
@@ -175,6 +197,7 @@
     </div>
   </header>
 
+  <main>
   <div class="hero">
     <div class="hero-compact">
       <p class="eyebrow">Datos y respuestas</p>
@@ -183,53 +206,54 @@
     </div>
   </div>
 
-  <main class="container-narrow">
+  <div class="page-sections container-narrow">
     <section class="section-compact">
       <div class="faq-item">
-        <h3>¿WorthTrail exige conectar una cuenta bancaria o de bróker?</h3>
+        <h2>¿WorthTrail exige conectar una cuenta bancaria o de bróker?</h2>
         <p><strong>No.</strong> WorthTrail está diseñado expresamente sin conexión bancaria ni Plaid. Registras tus posiciones, efectivo, depósitos y deudas directamente, mientras las cotizaciones públicas y tipos de cambio se actualizan automáticamente.</p>
       </div>
 
       <div class="faq-item">
-        <h3>¿Dónde se guardan los datos de mi cartera?</h3>
+        <h2>¿Dónde se guardan los datos de mi cartera?</h2>
         <p>Tus datos se guardan en tu dispositivo con Apple SwiftData. La sincronización opcional entre dispositivos usa tu base de datos privada de Apple iCloud (CloudKit). El desarrollador no gestiona ningún servidor que reciba tu cartera y la app no incluye anuncios ni SDK de analítica.</p>
       </div>
 
       <div class="faq-item">
-        <h3>¿Cómo funcionan los precios? ¿Hay pago único?</h3>
+        <h2>¿Cómo funcionan los precios? ¿Hay pago único?</h2>
         <p><strong>Sí.</strong> La versión gratuita incluye <strong>todas las funciones</strong> hasta <strong>10 elementos</strong> (activos, efectivo y deudas en conjunto). WorthTrail Pro solo elimina el límite de 10: US$2,99/mes, US$19,99/año o <strong>US$49,99 pago único de por vida</strong> (equivalencia regional en el App Store).</p>
       </div>
 
       <div class="faq-item">
-        <h3>¿Qué tipos de activos y mercados son compatibles?</h3>
+        <h2>¿Qué tipos de activos y mercados son compatibles?</h2>
         <p>WorthTrail controla acciones globales (EE. UU., Europa, HK, CN, TW y bolsas internacionales), ETF, fondos de inversión, criptomonedas, opciones, depósitos a plazo, efectivo, activos manuales personalizados (inmuebles, oro, bonos) y deudas (hipotecas, préstamos, tarjetas). Todas las divisas se convierten a tu divisa principal.</p>
       </div>
 
       <div class="faq-item">
-        <h3>¿Qué proveedores de datos de mercado utiliza WorthTrail?</h3>
+        <h2>¿Qué proveedores de datos de mercado utiliza WorthTrail?</h2>
         <p>Puedes activar, desactivar y reordenar fuentes en <strong>Ajustes &gt; Fuentes y estado</strong>, como Yahoo Finance, Webull, Binance, OKX, Sina Finance, TWSE y ExchangeRate-API. Solo se envían los símbolos y divisas necesarios a los proveedores activados.</p>
       </div>
 
       <div class="faq-item">
-        <h3>¿Incluye dividendos, planificación FIRE y rebalanceo?</h3>
+        <h2>¿Incluye dividendos, planificación FIRE y rebalanceo?</h2>
         <p><strong>Sí.</strong> Incluye calendario de dividendos con ingresos pasivos tras impuestos, análisis de crecimiento y concentración, panel FIRE personalizable (objetivo, cobertura, fecha estimada y sostenibilidad por edad), planes recurrentes, ajuste de splits y calculadora de rebalanceo.</p>
       </div>
 
       <div class="faq-item">
-        <h3>¿Cómo funciona el servidor MCP local en Mac, iPhone y iPad?</h3>
-        <p>WorthTrail incluye en <strong>Mac, iPhone y iPad</strong> un servidor MCP Streamable HTTP local protegido con un token Bearer del Llavero de Apple para Claude Code, Claude Desktop o Codex. En <strong>Mac</strong> escucha en <code>http://127.0.0.1:47821/mcp</code>; en <strong>iPhone y iPad</strong> funciona como sesión en red local en primer plano sobre Wi-Fi privado o punto de acceso personal (<code>http://&lt;ip-local&gt;:47821/mcp</code>) para que un ordenador Windows o Mac cercano se conecte directamente. La escritura está desactivada por defecto y exige vista previa y código de confirmación. Consulta la <a href="/es/mcp/">guía de MCP local</a>.</p>
+        <h2>¿Cómo funciona el servidor MCP local en Mac, iPhone y iPad?</h2>
+        <p>WorthTrail incluye en <strong>Mac, iPhone y iPad</strong> un servidor MCP Streamable HTTP local protegido con un token Bearer del Llavero de Apple para Claude Code o Codex. En <strong>Mac</strong> escucha en <code>http://127.0.0.1:47821/mcp</code>; en <strong>iPhone y iPad</strong> funciona como sesión en red local en primer plano sobre Wi-Fi privado o punto de acceso personal (<code>http://&lt;ip-local&gt;:47821/mcp</code>) para que un ordenador Windows o Mac cercano se conecte directamente. La escritura está desactivada por defecto y exige vista previa y código de confirmación. Consulta la <a href="/es/mcp/">guía de MCP local</a>.</p>
       </div>
 
       <div class="faq-item">
-        <h3>¿Puedo exportar mis datos o hacer copias de seguridad locales?</h3>
+        <h2>¿Puedo exportar mis datos o hacer copias de seguridad locales?</h2>
         <p><strong>Sí.</strong> Puedes exportar copias de seguridad locales cifradas con contraseña (y restaurarlas cuando quieras), además de libros de Excel (<code>.xlsx</code>) e informes en PDF.</p>
       </div>
 
       <div class="faq-item">
-        <h3>¿En qué plataformas está disponible?</h3>
+        <h2>¿En qué plataformas está disponible?</h2>
         <p>WorthTrail está disponible en iPhone, iPad y Mac mediante el <a href="https://apps.apple.com/app/id6777620163" rel="noopener">Apple App Store</a> en más de 45 idiomas. Actualmente no dispone de versión Android ni web.</p>
       </div>
     </section>
+  </div>
   </main>
 
   <footer class="site-footer">

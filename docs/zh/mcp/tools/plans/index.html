@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>负债、定存与定期计划 | WorthTrail MCP 工具参考</title>
+  <meta name="description" content="本页列出负债、定存与定期计划工具的权限、入参、结果和调用示例。">
+  <link rel="canonical" href="https://worthtrail.app/zh/mcp/tools/plans/">
+  <link rel="alternate" hreflang="en" href="https://worthtrail.app/mcp/tools/plans/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/mcp/tools/plans/">
+  <link rel="alternate" hreflang="x-default" href="https://worthtrail.app/mcp/tools/plans/">
+  <link rel="icon" type="image/png" href="/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:title" content="负债、定存与定期计划 | WorthTrail MCP 工具参考">
+  <meta property="og:description" content="本页列出负债、定存与定期计划工具的权限、入参、结果和调用示例。">
+  <meta property="og:url" content="https://worthtrail.app/zh/mcp/tools/plans/">
+  <meta property="og:image" content="https://worthtrail.app/assets/screens/zh-overview.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="负债、定存与定期计划 | WorthTrail MCP 工具参考">
+  <meta name="twitter:description" content="本页列出负债、定存与定期计划工具的权限、入参、结果和调用示例。">
+  <meta name="twitter:image" content="https://worthtrail.app/assets/screens/zh-overview.webp">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "负债、定存与定期计划",
+      "description": "本页列出负债、定存与定期计划工具的权限、入参、结果和调用示例。",
+      "inLanguage": "zh-Hans",
+      "@id": "https://worthtrail.app/zh/mcp/tools/plans/#article",
+      "mainEntityOfPage": {
+        "@id": "https://worthtrail.app/zh/mcp/tools/plans/#page"
+      },
+      "author": {
+        "@id": "https://worthtrail.app/#publisher"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "概览",
+          "item": "https://worthtrail.app/zh/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "本地 MCP",
+          "item": "https://worthtrail.app/zh/mcp/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "工具参考",
+          "item": "https://worthtrail.app/zh/mcp/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "负债、定存与定期计划",
+          "item": "https://worthtrail.app/zh/mcp/tools/plans/"
+        }
+      ],
+      "@id": "https://worthtrail.app/zh/mcp/tools/plans/#breadcrumbs"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://worthtrail.app/zh/mcp/tools/plans/#page",
+      "url": "https://worthtrail.app/zh/mcp/tools/plans/",
+      "name": "负债、定存与定期计划 | WorthTrail MCP 工具参考",
+      "description": "本页列出负债、定存与定期计划工具的权限、入参、结果和调用示例。",
+      "inLanguage": "zh-Hans",
+      "isPartOf": {
+        "@id": "https://worthtrail.app/#website"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      },
+      "breadcrumb": {
+        "@id": "https://worthtrail.app/zh/mcp/tools/plans/#breadcrumbs"
+      }
+    }
+  ]
+}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="/zh/">
+        <img src="/assets/icon-192.png" alt="WorthTrail 图标" width="28" height="28">
+        <span>WorthTrail</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="/zh/">概览</a>
+        <a href="/zh/faq/">常见问题</a>
+        <a href="/zh/vs/">对比评测</a>
+        <a href="/zh/mcp/">本地 MCP</a>
+        <a href="/zh/support/">支持</a>
+        <a href="/zh/privacy/">隐私政策</a>
+        <details class="lang-menu">
+          <summary aria-label="语言">简中 &#9662;</summary>
+          <div class="lang-menu-panel">
+            <a href="/mcp/tools/plans/"><span>English</span><span class="lang-code">EN</span></a>
+            <a href="/zh/mcp/tools/plans/" aria-current="true"><span>简体中文</span><span class="lang-code">简中</span></a>
+          </div>
+        </details>
+        <a class="nav-cta" href="https://apps.apple.com/cn/app/id6777620163" rel="noopener">App Store</a>
+      </nav>
+      <details class="mobile-nav">
+        <summary>菜单</summary>
+        <div class="mobile-menu-panel">
+          <a href="/zh/">概览</a>
+          <a href="/zh/faq/">常见问题</a>
+          <a href="/zh/vs/">产品对比</a>
+          <a href="/zh/mcp/">本地 MCP 服务</a>
+          <a href="/zh/support/">支持</a>
+          <a href="/zh/privacy/">隐私政策</a>
+          <details class="mobile-lang">
+            <summary>语言 · 简体中文</summary>
+            <div class="mobile-lang-grid">
+              <a href="/mcp/tools/plans/">English</a>
+              <a href="/zh/mcp/tools/plans/" aria-current="true">简体中文</a>
+            </div>
+          </details>
+          <a class="btn btn-primary" href="https://apps.apple.com/cn/app/id6777620163" rel="noopener">前往 App Store 下载</a>
+        </div>
+      </details>
+    </div>
+  </header>
+<div class="container-narrow crumbs"><a href="/zh/">概览</a> / <a href="/zh/mcp/">本地 MCP</a> / <a href="/zh/mcp/tools/">工具参考</a> / <span aria-current="page">负债、定存与定期计划</span></div>
+<main>
+  <header class="hero"><div class="hero-compact">
+    <h1>负债、定存与定期计划</h1>
+    <p class="lead">本页列出负债、定存与定期计划工具的权限、入参、结果和调用示例。 核对版本 v1.4.69。先读<a href="/zh/mcp/tools/#protocol">通用权限、结果、错误和重试规则</a>。</p>
+  </div></header>
+  <div class="page-sections container-narrow"><section><h2>本页工具</h2><ul class="tool-index"><li><a href="#add_liability"><code>add_liability</code></a></li><li><a href="#delete_liability"><code>delete_liability</code></a></li><li><a href="#list_liability_transactions"><code>list_liability_transactions</code></a></li><li><a href="#list_plan_occurrences"><code>list_plan_occurrences</code></a></li><li><a href="#list_recurring_plans"><code>list_recurring_plans</code></a></li><li><a href="#list_term_deposit_events"><code>list_term_deposit_events</code></a></li><li><a href="#list_term_deposits"><code>list_term_deposits</code></a></li><li><a href="#open_term_deposit"><code>open_term_deposit</code></a></li><li><a href="#record_liability_increase"><code>record_liability_increase</code></a></li><li><a href="#record_liability_repayment"><code>record_liability_repayment</code></a></li><li><a href="#save_investment_plan"><code>save_investment_plan</code></a></li><li><a href="#save_repayment_plan"><code>save_repayment_plan</code></a></li><li><a href="#set_liability_balance"><code>set_liability_balance</code></a></li><li><a href="#set_plan_state"><code>set_plan_state</code></a></li><li><a href="#settle_term_deposit"><code>settle_term_deposit</code></a></li><li><a href="#update_liability"><code>update_liability</code></a></li></ul></section><section id="add_liability" class="tool"><h2><code>add_liability</code></h2><p>写入 · 需开启记录并确认预览</p><p>预览按余额、名称和币种新建负债。</p><p>返回字段（按记录类型） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">参数</th><th scope="col">类型与必填项</th><th scope="col">含义、默认值与限制</th></tr></thead><tbody><tr><th scope="row"><code>balance</code></th><td>number<br>必填</td><td>欠款金额。已还清的信用卡或授信账户可填 0。<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>currency</code></th><td>string<br>必填</td><td>ISO 币种代码。</td></tr><tr><th scope="row"><code>name</code></th><td>string<br>必填</td><td>负债名称。<div class="parameter-rule">maxLength = 100 / minLength = 1</div></td></tr><tr><th scope="row"><code>date</code></th><td>string<br>可选</td><td>发生时间。ISO 8601 未带偏移时按设备本地时间，YYYY-MM-DD 表示当地当天中午。默认当前时间，不可填未来日期。</td></tr><tr><th scope="row"><code>notes</code></th><td>string<br>可选</td><td>在 WorthTrail 显示的备注。<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>tags</code></th><td>object<br>可选</td><td>标签用「标签组名称或 ID → 标签名称或 ID」对象传入。用 list_tags 查询，用 save_tag_group 建立缺少的组或标签。null 清除此组，省略的组保留原标签。<div class="parameter-rule">additionalProperties = {&quot;type&quot;: [&quot;string&quot;, &quot;null&quot;]}</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>可选</td><td>本工具预览返回的确认码。首次请求预览时省略。</td></tr></tbody></table></div><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;add_liability&quot;,
+  &quot;arguments&quot;: {
+    &quot;name&quot;: &quot;Loan&quot;,
+    &quot;currency&quot;: &quot;USD&quot;,
+    &quot;balance&quot;: 10000
+  }
+}</code></pre></section>
+<section id="delete_liability" class="tool"><h2><code>delete_liability</code></h2><p>写入 · 需开启记录并确认预览</p><p>预览删除负债及其流水和还款计划，不可撤销。</p><p>返回字段（按记录类型） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">参数</th><th scope="col">类型与必填项</th><th scope="col">含义、默认值与限制</th></tr></thead><tbody><tr><th scope="row"><code>liability_id</code></th><td>string<br>必填</td><td>从 list_liabilities 获取。</td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>可选</td><td>本工具预览返回的确认码。首次请求预览时省略。</td></tr></tbody></table></div><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;delete_liability&quot;,
+  &quot;arguments&quot;: {
+    &quot;liability_id&quot;: &quot;00000000-0000-4000-8000-000000000005&quot;
+  }
+}</code></pre></section>
+<section id="list_liability_transactions" class="tool"><h2><code>list_liability_transactions</code></h2><p>读取 · 需开启 Agent 访问并解锁</p><p>返回指定负债的还款、增加及余额校正流水。</p><p>返回字段（按记录类型） · <code>liability</code> · <code>balance</code> · <code>state</code> · <code>transactions</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">参数</th><th scope="col">类型与必填项</th><th scope="col">含义、默认值与限制</th></tr></thead><tbody><tr><th scope="row"><code>liability_id</code></th><td>string<br>必填</td><td>从 list_liabilities 获取。</td></tr><tr><th scope="row"><code>limit</code></th><td>integer<br>可选</td><td>默认 50。<div class="parameter-rule">maximum = 500 / minimum = 1</div></td></tr></tbody></table></div><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;list_liability_transactions&quot;,
+  &quot;arguments&quot;: {
+    &quot;liability_id&quot;: &quot;00000000-0000-4000-8000-000000000005&quot;
+  }
+}</code></pre></section>
+<section id="list_plan_occurrences" class="tool"><h2><code>list_plan_occurrences</code></h2><p>读取 · 需开启 Agent 访问并解锁</p><p>分页返回定投或还款计划的执行记录。</p><p>返回字段（按记录类型） · <code>runs</code> · <code>next_offset</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">参数</th><th scope="col">类型与必填项</th><th scope="col">含义、默认值与限制</th></tr></thead><tbody><tr><th scope="row"><code>end_date</code></th><td>string<br>可选</td><td>应执行日期不晚于此日。<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>limit</code></th><td>integer<br>可选</td><td>默认 200。<div class="parameter-rule">maximum = 5000 / minimum = 1</div></td></tr><tr><th scope="row"><code>offset</code></th><td>integer<br>可选</td><td>翻页时要跳过的行数，默认 0。<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>plan_id</code></th><td>string<br>可选</td><td>仅查看此计划的执行记录，从 list_recurring_plans 获取 ID。</td></tr><tr><th scope="row"><code>plan_kind</code></th><td>string<br>可选</td><td><div class="parameter-rule">investment · repayment</div></td></tr><tr><th scope="row"><code>start_date</code></th><td>string<br>可选</td><td>应执行日期不早于此日。<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr></tbody></table></div><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;list_plan_occurrences&quot;,
+  &quot;arguments&quot;: {
+    &quot;limit&quot;: 20
+  }
+}</code></pre></section>
+<section id="list_recurring_plans" class="tool"><h2><code>list_recurring_plans</code></h2><p>读取 · 需开启 Agent 访问并解锁</p><p>返回定投和还款计划，可包含已结束计划。</p><p>返回字段（按记录类型） · <code>plans</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">参数</th><th scope="col">类型与必填项</th><th scope="col">含义、默认值与限制</th></tr></thead><tbody><tr><th scope="row"><code>include_ended</code></th><td>boolean<br>可选</td><td>包含已结束计划，默认 false。</td></tr></tbody></table></div><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;list_recurring_plans&quot;,
+  &quot;arguments&quot;: {
+    &quot;include_ended&quot;: true
+  }
+}</code></pre></section>
+<section id="list_term_deposit_events" class="tool"><h2><code>list_term_deposit_events</code></h2><p>读取 · 需开启 Agent 访问并解锁</p><p>分页返回定存的存入、付息、续存或支取记录。</p><p>返回字段（按记录类型） · <code>events</code> · <code>next_offset</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">参数</th><th scope="col">类型与必填项</th><th scope="col">含义、默认值与限制</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>可选</td><td>只看此定存的事件。</td></tr><tr><th scope="row"><code>limit</code></th><td>integer<br>可选</td><td>默认 200。<div class="parameter-rule">maximum = 5000 / minimum = 1</div></td></tr><tr><th scope="row"><code>offset</code></th><td>integer<br>可选</td><td>翻页时要跳过的行数，默认 0。<div class="parameter-rule">minimum = 0</div></td></tr></tbody></table></div><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;list_term_deposit_events&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;
+  }
+}</code></pre></section>
+<section id="list_term_deposits" class="tool"><h2><code>list_term_deposits</code></h2><p>读取 · 需开启 Agent 访问并解锁</p><p>返回定存本金、利率、到期日与结算设置。</p><p>返回字段（按记录类型） · <code>term_deposits</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">参数</th><th scope="col">类型与必填项</th><th scope="col">含义、默认值与限制</th></tr></thead><tbody><tr><th scope="row"><code>include_closed</code></th><td>boolean<br>可选</td><td>包含到期、支取或续存的记录，默认 false。</td></tr></tbody></table></div><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;list_term_deposits&quot;,
+  &quot;arguments&quot;: {}
+}</code></pre></section>
+<section id="open_term_deposit" class="tool"><h2><code>open_term_deposit</code></h2><p>写入 · 需开启记录并确认预览</p><p>预览建立定存；指定存期或到期日，年利率按小数填写。</p><p>返回字段（按记录类型） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">参数</th><th scope="col">类型与必填项</th><th scope="col">含义、默认值与限制</th></tr></thead><tbody><tr><th scope="row"><code>annual_rate</code></th><td>number<br>必填</td><td>名义年利率按小数填写，0.0215 表示 2.15%。<div class="parameter-rule">maximum = 1 / minimum = 0</div></td></tr><tr><th scope="row"><code>currency</code></th><td>string<br>必填</td><td>ISO 币种代码。</td></tr><tr><th scope="row"><code>name</code></th><td>string<br>必填</td><td>产品名称。<div class="parameter-rule">maxLength = 100 / minLength = 1</div></td></tr><tr><th scope="row"><code>principal</code></th><td>number<br>必填</td><td><div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>at_maturity</code></th><td>string<br>可选</td><td>默认 confirm_manually，届时由用户确认金额。<div class="parameter-rule">confirm_manually · pay_out_automatically · renew_automatically</div></td></tr><tr><th scope="row"><code>cash_account_id</code></th><td>string<br>可选</td><td>用于支付本金的现金账户。</td></tr><tr><th scope="row"><code>institution</code></th><td>string<br>可选</td><td>银行或机构名称。<div class="parameter-rule">maxLength = 100</div></td></tr><tr><th scope="row"><code>interest_destination</code></th><td>string<br>可选</td><td>利息去向，默认为 add_to_deposit。选择 cash_account 时需提供 payout_cash_account_id。<div class="parameter-rule">add_to_deposit · cash_account · external</div></td></tr><tr><th scope="row"><code>interest_frequency</code></th><td>string<br>可选</td><td>默认 at_maturity，到期付息。<div class="parameter-rule">at_maturity · monthly · quarterly · semiannual · annual</div></td></tr><tr><th scope="row"><code>maturity_date</code></th><td>string<br>可选</td><td><div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>notes</code></th><td>string<br>可选</td><td>在 WorthTrail 显示的备注。<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>payout_cash_account_id</code></th><td>string<br>可选</td><td>收取利息及到期款项的现金账户。</td></tr><tr><th scope="row"><code>start_date</code></th><td>string<br>可选</td><td>YYYY-MM-DD，默认今天，不可晚于今天。<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>tags</code></th><td>object<br>可选</td><td>标签用「标签组名称或 ID → 标签名称或 ID」对象传入。用 list_tags 查询，用 save_tag_group 建立缺少的组或标签。null 清除此组，省略的组保留原标签。<div class="parameter-rule">additionalProperties = {&quot;type&quot;: [&quot;string&quot;, &quot;null&quot;]}</div></td></tr><tr><th scope="row"><code>term_days</code></th><td>integer<br>可选</td><td><div class="parameter-rule">maximum = 18250 / minimum = 1</div></td></tr><tr><th scope="row"><code>term_months</code></th><td>integer<br>可选</td><td><div class="parameter-rule">maximum = 600 / minimum = 1</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>可选</td><td>本工具预览返回的确认码。首次请求预览时省略。</td></tr></tbody></table></div><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;open_term_deposit&quot;,
+  &quot;arguments&quot;: {
+    &quot;name&quot;: &quot;Six-month deposit&quot;,
+    &quot;currency&quot;: &quot;USD&quot;,
+    &quot;principal&quot;: 1000,
+    &quot;annual_rate&quot;: 0.02,
+    &quot;term_months&quot;: 6
+  }
+}</code></pre></section>
+<section id="record_liability_increase" class="tool"><h2><code>record_liability_increase</code></h2><p>写入 · 需开启记录并确认预览</p><p>预览新增借款或其他负债增加额。</p><p>返回字段（按记录类型） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">参数</th><th scope="col">类型与必填项</th><th scope="col">含义、默认值与限制</th></tr></thead><tbody><tr><th scope="row"><code>amount</code></th><td>number<br>必填</td><td>新增的欠款金额。<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>liability_id</code></th><td>string<br>必填</td><td>来自 list_liabilities 的有效负债。</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>可选</td><td>发生时间。ISO 8601 未带偏移时按设备本地时间，YYYY-MM-DD 表示当地当天中午。默认当前时间，不可填未来日期。</td></tr><tr><th scope="row"><code>note</code></th><td>string<br>可选</td><td>账本中显示的备注。<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>可选</td><td>本工具预览返回的确认码。首次请求预览时省略。</td></tr></tbody></table></div><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_liability_increase&quot;,
+  &quot;arguments&quot;: {
+    &quot;liability_id&quot;: &quot;00000000-0000-4000-8000-000000000005&quot;,
+    &quot;amount&quot;: 250
+  }
+}</code></pre></section>
+<section id="record_liability_repayment" class="tool"><h2><code>record_liability_repayment</code></h2><p>写入 · 需开启记录并确认预览</p><p>预览一笔还款对负债及可选现金账户的影响。</p><p>返回字段（按记录类型） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">参数</th><th scope="col">类型与必填项</th><th scope="col">含义、默认值与限制</th></tr></thead><tbody><tr><th scope="row"><code>amount</code></th><td>number<br>必填</td><td>实际偿还金额，不能超过欠款。<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>liability_id</code></th><td>string<br>必填</td><td>来自 list_liabilities 的有效负债。</td></tr><tr><th scope="row"><code>cash_account_id</code></th><td>string<br>可选</td><td>支付还款的现金账户。</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>可选</td><td>发生时间。ISO 8601 未带偏移时按设备本地时间，YYYY-MM-DD 表示当地当天中午。默认当前时间，不可填未来日期。</td></tr><tr><th scope="row"><code>note</code></th><td>string<br>可选</td><td>账本中显示的备注。<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>可选</td><td>本工具预览返回的确认码。首次请求预览时省略。</td></tr></tbody></table></div><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_liability_repayment&quot;,
+  &quot;arguments&quot;: {
+    &quot;liability_id&quot;: &quot;00000000-0000-4000-8000-000000000005&quot;,
+    &quot;amount&quot;: 200
+  }
+}</code></pre></section>
+<section id="save_investment_plan" class="tool"><h2><code>save_investment_plan</code></h2><p>写入 · 需开启记录并确认预览</p><p>预览创建或编辑定投计划。新建时提供目标持仓及每期金额或数量。</p><p>返回字段（按记录类型） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">参数</th><th scope="col">类型与必填项</th><th scope="col">含义、默认值与限制</th></tr></thead><tbody><tr><th scope="row"><code>amount</code></th><td>number<br>可选</td><td>每次投入金额，fixed_quantity 模式为每次份额。新建计划必填。<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>amount_mode</code></th><td>string<br>可选</td><td>定额投资（默认），或每次买入固定份额。<div class="parameter-rule">fixed_amount · fixed_quantity</div></td></tr><tr><th scope="row"><code>asset_id</code></th><td>string<br>可选</td><td>定投标的，从 list_positions 获取。新建计划必填。</td></tr><tr><th scope="row"><code>cash_account_id</code></th><td>string<br>可选</td><td>付款的同币种现金账户。编辑时填 null 可取消关联。</td></tr><tr><th scope="row"><code>day_of_month</code></th><td>integer<br>可选</td><td>每月执行日。月份较短时取月末，默认开始日期在月中的日数。<div class="parameter-rule">maximum = 31 / minimum = 1</div></td></tr><tr><th scope="row"><code>end_date</code></th><td>string | null<br>可选</td><td>可选结束日期 YYYY-MM-DD；编辑时传 null 取消结束日期。</td></tr><tr><th scope="row"><code>fixed_price</code></th><td>number<br>可选</td><td>使用固定买入价。手动估值资产必填。<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>frequency</code></th><td>string<br>可选</td><td>新建计划必填。<div class="parameter-rule">daily · weekly · biweekly · monthly</div></td></tr><tr><th scope="row"><code>plan_id</code></th><td>string<br>可选</td><td>需编辑的计划，从 list_recurring_plans 获取。</td></tr><tr><th scope="row"><code>start_date</code></th><td>string<br>可选</td><td>起始日 YYYY-MM-DD，须为今天或之后。新建计划默认今天。<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>time</code></th><td>string<br>可选</td><td>设备本地时间 HH:mm，默认 09:00。<div class="parameter-rule">pattern = &quot;^\\d{2}:\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>weekday</code></th><td>integer<br>可选</td><td>每周或每两周计划的执行日。1 为周日，7 为周六，默认起始日对应的星期。<div class="parameter-rule">maximum = 7 / minimum = 1</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>可选</td><td>本工具预览返回的确认码。首次请求预览时省略。</td></tr></tbody></table></div><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;save_investment_plan&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;,
+    &quot;amount&quot;: 100,
+    &quot;frequency&quot;: &quot;monthly&quot;
+  }
+}</code></pre></section>
+<section id="save_repayment_plan" class="tool"><h2><code>save_repayment_plan</code></h2><p>写入 · 需开启记录并确认预览</p><p>预览创建或编辑还款计划，新计划需提供负债与还款金额。</p><p>返回字段（按记录类型） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">参数</th><th scope="col">类型与必填项</th><th scope="col">含义、默认值与限制</th></tr></thead><tbody><tr><th scope="row"><code>allows_negative_cash</code></th><td>boolean<br>可选</td><td>余额将为负数时仍执行还款，默认 false。</td></tr><tr><th scope="row"><code>amount</code></th><td>number<br>可选</td><td>每次偿还金额，新建计划必填。<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>cash_account_id</code></th><td>string<br>可选</td><td>付款的同币种现金账户。编辑时填 null 可取消关联。</td></tr><tr><th scope="row"><code>day_of_month</code></th><td>integer<br>可选</td><td>每月执行日。月份较短时取月末，默认开始日期在月中的日数。<div class="parameter-rule">maximum = 31 / minimum = 1</div></td></tr><tr><th scope="row"><code>end_date</code></th><td>string | null<br>可选</td><td>可选结束日期 YYYY-MM-DD；编辑时传 null 取消结束日期。</td></tr><tr><th scope="row"><code>frequency</code></th><td>string<br>可选</td><td>新建计划必填。<div class="parameter-rule">daily · weekly · biweekly · monthly</div></td></tr><tr><th scope="row"><code>liability_id</code></th><td>string<br>可选</td><td>从 list_liabilities 获取，新建计划必填。</td></tr><tr><th scope="row"><code>plan_id</code></th><td>string<br>可选</td><td>需编辑的计划，从 list_recurring_plans 获取。</td></tr><tr><th scope="row"><code>start_date</code></th><td>string<br>可选</td><td>起始日 YYYY-MM-DD，须为今天或之后。新建计划默认今天。<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>time</code></th><td>string<br>可选</td><td>设备本地时间 HH:mm，默认 09:00。<div class="parameter-rule">pattern = &quot;^\\d{2}:\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>weekday</code></th><td>integer<br>可选</td><td>每周或每两周计划的执行日。1 为周日，7 为周六，默认起始日对应的星期。<div class="parameter-rule">maximum = 7 / minimum = 1</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>可选</td><td>本工具预览返回的确认码。首次请求预览时省略。</td></tr></tbody></table></div><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;save_repayment_plan&quot;,
+  &quot;arguments&quot;: {
+    &quot;liability_id&quot;: &quot;00000000-0000-4000-8000-000000000005&quot;,
+    &quot;amount&quot;: 200,
+    &quot;frequency&quot;: &quot;monthly&quot;
+  }
+}</code></pre></section>
+<section id="set_liability_balance" class="tool"><h2><code>set_liability_balance</code></h2><p>写入 · 需开启记录并确认预览</p><p>按实际欠款金额预览一次余额校正。</p><p>返回字段（按记录类型） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">参数</th><th scope="col">类型与必填项</th><th scope="col">含义、默认值与限制</th></tr></thead><tbody><tr><th scope="row"><code>balance</code></th><td>number<br>必填</td><td>在该日期的实际欠款额。<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>liability_id</code></th><td>string<br>必填</td><td>从 list_liabilities 获取。</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>可选</td><td>发生时间。ISO 8601 未带偏移时按设备本地时间，YYYY-MM-DD 表示当地当天中午。默认当前时间，不可填未来日期。</td></tr><tr><th scope="row"><code>note</code></th><td>string<br>可选</td><td>账本中显示的备注。<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>可选</td><td>本工具预览返回的确认码。首次请求预览时省略。</td></tr></tbody></table></div><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;set_liability_balance&quot;,
+  &quot;arguments&quot;: {
+    &quot;liability_id&quot;: &quot;00000000-0000-4000-8000-000000000005&quot;,
+    &quot;balance&quot;: 8500
+  }
+}</code></pre></section>
+<section id="set_plan_state" class="tool"><h2><code>set_plan_state</code></h2><p>写入 · 需开启记录并确认预览</p><p>预览暂停、继续或结束指定计划。</p><p>返回字段（按记录类型） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">参数</th><th scope="col">类型与必填项</th><th scope="col">含义、默认值与限制</th></tr></thead><tbody><tr><th scope="row"><code>plan_id</code></th><td>string<br>必填</td><td>从 list_recurring_plans 获取。</td></tr><tr><th scope="row"><code>state</code></th><td>string<br>必填</td><td><div class="parameter-rule">paused · active · ended</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>可选</td><td>本工具预览返回的确认码。首次请求预览时省略。</td></tr></tbody></table></div><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;set_plan_state&quot;,
+  &quot;arguments&quot;: {
+    &quot;plan_id&quot;: &quot;00000000-0000-4000-8000-000000000007&quot;,
+    &quot;state&quot;: &quot;paused&quot;
+  }
+}</code></pre></section>
+<section id="settle_term_deposit" class="tool"><h2><code>settle_term_deposit</code></h2><p>写入 · 需开启记录并确认预览</p><p>预览到期兑付、全部或部分提前支取；部分支取需填写本金。</p><p>返回字段（按记录类型） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">参数</th><th scope="col">类型与必填项</th><th scope="col">含义、默认值与限制</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>必填</td><td>来自 list_term_deposits 的定存 asset_id。</td></tr><tr><th scope="row"><code>kind</code></th><td>string<br>必填</td><td><div class="parameter-rule">maturity · full_withdrawal · partial_withdrawal</div></td></tr><tr><th scope="row"><code>cash_account_id</code></th><td>string<br>可选</td><td>接收款项的同币种现金账户。</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>可选</td><td>发生时间。ISO 8601 未带偏移时按设备本地时间，YYYY-MM-DD 表示当地当天中午。默认当前时间，不可填未来日期。</td></tr><tr><th scope="row"><code>fee</code></th><td>number<br>可选</td><td><div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>interest</code></th><td>number<br>可选</td><td>此次结算收到的利息。<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>note</code></th><td>string<br>可选</td><td>账本中显示的备注。<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>penalty</code></th><td>number<br>可选</td><td>可能发生的提前支取罚金。<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>principal</code></th><td>number<br>可选</td><td>支取的本金，默认全部。partial_withdrawal 时必填。<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>可选</td><td>本工具预览返回的确认码。首次请求预览时省略。</td></tr></tbody></table></div><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;settle_term_deposit&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;,
+    &quot;kind&quot;: &quot;partial_withdrawal&quot;,
+    &quot;principal&quot;: 100
+  }
+}</code></pre></section>
+<section id="update_liability" class="tool"><h2><code>update_liability</code></h2><p>写入 · 需开启记录并确认预览</p><p>预览更改负债名称、开始日期、备注或标签。</p><p>返回字段（按记录类型） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">参数</th><th scope="col">类型与必填项</th><th scope="col">含义、默认值与限制</th></tr></thead><tbody><tr><th scope="row"><code>liability_id</code></th><td>string<br>必填</td><td>从 list_liabilities 获取。</td></tr><tr><th scope="row"><code>name</code></th><td>string<br>可选</td><td>新名称。<div class="parameter-rule">maxLength = 100 / minLength = 1</div></td></tr><tr><th scope="row"><code>notes</code></th><td>string<br>可选</td><td>在 WorthTrail 显示的备注。<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>start_date</code></th><td>string<br>可选</td><td>期初欠款开始时间，ISO 8601 或 YYYY-MM-DD（当地中午）。省略时保留原值。不得晚于现在、第一笔后续流水或自动还款开始时间。</td></tr><tr><th scope="row"><code>tags</code></th><td>object<br>可选</td><td>标签用「标签组名称或 ID → 标签名称或 ID」对象传入。用 list_tags 查询，用 save_tag_group 建立缺少的组或标签。null 清除此组，省略的组保留原标签。<div class="parameter-rule">additionalProperties = {&quot;type&quot;: [&quot;string&quot;, &quot;null&quot;]}</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>可选</td><td>本工具预览返回的确认码。首次请求预览时省略。</td></tr></tbody></table></div><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;update_liability&quot;,
+  &quot;arguments&quot;: {
+    &quot;liability_id&quot;: &quot;00000000-0000-4000-8000-000000000005&quot;,
+    &quot;name&quot;: &quot;Home loan&quot;
+  }
+}</code></pre></section><section><h2>延伸阅读</h2><ul><li><a href="/zh/mcp/tools/">WorthTrail MCP 工具参考</a></li><li><a href="/zh/mcp/">用 MCP 查询资产、预览并录入投资交易</a></li><li><a href="/zh/changelog/">投资记账与 MCP 更新记录</a></li></ul></section>
+    <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/cn/app/id6777620163">前往 App Store 下载</a></p>
+  </div>
+</main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://apps.apple.com/cn/app/id6777620163" rel="noopener">App Store</a>
+        <a href="/zh/">概览</a>
+        <a href="/zh/faq/">常见问题</a>
+        <a href="/zh/vs/">对比评测</a>
+        <a href="/zh/mcp/">本地 MCP</a>
+        <a href="/zh/privacy/">隐私政策</a>
+        <a href="/zh/support/">支持</a>
+        <a href="/zh/mcp/tools/">MCP 工具参考</a>
+        <a href="/zh/changelog/">版本更新</a>
+        <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
+      </div>
+      <p class="disclaimer">WorthTrail 仅用于个人资产记录与分析，不提供任何投资建议。市场数据可能存在延迟、不完整或不准确，请以您的实际账户及官方账单为准。</p>
+    </div>
+  </footer>
+</body></html>

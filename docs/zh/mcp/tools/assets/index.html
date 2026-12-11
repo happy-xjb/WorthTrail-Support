@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>持仓、现金账户与标签 | WorthTrail MCP 工具参考</title>
+  <meta name="description" content="本页列出持仓、现金账户与标签工具的权限、入参、结果和调用示例。">
+  <link rel="canonical" href="https://worthtrail.app/zh/mcp/tools/assets/">
+  <link rel="alternate" hreflang="en" href="https://worthtrail.app/mcp/tools/assets/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/mcp/tools/assets/">
+  <link rel="alternate" hreflang="x-default" href="https://worthtrail.app/mcp/tools/assets/">
+  <link rel="icon" type="image/png" href="/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:title" content="持仓、现金账户与标签 | WorthTrail MCP 工具参考">
+  <meta property="og:description" content="本页列出持仓、现金账户与标签工具的权限、入参、结果和调用示例。">
+  <meta property="og:url" content="https://worthtrail.app/zh/mcp/tools/assets/">
+  <meta property="og:image" content="https://worthtrail.app/assets/screens/zh-overview.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="持仓、现金账户与标签 | WorthTrail MCP 工具参考">
+  <meta name="twitter:description" content="本页列出持仓、现金账户与标签工具的权限、入参、结果和调用示例。">
+  <meta name="twitter:image" content="https://worthtrail.app/assets/screens/zh-overview.webp">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "持仓、现金账户与标签",
+      "description": "本页列出持仓、现金账户与标签工具的权限、入参、结果和调用示例。",
+      "inLanguage": "zh-Hans",
+      "@id": "https://worthtrail.app/zh/mcp/tools/assets/#article",
+      "mainEntityOfPage": {
+        "@id": "https://worthtrail.app/zh/mcp/tools/assets/#page"
+      },
+      "author": {
+        "@id": "https://worthtrail.app/#publisher"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "概览",
+          "item": "https://worthtrail.app/zh/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "本地 MCP",
+          "item": "https://worthtrail.app/zh/mcp/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "工具参考",
+          "item": "https://worthtrail.app/zh/mcp/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "持仓、现金账户与标签",
+          "item": "https://worthtrail.app/zh/mcp/tools/assets/"
+        }
+      ],
+      "@id": "https://worthtrail.app/zh/mcp/tools/assets/#breadcrumbs"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://worthtrail.app/zh/mcp/tools/assets/#page",
+      "url": "https://worthtrail.app/zh/mcp/tools/assets/",
+      "name": "持仓、现金账户与标签 | WorthTrail MCP 工具参考",
+      "description": "本页列出持仓、现金账户与标签工具的权限、入参、结果和调用示例。",
+      "inLanguage": "zh-Hans",
+      "isPartOf": {
+        "@id": "https://worthtrail.app/#website"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      },
+      "breadcrumb": {
+        "@id": "https://worthtrail.app/zh/mcp/tools/assets/#breadcrumbs"
+      }
+    }
+  ]
+}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="/zh/">
+        <img src="/assets/icon-192.png" alt="WorthTrail 图标" width="28" height="28">
+        <span>WorthTrail</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="/zh/">概览</a>
+        <a href="/zh/faq/">常见问题</a>
+        <a href="/zh/vs/">对比评测</a>
+        <a href="/zh/mcp/">本地 MCP</a>
+        <a href="/zh/support/">支持</a>
+        <a href="/zh/privacy/">隐私政策</a>
+        <details class="lang-menu">
+          <summary aria-label="语言">简中 &#9662;</summary>
+          <div class="lang-menu-panel">
+            <a href="/mcp/tools/assets/"><span>English</span><span class="lang-code">EN</span></a>
+            <a href="/zh/mcp/tools/assets/" aria-current="true"><span>简体中文</span><span class="lang-code">简中</span></a>
+          </div>
+        </details>
+        <a class="nav-cta" href="https://apps.apple.com/cn/app/id6777620163" rel="noopener">App Store</a>
+      </nav>
+      <details class="mobile-nav">
+        <summary>菜单</summary>
+        <div class="mobile-menu-panel">
+          <a href="/zh/">概览</a>
+          <a href="/zh/faq/">常见问题</a>
+          <a href="/zh/vs/">产品对比</a>
+          <a href="/zh/mcp/">本地 MCP 服务</a>
+          <a href="/zh/support/">支持</a>
+          <a href="/zh/privacy/">隐私政策</a>
+          <details class="mobile-lang">
+            <summary>语言 · 简体中文</summary>
+            <div class="mobile-lang-grid">
+              <a href="/mcp/tools/assets/">English</a>
+              <a href="/zh/mcp/tools/assets/" aria-current="true">简体中文</a>
+            </div>
+          </details>
+          <a class="btn btn-primary" href="https://apps.apple.com/cn/app/id6777620163" rel="noopener">前往 App Store 下载</a>
+        </div>
+      </details>
+    </div>
+  </header>
+<div class="container-narrow crumbs"><a href="/zh/">概览</a> / <a href="/zh/mcp/">本地 MCP</a> / <a href="/zh/mcp/tools/">工具参考</a> / <span aria-current="page">持仓、现金账户与标签</span></div>
+<main>
+  <header class="hero"><div class="hero-compact">
+    <h1>持仓、现金账户与标签</h1>
+    <p class="lead">本页列出持仓、现金账户与标签工具的权限、入参、结果和调用示例。 核对版本 v1.4.69。先读<a href="/zh/mcp/tools/#protocol">通用权限、结果、错误和重试规则</a>。</p>
+  </div></header>
+  <div class="page-sections container-narrow"><section><h2>本页工具</h2><ul class="tool-index"><li><a href="#add_cash_account"><code>add_cash_account</code></a></li><li><a href="#add_manual_asset"><code>add_manual_asset</code></a></li><li><a href="#add_market_asset"><code>add_market_asset</code></a></li><li><a href="#add_market_assets"><code>add_market_assets</code></a></li><li><a href="#close_position"><code>close_position</code></a></li><li><a href="#delete_asset"><code>delete_asset</code></a></li><li><a href="#delete_asset_price"><code>delete_asset_price</code></a></li><li><a href="#delete_tag_group"><code>delete_tag_group</code></a></li><li><a href="#list_asset_prices"><code>list_asset_prices</code></a></li><li><a href="#list_closed_positions"><code>list_closed_positions</code></a></li><li><a href="#list_deleted_records"><code>list_deleted_records</code></a></li><li><a href="#list_tags"><code>list_tags</code></a></li><li><a href="#record_asset_price"><code>record_asset_price</code></a></li><li><a href="#save_tag_group"><code>save_tag_group</code></a></li><li><a href="#search_assets"><code>search_assets</code></a></li><li><a href="#update_asset"><code>update_asset</code></a></li><li><a href="#update_closing_record"><code>update_closing_record</code></a></li></ul></section><section id="add_cash_account" class="tool"><h2><code>add_cash_account</code></h2><p>写入 · 需开启记录并确认预览</p><p>预览按币种和期初余额建立现金账户，成功返回 asset_id。</p><p>返回字段（按记录类型） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code> · <code>asset_id</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">参数</th><th scope="col">类型与必填项</th><th scope="col">含义、默认值与限制</th></tr></thead><tbody><tr><th scope="row"><code>balance</code></th><td>number<br>必填</td><td>该币种的余额。</td></tr><tr><th scope="row"><code>currency</code></th><td>string<br>必填</td><td>ISO 币种代码，例如 CNY 或 USD。</td></tr><tr><th scope="row"><code>name</code></th><td>string<br>必填</td><td>账户名称。<div class="parameter-rule">maxLength = 100 / minLength = 1</div></td></tr><tr><th scope="row"><code>date</code></th><td>string<br>可选</td><td>发生时间。ISO 8601 未带偏移时按设备本地时间，YYYY-MM-DD 表示当地当天中午。默认当前时间，不可填未来日期。</td></tr><tr><th scope="row"><code>notes</code></th><td>string<br>可选</td><td>在 WorthTrail 显示的备注。<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>tags</code></th><td>object<br>可选</td><td>标签用「标签组名称或 ID → 标签名称或 ID」对象传入。用 list_tags 查询，用 save_tag_group 建立缺少的组或标签。null 清除此组，省略的组保留原标签。<div class="parameter-rule">additionalProperties = {&quot;type&quot;: [&quot;string&quot;, &quot;null&quot;]}</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>可选</td><td>本工具预览返回的确认码。首次请求预览时省略。</td></tr></tbody></table></div><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;add_cash_account&quot;,
+  &quot;arguments&quot;: {
+    &quot;name&quot;: &quot;Broker A cash&quot;,
+    &quot;currency&quot;: &quot;USD&quot;,
+    &quot;balance&quot;: 2500
+  }
+}</code></pre></section>
+<section id="add_manual_asset" class="tool"><h2><code>add_manual_asset</code></h2><p>写入 · 需开启记录并确认预览</p><p>预览建立手动估值资产，成功返回 asset_id。</p><p>返回字段（按记录类型） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code> · <code>asset_id</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">参数</th><th scope="col">类型与必填项</th><th scope="col">含义、默认值与限制</th></tr></thead><tbody><tr><th scope="row"><code>currency</code></th><td>string<br>必填</td><td>ISO 币种代码。</td></tr><tr><th scope="row"><code>name</code></th><td>string<br>必填</td><td>资产名称。<div class="parameter-rule">maxLength = 100 / minLength = 1</div></td></tr><tr><th scope="row"><code>price</code></th><td>number<br>必填</td><td>当前单位估值。<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>quantity</code></th><td>number<br>必填</td><td>持有数量。单项资产可填 1。<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>average_cost</code></th><td>number<br>可选</td><td>可选的单位成本。<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>date</code></th><td>string<br>可选</td><td>发生时间。ISO 8601 未带偏移时按设备本地时间，YYYY-MM-DD 表示当地当天中午。默认当前时间，不可填未来日期。</td></tr><tr><th scope="row"><code>notes</code></th><td>string<br>可选</td><td>在 WorthTrail 显示的备注。<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>symbol</code></th><td>string<br>可选</td><td>简码，默认使用名称。<div class="parameter-rule">maxLength = 20</div></td></tr><tr><th scope="row"><code>tags</code></th><td>object<br>可选</td><td>标签用「标签组名称或 ID → 标签名称或 ID」对象传入。用 list_tags 查询，用 save_tag_group 建立缺少的组或标签。null 清除此组，省略的组保留原标签。<div class="parameter-rule">additionalProperties = {&quot;type&quot;: [&quot;string&quot;, &quot;null&quot;]}</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>可选</td><td>本工具预览返回的确认码。首次请求预览时省略。</td></tr></tbody></table></div><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;add_manual_asset&quot;,
+  &quot;arguments&quot;: {
+    &quot;name&quot;: &quot;Property&quot;,
+    &quot;currency&quot;: &quot;USD&quot;,
+    &quot;quantity&quot;: 1,
+    &quot;price&quot;: 200000
+  }
+}</code></pre></section>
+<section id="add_market_asset" class="tool"><h2><code>add_market_asset</code></h2><p>写入 · 需开启记录并确认预览</p><p>使用 search_assets 的结果建仓，可预览同代码已有持仓和含费成本；提交成功返回 asset_id。</p><p>返回字段（按记录类型） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code> · <code>asset_id</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">参数</th><th scope="col">类型与必填项</th><th scope="col">含义、默认值与限制</th></tr></thead><tbody><tr><th scope="row"><code>quantity</code></th><td>number<br>必填</td><td>持仓份额或数量。<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>result_id</code></th><td>string<br>必填</td><td>search_assets 返回的结果 ID，例如 yahooFinance-ETN。</td></tr><tr><th scope="row"><code>allow_duplicate</code></th><td>boolean<br>可选</td><td>默认 false，拒绝新增相同标的。true 允许新建独立持仓，例如同一标的分属两家券商。</td></tr><tr><th scope="row"><code>average_cost</code></th><td>number<br>可选</td><td>资产原币的单位成本。没有成本时不统计该持仓的成本盈亏。关联现金账户时必填，作为成交价。<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>cash_account_id</code></th><td>string<br>可选</td><td>支付建仓款的同币种现金账户。</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>可选</td><td>开始持有的时间。可用 ISO 8601 或 YYYY-MM-DD（当地中午），默认当前时间。</td></tr><tr><th scope="row"><code>fee</code></th><td>number<br>可选</td><td>资产原币的建仓手续费，计入初始成本与现金支出。需要 average_cost。<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>name</code></th><td>string<br>可选</td><td>自定义显示名称，省略时显示行情源名称。<div class="parameter-rule">maxLength = 100</div></td></tr><tr><th scope="row"><code>notes</code></th><td>string<br>可选</td><td>在 WorthTrail 显示的备注。<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>tags</code></th><td>object<br>可选</td><td>标签用「标签组名称或 ID → 标签名称或 ID」对象传入。用 list_tags 查询，用 save_tag_group 建立缺少的组或标签。null 清除此组，省略的组保留原标签。<div class="parameter-rule">additionalProperties = {&quot;type&quot;: [&quot;string&quot;, &quot;null&quot;]}</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>可选</td><td>本工具预览返回的确认码。首次请求预览时省略。</td></tr></tbody></table></div><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;add_market_asset&quot;,
+  &quot;arguments&quot;: {
+    &quot;result_id&quot;: &quot;yahooFinance-ETN&quot;,
+    &quot;quantity&quot;: 5,
+    &quot;average_cost&quot;: 80
+  }
+}</code></pre></section>
+<section id="add_market_assets" class="tool"><h2><code>add_market_assets</code></h2><p>写入 · 需开启记录并确认预览</p><p>一次预检并添加最多 50 笔行情持仓，成功返回 asset_ids。交易流水另用交易批量工具。明细未通过时返回 rejected 和逐行结果，不发确认码。</p><p>返回字段（按记录类型） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code> · <code>asset_ids</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">参数</th><th scope="col">类型与必填项</th><th scope="col">含义、默认值与限制</th></tr></thead><tbody><tr><th scope="row"><code>items</code></th><td>array[object]<br>必填</td><td><div class="parameter-rule">maxItems = 50 / minItems = 1</div></td></tr><tr><th scope="row"><code>items[].quantity</code></th><td>number<br>必填</td><td>持仓份额或数量。<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>items[].result_id</code></th><td>string<br>必填</td><td>search_assets 返回的结果 ID，例如 yahooFinance-ETN。</td></tr><tr><th scope="row"><code>items[].allow_duplicate</code></th><td>boolean<br>可选</td><td>默认 false，拒绝新增相同标的。true 允许新建独立持仓，例如同一标的分属两家券商。</td></tr><tr><th scope="row"><code>items[].average_cost</code></th><td>number<br>可选</td><td>资产原币的单位成本。没有成本时不统计该持仓的成本盈亏。关联现金账户时必填，作为成交价。<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>items[].cash_account_id</code></th><td>string<br>可选</td><td>支付建仓款的同币种现金账户。</td></tr><tr><th scope="row"><code>items[].date</code></th><td>string<br>可选</td><td>开始持有的时间。可用 ISO 8601 或 YYYY-MM-DD（当地中午），默认当前时间。</td></tr><tr><th scope="row"><code>items[].fee</code></th><td>number<br>可选</td><td>资产原币的建仓手续费，计入初始成本与现金支出。需要 average_cost。<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>items[].name</code></th><td>string<br>可选</td><td>自定义显示名称，省略时显示行情源名称。<div class="parameter-rule">maxLength = 100</div></td></tr><tr><th scope="row"><code>items[].notes</code></th><td>string<br>可选</td><td>在 WorthTrail 显示的备注。<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>items[].tags</code></th><td>object<br>可选</td><td>标签用「标签组名称或 ID → 标签名称或 ID」对象传入。用 list_tags 查询，用 save_tag_group 建立缺少的组或标签。null 清除此组，省略的组保留原标签。<div class="parameter-rule">additionalProperties = {&quot;type&quot;: [&quot;string&quot;, &quot;null&quot;]}</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>可选</td><td>本工具预览返回的确认码。首次请求预览时省略。</td></tr></tbody></table></div><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;add_market_assets&quot;,
+  &quot;arguments&quot;: {
+    &quot;items&quot;: [
+      {
+        &quot;result_id&quot;: &quot;yahooFinance-ETN&quot;,
+        &quot;quantity&quot;: 5,
+        &quot;average_cost&quot;: 80
+      }
+    ]
+  }
+}</code></pre></section>
+<section id="close_position" class="tool"><h2><code>close_position</code></h2><p>写入 · 需开启记录并确认预览</p><p>预览平掉整笔持仓及可选现金结算，成交日期不可早于最近一次交易。</p><p>返回字段（按记录类型） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">参数</th><th scope="col">类型与必填项</th><th scope="col">含义、默认值与限制</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>必填</td><td>来自 list_positions 的未平仓持仓，不包括现金和定存。</td></tr><tr><th scope="row"><code>cash_account_id</code></th><td>string<br>可选</td><td>收取款项的同币种现金账户。</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>可选</td><td>发生时间。ISO 8601 未带偏移时按设备本地时间，YYYY-MM-DD 表示当地当天中午。默认当前时间，不可填未来日期。</td></tr><tr><th scope="row"><code>fee</code></th><td>number<br>可选</td><td>持仓原币的平仓费用。<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>note</code></th><td>string<br>可选</td><td>账本中显示的备注。<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>price</code></th><td>number<br>可选</td><td>单位成交价，默认当前价格。<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>可选</td><td>本工具预览返回的确认码。首次请求预览时省略。</td></tr></tbody></table></div><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;close_position&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;,
+    &quot;price&quot;: 130
+  }
+}</code></pre></section>
+<section id="delete_asset" class="tool"><h2><code>delete_asset</code></h2><p>写入 · 需开启记录并确认预览</p><p>预览删除持仓、现金或定存及其历史记录。不可撤销。</p><p>返回字段（按记录类型） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">参数</th><th scope="col">类型与必填项</th><th scope="col">含义、默认值与限制</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>必填</td><td>从 list_positions 获取。</td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>可选</td><td>本工具预览返回的确认码。首次请求预览时省略。</td></tr></tbody></table></div><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;delete_asset&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;
+  }
+}</code></pre></section>
+<section id="delete_asset_price" class="tool"><h2><code>delete_asset_price</code></h2><p>写入 · 需开启记录并确认预览</p><p>预览删除指定资产的一笔手动估值。</p><p>返回字段（按记录类型） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">参数</th><th scope="col">类型与必填项</th><th scope="col">含义、默认值与限制</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>必填</td><td>手动估值资产的 ID。</td></tr><tr><th scope="row"><code>record_id</code></th><td>string<br>必填</td><td>从 list_asset_prices 获取。</td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>可选</td><td>本工具预览返回的确认码。首次请求预览时省略。</td></tr></tbody></table></div><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;delete_asset_price&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;,
+    &quot;record_id&quot;: &quot;00000000-0000-4000-8000-000000000004&quot;
+  }
+}</code></pre></section>
+<section id="delete_tag_group" class="tool"><h2><code>delete_tag_group</code></h2><p>写入 · 需开启记录并确认预览</p><p>预览删除标签组及其在资产和负债上的标签关联，不可撤销。</p><p>返回字段（按记录类型） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">参数</th><th scope="col">类型与必填项</th><th scope="col">含义、默认值与限制</th></tr></thead><tbody><tr><th scope="row"><code>group_id</code></th><td>string<br>必填</td><td>从 list_tags 获取。</td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>可选</td><td>本工具预览返回的确认码。首次请求预览时省略。</td></tr></tbody></table></div><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;delete_tag_group&quot;,
+  &quot;arguments&quot;: {
+    &quot;group_id&quot;: &quot;00000000-0000-4000-8000-000000000006&quot;
+  }
+}</code></pre></section>
+<section id="list_asset_prices" class="tool"><h2><code>list_asset_prices</code></h2><p>读取 · 需开启 Agent 访问并解锁</p><p>返回手动估值记录的价格、日期和 ID。</p><p>返回字段（按记录类型） · <code>asset</code> · <code>currency</code> · <code>current_price</code> · <code>prices</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">参数</th><th scope="col">类型与必填项</th><th scope="col">含义、默认值与限制</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>必填</td><td>来自 list_positions 的手动估值持仓。</td></tr></tbody></table></div><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;list_asset_prices&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;
+  }
+}</code></pre></section>
+<section id="list_closed_positions" class="tool"><h2><code>list_closed_positions</code></h2><p>读取 · 需开启 Agent 访问并解锁</p><p>分页返回已平仓持仓与已结清定存，含结算日期和可用的已实现盈亏。</p><p>返回字段（按记录类型） · <code>positions</code> · <code>next_offset</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">参数</th><th scope="col">类型与必填项</th><th scope="col">含义、默认值与限制</th></tr></thead><tbody><tr><th scope="row"><code>end_date</code></th><td>string<br>可选</td><td>仅返回此日或之前平仓的记录。<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>limit</code></th><td>integer<br>可选</td><td>默认 200。<div class="parameter-rule">maximum = 2000 / minimum = 1</div></td></tr><tr><th scope="row"><code>offset</code></th><td>integer<br>可选</td><td>翻页时要跳过的行数，默认 0。<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>start_date</code></th><td>string<br>可选</td><td>仅返回此日或之后平仓的记录。<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr></tbody></table></div><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;list_closed_positions&quot;,
+  &quot;arguments&quot;: {
+    &quot;limit&quot;: 10
+  }
+}</code></pre></section>
+<section id="list_deleted_records" class="tool"><h2><code>list_deleted_records</code></h2><p>读取 · 需开启 Agent 访问并解锁</p><p>分页返回已删除资产与负债及关联记录。</p><p>返回字段（按记录类型） · <code>records</code> · <code>next_offset</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">参数</th><th scope="col">类型与必填项</th><th scope="col">含义、默认值与限制</th></tr></thead><tbody><tr><th scope="row"><code>limit</code></th><td>integer<br>可选</td><td>默认 200。<div class="parameter-rule">maximum = 2000 / minimum = 1</div></td></tr><tr><th scope="row"><code>offset</code></th><td>integer<br>可选</td><td>翻页时要跳过的行数，默认 0。<div class="parameter-rule">minimum = 0</div></td></tr></tbody></table></div><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;list_deleted_records&quot;,
+  &quot;arguments&quot;: {
+    &quot;limit&quot;: 10
+  }
+}</code></pre></section>
+<section id="list_tags" class="tool"><h2><code>list_tags</code></h2><p>读取 · 需开启 Agent 访问并解锁</p><p>返回标签组与标签的名称和 ID，用于按券商或账户分组。</p><p>返回字段（按记录类型） · <code>groups</code></p><p>无输入参数。</p><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;list_tags&quot;,
+  &quot;arguments&quot;: {}
+}</code></pre></section>
+<section id="record_asset_price" class="tool"><h2><code>record_asset_price</code></h2><p>写入 · 需开启记录并确认预览</p><p>预览指定日期的手动估值。最新日期的估值可成为当前价格。</p><p>返回字段（按记录类型） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">参数</th><th scope="col">类型与必填项</th><th scope="col">含义、默认值与限制</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>必填</td><td>来自 list_positions 的手动估值持仓。</td></tr><tr><th scope="row"><code>price</code></th><td>number<br>必填</td><td>资产原币的单位估值。<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>date</code></th><td>string<br>可选</td><td>YYYY-MM-DD，默认今天，不得早于建仓日或晚于今天。<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>可选</td><td>本工具预览返回的确认码。首次请求预览时省略。</td></tr></tbody></table></div><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_asset_price&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;,
+    &quot;price&quot;: 205000
+  }
+}</code></pre></section>
+<section id="save_tag_group" class="tool"><h2><code>save_tag_group</code></h2><p>写入 · 需开启记录并确认预览</p><p>预览创建或修改标签组及其有序标签列表。</p><p>返回字段（按记录类型） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">参数</th><th scope="col">类型与必填项</th><th scope="col">含义、默认值与限制</th></tr></thead><tbody><tr><th scope="row"><code>name</code></th><td>string<br>必填</td><td>标签组名称，例如账户、风险等级。<div class="parameter-rule">maxLength = 50 / minLength = 1</div></td></tr><tr><th scope="row"><code>tags</code></th><td>array[string]<br>必填</td><td>按显示顺序填写的组内标签。<div class="parameter-rule">maxItems = 50 / minItems = 1</div></td></tr><tr><th scope="row"><code>group_id</code></th><td>string<br>可选</td><td>要编辑的标签组，从 list_tags 获取。</td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>可选</td><td>本工具预览返回的确认码。首次请求预览时省略。</td></tr></tbody></table></div><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;save_tag_group&quot;,
+  &quot;arguments&quot;: {
+    &quot;name&quot;: &quot;Broker&quot;,
+    &quot;tags&quot;: [
+      &quot;Broker A&quot;,
+      &quot;Broker B&quot;
+    ]
+  }
+}</code></pre></section>
+<section id="search_assets" class="tool"><h2><code>search_assets</code></h2><p>读取 · 需开启 Agent 访问并解锁</p><p>返回行情源中的候选标的及 result_id，按代码精确匹配排序，可筛选来源、币种。</p><p>返回字段（按记录类型） · <code>results</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">参数</th><th scope="col">类型与必填项</th><th scope="col">含义、默认值与限制</th></tr></thead><tbody><tr><th scope="row"><code>query</code></th><td>string<br>必填</td><td>证券代码或名称，例如 AAPL 或贵州茅台。<div class="parameter-rule">maxLength = 100 / minLength = 1</div></td></tr><tr><th scope="row"><code>currency</code></th><td>string<br>可选</td><td>可选，筛选搜索结果的币种。</td></tr><tr><th scope="row"><code>source</code></th><td>string<br>可选</td><td>限定查询的行情源。<div class="parameter-rule">yahooFinance · webull · binance · okx · twse · sinaFinance · bankWealth</div></td></tr></tbody></table></div><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;search_assets&quot;,
+  &quot;arguments&quot;: {
+    &quot;query&quot;: &quot;AAPL&quot;,
+    &quot;currency&quot;: &quot;USD&quot;
+  }
+}</code></pre></section>
+<section id="update_asset" class="tool"><h2><code>update_asset</code></h2><p>写入 · 需开启记录并确认预览</p><p>预览调整持仓名称、标签、备注或开始日期。</p><p>返回字段（按记录类型） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">参数</th><th scope="col">类型与必填项</th><th scope="col">含义、默认值与限制</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>必填</td><td>从 list_positions 获取。</td></tr><tr><th scope="row"><code>added_date</code></th><td>string<br>可选</td><td>开始持有资产或记录现金余额的时间。ISO 8601 或 YYYY-MM-DD（当地中午）。可提前，往后调整不能越过首笔相关交易。改变开始时间不会移动开仓成交，后者需用 update_transaction 修改。</td></tr><tr><th scope="row"><code>name</code></th><td>string<br>可选</td><td>新名称。行情资产传空字符串可恢复行情源名称。<div class="parameter-rule">maxLength = 100</div></td></tr><tr><th scope="row"><code>notes</code></th><td>string<br>可选</td><td>在 WorthTrail 显示的备注。<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>tags</code></th><td>object<br>可选</td><td>标签用「标签组名称或 ID → 标签名称或 ID」对象传入。用 list_tags 查询，用 save_tag_group 建立缺少的组或标签。null 清除此组，省略的组保留原标签。<div class="parameter-rule">additionalProperties = {&quot;type&quot;: [&quot;string&quot;, &quot;null&quot;]}</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>可选</td><td>本工具预览返回的确认码。首次请求预览时省略。</td></tr></tbody></table></div><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;update_asset&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;,
+    &quot;name&quot;: &quot;Broker A holding&quot;
+  }
+}</code></pre></section>
+<section id="update_closing_record" class="tool"><h2><code>update_closing_record</code></h2><p>写入 · 需开启记录并确认预览</p><p>编辑已平仓持仓的价格、手续费、日期或备注，预览已实现盈亏和关联现金的变化。</p><p>返回字段（按记录类型） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">参数</th><th scope="col">类型与必填项</th><th scope="col">含义、默认值与限制</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>必填</td><td>来自 list_closed_positions 的已平仓持仓。</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>可选</td><td>发生时间。ISO 8601 未带偏移时按设备本地时间，YYYY-MM-DD 表示当地当天中午。默认当前时间，不可填未来日期。</td></tr><tr><th scope="row"><code>fee</code></th><td>number | null<br>可选</td><td>持仓原币的新平仓费用，传 null 清除。仅在存在平仓成交时适用。<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>note</code></th><td>string<br>可选</td><td>账本中显示的备注。<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>price</code></th><td>number<br>可选</td><td>持仓原币的新平仓单价。<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>可选</td><td>本工具预览返回的确认码。首次请求预览时省略。</td></tr></tbody></table></div><h3>调用示例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;update_closing_record&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;,
+    &quot;fee&quot;: 2
+  }
+}</code></pre></section><section><h2>延伸阅读</h2><ul><li><a href="/zh/mcp/tools/">WorthTrail MCP 工具参考</a></li><li><a href="/zh/mcp/">用 MCP 查询资产、预览并录入投资交易</a></li><li><a href="/zh/changelog/">投资记账与 MCP 更新记录</a></li></ul></section>
+    <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/cn/app/id6777620163">前往 App Store 下载</a></p>
+  </div>
+</main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://apps.apple.com/cn/app/id6777620163" rel="noopener">App Store</a>
+        <a href="/zh/">概览</a>
+        <a href="/zh/faq/">常见问题</a>
+        <a href="/zh/vs/">对比评测</a>
+        <a href="/zh/mcp/">本地 MCP</a>
+        <a href="/zh/privacy/">隐私政策</a>
+        <a href="/zh/support/">支持</a>
+        <a href="/zh/mcp/tools/">MCP 工具参考</a>
+        <a href="/zh/changelog/">版本更新</a>
+        <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
+      </div>
+      <p class="disclaimer">WorthTrail 仅用于个人资产记录与分析，不提供任何投资建议。市场数据可能存在延迟、不完整或不准确，请以您的实际账户及官方账单为准。</p>
+    </div>
+  </footer>
+</body></html>

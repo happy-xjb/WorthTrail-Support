@@ -1,5 +1,4 @@
-#!/usr/bin/env python3
-"""Static site generator for worthtrail.app (14 languages × 6 pages = 84 pages).
+"""Static site generator for worthtrail.app.
 
 Zero external dependencies. Reads content/<lang>.json and writes static HTML
 pages, robots.txt, and sitemap.xml into docs/.
@@ -12,7 +11,16 @@ import json
 import pathlib
 import sys
 import urllib.parse
-from datetime import date
+
+from public_docs import (
+    breadcrumb_html,
+    load_articles,
+    plain_text,
+    related_section,
+    render_body,
+    render_llms,
+    sections_html,
+)
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CONTENT_DIR = ROOT / "content"
@@ -21,8 +29,9 @@ DOCS_DIR = ROOT / "docs"
 SITE_ORIGIN = "https://worthtrail.app"
 APP_STORE_URL = "https://apps.apple.com/app/id6777620163"
 SUPPORT_EMAIL = "support@worthtrail.app"
-GITHUB_REPO_URL = "https://github.com/happy-xjb/WorthTrail-Support"
-LASTMOD = "2026-12-10"
+RELEASE = json.loads((CONTENT_DIR / "release.json").read_text())
+PRODUCT_ID = SITE_ORIGIN + "/#application"
+PUBLISHER_ID = SITE_ORIGIN + "/#publisher"
 
 LANGUAGES = [
     {"id": "en", "prefix": "", "hreflang": "en", "html_lang": "en", "name": "English", "short": "EN", "screen": "en"},
@@ -55,6 +64,12 @@ def page_path(lang_cfg: dict, page: str) -> str:
     return f"{prefix}/{page}/"
 
 
+def store_url(cfg: dict) -> str:
+    if cfg["id"] == "zh-Hans":
+        return "https://apps.apple.com/cn/app/id6777620163"
+    return APP_STORE_URL
+
+
 def page_url(lang_cfg: dict, page: str) -> str:
     return f"{SITE_ORIGIN}{page_path(lang_cfg, page)}"
 
@@ -64,16 +79,21 @@ def output_file(lang_cfg: dict, page: str) -> pathlib.Path:
     return DOCS_DIR / rel / "index.html" if rel else DOCS_DIR / "index.html"
 
 
+def translations(page: str) -> list[dict]:
+    if page in PAGES:
+        return LANGUAGES
+    return LANGUAGES[:1] if page.startswith("vs/") else LANGUAGES[:2]
+
+
+def alternates(page: str) -> dict[str, str]:
+    result = {c["hreflang"]: page_url(c, page) for c in translations(page)}
+    result["x-default"] = page_url(LANGUAGES[0], page)
+    return result
+
+
 def render_hreflangs(page: str) -> str:
-    lines = []
-    for cfg in LANGUAGES:
-        lines.append(
-            f'  <link rel="alternate" hreflang="{cfg["hreflang"]}" href="{page_url(cfg, page)}">'
-        )
-    lines.append(
-        f'  <link rel="alternate" hreflang="x-default" href="{page_url(LANGUAGES[0], page)}">'
-    )
-    return "\n".join(lines)
+    return "\n".join(f'  <link rel="alternate" hreflang="{lang}" href="{url}">'
+                     for lang, url in alternates(page).items())
 
 
 def render_header(lang_cfg: dict, data: dict, current_page: str) -> str:
@@ -85,7 +105,7 @@ def render_header(lang_cfg: dict, data: dict, current_page: str) -> str:
 
     desktop_langs = []
     mobile_langs = []
-    for cfg in LANGUAGES:
+    for cfg in translations(current_page):
         is_cur = ' aria-current="true"' if cfg["id"] == lang_cfg["id"] else ""
         href = page_path(cfg, current_page)
         desktop_langs.append(
@@ -114,7 +134,7 @@ def render_header(lang_cfg: dict, data: dict, current_page: str) -> str:
 {chr(10).join(desktop_langs)}
           </div>
         </details>
-        <a class="nav-cta" href="{APP_STORE_URL}" rel="noopener">App Store</a>
+        <a class="nav-cta" href="{store_url(lang_cfg)}" rel="noopener">App Store</a>
       </nav>
       <details class="mobile-nav">
         <summary>{e(nav['menu'])}</summary>
@@ -131,7 +151,7 @@ def render_header(lang_cfg: dict, data: dict, current_page: str) -> str:
 {chr(10).join(mobile_langs)}
             </div>
           </details>
-          <a class="btn btn-primary" href="{APP_STORE_URL}" rel="noopener">{e(nav['download_cta'])}</a>
+          <a class="btn btn-primary" href="{store_url(lang_cfg)}" rel="noopener">{e(nav['download_cta'])}</a>
         </div>
       </details>
     </div>
@@ -140,7 +160,9 @@ def render_header(lang_cfg: dict, data: dict, current_page: str) -> str:
 
 def render_footer(lang_cfg: dict, data: dict, current_page: str) -> str:
     nav = data["nav"]
-    links = [f'<a href="{APP_STORE_URL}" rel="noopener">App Store</a>']
+    links = [f'<a href="{store_url(lang_cfg)}" rel="noopener">App Store</a>']
+    if lang_cfg["id"] == "en":
+        links.append('<a lang="zh-Hans" href="https://apps.apple.com/cn/app/id6777620163">App Store（中国大陆）</a>')
     for page, key in [
         ("home", "overview"),
         ("faq", "faq"),
@@ -151,6 +173,12 @@ def render_footer(lang_cfg: dict, data: dict, current_page: str) -> str:
     ]:
         if page != current_page:
             links.append(f'<a href="{page_path(lang_cfg, page)}">{e(nav[key])}</a>')
+    if lang_cfg["id"] in ("en", "zh-Hans"):
+        zh = lang_cfg["id"] == "zh-Hans"
+        for route, label in (("mcp/tools", "MCP 工具参考" if zh else "MCP tool reference"),
+                             ("changelog", "版本更新" if zh else "Release history")):
+            if route != current_page:
+                links.append(f'<a href="{page_path(lang_cfg, route)}">{label}</a>')
     links.append(f'<a href="mailto:{SUPPORT_EMAIL}">{SUPPORT_EMAIL}</a>')
 
     return f"""  <footer class="site-footer">
@@ -174,21 +202,42 @@ def render_head(
     json_ld: dict | None = None,
 ) -> str:
     canonical = page_url(lang_cfg, page)
-    og_block = ""
-    if og_title:
-        img_tag = f'\n  <meta property="og:image" content="{e(og_image)}">\n  <meta name="twitter:card" content="summary_large_image">' if og_image else ""
-        og_block = f"""
-  <meta property="og:type" content="website">
+    image = og_image or f"{SITE_ORIGIN}/assets/screens/{lang_cfg['screen']}-overview.webp"
+    og_block = f"""
+  <meta property="og:type" content="{'article' if page == 'mcp' or '/' in page or page == 'changelog' else 'website'}">
   <meta property="og:site_name" content="WorthTrail">
-  <meta property="og:title" content="{e(og_title)}">
+  <meta property="og:title" content="{e(og_title or title)}">
   <meta property="og:description" content="{e(og_description or description)}">
-  <meta property="og:url" content="{canonical}">{img_tag}"""
-
-    ld_block = ""
-    if json_ld:
-        ld_json = json.dumps(json_ld, ensure_ascii=False, indent=2)
-        indented = "\n".join("  " + line for line in ld_json.splitlines())
-        ld_block = f'\n  <script type="application/ld+json">\n{indented}\n  </script>'
+  <meta property="og:url" content="{canonical}">
+  <meta property="og:image" content="{e(image)}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{e(og_title or title)}">
+  <meta name="twitter:description" content="{e(og_description or description)}">
+  <meta name="twitter:image" content="{e(image)}">"""
+    graph = json_ld.get("@graph", [json_ld]) if json_ld else []
+    for entity in graph:
+        entity.pop("@context", None)
+    web = next((node for node in graph if node["@type"] in ("WebPage", "FAQPage")), None)
+    faq = next((node for node in graph if node["@type"] == "FAQPage"), None)
+    if faq is not None and web is not faq and web is not None:
+        web["@type"] = "FAQPage"
+        web["mainEntity"] = faq["mainEntity"]
+        graph.remove(faq)
+    if web is None:
+        web = {"@type": "WebPage"}
+        graph.append(web)
+    web.update({"@id": canonical + "#page", "url": canonical, "name": title,
+                "description": description, "inLanguage": lang_cfg["html_lang"],
+                "isPartOf": {"@id": SITE_ORIGIN + "/#website"}, "about": {"@id": PRODUCT_ID}})
+    for node in graph:
+        if node["@type"] in ("TechArticle", "Article"):
+            node.update({"@id": canonical + "#article", "mainEntityOfPage": {"@id": web["@id"]},
+                         "author": {"@id": PUBLISHER_ID}, "about": {"@id": PRODUCT_ID}})
+        if node["@type"] == "BreadcrumbList":
+            node["@id"] = canonical + "#breadcrumbs"
+            web["breadcrumb"] = {"@id": node["@id"]}
+    ld_json = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=2)
+    ld_block = '\n  <script type="application/ld+json">' + ld_json.replace("<", "\\u003c") + "</script>"
 
     return f"""<!DOCTYPE html>
 <html lang="{lang_cfg['html_lang']}">
@@ -221,18 +270,22 @@ def render_home(lang_cfg: dict, data: dict) -> str:
         "@graph": [
             {
                 "@type": "SoftwareApplication",
+                "@id": PRODUCT_ID,
+                **({"alternateName": RELEASE["names"][lang_cfg["id"]]} if lang_cfg["id"] in RELEASE["names"] else {}),
+                "softwareVersion": RELEASE["ios_version"],
+                "publisher": {"@id": PUBLISHER_ID},
                 "name": "WorthTrail",
                 "inLanguage": lang_cfg["html_lang"],
                 "applicationCategory": "FinanceApplication",
-                "operatingSystem": "iOS, iPadOS, macOS",
-                "url": page_url(lang_cfg, "home"),
-                "downloadUrl": APP_STORE_URL,
-                "installUrl": APP_STORE_URL,
+                "operatingSystem": "iOS 17+, iPadOS 17+, macOS 14+",
+                "url": SITE_ORIGIN + "/",
+                "downloadUrl": store_url(lang_cfg),
+                "installUrl": store_url(lang_cfg),
                 "softwareHelp": {
                     "@type": "CreativeWork",
                     "url": page_url(lang_cfg, "support"),
                 },
-                "sameAs": [APP_STORE_URL, GITHUB_REPO_URL],
+                "sameAs": [APP_STORE_URL],
                 "image": overview_img,
                 "screenshot": [
                     f"{SITE_ORIGIN}/assets/screens/{sc}-overview.webp",
@@ -243,20 +296,16 @@ def render_home(lang_cfg: dict, data: dict) -> str:
                 ],
                 "description": h["meta_description"],
                 "featureList": feature_list,
-                "offers": [
-                    {"@type": "Offer", "name": h["offers"][0], "price": "0", "priceCurrency": h["offer_currency"]},
-                    {"@type": "Offer", "name": h["offers"][1], "price": h["offer_prices"][0], "priceCurrency": h["offer_currency"]},
-                    {"@type": "Offer", "name": h["offers"][2], "price": h["offer_prices"][1], "priceCurrency": h["offer_currency"]},
-                    {"@type": "Offer", "name": h["offers"][3], "price": h["offer_prices"][2], "priceCurrency": h["offer_currency"]},
-                ],
+                "offers": {"@type": "Offer", "name": h["offers"][0], "price": "0", "priceCurrency": h["offer_currency"]},
             },
+            {"@type": "WebSite", "@id": SITE_ORIGIN + "/#website", "name": "WorthTrail",
+             "url": SITE_ORIGIN + "/", "publisher": {"@id": PUBLISHER_ID}},
             {
-                "@type": "Organization",
+                "@type": "Organization", "@id": PUBLISHER_ID,
                 "name": "WorthTrail",
                 "url": f"{SITE_ORIGIN}/",
                 "logo": f"{SITE_ORIGIN}/assets/icon-192.png",
                 "email": SUPPORT_EMAIL,
-                "sameAs": [APP_STORE_URL, GITHUB_REPO_URL],
             },
         ],
     }
@@ -317,18 +366,20 @@ def render_home(lang_cfg: dict, data: dict) -> str:
 <body>
 {render_header(lang_cfg, data, 'home')}
 
-  <section class="hero">
+  <main>
+  <header class="hero">
     <div class="hero-grid">
       <div>
         <p class="eyebrow">{e(h['hero_eyebrow'])}</p>
         <h1>{e(h['hero_h1'])}</h1>
         <p class="lead">{h['hero_lead_html']}</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="{APP_STORE_URL}" rel="noopener">{e(h['cta_primary'])}</a>
+          <a class="btn btn-primary" href="{store_url(lang_cfg)}" rel="noopener">{e(h['cta_primary'])}</a>
           <a class="btn btn-secondary" href="{page_path(lang_cfg, 'vs')}">{e(h['cta_secondary'])}</a>
         </div>
         <div class="hero-trust">
           {trust_html}
+          <span>WorthTrail {RELEASE['ios_version']} (iOS)</span>
         </div>
       </div>
       <div class="hero-visual">
@@ -337,7 +388,7 @@ def render_home(lang_cfg: dict, data: dict) -> str:
         </div>
       </div>
     </div>
-  </section>
+  </header>
 
   <div class="kpi-strip">
     <div class="kpi-inner">
@@ -345,7 +396,7 @@ def render_home(lang_cfg: dict, data: dict) -> str:
     </div>
   </div>
 
-  <main>
+  <div class="page-sections">
     <section class="section">
       <div class="container">
         <div class="section-head">
@@ -414,6 +465,7 @@ def render_home(lang_cfg: dict, data: dict) -> str:
         </ul>
       </div>
     </section>
+  </div>
   </main>
 
 {render_footer(lang_cfg, data, 'home')}
@@ -432,15 +484,15 @@ def render_faq(lang_cfg: dict, data: dict) -> str:
             {
                 "@type": "Question",
                 "name": item["q"],
-                "acceptedAnswer": {"@type": "Answer", "text": item["a_plain"]},
+                "acceptedAnswer": {"@type": "Answer", "text": plain_text(item["a_html"])},
             }
             for item in f["items"]
         ],
     }
     items_html = "\n\n      ".join(
         f"""<div class="faq-item">
-        <h3>{e(item['q'])}</h3>
-        <p>{item['a_html'].replace('__MCP_URL__', page_path(lang_cfg, 'mcp')).replace('__APP_STORE_URL__', APP_STORE_URL)}</p>
+        <h2>{e(item['q'])}</h2>
+        <p>{item['a_html'].replace('__MCP_URL__', page_path(lang_cfg, 'mcp')).replace('__APP_STORE_URL__', store_url(lang_cfg))}</p>
       </div>"""
         for item in f["items"]
     )
@@ -449,6 +501,7 @@ def render_faq(lang_cfg: dict, data: dict) -> str:
 <body>
 {render_header(lang_cfg, data, 'faq')}
 
+  <main>
   <div class="hero">
     <div class="hero-compact">
       <p class="eyebrow">{e(f['eyebrow'])}</p>
@@ -457,10 +510,11 @@ def render_faq(lang_cfg: dict, data: dict) -> str:
     </div>
   </div>
 
-  <main class="container-narrow">
+  <div class="page-sections container-narrow">
     <section class="section-compact">
       {items_html}
     </section>
+  </div>
   </main>
 
 {render_footer(lang_cfg, data, 'faq')}
@@ -528,6 +582,7 @@ def render_vs(lang_cfg: dict, data: dict) -> str:
 <body>
 {render_header(lang_cfg, data, 'vs')}
 
+  <main>
   <div class="hero">
     <div class="hero-compact" style="max-width: var(--max);">
       <p class="eyebrow">{e(v['eyebrow'])}</p>
@@ -536,7 +591,7 @@ def render_vs(lang_cfg: dict, data: dict) -> str:
     </div>
   </div>
 
-  <main class="container">
+  <div class="page-sections container">
     <section class="section-compact">
       <h2>{e(v['table_h2'])}</h2>
 {render_table(v['table_headers'], v['table_rows'])}
@@ -550,10 +605,11 @@ def render_vs(lang_cfg: dict, data: dict) -> str:
       <h2>{e(v['cta_h2'])}</h2>
       <p>{e(v['cta_lead'])}</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="{APP_STORE_URL}" rel="noopener">{e(v['cta_primary'])}</a>
+        <a class="btn btn-primary" href="{store_url(lang_cfg)}" rel="noopener">{e(v['cta_primary'])}</a>
         <a class="btn btn-secondary" href="{page_path(lang_cfg, 'faq')}">{e(v['cta_secondary'])}</a>
       </div>
     </section>
+  </div>
   </main>
 
 {render_footer(lang_cfg, data, 'vs')}
@@ -572,8 +628,6 @@ def render_mcp(lang_cfg: dict, data: dict) -> str:
         "headline": m["ld_headline"],
         "description": m["meta_description"],
         "url": page_url(lang_cfg, "mcp"),
-        "author": {"@type": "Organization", "name": "WorthTrail", "url": f"{SITE_ORIGIN}/"},
-        "about": {"@type": "SoftwareApplication", "name": "WorthTrail", "operatingSystem": "iOS, iPadOS, macOS"},
     }
     spec_rows = "\n".join(
         f"""            <tr>
@@ -587,39 +641,22 @@ def render_mcp(lang_cfg: dict, data: dict) -> str:
     examples = "\n        ".join(f"<li><em>{e(q)}</em></li>" for q in m["example_questions"])
     security = "\n        ".join(f"<li>{item}</li>" for item in m["security_items_html"])
 
-    guide_callout = ""
-    if lang_cfg["id"] == "en":
-        guide_callout = """
-    <section>
-      <h2>Related Guides</h2>
-      <ul>
-        <li><a href="/guides/claude-mcp-net-worth-tracker/">How to Query Your Net Worth Locally with Claude Code, Claude Desktop &amp; Local MCP</a></li>
-        <li><a href="/guides/no-bank-login-net-worth-tracker/">Private Net Worth Tracker Without Bank Login (iOS &amp; Mac Guide)</a></li>
-      </ul>
-    </section>"""
-    elif lang_cfg["id"] == "zh-Hans":
-        guide_callout = """
-    <section>
-      <h2>延伸阅读</h2>
-      <ul>
-        <li><a href="/zh/guides/claude-mcp-net-worth-tracker/">用 Claude Code 与本地 MCP 盘点全资产与 FIRE 进度</a></li>
-        <li><a href="/zh/guides/no-bank-login-net-worth-tracker/">不绑银行卡的个人资产管理与净值追踪指南（iOS &amp; Mac）</a></li>
-      </ul>
-    </section>"""
-
+    guide_callout = related_section(m.get("related", []), lang_cfg["id"] == "zh-Hans")
+    workflows = sections_html(m.get("workflows", []))
     head = render_head(lang_cfg, "mcp", m["title"], m["meta_description"], json_ld=json_ld)
     return f"""{head}
 <body>
 {render_header(lang_cfg, data, 'mcp')}
 
-  <section class="hero">
+  <main>
+  <header class="hero">
     <div class="hero-grid">
       <div>
         <p class="eyebrow">{e(m['eyebrow'])}</p>
         <h1>{e(m['h1'])}</h1>
         <p class="lead">{m['lead_html']}</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="{APP_STORE_URL}" rel="noopener">{e(m['cta_primary'])}</a>
+          <a class="btn btn-primary" href="{store_url(lang_cfg)}" rel="noopener">{e(m['cta_primary'])}</a>
           <a class="btn btn-secondary" href="{page_path(lang_cfg, 'faq')}">{e(m['cta_secondary'])}</a>
         </div>
       </div>
@@ -629,9 +666,10 @@ def render_mcp(lang_cfg: dict, data: dict) -> str:
         </div>
       </div>
     </div>
-  </section>
+  </header>
 
-  <main class="container-narrow">
+  <div class="page-sections container-narrow">
+{workflows}
     <section class="section-compact">
       <h2>{e(m['specs_h2'])}</h2>
       <div class="table-wrap">
@@ -657,23 +695,10 @@ def render_mcp(lang_cfg: dict, data: dict) -> str:
       <pre><code>claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/mcp \\
   --header "Authorization: Bearer YOUR_TOKEN"</code></pre>
 
-      <h3>Claude Desktop (<code>~/.claude.json</code>)</h3>
-      <pre><code>{{
-  "mcpServers": {{
-    "worthtrail": {{
-      "type": "http",
-      "url": "http://127.0.0.1:47821/mcp",
-      "headers": {{
-        "Authorization": "Bearer YOUR_TOKEN"
-      }}
-    }}
-  }}
-}}</code></pre>
-
       <h3>Codex (<code>~/.codex/config.toml</code>)</h3>
       <pre><code>[mcp_servers.worthtrail]
 url = "http://127.0.0.1:47821/mcp"
-http_headers = {{ "Authorization" = "Bearer YOUR_TOKEN" }}</code></pre>
+bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"</code></pre>
     </section>
 
     <section>
@@ -702,11 +727,12 @@ http_headers = {{ "Authorization" = "Bearer YOUR_TOKEN" }}</code></pre>
     </section>
 
     <section>
-      <h2>{e(m['security_h2'])}</h2>
+      <h2 id="security">{e(m['security_h2'])}</h2>
       <ul>
         {security}
       </ul>
     </section>{guide_callout}
+  </div>
   </main>
 
 {render_footer(lang_cfg, data, 'mcp')}
@@ -751,6 +777,7 @@ def render_support(lang_cfg: dict, data: dict) -> str:
 <body>
 {render_header(lang_cfg, data, 'support')}
 
+  <main>
   <div class="hero">
     <div class="hero-compact">
       <p class="eyebrow">{e(s['eyebrow'])}</p>
@@ -763,7 +790,7 @@ def render_support(lang_cfg: dict, data: dict) -> str:
     </div>
   </div>
 
-  <main class="container-narrow">
+  <div class="page-sections container-narrow">
     <section class="section-compact">
       <h2>{e(s['contact_h2'])}</h2>
       <p>{e(s['contact_lead'])}</p>
@@ -796,6 +823,7 @@ def render_support(lang_cfg: dict, data: dict) -> str:
         <li><a href="{page_path(lang_cfg, 'privacy')}">{e(s['more_privacy'])}</a></li>
       </ul>
     </section>
+  </div>
   </main>
 
 {render_footer(lang_cfg, data, 'support')}
@@ -846,6 +874,7 @@ def render_privacy(lang_cfg: dict, data: dict) -> str:
 <body>
 {render_header(lang_cfg, data, 'privacy')}
 
+  <main>
   <div class="hero">
     <div class="hero-compact">
       <p class="eyebrow">{e(p['eyebrow'])}</p>
@@ -867,7 +896,7 @@ def render_privacy(lang_cfg: dict, data: dict) -> str:
     </div>
   </div>
 
-  <main class="container-narrow">
+  <div class="page-sections container-narrow">
     <section class="section-compact">
       <h2>{e(p['flow_h2'])}</h2>
       <p>{e(p['flow_lead'])}</p>
@@ -884,6 +913,7 @@ def render_privacy(lang_cfg: dict, data: dict) -> str:
     </section>
 
 {chr(10).join(sections_html)}
+  </div>
   </main>
 
 {render_footer(lang_cfg, data, 'privacy')}
@@ -892,42 +922,19 @@ def render_privacy(lang_cfg: dict, data: dict) -> str:
 """
 
 
-def longtail_url(item: dict) -> str:
-    return f"{SITE_ORIGIN}/{item['slug'].strip('/')}/"
-
-
 def render_longtail(
     item: dict,
     lang_cfg: dict,
     data: dict,
-    alt_groups: dict[str, list[dict]],
 ) -> str:
-    canonical = longtail_url(item)
+    page = item["slug"]
+    canonical = page_url(lang_cfg, page)
     is_zh = lang_cfg["id"] == "zh-Hans"
     faq_heading = "常见问题" if is_zh else "Frequently Asked Questions"
     related_heading = "延伸阅读" if is_zh else "Explore Related Pages"
     cta_primary = data["nav"]["download_cta"]
     cta_secondary = data["nav"]["compare"] if item["nav_active"] != "vs" else data["nav"]["faq"]
     cta_secondary_href = page_path(lang_cfg, "vs" if item["nav_active"] != "vs" else "faq")
-
-    # hreflang links (only for paired languages if alt_group exists, else self)
-    hreflang_lines = []
-    group = alt_groups.get(item.get("alt_group", ""), [])
-    if len(group) > 1:
-        en_item = next((g for g in group if g["lang"] == "en"), group[0])
-        for g in group:
-            g_cfg = next(c for c in LANGUAGES if c["id"] == g["lang"])
-            hreflang_lines.append(
-                f'  <link rel="alternate" hreflang="{g_cfg["hreflang"]}" href="{longtail_url(g)}">'
-            )
-        hreflang_lines.append(
-            f'  <link rel="alternate" hreflang="x-default" href="{longtail_url(en_item)}">'
-        )
-    else:
-        hreflang_lines.append(
-            f'  <link rel="alternate" hreflang="{lang_cfg["hreflang"]}" href="{canonical}">'
-        )
-    hreflang_block = "\n".join(hreflang_lines)
 
     # Structured data: BreadcrumbList + WebPage/TechArticle + FAQPage
     breadcrumb_ld = {
@@ -949,14 +956,7 @@ def render_longtail(
         "name": item["title"],
         "headline": item["title"],
         "description": item["meta_description"],
-        "dateModified": LASTMOD,
-        "author": {"@type": "Organization", "name": "WorthTrail", "url": f"{SITE_ORIGIN}/"},
-        "about": {
-            "@type": "SoftwareApplication",
-            "name": "WorthTrail",
-            "operatingSystem": "iOS, iPadOS, macOS",
-            "url": f"{SITE_ORIGIN}/",
-        },
+        "author": {"@id": PUBLISHER_ID},
     }
     faq_ld = {
         "@type": "FAQPage",
@@ -970,12 +970,8 @@ def render_longtail(
             for f in item["faq"]
         ],
     }
-    ld_json = json.dumps(
-        {"@context": "https://schema.org", "@graph": [breadcrumb_ld, article_ld, faq_ld]},
-        ensure_ascii=False,
-        indent=2,
-    )
-    indented_ld = "\n".join("  " + line for line in ld_json.splitlines())
+    head = render_head(lang_cfg, page, item["title"], item["meta_description"],
+                       json_ld={"@graph": [breadcrumb_ld, article_ld, faq_ld]})
 
     wt_items = "\n            ".join(f"<li>{li}</li>" for li in item["choose_wt_items"])
     other_items = "\n            ".join(f"<li>{li}</li>" for li in item["choose_other_items"])
@@ -1009,47 +1005,25 @@ def render_longtail(
     related_html = "\n        ".join(
         f'<li><a href="{e(r["path"])}">{e(r["title"])}</a></li>' for r in item["related"]
     )
-    og_img = f"{SITE_ORIGIN}/assets/screens/{lang_cfg['screen']}-overview.webp"
-
-    return f"""<!DOCTYPE html>
-<html lang="{lang_cfg['html_lang']}">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{e(item['title'])}</title>
-  <meta name="description" content="{e(item['meta_description'])}">
-  <link rel="canonical" href="{canonical}">
-{hreflang_block}
-  <link rel="icon" type="image/png" href="/assets/icon-192.png">
-  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <meta property="og:type" content="article">
-  <meta property="og:site_name" content="WorthTrail">
-  <meta property="og:title" content="{e(item['title'])}">
-  <meta property="og:description" content="{e(item['meta_description'])}">
-  <meta property="og:url" content="{canonical}">
-  <meta property="og:image" content="{og_img}">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/assets/style.css">
-  <script type="application/ld+json">
-{indented_ld}
-  </script>
-</head>
+    return f"""{head}
 <body>
-{render_header(lang_cfg, data, item['nav_active'])}
+{render_header(lang_cfg, data, page)}
+{breadcrumb_html(item["breadcrumb"])}
 
+  <main>
   <div class="hero">
     <div class="hero-compact">
       <p class="eyebrow">{e(item['eyebrow'])}</p>
       <h1>{item['h1']}</h1>
       <p class="lead">{item['lead_html']}</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="{APP_STORE_URL}" rel="noopener">{e(cta_primary)}</a>
+        <a class="btn btn-primary" href="{store_url(lang_cfg)}" rel="noopener">{e(cta_primary)}</a>
         <a class="btn btn-secondary" href="{cta_secondary_href}">{e(cta_secondary)}</a>
       </div>
     </div>
   </div>
 
-  <main class="container-narrow">
+  <div class="page-sections container-narrow">
     <section class="section-compact">
       <h2>{e(item['verdict_h2'])}</h2>
       <div class="grid-2">
@@ -1096,6 +1070,7 @@ def render_longtail(
         {related_html}
       </ul>
     </section>
+  </div>
   </main>
 
 {render_footer(lang_cfg, data, item['nav_active'])}
@@ -1121,55 +1096,49 @@ def render_robots() -> str:
     return "\n\n".join(blocks) + f"\n\nSitemap: {SITE_ORIGIN}/sitemap.xml\n"
 
 
-def render_sitemap(longtail_items: list[dict], alt_groups: dict[str, list[dict]]) -> str:
-    entries = []
-    for page in PAGES:
-        alternates = [
-            f'    <xhtml:link rel="alternate" hreflang="{cfg["hreflang"]}" href="{page_url(cfg, page)}" />'
-            for cfg in LANGUAGES
-        ]
-        alternates.append(
-            f'    <xhtml:link rel="alternate" hreflang="x-default" href="{page_url(LANGUAGES[0], page)}" />'
-        )
-        alt_block = "\n".join(alternates)
-        for cfg in LANGUAGES:
-            entries.append(
-                f"""  <url>
-    <loc>{page_url(cfg, page)}</loc>
-    <lastmod>{LASTMOD}</lastmod>
-{alt_block}
-  </url>"""
-            )
-    for item in longtail_items:
-        loc = longtail_url(item)
-        group = alt_groups.get(item.get("alt_group", ""), [])
-        if len(group) > 1:
-            en_item = next((g for g in group if g["lang"] == "en"), group[0])
-            alts = []
-            for g in group:
-                g_cfg = next(c for c in LANGUAGES if c["id"] == g["lang"])
-                alts.append(
-                    f'    <xhtml:link rel="alternate" hreflang="{g_cfg["hreflang"]}" href="{longtail_url(g)}" />'
-                )
-            alts.append(
-                f'    <xhtml:link rel="alternate" hreflang="x-default" href="{longtail_url(en_item)}" />'
-            )
-            alt_block = "\n" + "\n".join(alts)
-        else:
-            alt_block = ""
-        entries.append(
-            f"""  <url>
-    <loc>{loc}</loc>
-    <lastmod>{LASTMOD}</lastmod>{alt_block}
-  </url>"""
-        )
-    return (
-        '<?xml version="1.0" encoding="UTF-8"?>\n'
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n'
-        '        xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
-        + "\n".join(entries)
-        + "\n</urlset>\n"
-    )
+def render_sitemap(routes: list[tuple[dict, str]]) -> str:
+    rows = []
+    for cfg, page in routes:
+        links = [f'    <xhtml:link rel="alternate" hreflang="{lang}" href="{url}"/>'
+                 for lang, url in alternates(page).items()]
+        rows.extend(["  <url>", f"    <loc>{page_url(cfg, page)}</loc>", *links, "  </url>"])
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+            'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(rows) + "\n</urlset>\n")
+
+
+def render_article(cfg: dict, data: dict, page: str, article: dict) -> str:
+    zh = cfg["id"] == "zh-Hans"
+    crumbs = [{"name": data["nav"]["overview"], "path": page_path(cfg, "home")}]
+    if page.startswith("mcp/"):
+        crumbs.append({"name": data["nav"]["mcp"], "path": page_path(cfg, "mcp")})
+        if page.startswith("mcp/tools/"):
+            crumbs.append({"name": "工具参考" if zh else "Tool reference", "path": page_path(cfg, "mcp/tools")})
+    crumbs.append({"name": article["h1"], "path": page_path(cfg, page)})
+    graph = [{"@type": article.get("type", "TechArticle"), "headline": article["h1"],
+              "description": article["description"], "inLanguage": cfg["html_lang"]},
+             {"@type": "BreadcrumbList", "itemListElement": [
+                 {"@type": "ListItem", "position": i, "name": c["name"], "item": SITE_ORIGIN + c["path"]}
+                 for i, c in enumerate(crumbs, 1)]}]
+    head = render_head(cfg, page, article["title"], article["description"], json_ld={"@graph": graph})
+    body = render_body(article, zh)
+    related = related_section(article.get("related", []), zh)
+    return f"""{head}
+<body>
+{render_header(cfg, data, page)}
+{breadcrumb_html(crumbs)}
+<main>
+  <header class="hero"><div class="hero-compact">
+    <h1>{e(article["h1"])}</h1>
+    <p class="lead">{article["lead"]}</p>
+  </div></header>
+  <div class="page-sections container-narrow">{body}{related}
+    <p class="cta-row"><a class="btn btn-primary" href="{store_url(cfg)}">{e(data["nav"]["download_cta"])}</a></p>
+  </div>
+</main>
+{render_footer(cfg, data, page)}
+</body></html>
+"""
 
 
 RENDERERS = {
@@ -1192,37 +1161,34 @@ def build() -> int:
             return 1
         loaded[cfg["id"]] = json.loads(path.read_text(encoding="utf-8"))
 
-    count = 0
+    catalog = json.loads((CONTENT_DIR / "mcp-tools.json").read_text())
+    articles = load_articles(CONTENT_DIR, catalog, RELEASE)
+    routes = []
     for cfg in LANGUAGES:
         data = loaded[cfg["id"]]
         for page in PAGES:
             out = output_file(cfg, page)
             out.parent.mkdir(parents=True, exist_ok=True)
-            rendered = RENDERERS[page](cfg, data)
-            out.write_text(rendered, encoding="utf-8")
-            count += 1
-
-    longtail_items: list[dict] = []
-    alt_groups: dict[str, list[dict]] = {}
-    if LONGTAIL_FILE.exists():
-        longtail_items = json.loads(LONGTAIL_FILE.read_text(encoding="utf-8"))
-        for item in longtail_items:
-            group_key = item.get("alt_group")
-            if group_key:
-                alt_groups.setdefault(group_key, []).append(item)
-        for item in longtail_items:
-            cfg = lang_map[item["lang"]]
-            out = DOCS_DIR / item["slug"].strip("/") / "index.html"
+            out.write_text(RENDERERS[page](cfg, data), encoding="utf-8")
+            routes.append((cfg, page))
+    for item in json.loads(LONGTAIL_FILE.read_text()):
+        cfg = lang_map[item["lang"]]
+        page = item["slug"]
+        out = output_file(cfg, page)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(render_longtail(item, cfg, loaded[cfg["id"]]), encoding="utf-8")
+        routes.append((cfg, page))
+    for lang, pages in articles.items():
+        cfg = lang_map[lang]
+        for page, article in pages.items():
+            out = output_file(cfg, page)
             out.parent.mkdir(parents=True, exist_ok=True)
-            out.write_text(render_longtail(item, cfg, loaded[cfg["id"]], alt_groups), encoding="utf-8")
-            count += 1
-
+            out.write_text(render_article(cfg, loaded[lang], page, article), encoding="utf-8")
+            routes.append((cfg, page))
     (DOCS_DIR / "robots.txt").write_text(render_robots(), encoding="utf-8")
-    (DOCS_DIR / "sitemap.xml").write_text(render_sitemap(longtail_items, alt_groups), encoding="utf-8")
-    print(
-        f"Generated {count} HTML pages ({len(LANGUAGES)} languages × {len(PAGES)} core + {len(longtail_items)} long-tail) "
-        "+ docs/robots.txt + docs/sitemap.xml"
-    )
+    (DOCS_DIR / "sitemap.xml").write_text(render_sitemap(routes), encoding="utf-8")
+    render_llms(DOCS_DIR, SITE_ORIGIN, APP_STORE_URL, loaded, articles, catalog)
+    print(f"Generated {len(routes)} static pages, sitemap, robots and both Markdown indexes.")
     return 0
 
 
