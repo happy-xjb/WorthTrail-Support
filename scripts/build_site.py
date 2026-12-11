@@ -1,7 +1,7 @@
 """Static site generator for worthtrail.app.
 
 Zero external dependencies. Reads content/<lang>.json and writes static HTML
-pages, robots.txt, and sitemap.xml into docs/.
+pages, robots.txt, and sitemaps into docs/.
 """
 
 from __future__ import annotations
@@ -38,6 +38,9 @@ FACTS_FILE = CONTENT_DIR / "site-facts.json"
 CATALOG_FILE = CONTENT_DIR / "mcp-tools.json"
 TOOL_NOTES_FILE = CONTENT_DIR / "tool-notes.json"
 DOCS_DIR = ROOT / "docs"
+SITEMAP_NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
+XHTML_NS = "http://www.w3.org/1999/xhtml"
+SITEMAP_FILES = {"en": "sitemap-en.xml", "zh-Hans": "sitemap-zh.xml", None: "sitemap-i18n.xml"}
 SUPPORT_EMAIL = "support@worthtrail.app"
 SUPPORT_URL = SITE_ORIGIN + "/support/"
 RELEASE = json.loads(RELEASE_FILE.read_text())
@@ -1166,15 +1169,32 @@ def render_robots() -> str:
 def render_sitemap(routes: list[tuple[dict, str, str | None]]) -> str:
     rows = []
     for cfg, page, modified in routes:
-        links = [f'    <xhtml:link rel="alternate" hreflang="{lang}" href="{url}"/>'
+        links = [f'    <xhtml:link rel="alternate" hreflang="{e(lang)}" href="{e(url)}"/>'
                  for lang, url in alternates(page).items()]
-        rows.extend(["  <url>", f"    <loc>{page_url(cfg, page)}</loc>"])
+        rows.extend(["  <url>", f"    <loc>{e(page_url(cfg, page))}</loc>"])
         if modified:
             rows.append(f"    <lastmod>{modified}</lastmod>")
         rows.extend([*links, "  </url>"])
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
-            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
-            'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(rows) + "\n</urlset>\n")
+            f'<urlset xmlns="{SITEMAP_NS}" xmlns:xhtml="{XHTML_NS}">\n'
+            + "\n".join(rows) + "\n</urlset>\n")
+
+
+def write_sitemaps(routes: list[tuple[dict, str, str | None]]) -> None:
+    groups = {name: [] for name in SITEMAP_FILES.values()}
+    for cfg, page, modified in routes:
+        groups[SITEMAP_FILES.get(cfg["id"], SITEMAP_FILES[None])].append((cfg, page, modified))
+
+    index = ['<?xml version="1.0" encoding="UTF-8"?>', f'<sitemapindex xmlns="{SITEMAP_NS}">']
+    for name, group in groups.items():
+        (DOCS_DIR / name).write_text(render_sitemap(group), encoding="utf-8")
+        index.extend(["  <sitemap>", f"    <loc>{e(SITE_ORIGIN)}/{name}</loc>"])
+        latest = max((modified for _, _, modified in group if modified), default=None)
+        if latest:
+            index.append(f"    <lastmod>{latest}</lastmod>")
+        index.append("  </sitemap>")
+    index.append("</sitemapindex>")
+    (DOCS_DIR / "sitemap.xml").write_text("\n".join(index) + "\n", encoding="utf-8")
 
 
 def render_redirects(routes):
@@ -1323,10 +1343,10 @@ def build(refresh_on=None) -> int:
         out.write_text(source, encoding="utf-8")
         out.with_suffix(".md").write_text(render_markdown(source, canonical), encoding="utf-8")
     (DOCS_DIR / "robots.txt").write_text(render_robots(), encoding="utf-8")
-    (DOCS_DIR / "sitemap.xml").write_text(render_sitemap(routes), encoding="utf-8")
+    write_sitemaps(routes)
     (DOCS_DIR / "_redirects").write_text(render_redirects(routes), encoding="utf-8")
     render_llms(DOCS_DIR, SITE_ORIGIN, loaded, articles, catalog, notes, longtail, LANGUAGES, store_url)
-    print(f"Generated {len(routes)} HTML/Markdown page pairs, sitemap, robots and localized LLM indexes.")
+    print(f"Generated {len(routes)} HTML/Markdown page pairs, sitemap index and children, robots and localized LLM indexes.")
     return 0
 
 

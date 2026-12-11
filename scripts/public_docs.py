@@ -374,6 +374,19 @@ def render_llms(docs, origin, localized, articles, catalog, notes, longtail, lan
             detail = f': {article["description"]}' if article else ""
             short.append(f"- [{title}]({origin}{prefix}{route}/){detail}")
         if lang == "en":
+            chinese = next(cfg for cfg in languages if cfg["id"] == "zh-Hans")
+            chinese_links = [
+                ("home", "WorthTrail 中文首页", "不绑银行卡的净资产、投资收益、分红与 FIRE 管理工具"),
+                ("faq", "常见问题（FAQ）", "隐私架构、支持资产类别、定价与本地 MCP 常见问题"),
+                ("vs", "产品对比", "WorthTrail 与主流净资产及投资追踪工具对比"),
+                ("mcp", "本地 MCP 文档", "在 Mac、iPhone 与 iPad 上连接 Claude Code / Codex 查询持仓与预览记账"),
+                ("guides", "使用指南", "多账户持仓汇总、盈亏分析、分红追踪、定投、定期存款与 FIRE 规划指南"),
+            ]
+            short.extend(["", "## Chinese (简体中文)", ""])
+            for route, title, detail in chinese_links:
+                if route in chinese["pages"]:
+                    target = "" if route == "home" else f"{route}/"
+                    short.append(f'- [{title}]({origin}{chinese["prefix"]}/{target}): {detail}')
             short.extend(["", "## Other languages", ""])
             short.extend(f'- [{other["name"]}]({origin}{other["prefix"]}/llms.txt)' for other in languages if other != cfg)
 

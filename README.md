@@ -70,7 +70,7 @@ python3 scripts/build_site.py --refresh-dates YYYY-MM-DD
 python3 scripts/check_site.py --inventory maintenance/page-inventory.json
 ```
 
-The build writes HTML, per-page Markdown, a sitemap, per-language `llms.txt` and `llms-full.txt`, and public MCP input schemas. It checks the page's JSON record for `updatedAt` or `dateModified`, then checks the editorial metadata in `content/page-editions.json` for the current edition. Use `YYYY-MM-DD` for a UTC calendar date or an ISO timestamp with a time zone offset. `--refresh-dates` records the supplied date for added pages and pages whose main content, title or description changed. Include the updated edition manifest with source changes and generated files.
+The build writes HTML, per-page Markdown, a sitemap index with English, Simplified Chinese and other-language sitemaps, per-language `llms.txt` and `llms-full.txt`, and public MCP input schemas. It checks the page's JSON record for `updatedAt` or `dateModified`, then checks the editorial metadata in `content/page-editions.json` for the current edition. Use `YYYY-MM-DD` for a UTC calendar date or an ISO timestamp with a time zone offset. `--refresh-dates` records the supplied date for added pages and pages whose main content, title or description changed. Include the updated edition manifest with source changes and generated files.
 
 Without an explicit date, the build uses the latest Git committer timestamp across that page's content sources and converts it to a UTC date. Sitemap `lastmod`, JSON-LD `dateModified` and the visible update all use that result. Future dates are discarded. When full Git history or a reliable date is unavailable, the build omits the update date. For a reproducible rebuild, run `python3 scripts/build_site.py` with full Git history.
 
@@ -101,7 +101,7 @@ For each App Store release, update the changelog after confirming the public ver
 ### IndexNow Auto-Submission
 
 - Key file: `docs/39e536743cc3090292496efe176ccfa6.txt`
-- GitHub Action: `.github/workflows/indexnow.yml` automatically submits `docs/sitemap.xml` URLs to `https://api.indexnow.org/indexnow` after pushes to `main`.
+- GitHub Action: `.github/workflows/indexnow.yml` submits the page URLs in all three child sitemaps to `https://api.indexnow.org/indexnow` after matching pushes to `main`.
 - Manual run:
 
 ```sh
@@ -113,9 +113,12 @@ python3 scripts/submit_indexnow.py
 - Build command: *(empty — static files in `docs/` are committed directly)*
 - Output directory: `docs` (`wrangler.jsonc`)
 - Custom domain: `worthtrail.app`
-- Generated `docs/_redirects` sends directory-page aliases to their canonical trailing-slash URLs with HTTP 308.
+- Deploy `worker.mjs`, `wrangler.jsonc` and the generated assets in the same Worker version. The Worker serves the generated Markdown representation for page requests that prefer `text/markdown` and includes `Vary: Accept` on negotiated responses.
+- If a zone Cache Rule caches page responses, configure its `Vary` action for `Accept` to `passthrough`, or bypass the cache for those page responses. [Cloudflare cache rule settings](https://developers.cloudflare.com/cache/how-to/cache-rules/settings/#vary)
+- HTML requests for directory-page aliases receive HTTP 308 redirects to their canonical trailing-slash URLs via `docs/_redirects`.
 - The zone redirects HTTP to HTTPS and `www.worthtrail.app` to the apex, preserving paths and query strings.
 - The custom rule **Allow Python urllib on public crawler files** skips Browser Integrity Check for `Python-urllib/` GET/HEAD requests to the robots file, sitemap, public tool schema, and localized LLM indexes on the apex.
+- Include `/sitemap-en.xml`, `/sitemap-zh.xml` and `/sitemap-i18n.xml` in that rule when checking the child sitemaps with Python.
 
 If a Cloudflare Pages project builds from source, set the build output directory to `docs`. Use the following build command to recover history in shallow checkouts.
 

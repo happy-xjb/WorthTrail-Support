@@ -12,7 +12,10 @@ from unicodedata import east_asian_width
 from urllib.parse import unquote, urljoin, urlsplit
 from urllib.robotparser import RobotFileParser
 
-from build_site import DOCS_DIR, LANGUAGES, OG_LOCALES, RELEASE, ROOT, SITE_ORIGIN
+from build_site import (
+    DOCS_DIR, LANGUAGES, OG_LOCALES, RELEASE, ROOT, SITE_ORIGIN,
+    SITEMAP_FILES, SITEMAP_NS, XHTML_NS,
+)
 from editions import main_content, utc_content_date
 from site_facts import APP_STORE_URL, FACTS, SAME_AS_URLS, STOREFRONTS, offer_region, price
 
@@ -203,6 +206,50 @@ def paid_prices(region):
     return [price(plan, region) for plan in STOREFRONTS[region]["prices"] if plan != "free"]
 
 
+def check_sitemaps(pages):
+    ns = {"sm": SITEMAP_NS, "xhtml": XHTML_NS}
+
+    def lastmod(row, loc):
+        values = row.findall("sm:lastmod", ns)
+        assert len(values) <= 1, loc
+        if not values:
+            return None
+        modified = values[0].text
+        assert modified and utc_content_date(modified) == modified, loc
+        return modified
+
+    index = ET.parse(DOCS_DIR / "sitemap.xml").getroot()
+    assert index.tag == f"{{{SITEMAP_NS}}}sitemapindex"
+    children = index.findall("sm:sitemap", ns)
+    assert len(index) == len(children)
+    assert [child.findtext("sm:loc", namespaces=ns) for child in children] == [
+        f"{SITE_ORIGIN}/{name}" for name in SITEMAP_FILES.values()
+    ]
+    entries, dates = {}, {}
+    for name, child in zip(SITEMAP_FILES.values(), children, strict=True):
+        urlset = ET.parse(DOCS_DIR / name).getroot()
+        assert urlset.tag == f"{{{SITEMAP_NS}}}urlset", name
+        group_dates = []
+        for row in urlset:
+            assert row.tag == f"{{{SITEMAP_NS}}}url", name
+            loc = row.findtext("sm:loc", namespaces=ns)
+            assert loc, f"Missing sitemap URL: {name}"
+            assert loc not in entries, f"Duplicate sitemap entry: {loc}"
+            path = urlsplit(loc).path
+            assert loc == SITE_ORIGIN + path and path in pages, loc
+            assert SITEMAP_FILES.get(pages[path].lang, SITEMAP_FILES[None]) == name, loc
+            links = row.findall("xhtml:link", ns)
+            assert all(link.get("rel") == "alternate" for link in links), loc
+            entries[loc] = {link.attrib["hreflang"]: link.attrib["href"] for link in links}
+            assert len(entries[loc]) == len(links), f"Duplicate sitemap alternate: {loc}"
+            dates[loc] = lastmod(row, loc)
+            if dates[loc]:
+                group_dates.append(dates[loc])
+        assert lastmod(child, name) == max(group_dates, default=None), name
+    assert set(entries) == {SITE_ORIGIN + route for route in pages}, "Sitemap and emitted routes differ"
+    return entries, dates
+
+
 def check(strict: bool = False):
     html5 = import_module("html5lib").HTMLParser(strict=True) if strict else None
     assert APP_STORE_URL in SAME_AS_URLS and len(SAME_AS_URLS) == len(set(SAME_AS_URLS))
@@ -217,19 +264,7 @@ def check(strict: bool = False):
         if html5:
             html5.parse(source)
         pages[route] = Page(source)
-    sitemap = ET.parse(DOCS_DIR / "sitemap.xml")
-    entries = {row.findtext("{*}loc"): {alt.attrib["hreflang"]: alt.attrib["href"] for alt in row.findall("{*}link")}
-               for row in sitemap.findall("{*}url")}
-    dates = {}
-    for row in sitemap.findall("{*}url"):
-        canonical = row.findtext("{*}loc")
-        lastmods = row.findall("{*}lastmod")
-        assert len(lastmods) <= 1, canonical
-        modified = lastmods[0].text if lastmods else None
-        assert not lastmods or (modified and utc_content_date(modified) == modified), canonical
-        dates[canonical] = modified
-    assert len(entries) == len(sitemap.findall("{*}url")), "Duplicate sitemap entries"
-    assert set(entries) == {SITE_ORIGIN + route for route in pages}, "Sitemap and emitted routes differ"
+    entries, dates = check_sitemaps(pages)
     robots = RobotFileParser()
     robots.parse((DOCS_DIR / "robots.txt").read_text().splitlines())
     assert robots.site_maps() == [SITE_ORIGIN + "/sitemap.xml"]
@@ -375,6 +410,11 @@ def check(strict: bool = False):
                 assert all(amount in body for amount in paid_prices("CN")), index
     english_index = (DOCS_DIR / "llms.txt").read_text(encoding="utf-8")
     assert all(SITE_ORIGIN + cfg["prefix"] + "/llms.txt)" in english_index for cfg in LANGUAGES[1:])
+    english_docs, chinese_section = english_index.split("\n## Chinese (简体中文)\n", 1)
+    assert english_docs.rsplit("\n## ", 1)[-1].startswith("Documentation\n")
+    chinese_section, _ = chinese_section.split("\n## Other languages\n", 1)
+    chinese_links = re.findall(r"^- \[[^\]]+\]\(https://worthtrail\.app(/zh/[^)]*)\): .+$", chinese_section, re.M)
+    assert chinese_links == ["/zh/", "/zh/faq/", "/zh/vs/", "/zh/mcp/", "/zh/guides/"]
     for tool in catalog:
         name = tool["name"]
         note = notes[name]

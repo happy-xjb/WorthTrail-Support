@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Submit worthtrail.app URLs to IndexNow (Bing, Yandex, Seznam, Naver, etc.).
 
-Zero external dependencies. Reads all URLs from docs/sitemap.xml by default.
+Zero external dependencies. Reads all page URLs from the local sitemap index by default.
 
 Usage:
   python3 scripts/submit_indexnow.py              # submit all URLs from sitemap.xml
@@ -21,6 +21,7 @@ import time
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
+from urllib.parse import urlsplit
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DOCS_DIR = ROOT / "docs"
@@ -34,12 +35,23 @@ USER_AGENT = "WorthTrail-IndexNow/1.0"
 
 
 def load_sitemap_urls() -> list[str]:
-    if not SITEMAP_PATH.exists():
-        raise FileNotFoundError(f"Missing sitemap: {SITEMAP_PATH}")
-    tree = ET.parse(SITEMAP_PATH)
-    ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
-    urls = [el.text.strip() for el in tree.findall("sm:url/sm:loc", ns) if el.text]
-    return urls
+    ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+    root = ET.parse(SITEMAP_PATH).getroot()
+    if root.tag == ns + "sitemapindex":
+        urlsets = []
+        for entry in root.findall(f"{ns}sitemap/{ns}loc"):
+            loc = urlsplit(entry.text or "")
+            name = loc.path.removeprefix("/")
+            if (loc.scheme != "https" or loc.netloc != HOST or loc.query or loc.fragment
+                    or "/" in name or not name.endswith(".xml")):
+                raise ValueError(f"Expected a local sitemap file at {entry.text!r}")
+            urlsets.append(ET.parse(DOCS_DIR / name).getroot())
+    else:
+        urlsets = [root]
+    if any(urlset.tag != ns + "urlset" for urlset in urlsets):
+        raise ValueError("Expected a sitemap urlset")
+    return [el.text.strip() for urlset in urlsets
+            for el in urlset.findall(f"{ns}url/{ns}loc") if el.text]
 
 
 def verify_key_live(wait_seconds: int) -> bool:
@@ -84,7 +96,7 @@ def submit(urls: list[str]) -> tuple[int, str]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Submit WorthTrail URLs to IndexNow.")
-    parser.add_argument("urls", nargs="*", help="Specific URLs to submit (defaults to all URLs in docs/sitemap.xml).")
+    parser.add_argument("urls", nargs="*", help="Specific URLs to submit (defaults to all page URLs in the local sitemaps).")
     parser.add_argument("--dry-run", action="store_true", help="Print payload summary without sending HTTP request.")
     parser.add_argument("--wait", type=int, default=0, help="Seconds to wait for the live key file to return HTTP 200.")
     parser.add_argument("--skip-key-check", action="store_true", help="Skip checking whether keyLocation is live.")
