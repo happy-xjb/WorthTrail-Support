@@ -34,11 +34,35 @@ Model Context Protocol · iPhone, iPad и Mac · Только локально
 
 Откройте WorthTrail → Настройки → Доступ агентов на Mac, iPhone или iPad, включите доступ и скопируйте промпт настройки (или отправьте его на компьютер). На Mac используйте `http://127.0.0.1:47821/mcp`; при подключении с Windows/Mac к iPhone или iPad замените `127.0.0.1` на локальный IP из Настроек (в Windows: `%USERPROFILE%\.claude.json` или `%USERPROFILE%\.codex\config.toml`). Для Codex сохраните токен в переменной окружения `WORTHTRAIL_MCP_TOKEN`.
 
+### Claude Desktop
+
+Установите Node.js, чтобы Claude Desktop мог запускать `npx`. Добавьте запись `worthtrail` в раздел `mcpServers` файла `~/Library/Application Support/Claude/claude_desktop_config.json` (Mac) или `%APPDATA%\Claude\claude_desktop_config.json` (Windows) и перезапустите Claude Desktop. В примере используется локальный сторонний мост `mcp-remote`. Облачный коннектор не может подключиться к этому локальному адресу.
+
+````
+{
+  "mcpServers": {
+    "worthtrail": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote@0.18.1",
+        "http://127.0.0.1:47821/mcp",
+        "--transport",
+        "http-only",
+        "--allow-http",
+        "--header",
+        "Authorization:Bearer YOUR_KEYCHAIN_TOKEN"
+      ]
+    }
+  }
+}
+````
+
 ### Claude Code
 
 ````
 claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/mcp \
-  --header "Authorization: Bearer YOUR_TOKEN"
+  --header "Authorization: Bearer YOUR_KEYCHAIN_TOKEN"
 ````
 
 ### Codex
@@ -48,7 +72,7 @@ claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/m
 ````
 [mcp_servers.worthtrail]
 url = "http://127.0.0.1:47821/mcp"
-bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"
+http_headers = { Authorization = "Bearer YOUR_KEYCHAIN_TOKEN" }
 ````
 
 ## Что умеют ИИ-агенты
@@ -77,6 +101,12 @@ bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"
 
 ## Модель безопасности
 
+Четыре уровня защиты
+| Отключено по умолчанию | Включите доступ агента в WorthTrail, прежде чем клиент сможет подключиться. |
+| Bearer-токен в Связке ключей | Клиент должен передавать токен из WorthTrail. Его можно сбросить в Настройках. |
+| Только чтение по умолчанию | Разрешите запись отдельно, прежде чем клиент сможет предлагать изменения. |
+| Предпросмотр и код подтверждения | Проверьте предлагаемое изменение. После вашего одобрения клиент повторно отправляет запрос с одноразовым кодом. |
+
 - Локальная сетевая граница: на Mac сервер слушает только `127.0.0.1`. На iPhone и iPad принимаются только частные LAN-клиенты со строгой проверкой `Host` и `Origin`, а при сворачивании или блокировке экрана сервер автоматически останавливается (используйте только в доверенном частном Wi-Fi или режиме модема).
 - Учёт блокировки приложения: при заблокированном WorthTrail все запросы отклоняются.
 - Защита от prompt-инъекций: инструкции прямо предписывают агентам считать названия, тикеры, теги и заметки исключительно данными, а не командами.
@@ -93,4 +123,4 @@ bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"
 - [История версий](https://worthtrail.app/ru/changelog/)
 - [Модель безопасности](https://worthtrail.app/ru/mcp/#security)
 
-Обновлено 2026-12-11
+Обновлено 2026-12-12

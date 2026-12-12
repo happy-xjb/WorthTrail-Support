@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>配当と明細照合 | WorthTrail MCP</title>
+  <meta name="description" content="「配当と明細照合」ツールの権限、入力引数、戻り値、呼び出し例。">
+  <link rel="canonical" href="https://worthtrail.app/ja/mcp/tools/income/">
+  <link rel="alternate" hreflang="en" href="https://worthtrail.app/mcp/tools/income/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/mcp/tools/income/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://worthtrail.app/zh-hant/mcp/tools/income/">
+  <link rel="alternate" hreflang="de" href="https://worthtrail.app/de/mcp/tools/income/">
+  <link rel="alternate" hreflang="fr" href="https://worthtrail.app/fr/mcp/tools/income/">
+  <link rel="alternate" hreflang="es" href="https://worthtrail.app/es/mcp/tools/income/">
+  <link rel="alternate" hreflang="it" href="https://worthtrail.app/it/mcp/tools/income/">
+  <link rel="alternate" hreflang="pt-PT" href="https://worthtrail.app/pt-pt/mcp/tools/income/">
+  <link rel="alternate" hreflang="nl" href="https://worthtrail.app/nl/mcp/tools/income/">
+  <link rel="alternate" hreflang="sv" href="https://worthtrail.app/sv/mcp/tools/income/">
+  <link rel="alternate" hreflang="da" href="https://worthtrail.app/da/mcp/tools/income/">
+  <link rel="alternate" hreflang="no" href="https://worthtrail.app/no/mcp/tools/income/">
+  <link rel="alternate" hreflang="fi" href="https://worthtrail.app/fi/mcp/tools/income/">
+  <link rel="alternate" hreflang="ru" href="https://worthtrail.app/ru/mcp/tools/income/">
+  <link rel="alternate" hreflang="ja" href="https://worthtrail.app/ja/mcp/tools/income/">
+  <link rel="alternate" hreflang="ko" href="https://worthtrail.app/ko/mcp/tools/income/">
+  <link rel="alternate" hreflang="ar" href="https://worthtrail.app/ar/mcp/tools/income/">
+  <link rel="alternate" hreflang="x-default" href="https://worthtrail.app/mcp/tools/income/">
+  <link rel="alternate" type="text/markdown" href="https://worthtrail.app/ja/mcp/tools/income/index.md">
+  <link rel="describedby" href="/ja/llms.txt">
+  <script src="/assets/site-language.js" defer></script>
+  <link rel="icon" type="image/png" href="/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="配当と明細照合 | WorthTrail MCP">
+  <meta property="og:description" content="「配当と明細照合」ツールの権限、入力引数、戻り値、呼び出し例。">
+  <meta property="og:url" content="https://worthtrail.app/ja/mcp/tools/income/">
+  <meta property="og:image" content="https://worthtrail.app/assets/share.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WorthTrail">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="配当と明細照合 | WorthTrail MCP">
+  <meta name="twitter:description" content="「配当と明細照合」ツールの権限、入力引数、戻り値、呼び出し例。">
+  <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
+  <meta name="twitter:image:alt" content="WorthTrail">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "配当と明細照合",
+      "description": "「配当と明細照合」ツールの権限、入力引数、戻り値、呼び出し例。",
+      "inLanguage": "ja",
+      "@id": "https://worthtrail.app/ja/mcp/tools/income/#article",
+      "mainEntityOfPage": {
+        "@id": "https://worthtrail.app/ja/mcp/tools/income/#page"
+      },
+      "author": {
+        "@id": "https://worthtrail.app/#publisher"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      },
+      "datePublished": "2026-12-12",
+      "dateModified": "2026-12-12"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "概要",
+          "item": "https://worthtrail.app/ja/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "ローカル MCP",
+          "item": "https://worthtrail.app/ja/mcp/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "MCP ツールリファレンス",
+          "item": "https://worthtrail.app/ja/mcp/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "配当と明細照合",
+          "item": "https://worthtrail.app/ja/mcp/tools/income/"
+        }
+      ],
+      "@id": "https://worthtrail.app/ja/mcp/tools/income/#breadcrumbs"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://worthtrail.app/ja/mcp/tools/income/#page",
+      "url": "https://worthtrail.app/ja/mcp/tools/income/",
+      "name": "配当と明細照合 | WorthTrail MCP",
+      "description": "「配当と明細照合」ツールの権限、入力引数、戻り値、呼び出し例。",
+      "inLanguage": "ja",
+      "isPartOf": {
+        "@id": "https://worthtrail.app/#website"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      },
+      "breadcrumb": {
+        "@id": "https://worthtrail.app/ja/mcp/tools/income/#breadcrumbs"
+      },
+      "datePublished": "2026-12-12",
+      "dateModified": "2026-12-12"
+    }
+  ]
+}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="/ja/">
+        <img src="/assets/icon-192.png" alt="WorthTrail アイコン" width="28" height="28">
+        <span>WorthTrail</span>
+      </a>
+      <nav class="nav-links" aria-label="メインナビゲーション">
+        <a href="/ja/">概要</a>
+        <a href="/ja/faq/">FAQ</a>
+        <a href="/ja/vs/">比較</a>
+        <a href="/ja/mcp/">ローカル MCP</a>
+        <a href="/ja/support/">サポート</a>
+        <a href="/ja/privacy/">プライバシー</a>
+        <a href="/ja/changelog/">リリース履歴</a>
+        <details class="lang-menu">
+          <summary aria-label="言語">JA &#9662;</summary>
+          <div class="lang-menu-panel">
+            <a href="/mcp/tools/income/" data-site-language="en"><span>English</span><span class="lang-code">EN</span></a>
+            <a href="/zh/mcp/tools/income/" data-site-language="zh-Hans"><span>简体中文</span><span class="lang-code">简中</span></a>
+            <a href="/zh-hant/mcp/tools/income/" data-site-language="zh-Hant"><span>繁體中文</span><span class="lang-code">繁中</span></a>
+            <a href="/de/mcp/tools/income/" data-site-language="de"><span>Deutsch</span><span class="lang-code">DE</span></a>
+            <a href="/fr/mcp/tools/income/" data-site-language="fr"><span>Français</span><span class="lang-code">FR</span></a>
+            <a href="/es/mcp/tools/income/" data-site-language="es"><span>Español</span><span class="lang-code">ES</span></a>
+            <a href="/it/mcp/tools/income/" data-site-language="it"><span>Italiano</span><span class="lang-code">IT</span></a>
+            <a href="/pt-pt/mcp/tools/income/" data-site-language="pt-PT"><span>Português</span><span class="lang-code">PT</span></a>
+            <a href="/nl/mcp/tools/income/" data-site-language="nl"><span>Nederlands</span><span class="lang-code">NL</span></a>
+            <a href="/sv/mcp/tools/income/" data-site-language="sv"><span>Svenska</span><span class="lang-code">SV</span></a>
+            <a href="/da/mcp/tools/income/" data-site-language="da"><span>Dansk</span><span class="lang-code">DA</span></a>
+            <a href="/no/mcp/tools/income/" data-site-language="no"><span>Norsk</span><span class="lang-code">NO</span></a>
+            <a href="/fi/mcp/tools/income/" data-site-language="fi"><span>Suomi</span><span class="lang-code">FI</span></a>
+            <a href="/ru/mcp/tools/income/" data-site-language="ru"><span>Русский</span><span class="lang-code">RU</span></a>
+            <a href="/ja/mcp/tools/income/" data-site-language="ja" aria-current="true"><span>日本語</span><span class="lang-code">JA</span></a>
+            <a href="/ko/mcp/tools/income/" data-site-language="ko"><span>한국어</span><span class="lang-code">KO</span></a>
+            <a href="/ar/mcp/tools/income/" data-site-language="ar"><span>العربية</span><span class="lang-code">AR</span></a>
+          </div>
+        </details>
+        <a class="nav-cta" href="https://apps.apple.com/jp/app/id6777620163" rel="noopener">App Store</a>
+      </nav>
+      <details class="mobile-nav">
+        <summary>メニュー</summary>
+        <div class="mobile-menu-panel">
+          <a href="/ja/">概要</a>
+          <a href="/ja/faq/">よくある質問</a>
+          <a href="/ja/vs/">他社アプリ比較</a>
+          <a href="/ja/mcp/">ローカル MCP サーバー</a>
+          <a href="/ja/support/">サポート</a>
+          <a href="/ja/privacy/">プライバシーポリシー</a>
+          <a href="/ja/changelog/">リリース履歴</a>
+          <details class="mobile-lang">
+            <summary>言語 · 日本語</summary>
+            <div class="mobile-lang-grid">
+              <a href="/mcp/tools/income/" data-site-language="en">English</a>
+              <a href="/zh/mcp/tools/income/" data-site-language="zh-Hans">简体中文</a>
+              <a href="/zh-hant/mcp/tools/income/" data-site-language="zh-Hant">繁體中文</a>
+              <a href="/de/mcp/tools/income/" data-site-language="de">Deutsch</a>
+              <a href="/fr/mcp/tools/income/" data-site-language="fr">Français</a>
+              <a href="/es/mcp/tools/income/" data-site-language="es">Español</a>
+              <a href="/it/mcp/tools/income/" data-site-language="it">Italiano</a>
+              <a href="/pt-pt/mcp/tools/income/" data-site-language="pt-PT">Português</a>
+              <a href="/nl/mcp/tools/income/" data-site-language="nl">Nederlands</a>
+              <a href="/sv/mcp/tools/income/" data-site-language="sv">Svenska</a>
+              <a href="/da/mcp/tools/income/" data-site-language="da">Dansk</a>
+              <a href="/no/mcp/tools/income/" data-site-language="no">Norsk</a>
+              <a href="/fi/mcp/tools/income/" data-site-language="fi">Suomi</a>
+              <a href="/ru/mcp/tools/income/" data-site-language="ru">Русский</a>
+              <a href="/ja/mcp/tools/income/" data-site-language="ja" aria-current="true">日本語</a>
+              <a href="/ko/mcp/tools/income/" data-site-language="ko">한국어</a>
+              <a href="/ar/mcp/tools/income/" data-site-language="ar">العربية</a>
+            </div>
+          </details>
+          <a class="btn btn-primary" href="https://apps.apple.com/jp/app/id6777620163" rel="noopener">App Store でダウンロード</a>
+        </div>
+      </details>
+    </div>
+  </header>
+<div class="container-narrow crumbs"><a href="/ja/">概要</a> / <a href="/ja/mcp/">ローカル MCP</a> / <a href="/ja/mcp/tools/">MCP ツールリファレンス</a> / <span aria-current="page">配当と明細照合</span></div>
+<main>
+  <header class="hero"><div class="hero-compact">
+    <h1>配当と明細照合</h1>
+    <p class="lead">「配当と明細照合」ツールの権限、入力引数、戻り値、呼び出し例。 v1.4.69 で検証済み。<a href="/ja/mcp/tools/#protocol">共通の権限・応答・エラー・再試行ルール</a>を確認してください。</p>
+  </div></header>
+  <div class="page-sections container-narrow"><section><h2>このページのツール</h2><ul class="tool-index"><li><a href="#get_dividend_forecast"><code>get_dividend_forecast</code></a></li><li><a href="#get_dividend_settings"><code>get_dividend_settings</code></a></li><li><a href="#get_reconciliation"><code>get_reconciliation</code></a></li><li><a href="#list_dividend_events"><code>list_dividend_events</code></a></li><li><a href="#list_dividends"><code>list_dividends</code></a></li><li><a href="#record_reconciliation"><code>record_reconciliation</code></a></li><li><a href="#record_statement_dividend"><code>record_statement_dividend</code></a></li><li><a href="#set_dividend_basis_tag_group"><code>set_dividend_basis_tag_group</code></a></li><li><a href="#set_dividend_ignored"><code>set_dividend_ignored</code></a></li><li><a href="#update_dividend_default"><code>update_dividend_default</code></a></li><li><a href="#update_dividend_record"><code>update_dividend_record</code></a></li><li><a href="#update_dividend_setting"><code>update_dividend_setting</code></a></li></ul></section><section id="get_dividend_forecast" class="tool"><h2><code>get_dividend_forecast</code></h2><p>読み取り · Agent Access 有効・アプリロック解除時</p><p>今後 12 か月間の確定および予測配当を月別・支払別・銘柄別に返します。</p><p>戻り値フィールド（該当分） · <code>currency</code> · <code>next_twelve_months</code> · <code>months</code> · <code>payments</code> · <code>holdings</code></p><p>引数なし。</p><h3>呼び出し例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;get_dividend_forecast&quot;,
+  &quot;arguments&quot;: {}
+}</code></pre></section>
+<section id="get_dividend_settings" class="tool"><h2><code>get_dividend_settings</code></h2><p>読み取り · Agent Access 有効・アプリロック解除時</p><p>銘柄別およびタグ既定の配当計上設定を返します。</p><p>戻り値フィールド（該当分） · <code>basis_tag_group</code> · <code>defaults</code> · <code>holdings</code></p><p>引数なし。</p><h3>呼び出し例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;get_dividend_settings&quot;,
+  &quot;arguments&quot;: {}
+}</code></pre></section>
+<section id="get_reconciliation" class="tool"><h2><code>get_reconciliation</code></h2><p>読み取り · Agent Access 有効・アプリロック解除時</p><p>明細締日時点の保有数量・現金残高と、指定した期待値との差異を返します。</p><p>戻り値フィールド（該当分） · <code>time_zone</code> · <code>cutoff_exclusive</code> · <code>positions</code> · <code>cash_accounts</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">引数</th><th scope="col">型と必須区分</th><th scope="col">意味・既定値・制約</th></tr></thead><tbody><tr><th scope="row"><code>date</code></th><td>string<br>必須</td><td>明細締日（当日含む）。<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>cash_account_id</code></th><td>string<br>任意</td><td>対象現金をこの口座に限定します。タグ未指定時はこの口座で決済される証券も含みます。</td></tr><tr><th scope="row"><code>expected_cash</code></th><td>object<br>任意</td><td>口座 ID から期待期末残高への対応表。<div class="parameter-rule">additionalProperties = {&quot;type&quot;: &quot;number&quot;}</div></td></tr><tr><th scope="row"><code>expected_quantities</code></th><td>object<br>任意</td><td>資産 ID から期待期末数量への対応表。省略された銘柄は比較しません。<div class="parameter-rule">additionalProperties = {&quot;type&quot;: &quot;number&quot;}</div></td></tr><tr><th scope="row"><code>limit</code></th><td>integer<br>任意</td><td>既定は 200。<div class="parameter-rule">maximum = 2000 / minimum = 1</div></td></tr><tr><th scope="row"><code>offset</code></th><td>integer<br>任意</td><td>次ページ取得用にスキップする行数。既定は 0。<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>start_date</code></th><td>string<br>任意</td><td>照合対象となる明細履歴の開始日（当日含む）。<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>tag_id</code></th><td>string<br>任意</td><td>list_tags から取得したタグ。</td></tr><tr><th scope="row"><code>time_zone</code></th><td>string<br>任意</td><td>IANA タイムゾーン（例: America/New_York）。既定はポートフォリオの報告タイムゾーン。</td></tr></tbody></table></div><h3>呼び出し例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;get_reconciliation&quot;,
+  &quot;arguments&quot;: {
+    &quot;date&quot;: &quot;2026-06-30&quot;,
+    &quot;time_zone&quot;: &quot;America/New_York&quot;,
+    &quot;expected_cash&quot;: {
+      &quot;00000000-0000-4000-8000-000000000002&quot;: 500
+    }
+  }
+}</code></pre></section>
+<section id="list_dividend_events" class="tool"><h2><code>list_dividend_events</code></h2><p>読み取り · Agent Access 有効・アプリロック解除時</p><p>データソース提供の配当イベントと 1 単位あたり配当額を返します。</p><p>戻り値フィールド（該当分） · <code>holdings</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">引数</th><th scope="col">型と必須区分</th><th scope="col">意味・既定値・制約</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>任意</td><td>この資産のイベントのみ。</td></tr></tbody></table></div><h3>呼び出し例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;list_dividend_events&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;
+  }
+}</code></pre></section>
+<section id="list_dividends" class="tool"><h2><code>list_dividends</code></h2><p>読み取り · Agent Access 有効・アプリロック解除時</p><p>権利落ち日順の配当レコード（金額・計上状態含む）をページ送りで返します。</p><p>戻り値フィールド（該当分） · <code>records</code> · <code>next_offset</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">引数</th><th scope="col">型と必須区分</th><th scope="col">意味・既定値・制約</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>任意</td><td>この資産の配当のみ。</td></tr><tr><th scope="row"><code>end_date</code></th><td>string<br>任意</td><td>権利落ち日がこの日以前。<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>limit</code></th><td>integer<br>任意</td><td>既定は 200。<div class="parameter-rule">maximum = 5000 / minimum = 1</div></td></tr><tr><th scope="row"><code>offset</code></th><td>integer<br>任意</td><td>次ページ取得用にスキップする行数。既定は 0。<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>start_date</code></th><td>string<br>任意</td><td>権利落ち日がこの日以降。<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>state</code></th><td>string<br>任意</td><td><div class="parameter-rule">pending · paid · ignored</div></td></tr></tbody></table></div><h3>呼び出し例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;list_dividends&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;,
+    &quot;limit&quot;: 20
+  }
+}</code></pre></section>
+<section id="record_reconciliation" class="tool"><h2><code>record_reconciliation</code></h2><p>書き込み · 記録権限とプレビュー確認が必要</p><p>明細照合の調整を一括プレビューします。安定した batch_id で同一内容の再試行が可能で、引数変更時の再利用は失敗します。</p><p>戻り値フィールド（該当分） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">引数</th><th scope="col">型と必須区分</th><th scope="col">意味・既定値・制約</th></tr></thead><tbody><tr><th scope="row"><code>batch_id</code></th><td>string<br>必須</td><td>一意で安定した明細または補正バッチ ID。</td></tr><tr><th scope="row"><code>cash_entries</code></th><td>array[object]<br>任意</td><td>—</td></tr><tr><th scope="row"><code>cash_entries[].amount</code></th><td>number<br>必須</td><td>—</td></tr><tr><th scope="row"><code>cash_entries[].date</code></th><td>string<br>必須</td><td>発生日時。ISO 8601（オフセットなしは端末ローカル時刻）または YYYY-MM-DD（当日正午）。既定は現在時刻、未来日時は不可。</td></tr><tr><th scope="row"><code>cash_entries[].cash_account_id</code></th><td>string<br>任意</td><td>新規調整を行う現金口座。</td></tr><tr><th scope="row"><code>cash_entries[].cash_entry_id</code></th><td>string<br>任意</td><td>編集対象の既存手動現金調整レコード。</td></tr><tr><th scope="row"><code>cash_entries[].note</code></th><td>string<br>任意</td><td>WorthTrail に表示される任意のメモ。<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>cash_entries[].reference</code></th><td>string<br>任意</td><td>新規調整行の一意で安定した ID。</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>任意</td><td>現金プレビュー用の明細締日。<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>dividend_edits</code></th><td>array[object]<br>任意</td><td><div class="parameter-rule">update_dividend_record の現金配当引数（confirmation と accept_provider_revision を除く）。</div></td></tr><tr><th scope="row"><code>dividends</code></th><td>array[object]<br>任意</td><td>—</td></tr><tr><th scope="row"><code>dividends[].asset_id</code></th><td>string<br>必須</td><td>保有中または決済済みの銘柄。</td></tr><tr><th scope="row"><code>dividends[].ex_dividend_date</code></th><td>string<br>必須</td><td>明細記載の権利落ち日。<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>dividends[].gross_amount</code></th><td>number<br>必須</td><td><div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>dividends[].payment_date</code></th><td>string<br>必須</td><td>明細記載の支払日。<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>dividends[].reference</code></th><td>string<br>必須</td><td>一意で安定した配当 ID。</td></tr><tr><th scope="row"><code>dividends[].withholding_amount</code></th><td>number<br>必須</td><td><div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>dividends[].cash_account_id</code></th><td>string<br>任意</td><td>受取現金口座。収益のみ計上する場合は省略。</td></tr><tr><th scope="row"><code>dividends[].currency</code></th><td>string<br>任意</td><td>配当通貨。省略時は保有銘柄の通貨を使用。</td></tr><tr><th scope="row"><code>dividends[].eligible_quantity</code></th><td>number<br>任意</td><td><div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>dividends[].existing_cash_entry_ids</code></th><td>array[string]<br>任意</td><td>税引前・源泉税・手数料の既存手動調整 ID をこの順で指定。ゼロ項目は省略。</td></tr><tr><th scope="row"><code>dividends[].fees</code></th><td>number<br>任意</td><td><div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>dividends[].kind</code></th><td>string<br>任意</td><td><div class="parameter-rule">regular · special</div></td></tr><tr><th scope="row"><code>dividends[].record_id</code></th><td>string<br>任意</td><td>必要に応じて置き換える既存プロバイダ記録。</td></tr><tr><th scope="row"><code>expected_cash</code></th><td>object<br>任意</td><td>現金口座 ID と期待期末残高の対応表。<div class="parameter-rule">additionalProperties = {&quot;type&quot;: &quot;number&quot;}</div></td></tr><tr><th scope="row"><code>repair_closed_dividends</code></th><td>boolean<br>任意</td><td>決済後に権利落ち日がある未編集プロバイダ記録を無視します。tag_id 未指定時は全保有銘柄が対象。</td></tr><tr><th scope="row"><code>tag_id</code></th><td>string<br>任意</td><td>対象資産・口座を list_tags のこのタグに限定します。</td></tr><tr><th scope="row"><code>time_zone</code></th><td>string<br>任意</td><td>明細の IANA タイムゾーン（例: America/New_York）。</td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>任意</td><td>本ツールのプレビューで返された確認コード。プレビュー取得時は省略します。</td></tr></tbody></table></div><h3>呼び出し例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_reconciliation&quot;,
+  &quot;arguments&quot;: {
+    &quot;batch_id&quot;: &quot;example-june-cash&quot;,
+    &quot;cash_entries&quot;: [
+      {
+        &quot;cash_account_id&quot;: &quot;00000000-0000-4000-8000-000000000002&quot;,
+        &quot;amount&quot;: 5,
+        &quot;date&quot;: &quot;2026-06-02&quot;,
+        &quot;reference&quot;: &quot;example-cash-01&quot;
+      }
+    ]
+  }
+}</code></pre></section>
+<section id="record_statement_dividend" class="tool"><h2><code>record_statement_dividend</code></h2><p>書き込み · 記録権限とプレビュー確認が必要</p><p>税引前金額・源泉税・手数料を厳密に指定する明細配当をプレビューし、必要に応じて一致するプロバイダ記録を置き換えます。</p><p>戻り値フィールド（該当分） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">引数</th><th scope="col">型と必須区分</th><th scope="col">意味・既定値・制約</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>必須</td><td>保有中または決済済みの銘柄。</td></tr><tr><th scope="row"><code>ex_dividend_date</code></th><td>string<br>必須</td><td>明細記載の権利落ち日。<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>gross_amount</code></th><td>number<br>必須</td><td><div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>payment_date</code></th><td>string<br>必須</td><td>明細記載の支払日。<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>reference</code></th><td>string<br>必須</td><td>一意で安定した配当 ID。</td></tr><tr><th scope="row"><code>withholding_amount</code></th><td>number<br>必須</td><td><div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>cash_account_id</code></th><td>string<br>任意</td><td>受取現金口座。収益のみ計上する場合は省略。</td></tr><tr><th scope="row"><code>currency</code></th><td>string<br>任意</td><td>配当通貨。省略時は保有銘柄の通貨を使用。</td></tr><tr><th scope="row"><code>eligible_quantity</code></th><td>number<br>任意</td><td><div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>existing_cash_entry_ids</code></th><td>array[string]<br>任意</td><td>税引前・源泉税・手数料の既存手動調整 ID をこの順で指定。ゼロ項目は省略。</td></tr><tr><th scope="row"><code>fees</code></th><td>number<br>任意</td><td><div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>kind</code></th><td>string<br>任意</td><td><div class="parameter-rule">regular · special</div></td></tr><tr><th scope="row"><code>record_id</code></th><td>string<br>任意</td><td>必要に応じて置き換える既存プロバイダ記録。</td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>任意</td><td>本ツールのプレビューで返された確認コード。プレビュー取得時は省略します。</td></tr></tbody></table></div><h3>呼び出し例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_statement_dividend&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;,
+    &quot;reference&quot;: &quot;example-dividend-01&quot;,
+    &quot;ex_dividend_date&quot;: &quot;2026-05-15&quot;,
+    &quot;payment_date&quot;: &quot;2026-06-02&quot;,
+    &quot;gross_amount&quot;: 20,
+    &quot;withholding_amount&quot;: 3,
+    &quot;cash_account_id&quot;: &quot;00000000-0000-4000-8000-000000000002&quot;
+  }
+}</code></pre></section>
+<section id="set_dividend_basis_tag_group" class="tool"><h2><code>set_dividend_basis_tag_group</code></h2><p>書き込み · 記録権限とプレビュー確認が必要</p><p>配当の既定ルールを決定する基準タググループの選択をプレビューします。</p><p>戻り値フィールド（該当分） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">引数</th><th scope="col">型と必須区分</th><th scope="col">意味・既定値・制約</th></tr></thead><tbody><tr><th scope="row"><code>tag_group_id</code></th><td>string | null<br>必須</td><td>list_tags から取得。null で指定なし。</td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>任意</td><td>本ツールのプレビューで返された確認コード。プレビュー取得時は省略します。</td></tr></tbody></table></div><h3>呼び出し例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;set_dividend_basis_tag_group&quot;,
+  &quot;arguments&quot;: {
+    &quot;tag_group_id&quot;: &quot;00000000-0000-4000-8000-000000000006&quot;
+  }
+}</code></pre></section>
+<section id="set_dividend_ignored" class="tool"><h2><code>set_dividend_ignored</code></h2><p>書き込み · 記録権限とプレビュー確認が必要</p><p>配当レコードの無視または復元をプレビューします。</p><p>戻り値フィールド（該当分） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">引数</th><th scope="col">型と必須区分</th><th scope="col">意味・既定値・制約</th></tr></thead><tbody><tr><th scope="row"><code>ignored</code></th><td>boolean<br>必須</td><td>—</td></tr><tr><th scope="row"><code>record_id</code></th><td>string<br>必須</td><td>list_dividends から取得。</td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>任意</td><td>本ツールのプレビューで返された確認コード。プレビュー取得時は省略します。</td></tr></tbody></table></div><h3>呼び出し例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;set_dividend_ignored&quot;,
+  &quot;arguments&quot;: {
+    &quot;record_id&quot;: &quot;00000000-0000-4000-8000-000000000004&quot;,
+    &quot;ignored&quot;: true
+  }
+}</code></pre></section>
+<section id="update_dividend_default" class="tool"><h2><code>update_dividend_default</code></h2><p>書き込み · 記録権限とプレビュー確認が必要</p><p>タグまたは未分類銘柄に対する既定の配当設定の変更をプレビューします。</p><p>戻り値フィールド（該当分） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">引数</th><th scope="col">型と必須区分</th><th scope="col">意味・既定値・制約</th></tr></thead><tbody><tr><th scope="row"><code>default_id</code></th><td>string<br>必須</td><td>基準タググループのタグ ID または untagged（get_dividend_settings から取得）。</td></tr><tr><th scope="row"><code>cash_accounts</code></th><td>object<br>任意</td><td>通貨コードから同通貨現金口座 ID への対応表（null で解除、省略通貨は維持）。<div class="parameter-rule">additionalProperties = {&quot;type&quot;: [&quot;string&quot;, &quot;null&quot;]}</div></td></tr><tr><th scope="row"><code>receipt_method</code></th><td>string<br>任意</td><td><div class="parameter-rule">cash · reinvested</div></td></tr><tr><th scope="row"><code>update_existing_records</code></th><td>boolean<br>任意</td><td>旧税率で計上済みの既存レコードも再計算します。既定は false。</td></tr><tr><th scope="row"><code>withholding_rate</code></th><td>number | null<br>任意</td><td>小数で表す税率。null は源泉徴収なし。<div class="parameter-rule">maximum = 1 / minimum = 0</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>任意</td><td>本ツールのプレビューで返された確認コード。プレビュー取得時は省略します。</td></tr></tbody></table></div><h3>呼び出し例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;update_dividend_default&quot;,
+  &quot;arguments&quot;: {
+    &quot;default_id&quot;: &quot;untagged&quot;,
+    &quot;withholding_rate&quot;: 0.15
+  }
+}</code></pre></section>
+<section id="update_dividend_record" class="tool"><h2><code>update_dividend_record</code></h2><p>書き込み · 記録権限とプレビュー確認が必要</p><p>配当の日付、計上方法、金額の編集をプレビューします。明細配当では税引前・源泉税・手数料の厳密値も指定できます。</p><p>戻り値フィールド（該当分） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">引数</th><th scope="col">型と必須区分</th><th scope="col">意味・既定値・制約</th></tr></thead><tbody><tr><th scope="row"><code>record_id</code></th><td>string<br>必須</td><td>list_dividends から取得。</td></tr><tr><th scope="row"><code>accept_provider_revision</code></th><td>boolean<br>任意</td><td>データソースの最新改定値を採用します。他の引数は同時に渡さないでください。</td></tr><tr><th scope="row"><code>amount_per_unit</code></th><td>number<br>任意</td><td>レコード通貨での 1 単位あたり税引前配当。<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>cash_account_id</code></th><td>string | null<br>任意</td><td>現金受取時の同通貨口座。null で収益のみ計上。銘柄設定と異なる場合はこのレコードのみに適用。</td></tr><tr><th scope="row"><code>eligible_quantity</code></th><td>number<br>任意</td><td>権利落ち日時点で配当対象となった数量。<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>fees</code></th><td>number<br>任意</td><td>明細配当の厳密な手数料。<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>gross_amount</code></th><td>number<br>任意</td><td>明細配当の厳密な税引前総額。<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>payment_date</code></th><td>string<br>任意</td><td>支払日。<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>receipt_method</code></th><td>string<br>任意</td><td><div class="parameter-rule">cash · reinvested</div></td></tr><tr><th scope="row"><code>reinvested_quantity</code></th><td>number | null<br>任意</td><td>再投資で取得した数量。null の場合は支払日終値から算出。<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>withholding_amount</code></th><td>number<br>任意</td><td>明細配当の厳密な源泉税額。<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>withholding_rate</code></th><td>number<br>任意</td><td>源泉税率（小数、0.1 は 10%）。<div class="parameter-rule">maximum = 1 / minimum = 0</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>任意</td><td>本ツールのプレビューで返された確認コード。プレビュー取得時は省略します。</td></tr></tbody></table></div><h3>呼び出し例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;update_dividend_record&quot;,
+  &quot;arguments&quot;: {
+    &quot;record_id&quot;: &quot;00000000-0000-4000-8000-000000000004&quot;,
+    &quot;payment_date&quot;: &quot;2026-06-03&quot;
+  }
+}</code></pre></section>
+<section id="update_dividend_setting" class="tool"><h2><code>update_dividend_setting</code></h2><p>書き込み · 記録権限とプレビュー確認が必要</p><p>特定保有銘柄の配当処理方法や源泉税率の変更をプレビューします。</p><p>戻り値フィールド（該当分） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">引数</th><th scope="col">型と必須区分</th><th scope="col">意味・既定値・制約</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>必須</td><td>get_dividend_settings から取得した配当対象銘柄。</td></tr><tr><th scope="row"><code>cash_account_id</code></th><td>string | null<br>任意</td><td>現金受取時の同通貨口座。null で収益のみ計上。</td></tr><tr><th scope="row"><code>receipt_method</code></th><td>string<br>任意</td><td><div class="parameter-rule">cash · reinvested</div></td></tr><tr><th scope="row"><code>update_existing_records</code></th><td>boolean<br>任意</td><td>旧税率の既存レコードも再計算します。既定は false（今後の配当のみ）。</td></tr><tr><th scope="row"><code>withholding_rate</code></th><td>number | null<br>任意</td><td>小数で表す税率。null は源泉徴収なし。<div class="parameter-rule">maximum = 1 / minimum = 0</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>任意</td><td>本ツールのプレビューで返された確認コード。プレビュー取得時は省略します。</td></tr></tbody></table></div><h3>呼び出し例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;update_dividend_setting&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;,
+    &quot;withholding_rate&quot;: 0.15
+  }
+}</code></pre></section><section><h2>関連ガイド</h2><ul><li><a href="/ja/mcp/tools/">WorthTrail MCP ツールリファレンス</a></li><li><a href="/ja/mcp/">MCP でポートフォリオを確認し投資取引を記録</a></li><li><a href="/ja/changelog/">リリース履歴</a></li></ul></section>
+    <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/jp/app/id6777620163">App Store でダウンロード</a></p>
+  </div>
+<p class="page-updated container-narrow">更新日 <time datetime="2026-12-12">2026-12-12</time></p>
+</main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://apps.apple.com/jp/app/id6777620163" rel="noopener">App Store</a>
+        <a href="/ja/">概要</a>
+        <a href="/ja/faq/">FAQ</a>
+        <a href="/ja/vs/">比較</a>
+        <a href="/ja/mcp/">ローカル MCP</a>
+        <a href="/ja/privacy/">プライバシーポリシー</a>
+        <a href="/ja/support/">サポート</a>
+        <a href="/ja/guides/">ガイド</a>
+        <a href="/ja/mcp/tools/">MCP ツールリファレンス</a>
+        <a href="/ja/changelog/">リリース履歴</a>
+        <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
+      </div>
+      <p class="disclaimer">WorthTrail は個人の資産記録と分析のみを目的としており、投資助言を行うものではありません。市場データは遅延・不完全・不正確な場合があります。正確な数値は各金融機関の公式明細をご確認ください。</p>
+    </div>
+  </footer>
+</body></html>

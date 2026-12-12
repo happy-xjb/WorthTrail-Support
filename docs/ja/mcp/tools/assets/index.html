@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>保有資産・現金口座・タグ | WorthTrail MCP</title>
+  <meta name="description" content="「保有資産・現金口座・タグ」ツールの権限、入力引数、戻り値、呼び出し例。">
+  <link rel="canonical" href="https://worthtrail.app/ja/mcp/tools/assets/">
+  <link rel="alternate" hreflang="en" href="https://worthtrail.app/mcp/tools/assets/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/mcp/tools/assets/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://worthtrail.app/zh-hant/mcp/tools/assets/">
+  <link rel="alternate" hreflang="de" href="https://worthtrail.app/de/mcp/tools/assets/">
+  <link rel="alternate" hreflang="fr" href="https://worthtrail.app/fr/mcp/tools/assets/">
+  <link rel="alternate" hreflang="es" href="https://worthtrail.app/es/mcp/tools/assets/">
+  <link rel="alternate" hreflang="it" href="https://worthtrail.app/it/mcp/tools/assets/">
+  <link rel="alternate" hreflang="pt-PT" href="https://worthtrail.app/pt-pt/mcp/tools/assets/">
+  <link rel="alternate" hreflang="nl" href="https://worthtrail.app/nl/mcp/tools/assets/">
+  <link rel="alternate" hreflang="sv" href="https://worthtrail.app/sv/mcp/tools/assets/">
+  <link rel="alternate" hreflang="da" href="https://worthtrail.app/da/mcp/tools/assets/">
+  <link rel="alternate" hreflang="no" href="https://worthtrail.app/no/mcp/tools/assets/">
+  <link rel="alternate" hreflang="fi" href="https://worthtrail.app/fi/mcp/tools/assets/">
+  <link rel="alternate" hreflang="ru" href="https://worthtrail.app/ru/mcp/tools/assets/">
+  <link rel="alternate" hreflang="ja" href="https://worthtrail.app/ja/mcp/tools/assets/">
+  <link rel="alternate" hreflang="ko" href="https://worthtrail.app/ko/mcp/tools/assets/">
+  <link rel="alternate" hreflang="ar" href="https://worthtrail.app/ar/mcp/tools/assets/">
+  <link rel="alternate" hreflang="x-default" href="https://worthtrail.app/mcp/tools/assets/">
+  <link rel="alternate" type="text/markdown" href="https://worthtrail.app/ja/mcp/tools/assets/index.md">
+  <link rel="describedby" href="/ja/llms.txt">
+  <script src="/assets/site-language.js" defer></script>
+  <link rel="icon" type="image/png" href="/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="保有資産・現金口座・タグ | WorthTrail MCP">
+  <meta property="og:description" content="「保有資産・現金口座・タグ」ツールの権限、入力引数、戻り値、呼び出し例。">
+  <meta property="og:url" content="https://worthtrail.app/ja/mcp/tools/assets/">
+  <meta property="og:image" content="https://worthtrail.app/assets/share.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WorthTrail">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="保有資産・現金口座・タグ | WorthTrail MCP">
+  <meta name="twitter:description" content="「保有資産・現金口座・タグ」ツールの権限、入力引数、戻り値、呼び出し例。">
+  <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
+  <meta name="twitter:image:alt" content="WorthTrail">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "保有資産・現金口座・タグ",
+      "description": "「保有資産・現金口座・タグ」ツールの権限、入力引数、戻り値、呼び出し例。",
+      "inLanguage": "ja",
+      "@id": "https://worthtrail.app/ja/mcp/tools/assets/#article",
+      "mainEntityOfPage": {
+        "@id": "https://worthtrail.app/ja/mcp/tools/assets/#page"
+      },
+      "author": {
+        "@id": "https://worthtrail.app/#publisher"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      },
+      "datePublished": "2026-12-12",
+      "dateModified": "2026-12-12"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "概要",
+          "item": "https://worthtrail.app/ja/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "ローカル MCP",
+          "item": "https://worthtrail.app/ja/mcp/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "MCP ツールリファレンス",
+          "item": "https://worthtrail.app/ja/mcp/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "保有資産・現金口座・タグ",
+          "item": "https://worthtrail.app/ja/mcp/tools/assets/"
+        }
+      ],
+      "@id": "https://worthtrail.app/ja/mcp/tools/assets/#breadcrumbs"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://worthtrail.app/ja/mcp/tools/assets/#page",
+      "url": "https://worthtrail.app/ja/mcp/tools/assets/",
+      "name": "保有資産・現金口座・タグ | WorthTrail MCP",
+      "description": "「保有資産・現金口座・タグ」ツールの権限、入力引数、戻り値、呼び出し例。",
+      "inLanguage": "ja",
+      "isPartOf": {
+        "@id": "https://worthtrail.app/#website"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      },
+      "breadcrumb": {
+        "@id": "https://worthtrail.app/ja/mcp/tools/assets/#breadcrumbs"
+      },
+      "datePublished": "2026-12-12",
+      "dateModified": "2026-12-12"
+    }
+  ]
+}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="/ja/">
+        <img src="/assets/icon-192.png" alt="WorthTrail アイコン" width="28" height="28">
+        <span>WorthTrail</span>
+      </a>
+      <nav class="nav-links" aria-label="メインナビゲーション">
+        <a href="/ja/">概要</a>
+        <a href="/ja/faq/">FAQ</a>
+        <a href="/ja/vs/">比較</a>
+        <a href="/ja/mcp/">ローカル MCP</a>
+        <a href="/ja/support/">サポート</a>
+        <a href="/ja/privacy/">プライバシー</a>
+        <a href="/ja/changelog/">リリース履歴</a>
+        <details class="lang-menu">
+          <summary aria-label="言語">JA &#9662;</summary>
+          <div class="lang-menu-panel">
+            <a href="/mcp/tools/assets/" data-site-language="en"><span>English</span><span class="lang-code">EN</span></a>
+            <a href="/zh/mcp/tools/assets/" data-site-language="zh-Hans"><span>简体中文</span><span class="lang-code">简中</span></a>
+            <a href="/zh-hant/mcp/tools/assets/" data-site-language="zh-Hant"><span>繁體中文</span><span class="lang-code">繁中</span></a>
+            <a href="/de/mcp/tools/assets/" data-site-language="de"><span>Deutsch</span><span class="lang-code">DE</span></a>
+            <a href="/fr/mcp/tools/assets/" data-site-language="fr"><span>Français</span><span class="lang-code">FR</span></a>
+            <a href="/es/mcp/tools/assets/" data-site-language="es"><span>Español</span><span class="lang-code">ES</span></a>
+            <a href="/it/mcp/tools/assets/" data-site-language="it"><span>Italiano</span><span class="lang-code">IT</span></a>
+            <a href="/pt-pt/mcp/tools/assets/" data-site-language="pt-PT"><span>Português</span><span class="lang-code">PT</span></a>
+            <a href="/nl/mcp/tools/assets/" data-site-language="nl"><span>Nederlands</span><span class="lang-code">NL</span></a>
+            <a href="/sv/mcp/tools/assets/" data-site-language="sv"><span>Svenska</span><span class="lang-code">SV</span></a>
+            <a href="/da/mcp/tools/assets/" data-site-language="da"><span>Dansk</span><span class="lang-code">DA</span></a>
+            <a href="/no/mcp/tools/assets/" data-site-language="no"><span>Norsk</span><span class="lang-code">NO</span></a>
+            <a href="/fi/mcp/tools/assets/" data-site-language="fi"><span>Suomi</span><span class="lang-code">FI</span></a>
+            <a href="/ru/mcp/tools/assets/" data-site-language="ru"><span>Русский</span><span class="lang-code">RU</span></a>
+            <a href="/ja/mcp/tools/assets/" data-site-language="ja" aria-current="true"><span>日本語</span><span class="lang-code">JA</span></a>
+            <a href="/ko/mcp/tools/assets/" data-site-language="ko"><span>한국어</span><span class="lang-code">KO</span></a>
+            <a href="/ar/mcp/tools/assets/" data-site-language="ar"><span>العربية</span><span class="lang-code">AR</span></a>
+          </div>
+        </details>
+        <a class="nav-cta" href="https://apps.apple.com/jp/app/id6777620163" rel="noopener">App Store</a>
+      </nav>
+      <details class="mobile-nav">
+        <summary>メニュー</summary>
+        <div class="mobile-menu-panel">
+          <a href="/ja/">概要</a>
+          <a href="/ja/faq/">よくある質問</a>
+          <a href="/ja/vs/">他社アプリ比較</a>
+          <a href="/ja/mcp/">ローカル MCP サーバー</a>
+          <a href="/ja/support/">サポート</a>
+          <a href="/ja/privacy/">プライバシーポリシー</a>
+          <a href="/ja/changelog/">リリース履歴</a>
+          <details class="mobile-lang">
+            <summary>言語 · 日本語</summary>
+            <div class="mobile-lang-grid">
+              <a href="/mcp/tools/assets/" data-site-language="en">English</a>
+              <a href="/zh/mcp/tools/assets/" data-site-language="zh-Hans">简体中文</a>
+              <a href="/zh-hant/mcp/tools/assets/" data-site-language="zh-Hant">繁體中文</a>
+              <a href="/de/mcp/tools/assets/" data-site-language="de">Deutsch</a>
+              <a href="/fr/mcp/tools/assets/" data-site-language="fr">Français</a>
+              <a href="/es/mcp/tools/assets/" data-site-language="es">Español</a>
+              <a href="/it/mcp/tools/assets/" data-site-language="it">Italiano</a>
+              <a href="/pt-pt/mcp/tools/assets/" data-site-language="pt-PT">Português</a>
+              <a href="/nl/mcp/tools/assets/" data-site-language="nl">Nederlands</a>
+              <a href="/sv/mcp/tools/assets/" data-site-language="sv">Svenska</a>
+              <a href="/da/mcp/tools/assets/" data-site-language="da">Dansk</a>
+              <a href="/no/mcp/tools/assets/" data-site-language="no">Norsk</a>
+              <a href="/fi/mcp/tools/assets/" data-site-language="fi">Suomi</a>
+              <a href="/ru/mcp/tools/assets/" data-site-language="ru">Русский</a>
+              <a href="/ja/mcp/tools/assets/" data-site-language="ja" aria-current="true">日本語</a>
+              <a href="/ko/mcp/tools/assets/" data-site-language="ko">한국어</a>
+              <a href="/ar/mcp/tools/assets/" data-site-language="ar">العربية</a>
+            </div>
+          </details>
+          <a class="btn btn-primary" href="https://apps.apple.com/jp/app/id6777620163" rel="noopener">App Store でダウンロード</a>
+        </div>
+      </details>
+    </div>
+  </header>
+<div class="container-narrow crumbs"><a href="/ja/">概要</a> / <a href="/ja/mcp/">ローカル MCP</a> / <a href="/ja/mcp/tools/">MCP ツールリファレンス</a> / <span aria-current="page">保有資産・現金口座・タグ</span></div>
+<main>
+  <header class="hero"><div class="hero-compact">
+    <h1>保有資産・現金口座・タグ</h1>
+    <p class="lead">「保有資産・現金口座・タグ」ツールの権限、入力引数、戻り値、呼び出し例。 v1.4.69 で検証済み。<a href="/ja/mcp/tools/#protocol">共通の権限・応答・エラー・再試行ルール</a>を確認してください。</p>
+  </div></header>
+  <div class="page-sections container-narrow"><section><h2>このページのツール</h2><ul class="tool-index"><li><a href="#add_cash_account"><code>add_cash_account</code></a></li><li><a href="#add_manual_asset"><code>add_manual_asset</code></a></li><li><a href="#add_market_asset"><code>add_market_asset</code></a></li><li><a href="#add_market_assets"><code>add_market_assets</code></a></li><li><a href="#close_position"><code>close_position</code></a></li><li><a href="#delete_asset"><code>delete_asset</code></a></li><li><a href="#delete_asset_price"><code>delete_asset_price</code></a></li><li><a href="#delete_tag_group"><code>delete_tag_group</code></a></li><li><a href="#list_asset_prices"><code>list_asset_prices</code></a></li><li><a href="#list_closed_positions"><code>list_closed_positions</code></a></li><li><a href="#list_deleted_records"><code>list_deleted_records</code></a></li><li><a href="#list_tags"><code>list_tags</code></a></li><li><a href="#record_asset_price"><code>record_asset_price</code></a></li><li><a href="#save_tag_group"><code>save_tag_group</code></a></li><li><a href="#search_assets"><code>search_assets</code></a></li><li><a href="#update_asset"><code>update_asset</code></a></li><li><a href="#update_closing_record"><code>update_closing_record</code></a></li></ul></section><section id="add_cash_account" class="tool"><h2><code>add_cash_account</code></h2><p>書き込み · 記録権限とプレビュー確認が必要</p><p>開始残高と通貨を指定した現金口座の作成をプレビューします。確定時に asset_id を返します。</p><p>戻り値フィールド（該当分） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code> · <code>asset_id</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">引数</th><th scope="col">型と必須区分</th><th scope="col">意味・既定値・制約</th></tr></thead><tbody><tr><th scope="row"><code>balance</code></th><td>number<br>必須</td><td>その通貨での残高。</td></tr><tr><th scope="row"><code>currency</code></th><td>string<br>必須</td><td>ISO 通貨コード（例: CNY、USD）。</td></tr><tr><th scope="row"><code>name</code></th><td>string<br>必須</td><td>口座名。<div class="parameter-rule">maxLength = 100 / minLength = 1</div></td></tr><tr><th scope="row"><code>date</code></th><td>string<br>任意</td><td>発生日時。ISO 8601（オフセットなしは端末ローカル時刻）または YYYY-MM-DD（当日正午）。既定は現在時刻、未来日時は不可。</td></tr><tr><th scope="row"><code>notes</code></th><td>string<br>任意</td><td>WorthTrail に表示される任意のメモ。<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>tags</code></th><td>object<br>任意</td><td>list_tags の名前または ID による {&quot;タググループ&quot;: &quot;タグ&quot;} 形式の任意タグ。null で解除、省略グループは維持。未作成のグループ・タグは先に save_tag_group で作成します。<div class="parameter-rule">additionalProperties = {&quot;type&quot;: [&quot;string&quot;, &quot;null&quot;]}</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>任意</td><td>本ツールのプレビューで返された確認コード。プレビュー取得時は省略します。</td></tr></tbody></table></div><h3>呼び出し例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;add_cash_account&quot;,
+  &quot;arguments&quot;: {
+    &quot;name&quot;: &quot;Broker A cash&quot;,
+    &quot;currency&quot;: &quot;USD&quot;,
+    &quot;balance&quot;: 2500
+  }
+}</code></pre></section>
+<section id="add_manual_asset" class="tool"><h2><code>add_manual_asset</code></h2><p>書き込み · 記録権限とプレビュー確認が必要</p><p>手動評価資産の作成をプレビューします。確定時に asset_id を返します。</p><p>戻り値フィールド（該当分） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code> · <code>asset_id</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">引数</th><th scope="col">型と必須区分</th><th scope="col">意味・既定値・制約</th></tr></thead><tbody><tr><th scope="row"><code>currency</code></th><td>string<br>必須</td><td>ISO 通貨コード。</td></tr><tr><th scope="row"><code>name</code></th><td>string<br>必須</td><td>資産名。<div class="parameter-rule">maxLength = 100 / minLength = 1</div></td></tr><tr><th scope="row"><code>price</code></th><td>number<br>必須</td><td>現在の 1 単位あたり評価額。<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>quantity</code></th><td>number<br>必須</td><td>保有数量。単一資産の場合は 1。<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>average_cost</code></th><td>number<br>任意</td><td>任意の 1 単位あたり原価。<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>date</code></th><td>string<br>任意</td><td>発生日時。ISO 8601（オフセットなしは端末ローカル時刻）または YYYY-MM-DD（当日正午）。既定は現在時刻、未来日時は不可。</td></tr><tr><th scope="row"><code>notes</code></th><td>string<br>任意</td><td>WorthTrail に表示される任意のメモ。<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>symbol</code></th><td>string<br>任意</td><td>任意の略称コード。省略時は資産名を使用。<div class="parameter-rule">maxLength = 20</div></td></tr><tr><th scope="row"><code>tags</code></th><td>object<br>任意</td><td>list_tags の名前または ID による {&quot;タググループ&quot;: &quot;タグ&quot;} 形式の任意タグ。null で解除、省略グループは維持。未作成のグループ・タグは先に save_tag_group で作成します。<div class="parameter-rule">additionalProperties = {&quot;type&quot;: [&quot;string&quot;, &quot;null&quot;]}</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>任意</td><td>本ツールのプレビューで返された確認コード。プレビュー取得時は省略します。</td></tr></tbody></table></div><h3>呼び出し例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;add_manual_asset&quot;,
+  &quot;arguments&quot;: {
+    &quot;name&quot;: &quot;Property&quot;,
+    &quot;currency&quot;: &quot;USD&quot;,
+    &quot;quantity&quot;: 1,
+    &quot;price&quot;: 200000
+  }
+}</code></pre></section>
+<section id="add_market_asset" class="tool"><h2><code>add_market_asset</code></h2><p>書き込み · 記録権限とプレビュー確認が必要</p><p>検索結果から市場銘柄の新規建玉をプレビューします（既存同一銘柄の確認含む）。確定時に asset_id を返します。</p><p>戻り値フィールド（該当分） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code> · <code>asset_id</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">引数</th><th scope="col">型と必須区分</th><th scope="col">意味・既定値・制約</th></tr></thead><tbody><tr><th scope="row"><code>quantity</code></th><td>number<br>必須</td><td>保有数量。<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>result_id</code></th><td>string<br>必須</td><td>search_assets の結果 ID（例: yahooFinance-ETN）。</td></tr><tr><th scope="row"><code>allow_duplicate</code></th><td>boolean<br>任意</td><td>既定は false（既保有銘柄の重複追加を拒否）。true にすると別口座など同一銘柄の独立ポジションを追加できます。</td></tr><tr><th scope="row"><code>average_cost</code></th><td>number<br>任意</td><td>資産通貨での任意の平均取得単価。未指定時は原価・損益を追跡しません。cash_account_id 指定時は買付単価として必須。<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>cash_account_id</code></th><td>string<br>任意</td><td>支払いに使用する同通貨の任意の現金口座。</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>任意</td><td>保有開始日時。ISO 8601 または YYYY-MM-DD（現地正午）。既定は現在時刻。</td></tr><tr><th scope="row"><code>fee</code></th><td>number<br>任意</td><td>資産通貨での任意の建玉手数料。初期原価と現金支出に加算されます。average_cost が必須。<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>name</code></th><td>string<br>任意</td><td>市場名の代わりに表示する任意の名前。<div class="parameter-rule">maxLength = 100</div></td></tr><tr><th scope="row"><code>notes</code></th><td>string<br>任意</td><td>WorthTrail に表示される任意のメモ。<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>tags</code></th><td>object<br>任意</td><td>list_tags の名前または ID による {&quot;タググループ&quot;: &quot;タグ&quot;} 形式の任意タグ。null で解除、省略グループは維持。未作成のグループ・タグは先に save_tag_group で作成します。<div class="parameter-rule">additionalProperties = {&quot;type&quot;: [&quot;string&quot;, &quot;null&quot;]}</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>任意</td><td>本ツールのプレビューで返された確認コード。プレビュー取得時は省略します。</td></tr></tbody></table></div><h3>呼び出し例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;add_market_asset&quot;,
+  &quot;arguments&quot;: {
+    &quot;result_id&quot;: &quot;yahooFinance-ETN&quot;,
+    &quot;quantity&quot;: 5,
+    &quot;average_cost&quot;: 80
+  }
+}</code></pre></section>
+<section id="add_market_assets" class="tool"><h2><code>add_market_assets</code></h2><p>書き込み · 記録権限とプレビュー確認が必要</p><p>最大 50 件の市場銘柄建玉を事前検証します。確定時は asset_ids を返し、却下時は確認コードなしで rejected と詳細を返します。</p><p>戻り値フィールド（該当分） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code> · <code>asset_ids</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">引数</th><th scope="col">型と必須区分</th><th scope="col">意味・既定値・制約</th></tr></thead><tbody><tr><th scope="row"><code>items</code></th><td>array[object]<br>必須</td><td><div class="parameter-rule">maxItems = 50 / minItems = 1</div></td></tr><tr><th scope="row"><code>items[].quantity</code></th><td>number<br>必須</td><td>保有数量。<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>items[].result_id</code></th><td>string<br>必須</td><td>search_assets の結果 ID（例: yahooFinance-ETN）。</td></tr><tr><th scope="row"><code>items[].allow_duplicate</code></th><td>boolean<br>任意</td><td>既定は false（既保有銘柄の重複追加を拒否）。true にすると別口座など同一銘柄の独立ポジションを追加できます。</td></tr><tr><th scope="row"><code>items[].average_cost</code></th><td>number<br>任意</td><td>資産通貨での任意の平均取得単価。未指定時は原価・損益を追跡しません。cash_account_id 指定時は買付単価として必須。<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>items[].cash_account_id</code></th><td>string<br>任意</td><td>支払いに使用する同通貨の任意の現金口座。</td></tr><tr><th scope="row"><code>items[].date</code></th><td>string<br>任意</td><td>保有開始日時。ISO 8601 または YYYY-MM-DD（現地正午）。既定は現在時刻。</td></tr><tr><th scope="row"><code>items[].fee</code></th><td>number<br>任意</td><td>資産通貨での任意の建玉手数料。初期原価と現金支出に加算されます。average_cost が必須。<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>items[].name</code></th><td>string<br>任意</td><td>市場名の代わりに表示する任意の名前。<div class="parameter-rule">maxLength = 100</div></td></tr><tr><th scope="row"><code>items[].notes</code></th><td>string<br>任意</td><td>WorthTrail に表示される任意のメモ。<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>items[].tags</code></th><td>object<br>任意</td><td>list_tags の名前または ID による {&quot;タググループ&quot;: &quot;タグ&quot;} 形式の任意タグ。null で解除、省略グループは維持。未作成のグループ・タグは先に save_tag_group で作成します。<div class="parameter-rule">additionalProperties = {&quot;type&quot;: [&quot;string&quot;, &quot;null&quot;]}</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>任意</td><td>本ツールのプレビューで返された確認コード。プレビュー取得時は省略します。</td></tr></tbody></table></div><h3>呼び出し例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;add_market_assets&quot;,
+  &quot;arguments&quot;: {
+    &quot;items&quot;: [
+      {
+        &quot;result_id&quot;: &quot;yahooFinance-ETN&quot;,
+        &quot;quantity&quot;: 5,
+        &quot;average_cost&quot;: 80
+      }
+    ]
+  }
+}</code></pre></section>
+<section id="close_position" class="tool"><h2><code>close_position</code></h2><p>書き込み · 記録権限とプレビュー確認が必要</p><p>保有銘柄の全量決済と任意の現金決済をプレビューします。決済日は既存取引より後である必要があります。</p><p>戻り値フィールド（該当分） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">引数</th><th scope="col">型と必須区分</th><th scope="col">意味・既定値・制約</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>必須</td><td>list_positions から取得した未決済ポジション（現金・定期預金を除く）。</td></tr><tr><th scope="row"><code>cash_account_id</code></th><td>string<br>任意</td><td>売却代金を受け取る同通貨の任意の現金口座。</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>任意</td><td>発生日時。ISO 8601（オフセットなしは端末ローカル時刻）または YYYY-MM-DD（当日正午）。既定は現在時刻、未来日時は不可。</td></tr><tr><th scope="row"><code>fee</code></th><td>number<br>任意</td><td>保有通貨での任意の決済手数料。<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>note</code></th><td>string<br>任意</td><td>WorthTrail に表示される任意のメモ。<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>price</code></th><td>number<br>任意</td><td>1 単位あたり単価。省略時は現在価格。<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>任意</td><td>本ツールのプレビューで返された確認コード。プレビュー取得時は省略します。</td></tr></tbody></table></div><h3>呼び出し例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;close_position&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;,
+    &quot;price&quot;: 130
+  }
+}</code></pre></section>
+<section id="delete_asset" class="tool"><h2><code>delete_asset</code></h2><p>書き込み · 記録権限とプレビュー確認が必要</p><p>保有銘柄、現金口座、定期預金とその履歴の完全削除をプレビューします。</p><p>戻り値フィールド（該当分） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">引数</th><th scope="col">型と必須区分</th><th scope="col">意味・既定値・制約</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>必須</td><td>list_positions から取得。</td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>任意</td><td>本ツールのプレビューで返された確認コード。プレビュー取得時は省略します。</td></tr></tbody></table></div><h3>呼び出し例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;delete_asset&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;
+  }
+}</code></pre></section>
+<section id="delete_asset_price" class="tool"><h2><code>delete_asset_price</code></h2><p>書き込み · 記録権限とプレビュー確認が必要</p><p>資産 ID とレコード ID で指定した手動価格 1 件の削除をプレビューします。</p><p>戻り値フィールド（該当分） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">引数</th><th scope="col">型と必須区分</th><th scope="col">意味・既定値・制約</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>必須</td><td>手動評価資産の ID。</td></tr><tr><th scope="row"><code>record_id</code></th><td>string<br>必須</td><td>list_asset_prices から取得。</td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>任意</td><td>本ツールのプレビューで返された確認コード。プレビュー取得時は省略します。</td></tr></tbody></table></div><h3>呼び出し例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;delete_asset_price&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;,
+    &quot;record_id&quot;: &quot;00000000-0000-4000-8000-000000000004&quot;
+  }
+}</code></pre></section>
+<section id="delete_tag_group" class="tool"><h2><code>delete_tag_group</code></h2><p>書き込み · 記録権限とプレビュー確認が必要</p><p>タググループの削除と、保有資産・負債からのタグ解除をプレビューします。元に戻せません。</p><p>戻り値フィールド（該当分） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">引数</th><th scope="col">型と必須区分</th><th scope="col">意味・既定値・制約</th></tr></thead><tbody><tr><th scope="row"><code>group_id</code></th><td>string<br>必須</td><td>list_tags から取得。</td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>任意</td><td>本ツールのプレビューで返された確認コード。プレビュー取得時は省略します。</td></tr></tbody></table></div><h3>呼び出し例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;delete_tag_group&quot;,
+  &quot;arguments&quot;: {
+    &quot;group_id&quot;: &quot;00000000-0000-4000-8000-000000000006&quot;
+  }
+}</code></pre></section>
+<section id="list_asset_prices" class="tool"><h2><code>list_asset_prices</code></h2><p>読み取り · Agent Access 有効・アプリロック解除時</p><p>手動評価資産の価格履歴とレコード ID を返します。</p><p>戻り値フィールド（該当分） · <code>asset</code> · <code>currency</code> · <code>current_price</code> · <code>prices</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">引数</th><th scope="col">型と必須区分</th><th scope="col">意味・既定値・制約</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>必須</td><td>list_positions から取得した手動評価資産。</td></tr></tbody></table></div><h3>呼び出し例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;list_asset_prices&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;
+  }
+}</code></pre></section>
+<section id="list_closed_positions" class="tool"><h2><code>list_closed_positions</code></h2><p>読み取り · Agent Access 有効・アプリロック解除時</p><p>決済済みポジションと満期・解約済み定期預金の決済日および実現損益を返します。</p><p>戻り値フィールド（該当分） · <code>positions</code> · <code>next_offset</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">引数</th><th scope="col">型と必須区分</th><th scope="col">意味・既定値・制約</th></tr></thead><tbody><tr><th scope="row"><code>end_date</code></th><td>string<br>任意</td><td>この日以前に決済されたもののみ。<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>limit</code></th><td>integer<br>任意</td><td>既定は 200。<div class="parameter-rule">maximum = 2000 / minimum = 1</div></td></tr><tr><th scope="row"><code>offset</code></th><td>integer<br>任意</td><td>次ページ取得用にスキップする行数。既定は 0。<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>start_date</code></th><td>string<br>任意</td><td>この日以降に決済されたもののみ。<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr></tbody></table></div><h3>呼び出し例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;list_closed_positions&quot;,
+  &quot;arguments&quot;: {
+    &quot;limit&quot;: 10
+  }
+}</code></pre></section>
+<section id="list_deleted_records" class="tool"><h2><code>list_deleted_records</code></h2><p>読み取り · Agent Access 有効・アプリロック解除時</p><p>削除済み資産・負債と関連レコードの履歴をページ送りで返します。</p><p>戻り値フィールド（該当分） · <code>records</code> · <code>next_offset</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">引数</th><th scope="col">型と必須区分</th><th scope="col">意味・既定値・制約</th></tr></thead><tbody><tr><th scope="row"><code>limit</code></th><td>integer<br>任意</td><td>既定は 200。<div class="parameter-rule">maximum = 2000 / minimum = 1</div></td></tr><tr><th scope="row"><code>offset</code></th><td>integer<br>任意</td><td>次ページ取得用にスキップする行数。既定は 0。<div class="parameter-rule">minimum = 0</div></td></tr></tbody></table></div><h3>呼び出し例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;list_deleted_records&quot;,
+  &quot;arguments&quot;: {
+    &quot;limit&quot;: 10
+  }
+}</code></pre></section>
+<section id="list_tags" class="tool"><h2><code>list_tags</code></h2><p>読み取り · Agent Access 有効・アプリロック解除時</p><p>口座別などの分類に使うタググループ、タグ名、ID を返します。</p><p>戻り値フィールド（該当分） · <code>groups</code></p><p>引数なし。</p><h3>呼び出し例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;list_tags&quot;,
+  &quot;arguments&quot;: {}
+}</code></pre></section>
+<section id="record_asset_price" class="tool"><h2><code>record_asset_price</code></h2><p>書き込み · 記録権限とプレビュー確認が必要</p><p>指定日の手動単価の記録をプレビューします。最新日の評価額が現在価格に反映されます。</p><p>戻り値フィールド（該当分） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">引数</th><th scope="col">型と必須区分</th><th scope="col">意味・既定値・制約</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>必須</td><td>list_positions から取得した手動評価資産。</td></tr><tr><th scope="row"><code>price</code></th><td>number<br>必須</td><td>資産通貨での 1 単位あたり評価額。<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>date</code></th><td>string<br>任意</td><td>日付（YYYY-MM-DD）。既定は本日。未来日および資産追加日より前は不可。<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>任意</td><td>本ツールのプレビューで返された確認コード。プレビュー取得時は省略します。</td></tr></tbody></table></div><h3>呼び出し例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_asset_price&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;,
+    &quot;price&quot;: 205000
+  }
+}</code></pre></section>
+<section id="save_tag_group" class="tool"><h2><code>save_tag_group</code></h2><p>書き込み · 記録権限とプレビュー確認が必要</p><p>タググループと順序付きタグの作成または更新をプレビューします。</p><p>戻り値フィールド（該当分） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">引数</th><th scope="col">型と必須区分</th><th scope="col">意味・既定値・制約</th></tr></thead><tbody><tr><th scope="row"><code>name</code></th><td>string<br>必須</td><td>グループ名（例: 口座、リスク）。<div class="parameter-rule">maxLength = 50 / minLength = 1</div></td></tr><tr><th scope="row"><code>tags</code></th><td>array[string]<br>必須</td><td>表示順のタグ一覧。<div class="parameter-rule">maxItems = 50 / minItems = 1</div></td></tr><tr><th scope="row"><code>group_id</code></th><td>string<br>任意</td><td>編集対象のタググループ（list_tags から取得）。</td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>任意</td><td>本ツールのプレビューで返された確認コード。プレビュー取得時は省略します。</td></tr></tbody></table></div><h3>呼び出し例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;save_tag_group&quot;,
+  &quot;arguments&quot;: {
+    &quot;name&quot;: &quot;Broker&quot;,
+    &quot;tags&quot;: [
+      &quot;Broker A&quot;,
+      &quot;Broker B&quot;
+    ]
+  }
+}</code></pre></section>
+<section id="search_assets" class="tool"><h2><code>search_assets</code></h2><p>読み取り · Agent Access 有効・アプリロック解除時</p><p>一致する市場銘柄と検索結果 ID を返します。データソースや通貨で絞り込めます。</p><p>戻り値フィールド（該当分） · <code>results</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">引数</th><th scope="col">型と必須区分</th><th scope="col">意味・既定値・制約</th></tr></thead><tbody><tr><th scope="row"><code>query</code></th><td>string<br>必須</td><td>銘柄コードまたは銘柄名（例: AAPL、7203.T、贵州茅台）。<div class="parameter-rule">maxLength = 100 / minLength = 1</div></td></tr><tr><th scope="row"><code>currency</code></th><td>string<br>任意</td><td>検索結果を絞り込む任意の通貨コード。</td></tr><tr><th scope="row"><code>source</code></th><td>string<br>任意</td><td>検索対象を限定する任意のデータソース。<div class="parameter-rule">yahooFinance · webull · binance · okx · twse · sinaFinance · bankWealth</div></td></tr></tbody></table></div><h3>呼び出し例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;search_assets&quot;,
+  &quot;arguments&quot;: {
+    &quot;query&quot;: &quot;AAPL&quot;,
+    &quot;currency&quot;: &quot;USD&quot;
+  }
+}</code></pre></section>
+<section id="update_asset" class="tool"><h2><code>update_asset</code></h2><p>書き込み · 記録権限とプレビュー確認が必要</p><p>保有資産の名前、タグ、メモ、追加日の変更をプレビューします。</p><p>戻り値フィールド（該当分） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">引数</th><th scope="col">型と必須区分</th><th scope="col">意味・既定値・制約</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>必須</td><td>list_positions から取得。</td></tr><tr><th scope="row"><code>added_date</code></th><td>string<br>任意</td><td>資産保有（または現金残高）の開始日時。ISO 8601 または YYYY-MM-DD（現地正午）。前倒しは自由、後倒しは初回取引・入出金まで。建玉取引自体の日時変更には update_transaction を使います。</td></tr><tr><th scope="row"><code>name</code></th><td>string<br>任意</td><td>新しい名前。市場銘柄で空文字を渡すと市場名に戻ります。<div class="parameter-rule">maxLength = 100</div></td></tr><tr><th scope="row"><code>notes</code></th><td>string<br>任意</td><td>WorthTrail に表示される任意のメモ。<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>tags</code></th><td>object<br>任意</td><td>list_tags の名前または ID による {&quot;タググループ&quot;: &quot;タグ&quot;} 形式の任意タグ。null で解除、省略グループは維持。未作成のグループ・タグは先に save_tag_group で作成します。<div class="parameter-rule">additionalProperties = {&quot;type&quot;: [&quot;string&quot;, &quot;null&quot;]}</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>任意</td><td>本ツールのプレビューで返された確認コード。プレビュー取得時は省略します。</td></tr></tbody></table></div><h3>呼び出し例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;update_asset&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;,
+    &quot;name&quot;: &quot;Broker A holding&quot;
+  }
+}</code></pre></section>
+<section id="update_closing_record" class="tool"><h2><code>update_closing_record</code></h2><p>書き込み · 記録権限とプレビュー確認が必要</p><p>決済済みポジションの編集と実現損益・連動現金の再計算をプレビューします。</p><p>戻り値フィールド（該当分） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">引数</th><th scope="col">型と必須区分</th><th scope="col">意味・既定値・制約</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>必須</td><td>list_closed_positions から取得した決済済みポジション。</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>任意</td><td>発生日時。ISO 8601（オフセットなしは端末ローカル時刻）または YYYY-MM-DD（当日正午）。既定は現在時刻、未来日時は不可。</td></tr><tr><th scope="row"><code>fee</code></th><td>number | null<br>任意</td><td>保有通貨での新しい決済手数料（null で削除）。決済取引がある場合のみ適用。<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>note</code></th><td>string<br>任意</td><td>WorthTrail に表示される任意のメモ。<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>price</code></th><td>number<br>任意</td><td>保有通貨での新しい決済単価。<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>任意</td><td>本ツールのプレビューで返された確認コード。プレビュー取得時は省略します。</td></tr></tbody></table></div><h3>呼び出し例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;update_closing_record&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;,
+    &quot;fee&quot;: 2
+  }
+}</code></pre></section><section><h2>関連ガイド</h2><ul><li><a href="/ja/mcp/tools/">WorthTrail MCP ツールリファレンス</a></li><li><a href="/ja/mcp/">MCP でポートフォリオを確認し投資取引を記録</a></li><li><a href="/ja/changelog/">リリース履歴</a></li></ul></section>
+    <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/jp/app/id6777620163">App Store でダウンロード</a></p>
+  </div>
+<p class="page-updated container-narrow">更新日 <time datetime="2026-12-12">2026-12-12</time></p>
+</main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://apps.apple.com/jp/app/id6777620163" rel="noopener">App Store</a>
+        <a href="/ja/">概要</a>
+        <a href="/ja/faq/">FAQ</a>
+        <a href="/ja/vs/">比較</a>
+        <a href="/ja/mcp/">ローカル MCP</a>
+        <a href="/ja/privacy/">プライバシーポリシー</a>
+        <a href="/ja/support/">サポート</a>
+        <a href="/ja/guides/">ガイド</a>
+        <a href="/ja/mcp/tools/">MCP ツールリファレンス</a>
+        <a href="/ja/changelog/">リリース履歴</a>
+        <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
+      </div>
+      <p class="disclaimer">WorthTrail は個人の資産記録と分析のみを目的としており、投資助言を行うものではありません。市場データは遅延・不完全・不正確な場合があります。正確な数値は各金融機関の公式明細をご確認ください。</p>
+    </div>
+  </footer>
+</body></html>

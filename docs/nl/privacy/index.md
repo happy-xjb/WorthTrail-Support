@@ -5,7 +5,7 @@ Privacyarchitectuur
 # Privacybeleid
 
 WorthTrail is zo ontworpen dat uw volledige nettovermogen op uw eigen apparaten en persoonlijke iCloud blijft — nooit op een server van de ontwikkelaar.
-Ingangsdatum: 27 november 2026 Van toepassing op WorthTrail voor iPhone, iPad en Mac [English](https://worthtrail.app/privacy/) [简体中文](https://worthtrail.app/zh/privacy/) [繁體中文](https://worthtrail.app/zh-hant/privacy/) [Deutsch](https://worthtrail.app/de/privacy/) [Français](https://worthtrail.app/fr/privacy/) [Español](https://worthtrail.app/es/privacy/) [Italiano](https://worthtrail.app/it/privacy/) [Português](https://worthtrail.app/pt-pt/privacy/) [Nederlands](https://worthtrail.app/nl/privacy/) [Svenska](https://worthtrail.app/sv/privacy/) [Dansk](https://worthtrail.app/da/privacy/) [Norsk](https://worthtrail.app/no/privacy/) [Suomi](https://worthtrail.app/fi/privacy/) [Русский](https://worthtrail.app/ru/privacy/) Geen banklogin Geen Plaid of bankinloggegevens Local-first Alleen SwiftData & privé iCloud Geen tracking Geen advertenties of analyse-SDK's Eigen regie Versleutelde back-ups & verwijdering
+Ingangsdatum: 27 november 2026 Van toepassing op WorthTrail voor iPhone, iPad en Mac [English](https://worthtrail.app/privacy/) [简体中文](https://worthtrail.app/zh/privacy/) [繁體中文](https://worthtrail.app/zh-hant/privacy/) [Deutsch](https://worthtrail.app/de/privacy/) [Français](https://worthtrail.app/fr/privacy/) [Español](https://worthtrail.app/es/privacy/) [Italiano](https://worthtrail.app/it/privacy/) [Português](https://worthtrail.app/pt-pt/privacy/) [Nederlands](https://worthtrail.app/nl/privacy/) [Svenska](https://worthtrail.app/sv/privacy/) [Dansk](https://worthtrail.app/da/privacy/) [Norsk](https://worthtrail.app/no/privacy/) [Suomi](https://worthtrail.app/fi/privacy/) [Русский](https://worthtrail.app/ru/privacy/) [日本語](https://worthtrail.app/ja/privacy/) [한국어](https://worthtrail.app/ko/privacy/) [العربية](https://worthtrail.app/ar/privacy/) Geen banklogin Geen Plaid of bankinloggegevens Local-first Alleen SwiftData & privé iCloud Geen tracking Geen advertenties of analyse-SDK's Eigen regie Versleutelde back-ups & verwijdering
 
 ## Gegevensstroom in één oogopslag
 
@@ -71,4 +71,4 @@ U verwijdert alle lokale gegevens door WorthTrail van uw apparaat te verwijderen
 
 Dit beleid kan worden bijgewerkt bij functiewijzigingen. Voor privacyvragen kunt u terecht op de [Ondersteuningspagina](https://worthtrail.app/nl/support/) of mailen naar [support@worthtrail.app](mailto:support@worthtrail.app).
 
-Bijgewerkt op 2026-12-11
+Bijgewerkt op 2026-12-12

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>과거 투자 거래 내역 일괄 배치 입력 | WorthTrail</title>
+  <meta name="description" content="AI 클라이언트로 주식·펀드 거래 이력을 일괄 가져옵니다. 지원하는 6가지 행 유형, 100행 제한, 오류 처리 및 중복 확인 규칙을 안내합니다.">
+  <link rel="canonical" href="https://worthtrail.app/ko/guides/bulk-investment-transactions/">
+  <link rel="alternate" hreflang="en" href="https://worthtrail.app/guides/bulk-investment-transactions/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/guides/bulk-investment-transactions/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://worthtrail.app/zh-hant/guides/bulk-investment-transactions/">
+  <link rel="alternate" hreflang="de" href="https://worthtrail.app/de/guides/bulk-investment-transactions/">
+  <link rel="alternate" hreflang="fr" href="https://worthtrail.app/fr/guides/bulk-investment-transactions/">
+  <link rel="alternate" hreflang="es" href="https://worthtrail.app/es/guides/bulk-investment-transactions/">
+  <link rel="alternate" hreflang="it" href="https://worthtrail.app/it/guides/bulk-investment-transactions/">
+  <link rel="alternate" hreflang="pt-PT" href="https://worthtrail.app/pt-pt/guides/bulk-investment-transactions/">
+  <link rel="alternate" hreflang="nl" href="https://worthtrail.app/nl/guides/bulk-investment-transactions/">
+  <link rel="alternate" hreflang="sv" href="https://worthtrail.app/sv/guides/bulk-investment-transactions/">
+  <link rel="alternate" hreflang="da" href="https://worthtrail.app/da/guides/bulk-investment-transactions/">
+  <link rel="alternate" hreflang="no" href="https://worthtrail.app/no/guides/bulk-investment-transactions/">
+  <link rel="alternate" hreflang="fi" href="https://worthtrail.app/fi/guides/bulk-investment-transactions/">
+  <link rel="alternate" hreflang="ru" href="https://worthtrail.app/ru/guides/bulk-investment-transactions/">
+  <link rel="alternate" hreflang="ja" href="https://worthtrail.app/ja/guides/bulk-investment-transactions/">
+  <link rel="alternate" hreflang="ko" href="https://worthtrail.app/ko/guides/bulk-investment-transactions/">
+  <link rel="alternate" hreflang="ar" href="https://worthtrail.app/ar/guides/bulk-investment-transactions/">
+  <link rel="alternate" hreflang="x-default" href="https://worthtrail.app/guides/bulk-investment-transactions/">
+  <link rel="alternate" type="text/markdown" href="https://worthtrail.app/ko/guides/bulk-investment-transactions/index.md">
+  <link rel="describedby" href="/ko/llms.txt">
+  <script src="/assets/site-language.js" defer></script>
+  <link rel="icon" type="image/png" href="/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="과거 투자 거래 내역 일괄 배치 입력 | WorthTrail">
+  <meta property="og:description" content="AI 클라이언트로 주식·펀드 거래 이력을 일괄 가져옵니다. 지원하는 6가지 행 유형, 100행 제한, 오류 처리 및 중복 확인 규칙을 안내합니다.">
+  <meta property="og:url" content="https://worthtrail.app/ko/guides/bulk-investment-transactions/">
+  <meta property="og:image" content="https://worthtrail.app/assets/share.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WorthTrail">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="과거 투자 거래 내역 일괄 배치 입력 | WorthTrail">
+  <meta name="twitter:description" content="AI 클라이언트로 주식·펀드 거래 이력을 일괄 가져옵니다. 지원하는 6가지 행 유형, 100행 제한, 오류 처리 및 중복 확인 규칙을 안내합니다.">
+  <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
+  <meta name="twitter:image:alt" content="WorthTrail">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "과거 거래 명세서를 한 번의 승인 배치로 입력하기",
+      "description": "AI 클라이언트로 주식·펀드 거래 이력을 일괄 가져옵니다. 지원하는 6가지 행 유형, 100행 제한, 오류 처리 및 중복 확인 규칙을 안내합니다.",
+      "inLanguage": "ko",
+      "@id": "https://worthtrail.app/ko/guides/bulk-investment-transactions/#article",
+      "mainEntityOfPage": {
+        "@id": "https://worthtrail.app/ko/guides/bulk-investment-transactions/#page"
+      },
+      "author": {
+        "@id": "https://worthtrail.app/#publisher"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      },
+      "datePublished": "2026-12-12",
+      "dateModified": "2026-12-12"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "몇 년 전 과거 거래도 입력할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 단, 거래일은 보유 종목의 개시일보다 앞설 수 없습니다. 기초 보유 상태를 먼저 복원한 뒤 기간별 명세서를 순서대로 대조하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "한 번의 확인으로 파일 전체가 처리되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "확인 코드는 동일한 인자로 제출한 단일 배치에만 적용됩니다. 행이 많거나 다른 도구가 필요하면 배치마다 별도로 미리보기 승인합니다."
+          }
+        }
+      ],
+      "@id": "https://worthtrail.app/ko/guides/bulk-investment-transactions/#page",
+      "url": "https://worthtrail.app/ko/guides/bulk-investment-transactions/",
+      "name": "과거 투자 거래 내역 일괄 배치 입력 | WorthTrail",
+      "description": "AI 클라이언트로 주식·펀드 거래 이력을 일괄 가져옵니다. 지원하는 6가지 행 유형, 100행 제한, 오류 처리 및 중복 확인 규칙을 안내합니다.",
+      "inLanguage": "ko",
+      "isPartOf": {
+        "@id": "https://worthtrail.app/#website"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      },
+      "breadcrumb": {
+        "@id": "https://worthtrail.app/ko/guides/bulk-investment-transactions/#breadcrumbs"
+      },
+      "datePublished": "2026-12-12",
+      "dateModified": "2026-12-12"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "개요",
+          "item": "https://worthtrail.app/ko/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "가이드",
+          "item": "https://worthtrail.app/ko/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "과거 거래 명세서를 한 번의 승인 배치로 입력하기",
+          "item": "https://worthtrail.app/ko/guides/bulk-investment-transactions/"
+        }
+      ],
+      "@id": "https://worthtrail.app/ko/guides/bulk-investment-transactions/#breadcrumbs"
+    }
+  ]
+}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="/ko/">
+        <img src="/assets/icon-192.png" alt="WorthTrail 아이콘" width="28" height="28">
+        <span>WorthTrail</span>
+      </a>
+      <nav class="nav-links" aria-label="기본 탐색">
+        <a href="/ko/">개요</a>
+        <a href="/ko/faq/">FAQ</a>
+        <a href="/ko/vs/">비교</a>
+        <a href="/ko/mcp/">로컬 MCP</a>
+        <a href="/ko/support/">지원</a>
+        <a href="/ko/privacy/">개인정보</a>
+        <a href="/ko/changelog/">릴리스 기록</a>
+        <details class="lang-menu">
+          <summary aria-label="언어">KO &#9662;</summary>
+          <div class="lang-menu-panel">
+            <a href="/guides/bulk-investment-transactions/" data-site-language="en"><span>English</span><span class="lang-code">EN</span></a>
+            <a href="/zh/guides/bulk-investment-transactions/" data-site-language="zh-Hans"><span>简体中文</span><span class="lang-code">简中</span></a>
+            <a href="/zh-hant/guides/bulk-investment-transactions/" data-site-language="zh-Hant"><span>繁體中文</span><span class="lang-code">繁中</span></a>
+            <a href="/de/guides/bulk-investment-transactions/" data-site-language="de"><span>Deutsch</span><span class="lang-code">DE</span></a>
+            <a href="/fr/guides/bulk-investment-transactions/" data-site-language="fr"><span>Français</span><span class="lang-code">FR</span></a>
+            <a href="/es/guides/bulk-investment-transactions/" data-site-language="es"><span>Español</span><span class="lang-code">ES</span></a>
+            <a href="/it/guides/bulk-investment-transactions/" data-site-language="it"><span>Italiano</span><span class="lang-code">IT</span></a>
+            <a href="/pt-pt/guides/bulk-investment-transactions/" data-site-language="pt-PT"><span>Português</span><span class="lang-code">PT</span></a>
+            <a href="/nl/guides/bulk-investment-transactions/" data-site-language="nl"><span>Nederlands</span><span class="lang-code">NL</span></a>
+            <a href="/sv/guides/bulk-investment-transactions/" data-site-language="sv"><span>Svenska</span><span class="lang-code">SV</span></a>
+            <a href="/da/guides/bulk-investment-transactions/" data-site-language="da"><span>Dansk</span><span class="lang-code">DA</span></a>
+            <a href="/no/guides/bulk-investment-transactions/" data-site-language="no"><span>Norsk</span><span class="lang-code">NO</span></a>
+            <a href="/fi/guides/bulk-investment-transactions/" data-site-language="fi"><span>Suomi</span><span class="lang-code">FI</span></a>
+            <a href="/ru/guides/bulk-investment-transactions/" data-site-language="ru"><span>Русский</span><span class="lang-code">RU</span></a>
+            <a href="/ja/guides/bulk-investment-transactions/" data-site-language="ja"><span>日本語</span><span class="lang-code">JA</span></a>
+            <a href="/ko/guides/bulk-investment-transactions/" data-site-language="ko" aria-current="true"><span>한국어</span><span class="lang-code">KO</span></a>
+            <a href="/ar/guides/bulk-investment-transactions/" data-site-language="ar"><span>العربية</span><span class="lang-code">AR</span></a>
+          </div>
+        </details>
+        <a class="nav-cta" href="https://apps.apple.com/kr/app/id6777620163" rel="noopener">App Store</a>
+      </nav>
+      <details class="mobile-nav">
+        <summary>메뉴</summary>
+        <div class="mobile-menu-panel">
+          <a href="/ko/">개요</a>
+          <a href="/ko/faq/">자주 묻는 질문</a>
+          <a href="/ko/vs/">대안 앱 비교</a>
+          <a href="/ko/mcp/">로컬 MCP 서버</a>
+          <a href="/ko/support/">지원</a>
+          <a href="/ko/privacy/">개인정보 처리방침</a>
+          <a href="/ko/changelog/">릴리스 기록</a>
+          <details class="mobile-lang">
+            <summary>언어 · 한국어</summary>
+            <div class="mobile-lang-grid">
+              <a href="/guides/bulk-investment-transactions/" data-site-language="en">English</a>
+              <a href="/zh/guides/bulk-investment-transactions/" data-site-language="zh-Hans">简体中文</a>
+              <a href="/zh-hant/guides/bulk-investment-transactions/" data-site-language="zh-Hant">繁體中文</a>
+              <a href="/de/guides/bulk-investment-transactions/" data-site-language="de">Deutsch</a>
+              <a href="/fr/guides/bulk-investment-transactions/" data-site-language="fr">Français</a>
+              <a href="/es/guides/bulk-investment-transactions/" data-site-language="es">Español</a>
+              <a href="/it/guides/bulk-investment-transactions/" data-site-language="it">Italiano</a>
+              <a href="/pt-pt/guides/bulk-investment-transactions/" data-site-language="pt-PT">Português</a>
+              <a href="/nl/guides/bulk-investment-transactions/" data-site-language="nl">Nederlands</a>
+              <a href="/sv/guides/bulk-investment-transactions/" data-site-language="sv">Svenska</a>
+              <a href="/da/guides/bulk-investment-transactions/" data-site-language="da">Dansk</a>
+              <a href="/no/guides/bulk-investment-transactions/" data-site-language="no">Norsk</a>
+              <a href="/fi/guides/bulk-investment-transactions/" data-site-language="fi">Suomi</a>
+              <a href="/ru/guides/bulk-investment-transactions/" data-site-language="ru">Русский</a>
+              <a href="/ja/guides/bulk-investment-transactions/" data-site-language="ja">日本語</a>
+              <a href="/ko/guides/bulk-investment-transactions/" data-site-language="ko" aria-current="true">한국어</a>
+              <a href="/ar/guides/bulk-investment-transactions/" data-site-language="ar">العربية</a>
+            </div>
+          </details>
+          <a class="btn btn-primary" href="https://apps.apple.com/kr/app/id6777620163" rel="noopener">App Store에서 다운로드</a>
+        </div>
+      </details>
+    </div>
+  </header>
+<div class="container-narrow crumbs"><a href="/ko/">개요</a> / <a href="/ko/guides/">가이드</a> / <span aria-current="page">과거 거래 명세서를 한 번의 승인 배치로 입력하기</span></div>
+<main>
+  <header class="hero"><div class="hero-compact">
+    <h1>과거 거래 명세서를 한 번의 승인 배치로 입력하기</h1>
+    <p class="lead">AI 어시스턴트가 공유한 명세서를 읽어 행 데이터를 구성하고 WorthTrail 네이티브 배치 도구로 1~100건을 단일 승인으로 기록할 수 있습니다. 현재 보유 목록을 가져올 때는 CSV 또는 온디바이스 스크린샷 가져오기를 사용하세요.</p>
+  </div></header>
+  <div class="page-sections container-narrow"><section><h2>알맞은 시작 방식 고르기</h2><p>보유 종목 CSV나 스크린샷은 특정 시점의 종목·수량·취득 원가를 등록하는 데 적합합니다. 반면 체결 내역서나 거래 명세서에는 날짜별 매매와 현금 이동이 담겨 있으므로, 이를 읽을 수 있는 클라이언트에게 날짜순 표를 만들게 하세요. WorthTrail MCP는 구조화된 거래 객체 배열만 받으며 파일 업로드 인자는 없습니다.</p></section>
+<section><h2>날짜순으로 장부 재구성하기</h2><ol><li>첫 거래 행 이전의 기초 보유 종목과 현금 잔액을 먼저 등록하고 통화·계좌 태그를 맞춥니다. 기존 이력을 확인해 중복 기록을 피하세요(현재 보유 스냅샷에 과거 매수를 더하면 수량이 이중 계산됩니다).</li><li>클라이언트가 거래 시각순으로 정렬하고 수량, 체결가, 수수료, 통화, 결제 계좌를 표시하게 합니다. 인식이 불확실한 행은 따로 보류하고 거래에 포함된 수수료를 별도 수수료 행으로 중복 넣지 마세요.</li><li>최대 100행을 <code>record_batch_transactions</code>로 전송합니다. 지원 유형은 <code>buy</code>, <code>sell</code>, <code>cash_change</code>, <code>cash_fee</code>, <code>cash_interest</code>, <code>cash_transfer</code>이며 배당은 전용 배당·대조 도구를 사용합니다.</li><li>미리보기와 명세서를 대조해 배치 전체를 승인하고 보유 수량과 기말 현금을 확인합니다. 100행을 넘으면 여러 배치로 나누어 승인하세요.</li></ol></section>
+<section><h2>예시</h2><p>명세서에 ETF 5좌 $80 매수, 별도 보관 수수료 $2, 현금 이자 $4가 있다면 기존 보유 종목과 동일 통화 현금 계좌에 대해 $400 매수 결제, 현금 수수료, 현금 이자 3행으로 변환되며 예상 현금 변동은 −$398입니다. 확인한 순서대로 제출합니다.</p></section>
+<section><h2>오류 처리 및 안전한 재시도</h2><p>미리보기 검증에 실패하면 문제 행 인덱스를 반환하며 확인 코드를 발급하지 않습니다. 행을 수정한 뒤 다시 미리보기하세요. 커밋 오류 시 배치 핸들러가 직전 포트폴리오 상태로 복원합니다. 승인된 배치는 하나의 change ID로 실행 취소할 수 있습니다. 시간 초과 시 재전송 전에 변경 로그와 거래 내역을 확인하세요.</p></section><section><h2>자주 묻는 질문</h2><div class="faq-item"><h3>몇 년 전 과거 거래도 입력할 수 있나요?</h3><p>네. 단, 거래일은 보유 종목의 개시일보다 앞설 수 없습니다. 기초 보유 상태를 먼저 복원한 뒤 기간별 명세서를 순서대로 대조하세요.</p></div><div class="faq-item"><h3>한 번의 확인으로 파일 전체가 처리되나요?</h3><p>확인 코드는 동일한 인자로 제출한 단일 배치에만 적용됩니다. 행이 많거나 다른 도구가 필요하면 배치마다 별도로 미리보기 승인합니다.</p></div></section><p class="availability">네이티브 일괄 거래는 Mac 1.4.64, iPhone/iPad LAN 세션은 1.4.65에서 추가되었습니다. 기준 버전: 1.4.69.</p><section><h2>관련 가이드</h2><ul><li><a href="/ko/guides/ai-investment-tracker/">AI 어시스턴트로 주식과 펀드 거래 기록하기</a></li><li><a href="/ko/mcp/tools/transactions/">투자 거래 및 현금 내역</a></li><li><a href="/ko/mcp/tools/income/">배당 및 명세서 대조</a></li><li><a href="/ko/guides/claude-mcp-net-worth-tracker/">Claude Code로 포트폴리오를 조회하고 거래 기록하기</a></li><li><a href="/ko/guides/codex-investment-tracking/">Codex로 주식과 펀드 거래 기록하기</a></li><li><a href="/ko/changelog/">릴리스 내역</a></li></ul></section>
+    <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/kr/app/id6777620163">App Store에서 다운로드</a></p>
+  </div>
+<p class="page-updated container-narrow">업데이트 <time datetime="2026-12-12">2026-12-12</time></p>
+</main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://apps.apple.com/kr/app/id6777620163" rel="noopener">App Store</a>
+        <a href="/ko/">개요</a>
+        <a href="/ko/faq/">FAQ</a>
+        <a href="/ko/vs/">비교</a>
+        <a href="/ko/mcp/">로컬 MCP</a>
+        <a href="/ko/privacy/">개인정보 처리방침</a>
+        <a href="/ko/support/">지원</a>
+        <a href="/ko/guides/">가이드</a>
+        <a href="/ko/mcp/tools/">MCP 도구 레퍼런스</a>
+        <a href="/ko/changelog/">릴리스 기록</a>
+        <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
+      </div>
+      <p class="disclaimer">WorthTrail은 개인 자산 기록 및 분석 전용이며 투자 자문을 제공하지 않습니다. 시장 데이터는 지연되거나 부정확할 수 있으므로 실제 계좌 및 공식 명세서를 확인해 주세요.</p>
+    </div>
+  </footer>
+</body></html>

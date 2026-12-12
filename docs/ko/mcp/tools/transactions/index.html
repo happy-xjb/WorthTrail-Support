@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>투자 거래 및 현금 내역 | WorthTrail MCP</title>
+  <meta name="description" content="&#x27;투자 거래 및 현금 내역&#x27; 도구의 권한, 입력 인수, 결과 및 호출 예시.">
+  <link rel="canonical" href="https://worthtrail.app/ko/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="en" href="https://worthtrail.app/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://worthtrail.app/zh-hant/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="de" href="https://worthtrail.app/de/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="fr" href="https://worthtrail.app/fr/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="es" href="https://worthtrail.app/es/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="it" href="https://worthtrail.app/it/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="pt-PT" href="https://worthtrail.app/pt-pt/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="nl" href="https://worthtrail.app/nl/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="sv" href="https://worthtrail.app/sv/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="da" href="https://worthtrail.app/da/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="no" href="https://worthtrail.app/no/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="fi" href="https://worthtrail.app/fi/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="ru" href="https://worthtrail.app/ru/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="ja" href="https://worthtrail.app/ja/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="ko" href="https://worthtrail.app/ko/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="ar" href="https://worthtrail.app/ar/mcp/tools/transactions/">
+  <link rel="alternate" hreflang="x-default" href="https://worthtrail.app/mcp/tools/transactions/">
+  <link rel="alternate" type="text/markdown" href="https://worthtrail.app/ko/mcp/tools/transactions/index.md">
+  <link rel="describedby" href="/ko/llms.txt">
+  <script src="/assets/site-language.js" defer></script>
+  <link rel="icon" type="image/png" href="/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="투자 거래 및 현금 내역 | WorthTrail MCP">
+  <meta property="og:description" content="&#x27;투자 거래 및 현금 내역&#x27; 도구의 권한, 입력 인수, 결과 및 호출 예시.">
+  <meta property="og:url" content="https://worthtrail.app/ko/mcp/tools/transactions/">
+  <meta property="og:image" content="https://worthtrail.app/assets/share.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WorthTrail">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="투자 거래 및 현금 내역 | WorthTrail MCP">
+  <meta name="twitter:description" content="&#x27;투자 거래 및 현금 내역&#x27; 도구의 권한, 입력 인수, 결과 및 호출 예시.">
+  <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
+  <meta name="twitter:image:alt" content="WorthTrail">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "투자 거래 및 현금 내역",
+      "description": "'투자 거래 및 현금 내역' 도구의 권한, 입력 인수, 결과 및 호출 예시.",
+      "inLanguage": "ko",
+      "@id": "https://worthtrail.app/ko/mcp/tools/transactions/#article",
+      "mainEntityOfPage": {
+        "@id": "https://worthtrail.app/ko/mcp/tools/transactions/#page"
+      },
+      "author": {
+        "@id": "https://worthtrail.app/#publisher"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      },
+      "datePublished": "2026-12-12",
+      "dateModified": "2026-12-12"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "개요",
+          "item": "https://worthtrail.app/ko/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "로컬 MCP",
+          "item": "https://worthtrail.app/ko/mcp/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "MCP 도구 레퍼런스",
+          "item": "https://worthtrail.app/ko/mcp/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "투자 거래 및 현금 내역",
+          "item": "https://worthtrail.app/ko/mcp/tools/transactions/"
+        }
+      ],
+      "@id": "https://worthtrail.app/ko/mcp/tools/transactions/#breadcrumbs"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://worthtrail.app/ko/mcp/tools/transactions/#page",
+      "url": "https://worthtrail.app/ko/mcp/tools/transactions/",
+      "name": "투자 거래 및 현금 내역 | WorthTrail MCP",
+      "description": "'투자 거래 및 현금 내역' 도구의 권한, 입력 인수, 결과 및 호출 예시.",
+      "inLanguage": "ko",
+      "isPartOf": {
+        "@id": "https://worthtrail.app/#website"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      },
+      "breadcrumb": {
+        "@id": "https://worthtrail.app/ko/mcp/tools/transactions/#breadcrumbs"
+      },
+      "datePublished": "2026-12-12",
+      "dateModified": "2026-12-12"
+    }
+  ]
+}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="/ko/">
+        <img src="/assets/icon-192.png" alt="WorthTrail 아이콘" width="28" height="28">
+        <span>WorthTrail</span>
+      </a>
+      <nav class="nav-links" aria-label="기본 탐색">
+        <a href="/ko/">개요</a>
+        <a href="/ko/faq/">FAQ</a>
+        <a href="/ko/vs/">비교</a>
+        <a href="/ko/mcp/">로컬 MCP</a>
+        <a href="/ko/support/">지원</a>
+        <a href="/ko/privacy/">개인정보</a>
+        <a href="/ko/changelog/">릴리스 기록</a>
+        <details class="lang-menu">
+          <summary aria-label="언어">KO &#9662;</summary>
+          <div class="lang-menu-panel">
+            <a href="/mcp/tools/transactions/" data-site-language="en"><span>English</span><span class="lang-code">EN</span></a>
+            <a href="/zh/mcp/tools/transactions/" data-site-language="zh-Hans"><span>简体中文</span><span class="lang-code">简中</span></a>
+            <a href="/zh-hant/mcp/tools/transactions/" data-site-language="zh-Hant"><span>繁體中文</span><span class="lang-code">繁中</span></a>
+            <a href="/de/mcp/tools/transactions/" data-site-language="de"><span>Deutsch</span><span class="lang-code">DE</span></a>
+            <a href="/fr/mcp/tools/transactions/" data-site-language="fr"><span>Français</span><span class="lang-code">FR</span></a>
+            <a href="/es/mcp/tools/transactions/" data-site-language="es"><span>Español</span><span class="lang-code">ES</span></a>
+            <a href="/it/mcp/tools/transactions/" data-site-language="it"><span>Italiano</span><span class="lang-code">IT</span></a>
+            <a href="/pt-pt/mcp/tools/transactions/" data-site-language="pt-PT"><span>Português</span><span class="lang-code">PT</span></a>
+            <a href="/nl/mcp/tools/transactions/" data-site-language="nl"><span>Nederlands</span><span class="lang-code">NL</span></a>
+            <a href="/sv/mcp/tools/transactions/" data-site-language="sv"><span>Svenska</span><span class="lang-code">SV</span></a>
+            <a href="/da/mcp/tools/transactions/" data-site-language="da"><span>Dansk</span><span class="lang-code">DA</span></a>
+            <a href="/no/mcp/tools/transactions/" data-site-language="no"><span>Norsk</span><span class="lang-code">NO</span></a>
+            <a href="/fi/mcp/tools/transactions/" data-site-language="fi"><span>Suomi</span><span class="lang-code">FI</span></a>
+            <a href="/ru/mcp/tools/transactions/" data-site-language="ru"><span>Русский</span><span class="lang-code">RU</span></a>
+            <a href="/ja/mcp/tools/transactions/" data-site-language="ja"><span>日本語</span><span class="lang-code">JA</span></a>
+            <a href="/ko/mcp/tools/transactions/" data-site-language="ko" aria-current="true"><span>한국어</span><span class="lang-code">KO</span></a>
+            <a href="/ar/mcp/tools/transactions/" data-site-language="ar"><span>العربية</span><span class="lang-code">AR</span></a>
+          </div>
+        </details>
+        <a class="nav-cta" href="https://apps.apple.com/kr/app/id6777620163" rel="noopener">App Store</a>
+      </nav>
+      <details class="mobile-nav">
+        <summary>메뉴</summary>
+        <div class="mobile-menu-panel">
+          <a href="/ko/">개요</a>
+          <a href="/ko/faq/">자주 묻는 질문</a>
+          <a href="/ko/vs/">대안 앱 비교</a>
+          <a href="/ko/mcp/">로컬 MCP 서버</a>
+          <a href="/ko/support/">지원</a>
+          <a href="/ko/privacy/">개인정보 처리방침</a>
+          <a href="/ko/changelog/">릴리스 기록</a>
+          <details class="mobile-lang">
+            <summary>언어 · 한국어</summary>
+            <div class="mobile-lang-grid">
+              <a href="/mcp/tools/transactions/" data-site-language="en">English</a>
+              <a href="/zh/mcp/tools/transactions/" data-site-language="zh-Hans">简体中文</a>
+              <a href="/zh-hant/mcp/tools/transactions/" data-site-language="zh-Hant">繁體中文</a>
+              <a href="/de/mcp/tools/transactions/" data-site-language="de">Deutsch</a>
+              <a href="/fr/mcp/tools/transactions/" data-site-language="fr">Français</a>
+              <a href="/es/mcp/tools/transactions/" data-site-language="es">Español</a>
+              <a href="/it/mcp/tools/transactions/" data-site-language="it">Italiano</a>
+              <a href="/pt-pt/mcp/tools/transactions/" data-site-language="pt-PT">Português</a>
+              <a href="/nl/mcp/tools/transactions/" data-site-language="nl">Nederlands</a>
+              <a href="/sv/mcp/tools/transactions/" data-site-language="sv">Svenska</a>
+              <a href="/da/mcp/tools/transactions/" data-site-language="da">Dansk</a>
+              <a href="/no/mcp/tools/transactions/" data-site-language="no">Norsk</a>
+              <a href="/fi/mcp/tools/transactions/" data-site-language="fi">Suomi</a>
+              <a href="/ru/mcp/tools/transactions/" data-site-language="ru">Русский</a>
+              <a href="/ja/mcp/tools/transactions/" data-site-language="ja">日本語</a>
+              <a href="/ko/mcp/tools/transactions/" data-site-language="ko" aria-current="true">한국어</a>
+              <a href="/ar/mcp/tools/transactions/" data-site-language="ar">العربية</a>
+            </div>
+          </details>
+          <a class="btn btn-primary" href="https://apps.apple.com/kr/app/id6777620163" rel="noopener">App Store에서 다운로드</a>
+        </div>
+      </details>
+    </div>
+  </header>
+<div class="container-narrow crumbs"><a href="/ko/">개요</a> / <a href="/ko/mcp/">로컬 MCP</a> / <a href="/ko/mcp/tools/">MCP 도구 레퍼런스</a> / <span aria-current="page">투자 거래 및 현금 내역</span></div>
+<main>
+  <header class="hero"><div class="hero-compact">
+    <h1>투자 거래 및 현금 내역</h1>
+    <p class="lead">'투자 거래 및 현금 내역' 도구의 권한, 입력 인수, 결과 및 호출 예시. v1.4.69 기준으로 검증됨. <a href="/ko/mcp/tools/#protocol">공통 권한, 응답, 오류 및 재시도 규칙</a>을 먼저 확인하세요.</p>
+  </div></header>
+  <div class="page-sections container-narrow"><section><h2>이 페이지의 도구</h2><ul class="tool-index"><li><a href="#correct_holding"><code>correct_holding</code></a></li><li><a href="#delete_transaction"><code>delete_transaction</code></a></li><li><a href="#list_history"><code>list_history</code></a></li><li><a href="#list_transactions"><code>list_transactions</code></a></li><li><a href="#record_batch_transactions"><code>record_batch_transactions</code></a></li><li><a href="#record_buy"><code>record_buy</code></a></li><li><a href="#record_cash_change"><code>record_cash_change</code></a></li><li><a href="#record_cash_fee"><code>record_cash_fee</code></a></li><li><a href="#record_cash_interest"><code>record_cash_interest</code></a></li><li><a href="#record_cash_transfer"><code>record_cash_transfer</code></a></li><li><a href="#record_corporate_action"><code>record_corporate_action</code></a></li><li><a href="#record_sell"><code>record_sell</code></a></li><li><a href="#record_unit_yield"><code>record_unit_yield</code></a></li><li><a href="#update_cash_transaction"><code>update_cash_transaction</code></a></li><li><a href="#update_transaction"><code>update_transaction</code></a></li></ul></section><section id="correct_holding" class="tool"><h2><code>correct_holding</code></h2><p>쓰기 · 기록 권한 및 미리보기 확인 필요</p><p>지정일의 실제 보유 수량 또는 증권사 보고 원가로 보정하는 내용을 미리봅니다.</p><p>반환 필드(해당 시) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">인수</th><th scope="col">유형 및 필수 여부</th><th scope="col">의미, 기본값 및 제약</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>필수</td><td>list_positions의 보유 종목.</td></tr><tr><th scope="row"><code>average_cost</code></th><td>number<br>선택</td><td>자산 통화 기준 단위당 평균 원가.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>date</code></th><td>string<br>선택</td><td>발생 시각. ISO 8601(오프셋 없으면 기기 로컬 시각) 또는 YYYY-MM-DD(당일 정오). 기본값은 현재 시각이며 미래는 불가합니다.</td></tr><tr><th scope="row"><code>diluted_cost</code></th><td>number<br>선택</td><td>average_cost 대신 사용하는 자산 통화 기준 희석 원가.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>note</code></th><td>string<br>선택</td><td>WorthTrail에 표시되는 선택적 메모.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>quantity</code></th><td>number<br>선택</td><td>지정일 기준 실제 보유해야 할 총 수량. 생략 시 현재 수량 유지(원가만 보정).</td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>선택</td><td>이 도구의 미리보기에서 반환된 확인 코드. 미리보기를 요청할 때는 생략합니다.</td></tr></tbody></table></div><h3>호출 예시 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;correct_holding&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;,
+    &quot;quantity&quot;: 20,
+    &quot;average_cost&quot;: 125
+  }
+}</code></pre></section>
+<section id="delete_transaction" class="tool"><h2><code>delete_transaction</code></h2><p>쓰기 · 기록 권한 및 미리보기 확인 필요</p><p>대상 보유, 현금 또는 부채 기록 삭제와 잔액 재계산을 미리봅니다. 삭제는 되돌릴 수 없습니다.</p><p>반환 필드(해당 시) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">인수</th><th scope="col">유형 및 필수 여부</th><th scope="col">의미, 기본값 및 제약</th></tr></thead><tbody><tr><th scope="row"><code>transaction_id</code></th><td>string<br>필수</td><td>list_transactions 또는 list_liability_transactions에서 가져옵니다.</td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>선택</td><td>이 도구의 미리보기에서 반환된 확인 코드. 미리보기를 요청할 때는 생략합니다.</td></tr></tbody></table></div><h3>호출 예시 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;delete_transaction&quot;,
+  &quot;arguments&quot;: {
+    &quot;transaction_id&quot;: &quot;00000000-0000-4000-8000-000000000004&quot;
+  }
+}</code></pre></section>
+<section id="list_history" class="tool"><h2><code>list_history</code></h2><p>읽기 · Agent Access 활성화 및 앱 잠금 해제 시</p><p>날짜, 보유 종목, 부채, 카테고리 또는 유형별로 필터링된 포트폴리오 전체 타임라인을 페이지 단위로 반환합니다.</p><p>반환 필드(해당 시) · <code>records</code> · <code>next_offset</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">인수</th><th scope="col">유형 및 필수 여부</th><th scope="col">의미, 기본값 및 제약</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>선택</td><td>이 자산(보유 중 또는 청산)과 관련된 기록만.</td></tr><tr><th scope="row"><code>category</code></th><td>string<br>선택</td><td><div class="parameter-rule">trades · corporateActions · cash · income · liabilities · termDeposits</div></td></tr><tr><th scope="row"><code>end_date</code></th><td>string<br>선택</td><td>이 날짜 이전.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>kind</code></th><td>string<br>선택</td><td><div class="parameter-rule">buy · sell · closePosition · setQuantity · cashIn · cashOut · transfer · openingBalance · dividend · interest · unitYield · liabilityRepayment · liabilityIncrease · liabilityAdjustment · liabilityOpening · depositOpening · depositTopUp · depositInterest · depositWithdrawal · depositMaturity · depositSale · depositRenewal · split · reverseSplit · bonusIssue</div></td></tr><tr><th scope="row"><code>liability_id</code></th><td>string<br>선택</td><td>이 부채와 관련된 기록만.</td></tr><tr><th scope="row"><code>limit</code></th><td>integer<br>선택</td><td>기본값은 200.<div class="parameter-rule">maximum = 5000 / minimum = 1</div></td></tr><tr><th scope="row"><code>offset</code></th><td>integer<br>선택</td><td>다음 페이지를 위해 건너뛸 행 수. 기본값은 0.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>start_date</code></th><td>string<br>선택</td><td>이 날짜 이후.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr></tbody></table></div><h3>호출 예시 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;list_history&quot;,
+  &quot;arguments&quot;: {
+    &quot;start_date&quot;: &quot;2026-06-01&quot;,
+    &quot;end_date&quot;: &quot;2026-06-30&quot;
+  }
+}</code></pre></section>
+<section id="list_transactions" class="tool"><h2><code>list_transactions</code></h2><p>읽기 · Agent Access 활성화 및 앱 잠금 해제 시</p><p>단일 보유 종목의 매매·보정 내역 또는 단일 현금 계좌의 입출금 내역을 레코드 ID와 함께 반환합니다.</p><p>반환 필드(해당 시) · <code>asset</code> · <code>cash_account</code> · <code>currency</code> · <code>trades</code> · <code>entries</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">인수</th><th scope="col">유형 및 필수 여부</th><th scope="col">의미, 기본값 및 제약</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>필수</td><td>list_positions 또는 list_closed_positions의 보유 중·청산 종목 또는 현금 계좌.</td></tr><tr><th scope="row"><code>limit</code></th><td>integer<br>선택</td><td>기본값은 50.<div class="parameter-rule">maximum = 500 / minimum = 1</div></td></tr></tbody></table></div><h3>호출 예시 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;list_transactions&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;
+  }
+}</code></pre></section>
+<section id="record_batch_transactions" class="tool"><h2><code>record_batch_transactions</code></h2><p>쓰기 · 기록 권한 및 미리보기 확인 필요</p><p>1~100건을 제출 순서대로 사전 검증하여 행별 미리보기 또는 validation_failed를 반환합니다. 한 번의 확인과 하나의 변경 기록으로 처리됩니다.</p><p>반환 필드(해당 시) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">인수</th><th scope="col">유형 및 필수 여부</th><th scope="col">의미, 기본값 및 제약</th></tr></thead><tbody><tr><th scope="row"><code>items</code></th><td>array[object]<br>필수</td><td>실행 순서대로 정렬된 거래 객체 배열. 각 객체에는 type(cash_change, cash_interest, cash_fee, cash_transfer, buy, sell 중 하나)과 해당 단일 도구의 필드(confirmation 제외)가 필요합니다.<div class="parameter-rule">maxItems = 100 / minItems = 1</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>선택</td><td>이 도구의 미리보기에서 반환된 확인 코드. 미리보기를 요청할 때는 생략합니다.</td></tr></tbody></table></div><h3>호출 예시 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_batch_transactions&quot;,
+  &quot;arguments&quot;: {
+    &quot;items&quot;: [
+      {
+        &quot;type&quot;: &quot;buy&quot;,
+        &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;,
+        &quot;quantity&quot;: 5,
+        &quot;price&quot;: 80,
+        &quot;cash_account_id&quot;: &quot;00000000-0000-4000-8000-000000000002&quot;,
+        &quot;date&quot;: &quot;2026-06-02&quot;
+      },
+      {
+        &quot;type&quot;: &quot;cash_fee&quot;,
+        &quot;cash_account_id&quot;: &quot;00000000-0000-4000-8000-000000000002&quot;,
+        &quot;amount&quot;: 2,
+        &quot;date&quot;: &quot;2026-06-03&quot;
+      },
+      {
+        &quot;type&quot;: &quot;cash_interest&quot;,
+        &quot;cash_account_id&quot;: &quot;00000000-0000-4000-8000-000000000002&quot;,
+        &quot;amount&quot;: 4,
+        &quot;date&quot;: &quot;2026-06-04&quot;
+      }
+    ]
+  }
+}</code></pre></section>
+<section id="record_buy" class="tool"><h2><code>record_buy</code></h2><p>쓰기 · 기록 권한 및 미리보기 확인 필요</p><p>기존 보유 종목의 매수 또는 확정된 펀드 매입을 미리봅니다. 수수료나 동일 통화 현금 결제가 있으면 단가가 필요합니다.</p><p>반환 필드(해당 시) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">인수</th><th scope="col">유형 및 필수 여부</th><th scope="col">의미, 기본값 및 제약</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>필수</td><td>list_positions의 보유 종목.</td></tr><tr><th scope="row"><code>quantity</code></th><td>number<br>필수</td><td>거래 수량.<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>cash_account_id</code></th><td>string<br>선택</td><td>매수 대금 지급 또는 매도 대금 수취용 동일 통화의 선택적 현금 계좌.</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>선택</td><td>발생 시각. ISO 8601(오프셋 없으면 기기 로컬 시각) 또는 YYYY-MM-DD(당일 정오). 기본값은 현재 시각이며 미래는 불가합니다.</td></tr><tr><th scope="row"><code>fee</code></th><td>number<br>선택</td><td>보유 통화 기준 선택적 거래 수수료(수수료/세금). 매수 시 원가와 현금 유출에 가산, 매도 시 실현손익과 수취액에서 차감. price가 필요합니다.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>note</code></th><td>string<br>선택</td><td>WorthTrail에 표시되는 선택적 메모.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>price</code></th><td>number<br>선택</td><td>보유 통화 기준 선택적 단위당 가격. 생략 시 수량만 변경되며 평균 원가와 매도 실현손익은 기록되지 않습니다. cash_account_id와 함께 사용 시 필수.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>선택</td><td>이 도구의 미리보기에서 반환된 확인 코드. 미리보기를 요청할 때는 생략합니다.</td></tr></tbody></table></div><h3>호출 예시 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_buy&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;,
+    &quot;quantity&quot;: 10,
+    &quot;price&quot;: 125,
+    &quot;fee&quot;: 1,
+    &quot;cash_account_id&quot;: &quot;00000000-0000-4000-8000-000000000002&quot;,
+    &quot;date&quot;: &quot;2026-06-02T10:30:00-04:00&quot;
+  }
+}</code></pre></section>
+<section id="record_cash_change" class="tool"><h2><code>record_cash_change</code></h2><p>쓰기 · 기록 권한 및 미리보기 확인 필요</p><p>계좌 통화로 현금 입금 또는 출금을 미리봅니다. 부호 있는 금액을 사용합니다.</p><p>반환 필드(해당 시) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">인수</th><th scope="col">유형 및 필수 여부</th><th scope="col">의미, 기본값 및 제약</th></tr></thead><tbody><tr><th scope="row"><code>amount</code></th><td>number<br>필수</td><td>계좌 통화 기준 부호 있는 금액.</td></tr><tr><th scope="row"><code>cash_account_id</code></th><td>string<br>필수</td><td>list_positions의 현금 계좌(kind cash).</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>선택</td><td>발생 시각. ISO 8601(오프셋 없으면 기기 로컬 시각) 또는 YYYY-MM-DD(당일 정오). 기본값은 현재 시각이며 미래는 불가합니다.</td></tr><tr><th scope="row"><code>note</code></th><td>string<br>선택</td><td>WorthTrail에 표시되는 선택적 메모.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>선택</td><td>이 도구의 미리보기에서 반환된 확인 코드. 미리보기를 요청할 때는 생략합니다.</td></tr></tbody></table></div><h3>호출 예시 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_cash_change&quot;,
+  &quot;arguments&quot;: {
+    &quot;cash_account_id&quot;: &quot;00000000-0000-4000-8000-000000000002&quot;,
+    &quot;amount&quot;: 500
+  }
+}</code></pre></section>
+<section id="record_cash_fee" class="tool"><h2><code>record_cash_fee</code></h2><p>쓰기 · 기록 권한 및 미리보기 확인 필요</p><p>현금 계좌에서 차감되는 단독 투자 비용을 미리봅니다. 양수 수수료 금액을 입력합니다.</p><p>반환 필드(해당 시) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">인수</th><th scope="col">유형 및 필수 여부</th><th scope="col">의미, 기본값 및 제약</th></tr></thead><tbody><tr><th scope="row"><code>amount</code></th><td>number<br>필수</td><td>계좌 통화 기준 양수 수수료 금액.<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>cash_account_id</code></th><td>string<br>필수</td><td>수수료를 지급하는 현금 계좌(list_positions의 kind cash).</td></tr><tr><th scope="row"><code>asset_id</code></th><td>string<br>선택</td><td>이 비용과 관련된 선택적 보유 종목(예: ADR 보관 수수료 대상 종목).</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>선택</td><td>발생 시각. ISO 8601(오프셋 없으면 기기 로컬 시각) 또는 YYYY-MM-DD(당일 정오). 기본값은 현재 시각이며 미래는 불가합니다.</td></tr><tr><th scope="row"><code>note</code></th><td>string<br>선택</td><td>WorthTrail에 표시되는 선택적 메모.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>선택</td><td>이 도구의 미리보기에서 반환된 확인 코드. 미리보기를 요청할 때는 생략합니다.</td></tr></tbody></table></div><h3>호출 예시 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_cash_fee&quot;,
+  &quot;arguments&quot;: {
+    &quot;cash_account_id&quot;: &quot;00000000-0000-4000-8000-000000000002&quot;,
+    &quot;amount&quot;: 2
+  }
+}</code></pre></section>
+<section id="record_cash_interest" class="tool"><h2><code>record_cash_interest</code></h2><p>쓰기 · 기록 권한 및 미리보기 확인 필요</p><p>현금 계좌에 입금되어 투자 수익에 포함되는 양수 이자를 미리봅니다.</p><p>반환 필드(해당 시) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">인수</th><th scope="col">유형 및 필수 여부</th><th scope="col">의미, 기본값 및 제약</th></tr></thead><tbody><tr><th scope="row"><code>amount</code></th><td>number<br>필수</td><td>계좌 통화 기준 양수 이자 금액.<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>cash_account_id</code></th><td>string<br>필수</td><td>이자를 수취하는 현금 계좌(list_positions의 kind cash).</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>선택</td><td>발생 시각. ISO 8601(오프셋 없으면 기기 로컬 시각) 또는 YYYY-MM-DD(당일 정오). 기본값은 현재 시각이며 미래는 불가합니다.</td></tr><tr><th scope="row"><code>note</code></th><td>string<br>선택</td><td>WorthTrail에 표시되는 선택적 메모.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>선택</td><td>이 도구의 미리보기에서 반환된 확인 코드. 미리보기를 요청할 때는 생략합니다.</td></tr></tbody></table></div><h3>호출 예시 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_cash_interest&quot;,
+  &quot;arguments&quot;: {
+    &quot;cash_account_id&quot;: &quot;00000000-0000-4000-8000-000000000002&quot;,
+    &quot;amount&quot;: 4
+  }
+}</code></pre></section>
+<section id="record_cash_transfer" class="tool"><h2><code>record_cash_transfer</code></h2><p>쓰기 · 기록 권한 및 미리보기 확인 필요</p><p>연동된 현금 이체 또는 환전 내역과 수수료를 미리봅니다. 환전 시 수취 금액을 입력합니다.</p><p>반환 필드(해당 시) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">인수</th><th scope="col">유형 및 필수 여부</th><th scope="col">의미, 기본값 및 제약</th></tr></thead><tbody><tr><th scope="row"><code>amount</code></th><td>number<br>필수</td><td>출금 계좌에서 빠져나가는 금액(출금 계좌 통화).<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>from_cash_account_id</code></th><td>string<br>필수</td><td>자금이 출금되는 계좌.</td></tr><tr><th scope="row"><code>to_cash_account_id</code></th><td>string<br>필수</td><td>자금이 입금되는 계좌.</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>선택</td><td>발생 시각. ISO 8601(오프셋 없으면 기기 로컬 시각) 또는 YYYY-MM-DD(당일 정오). 기본값은 현재 시각이며 미래는 불가합니다.</td></tr><tr><th scope="row"><code>fee</code></th><td>number<br>선택</td><td>수수료 계좌 통화로 지급하는 선택적 이체·환전 수수료. 투자 비용으로 계상되며 이체와 함께 일괄 취소됩니다.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>fee_account</code></th><td>string<br>선택</td><td>수수료 부담 계좌. 이종 통화 환전은 기본 destination, 동일 통화 이체는 기본 source.<div class="parameter-rule">source · destination</div></td></tr><tr><th scope="row"><code>fee_cash_account_id</code></th><td>string<br>선택</td><td>수수료를 부담하는 제3의 현금 계좌(예: HKD→CNY 환전 시 USD 계좌에서 수수료 지급). fee_account보다 우선합니다.</td></tr><tr><th scope="row"><code>note</code></th><td>string<br>선택</td><td>WorthTrail에 표시되는 선택적 메모.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>received_amount</code></th><td>number<br>선택</td><td>입금 계좌에 도착하는 금액(입금 계좌 통화). 이종 통화 환전 시 필수이며 동일 통화 이체는 생략하거나 amount와 동일하게 입력합니다.<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>선택</td><td>이 도구의 미리보기에서 반환된 확인 코드. 미리보기를 요청할 때는 생략합니다.</td></tr></tbody></table></div><h3>호출 예시 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_cash_transfer&quot;,
+  &quot;arguments&quot;: {
+    &quot;from_cash_account_id&quot;: &quot;00000000-0000-4000-8000-000000000002&quot;,
+    &quot;to_cash_account_id&quot;: &quot;00000000-0000-4000-8000-000000000003&quot;,
+    &quot;amount&quot;: 100,
+    &quot;received_amount&quot;: 720
+  }
+}</code></pre></section>
+<section id="record_corporate_action" class="tool"><h2><code>record_corporate_action</code></h2><p>쓰기 · 기록 권한 및 미리보기 확인 필요</p><p>대상 보유 종목의 액면분할, 병합 또는 무상증자를 권리락일과 비율로 미리봅니다.</p><p>반환 필드(해당 시) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">인수</th><th scope="col">유형 및 필수 여부</th><th scope="col">의미, 기본값 및 제약</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>필수</td><td>list_positions의 상장 종목.</td></tr><tr><th scope="row"><code>denominator</code></th><td>integer<br>필수</td><td>변경 전 주식 수(예: 1대3 분할은 1, 5대1 병합은 5, 10대2 무상증자는 10). numerator와 달라야 합니다.<div class="parameter-rule">minimum = 1</div></td></tr><tr><th scope="row"><code>ex_date</code></th><td>string<br>필수</td><td>분할 또는 무상증자가 발효되는 권리락일(YYYY-MM-DD).<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>numerator</code></th><td>integer<br>필수</td><td>변경 후 주식 수(예: 1대3 분할은 3, 5대1 병합은 1, 10대2 무상증자는 12).<div class="parameter-rule">minimum = 1</div></td></tr><tr><th scope="row"><code>kind</code></th><td>string<br>선택</td><td>선택적 조치 유형. numerator &gt; denominator이면 기본 split, 그 외에는 reverse_split.<div class="parameter-rule">split · reverse_split · bonus_issue</div></td></tr><tr><th scope="row"><code>note</code></th><td>string<br>선택</td><td>WorthTrail에 표시되는 선택적 메모.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>선택</td><td>이 도구의 미리보기에서 반환된 확인 코드. 미리보기를 요청할 때는 생략합니다.</td></tr></tbody></table></div><h3>호출 예시 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_corporate_action&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;,
+    &quot;ex_date&quot;: &quot;2026-06-02&quot;,
+    &quot;numerator&quot;: 3,
+    &quot;denominator&quot;: 1
+  }
+}</code></pre></section>
+<section id="record_sell" class="tool"><h2><code>record_sell</code></h2><p>쓰기 · 기록 권한 및 미리보기 확인 필요</p><p>보유 수량 내의 매도 또는 펀드 환매를 미리봅니다. 단가와 원가가 있으면 실현손익을 계산합니다.</p><p>반환 필드(해당 시) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">인수</th><th scope="col">유형 및 필수 여부</th><th scope="col">의미, 기본값 및 제약</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>필수</td><td>list_positions의 보유 종목.</td></tr><tr><th scope="row"><code>quantity</code></th><td>number<br>필수</td><td>거래 수량.<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>cash_account_id</code></th><td>string<br>선택</td><td>매수 대금 지급 또는 매도 대금 수취용 동일 통화의 선택적 현금 계좌.</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>선택</td><td>발생 시각. ISO 8601(오프셋 없으면 기기 로컬 시각) 또는 YYYY-MM-DD(당일 정오). 기본값은 현재 시각이며 미래는 불가합니다.</td></tr><tr><th scope="row"><code>fee</code></th><td>number<br>선택</td><td>보유 통화 기준 선택적 거래 수수료(수수료/세금). 매수 시 원가와 현금 유출에 가산, 매도 시 실현손익과 수취액에서 차감. price가 필요합니다.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>note</code></th><td>string<br>선택</td><td>WorthTrail에 표시되는 선택적 메모.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>price</code></th><td>number<br>선택</td><td>보유 통화 기준 선택적 단위당 가격. 생략 시 수량만 변경되며 평균 원가와 매도 실현손익은 기록되지 않습니다. cash_account_id와 함께 사용 시 필수.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>선택</td><td>이 도구의 미리보기에서 반환된 확인 코드. 미리보기를 요청할 때는 생략합니다.</td></tr></tbody></table></div><h3>호출 예시 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_sell&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;,
+    &quot;quantity&quot;: 3,
+    &quot;price&quot;: 130,
+    &quot;fee&quot;: 1
+  }
+}</code></pre></section>
+<section id="record_unit_yield" class="tool"><h2><code>record_unit_yield</code></h2><p>쓰기 · 기록 권한 및 미리보기 확인 필요</p><p>추가 수량으로 지급되는 수익을 미리봅니다.</p><p>반환 필드(해당 시) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">인수</th><th scope="col">유형 및 필수 여부</th><th scope="col">의미, 기본값 및 제약</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>필수</td><td>list_positions의 보유 종목.</td></tr><tr><th scope="row"><code>quantity</code></th><td>number<br>필수</td><td>수령 수량.<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>date</code></th><td>string<br>선택</td><td>발생 시각. ISO 8601(오프셋 없으면 기기 로컬 시각) 또는 YYYY-MM-DD(당일 정오). 기본값은 현재 시각이며 미래는 불가합니다.</td></tr><tr><th scope="row"><code>note</code></th><td>string<br>선택</td><td>WorthTrail에 표시되는 선택적 메모.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>선택</td><td>이 도구의 미리보기에서 반환된 확인 코드. 미리보기를 요청할 때는 생략합니다.</td></tr></tbody></table></div><h3>호출 예시 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_unit_yield&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;,
+    &quot;quantity&quot;: 0.5
+  }
+}</code></pre></section>
+<section id="update_cash_transaction" class="tool"><h2><code>update_cash_transaction</code></h2><p>쓰기 · 기록 권한 및 미리보기 확인 필요</p><p>지원되는 현금 내역 또는 연동 환전 이체 편집을 미리봅니다. 유효 필드는 유형에 따라 다릅니다.</p><p>반환 필드(해당 시) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">인수</th><th scope="col">유형 및 필수 여부</th><th scope="col">의미, 기본값 및 제약</th></tr></thead><tbody><tr><th scope="row"><code>transaction_id</code></th><td>string<br>필수</td><td>list_transactions의 현금 내역 ID.</td></tr><tr><th scope="row"><code>amount</code></th><td>number<br>선택</td><td>해당 내역 통화의 새 금액(manualAdjustment는 부호 포함, openingBalance는 0 이상, 이체·환전은 0 초과).</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>선택</td><td>발생 시각. ISO 8601(오프셋 없으면 기기 로컬 시각) 또는 YYYY-MM-DD(당일 정오). 기본값은 현재 시각이며 미래는 불가합니다.</td></tr><tr><th scope="row"><code>fee</code></th><td>number | null<br>선택</td><td>이체·환전 전용. 수수료 계좌 통화의 새 수수료. null 또는 0은 연결 수수료를 제거합니다.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>note</code></th><td>string<br>선택</td><td>WorthTrail에 표시되는 선택적 메모.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>received_amount</code></th><td>number<br>선택</td><td>이종 통화 환전 전용. 입금 통화의 새 수취 금액.<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>sent_amount</code></th><td>number<br>선택</td><td>이종 통화 환전 전용. 출금 통화의 새 송금 금액.<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>선택</td><td>이 도구의 미리보기에서 반환된 확인 코드. 미리보기를 요청할 때는 생략합니다.</td></tr></tbody></table></div><h3>호출 예시 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;update_cash_transaction&quot;,
+  &quot;arguments&quot;: {
+    &quot;transaction_id&quot;: &quot;00000000-0000-4000-8000-000000000004&quot;,
+    &quot;amount&quot;: 480
+  }
+}</code></pre></section>
+<section id="update_transaction" class="tool"><h2><code>update_transaction</code></h2><p>쓰기 · 기록 권한 및 미리보기 확인 필요</p><p>매매, 보유 보정 또는 수량 수익 편집을 미리봅니다. 편집 가능 필드는 기록 유형에 따라 다릅니다.</p><p>반환 필드(해당 시) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">인수</th><th scope="col">유형 및 필수 여부</th><th scope="col">의미, 기본값 및 제약</th></tr></thead><tbody><tr><th scope="row"><code>transaction_id</code></th><td>string<br>필수</td><td>list_transactions의 매수, 매도 또는 보유 보정 ID.</td></tr><tr><th scope="row"><code>action</code></th><td>string<br>선택</td><td>기본값은 현재 유형. 보유 보정에는 사용할 수 없습니다.<div class="parameter-rule">buy · sell</div></td></tr><tr><th scope="row"><code>average_cost</code></th><td>number | null<br>선택</td><td>보유 보정의 단위당 평균 원가. null이면 시장가로 산출. 보유 보정 전용.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>date</code></th><td>string<br>선택</td><td>발생 시각. ISO 8601(오프셋 없으면 기기 로컬 시각) 또는 YYYY-MM-DD(당일 정오). 기본값은 현재 시각이며 미래는 불가합니다.</td></tr><tr><th scope="row"><code>fee</code></th><td>number | null<br>선택</td><td>자산 통화 기준 거래 수수료. null 또는 0으로 제거, 생략 시 유지. 보유 보정에는 사용할 수 없습니다.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>note</code></th><td>string<br>선택</td><td>WorthTrail에 표시되는 선택적 메모.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>price</code></th><td>number | null<br>선택</td><td>자산 통화 기준 단위당 가격. null로 제거, 생략 시 유지. 보유 보정에는 사용할 수 없습니다.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>quantity</code></th><td>number<br>선택</td><td>거래 수량(0 초과) 또는 보정이 설정하는 보유 수량. 생략 시 유지.</td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>선택</td><td>이 도구의 미리보기에서 반환된 확인 코드. 미리보기를 요청할 때는 생략합니다.</td></tr></tbody></table></div><h3>호출 예시 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;update_transaction&quot;,
+  &quot;arguments&quot;: {
+    &quot;transaction_id&quot;: &quot;00000000-0000-4000-8000-000000000004&quot;,
+    &quot;quantity&quot;: 4,
+    &quot;price&quot;: 120
+  }
+}</code></pre></section><section><h2>관련 가이드</h2><ul><li><a href="/ko/mcp/tools/">WorthTrail MCP 도구 레퍼런스</a></li><li><a href="/ko/mcp/">MCP로 포트폴리오 조회 및 투자 거래 기록</a></li><li><a href="/ko/changelog/">릴리스 내역</a></li></ul></section>
+    <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/kr/app/id6777620163">App Store에서 다운로드</a></p>
+  </div>
+<p class="page-updated container-narrow">업데이트 <time datetime="2026-12-12">2026-12-12</time></p>
+</main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://apps.apple.com/kr/app/id6777620163" rel="noopener">App Store</a>
+        <a href="/ko/">개요</a>
+        <a href="/ko/faq/">FAQ</a>
+        <a href="/ko/vs/">비교</a>
+        <a href="/ko/mcp/">로컬 MCP</a>
+        <a href="/ko/privacy/">개인정보 처리방침</a>
+        <a href="/ko/support/">지원</a>
+        <a href="/ko/guides/">가이드</a>
+        <a href="/ko/mcp/tools/">MCP 도구 레퍼런스</a>
+        <a href="/ko/changelog/">릴리스 기록</a>
+        <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
+      </div>
+      <p class="disclaimer">WorthTrail은 개인 자산 기록 및 분석 전용이며 투자 자문을 제공하지 않습니다. 시장 데이터는 지연되거나 부정확할 수 있으므로 실제 계좌 및 공식 명세서를 확인해 주세요.</p>
+    </div>
+  </footer>
+</body></html>

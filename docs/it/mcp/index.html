@@ -20,6 +20,9 @@
   <link rel="alternate" hreflang="no" href="https://worthtrail.app/no/mcp/">
   <link rel="alternate" hreflang="fi" href="https://worthtrail.app/fi/mcp/">
   <link rel="alternate" hreflang="ru" href="https://worthtrail.app/ru/mcp/">
+  <link rel="alternate" hreflang="ja" href="https://worthtrail.app/ja/mcp/">
+  <link rel="alternate" hreflang="ko" href="https://worthtrail.app/ko/mcp/">
+  <link rel="alternate" hreflang="ar" href="https://worthtrail.app/ar/mcp/">
   <link rel="alternate" hreflang="x-default" href="https://worthtrail.app/mcp/">
   <link rel="alternate" type="text/markdown" href="https://worthtrail.app/it/mcp/index.md">
   <link rel="describedby" href="/it/llms.txt">
@@ -63,7 +66,7 @@
         "@id": "https://worthtrail.app/#application"
       },
       "datePublished": "2026-11-27",
-      "dateModified": "2026-12-11"
+      "dateModified": "2026-12-12"
     },
     {
       "@type": "BreadcrumbList",
@@ -100,7 +103,7 @@
         "@id": "https://worthtrail.app/it/mcp/#breadcrumbs"
       },
       "datePublished": "2026-11-27",
-      "dateModified": "2026-12-11"
+      "dateModified": "2026-12-12"
     }
   ]
 }</script>
@@ -137,6 +140,9 @@
             <a href="/no/mcp/" data-site-language="no"><span>Norsk</span><span class="lang-code">NO</span></a>
             <a href="/fi/mcp/" data-site-language="fi"><span>Suomi</span><span class="lang-code">FI</span></a>
             <a href="/ru/mcp/" data-site-language="ru"><span>Русский</span><span class="lang-code">RU</span></a>
+            <a href="/ja/mcp/" data-site-language="ja"><span>日本語</span><span class="lang-code">JA</span></a>
+            <a href="/ko/mcp/" data-site-language="ko"><span>한국어</span><span class="lang-code">KO</span></a>
+            <a href="/ar/mcp/" data-site-language="ar"><span>العربية</span><span class="lang-code">AR</span></a>
           </div>
         </details>
         <a class="nav-cta" href="https://apps.apple.com/app/id6777620163" rel="noopener">App Store</a>
@@ -168,6 +174,9 @@
               <a href="/no/mcp/" data-site-language="no">Norsk</a>
               <a href="/fi/mcp/" data-site-language="fi">Suomi</a>
               <a href="/ru/mcp/" data-site-language="ru">Русский</a>
+              <a href="/ja/mcp/" data-site-language="ja">日本語</a>
+              <a href="/ko/mcp/" data-site-language="ko">한국어</a>
+              <a href="/ar/mcp/" data-site-language="ar">العربية</a>
             </div>
           </details>
           <a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163" rel="noopener">Scarica su App Store</a>
@@ -238,11 +247,28 @@
     <section>
       <h2>Come connettersi</h2>
       <p>Apri <strong>WorthTrail &rarr; Impostazioni &rarr; Accesso agenti</strong> su Mac, iPhone o iPad, attiva l’accesso e copia il prompt di configurazione (o invialo al computer). Su Mac usa <code>http://127.0.0.1:47821/mcp</code>; collegandoti da Windows o Mac a iPhone/iPad sostituisci <code>127.0.0.1</code> con l’IP locale mostrato in Impostazioni (su Windows: <code>%USERPROFILE%\.claude.json</code> o <code>%USERPROFILE%\.codex\config.toml</code>). Per Codex, imposta il token nella variabile d’ambiente <code>WORTHTRAIL_MCP_TOKEN</code>.</p>
-      <h3>Claude Code</h3><pre><code>claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/mcp \
-  --header &quot;Authorization: Bearer YOUR_TOKEN&quot;</code></pre>
-<h3>Codex</h3><p><code>~/.codex/config.toml</code> · <code>%USERPROFILE%\.codex\config.toml</code></p><pre><code>[mcp_servers.worthtrail]
+      <h3>Claude Desktop</h3><p>Installa Node.js in modo che Claude Desktop possa eseguire <code>npx</code>. Unisci la voce <code>worthtrail</code> in <code>mcpServers</code> nel file <code>~/Library/Application Support/Claude/claude_desktop_config.json</code> (Mac) o <code>%APPDATA%\Claude\claude_desktop_config.json</code> (Windows), quindi riavvia Claude Desktop. Questo esempio usa il bridge locale di terze parti <code>mcp-remote</code>. Il connettore cloud personalizzato non può raggiungere questo indirizzo locale.</p><pre data-copy="Copia configurazione" data-copied="Copiato." data-copy-failed="Selezionato. Premi Ctrl+C o ⌘C per copiare."><code>{
+  &quot;mcpServers&quot;: {
+    &quot;worthtrail&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;mcp-remote@0.18.1&quot;,
+        &quot;http://127.0.0.1:47821/mcp&quot;,
+        &quot;--transport&quot;,
+        &quot;http-only&quot;,
+        &quot;--allow-http&quot;,
+        &quot;--header&quot;,
+        &quot;Authorization:Bearer YOUR_KEYCHAIN_TOKEN&quot;
+      ]
+    }
+  }
+}</code></pre>
+<h3>Claude Code</h3><pre data-copy="Copia configurazione" data-copied="Copiato." data-copy-failed="Selezionato. Premi Ctrl+C o ⌘C per copiare."><code>claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/mcp \
+  --header &quot;Authorization: Bearer YOUR_KEYCHAIN_TOKEN&quot;</code></pre>
+<h3>Codex</h3><p><code>~/.codex/config.toml</code> · <code>%USERPROFILE%\.codex\config.toml</code></p><pre data-copy="Copia configurazione" data-copied="Copiato." data-copy-failed="Selezionato. Premi Ctrl+C o ⌘C per copiare."><code>[mcp_servers.worthtrail]
 url = &quot;http://127.0.0.1:47821/mcp&quot;
-bearer_token_env_var = &quot;WORTHTRAIL_MCP_TOKEN&quot;</code></pre>
+http_headers = { Authorization = &quot;Bearer YOUR_KEYCHAIN_TOKEN&quot; }</code></pre>
     </section>
 
     <section>
@@ -282,6 +308,7 @@ bearer_token_env_var = &quot;WORTHTRAIL_MCP_TOKEN&quot;</code></pre>
 
     <section>
       <h2 id="security">Modello di sicurezza</h2>
+      <div class="table-wrap mcp-guardrails"><table><caption>Quattro misure di sicurezza</caption><tbody><tr><th scope="row">Disattivato per impostazione predefinita</th><td>Attiva l&#x27;accesso Agent in WorthTrail prima che un client possa connettersi.</td></tr><tr><th scope="row">Token Bearer nel Portachiavi</th><td>Il client deve inviare il token mostrato in WorthTrail. Puoi reimpostarlo nelle Impostazioni.</td></tr><tr><th scope="row">Sola lettura per impostazione predefinita</th><td>Abilita separatamente la registrazione prima che il client possa proporre modifiche.</td></tr><tr><th scope="row">Anteprima e codice di conferma</th><td>Esamina la modifica proposta. Dopo la tua approvazione, il client invia la stessa richiesta con il codice monouso.</td></tr></tbody></table></div>
       <ul>
         <li><strong>Confine di rete locale:</strong> su Mac ascolta solo su <code>127.0.0.1</code>. Su iPhone e iPad accetta solo client di rete locale privata con controlli rigorosi di <code>Host</code> e <code>Origin</code> e si arresta automaticamente cambiando app o bloccando lo schermo (usa solo su Wi-Fi privato fidato o hotspot personale).</li>
         <li><strong>Rispetta il blocco app:</strong> le richieste vengono bloccate se WorthTrail è bloccato.</li>
@@ -290,7 +317,7 @@ bearer_token_env_var = &quot;WORTHTRAIL_MCP_TOKEN&quot;</code></pre>
       </ul>
     </section><section><h2>Guide correlate</h2><ul><li><a href="/it/mcp/tools/">Guida agli strumenti MCP</a></li><li><a href="/it/guides/ai-investment-tracker/">Registrare operazioni su azioni e fondi con un assistente IA</a></li><li><a href="/it/guides/bulk-investment-transactions/">Registrare insieme le operazioni di un estratto conto</a></li><li><a href="/it/guides/claude-mcp-net-worth-tracker/">Consultare il portafoglio e registrare operazioni con Claude Code</a></li><li><a href="/it/guides/codex-investment-tracking/">Registrare operazioni su azioni e fondi con Codex</a></li><li><a href="/it/privacy/">Informativa sulla privacy</a></li><li><a href="/it/changelog/">Cronologia delle versioni</a></li><li><a href="/it/mcp/#security">Modello di sicurezza</a></li></ul></section>
   </div>
-  <p class="page-updated container-narrow">Aggiornato il <time datetime="2026-12-11">2026-12-11</time></p>
+  <p class="page-updated container-narrow">Aggiornato il <time datetime="2026-12-12">2026-12-12</time></p>
 </main>
 
   <footer class="site-footer">
@@ -310,6 +337,6 @@ bearer_token_env_var = &quot;WORTHTRAIL_MCP_TOKEN&quot;</code></pre>
       <p class="disclaimer">WorthTrail è destinato esclusivamente alla registrazione e analisi personale del patrimonio e non fornisce consulenza finanziaria. I dati di mercato possono essere ritardati, incompleti o imprecisi. Fai sempre riferimento ai tuoi conti ed estratti conto ufficiali.</p>
     </div>
   </footer>
-
+<script defer src="/assets/copy-code.js"></script>
 </body>
 </html>

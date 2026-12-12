@@ -530,7 +530,32 @@
         "heading": "Von der Handelsbestätigung bis zum Transaktionsprotokoll",
         "body": "<ol><li>Aktienkauf: „Am 2 Juni habe ich 10 weitere Aktien für 125 $ mit einer Provision von 1 $ gekauft.“ Verwenden Sie <code>list_positions</code>, um die Anlageposition mit einem beliebigen Abrechnungskonto in derselben Währung abzugleichen, und dann <code>record_buy</code>.</li><li>Fondshandel: „Zeichnen Sie 800 Anteile zu NAV 1.25“ und „Lösen Sie 300 Anteile zu NAV 1.30 ein.“ Geben Sie die bestätigten Einheiten, Daten, Gebühren und Währung an. Für eine bestehende halten Sie diese Karte an <code>record_buy</code> und <code>record_sell</code>.</li><li>Mehrere Geschäfte oder eine alte Abrechnung: Bitten Sie einen kompetenten Kunden, eine datierte Tabelle mit Ausführungen und Bargeldbewegungen zu extrahieren. Vergleichen Sie mit vorhandenen Einträgen, sortieren Sie nach Handelszeit und senden Sie unterstützte Zeilen an <code>record_batch_transactions</code>.</li><li>Lesen Sie die Vorschau. Nach Ihrer Genehmigung wiederholt die Clientanwendung denselben Aufruf mit dem Einmalcode. Überprüfen Sie das Hauptbuch mit <code>list_history</code>, Kosten und Gewinne mit <code>get_cost_basis</code> und Gesamtvermögen und Nettovermögen mit <code>get_net_worth</code>.</li></ol>"
       }
-    ]
+    ],
+    "setup": {
+      "desktop_intro": "Installiere Node.js, damit Claude Desktop <code>npx</code> ausführen kann. Füge den Eintrag <code>worthtrail</code> unter <code>mcpServers</code> in <code>~/Library/Application Support/Claude/claude_desktop_config.json</code> (Mac) oder <code>%APPDATA%\\Claude\\claude_desktop_config.json</code> (Windows) ein und starte Claude Desktop neu. Dieses Beispiel nutzt die lokale Drittanbieter-Bridge <code>mcp-remote</code>. Der Cloud-Connector kann diese lokale Adresse nicht erreichen.",
+      "copy": "Konfiguration kopieren",
+      "copied": "Kopiert.",
+      "copy_failed": "Markiert. Zum Kopieren Strg+C oder ⌘C drücken.",
+      "guardrails_caption": "Vier Schutzmechanismen",
+      "guardrails": [
+        [
+          "Standardmäßig deaktiviert",
+          "Aktiviere den Agent-Zugriff in WorthTrail, bevor sich ein Client verbinden kann."
+        ],
+        [
+          "Keychain-Bearer-Token",
+          "Der Client muss das in WorthTrail angezeigte Token senden. Es lässt sich in den Einstellungen zurücksetzen."
+        ],
+        [
+          "Standardmäßig schreibgeschützt",
+          "Erlaube Buchungen separat, bevor ein Client Änderungen vorschlagen darf."
+        ],
+        [
+          "Vorschau und Bestätigungscode",
+          "Prüfe die vorgeschlagene Änderung. Erst nach deiner Freigabe sendet der Client dieselbe Anfrage mit Einmalcode."
+        ]
+      ]
+    }
   },
   "support": {
     "title": "WorthTrail Support — Hilfe, Fehlerbehebung & Kontakt",

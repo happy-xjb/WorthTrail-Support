@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>자산, 수익률 및 스냅샷 | WorthTrail MCP</title>
+  <meta name="description" content="&#x27;자산, 수익률 및 스냅샷&#x27; 도구의 권한, 입력 인수, 결과 및 호출 예시.">
+  <link rel="canonical" href="https://worthtrail.app/ko/mcp/tools/portfolio/">
+  <link rel="alternate" hreflang="en" href="https://worthtrail.app/mcp/tools/portfolio/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/mcp/tools/portfolio/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://worthtrail.app/zh-hant/mcp/tools/portfolio/">
+  <link rel="alternate" hreflang="de" href="https://worthtrail.app/de/mcp/tools/portfolio/">
+  <link rel="alternate" hreflang="fr" href="https://worthtrail.app/fr/mcp/tools/portfolio/">
+  <link rel="alternate" hreflang="es" href="https://worthtrail.app/es/mcp/tools/portfolio/">
+  <link rel="alternate" hreflang="it" href="https://worthtrail.app/it/mcp/tools/portfolio/">
+  <link rel="alternate" hreflang="pt-PT" href="https://worthtrail.app/pt-pt/mcp/tools/portfolio/">
+  <link rel="alternate" hreflang="nl" href="https://worthtrail.app/nl/mcp/tools/portfolio/">
+  <link rel="alternate" hreflang="sv" href="https://worthtrail.app/sv/mcp/tools/portfolio/">
+  <link rel="alternate" hreflang="da" href="https://worthtrail.app/da/mcp/tools/portfolio/">
+  <link rel="alternate" hreflang="no" href="https://worthtrail.app/no/mcp/tools/portfolio/">
+  <link rel="alternate" hreflang="fi" href="https://worthtrail.app/fi/mcp/tools/portfolio/">
+  <link rel="alternate" hreflang="ru" href="https://worthtrail.app/ru/mcp/tools/portfolio/">
+  <link rel="alternate" hreflang="ja" href="https://worthtrail.app/ja/mcp/tools/portfolio/">
+  <link rel="alternate" hreflang="ko" href="https://worthtrail.app/ko/mcp/tools/portfolio/">
+  <link rel="alternate" hreflang="ar" href="https://worthtrail.app/ar/mcp/tools/portfolio/">
+  <link rel="alternate" hreflang="x-default" href="https://worthtrail.app/mcp/tools/portfolio/">
+  <link rel="alternate" type="text/markdown" href="https://worthtrail.app/ko/mcp/tools/portfolio/index.md">
+  <link rel="describedby" href="/ko/llms.txt">
+  <script src="/assets/site-language.js" defer></script>
+  <link rel="icon" type="image/png" href="/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="자산, 수익률 및 스냅샷 | WorthTrail MCP">
+  <meta property="og:description" content="&#x27;자산, 수익률 및 스냅샷&#x27; 도구의 권한, 입력 인수, 결과 및 호출 예시.">
+  <meta property="og:url" content="https://worthtrail.app/ko/mcp/tools/portfolio/">
+  <meta property="og:image" content="https://worthtrail.app/assets/share.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WorthTrail">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="자산, 수익률 및 스냅샷 | WorthTrail MCP">
+  <meta name="twitter:description" content="&#x27;자산, 수익률 및 스냅샷&#x27; 도구의 권한, 입력 인수, 결과 및 호출 예시.">
+  <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
+  <meta name="twitter:image:alt" content="WorthTrail">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "자산, 수익률 및 스냅샷",
+      "description": "'자산, 수익률 및 스냅샷' 도구의 권한, 입력 인수, 결과 및 호출 예시.",
+      "inLanguage": "ko",
+      "@id": "https://worthtrail.app/ko/mcp/tools/portfolio/#article",
+      "mainEntityOfPage": {
+        "@id": "https://worthtrail.app/ko/mcp/tools/portfolio/#page"
+      },
+      "author": {
+        "@id": "https://worthtrail.app/#publisher"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      },
+      "datePublished": "2026-12-12",
+      "dateModified": "2026-12-12"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "개요",
+          "item": "https://worthtrail.app/ko/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "로컬 MCP",
+          "item": "https://worthtrail.app/ko/mcp/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "MCP 도구 레퍼런스",
+          "item": "https://worthtrail.app/ko/mcp/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "자산, 수익률 및 스냅샷",
+          "item": "https://worthtrail.app/ko/mcp/tools/portfolio/"
+        }
+      ],
+      "@id": "https://worthtrail.app/ko/mcp/tools/portfolio/#breadcrumbs"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://worthtrail.app/ko/mcp/tools/portfolio/#page",
+      "url": "https://worthtrail.app/ko/mcp/tools/portfolio/",
+      "name": "자산, 수익률 및 스냅샷 | WorthTrail MCP",
+      "description": "'자산, 수익률 및 스냅샷' 도구의 권한, 입력 인수, 결과 및 호출 예시.",
+      "inLanguage": "ko",
+      "isPartOf": {
+        "@id": "https://worthtrail.app/#website"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      },
+      "breadcrumb": {
+        "@id": "https://worthtrail.app/ko/mcp/tools/portfolio/#breadcrumbs"
+      },
+      "datePublished": "2026-12-12",
+      "dateModified": "2026-12-12"
+    }
+  ]
+}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="/ko/">
+        <img src="/assets/icon-192.png" alt="WorthTrail 아이콘" width="28" height="28">
+        <span>WorthTrail</span>
+      </a>
+      <nav class="nav-links" aria-label="기본 탐색">
+        <a href="/ko/">개요</a>
+        <a href="/ko/faq/">FAQ</a>
+        <a href="/ko/vs/">비교</a>
+        <a href="/ko/mcp/">로컬 MCP</a>
+        <a href="/ko/support/">지원</a>
+        <a href="/ko/privacy/">개인정보</a>
+        <a href="/ko/changelog/">릴리스 기록</a>
+        <details class="lang-menu">
+          <summary aria-label="언어">KO &#9662;</summary>
+          <div class="lang-menu-panel">
+            <a href="/mcp/tools/portfolio/" data-site-language="en"><span>English</span><span class="lang-code">EN</span></a>
+            <a href="/zh/mcp/tools/portfolio/" data-site-language="zh-Hans"><span>简体中文</span><span class="lang-code">简中</span></a>
+            <a href="/zh-hant/mcp/tools/portfolio/" data-site-language="zh-Hant"><span>繁體中文</span><span class="lang-code">繁中</span></a>
+            <a href="/de/mcp/tools/portfolio/" data-site-language="de"><span>Deutsch</span><span class="lang-code">DE</span></a>
+            <a href="/fr/mcp/tools/portfolio/" data-site-language="fr"><span>Français</span><span class="lang-code">FR</span></a>
+            <a href="/es/mcp/tools/portfolio/" data-site-language="es"><span>Español</span><span class="lang-code">ES</span></a>
+            <a href="/it/mcp/tools/portfolio/" data-site-language="it"><span>Italiano</span><span class="lang-code">IT</span></a>
+            <a href="/pt-pt/mcp/tools/portfolio/" data-site-language="pt-PT"><span>Português</span><span class="lang-code">PT</span></a>
+            <a href="/nl/mcp/tools/portfolio/" data-site-language="nl"><span>Nederlands</span><span class="lang-code">NL</span></a>
+            <a href="/sv/mcp/tools/portfolio/" data-site-language="sv"><span>Svenska</span><span class="lang-code">SV</span></a>
+            <a href="/da/mcp/tools/portfolio/" data-site-language="da"><span>Dansk</span><span class="lang-code">DA</span></a>
+            <a href="/no/mcp/tools/portfolio/" data-site-language="no"><span>Norsk</span><span class="lang-code">NO</span></a>
+            <a href="/fi/mcp/tools/portfolio/" data-site-language="fi"><span>Suomi</span><span class="lang-code">FI</span></a>
+            <a href="/ru/mcp/tools/portfolio/" data-site-language="ru"><span>Русский</span><span class="lang-code">RU</span></a>
+            <a href="/ja/mcp/tools/portfolio/" data-site-language="ja"><span>日本語</span><span class="lang-code">JA</span></a>
+            <a href="/ko/mcp/tools/portfolio/" data-site-language="ko" aria-current="true"><span>한국어</span><span class="lang-code">KO</span></a>
+            <a href="/ar/mcp/tools/portfolio/" data-site-language="ar"><span>العربية</span><span class="lang-code">AR</span></a>
+          </div>
+        </details>
+        <a class="nav-cta" href="https://apps.apple.com/kr/app/id6777620163" rel="noopener">App Store</a>
+      </nav>
+      <details class="mobile-nav">
+        <summary>메뉴</summary>
+        <div class="mobile-menu-panel">
+          <a href="/ko/">개요</a>
+          <a href="/ko/faq/">자주 묻는 질문</a>
+          <a href="/ko/vs/">대안 앱 비교</a>
+          <a href="/ko/mcp/">로컬 MCP 서버</a>
+          <a href="/ko/support/">지원</a>
+          <a href="/ko/privacy/">개인정보 처리방침</a>
+          <a href="/ko/changelog/">릴리스 기록</a>
+          <details class="mobile-lang">
+            <summary>언어 · 한국어</summary>
+            <div class="mobile-lang-grid">
+              <a href="/mcp/tools/portfolio/" data-site-language="en">English</a>
+              <a href="/zh/mcp/tools/portfolio/" data-site-language="zh-Hans">简体中文</a>
+              <a href="/zh-hant/mcp/tools/portfolio/" data-site-language="zh-Hant">繁體中文</a>
+              <a href="/de/mcp/tools/portfolio/" data-site-language="de">Deutsch</a>
+              <a href="/fr/mcp/tools/portfolio/" data-site-language="fr">Français</a>
+              <a href="/es/mcp/tools/portfolio/" data-site-language="es">Español</a>
+              <a href="/it/mcp/tools/portfolio/" data-site-language="it">Italiano</a>
+              <a href="/pt-pt/mcp/tools/portfolio/" data-site-language="pt-PT">Português</a>
+              <a href="/nl/mcp/tools/portfolio/" data-site-language="nl">Nederlands</a>
+              <a href="/sv/mcp/tools/portfolio/" data-site-language="sv">Svenska</a>
+              <a href="/da/mcp/tools/portfolio/" data-site-language="da">Dansk</a>
+              <a href="/no/mcp/tools/portfolio/" data-site-language="no">Norsk</a>
+              <a href="/fi/mcp/tools/portfolio/" data-site-language="fi">Suomi</a>
+              <a href="/ru/mcp/tools/portfolio/" data-site-language="ru">Русский</a>
+              <a href="/ja/mcp/tools/portfolio/" data-site-language="ja">日本語</a>
+              <a href="/ko/mcp/tools/portfolio/" data-site-language="ko" aria-current="true">한국어</a>
+              <a href="/ar/mcp/tools/portfolio/" data-site-language="ar">العربية</a>
+            </div>
+          </details>
+          <a class="btn btn-primary" href="https://apps.apple.com/kr/app/id6777620163" rel="noopener">App Store에서 다운로드</a>
+        </div>
+      </details>
+    </div>
+  </header>
+<div class="container-narrow crumbs"><a href="/ko/">개요</a> / <a href="/ko/mcp/">로컬 MCP</a> / <a href="/ko/mcp/tools/">MCP 도구 레퍼런스</a> / <span aria-current="page">자산, 수익률 및 스냅샷</span></div>
+<main>
+  <header class="hero"><div class="hero-compact">
+    <h1>자산, 수익률 및 스냅샷</h1>
+    <p class="lead">'자산, 수익률 및 스냅샷' 도구의 권한, 입력 인수, 결과 및 호출 예시. v1.4.69 기준으로 검증됨. <a href="/ko/mcp/tools/#protocol">공통 권한, 응답, 오류 및 재시도 규칙</a>을 먼저 확인하세요.</p>
+  </div></header>
+  <div class="page-sections container-narrow"><section><h2>이 페이지의 도구</h2><ul class="tool-index"><li><a href="#create_snapshot"><code>create_snapshot</code></a></li><li><a href="#delete_snapshots"><code>delete_snapshots</code></a></li><li><a href="#get_allocation"><code>get_allocation</code></a></li><li><a href="#get_asset_history"><code>get_asset_history</code></a></li><li><a href="#get_cost_basis"><code>get_cost_basis</code></a></li><li><a href="#get_daily_earnings"><code>get_daily_earnings</code></a></li><li><a href="#get_data_status"><code>get_data_status</code></a></li><li><a href="#get_drawdown"><code>get_drawdown</code></a></li><li><a href="#get_exchange_rates"><code>get_exchange_rates</code></a></li><li><a href="#get_fire"><code>get_fire</code></a></li><li><a href="#get_net_worth"><code>get_net_worth</code></a></li><li><a href="#get_performance"><code>get_performance</code></a></li><li><a href="#get_snapshot_detail"><code>get_snapshot_detail</code></a></li><li><a href="#get_snapshots"><code>get_snapshots</code></a></li><li><a href="#list_liabilities"><code>list_liabilities</code></a></li><li><a href="#list_positions"><code>list_positions</code></a></li><li><a href="#list_snapshot_records"><code>list_snapshot_records</code></a></li><li><a href="#set_base_currency"><code>set_base_currency</code></a></li><li><a href="#update_fire_settings"><code>update_fire_settings</code></a></li></ul></section><section id="create_snapshot" class="tool"><h2><code>create_snapshot</code></h2><p>쓰기 · 기록 권한 및 미리보기 확인 필요</p><p>오늘의 수동 스냅샷 저장을 미리보며 오늘의 기존 수동 기록을 대체합니다.</p><p>반환 필드(해당 시) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">인수</th><th scope="col">유형 및 필수 여부</th><th scope="col">의미, 기본값 및 제약</th></tr></thead><tbody><tr><th scope="row"><code>confirmation</code></th><td>string<br>선택</td><td>이 도구의 미리보기에서 반환된 확인 코드. 미리보기를 요청할 때는 생략합니다.</td></tr></tbody></table></div><h3>호출 예시 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;create_snapshot&quot;,
+  &quot;arguments&quot;: {}
+}</code></pre></section>
+<section id="delete_snapshots" class="tool"><h2><code>delete_snapshots</code></h2><p>쓰기 · 기록 권한 및 미리보기 확인 필요</p><p>스냅샷 ID별 삭제를 미리봅니다. 되돌릴 수 없으며 자동 이력이 다시 채워질 수 있습니다.</p><p>반환 필드(해당 시) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">인수</th><th scope="col">유형 및 필수 여부</th><th scope="col">의미, 기본값 및 제약</th></tr></thead><tbody><tr><th scope="row"><code>snapshot_ids</code></th><td>array[string]<br>필수</td><td>list_snapshot_records의 ID 목록.<div class="parameter-rule">maxItems = 500 / minItems = 1</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>선택</td><td>이 도구의 미리보기에서 반환된 확인 코드. 미리보기를 요청할 때는 생략합니다.</td></tr></tbody></table></div><h3>호출 예시 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;delete_snapshots&quot;,
+  &quot;arguments&quot;: {
+    &quot;snapshot_ids&quot;: [
+      &quot;00000000-0000-4000-8000-000000000004&quot;
+    ]
+  }
+}</code></pre></section>
+<section id="get_allocation" class="tool"><h2><code>get_allocation</code></h2><p>읽기 · Agent Access 활성화 및 앱 잠금 해제 시</p><p>태그 그룹의 각 태그(미분류 포함)별 소속 자산·부채, 순가치 및 비중을 반환합니다.</p><p>반환 필드(해당 시) · <code>tag_group</code> · <code>total_assets</code> · <code>groups</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">인수</th><th scope="col">유형 및 필수 여부</th><th scope="col">의미, 기본값 및 제약</th></tr></thead><tbody><tr><th scope="row"><code>tag_group_id</code></th><td>string<br>필수</td><td>list_tags에서 가져옵니다.</td></tr><tr><th scope="row"><code>currency</code></th><td>string<br>선택</td><td>금액 보고용 ISO 통화 코드. 기본값은 사용자 기준 통화.</td></tr></tbody></table></div><h3>호출 예시 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;get_allocation&quot;,
+  &quot;arguments&quot;: {
+    &quot;tag_group_id&quot;: &quot;00000000-0000-4000-8000-000000000006&quot;
+  }
+}</code></pre></section>
+<section id="get_asset_history" class="tool"><h2><code>get_asset_history</code></h2><p>읽기 · Agent Access 활성화 및 앱 잠금 해제 시</p><p>보유 중, 청산 또는 삭제된 자산의 날짜별 수량, 가격, 원가, 평가액 및 미수령 배당을 반환합니다.</p><p>반환 필드(해당 시) · <code>asset_id</code> · <code>days</code> · <code>next_offset</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">인수</th><th scope="col">유형 및 필수 여부</th><th scope="col">의미, 기본값 및 제약</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>필수</td><td>list_positions, list_closed_positions 또는 스냅샷에서 가져옵니다.</td></tr><tr><th scope="row"><code>currency</code></th><td>string<br>선택</td><td>금액 보고용 ISO 통화 코드. 기본값은 사용자 기준 통화.</td></tr><tr><th scope="row"><code>end_date</code></th><td>string<br>선택</td><td>종료일(당일 포함).<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>limit</code></th><td>integer<br>선택</td><td>기본값은 500.<div class="parameter-rule">maximum = 5000 / minimum = 1</div></td></tr><tr><th scope="row"><code>offset</code></th><td>integer<br>선택</td><td>다음 페이지를 위해 건너뛸 행 수. 기본값은 0.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>start_date</code></th><td>string<br>선택</td><td>시작일(당일 포함).<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr></tbody></table></div><h3>호출 예시 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;get_asset_history&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;,
+    &quot;limit&quot;: 30
+  }
+}</code></pre></section>
+<section id="get_cost_basis" class="tool"><h2><code>get_cost_basis</code></h2><p>읽기 · Agent Access 활성화 및 앱 잠금 해제 시</p><p>원가가 기록된 보유 종목의 원가, 평가액, 실현·미실현 손익과 청산 포지션 손익을 반환합니다.</p><p>반환 필드(해당 시) · <code>holdings</code> · <code>cost_basis</code> · <code>unrealized_gain</code> · <code>closed_positions_realized_gain</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">인수</th><th scope="col">유형 및 필수 여부</th><th scope="col">의미, 기본값 및 제약</th></tr></thead><tbody><tr><th scope="row"><code>currency</code></th><td>string<br>선택</td><td>금액 보고용 ISO 통화 코드. 기본값은 사용자 기준 통화.</td></tr></tbody></table></div><h3>호출 예시 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;get_cost_basis&quot;,
+  &quot;arguments&quot;: {}
+}</code></pre></section>
+<section id="get_daily_earnings" class="tool"><h2><code>get_daily_earnings</code></h2><p>읽기 · Agent Access 활성화 및 앱 잠금 해제 시</p><p>달력 기간별 손익, 수익률, 기말 평가액을 반환하며 선택적으로 종목별 기여도를 포함합니다.</p><p>반환 필드(해당 시) · <code>period</code> · <code>scope</code> · <code>periods</code> · <code>next_offset</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">인수</th><th scope="col">유형 및 필수 여부</th><th scope="col">의미, 기본값 및 제약</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>선택</td><td>scope가 asset일 때 사용.</td></tr><tr><th scope="row"><code>currency</code></th><td>string<br>선택</td><td>금액 보고용 ISO 통화 코드. 기본값은 사용자 기준 통화.</td></tr><tr><th scope="row"><code>end_date</code></th><td>string<br>선택</td><td>이 날짜 이전에 시작하는 기간만 반환.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>include_contributions</code></th><td>boolean<br>선택</td><td>각 자산과 부채의 기여도도 함께 나열합니다. 호출당 최대 400개 기간.</td></tr><tr><th scope="row"><code>limit</code></th><td>integer<br>선택</td><td>기본값은 400.<div class="parameter-rule">maximum = 5000 / minimum = 1</div></td></tr><tr><th scope="row"><code>offset</code></th><td>integer<br>선택</td><td>다음 페이지를 위해 건너뛸 행 수. 기본값은 0.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>period</code></th><td>string<br>선택</td><td>기본값은 day.<div class="parameter-rule">day · week · month · year</div></td></tr><tr><th scope="row"><code>scope</code></th><td>string<br>선택</td><td>기본값은 net_worth. asset은 asset_id(보유 중 또는 청산 포지션), tag는 tag_group_id(그룹 전체가 아닌 단일 태그는 tag_id 포함)가 필요합니다.<div class="parameter-rule">net_worth · total_assets · asset · tag</div></td></tr><tr><th scope="row"><code>start_date</code></th><td>string<br>선택</td><td>이 날짜 이후에 시작하는 기간만 반환.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>tag_group_id</code></th><td>string<br>선택</td><td>scope가 tag일 때 사용(list_tags에서 가져옴).</td></tr><tr><th scope="row"><code>tag_id</code></th><td>string<br>선택</td><td>scope가 tag일 때 그룹 내 단일 태그. 전체 그룹은 생략.</td></tr></tbody></table></div><h3>호출 예시 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;get_daily_earnings&quot;,
+  &quot;arguments&quot;: {
+    &quot;period&quot;: &quot;month&quot;,
+    &quot;include_contributions&quot;: true,
+    &quot;limit&quot;: 12
+  }
+}</code></pre></section>
+<section id="get_data_status" class="tool"><h2><code>get_data_status</code></h2><p>읽기 · Agent Access 활성화 및 앱 잠금 해제 시</p><p>시세 상태, 활성 데이터 소스, 과거 공백 및 백필 진행률을 반환합니다.</p><p>반환 필드(해당 시) · <code>quotes</code> · <code>incomplete_history_days</code> · <code>price_history_gaps</code></p><p>인수 없음.</p><h3>호출 예시 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;get_data_status&quot;,
+  &quot;arguments&quot;: {}
+}</code></pre></section>
+<section id="get_drawdown" class="tool"><h2><code>get_drawdown</code></h2><p>읽기 · Agent Access 활성화 및 앱 잠금 해제 시</p><p>현재 및 최대 낙폭과 각 하락 구간의 고점, 저점, 회복일을 반환합니다.</p><p>반환 필드(해당 시) · <code>current_drawdown</code> · <code>maximum_drawdown</code> · <code>declines</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">인수</th><th scope="col">유형 및 필수 여부</th><th scope="col">의미, 기본값 및 제약</th></tr></thead><tbody><tr><th scope="row"><code>range</code></th><td>string<br>필수</td><td>1W, 1M, 3M, 6M, 1Y는 현재까지, MTD와 YTD는 월초·연초부터, ALL은 전체 기간, CUSTOM은 start_date와 end_date가 필요합니다.<div class="parameter-rule">1W · 1M · MTD · 3M · YTD · 6M · 1Y · ALL · CUSTOM</div></td></tr><tr><th scope="row"><code>asset_id</code></th><td>string<br>선택</td><td>scope가 asset일 때 사용.</td></tr><tr><th scope="row"><code>currency</code></th><td>string<br>선택</td><td>금액 보고용 ISO 통화 코드. 기본값은 사용자 기준 통화.</td></tr><tr><th scope="row"><code>end_date</code></th><td>string<br>선택</td><td>CUSTOM 기간의 종료일.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>include_points</code></th><td>boolean<br>선택</td><td>일별 낙폭도 함께 반환합니다. 기본값은 false.</td></tr><tr><th scope="row"><code>scope</code></th><td>string<br>선택</td><td>기본값은 net_worth. asset은 asset_id(보유 중 또는 청산 포지션), tag는 tag_group_id(그룹 전체가 아닌 단일 태그는 tag_id 포함)가 필요합니다.<div class="parameter-rule">net_worth · total_assets · asset · tag</div></td></tr><tr><th scope="row"><code>start_date</code></th><td>string<br>선택</td><td>CUSTOM 기간의 시작일.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>tag_group_id</code></th><td>string<br>선택</td><td>scope가 tag일 때 사용(list_tags에서 가져옴).</td></tr><tr><th scope="row"><code>tag_id</code></th><td>string<br>선택</td><td>scope가 tag일 때 그룹 내 단일 태그. 전체 그룹은 생략.</td></tr></tbody></table></div><h3>호출 예시 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;get_drawdown&quot;,
+  &quot;arguments&quot;: {
+    &quot;range&quot;: &quot;1Y&quot;
+  }
+}</code></pre></section>
+<section id="get_exchange_rates" class="tool"><h2><code>get_exchange_rates</code></h2><p>읽기 · Agent Access 활성화 및 앱 잠금 해제 시</p><p>USD 대비 및 기준 통화 환율과 출처 정보를 반환합니다. 날짜 지정 시 저장된 환율을 조회합니다.</p><p>반환 필드(해당 시) · <code>units_per_usd</code> · <code>value_in_base_currency</code> · <code>base_currency</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">인수</th><th scope="col">유형 및 필수 여부</th><th scope="col">의미, 기본값 및 제약</th></tr></thead><tbody><tr><th scope="row"><code>date</code></th><td>string<br>선택</td><td>과거 날짜. 해당 일별 기록의 환율을 반환합니다.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr></tbody></table></div><h3>호출 예시 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;get_exchange_rates&quot;,
+  &quot;arguments&quot;: {}
+}</code></pre></section>
+<section id="get_fire" class="tool"><h2><code>get_fire</code></h2><p>읽기 · Agent Access 활성화 및 앱 잠금 해제 시</p><p>FIRE 가정, 범위, 목표, 패시브 인컴 및 달성 예상치를 반환합니다.</p><p>반환 필드(해당 시) · <code>settings</code> · <code>counted_scope</code> · <code>counted</code> · <code>passive_income</code></p><p>인수 없음.</p><h3>호출 예시 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;get_fire&quot;,
+  &quot;arguments&quot;: {}
+}</code></pre></section>
+<section id="get_net_worth" class="tool"><h2><code>get_net_worth</code></h2><p>읽기 · Agent Access 활성화 및 앱 잠금 해제 시</p><p>보고 통화 기준 순자산, 총자산, 총부채, 항목 수 및 취득원가가 기록된 포지션의 평가손익을 반환합니다.</p><p>반환 필드(해당 시) · <code>net_worth</code> · <code>total_assets</code> · <code>total_liabilities</code> · <code>positions_with_cost</code> · <code>unrealized_gain</code> · <code>today_change</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">인수</th><th scope="col">유형 및 필수 여부</th><th scope="col">의미, 기본값 및 제약</th></tr></thead><tbody><tr><th scope="row"><code>currency</code></th><td>string<br>선택</td><td>금액 보고용 ISO 통화 코드. 기본값은 사용자 기준 통화.</td></tr></tbody></table></div><h3>호출 예시 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;get_net_worth&quot;,
+  &quot;arguments&quot;: {
+    &quot;currency&quot;: &quot;USD&quot;
+  }
+}</code></pre></section>
+<section id="get_performance" class="tool"><h2><code>get_performance</code></h2><p>읽기 · Agent Access 활성화 및 앱 잠금 해제 시</p><p>시작·종료 평가액, 변동액 및 투자 수익률을 반환합니다. 이력이 부족하면 null이 반환될 수 있으며 CUSTOM은 양쪽 날짜가 필요합니다.</p><p>반환 필드(해당 시) · <code>scope</code> · <code>range</code> · <code>current_value</code> · <code>start_value</code> · <code>end_value</code> · <code>change</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">인수</th><th scope="col">유형 및 필수 여부</th><th scope="col">의미, 기본값 및 제약</th></tr></thead><tbody><tr><th scope="row"><code>range</code></th><td>string<br>필수</td><td>1W, 1M, 3M, 6M, 1Y는 현재까지, MTD와 YTD는 월초·연초부터, ALL은 전체 기간, CUSTOM은 start_date와 end_date가 필요합니다.<div class="parameter-rule">1W · 1M · MTD · 3M · YTD · 6M · 1Y · ALL · CUSTOM</div></td></tr><tr><th scope="row"><code>asset_id</code></th><td>string<br>선택</td><td>scope가 asset일 때 사용.</td></tr><tr><th scope="row"><code>currency</code></th><td>string<br>선택</td><td>금액 보고용 ISO 통화 코드. 기본값은 사용자 기준 통화.</td></tr><tr><th scope="row"><code>curve</code></th><td>string<br>선택</td><td>value(기본값)는 평가액 추이, earnings는 첫날부터의 누적 손익 추이를 반환합니다.<div class="parameter-rule">value · earnings</div></td></tr><tr><th scope="row"><code>end_date</code></th><td>string<br>선택</td><td>CUSTOM 기간의 종료일.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>include_points</code></th><td>boolean<br>선택</td><td>모든 차트 데이터 포인트도 반환합니다. 기본값은 false.</td></tr><tr><th scope="row"><code>scope</code></th><td>string<br>선택</td><td>기본값은 net_worth. asset은 asset_id(보유 중 또는 청산 포지션), tag는 tag_group_id(그룹 전체가 아닌 단일 태그는 tag_id 포함)가 필요합니다.<div class="parameter-rule">net_worth · total_assets · asset · tag</div></td></tr><tr><th scope="row"><code>start_date</code></th><td>string<br>선택</td><td>CUSTOM 기간의 시작일.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>tag_group_id</code></th><td>string<br>선택</td><td>scope가 tag일 때 사용(list_tags에서 가져옴).</td></tr><tr><th scope="row"><code>tag_id</code></th><td>string<br>선택</td><td>scope가 tag일 때 그룹 내 단일 태그. 전체 그룹은 생략.</td></tr></tbody></table></div><h3>호출 예시 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;get_performance&quot;,
+  &quot;arguments&quot;: {
+    &quot;range&quot;: &quot;1M&quot;,
+    &quot;include_points&quot;: true
+  }
+}</code></pre></section>
+<section id="get_snapshot_detail" class="tool"><h2><code>get_snapshot_detail</code></h2><p>읽기 · Agent Access 활성화 및 앱 잠금 해제 시</p><p>단일 스냅샷의 보유 종목, 부채, 환율, 시세 출처 및 완전성을 반환합니다.</p><p>반환 필드(해당 시) · <code>date</code> · <code>assets</code> · <code>liabilities</code> · <code>exchange_rates_to_usd</code> · <code>completeness</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">인수</th><th scope="col">유형 및 필수 여부</th><th scope="col">의미, 기본값 및 제약</th></tr></thead><tbody><tr><th scope="row"><code>currency</code></th><td>string<br>선택</td><td>금액 보고용 ISO 통화 코드. 기본값은 사용자 기준 통화.</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>선택</td><td>날짜. 해당 일별 기록을 사용합니다.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>snapshot_id</code></th><td>string<br>선택</td><td>list_snapshot_records의 레코드.</td></tr></tbody></table></div><h3>호출 예시 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;get_snapshot_detail&quot;,
+  &quot;arguments&quot;: {
+    &quot;date&quot;: &quot;2026-06-02&quot;
+  }
+}</code></pre></section>
+<section id="get_snapshots" class="tool"><h2><code>get_snapshots</code></h2><p>읽기 · Agent Access 활성화 및 앱 잠금 해제 시</p><p>날짜별 순자산, 자산, 부채 값과 원본 일수를 반환합니다. max_points로 샘플링을 제어합니다.</p><p>반환 필드(해당 시) · <code>currency</code> · <code>day_count</code> · <code>points</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">인수</th><th scope="col">유형 및 필수 여부</th><th scope="col">의미, 기본값 및 제약</th></tr></thead><tbody><tr><th scope="row"><code>currency</code></th><td>string<br>선택</td><td>금액 보고용 ISO 통화 코드. 기본값은 사용자 기준 통화.</td></tr><tr><th scope="row"><code>end_date</code></th><td>string<br>선택</td><td>종료일(당일 포함). 기본값은 오늘.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>max_points</code></th><td>integer<br>선택</td><td>기본값은 120.<div class="parameter-rule">maximum = 20000 / minimum = 2</div></td></tr><tr><th scope="row"><code>start_date</code></th><td>string<br>선택</td><td>시작일(당일 포함). 기본값은 가장 오래된 기록일.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr></tbody></table></div><h3>호출 예시 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;get_snapshots&quot;,
+  &quot;arguments&quot;: {
+    &quot;max_points&quot;: 30
+  }
+}</code></pre></section>
+<section id="list_liabilities" class="tool"><h2><code>list_liabilities</code></h2><p>읽기 · Agent Access 활성화 및 앱 잠금 해제 시</p><p>보고 통화 기준 총부채 잔액과 개별 부채 기록을 반환합니다.</p><p>반환 필드(해당 시) · <code>currency</code> · <code>total</code> · <code>liabilities</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">인수</th><th scope="col">유형 및 필수 여부</th><th scope="col">의미, 기본값 및 제약</th></tr></thead><tbody><tr><th scope="row"><code>currency</code></th><td>string<br>선택</td><td>금액 보고용 ISO 통화 코드. 기본값은 사용자 기준 통화.</td></tr></tbody></table></div><h3>호출 예시 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;list_liabilities&quot;,
+  &quot;arguments&quot;: {}
+}</code></pre></section>
+<section id="list_positions" class="tool"><h2><code>list_positions</code></h2><p>읽기 · Agent Access 활성화 및 앱 잠금 해제 시</p><p>미결제 보유 종목과 현금의 ID, 원통화, 수량, 평가액, 원가, 비중 및 태그를 반환합니다. currency로 보고 통화를 지정합니다.</p><p>반환 필드(해당 시) · <code>currency</code> · <code>as_of</code> · <code>positions</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">인수</th><th scope="col">유형 및 필수 여부</th><th scope="col">의미, 기본값 및 제약</th></tr></thead><tbody><tr><th scope="row"><code>category</code></th><td>string<br>선택</td><td>지정 카테고리의 포지션만. custom은 현금, 정기예금 및 수동 평가 자산을 포함합니다.<div class="parameter-rule">stock · bond · option · future · fund · crypto · custom</div></td></tr><tr><th scope="row"><code>currency</code></th><td>string<br>선택</td><td>금액 보고용 ISO 통화 코드. 기본값은 사용자 기준 통화.</td></tr></tbody></table></div><h3>호출 예시 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;list_positions&quot;,
+  &quot;arguments&quot;: {
+    &quot;currency&quot;: &quot;CNY&quot;
+  }
+}</code></pre></section>
+<section id="list_snapshot_records" class="tool"><h2><code>list_snapshot_records</code></h2><p>읽기 · Agent Access 활성화 및 앱 잠금 해제 시</p><p>스냅샷 상세 조회 또는 삭제에 사용할 날짜별 레코드 ID와 출처를 반환합니다.</p><p>반환 필드(해당 시) · <code>currency</code> · <code>records</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">인수</th><th scope="col">유형 및 필수 여부</th><th scope="col">의미, 기본값 및 제약</th></tr></thead><tbody><tr><th scope="row"><code>end_date</code></th><td>string<br>선택</td><td>종료일(YYYY-MM-DD).<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>limit</code></th><td>integer<br>선택</td><td>기본값은 100.<div class="parameter-rule">maximum = 500 / minimum = 1</div></td></tr><tr><th scope="row"><code>start_date</code></th><td>string<br>선택</td><td>시작일(YYYY-MM-DD).<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr></tbody></table></div><h3>호출 예시 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;list_snapshot_records&quot;,
+  &quot;arguments&quot;: {
+    &quot;limit&quot;: 10
+  }
+}</code></pre></section>
+<section id="set_base_currency" class="tool"><h2><code>set_base_currency</code></h2><p>쓰기 · 기록 권한 및 미리보기 확인 필요</p><p>포트폴리오 보고 기준 통화 전환을 미리봅니다.</p><p>반환 필드(해당 시) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">인수</th><th scope="col">유형 및 필수 여부</th><th scope="col">의미, 기본값 및 제약</th></tr></thead><tbody><tr><th scope="row"><code>currency</code></th><td>string<br>필수</td><td>ISO 4217 통화 코드(예: USD, KRW, CNY).</td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>선택</td><td>이 도구의 미리보기에서 반환된 확인 코드. 미리보기를 요청할 때는 생략합니다.</td></tr></tbody></table></div><h3>호출 예시 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;set_base_currency&quot;,
+  &quot;arguments&quot;: {
+    &quot;currency&quot;: &quot;USD&quot;
+  }
+}</code></pre></section>
+<section id="update_fire_settings" class="tool"><h2><code>update_fire_settings</code></h2><p>쓰기 · 기록 권한 및 미리보기 확인 필요</p><p>FIRE 가정 변경을 미리봅니다. 연간 지출은 기준 통화로, 각종 비율은 소수로 입력합니다.</p><p>반환 필드(해당 시) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">인수</th><th scope="col">유형 및 필수 여부</th><th scope="col">의미, 기본값 및 제약</th></tr></thead><tbody><tr><th scope="row"><code>annual_contribution</code></th><td>number | null<br>선택</td><td>기준 통화 기준 연간 추가 투자액. null은 지난 12개월간 외부 순유입으로 자동 산출.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>annual_spending</code></th><td>number<br>선택</td><td>기준 통화 기준 연간 지출액.<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>birth_year</code></th><td>integer | null<br>선택</td><td>plan_to_age와 함께 목표 연령까지 계획. 둘 다 null이면 인출률만으로 계산합니다.</td></tr><tr><th scope="row"><code>expected_return</code></th><td>number<br>선택</td><td>예측 전용 연수익률(소수).<div class="parameter-rule">exclusiveMinimum = -1 / maximum = 1</div></td></tr><tr><th scope="row"><code>include_dividends</code></th><td>boolean<br>선택</td><td>향후 12개월 배당을 패시브 인컴에 포함합니다.</td></tr><tr><th scope="row"><code>include_interest</code></th><td>boolean<br>선택</td><td>향후 12개월 정기예금 이자를 패시브 인컴에 포함합니다.</td></tr><tr><th scope="row"><code>plan_to_age</code></th><td>integer | null<br>선택</td><td>목표 계획 연령(현재보다 이후여야 함).</td></tr><tr><th scope="row"><code>withdrawal_rate</code></th><td>number<br>선택</td><td>소수 형태의 인출률(0.04는 4% 규칙). 0.03, 0.035, 0.04 또는 임의 비율을 사용할 수 있습니다.<div class="parameter-rule">exclusiveMaximum = 1 / exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>선택</td><td>이 도구의 미리보기에서 반환된 확인 코드. 미리보기를 요청할 때는 생략합니다.</td></tr></tbody></table></div><h3>호출 예시 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;update_fire_settings&quot;,
+  &quot;arguments&quot;: {
+    &quot;annual_spending&quot;: 36000,
+    &quot;withdrawal_rate&quot;: 0.04
+  }
+}</code></pre></section><section><h2>관련 가이드</h2><ul><li><a href="/ko/mcp/tools/">WorthTrail MCP 도구 레퍼런스</a></li><li><a href="/ko/mcp/">MCP로 포트폴리오 조회 및 투자 거래 기록</a></li><li><a href="/ko/changelog/">릴리스 내역</a></li></ul></section>
+    <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/kr/app/id6777620163">App Store에서 다운로드</a></p>
+  </div>
+<p class="page-updated container-narrow">업데이트 <time datetime="2026-12-12">2026-12-12</time></p>
+</main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://apps.apple.com/kr/app/id6777620163" rel="noopener">App Store</a>
+        <a href="/ko/">개요</a>
+        <a href="/ko/faq/">FAQ</a>
+        <a href="/ko/vs/">비교</a>
+        <a href="/ko/mcp/">로컬 MCP</a>
+        <a href="/ko/privacy/">개인정보 처리방침</a>
+        <a href="/ko/support/">지원</a>
+        <a href="/ko/guides/">가이드</a>
+        <a href="/ko/mcp/tools/">MCP 도구 레퍼런스</a>
+        <a href="/ko/changelog/">릴리스 기록</a>
+        <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
+      </div>
+      <p class="disclaimer">WorthTrail은 개인 자산 기록 및 분석 전용이며 투자 자문을 제공하지 않습니다. 시장 데이터는 지연되거나 부정확할 수 있으므로 실제 계좌 및 공식 명세서를 확인해 주세요.</p>
+    </div>
+  </footer>
+</body></html>

@@ -28,19 +28,25 @@
 - 有行记账适合按账户记市值和出入金，回看投入与收益。WorthTrail 可以把每项持仓和成交与现金、存款和负债一起记入多币种净资产账本。
 - [查看完整对比](https://worthtrail.app/zh/vs/youzhiyouxing/)
 
+[查看 WorthTrail 与有知有行记账完整对比 →](https://worthtrail.app/zh/vs/youzhiyouxing/)
+
 ## WorthTrail 与雪球组合对比
 
 - 雪球的组合和模拟盈亏适合看投资组合与股票收益。WorthTrail 适合将实际持仓、成交、现金、存款、房贷和多个币种放在同一份个人账本中。
 - [查看完整对比](https://worthtrail.app/zh/vs/xueqiu/)
+
+[查看 WorthTrail 与雪球组合完整对比 →](https://worthtrail.app/zh/vs/xueqiu/)
 
 ## WorthTrail 与 Excel 投资记账对比
 
 - Excel 适合自定义字段、公式和报表。WorthTrail 提供预设的持仓、净资产、分红和定投记录流程，也可以将报表导出为 Excel 工作簿继续分析。
 - [查看完整对比](https://worthtrail.app/zh/vs/excel/)
 
+[查看 WorthTrail 与 Excel 手工表格完整对比 →](https://worthtrail.app/zh/vs/excel/)
+
 ## 从一份可核对的持仓开始
 
 先选定同一个估值日期，把股票、基金、现金与负债分开登记，再按需要补录交易。
 [下载 WorthTrail](https://apps.apple.com/cn/app/id6777620163) [查看常见问题](https://worthtrail.app/zh/faq/)
 
-最后更新 2026-12-11
+最后更新 2026-12-12

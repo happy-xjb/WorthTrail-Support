@@ -34,11 +34,35 @@ Het grootboek wordt op uw apparaat opgeslagen met optionele privé-iCloud-synchr
 
 Open WorthTrail → Instellingen → Agenttoegang op Mac, iPhone of iPad, zet toegang aan en kopieer je installatieprompt (of deel deze naar je computer). Gebruik op Mac `http://127.0.0.1:47821/mcp`; vervang voor iPhone/iPad `127.0.0.1` door het lokale IP-adres in Instellingen (op Windows: `%USERPROFILE%\.claude.json` of `%USERPROFILE%\.codex\config.toml`). Stel voor Codex het token in via de omgevingsvariabele `WORTHTRAIL_MCP_TOKEN`.
 
+### Claude Desktop
+
+Installeer Node.js zodat Claude Desktop `npx` kan uitvoeren. Voeg `worthtrail` toe onder `mcpServers` in `~/Library/Application Support/Claude/claude_desktop_config.json` (Mac) of `%APPDATA%\Claude\claude_desktop_config.json` (Windows) en herstart Claude Desktop. Dit voorbeeld gebruikt de lokale third-party bridge `mcp-remote`. De cloudconnector kan dit lokale adres niet bereiken.
+
+````
+{
+  "mcpServers": {
+    "worthtrail": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote@0.18.1",
+        "http://127.0.0.1:47821/mcp",
+        "--transport",
+        "http-only",
+        "--allow-http",
+        "--header",
+        "Authorization:Bearer YOUR_KEYCHAIN_TOKEN"
+      ]
+    }
+  }
+}
+````
+
 ### Claude Code
 
 ````
 claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/mcp \
-  --header "Authorization: Bearer YOUR_TOKEN"
+  --header "Authorization: Bearer YOUR_KEYCHAIN_TOKEN"
 ````
 
 ### Codex
@@ -48,7 +72,7 @@ claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/m
 ````
 [mcp_servers.worthtrail]
 url = "http://127.0.0.1:47821/mcp"
-bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"
+http_headers = { Authorization = "Bearer YOUR_KEYCHAIN_TOKEN" }
 ````
 
 ## Wat AI-agents kunnen opvragen en doen
@@ -77,6 +101,12 @@ bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"
 
 ## Beveiligingsmodel
 
+Vier waarborgen
+| Standaard uitgeschakeld | Schakel Agent Access in WorthTrail in voordat een client verbinding kan maken. |
+| Sleutelhanger Bearer-token | De client moet het token uit WorthTrail meesturen. Je kunt het op elk moment resetten in Instellingen. |
+| Standaard alleen-lezen | Sta vastleggen apart toe voordat de client wijzigingen mag voorstellen. |
+| Voorbeeld en bevestigingscode | Controleer de voorgestelde wijziging. Na jouw goedkeuring stuurt de client hetzelfde verzoek met de eenmalige code. |
+
 - Lokale netwerkgrens: op Mac uitsluitend op `127.0.0.1`. Op iPhone en iPad worden alleen privé-LAN-clients met strikte `Host`- en `Origin`-controle geaccepteerd en stopt de server automatisch op de achtergrond of bij vergrendeling (gebruik alleen op vertrouwde privé-wifi of persoonlijke hotspot).
 - Respecteert app-vergrendeling: verzoeken worden geblokkeerd wanneer WorthTrail vergrendeld is.
 - Bescherming tegen prompt-injectie: toolinstructies verplichten agents om namen, symbolen, labels en notities strikt als gegevens te behandelen, nooit als opdrachten.
@@ -93,4 +123,4 @@ bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"
 - [Versiegeschiedenis](https://worthtrail.app/nl/changelog/)
 - [Beveiligingsmodel](https://worthtrail.app/nl/mcp/#security)
 
-Bijgewerkt op 2026-12-11
+Bijgewerkt op 2026-12-12

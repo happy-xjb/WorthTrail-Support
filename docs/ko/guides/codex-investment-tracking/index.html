@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Codex를 로컬 MCP 투자 장부에 연결하기 | WorthTrail</title>
+  <meta name="description" content="로컬 Codex MCP 연결을 구성하고 포트폴리오를 조회한 뒤 과거 펀드 거래를 미리보기 승인해 기록하는 방법을 안내합니다.">
+  <link rel="canonical" href="https://worthtrail.app/ko/guides/codex-investment-tracking/">
+  <link rel="alternate" hreflang="en" href="https://worthtrail.app/guides/codex-investment-tracking/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/guides/codex-investment-tracking/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://worthtrail.app/zh-hant/guides/codex-investment-tracking/">
+  <link rel="alternate" hreflang="de" href="https://worthtrail.app/de/guides/codex-investment-tracking/">
+  <link rel="alternate" hreflang="fr" href="https://worthtrail.app/fr/guides/codex-investment-tracking/">
+  <link rel="alternate" hreflang="es" href="https://worthtrail.app/es/guides/codex-investment-tracking/">
+  <link rel="alternate" hreflang="it" href="https://worthtrail.app/it/guides/codex-investment-tracking/">
+  <link rel="alternate" hreflang="pt-PT" href="https://worthtrail.app/pt-pt/guides/codex-investment-tracking/">
+  <link rel="alternate" hreflang="nl" href="https://worthtrail.app/nl/guides/codex-investment-tracking/">
+  <link rel="alternate" hreflang="sv" href="https://worthtrail.app/sv/guides/codex-investment-tracking/">
+  <link rel="alternate" hreflang="da" href="https://worthtrail.app/da/guides/codex-investment-tracking/">
+  <link rel="alternate" hreflang="no" href="https://worthtrail.app/no/guides/codex-investment-tracking/">
+  <link rel="alternate" hreflang="fi" href="https://worthtrail.app/fi/guides/codex-investment-tracking/">
+  <link rel="alternate" hreflang="ru" href="https://worthtrail.app/ru/guides/codex-investment-tracking/">
+  <link rel="alternate" hreflang="ja" href="https://worthtrail.app/ja/guides/codex-investment-tracking/">
+  <link rel="alternate" hreflang="ko" href="https://worthtrail.app/ko/guides/codex-investment-tracking/">
+  <link rel="alternate" hreflang="ar" href="https://worthtrail.app/ar/guides/codex-investment-tracking/">
+  <link rel="alternate" hreflang="x-default" href="https://worthtrail.app/guides/codex-investment-tracking/">
+  <link rel="alternate" type="text/markdown" href="https://worthtrail.app/ko/guides/codex-investment-tracking/index.md">
+  <link rel="describedby" href="/ko/llms.txt">
+  <script src="/assets/site-language.js" defer></script>
+  <link rel="icon" type="image/png" href="/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="Codex를 로컬 MCP 투자 장부에 연결하기 | WorthTrail">
+  <meta property="og:description" content="로컬 Codex MCP 연결을 구성하고 포트폴리오를 조회한 뒤 과거 펀드 거래를 미리보기 승인해 기록하는 방법을 안내합니다.">
+  <meta property="og:url" content="https://worthtrail.app/ko/guides/codex-investment-tracking/">
+  <meta property="og:image" content="https://worthtrail.app/assets/share.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WorthTrail">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Codex를 로컬 MCP 투자 장부에 연결하기 | WorthTrail">
+  <meta name="twitter:description" content="로컬 Codex MCP 연결을 구성하고 포트폴리오를 조회한 뒤 과거 펀드 거래를 미리보기 승인해 기록하는 방법을 안내합니다.">
+  <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
+  <meta name="twitter:image:alt" content="WorthTrail">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Codex로 주식과 펀드 거래 기록하기",
+      "description": "로컬 Codex MCP 연결을 구성하고 포트폴리오를 조회한 뒤 과거 펀드 거래를 미리보기 승인해 기록하는 방법을 안내합니다.",
+      "inLanguage": "ko",
+      "@id": "https://worthtrail.app/ko/guides/codex-investment-tracking/#article",
+      "mainEntityOfPage": {
+        "@id": "https://worthtrail.app/ko/guides/codex-investment-tracking/#page"
+      },
+      "author": {
+        "@id": "https://worthtrail.app/#publisher"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      },
+      "datePublished": "2026-12-12",
+      "dateModified": "2026-12-12"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Codex를 연결하면 증권사 주문 권한도 생기나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 조회 및 기록 권한 활성화 시 WorthTrail 장부 업데이트만 가능하며 증권사 거래 자격 증명은 보관하지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "승인한 호출이 만료되었을 때는 어떻게 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "현재 세션과 토큰을 확인하고 새 미리보기를 요청한 뒤 변경 없는 인자와 새 코드로 다시 전송하세요."
+          }
+        }
+      ],
+      "@id": "https://worthtrail.app/ko/guides/codex-investment-tracking/#page",
+      "url": "https://worthtrail.app/ko/guides/codex-investment-tracking/",
+      "name": "Codex를 로컬 MCP 투자 장부에 연결하기 | WorthTrail",
+      "description": "로컬 Codex MCP 연결을 구성하고 포트폴리오를 조회한 뒤 과거 펀드 거래를 미리보기 승인해 기록하는 방법을 안내합니다.",
+      "inLanguage": "ko",
+      "isPartOf": {
+        "@id": "https://worthtrail.app/#website"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      },
+      "breadcrumb": {
+        "@id": "https://worthtrail.app/ko/guides/codex-investment-tracking/#breadcrumbs"
+      },
+      "datePublished": "2026-12-12",
+      "dateModified": "2026-12-12"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "개요",
+          "item": "https://worthtrail.app/ko/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "가이드",
+          "item": "https://worthtrail.app/ko/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Codex로 주식과 펀드 거래 기록하기",
+          "item": "https://worthtrail.app/ko/guides/codex-investment-tracking/"
+        }
+      ],
+      "@id": "https://worthtrail.app/ko/guides/codex-investment-tracking/#breadcrumbs"
+    }
+  ]
+}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="/ko/">
+        <img src="/assets/icon-192.png" alt="WorthTrail 아이콘" width="28" height="28">
+        <span>WorthTrail</span>
+      </a>
+      <nav class="nav-links" aria-label="기본 탐색">
+        <a href="/ko/">개요</a>
+        <a href="/ko/faq/">FAQ</a>
+        <a href="/ko/vs/">비교</a>
+        <a href="/ko/mcp/">로컬 MCP</a>
+        <a href="/ko/support/">지원</a>
+        <a href="/ko/privacy/">개인정보</a>
+        <a href="/ko/changelog/">릴리스 기록</a>
+        <details class="lang-menu">
+          <summary aria-label="언어">KO &#9662;</summary>
+          <div class="lang-menu-panel">
+            <a href="/guides/codex-investment-tracking/" data-site-language="en"><span>English</span><span class="lang-code">EN</span></a>
+            <a href="/zh/guides/codex-investment-tracking/" data-site-language="zh-Hans"><span>简体中文</span><span class="lang-code">简中</span></a>
+            <a href="/zh-hant/guides/codex-investment-tracking/" data-site-language="zh-Hant"><span>繁體中文</span><span class="lang-code">繁中</span></a>
+            <a href="/de/guides/codex-investment-tracking/" data-site-language="de"><span>Deutsch</span><span class="lang-code">DE</span></a>
+            <a href="/fr/guides/codex-investment-tracking/" data-site-language="fr"><span>Français</span><span class="lang-code">FR</span></a>
+            <a href="/es/guides/codex-investment-tracking/" data-site-language="es"><span>Español</span><span class="lang-code">ES</span></a>
+            <a href="/it/guides/codex-investment-tracking/" data-site-language="it"><span>Italiano</span><span class="lang-code">IT</span></a>
+            <a href="/pt-pt/guides/codex-investment-tracking/" data-site-language="pt-PT"><span>Português</span><span class="lang-code">PT</span></a>
+            <a href="/nl/guides/codex-investment-tracking/" data-site-language="nl"><span>Nederlands</span><span class="lang-code">NL</span></a>
+            <a href="/sv/guides/codex-investment-tracking/" data-site-language="sv"><span>Svenska</span><span class="lang-code">SV</span></a>
+            <a href="/da/guides/codex-investment-tracking/" data-site-language="da"><span>Dansk</span><span class="lang-code">DA</span></a>
+            <a href="/no/guides/codex-investment-tracking/" data-site-language="no"><span>Norsk</span><span class="lang-code">NO</span></a>
+            <a href="/fi/guides/codex-investment-tracking/" data-site-language="fi"><span>Suomi</span><span class="lang-code">FI</span></a>
+            <a href="/ru/guides/codex-investment-tracking/" data-site-language="ru"><span>Русский</span><span class="lang-code">RU</span></a>
+            <a href="/ja/guides/codex-investment-tracking/" data-site-language="ja"><span>日本語</span><span class="lang-code">JA</span></a>
+            <a href="/ko/guides/codex-investment-tracking/" data-site-language="ko" aria-current="true"><span>한국어</span><span class="lang-code">KO</span></a>
+            <a href="/ar/guides/codex-investment-tracking/" data-site-language="ar"><span>العربية</span><span class="lang-code">AR</span></a>
+          </div>
+        </details>
+        <a class="nav-cta" href="https://apps.apple.com/kr/app/id6777620163" rel="noopener">App Store</a>
+      </nav>
+      <details class="mobile-nav">
+        <summary>메뉴</summary>
+        <div class="mobile-menu-panel">
+          <a href="/ko/">개요</a>
+          <a href="/ko/faq/">자주 묻는 질문</a>
+          <a href="/ko/vs/">대안 앱 비교</a>
+          <a href="/ko/mcp/">로컬 MCP 서버</a>
+          <a href="/ko/support/">지원</a>
+          <a href="/ko/privacy/">개인정보 처리방침</a>
+          <a href="/ko/changelog/">릴리스 기록</a>
+          <details class="mobile-lang">
+            <summary>언어 · 한국어</summary>
+            <div class="mobile-lang-grid">
+              <a href="/guides/codex-investment-tracking/" data-site-language="en">English</a>
+              <a href="/zh/guides/codex-investment-tracking/" data-site-language="zh-Hans">简体中文</a>
+              <a href="/zh-hant/guides/codex-investment-tracking/" data-site-language="zh-Hant">繁體中文</a>
+              <a href="/de/guides/codex-investment-tracking/" data-site-language="de">Deutsch</a>
+              <a href="/fr/guides/codex-investment-tracking/" data-site-language="fr">Français</a>
+              <a href="/es/guides/codex-investment-tracking/" data-site-language="es">Español</a>
+              <a href="/it/guides/codex-investment-tracking/" data-site-language="it">Italiano</a>
+              <a href="/pt-pt/guides/codex-investment-tracking/" data-site-language="pt-PT">Português</a>
+              <a href="/nl/guides/codex-investment-tracking/" data-site-language="nl">Nederlands</a>
+              <a href="/sv/guides/codex-investment-tracking/" data-site-language="sv">Svenska</a>
+              <a href="/da/guides/codex-investment-tracking/" data-site-language="da">Dansk</a>
+              <a href="/no/guides/codex-investment-tracking/" data-site-language="no">Norsk</a>
+              <a href="/fi/guides/codex-investment-tracking/" data-site-language="fi">Suomi</a>
+              <a href="/ru/guides/codex-investment-tracking/" data-site-language="ru">Русский</a>
+              <a href="/ja/guides/codex-investment-tracking/" data-site-language="ja">日本語</a>
+              <a href="/ko/guides/codex-investment-tracking/" data-site-language="ko" aria-current="true">한국어</a>
+              <a href="/ar/guides/codex-investment-tracking/" data-site-language="ar">العربية</a>
+            </div>
+          </details>
+          <a class="btn btn-primary" href="https://apps.apple.com/kr/app/id6777620163" rel="noopener">App Store에서 다운로드</a>
+        </div>
+      </details>
+    </div>
+  </header>
+<div class="container-narrow crumbs"><a href="/ko/">개요</a> / <a href="/ko/guides/">가이드</a> / <span aria-current="page">Codex로 주식과 펀드 거래 기록하기</span></div>
+<main>
+  <header class="hero"><div class="hero-compact">
+    <h1>Codex로 주식과 펀드 거래 기록하기</h1>
+    <p class="lead">로컬 Codex 클라이언트는 Streamable HTTP를 통해 WorthTrail을 읽고 거래 항목을 준비할 수 있습니다. Mac 루프백 또는 iPhone/iPad의 활성 개인 네트워크 세션에 접근할 수 있는 컴퓨터에서 설정하세요.</p>
+  </div></header>
+  <div class="page-sections container-narrow"><section><h2>컴퓨터에서 Codex 설정하기</h2><ol><li>WorthTrail에서 에이전트 액세스를 열고 엔드포인트와 토큰을 복사해 Codex 프로세스가 읽을 수 있는 환경 변수 <code>WORTHTRAIL_MCP_TOKEN</code>에 저장합니다.</li><li>Codex 사용자 설정(<code>~/.codex/config.toml</code>)에 아래 내용을 추가하세요. iPhone/iPad 연결 시에는 localhost 대신 기기에 표시된 주소를 입력합니다.</li><li>로컬 Codex 세션을 열고 <code>codex mcp list</code>를 확인한 뒤 기록 전 보유 종목과 통화를 먼저 조회하세요.</li></ol><pre><code>[mcp_servers.worthtrail]
+url = "http://127.0.0.1:47821/mcp"
+bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"</code></pre></section>
+<section><h2>펀드 환매 미리보기</h2><p>“증권사 B 태그 펀드에서 50좌, 단가 1.20, 수수료 0.50 환매 미리보기를 만들어 줘”라고 요청하면 Codex가 해당 ID로 <code>record_sell</code>을 호출합니다. 거래일과 잔여 좌수를 확인하고 기록 권한이 켜진 상태에서 승인한 뒤 저장 결과를 검증하세요.</p><p>로컬 명세서 파일을 사용할 때는 해당 파일에만 접근 권한을 부여하고 모호한 행은 쓰기 전 초안으로 검토하세요. <a href="https://developers.openai.com/codex/mcp/">Codex MCP 구성 가이드</a>.</p></section><section><h2>자주 묻는 질문</h2><div class="faq-item"><h3>Codex를 연결하면 증권사 주문 권한도 생기나요?</h3><p>아니요. 조회 및 기록 권한 활성화 시 WorthTrail 장부 업데이트만 가능하며 증권사 거래 자격 증명은 보관하지 않습니다.</p></div><div class="faq-item"><h3>승인한 호출이 만료되었을 때는 어떻게 하나요?</h3><p>현재 세션과 토큰을 확인하고 새 미리보기를 요청한 뒤 변경 없는 인자와 새 코드로 다시 전송하세요.</p></div></section><p class="availability">네이티브 일괄 거래는 Mac 1.4.64, iPhone/iPad LAN 세션은 1.4.65에서 추가되었습니다. 기준 버전: 1.4.69.</p><section><h2>관련 가이드</h2><ul><li><a href="/ko/mcp/">MCP로 포트폴리오 조회 및 투자 거래 기록</a></li><li><a href="/ko/guides/ai-investment-tracker/">AI 어시스턴트로 주식과 펀드 거래 기록하기</a></li><li><a href="/ko/guides/bulk-investment-transactions/">과거 거래 명세서를 한 번의 승인 배치로 입력하기</a></li><li><a href="/ko/mcp/tools/transactions/">투자 거래 및 현금 내역</a></li></ul></section>
+    <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/kr/app/id6777620163">App Store에서 다운로드</a></p>
+  </div>
+<p class="page-updated container-narrow">업데이트 <time datetime="2026-12-12">2026-12-12</time></p>
+</main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://apps.apple.com/kr/app/id6777620163" rel="noopener">App Store</a>
+        <a href="/ko/">개요</a>
+        <a href="/ko/faq/">FAQ</a>
+        <a href="/ko/vs/">비교</a>
+        <a href="/ko/mcp/">로컬 MCP</a>
+        <a href="/ko/privacy/">개인정보 처리방침</a>
+        <a href="/ko/support/">지원</a>
+        <a href="/ko/guides/">가이드</a>
+        <a href="/ko/mcp/tools/">MCP 도구 레퍼런스</a>
+        <a href="/ko/changelog/">릴리스 기록</a>
+        <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
+      </div>
+      <p class="disclaimer">WorthTrail은 개인 자산 기록 및 분석 전용이며 투자 자문을 제공하지 않습니다. 시장 데이터는 지연되거나 부정확할 수 있으므로 실제 계좌 및 공식 명세서를 확인해 주세요.</p>
+    </div>
+  </footer>
+</body></html>

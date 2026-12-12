@@ -530,7 +530,32 @@
         "heading": "Dalla conferma dell'operazione al record della transazione",
         "body": "<ol><li>Acquisto di azioni: \"Il 2 giugno ho acquistato altre 10 azioni a $125 con una commissione di $1.\" Utilizzare <code>list_positions</code> per abbinare la posizione di investimento e qualsiasi conto di regolamento nella stessa valuta, quindi <code>record_buy</code>.</li><li>Negoziazione dei fondi: “Sottoscrivi 800 quote a NAV 1.25” e “Riscatta 300 quote a NAV 1.30”. Fornisci le unità, le date, le tariffe e la valuta confermate. Per un'azienda esistente, queste mappano su <code>record_buy</code> e <code>record_sell</code>.</li><li>Diverse operazioni o un vecchio estratto conto: chiedi a un cliente capace di estrarre una tabella datata dei riempimenti e dei movimenti di cassa. Confronta con le voci esistenti, ordina per orario di scambio e invia le righe supportate a <code>record_batch_transactions</code>.</li><li>Leggi l'anteprima. Dopo la tua approvazione, l'applicazione client ripete la stessa chiamata con il codice monouso. Controlla il registro con <code>list_history</code>, costi e guadagni con <code>get_cost_basis</code> e totale attività e patrimonio netto con <code>get_net_worth</code>.</li></ol>"
       }
-    ]
+    ],
+    "setup": {
+      "desktop_intro": "Installa Node.js in modo che Claude Desktop possa eseguire <code>npx</code>. Unisci la voce <code>worthtrail</code> in <code>mcpServers</code> nel file <code>~/Library/Application Support/Claude/claude_desktop_config.json</code> (Mac) o <code>%APPDATA%\\Claude\\claude_desktop_config.json</code> (Windows), quindi riavvia Claude Desktop. Questo esempio usa il bridge locale di terze parti <code>mcp-remote</code>. Il connettore cloud personalizzato non può raggiungere questo indirizzo locale.",
+      "copy": "Copia configurazione",
+      "copied": "Copiato.",
+      "copy_failed": "Selezionato. Premi Ctrl+C o ⌘C per copiare.",
+      "guardrails_caption": "Quattro misure di sicurezza",
+      "guardrails": [
+        [
+          "Disattivato per impostazione predefinita",
+          "Attiva l'accesso Agent in WorthTrail prima che un client possa connettersi."
+        ],
+        [
+          "Token Bearer nel Portachiavi",
+          "Il client deve inviare il token mostrato in WorthTrail. Puoi reimpostarlo nelle Impostazioni."
+        ],
+        [
+          "Sola lettura per impostazione predefinita",
+          "Abilita separatamente la registrazione prima che il client possa proporre modifiche."
+        ],
+        [
+          "Anteprima e codice di conferma",
+          "Esamina la modifica proposta. Dopo la tua approvazione, il client invia la stessa richiesta con il codice monouso."
+        ]
+      ]
+    }
   },
   "support": {
     "title": "Supporto WorthTrail — Aiuto, risoluzione problemi e contatti",

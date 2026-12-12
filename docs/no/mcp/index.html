@@ -20,6 +20,9 @@
   <link rel="alternate" hreflang="no" href="https://worthtrail.app/no/mcp/">
   <link rel="alternate" hreflang="fi" href="https://worthtrail.app/fi/mcp/">
   <link rel="alternate" hreflang="ru" href="https://worthtrail.app/ru/mcp/">
+  <link rel="alternate" hreflang="ja" href="https://worthtrail.app/ja/mcp/">
+  <link rel="alternate" hreflang="ko" href="https://worthtrail.app/ko/mcp/">
+  <link rel="alternate" hreflang="ar" href="https://worthtrail.app/ar/mcp/">
   <link rel="alternate" hreflang="x-default" href="https://worthtrail.app/mcp/">
   <link rel="alternate" type="text/markdown" href="https://worthtrail.app/no/mcp/index.md">
   <link rel="describedby" href="/no/llms.txt">
@@ -63,7 +66,7 @@
         "@id": "https://worthtrail.app/#application"
       },
       "datePublished": "2026-11-27",
-      "dateModified": "2026-12-11"
+      "dateModified": "2026-12-12"
     },
     {
       "@type": "BreadcrumbList",
@@ -100,7 +103,7 @@
         "@id": "https://worthtrail.app/no/mcp/#breadcrumbs"
       },
       "datePublished": "2026-11-27",
-      "dateModified": "2026-12-11"
+      "dateModified": "2026-12-12"
     }
   ]
 }</script>
@@ -137,6 +140,9 @@
             <a href="/no/mcp/" data-site-language="no" aria-current="true"><span>Norsk</span><span class="lang-code">NO</span></a>
             <a href="/fi/mcp/" data-site-language="fi"><span>Suomi</span><span class="lang-code">FI</span></a>
             <a href="/ru/mcp/" data-site-language="ru"><span>Русский</span><span class="lang-code">RU</span></a>
+            <a href="/ja/mcp/" data-site-language="ja"><span>日本語</span><span class="lang-code">JA</span></a>
+            <a href="/ko/mcp/" data-site-language="ko"><span>한국어</span><span class="lang-code">KO</span></a>
+            <a href="/ar/mcp/" data-site-language="ar"><span>العربية</span><span class="lang-code">AR</span></a>
           </div>
         </details>
         <a class="nav-cta" href="https://apps.apple.com/app/id6777620163" rel="noopener">App Store</a>
@@ -168,6 +174,9 @@
               <a href="/no/mcp/" data-site-language="no" aria-current="true">Norsk</a>
               <a href="/fi/mcp/" data-site-language="fi">Suomi</a>
               <a href="/ru/mcp/" data-site-language="ru">Русский</a>
+              <a href="/ja/mcp/" data-site-language="ja">日本語</a>
+              <a href="/ko/mcp/" data-site-language="ko">한국어</a>
+              <a href="/ar/mcp/" data-site-language="ar">العربية</a>
             </div>
           </details>
           <a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163" rel="noopener">Last ned i App Store</a>
@@ -238,11 +247,28 @@
     <section>
       <h2>Slik kobler du til</h2>
       <p>Åpne <strong>WorthTrail &rarr; Innstillinger &rarr; Agenttilgang</strong> på Mac, iPhone eller iPad, slå på tilgang og kopier oppsettsprompten (eller del den til datamaskinen). Bruk <code>http://127.0.0.1:47821/mcp</code> på Mac; ved tilkobling fra Windows/Mac til iPhone eller iPad bytter du ut <code>127.0.0.1</code> med den lokale IP-adressen i Innstillinger (på Windows: <code>%USERPROFILE%\.claude.json</code> eller <code>%USERPROFILE%\.codex\config.toml</code>). Angi tokenet for Codex i miljøvariabelen <code>WORTHTRAIL_MCP_TOKEN</code>.</p>
-      <h3>Claude Code</h3><pre><code>claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/mcp \
-  --header &quot;Authorization: Bearer YOUR_TOKEN&quot;</code></pre>
-<h3>Codex</h3><p><code>~/.codex/config.toml</code> · <code>%USERPROFILE%\.codex\config.toml</code></p><pre><code>[mcp_servers.worthtrail]
+      <h3>Claude Desktop</h3><p>Installer Node.js slik at Claude Desktop kan kjøre <code>npx</code>. Slå sammen <code>worthtrail</code> under <code>mcpServers</code> i <code>~/Library/Application Support/Claude/claude_desktop_config.json</code> (Mac) eller <code>%APPDATA%\Claude\claude_desktop_config.json</code> (Windows), og start Claude Desktop på nytt. Eksemplet bruker den lokale tredjepartsbroen <code>mcp-remote</code>. Skybaserte tilkoblinger kan ikke nå denne lokale adressen.</p><pre data-copy="Kopier konfigurasjon" data-copied="Kopiert." data-copy-failed="Valgt. Trykk Ctrl+C eller ⌘C for å kopiere."><code>{
+  &quot;mcpServers&quot;: {
+    &quot;worthtrail&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;mcp-remote@0.18.1&quot;,
+        &quot;http://127.0.0.1:47821/mcp&quot;,
+        &quot;--transport&quot;,
+        &quot;http-only&quot;,
+        &quot;--allow-http&quot;,
+        &quot;--header&quot;,
+        &quot;Authorization:Bearer YOUR_KEYCHAIN_TOKEN&quot;
+      ]
+    }
+  }
+}</code></pre>
+<h3>Claude Code</h3><pre data-copy="Kopier konfigurasjon" data-copied="Kopiert." data-copy-failed="Valgt. Trykk Ctrl+C eller ⌘C for å kopiere."><code>claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/mcp \
+  --header &quot;Authorization: Bearer YOUR_KEYCHAIN_TOKEN&quot;</code></pre>
+<h3>Codex</h3><p><code>~/.codex/config.toml</code> · <code>%USERPROFILE%\.codex\config.toml</code></p><pre data-copy="Kopier konfigurasjon" data-copied="Kopiert." data-copy-failed="Valgt. Trykk Ctrl+C eller ⌘C for å kopiere."><code>[mcp_servers.worthtrail]
 url = &quot;http://127.0.0.1:47821/mcp&quot;
-bearer_token_env_var = &quot;WORTHTRAIL_MCP_TOKEN&quot;</code></pre>
+http_headers = { Authorization = &quot;Bearer YOUR_KEYCHAIN_TOKEN&quot; }</code></pre>
     </section>
 
     <section>
@@ -282,6 +308,7 @@ bearer_token_env_var = &quot;WORTHTRAIL_MCP_TOKEN&quot;</code></pre>
 
     <section>
       <h2 id="security">Sikkerhetsmodell</h2>
+      <div class="table-wrap mcp-guardrails"><table><caption>Fire sikkerhetstiltak</caption><tbody><tr><th scope="row">Av som standard</th><td>Slå på Agent Access i WorthTrail før en klient kan koble til.</td></tr><tr><th scope="row">Keychain Bearer-token</th><td>Klienten må sende tokenet som vises i WorthTrail. Du kan tilbakestille det i Innstillinger.</td></tr><tr><th scope="row">Skrivebeskyttet som standard</th><td>Tillat registrering separat før klienten kan foreslå endringer.</td></tr><tr><th scope="row">Forhåndsvisning og bekreftelseskode</th><td>Se gjennom den foreslåtte endringen. Etter godkjenning sender klienten samme forespørsel med engangskoden.</td></tr></tbody></table></div>
       <ul>
         <li><strong>Lokal nettverksgrense:</strong> på Mac lyttes det kun på <code>127.0.0.1</code>. På iPhone og iPad godtas kun private LAN-klienter med streng <code>Host</code>- og <code>Origin</code>-kontroll, og serveren stopper automatisk ved appbytte eller låsing (bruk kun på betrodd privat Wi-Fi eller delt internett).</li>
         <li><strong>Respekterer applås:</strong> forespørsler blokkeres når WorthTrail er låst.</li>
@@ -290,7 +317,7 @@ bearer_token_env_var = &quot;WORTHTRAIL_MCP_TOKEN&quot;</code></pre>
       </ul>
     </section><section><h2>Relaterte veiledninger</h2><ul><li><a href="/no/mcp/tools/">Oversikt over MCP-verktøy</a></li><li><a href="/no/guides/ai-investment-tracker/">Registrer aksje- og fondshandler med en KI-assistent</a></li><li><a href="/no/guides/bulk-investment-transactions/">Registrer handlene fra en kontoutskrift samlet</a></li><li><a href="/no/guides/claude-mcp-net-worth-tracker/">Les porteføljen og bokfør en handel med Claude Code</a></li><li><a href="/no/guides/codex-investment-tracking/">Registrer aksje- og fondshandler med Codex</a></li><li><a href="/no/privacy/">Personvernerklæring</a></li><li><a href="/no/changelog/">Versjonshistorikk</a></li><li><a href="/no/mcp/#security">Sikkerhetsmodell</a></li></ul></section>
   </div>
-  <p class="page-updated container-narrow">Oppdatert <time datetime="2026-12-11">2026-12-11</time></p>
+  <p class="page-updated container-narrow">Oppdatert <time datetime="2026-12-12">2026-12-12</time></p>
 </main>
 
   <footer class="site-footer">
@@ -310,6 +337,6 @@ bearer_token_env_var = &quot;WORTHTRAIL_MCP_TOKEN&quot;</code></pre>
       <p class="disclaimer">WorthTrail er kun ment for personlig registrering og analyse av eiendeler og gir ikke investeringsråd. Markedsdata kan være forsinket, ufullstendige eller unøyaktige. Vis alltid til dine faktiske kontoer og offisielle kontoutskrifter.</p>
     </div>
   </footer>
-
+<script defer src="/assets/copy-code.js"></script>
 </body>
 </html>

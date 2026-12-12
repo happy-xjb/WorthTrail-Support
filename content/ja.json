@@ -1,92 +1,792 @@
 {
   "nav": {
-    "brand_alt": "WorthTrailのアイコン",
+    "brand_alt": "WorthTrail アイコン",
     "aria_label": "メインナビゲーション",
     "overview": "概要",
-    "language_label": "言語を選択",
+    "faq": "FAQ",
+    "faq_long": "よくある質問",
+    "compare": "比較",
+    "compare_long": "他社アプリ比較",
+    "mcp": "ローカル MCP",
+    "mcp_long": "ローカル MCP サーバー",
+    "support": "サポート",
+    "privacy": "プライバシー",
+    "privacy_long": "プライバシーポリシー",
+    "language_label": "言語",
     "menu": "メニュー",
-    "download_cta": "App Storeで見る"
-  },
-  "reference": {
-    "labels": {
-      "faq": "よくある質問",
-      "related": "関連情報"
-    }
+    "download_cta": "App Store でダウンロード"
   },
   "footer": {
-    "disclaimer": "WorthTrailは個人の資産管理ツールです。投資助言や売買の執行は行いません。"
+    "disclaimer": "WorthTrail は個人の資産記録と分析のみを目的としており、投資助言を行うものではありません。市場データは遅延・不完全・不正確な場合があります。正確な数値は各金融機関の公式明細をご確認ください。"
   },
   "home": {
-    "title": "銀行連携なしで純資産と投資を管理 | WorthTrail",
-    "h1": "銀行口座を連携せずに純資産を管理",
-    "description": "株式、ETF、投資信託、現金、定期預金と負債をまとめ、評価損益・実現損益や配当を追跡。iPhone、iPad、Mac向けの資産管理アプリです。",
-    "lead": "WorthTrailは、複数の証券口座に分かれた資産と、現金、定期預金、負債を一つの台帳にまとめるアプリです。銀行や証券会社のログイン情報を登録する必要はありません。",
-    "feature_list": [
-      "端末保存とプライベートiCloud同期: Apple SwiftDataで端末に保存し、必要に応じてご自身のiCloudのみで同期。銀行ログイン、広告、第三者分析SDKはありません。",
-      "複数通貨・幅広い資産クラス: 日本株・米国株・ETF・投資信託・暗号資産・オプション・定期預金・現金・不動産などの手動資産と負債を一括管理し、基準通貨へ自動換算。",
-      "損益カレンダーと取得単価: 日次・月次・年次の損益、実現損益と評価損益、ドローダウンを一つの画面で確認。",
-      "配当カレンダーとFIRE試算: 権利落ち日・支払日、税引後配当、積立（DCA）計画、目標配分のリバランス、FIRE目標額と資産持続年数を試算。",
-      "ローカルMCPサーバー内蔵: MacのループバックまたはiPhone/iPadの信頼済みLAN上でClaude CodeやCodexと連携し、保有確認やプレビュー付き取引記録に対応。",
-      "レポート出力と暗号化バックアップ: Excel（.xlsx）やPDFレポートの出力、パスワード付き暗号化バックアップ、Face IDロックと金額非表示に対応。"
+    "title": "銀行連携不要の純資産・投資管理アプリ | WorthTrail",
+    "meta_description": "iPhone・iPad・Mac で純資産・株式・ETF・現金・負債を管理。銀行ログイン不要で端末とプライベート iCloud に安全保存。",
+    "og_title": "銀行連携不要の純資産・投資管理アプリ | WorthTrail",
+    "og_description": "iPhone・iPad・Mac で純資産・株式・ETF・現金・負債を管理。銀行ログイン不要で端末とプライベート iCloud に安全保存。",
+    "offer_prices": [
+      "2.99",
+      "19.99",
+      "49.99"
     ],
     "offers": [
-      "無料プラン（全機能・最大10項目まで）",
+      "無料プラン（全機能・最大 __FACT_FREE_LIMIT__ 項目まで）",
       "WorthTrail Pro 月額（項目数無制限・米国参考価格）",
       "WorthTrail Pro 年額（項目数無制限・米国参考価格）",
       "WorthTrail Pro 買い切り（項目数無制限・米国参考価格）"
     ],
-    "faq": [
-      [
-        "資産データはどこに保存されますか？",
-        "台帳はApple SwiftDataで端末に保存されます。複数端末で共有したい場合は、ご自身のプライベートiCloud（CloudKit）で同期でき、開発者サーバーへ送信されません。"
-      ],
-      [
-        "銀行や証券口座のログイン連携は必要ですか？",
-        "不要です。銀行や証券会社のID・パスワードやPlaid等の連携を使わずに、保有銘柄・現金・定期預金・負債を管理できます。対応銘柄の公開価格と為替レートは自動で更新されます。"
-      ],
-      [
-        "保有銘柄の一覧をまとめて取り込めますか？",
-        "保有銘柄のCSVや証券アプリのスクリーンショットを取り込めます。画像は端末上でOCR認識され、保存前に銘柄コード・数量・取得金額を確認・修正できます。"
-      ],
-      [
-        "無料版とProの違いは何ですか？買い切りはありますか？",
-        "無料版は資産・現金口座・負債の合計10項目まで全機能を利用できます。WorthTrail Proはその10項目の上限のみを解除し、月額・年額サブスクリプションのほか一度きりの買い切りプランも用意しています。日本円の最新価格はApp Storeでご確認ください。"
-      ],
-      [
-        "ローカルMCPサーバーはどのように動作しますか？",
-        "Macではループバック（127.0.0.1）、iPhone/iPadでは信頼済みWi-Fiまたはインターネット共有上のフォアグラウンドLANセッションで動作します。初期設定はオフかつ読み取り専用で、書き込みには別途許可とプレビュー確認コードが必要です。"
-      ],
-      [
-        "どの端末・言語で利用できますか？",
-        "iPhone、iPad、Macに対応しており、__FACT_LANGUAGES__言語にローカライズされています。Android版やWeb版は現在提供していません。"
-      ]
+    "hero_eyebrow": "Apple デバイス向けの純資産・ポートフォリオ管理",
+    "hero_h1": "銀行を連携せずに純資産を把握",
+    "hero_lead_html": "<strong>WorthTrail</strong> は複数口座の株式・ETF・投資信託・現金・定期預金・負債をプライベートな帳簿に統合します。銀行ログイン不要で、多通貨換算・配当・FIRE 計画を一元管理できます。",
+    "cta_primary": "App Store でダウンロード",
+    "cta_secondary": "他社アプリと比較",
+    "hero_trust": [
+      "銀行ログイン・Plaid 不要",
+      "全機能が無料（__FACT_FREE_LIMIT__ 項目まで）",
+      "__FACT_PRICE_LIFETIME__ の買い切り対応"
     ],
-    "type": "WebPage",
-    "sections": [
+    "hero_img_alt": "純資産合計・資産・負債・本日の損益を表示する WorthTrail iOS の概要画面",
+    "kpis": [
       {
-        "heading": "複数口座の保有資産と売買損益を一元管理",
-        "body": "<p>証券会社や銀行ごとにタグで口座を分類し、日本株・米国株・ETF・投資信託・暗号資産・定期預金・現金・住宅ローンなどの負債を基準通貨で合算します。数量・約定価格・手数料を記録することで、保有中の評価損益と売却済みの実現損益、日次・月次・年次の損益カレンダーを正確に把握できます。</p>"
+        "val": "銀行連携なし",
+        "lbl": "銀行・証券のログイン情報は一切不要",
+        "nums": false
       },
       {
-        "heading": "配当カレンダー、積立計画、FIRE試算",
-        "body": "<p>配当カレンダーで権利落ち日と支払日を確認し、受取済みと予定配当を月別に分けて表示します。税引後の受取額や銘柄別の配当集中度も確認可能です。さらに、定額積立（DCA）計画や目標配分のリバランス計算、年間支出と取り崩し率に基づくFIRE目標額・資産持続年数のシミュレーションに対応しています。</p>"
+        "val": "__FACT_LANGUAGES__ 言語対応",
+        "lbl": "多通貨レートを自動で換算",
+        "nums": true
       },
       {
-        "heading": "ローカル優先のプライバシー設計とデータ出力",
-        "body": "<p>口座ログインや開発者クラウドを使わず、広告や第三者分析SDKも含みません。Face ID等のアプリロックや画面上の金額非表示機能を備え、いつでもExcel（<code>.xlsx</code>）やPDFレポートの出力、および復元可能なパスワード付き暗号化バックアップを作成できます。</p>"
+        "val": "__FACT_PRICE_LIFETIME__ 買い切り",
+        "lbl": "サブスクなしの永久アンロックも選択可能",
+        "nums": true
       },
       {
-        "heading": "AIアシスタント向け内蔵ローカルMCPサーバー",
-        "body": "<p>Mac本体のループバック接続や、iPhone/iPadの信頼済みLAN上のフォアグラウンドセッションを通じて、Claude CodeやCodexなどのローカルMCPクライアントから保有資産の照会や最大100件の取引バッチ記録が行えます。WorthTrail側のクラウド中継は一切行わず、すべての書き込みはプレビューとワンタイム確認コードによる承認が必要です。</p>"
+        "val": "ローカル MCP",
+        "lbl": "Mac・iPhone・iPad 内蔵の AI 連携サーバー",
+        "nums": false
+      }
+    ],
+    "screens_eyebrow": "アプリの画面",
+    "screens_h2": "あらゆる資産クラスを見やすく整理",
+    "screens_lead": "広告や雑音のない落ち着いたデザインで、複数通貨のポートフォリオと損益をひと目で確認できます。",
+    "screens": [
+      {
+        "alt": "日次・月次・年次の投資損益を表示する WorthTrail 損益カレンダー",
+        "title": "リターンと損益カレンダー",
+        "desc": "日・週・月・年の損益、取得原価、ドローダウンをひとつのタイムラインで確認できます。"
       },
       {
-        "heading": "料金と対応環境",
-        "body": "<p>すべての機能は合計__FACT_FREE_LIMIT__項目（資産・現金口座・負債の合計）まで無料で利用できます。WorthTrail Proは項目数の上限のみを解除し、月額・年額プランに加え買い切りオプションを提供しています（地域ごとの実際の日本円価格はApp Storeに表示されます）。iPhone、iPad、Macのネイティブアプリとして動作します。</p>"
+        "alt": "配当カレンダーと不労所得分析を表示する WorthTrail 画面",
+        "title": "配当と不労所得",
+        "desc": "権利落ち日、税引後の予想配当、利回り集中度、FIRE 生活費カバー率を追跡できます。"
       },
       {
-        "heading": "英語で読める詳しい情報",
-        "body": "<p><a href=\"/privacy/\" hreflang=\"en\" lang=\"en\">Privacy Policy</a> · <a href=\"/support/\" hreflang=\"en\" lang=\"en\">Support</a> · <a href=\"/mcp/\" hreflang=\"en\" lang=\"en\">MCP guide</a> · <a href=\"/faq/\" hreflang=\"en\" lang=\"en\">FAQ</a> · <a href=\"/vs/\" hreflang=\"en\" lang=\"en\">Compare</a></p>"
+        "alt": "カスタムタグ別の資産配分とリバランスを表示する WorthTrail 画面",
+        "title": "資産配分とリバランス",
+        "desc": "口座・家族・セクター・地域ごとに分類し、目標配分との乖離を自動計算します。"
+      },
+      {
+        "alt": "Mac・iPhone・iPad 向けローカル MCP 設定画面",
+        "title": "MCP で AI アシスタント連携",
+        "desc": "Claude Code や Codex から保有状況を確認し、プレビュー承認後に取引を記録できます。"
+      }
+    ],
+    "pillars_eyebrow": "WorthTrail の仕組み",
+    "pillars_h2": "長期投資のために設計",
+    "pillars_lead": "保有資産・為替・配当・負債をひとつの検証可能な帳簿にまとめ、すべてを手元で管理できます。",
+    "pillars": [
+      {
+        "num": "01 / PRIVACY",
+        "title": "端末保存とプライベート iCloud 同期",
+        "desc": "Apple SwiftData で端末に保存し、必要に応じてご自身の CloudKit データベースのみで同期。開発者サーバー・銀行ログイン・広告・第三者分析 SDK はありません。"
+      },
+      {
+        "num": "02 / MULTI-ASSET",
+        "title": "世界の市場と定期預金に対応",
+        "desc": "日本・米国・香港・中国・台湾など各国の株式・ETF・投資信託・暗号資産・オプション・定期預金・現金・不動産・ローンをまとめて管理し、公開市場データで自動更新します。"
+      },
+      {
+        "num": "03 / PLANNING",
+        "title": "FIRE・配当・リバランス",
+        "desc": "FIRE 達成見込みと資産寿命を試算し、税引後配当・積立投資（DCA）・株式分割調整・Excel／PDF レポート出力までひとつのアプリで完結します。"
+      }
+    ],
+    "mcp_eyebrow": "Model Context Protocol · iPhone・iPad・Mac",
+    "mcp_h2": "AI アシスタントで資産確認と取引記録",
+    "mcp_lead_html": "ローカルの Claude Code や Codex を接続し、タグ別の保有資産や損益を確認したり、1 回のバッチで最大 100 件の取引をプレビュー承認のうえ記録できます。Mac のループバック（<code>__FACT_MAC_ENDPOINT__</code>）または iPhone／iPad のプライベート LAN で動作し、WorthTrail のクラウド中継はありません。",
+    "mcp_callout_html": "<strong>安全設計：</strong>初期設定はオフ。Mac ループバックまたは iOS プライベート LAN 限定、既定は読み取り専用で、書き込みには 2 段階のプレビューとワンタイム確認コードが必須です。",
+    "mcp_link": "MCP の権限と取引例を見る",
+    "mcp_img_alt": "WorthTrail エージェントアクセス MCP 設定画面",
+    "pricing_eyebrow": "料金プラン",
+    "pricing_h2": "全機能が無料。__FACT_FREE_LIMIT__ 項目を超える場合のみ Pro へ。",
+    "pricing_lead": "無料プランでもすべての機能を利用できます。WorthTrail Pro は __FACT_FREE_LIMIT__ 項目の上限を解除するだけです。",
+    "plans": [
+      {
+        "tag": "無料",
+        "unit": "",
+        "desc": "資産・現金口座・負債を合わせて最大 __FACT_FREE_LIMIT__ 項目まで全機能を利用可能。"
+      },
+      {
+        "tag": "Pro サブスクリプション",
+        "unit": "/ 年",
+        "desc": "項目数の上限を解除。月額 __FACT_PRICE_MONTHLY__ プランも選択できます。"
+      },
+      {
+        "tag": "Pro 買い切り",
+        "unit": "買い切り",
+        "featured": true,
+        "desc": "1 回の支払いで項目数の上限を永久に解除します。"
+      }
+    ],
+    "explore_h2": "詳細ドキュメントとガイド",
+    "explore_items": [
+      {
+        "page": "faq",
+        "title": "よくある質問（FAQ）",
+        "desc": "対応資産、データソース、プライバシー設計、料金の詳細。"
+      },
+      {
+        "page": "vs",
+        "title": "他社純資産・投資管理アプリとの比較",
+        "desc": "Monarch Money、Copilot Money、Kubera、スプレッドシートとの違い。"
+      },
+      {
+        "page": "support",
+        "title": "サポート・トラブルシューティング",
+        "desc": "お問い合わせ窓口、暗号化診断ファイル、設定ガイド。"
+      },
+      {
+        "href": "/ja/guides/ai-investment-tracker/",
+        "title": "AI アシスタントで株式・投信取引を記録",
+        "desc": "自然言語の売買メモからプレビューを確認し MCP 経由で記録する手順。"
+      },
+      {
+        "href": "/ja/mcp/tools/",
+        "title": "WorthTrail MCP ツールリファレンス",
+        "desc": "公開ツール一覧、パラメータ仕様、バッチ上限、取り消し手順。"
       }
     ]
+  },
+  "faq": {
+    "title": "純資産管理・AI 記録・MCP よくある質問 | WorthTrail",
+    "meta_description": "複数口座の資産合算、株・投信の損益計算、過去取引の一括記録、MCP 権限、ローカル保存と iCloud 同期に関するよくある質問。",
+    "eyebrow": "製品 FAQ",
+    "h1": "純資産・投資管理のよくある質問",
+    "lead": "WorthTrail のプライバシー設計、対応資産、料金、ローカル MCP サーバーに関する率直な回答です。",
+    "items": [
+      {
+        "q": "複数の証券会社や銀行の資産をまとめて把握するには？",
+        "a_html": "各保有資産と現金残高を一度登録し、口座タグを付けて基準通貨で合算表示できます。純資産は負債も自動で差し引きます。<a href=\"/ja/guides/multi-account-portfolio/\">複数口座の資産・現金・負債をまとめて管理する</a>。"
+      },
+      {
+        "q": "株式や投資信託の売買履歴を記録して損益を計算できますか？",
+        "a_html": "はい。初期取得原価、約定数量、価格、手数料を記録すれば、実現損益と評価損益を追跡できます。時価評価だけでは原価は確定しません。<a href=\"/ja/guides/investment-performance/\">保有資産の変化とリターンを把握する</a>。"
+      },
+      {
+        "q": "AI アシスタントに取引を入力してもらうことはできますか？",
+        "a_html": "はい。接続したクライアントが自然言語や読み取った明細を構造化データに変換し、WorthTrail が保有残高と現金への影響をプレビュー表示したうえで承認後に記録します。<a href=\"/ja/guides/ai-investment-tracker/\">AI アシスタントで株式・投信取引を記録する</a>。"
+      },
+      {
+        "q": "MCP で複数の取引を一度に記録できますか？",
+        "a_html": "はい。ネイティブの一括ツールは 1〜100 行を受け付け、バッチ単位で 1 回の承認により記録します。検証に失敗した場合は該当行を返し、確認コードは発行されません。<a href=\"/ja/guides/bulk-investment-transactions/\">過去取引明細をバッチでまとめて記録する</a>。"
+      },
+      {
+        "q": "数年分の過去取引をさかのぼって再構築できますか？",
+        "a_html": "はい。開始時点の保有残高と現金を復元したうえで、期間ごとの明細をバッチで突合できます。取引日は保有開始日より前には設定できません。<a href=\"/ja/guides/bulk-investment-transactions/\">過去取引明細をバッチでまとめて記録する</a>。"
+      },
+      {
+        "q": "Claude や Codex で投資記録を管理できますか？",
+        "a_html": "はい。ローカルの Claude Code や Codex を内蔵 MCP サーバーへ接続できます。記録対象は手元の帳簿のみで、証券会社の発注権限や資金には一切アクセスしません。<a href=\"/ja/mcp/\">MCP で保有確認と取引記録を行う</a>。"
+      },
+      {
+        "q": "AI による書き込みには必ず自分の承認が必要ですか？",
+        "a_html": "はい。書き込み許可を有効にしたうえでクライアントにプレビューを表示させ、承認後にワンタイム確認コード付きで同一引数を再送信する仕組みです。結果には取り消し可否も含まれます。<a href=\"/ja/mcp/tools/\">WorthTrail MCP ツールリファレンス</a>。"
+      },
+      {
+        "q": "自分でサーバーをホストする必要はありますか？",
+        "a_html": "不要です。WorthTrail は Mac のループバックまたは iPhone／iPad のフォアグラウンド LAN セッションで直接待ち受けます。クライアントから端末へローカル到達できれば接続できます。<a href=\"/ja/mcp/\">MCP の接続方法を見る</a>。"
+      },
+      {
+        "q": "銀行や証券口座のログイン連携は必要ですか？",
+        "a_html": "<strong>不要です。</strong>WorthTrail は銀行ログインや Plaid を使わずに設計されています。保有銘柄・現金・定期預金・負債を手元で記録し、公開の市場価格と為替レートを自動更新します。"
+      },
+      {
+        "q": "ポートフォリオのデータはどこに保存されますか？",
+        "a_html": "データは Apple SwiftData により端末にローカル保存されます。複数端末で同期する場合のみ、ご自身の Apple iCloud（CloudKit）プライベートデータベースを使用します。開発者サーバーでの収集や広告・第三者分析 SDK はありません。"
+      },
+      {
+        "q": "料金体系と買い切りプランについて教えてください。",
+        "a_html": "<strong>買い切りに対応しています。</strong>無料プランでも<strong>最大 __FACT_FREE_LIMIT__ 項目</strong>（資産・現金口座・負債の合計）まで<strong>全機能</strong>を利用できます。WorthTrail Pro は上限解除のみで、月額 __FACT_PRICE_MONTHLY__、年額 __FACT_PRICE_YEARLY__、または<strong>買い切り __FACT_PRICE_LIFETIME__</strong> から選べます。__FACT_PRICING_NOTE__"
+      },
+      {
+        "q": "対応している資産クラスと市場は？",
+        "a_html": "日本・米国・香港・中国 A 株・台湾など世界の株式、ETF、投資信託、暗号資産、オプション、定期預金（CD／GIC）、対応する銀行理財商品、現金、不動産や金などの手動評価資産、住宅ローン等の負債に対応し、指定した基準通貨へ自動換算します。"
+      },
+      {
+        "q": "どの市場データプロバイダーを利用していますか？",
+        "a_html": "<strong>設定 &gt; データソースとステータス</strong>から Yahoo Finance、Webull、Binance、OKX、Sina Finance、TWSE、ExchangeRate-API などの有効・無効や優先順位を変更できます。有効化した提供元へ必要な銘柄コードと通貨のみを送信します。"
+      },
+      {
+        "q": "配当・FIRE・リバランス機能はありますか？",
+        "a_html": "<strong>はい。</strong>権利落ち日と税引後配当を追跡する配当カレンダー、配当成長・集中度分析、目標額や資産寿命を試算する FIRE ダッシュボード、積立投資（DCA）計画、株式分割調整、目標配分リバランス計算機を備えています。"
+      },
+      {
+        "q": "Mac・iPhone・iPad のローカル MCP はどう動きますか？",
+        "a_html": "Claude Code や Codex 向けの<strong>ローカル MCP サーバー</strong>を内蔵しています。<strong>Mac</strong> では既定で <code>__FACT_MAC_ENDPOINT__</code> のループバックのみを待ち受け、<strong>iPhone／iPad</strong> では同一の信頼できる Wi-Fi またはインターネット共有上でフォアグラウンド LAN セッションを公開します。認証には Apple キーチェーン保存の Bearer トークンを使い、クラウド中継はありません。詳細は <a href=\"__MCP_URL__\">ローカル MCP ガイド</a> をご覧ください。"
+      },
+      {
+        "q": "データのエクスポートやローカルバックアップはできますか？",
+        "a_html": "<strong>はい。</strong>パスワード暗号化ローカルバックアップの出力・復元に加え、分析や保管用の Excel（<code>.xlsx</code>）ブックおよび PDF レポートを書き出せます。"
+      },
+      {
+        "q": "対応プラットフォームと言語は？",
+        "a_html": "<a href=\"__APP_STORE_URL__\" rel=\"noopener\">Apple App Store</a> にて iPhone・iPad・Mac 向けに提供しており、__FACT_LANGUAGES__ 言語に対応しています。Android 版および Web 版は現在提供していません。"
+      },
+      {
+        "q": "WorthTrail はどのような人に向いていますか？",
+        "a_html": "銀行や証券口座のログイン情報を渡さずに複数市場・多通貨の投資と純資産を管理したい Apple ユーザー、買い切りオプションを重視する方に向いています。自動銀行明細取り込みや家計簿、Android／Web 版が必須の場合は他ツールをご検討ください。"
+      }
+    ]
+  },
+  "vs": {
+    "title": "WorthTrail と他社純資産・投資管理アプリの比較",
+    "meta_description": "WorthTrail と Monarch Money・Copilot Money・Kubera・欧州系トラッカー・スプレッドシートを銀行連携・ローカル保存・MCP・料金で比較。",
+    "eyebrow": "製品比較",
+    "h1": "WorthTrail と主要純資産トラッカーの比較",
+    "lead_html": "資産管理アプリはそれぞれ得意分野が異なります。<strong>WorthTrail</strong> と米国の主要アプリ（<strong>Monarch Money</strong>、<strong>Copilot Money</strong>、<strong>Kubera</strong>）、欧州・グローバルの投資トラッカー（<strong>Portfolio Performance</strong>、<strong>Parqet</strong>、<strong>getquin</strong>、<strong>Finary</strong>、<strong>Sharesight</strong>、<strong>Snowball Analytics</strong>）、<strong>スプレッドシート</strong>を率直に比較します。",
+    "table_h2": "主要項目一覧比較",
+    "table_headers": [
+      "比較項目",
+      "WorthTrail",
+      "Monarch Money",
+      "Copilot Money",
+      "Kubera",
+      "スプレッドシート"
+    ],
+    "table_rows": [
+      [
+        "銀行連携・Plaid",
+        "<strong>なし（ログイン不要）</strong>",
+        "中核機能（Plaid / MX / Finicity）",
+        "中核機能（Plaid 等）",
+        "中核機能（複数アグリゲーター）",
+        "手動（スクリプト除く）"
+      ],
+      [
+        "データ保存場所",
+        "<strong>端末 SwiftData + 任意のプライベート iCloud</strong>",
+        "提供元クラウド",
+        "提供元クラウド",
+        "提供元クラウド",
+        "ローカルまたはクラウドドライブ"
+      ],
+      [
+        "多通貨・世界市場対応",
+        "<strong>ネイティブ多通貨（日・米・香・中・台・世界株、暗号資産、定期預金）</strong>",
+        "主に米国・カナダ",
+        "主に米国",
+        "グローバル・多通貨に強い",
+        "手動・独自数式"
+      ],
+      [
+        "家計簿・銀行明細同期",
+        "家計簿アプリではない",
+        "<strong>強い</strong>",
+        "<strong>強い</strong>",
+        "家計簿アプリではない",
+        "手動"
+      ],
+      [
+        "配当・FIRE・リバランス",
+        "<strong>標準搭載</strong>",
+        "基本的な目標・退職機能",
+        "基本的な投資機能",
+        "純資産・IRR 重視",
+        "独自数式"
+      ],
+      "mcp_comparison",
+      [
+        "料金",
+        "<strong>無料（__FACT_FREE_LIMIT__ 項目・全機能）；月額 __FACT_PRICE_MONTHLY__、年額 __FACT_PRICE_YEARLY__、買い切り __FACT_PRICE_LIFETIME__</strong>",
+        "Core: 月額 __FACT_monarchCoreMonthly__ / 年額 __FACT_monarchCoreYearly__；Plus: 年額 __FACT_monarchPlusYearly__",
+        "サブスクのみ（年約 $95）",
+        "Essentials: 年額 __FACT_kuberaEssentialsYearly__；Black: 年額 __FACT_kuberaBlackYearly__",
+        "無料 / Office 契約"
+      ],
+      [
+        "対応プラットフォーム",
+        "iPhone、iPad、Mac",
+        "Web、iOS、Android",
+        "iOS、Mac、Web",
+        "Web（PWA・iPhone / Android）",
+        "クロスプラットフォーム"
+      ]
+    ],
+    "table_note": "注：他社製品の料金・機能は概算であり変更される場合があります。最新情報は各社公式サイトをご確認ください。",
+    "eu_table_h2": "欧州・グローバル投資トラッカーとの比較",
+    "eu_table_lead": "ドイツ・フランス・英国・北欧などで利用される主要な投資ポートフォリオ管理ツールとの違いです。",
+    "eu_table_headers": [
+      "比較項目",
+      "WorthTrail",
+      "Portfolio Performance",
+      "Parqet / getquin",
+      "Finary",
+      "Sharesight / Snowball Analytics"
+    ],
+    "eu_table_rows": [
+      [
+        "銀行・証券同期",
+        "<strong>なし（アカウント・銀行ログイン不要）</strong>",
+        "手動 / PDF・CSV 取り込み",
+        "クラウド口座；PDF / 証券連携",
+        "クラウド口座；欧州銀行・証券連携",
+        "クラウド口座；証券インポート"
+      ],
+      [
+        "データ保存",
+        "<strong>端末 SwiftData + プライベート iCloud</strong>",
+        "PC のローカル XML ファイル",
+        "提供元クラウド",
+        "提供元クラウド",
+        "提供元クラウド"
+      ],
+      [
+        "純資産カバー範囲",
+        "<strong>株式・ETF・暗号資産・定期預金・現金・不動産・負債まで一括</strong>",
+        "高度な投資会計（株・ETF・現金）",
+        "主に投資ポートフォリオと配当",
+        "純資産管理＋手数料分析",
+        "主に株・ETF・配当ポートフォリオ"
+      ],
+      [
+        "モバイル・Mac 体験",
+        "<strong>ネイティブ iPhone・iPad・Mac + ローカル MCP</strong>",
+        "デスクトップ中心（Java）＋補助アプリ",
+        "Web + モバイルアプリ",
+        "Web + モバイルアプリ",
+        "Web 中心 + モバイルアプリ"
+      ],
+      [
+        "料金",
+        "<strong>無料（__FACT_FREE_LIMIT__ 項目）；月額 __FACT_PRICE_MONTHLY__ / 年額 __FACT_PRICE_YEARLY__ / 買い切り __FACT_PRICE_LIFETIME__</strong>",
+        "デスクトップ無料（モバイル同期有料）",
+        "無料プランと有料プランあり",
+        "無料プランと有料プランあり",
+        "フリーミアム（有料年約 $150〜$300+）"
+      ]
+    ],
+    "sections": [
+      {
+        "id": "monarch",
+        "h2": "WorthTrail vs. Monarch Money",
+        "bullets_html": [
+          "<strong>Monarch Money が向く人：</strong>米国・カナダ在住で、銀行やカードの自動明細同期、家計予算管理、Web／Android アクセスが必要な場合。",
+          "<strong>WorthTrail が向く人：</strong>複数市場・多通貨の投資を端末保存とプライベート iCloud で管理したい、または買い切りを選びたい場合。"
+        ]
+      },
+      {
+        "id": "copilot",
+        "h2": "WorthTrail vs. Copilot Money",
+        "bullets_html": [
+          "<strong>Copilot Money が向く人：</strong>米国の銀行・カード自動連携による Apple 向けの家計簿・支出管理を重視する場合。",
+          "<strong>WorthTrail が向く人：</strong>日々の支出分類ではなく、<strong>純資産・投資損益・配当・定期預金・リバランス・FIRE</strong>を銀行連携なし・多通貨・ローカル MCP で管理したい場合。"
+        ]
+      },
+      {
+        "id": "kubera",
+        "h2": "WorthTrail vs. Kubera",
+        "bullets_html": [
+          "<strong>Kubera が向く人：</strong>Web ベースのグローバル資産管理、自動口座アグリゲーション、相続人引き継ぎ機能を年額サブスクで利用したい場合。",
+          "<strong>WorthTrail が向く人：</strong>iPhone・iPad・Mac のネイティブアプリでデータを手元に置き、損益カレンダー・配当・FIRE 計画を年額 __FACT_PRICE_YEARLY__ または買い切り __FACT_PRICE_LIFETIME__ で使いたい場合。",
+          "Kubera はクラウドホスト型 Remote MCP を提供しますが、WorthTrail の <a href=\"/ja/mcp/\">ローカル MCP</a> はクラウド中継なしで端末から直接クライアントへ接続します。"
+        ]
+      },
+      {
+        "id": "spreadsheets",
+        "h2": "WorthTrail vs. スプレッドシート（Excel / Google Sheets）",
+        "bullets_html": [
+          "<strong>スプレッドシートが向く人：</strong>Windows／Linux／Web で完全に独自の財務モデルやカスタム数式を組みたい場合。",
+          "<strong>WorthTrail が向く人：</strong>壊れやすい株価関数や手動の為替更新・履歴スナップショット管理から解放されつつ、必要に応じて Excel（<code>.xlsx</code>）へ書き出したい場合。"
+        ]
+      },
+      {
+        "id": "portfolio-performance",
+        "h2": "WorthTrail vs. Portfolio Performance",
+        "bullets_html": [
+          "<strong>Portfolio Performance が向く人：</strong>無料のオープンソース PC 会計ツールで、欧州証券の PDF 解析や細かな税務ロット管理を行いたい場合。",
+          "<strong>WorthTrail が向く人：</strong>XML ファイル管理なしで、iPhone・iPad・Mac 間の iCloud 同期、端末内スクリーンショット／CSV 取り込み、定期預金・負債・FIRE・ローカル MCP を使いたい場合。"
+        ]
+      },
+      {
+        "id": "parqet-getquin",
+        "h2": "WorthTrail vs. Parqet・getquin",
+        "bullets_html": [
+          "<strong>Parqet / getquin が向く人：</strong>欧州証券 PDF 解析、Open Banking 連携、SNS 的なコミュニティ機能を備えた Web ダッシュボードを望む場合。",
+          "<strong>WorthTrail が向く人：</strong>投資・定期預金・現金・不動産・負債をローカル帳簿で一元管理し、買い切りも選びたい場合。"
+        ]
+      },
+      {
+        "id": "finary",
+        "h2": "WorthTrail vs. Finary",
+        "bullets_html": [
+          "<strong>Finary が向く人：</strong>欧州での自動口座連携（Powens / Flanks）や手数料スキャン機能付き Web ポータルを利用したい場合。",
+          "<strong>WorthTrail が向く人：</strong>銀行連携なしで端末とプライベート iCloud に記録し、オンデバイス MCP を活用したい場合。"
+        ]
+      },
+      {
+        "id": "sharesight-snowball",
+        "h2": "WorthTrail vs. Sharesight・Snowball Analytics",
+        "bullets_html": [
+          "<strong>Sharesight / Snowball Analytics が向く人：</strong>特定国向けの Web 税務レポートや Web 専用の高度な配当バックテストが必要な場合。",
+          "<strong>WorthTrail が向く人：</strong>投資・配当・定期預金・現金・不動産・負債に FIRE 試算とリバランスを統合したプライベート Apple アプリを望む場合。"
+        ]
+      }
+    ],
+    "cta_h2": "WorthTrail を試してみませんか？",
+    "cta_lead": "アカウント登録も銀行ログインも不要。最大 __FACT_FREE_LIMIT__ 項目まで全機能を無料でお試しいただけます。",
+    "cta_primary": "App Store でダウンロード",
+    "cta_secondary": "FAQ を読む",
+    "mcp_comparison": {
+      "label": "MCP 接続",
+      "products": {
+        "WorthTrail": "<strong>端末内ローカル MCP（WorthTrail クラウド中継なし・Mac ループバックまたは iPhone/iPad プライベート LAN）</strong>",
+        "Monarch Money": "クラウドホスト型 Remote MCP（読み取りおよび承認済み更新）",
+        "Copilot Money": "クラウドホスト型 Remote MCP（読み取り専用）",
+        "Kubera": "クラウドホスト型 Remote MCP（認可済み AI クライアント向け）",
+        "スプレッドシート": "独自構築が必要"
+      }
+    }
+  },
+  "mcp": {
+    "title": "WorthTrail ローカル MCP | 資産確認と AI 取引記録",
+    "meta_description": "Mac または iPhone・iPad のローカルセッションで Claude や Codex を WorthTrail に接続。すべての書き込みはプレビュー承認後に実行されます。",
+    "ld_headline": "MCP でポートフォリオを確認し投資取引を記録する",
+    "eyebrow": "Model Context Protocol · iPhone・iPad・Mac",
+    "h1": "MCP でポートフォリオを確認し投資取引を記録",
+    "lead_html": "WorthTrail は Model Context Protocol（MCP）サーバーを内蔵しています。Claude Code や Codex から純資産・保有銘柄・損益を読み取り、記録権限を有効にすれば株式売買や投資信託の購入・解約、現金移動を 1〜100 件単位でプレビュー承認のうえ記録できます。",
+    "cta_primary": "WorthTrail をダウンロード",
+    "cta_secondary": "FAQ を読む",
+    "img_alt": "WorthTrail エージェントアクセス MCP 設定画面",
+    "specs_h2": "接続仕様",
+    "specs_col_prop": "項目",
+    "specs_col_val": "仕様",
+    "spec_rows": [
+      [
+        "トランスポート",
+        "__FACT_MCP_TRANSPORT__ — Mac：<code>__FACT_MAC_HOST__</code> ループバック限定／iPhone・iPad：ローカルネットワークセッション（信頼できる Wi-Fi またはインターネット共有のみ）"
+      ],
+      [
+        "既定エンドポイント",
+        "Mac：<code>__FACT_MAC_ENDPOINT__</code> · iPhone・iPad：<code>http://&lt;local-ip&gt;:__FACT_MCP_PORT____FACT_MCP_PATH__</code>（ポートは設定で 1024–65535 の範囲で変更可能）"
+      ],
+      [
+        "認証",
+        "<code>Authorization: Bearer &lt;token&gt;</code>（トークンは Apple キーチェーンに保存され、いつでも再生成可能）"
+      ],
+      [
+        "稼働条件",
+        "Mac：WorthTrail 起動中かつエージェントアクセス有効時 · iPhone・iPad：フォアグラウンド表示中のみ（バックグラウンド移行やロックで自動停止）"
+      ],
+      [
+        "料金",
+        "無料プランに標準付属（MCP に追加課金なし。新規資産追加には最大 __FACT_FREE_LIMIT__ 項目の無料上限が適用）"
+      ]
+    ],
+    "connect_h2": "接続手順",
+    "connect_intro_html": "WorthTrail の<strong>設定 → エージェントアクセス</strong>を開いて接続を有効にし、画面に表示されたアドレスを使います。下例は Mac 既定の <code>__FACT_MAC_ENDPOINT__</code> を使用しています。iPhone／iPad の場合はエージェントアクセス画面を開いたまま、表示された URL に置き換えてください（同一の信頼できる Wi-Fi またはインターネット共有が必要）。<code>__FACT_MCP_TOKEN__</code> は表示された Bearer トークンへ置換してください。",
+    "tools_h2": "AI アシスタントができること",
+    "read_h3": "保有資産とパフォーマンスの読み取り",
+    "read_items_html": [
+      "現在の純資産、総資産、負債、取得原価、前日比（<code>get_net_worth</code>）",
+      "株式・ETF・暗号資産・オプション・定期預金・手動資産の保有状況と負債一覧（<code>list_positions</code>、<code>list_liabilities</code>）",
+      "過去のスナップショットと日次保有内訳（<code>get_snapshots</code>、<code>get_snapshot_detail</code>）",
+      "期間パフォーマンス、資金加重リターン曲線、銘柄別の日次損益（<code>get_performance</code>、<code>get_daily_earnings</code>）",
+      "配当、積立計画、取引履歴、FIRE 達成試算"
+    ],
+    "write_h3": "承認付きの取引記録",
+    "write_items_html": [
+      "初期設定は無効—読み取りを有効にしても書き込みは自動で有効になりません。",
+      "<strong>2 段階確認：</strong>最初の呼び出しで人間が読めるプレビューと短期有効の確認コードを返します。承認後、クライアントがそのコードを添えて再送信した場合のみ適用されます。",
+      "売買・残高調整・資産・負債・計画の記録および取り消し（Undo）に対応し、設定内に変更ログを保持します。"
+    ],
+    "examples_h2": "試せる質問例",
+    "example_questions": [
+      "「現在の純資産合計と、今月のポートフォリオ増減を教えてください。」",
+      "「過去 90 日間で損益への寄与が最も大きかった銘柄はどれですか？」",
+      "「年間の予想配当と預金利息はいくらで、FIRE 生活費の何％をカバーできますか？」",
+      "「本日 AAPL を $225 で 10 株購入した記録をプレビュー表示し、承認するまで確定しないでください。」"
+    ],
+    "security_h2": "セキュリティ保護",
+    "security_items_html": [
+      "<strong>ローカル限定のネットワーク境界：</strong>Mac では <code>__FACT_MAC_HOST__</code> のみを待ち受け、iPhone／iPad では厳格な <code>Host</code>・<code>Origin</code> 許可リスト付きでプライベート LAN のみを受け付け、画面を離れるかロックすると自動停止します。",
+      "LAN 接続は HTTP 上で Bearer トークン認証を行います。必ず信頼できるプライベート Wi-Fi またはインターネット共有を使用してください。クライアントが受け取った結果は各クライアントの規約に従いモデル提供元へ送信される場合があります。",
+      "<strong>アプリロック連動：</strong>WorthTrail がロックされている間はリクエストを拒否します。",
+      "<strong>プロンプトインジェクション対策：</strong>ツール説明で銘柄名・タグ・メモを命令ではなく純粋なデータとして扱うよう明示しています。",
+      "<strong>即時失効：</strong>スイッチを切る、ポートを変える、またはキーチェーンのトークンをリセットすれば全クライアントを即座に切断できます。"
+    ],
+    "workflows": [
+      {
+        "heading": "各処理の実行場所",
+        "body": "<p>自然言語の解釈や、対応形式のスクリーンショット・明細からの行抽出はクライアント側が行います。MCP が受け取るのは構造化された数値・日付・保有 ID のみです。Mac はループバック接続を受け付け、iPhone／iPad（1.4.65+）はエージェントアクセス画面を開いている間、同一の信頼できる Wi-Fi またはインターネット共有上の PC／Mac から接続できます。クラウドホスト型のリモートコネクタはこのローカルアドレスへ直接到達できません。</p><p>帳簿は端末に保存され、任意でプライベート iCloud 同期を利用できます。無料プランでも資産・現金・負債合計 __FACT_FREE_LIMIT__ 項目まで MCP を利用可能です（iOS/iPadOS 17+、macOS 14+ 対応）。<a href=\"/ja/mcp/tools/\">ツールリファレンスを見る</a>。</p>"
+      },
+      {
+        "heading": "約定明細から帳簿記録までの流れ",
+        "body": "<ol><li>株式購入：「6 月 2 日に $125 で 10 株買い増し、手数料 $1」。<code>list_positions</code> で対象銘柄と同一通貨の決済口座を特定し、<code>record_buy</code> を呼び出します。</li><li>投資信託の購入・解約：確定口数・基準価額・手数料・約定日・通貨を指定して既存保有に対し <code>record_buy</code> / <code>record_sell</code> を行います。</li><li>複数取引や過去の取引報告書：対応クライアントに日付順の表を抽出させ、既存履歴と突合のうえ <code>record_batch_transactions</code> へ送信します。</li><li>プレビュー内容を確認して承認すると、クライアントがワンタイム確認コード付きで再送信します。記録後は <code>list_history</code>、<code>get_cost_basis</code>、<code>get_net_worth</code> で結果を確認できます。</li></ol>"
+      }
+    ],
+    "setup": {
+      "desktop_intro": "Claude Desktop で <code>npx</code> を実行できるよう Node.js をインストールしてください。Mac の <code>~/Library/Application Support/Claude/claude_desktop_config.json</code> または Windows の <code>%APPDATA%\\Claude\\claude_desktop_config.json</code> の <code>mcpServers</code> に <code>worthtrail</code> を追加し、Claude Desktop を再起動します。この例は PC 上で動作するサードパーティ製ブリッジ <code>mcp-remote</code> を使用します。クラウド型カスタムコネクタはこのローカルアドレスへ到達できません。",
+      "copy": "設定をコピー",
+      "copied": "コピーしました。",
+      "copy_failed": "選択しました。Ctrl+C または ⌘C でコピーしてください。",
+      "guardrails_caption": "4 つの安全ガードレール",
+      "guardrails": [
+        [
+          "既定でオフ",
+          "WorthTrail 内でエージェントアクセスをオンにするまで接続できません。"
+        ],
+        [
+          "キーチェーン Bearer トークン",
+          "WorthTrail に表示されるトークンが必要です。設定からいつでも再生成できます。"
+        ],
+        [
+          "既定は読み取り専用",
+          "変更を提案させるには記録許可を別途有効にする必要があります。"
+        ],
+        [
+          "プレビューと確認コード",
+          "変更プレビューを確認して承認した後、クライアントがワンタイムコード付きで同一リクエストを再送信します。"
+        ]
+      ]
+    }
+  },
+  "support": {
+    "title": "WorthTrail サポート | ヘルプ・お問い合わせ",
+    "meta_description": "WorthTrail のトラブルシューティング、不具合報告、未対応銘柄やデータソースのリクエスト、暗号化診断ファイルの出力方法。",
+    "eyebrow": "ヘルプとお問い合わせ",
+    "h1": "お困りのことはありませんか？",
+    "lead_html": "不具合報告、未対応銘柄のリクエスト、プライバシーに関するご質問は <a href=\"mailto:support@worthtrail.app\">support@worthtrail.app</a> までご連絡いただくか、下のトピックをお選びください。",
+    "default_subject": "WorthTrail フィードバック",
+    "cta_email": "support@worthtrail.app へメール",
+    "cta_faq": "FAQ を読む",
+    "contact_h2": "トピックを選択",
+    "contact_lead": "該当するトピックを選ぶと、件名が自動入力されたメール作成画面が開きます。",
+    "topics": [
+      {
+        "tag": "不具合報告",
+        "title": "問題を報告する",
+        "desc": "数値のずれ、同期遅延、表示崩れ、クラッシュなど。アプリと OS のバージョンおよび再現手順をお知らせください。",
+        "action": "不具合を報告",
+        "subject": "[Problem] WorthTrail"
+      },
+      {
+        "tag": "市場カバレッジ",
+        "title": "未対応の銘柄・データソース",
+        "desc": "見つからない株式・ETF・投資信託・銀行商品がある場合は、ティッカー、取引所／ISIN、通貨をお知らせください。",
+        "action": "追加をリクエスト",
+        "subject": "[Missing Asset / Data Source] WorthTrail"
+      },
+      {
+        "tag": "製品改善",
+        "title": "機能のリクエスト",
+        "desc": "配当、FIRE 計画、リバランス、レポート、ローカル MCP などの改善案があればワークフローとあわせてお聞かせください。",
+        "action": "提案を送る",
+        "subject": "[Feature Request] WorthTrail"
+      },
+      {
+        "tag": "プライバシー・課金",
+        "title": "プライバシーや購入のヘルプ",
+        "desc": "iCloud 同期、ローカルバックアップ、WorthTrail Pro の購入復元に関するお問い合わせ。",
+        "action": "サポートへ連絡",
+        "subject": "[Support] WorthTrail"
+      }
+    ],
+    "diagnostics_h2": "アプリ内サポートと暗号化診断ファイル",
+    "diagnostics_p1_html": "WorthTrail 内の<strong>設定 &gt; サポートとお問い合わせ</strong>からメール送信できるほか、データソースや計算結果の調査用に<strong>暗号化診断ファイル</strong>（<code>.wtdiag</code>）を書き出せます。",
+    "privacy_callout_html": "<strong>プライバシー上の注意：</strong>通常のメール本文には口座番号、パスワード、API キー、機密の金融書類を含めないでください。診断ファイルも調査が必要な場合のみ送信してください。",
+    "help_h2": "クイックトラブルシューティング",
+    "help_lead": "よくある疑問の多くは、設定画面からその場で解決できます。",
+    "help_groups": [
+      {
+        "title": "市場データ・価格更新・カスタム資産",
+        "items_html": [
+          "<strong>設定 &gt; データソースとステータス</strong>で接続テストを実行してください（実際の更新と同じエンドポイントを確認します）。",
+          "一部ネットワークでは Yahoo Finance などが制限される場合があります。優先順位の変更や他ソースへの切り替えが可能です。",
+          "非上場資産・不動産・金・未公開ファンドは<strong>カスタム資産</strong>として登録し、任意のタイミングで評価額を更新できます。"
+        ]
+      },
+      {
+        "title": "保有管理・取得原価・株式分割・一括取り込み",
+        "items_html": [
+          "購入・売却・数量調整に約定価格と日付を記録すると、過去の数量推移と取得原価が正確に保たれます。",
+          "<strong>一括インポート</strong>を使うと CSV や証券画面のスクリーンショットから複数銘柄を取り込めます（OCR は端末内処理）。",
+          "株式分割・併合時は対象資産の<strong>株式分割</strong>機能で過去の数量と単価を一括調整できます。",
+          "日次スナップショットは純資産曲線と損益カレンダーに反映され、iCloud 同期と暗号化バックアップにも含まれます。"
+        ]
+      },
+      {
+        "title": "iCloud 同期・暗号化バックアップ・購入の復元",
+        "items_html": [
+          "複数端末の同期はご自身の Apple iCloud（CloudKit）プライベートデータベースで行われます。全端末で同じ Apple Account にサインインしているか確認してください。",
+          "<strong>設定</strong>からパスワード付き暗号化バックアップをいつでも書き出し・復元できます。",
+          "新しい端末で Pro を復元するには、設定の <strong>Pro</strong> 画面で<strong>購入を復元</strong>をタップしてください。",
+          "WorthTrail にはユーザーアカウントがないため、アプリ削除でローカルデータが消去され、iCloud データは Apple iCloud 設定から管理できます。"
+        ]
+      },
+      {
+        "title": "アプリロック・ウィジェット・ローカル MCP",
+        "items_html": [
+          "<strong>純資産</strong>横の目のアイコンをタップすると画面上の金額表示を隠せます。",
+          "iOS ホーム画面ウィジェットのプライバシーモードでは騰落率とトレンド線のみ表示できます。",
+          "ローカル MCP に接続できない場合は、WorthTrail が起動かつロック解除済みで<strong>設定 &gt; エージェントアクセス</strong>がオン、最新のキーチェーン Bearer トークンになっているか確認してください。Mac は <code>__FACT_MAC_ENDPOINT__</code>、iPhone／iPad は同一のプライベート Wi-Fi 上でフォアグラウンド表示し、iOS のローカルネットワーク権限を許可して表示された <code>http://&lt;local-ip&gt;:__FACT_MCP_PORT____FACT_MCP_PATH__</code> を使用してください。"
+        ]
+      },
+      {
+        "title": "取引入力と明細突合",
+        "items_html": [
+          "開始時の保有残高は CSV またはスクリーンショット取り込みを使い、過去明細の取引行抽出には対応 AI クライアントを活用してください。",
+          "<a href=\"/ja/guides/bulk-investment-transactions/\">過去取引明細をバッチで記録する</a> · <a href=\"/ja/mcp/tools/\">WorthTrail MCP ツールリファレンス</a>"
+        ]
+      }
+    ],
+    "more_h2": "関連リソース",
+    "more_faq": "よくある質問（FAQ）",
+    "more_mcp": "ローカル MCP セットアップガイド",
+    "more_privacy": "プライバシーポリシー"
+  },
+  "privacy": {
+    "title": "WorthTrail プライバシーポリシー | 端末保存・銀行連携なし",
+    "meta_description": "WorthTrail におけるポートフォリオの端末保存、プライベート iCloud 同期、公開価格取得、端末内 OCR、ローカル MCP のデータ取り扱い。",
+    "eyebrow": "プライバシーとデータ管理",
+    "h1": "プライバシーポリシー",
+    "lead": "WorthTrail は、あなたの純資産データを開発者サーバーではなく、あなた自身の端末とプライベート iCloud のみに保つよう設計されています。",
+    "effective_date": "発効日：2026 年 11 月 27 日",
+    "applies_to": "対象：iPhone・iPad・Mac 版 WorthTrail",
+    "glance": [
+      {
+        "val": "銀行連携なし",
+        "lbl": "Plaid や証券ログイン情報不要"
+      },
+      {
+        "val": "ローカル優先",
+        "lbl": "SwiftData と個人 iCloud のみ"
+      },
+      {
+        "val": "トラッキングなし",
+        "lbl": "広告・第三者分析 SDK なし"
+      },
+      {
+        "val": "完全な管理権",
+        "lbl": "暗号化バックアップと即時削除"
+      }
+    ],
+    "flow_h2": "データフロー概要",
+    "flow_lead": "各データがどこに保存され、端末外へ送信されるかどうかの一覧です。",
+    "flow_headers": [
+      "データ区分",
+      "保存場所",
+      "開発者へ送信？",
+      "第三者へ送信？"
+    ],
+    "flow_rows": [
+      [
+        "<strong>ポートフォリオと帳簿</strong><br>資産、数量、取得原価、負債、取引、タグ、メモ、スナップショット",
+        "端末内（SwiftData）および任意の個人 iCloud（CloudKit プライベート DB）",
+        "<strong>送信しません</strong>",
+        "同期を有効にした場合のみ Apple iCloud"
+      ],
+      [
+        "<strong>市場価格と為替レート</strong><br>検索語、銘柄コード、プロバイダー ID、通貨コード",
+        "一時的なネットワーク通信",
+        "<strong>送信しません</strong>",
+        "有効化した市場データ提供元のみ"
+      ],
+      [
+        "<strong>スクリーンショット取り込み（OCR）</strong><br>スキャン用に選択した画像",
+        "Apple Vision により端末内で完結処理",
+        "<strong>送信しません</strong>",
+        "<strong>送信しません</strong>"
+      ],
+      [
+        "<strong>ウィジェットとアプリロック</strong><br>表示用サマリー、Face ID、パスコードロック",
+        "プライベート App Group およびキーチェーン（ソルト付きハッシュのみ）",
+        "<strong>送信しません</strong>",
+        "<strong>送信しません</strong>"
+      ],
+      [
+        "<strong>ローカル MCP</strong><br>照会と承認済みの帳簿変更",
+        "Mac ループバック <code>__FACT_MAC_HOST__</code> または iOS/iPadOS プライベート LAN セッション限定",
+        "<strong>送信しません</strong>",
+        "明示的に接続した AI クライアントのみ"
+      ],
+      [
+        "<strong>暗号化診断ファイル</strong><br><code>.wtdiag</code>（自ら書き出した場合のみ）",
+        "自分でメール送信するまで端末内に保存",
+        "サポートへ送信した場合のみ",
+        "<strong>送信しません</strong>"
+      ]
+    ],
+    "sections": [
+      {
+        "title": "端末に保存されるデータ",
+        "paragraphs_html": [
+          "WorthTrail は資産、数量、取得原価、負債、取引・調整履歴、配当、積立計画、タグ、メモ、設定、過去スナップショットを Apple SwiftData を用いて端末内に保存します。",
+          "開発者はポートフォリオデータを収集・保存・閲覧するバックエンドサーバーを運用しておらず、ユーザーアカウントの作成も不要です。"
+        ]
+      },
+      {
+        "title": "任意のプライベート iCloud 同期",
+        "paragraphs_html": [
+          "iCloud 同期を有効にすると、データはあなたの Apple Account に紐づく個人用 Apple CloudKit プライベートデータベースのみを通じて同期されます。",
+          "開発者はプライベート CloudKit データベースへアクセスできません。同期データは Apple の iCloud セキュリティおよびプライバシー設計に従って保護されます。"
+        ]
+      },
+      {
+        "title": "市場データおよび為替レート提供元",
+        "paragraphs_html": [
+          "銘柄検索や価格・為替更新を行う際、WorthTrail は<strong>設定 &gt; データソースとステータス</strong>で有効化した提供元に対し、必要な検索語、銘柄コード、プロバイダー ID、通貨コードのみを送信します。",
+          "Yahoo Finance、Webull、Sina Finance、Binance、OKX、CoinGecko、CoinMarketCap、TWSE、ExchangeRate-API 等は、IP アドレスや一般的なネットワークメタデータを各社のプライバシーポリシーに従って受け取る場合があります。保有数量、取得原価、口座残高が市場データ提供元へ送信されることはありません。"
+        ]
+      },
+      {
+        "title": "端末内 OCR・ウィジェット・バックアップ・診断",
+        "paragraphs_html": [
+          "<strong>スクリーンショット一括取り込み（OCR）：</strong>選択した画像は Apple のオンデバイス Vision フレームワークで端末内解析され、WorthTrail のサーバーへアップロードされません。",
+          "<strong>ウィジェット：</strong>ホーム画面ウィジェットはアプリ専用の App Group コンテナ経由で表示に必要な集計値のみを読み取ります。プライバシーウィジェットは金額を一切表示しません。",
+          "<strong>ローカルバックアップと診断：</strong>パスワード保護バックアップは書き出し前に端末内で暗号化されます。任意の <code>.wtdiag</code> 診断ファイルも書き出し時に暗号化されます。"
+        ]
+      },
+      {
+        "title": "iPhone・iPad・Mac のローカル MCP サーバー",
+        "paragraphs_html": [
+          "WorthTrail は Apple キーチェーン保存の Bearer トークンで認証する任意のローカル __FACT_MCP_TRANSPORT__ MCP サーバーを備えています。Mac では <code>__FACT_MAC_HOST__</code>（localhost）限定、iPhone／iPad では信頼できるプライベート Wi-Fi またはインターネット共有上のフォアグラウンドセッション限定で動作し、アプリ切替や画面ロックで自動切断されます。既定はオフかつ読み取り専用で、書き込みには別途許可と 2 段階のプレビュー確認コードが必要です。",
+          "WorthTrail は MCP 通信をクラウド中継しません。プライベートネットワーク接続は HTTP を使用します。AI クライアントへ返されたデータは、そのクライアントの設定と規約に従ってモデル提供元へ送信される場合があります。"
+        ]
+      },
+      {
+        "title": "広告・トラッキング・課金・アプリロック",
+        "paragraphs_html": [
+          "WorthTrail に広告、アプリ間トラッキング、第三者分析 SDK は含まれていません。",
+          "アプリ内課金とサブスクリプションはすべて Apple StoreKit で処理されます。Face ID／Touch ID は OS 側で処理され、生体情報に WorthTrail がアクセスすることはありません。パスコードロックはソルト付き暗号ハッシュのみを保存します。"
+        ]
+      },
+      {
+        "title": "データの削除・改定・お問い合わせ",
+        "paragraphs_html": [
+          "端末から WorthTrail を削除すればローカルデータはすべて消去されます。iCloud 同期データは端末の Apple iCloud 設定から管理・削除でき、書き出したバックアップや Excel・PDF・診断ファイルも保存先からいつでも削除できます。",
+          "本ポリシーは機能変更に伴い更新される場合があります。ご質問は <a href=\"__SUPPORT_URL__\">サポートページ</a> または <a href=\"mailto:support@worthtrail.app\">support@worthtrail.app</a> までご連絡ください。"
+        ]
+      }
+    ]
+  },
+  "site": {
+    "pricing_note": "米国 App Store の参考価格です。為替レートや税制により地域ごとの価格は異なります。実際の価格は App Store でご確認ください。",
+    "comparison_updated": "最終更新",
+    "guide_label": "ガイド",
+    "guide_title": "投資管理・MCP ガイド",
+    "guide_description": "複数口座の資産集計、損益分析、ローカル MCP による AI 取引記録の実践ガイド。",
+    "guide_topics": "トピック別ガイド"
   }
 }

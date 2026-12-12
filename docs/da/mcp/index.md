@@ -34,11 +34,35 @@ Hovedbogen er gemt på din enhed med valgfri privat iCloud synkronisering. Din k
 
 Åbn WorthTrail → Indstillinger → Agentadgang på Mac, iPhone eller iPad, slå adgang til og kopier din opsætningsprompt (eller del den til computeren). Brug `http://127.0.0.1:47821/mcp` på Mac; ved forbindelse fra Windows/Mac til iPhone eller iPad erstattes `127.0.0.1` med den lokale IP-adresse i Indstillinger (på Windows: `%USERPROFILE%\.claude.json` eller `%USERPROFILE%\.codex\config.toml`). Angiv tokenet til Codex i miljøvariablen `WORTHTRAIL_MCP_TOKEN`.
 
+### Claude Desktop
+
+Installer Node.js, så Claude Desktop kan køre `npx`. Flet `worthtrail` ind i `mcpServers` i `~/Library/Application Support/Claude/claude_desktop_config.json` (Mac) eller `%APPDATA%\Claude\claude_desktop_config.json` (Windows), og genstart Claude Desktop. Eksemplet bruger tredjepartsbroen `mcp-remote` lokalt på din computer. Cloud-tilpassede connectors kan ikke nå denne lokale adresse.
+
+````
+{
+  "mcpServers": {
+    "worthtrail": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote@0.18.1",
+        "http://127.0.0.1:47821/mcp",
+        "--transport",
+        "http-only",
+        "--allow-http",
+        "--header",
+        "Authorization:Bearer YOUR_KEYCHAIN_TOKEN"
+      ]
+    }
+  }
+}
+````
+
 ### Claude Code
 
 ````
 claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/mcp \
-  --header "Authorization: Bearer YOUR_TOKEN"
+  --header "Authorization: Bearer YOUR_KEYCHAIN_TOKEN"
 ````
 
 ### Codex
@@ -48,7 +72,7 @@ claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/m
 ````
 [mcp_servers.worthtrail]
 url = "http://127.0.0.1:47821/mcp"
-bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"
+http_headers = { Authorization = "Bearer YOUR_KEYCHAIN_TOKEN" }
 ````
 
 ## Hvad AI-agenter kan forespørge og udføre
@@ -77,6 +101,12 @@ bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"
 
 ## Sikkerhedsmodel
 
+Fire sikkerhedsværn
+| Slået fra som standard | Slå Agent Access til i WorthTrail, før en klient kan oprette forbindelse. |
+| Keychain Bearer-token | Klienten skal sende det token, som vises i WorthTrail. Du kan nulstille det i Indstillinger. |
+| Skrivebeskyttet som standard | Tillad registrering separat, før klienten kan foreslå ændringer. |
+| Forhåndsvisning og bekræftelseskode | Gennemgå den foreslåede ændring. Klienten indsender samme anmodning med engangskoden efter din godkendelse. |
+
 - Lokal netværksgrænse: på Mac lyttes kun på `127.0.0.1`. På iPhone og iPad accepteres kun private LAN-klienter med streng `Host`- og `Origin`-kontrol, og serveren stopper automatisk ved appskift eller lås (brug kun på betroet privat Wi-Fi eller internetdeling).
 - Respekterer applås: forespørgsler blokeres, når WorthTrail er låst.
 - Beskyttelse mod prompt-injektion: værktøjsinstruktioner beder agenter om udelukkende at behandle navne, symboler, tags og noter som data, aldrig som kommandoer.
@@ -93,4 +123,4 @@ bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"
 - [Udgivelseshistorik](https://worthtrail.app/da/changelog/)
 - [Sikkerhedsmodel](https://worthtrail.app/da/mcp/#security)
 
-Opdateret 2026-12-11
+Opdateret 2026-12-12

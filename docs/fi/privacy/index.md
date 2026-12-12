@@ -5,7 +5,7 @@ Tietosuoja-arkkitehtuuri
 # Tietosuojakäytäntö
 
 WorthTrail on rakennettu niin, että koko nettovarallisuutesi pysyy omilla laitteillasi ja henkilökohtaisessa iCloudissasi — ei koskaan kehittäjän palvelimella.
-Voimaantulopäivä: 27. marraskuuta 2026 Koskee WorthTrailia iPhonessa, iPadissa ja Macissa [English](https://worthtrail.app/privacy/) [简体中文](https://worthtrail.app/zh/privacy/) [繁體中文](https://worthtrail.app/zh-hant/privacy/) [Deutsch](https://worthtrail.app/de/privacy/) [Français](https://worthtrail.app/fr/privacy/) [Español](https://worthtrail.app/es/privacy/) [Italiano](https://worthtrail.app/it/privacy/) [Português](https://worthtrail.app/pt-pt/privacy/) [Nederlands](https://worthtrail.app/nl/privacy/) [Svenska](https://worthtrail.app/sv/privacy/) [Dansk](https://worthtrail.app/da/privacy/) [Norsk](https://worthtrail.app/no/privacy/) [Suomi](https://worthtrail.app/fi/privacy/) [Русский](https://worthtrail.app/ru/privacy/) Ei pankkitunnuksia Ei Plaidia eikä pankkikirjautumista Paikallinen ensin Vain SwiftData & yksityinen iCloud Ei seurantaa Ei mainoksia eikä analytiikka-SDK:ita Sinun hallinnassasi Salatut varmuuskopiot & helppo poisto
+Voimaantulopäivä: 27. marraskuuta 2026 Koskee WorthTrailia iPhonessa, iPadissa ja Macissa [English](https://worthtrail.app/privacy/) [简体中文](https://worthtrail.app/zh/privacy/) [繁體中文](https://worthtrail.app/zh-hant/privacy/) [Deutsch](https://worthtrail.app/de/privacy/) [Français](https://worthtrail.app/fr/privacy/) [Español](https://worthtrail.app/es/privacy/) [Italiano](https://worthtrail.app/it/privacy/) [Português](https://worthtrail.app/pt-pt/privacy/) [Nederlands](https://worthtrail.app/nl/privacy/) [Svenska](https://worthtrail.app/sv/privacy/) [Dansk](https://worthtrail.app/da/privacy/) [Norsk](https://worthtrail.app/no/privacy/) [Suomi](https://worthtrail.app/fi/privacy/) [Русский](https://worthtrail.app/ru/privacy/) [日本語](https://worthtrail.app/ja/privacy/) [한국어](https://worthtrail.app/ko/privacy/) [العربية](https://worthtrail.app/ar/privacy/) Ei pankkitunnuksia Ei Plaidia eikä pankkikirjautumista Paikallinen ensin Vain SwiftData & yksityinen iCloud Ei seurantaa Ei mainoksia eikä analytiikka-SDK:ita Sinun hallinnassasi Salatut varmuuskopiot & helppo poisto
 
 ## Tietovirta yhdellä silmäyksellä
 
@@ -71,4 +71,4 @@ Voit poistaa kaikki paikalliset tiedot poistamalla WorthTrailin laitteeltasi. Sy
 
 Tätä käytäntöä voidaan päivittää sovelluksen ominaisuuksien muuttuessa. Tietosuojakysymyksissä ota yhteyttä [Tukisivun](https://worthtrail.app/fi/support/) kautta tai sähköpostitse osoitteeseen [support@worthtrail.app](mailto:support@worthtrail.app).
 
-Päivitetty 2026-12-11
+Päivitetty 2026-12-12

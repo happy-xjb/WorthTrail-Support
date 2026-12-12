@@ -34,11 +34,35 @@ O livro-razão é armazenado no seu dispositivo com sincronização iCloud priva
 
 Abra WorthTrail → Definições → Acesso de agentes no Mac, iPhone ou iPad, ative o acesso e copie o prompt de configuração (ou partilhe-o com o computador). No Mac use `http://127.0.0.1:47821/mcp`; ao ligar de Windows ou Mac para iPhone/iPad substitua `127.0.0.1` pelo IP local mostrado em Definições (no Windows: `%USERPROFILE%\.claude.json` ou `%USERPROFILE%\.codex\config.toml`). Para o Codex, guarde o token na variável de ambiente `WORTHTRAIL_MCP_TOKEN`.
 
+### Claude Desktop
+
+Instale o Node.js para que o Claude Desktop possa executar `npx`. Adicione a entrada `worthtrail` em `mcpServers` no ficheiro `~/Library/Application Support/Claude/claude_desktop_config.json` (Mac) ou `%APPDATA%\Claude\claude_desktop_config.json` (Windows) e reinicie o Claude Desktop. Este exemplo utiliza a ponte local de terceiros `mcp-remote`. O conector na nuvem não consegue aceder a este endereço local.
+
+````
+{
+  "mcpServers": {
+    "worthtrail": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote@0.18.1",
+        "http://127.0.0.1:47821/mcp",
+        "--transport",
+        "http-only",
+        "--allow-http",
+        "--header",
+        "Authorization:Bearer YOUR_KEYCHAIN_TOKEN"
+      ]
+    }
+  }
+}
+````
+
 ### Claude Code
 
 ````
 claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/mcp \
-  --header "Authorization: Bearer YOUR_TOKEN"
+  --header "Authorization: Bearer YOUR_KEYCHAIN_TOKEN"
 ````
 
 ### Codex
@@ -48,7 +72,7 @@ claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/m
 ````
 [mcp_servers.worthtrail]
 url = "http://127.0.0.1:47821/mcp"
-bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"
+http_headers = { Authorization = "Bearer YOUR_KEYCHAIN_TOKEN" }
 ````
 
 ## O que os agentes IA podem consultar e fazer
@@ -77,6 +101,12 @@ bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"
 
 ## Modelo de segurança
 
+Quatro salvaguardas
+| Desativado por predefinição | Ative o Acesso de Agente no WorthTrail antes de um cliente poder ligar-se. |
+| Token Bearer no Porta-chaves | O cliente tem de enviar o token apresentado no WorthTrail. Pode redefini-lo nas Definições. |
+| Só de leitura por predefinição | Autorize o registo em separado antes de o cliente poder propor alterações. |
+| Pré-visualização e código de confirmação | Reveja a alteração proposta. Após a sua aprovação, o cliente envia o mesmo pedido com o código único. |
+
 - Fronteira de rede local: no Mac escuta apenas em `127.0.0.1`. No iPhone e iPad aceita apenas clientes de rede local privada com validação estrita de `Host` e `Origin`, parando automaticamente ao mudar de app ou bloquear o ecrã (utilize apenas em Wi-Fi privado fidedigno ou ponto de acesso pessoal).
 - Respeita o bloqueio da app: todos os pedidos são bloqueados enquanto o WorthTrail estiver bloqueado.
 - Proteção contra injeção de prompts: as instruções indicam aos agentes que tratem nomes, símbolos, etiquetas e notas estritamente como dados e nunca como comandos.
@@ -93,4 +123,4 @@ bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"
 - [Histórico de versões](https://worthtrail.app/pt-pt/changelog/)
 - [Modelo de segurança](https://worthtrail.app/pt-pt/mcp/#security)
 
-Atualizado em 2026-12-11
+Atualizado em 2026-12-12

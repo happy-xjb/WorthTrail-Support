@@ -530,7 +530,32 @@
         "heading": "Da confirmação da negociação ao registo da transação",
         "body": "<ol><li>Compra de ações: “No dia 2 de junho, comprei 10 mais ações por $125 com uma comissão de $1.” Utilize <code>list_positions</code> para combinar a posição de investimento e qualquer conta de liquidação na mesma moeda e, em seguida, <code>record_buy</code>.</li><li>Negociação de fundos: “Subscrever 800 unidades em NAV 1.25” e “Resgate 300 unidades em NAV 1.30.” Forneça as unidades, datas, taxas e moeda confirmadas. Para uma propriedade existente, estes são mapeados para <code>record_buy</code> e <code>record_sell</code>.</li><li>Várias negociações ou um extrato antigo: peça a um cliente capaz para extrair uma tabela datada de preenchimentos e movimentos de caixa. Compare com as entradas existentes, classifique por horário de negociação e envie as linhas suportadas para <code>record_batch_transactions</code>.</li><li>Leia a antevisão. Após a sua aprovação, a aplicação cliente repete a mesma chamada com o código de utilização única. Verifique o rácio com <code>list_history</code>, o custo e os ganhos com <code>get_cost_basis</code> e o ativo total e o capital próprio com <code>get_net_worth</code>.</li></ol>"
       }
-    ]
+    ],
+    "setup": {
+      "desktop_intro": "Instale o Node.js para que o Claude Desktop possa executar <code>npx</code>. Adicione a entrada <code>worthtrail</code> em <code>mcpServers</code> no ficheiro <code>~/Library/Application Support/Claude/claude_desktop_config.json</code> (Mac) ou <code>%APPDATA%\\Claude\\claude_desktop_config.json</code> (Windows) e reinicie o Claude Desktop. Este exemplo utiliza a ponte local de terceiros <code>mcp-remote</code>. O conector na nuvem não consegue aceder a este endereço local.",
+      "copy": "Copiar configuração",
+      "copied": "Copiado.",
+      "copy_failed": "Selecionado. Prima Ctrl+C ou ⌘C para copiar.",
+      "guardrails_caption": "Quatro salvaguardas",
+      "guardrails": [
+        [
+          "Desativado por predefinição",
+          "Ative o Acesso de Agente no WorthTrail antes de um cliente poder ligar-se."
+        ],
+        [
+          "Token Bearer no Porta-chaves",
+          "O cliente tem de enviar o token apresentado no WorthTrail. Pode redefini-lo nas Definições."
+        ],
+        [
+          "Só de leitura por predefinição",
+          "Autorize o registo em separado antes de o cliente poder propor alterações."
+        ],
+        [
+          "Pré-visualização e código de confirmação",
+          "Reveja a alteração proposta. Após a sua aprovação, o cliente envia o mesmo pedido com o código único."
+        ]
+      ]
+    }
   },
   "support": {
     "title": "Suporte WorthTrail — Ajuda, resolução de problemas e contacto",

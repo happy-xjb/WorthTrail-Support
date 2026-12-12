@@ -63,9 +63,9 @@ LANGUAGES = [
     {"id": "no", "prefix": "/no", "hreflang": "no", "html_lang": "no", "name": "Norsk", "short": "NO", "screen": "no"},
     {"id": "fi", "prefix": "/fi", "hreflang": "fi", "html_lang": "fi", "name": "Suomi", "short": "FI", "screen": "fi"},
     {"id": "ru", "prefix": "/ru", "hreflang": "ru", "html_lang": "ru", "name": "Русский", "short": "RU", "screen": "ru"},
-    {"id": "ja", "prefix": "/ja", "hreflang": "ja", "html_lang": "ja", "name": "日本語", "short": "JA", "store": "jp", "landing": True},
-    {"id": "ko", "prefix": "/ko", "hreflang": "ko", "html_lang": "ko", "name": "한국어", "short": "KO", "store": "kr", "landing": True},
-    {"id": "ar", "prefix": "/ar", "hreflang": "ar", "html_lang": "ar", "name": "العربية", "short": "AR", "dir": "rtl", "landing": True},
+    {"id": "ja", "prefix": "/ja", "hreflang": "ja", "html_lang": "ja", "name": "日本語", "short": "JA", "screen": "ja", "store": "jp"},
+    {"id": "ko", "prefix": "/ko", "hreflang": "ko", "html_lang": "ko", "name": "한국어", "short": "KO", "screen": "ko", "store": "kr"},
+    {"id": "ar", "prefix": "/ar", "hreflang": "ar", "html_lang": "ar", "name": "العربية", "short": "AR", "screen": "ar", "dir": "rtl"},
 ]
 
 PAGES = ["home", "faq", "vs", "mcp", "support", "privacy"]
@@ -386,7 +386,25 @@ def render_home(lang_cfg: dict, data: dict) -> str:
     h = data["home"]
     sc = lang_cfg["screen"]
     region = offer_region(lang_cfg["id"])
-    json_ld = {"@graph": home_entities(lang_cfg, h, h["meta_description"])}
+    target_cfg = lambda page: lang_cfg if page in lang_cfg["pages"] else LANGUAGES[0]
+    graph = home_entities(lang_cfg, h, h["meta_description"])
+    faq_section_html = ""
+    if h.get("faq"):
+        faq_items = [(question, e(answer)) for question, answer in h["faq"]]
+        graph.append(faq_entity(faq_items))
+        faq_blocks = "\n          ".join(
+            f'<div class="faq-item"><h3>{e(question)}</h3><p>{answer}</p></div>'
+            for question, answer in faq_items
+        )
+        faq_label = data["reference"]["labels"]["faq"]
+        faq_section_html = f"""
+    <section class="section-compact">
+      <div class="container">
+        <h2>{e(faq_label)}</h2>
+        {faq_blocks}
+      </div>
+    </section>"""
+    json_ld = {"@graph": graph}
 
     trust_html = "\n          ".join(f"<span>{e(item)}</span>" for item in h["hero_trust"])
     kpi_html = "\n      ".join(
@@ -428,7 +446,7 @@ def render_home(lang_cfg: dict, data: dict) -> str:
     us_plan_link = data["site"].get("us_plan_link")
     local_prices = f'\n        <p><a href="/?lang=en#pricing">{e(us_plan_link)}</a></p>' if us_plan_link else ""
     explore_html = "\n          ".join(
-        f'<li><a href="{page_path(lang_cfg, item["page"]) if item.get("page") else item["href"]}">{e(item["title"])}</a> — {e(item["desc"])}</li>'
+        f'<li><a href="{page_path(target_cfg(item["page"]), item["page"]) if item.get("page") else item["href"]}">{e(item["title"])}</a> — {e(item["desc"])}</li>'
         for item in h["explore_items"]
     )
 
@@ -454,7 +472,7 @@ def render_home(lang_cfg: dict, data: dict) -> str:
         <p class="lead">{h['hero_lead_html']}</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="{store_url(lang_cfg)}" rel="noopener">{e(h['cta_primary'])}</a>
-          <a class="btn btn-secondary" href="{page_path(lang_cfg, 'vs')}">{e(h['cta_secondary'])}</a>
+          <a class="btn btn-secondary" href="{page_path(target_cfg('vs'), 'vs')}">{e(h['cta_secondary'])}</a>
         </div>
         <div class="hero-trust">
           {trust_html}
@@ -512,7 +530,7 @@ def render_home(lang_cfg: dict, data: dict) -> str:
             <div class="callout">
               <p>{h['mcp_callout_html']}</p>
             </div>
-            <p><a href="{page_path(lang_cfg, 'mcp')}">{e(h['mcp_link'])} &rarr;</a></p>
+            <p><a href="{page_path(target_cfg('mcp'), 'mcp')}">{e(h['mcp_link'])} &rarr;</a></p>
           </div>
           <div class="hero-visual">
             <div class="device-frame" style="max-width: 260px;">
@@ -540,12 +558,12 @@ def render_home(lang_cfg: dict, data: dict) -> str:
     <section class="section-compact">
       <div class="container">
         <h2>{e(h['explore_h2'])}</h2>
-        <p><a href="{page_path(lang_cfg, 'guides')}">{e(data['site']['guide_title'])}</a></p>
+        <p><a href="{page_path(target_cfg('guides'), 'guides')}">{e(data['site']['guide_title'])}</a></p>
         <ul>
           {explore_html}
         </ul>
       </div>
-    </section>
+    </section>{faq_section_html}
   </div>
   </main>
 
@@ -629,18 +647,26 @@ def render_vs(lang_cfg: dict, data: dict) -> str:
     </section>"""
 
     vs_deep_links = {
-        "kubera": ("/vs/kubera/", "Read the full WorthTrail vs. Kubera comparison"),
-        "monarch": ("/vs/monarch-money/", "Read the full WorthTrail vs. Monarch Money comparison"),
-        "parqet-getquin": ("/vs/parqet/", "Read the full WorthTrail vs. Parqet and getquin comparison"),
-        "portfolio-performance": ("/vs/portfolio-performance/", "Read the full WorthTrail vs. Portfolio Performance comparison"),
+        "en": {
+            "kubera": ("/vs/kubera/", "Read the full WorthTrail vs. Kubera comparison"),
+            "monarch": ("/vs/monarch-money/", "Read the full WorthTrail vs. Monarch Money comparison"),
+            "parqet-getquin": ("/vs/parqet/", "Read the full WorthTrail vs. Parqet and getquin comparison"),
+            "portfolio-performance": ("/vs/portfolio-performance/", "Read the full WorthTrail vs. Portfolio Performance comparison"),
+        },
+        "zh-Hans": {
+            "youzhiyouxing": ("/zh/vs/youzhiyouxing/", "查看 WorthTrail 与有知有行记账完整对比"),
+            "xueqiu": ("/zh/vs/xueqiu/", "查看 WorthTrail 与雪球组合完整对比"),
+            "excel": ("/zh/vs/excel/", "查看 WorthTrail 与 Excel 手工表格完整对比"),
+        },
     }
 
     sections_html = []
     for sec in v["sections"]:
         bullets = "\n        ".join(f"<li>{b}</li>" for b in sec["bullets_html"])
         deep_link_html = ""
-        if lang_cfg["id"] == "en" and sec["id"] in vs_deep_links:
-            href, label = vs_deep_links[sec["id"]]
+        lang_links = vs_deep_links.get(lang_cfg["id"], {})
+        if sec["id"] in lang_links:
+            href, label = lang_links[sec["id"]]
             deep_link_html = f'\n      <p><a href="{href}">{e(label)} &rarr;</a></p>'
         sections_html.append(
             f"""    <section id="{e(sec['id'])}">
@@ -1328,9 +1354,7 @@ def build(refresh_on=None) -> int:
     for cfg in LANGUAGES:
         data = loaded[cfg["id"]]
         if cfg.get("landing"):
-            home = data["home"]
-            entities = home_entities(cfg, loaded["en"]["home"], home["description"], home)
-            collect(cfg, "home", render_article(cfg, data, "home", home, entities=entities), home)
+            collect(cfg, "home", render_home(cfg, data), data["home"])
         else:
             for page in PAGES:
                 collect(cfg, page, RENDERERS[page](cfg, data), data[page])

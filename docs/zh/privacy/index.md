@@ -5,7 +5,7 @@
 # 隐私政策
 
 WorthTrail 的设计原则是让你的完整净资产始终留在你的设备与个人 iCloud 中，绝不经过开发者服务器。
-生效日期：2026 年 11 月 27 日 适用于 WorthTrail iPhone、iPad 与 Mac 版 [English](https://worthtrail.app/privacy/) [简体中文](https://worthtrail.app/zh/privacy/) [繁體中文](https://worthtrail.app/zh-hant/privacy/) [Deutsch](https://worthtrail.app/de/privacy/) [Français](https://worthtrail.app/fr/privacy/) [Español](https://worthtrail.app/es/privacy/) [Italiano](https://worthtrail.app/it/privacy/) [Português](https://worthtrail.app/pt-pt/privacy/) [Nederlands](https://worthtrail.app/nl/privacy/) [Svenska](https://worthtrail.app/sv/privacy/) [Dansk](https://worthtrail.app/da/privacy/) [Norsk](https://worthtrail.app/no/privacy/) [Suomi](https://worthtrail.app/fi/privacy/) [Русский](https://worthtrail.app/ru/privacy/) 零银行登录 不接入 Plaid 或券商账号 本地优先 仅存本机 SwiftData 与私人 iCloud 零追踪广告 无广告、无第三方分析 SDK 完全掌控 加密本地备份，随时彻底删除
+生效日期：2026 年 11 月 27 日 适用于 WorthTrail iPhone、iPad 与 Mac 版 [English](https://worthtrail.app/privacy/) [简体中文](https://worthtrail.app/zh/privacy/) [繁體中文](https://worthtrail.app/zh-hant/privacy/) [Deutsch](https://worthtrail.app/de/privacy/) [Français](https://worthtrail.app/fr/privacy/) [Español](https://worthtrail.app/es/privacy/) [Italiano](https://worthtrail.app/it/privacy/) [Português](https://worthtrail.app/pt-pt/privacy/) [Nederlands](https://worthtrail.app/nl/privacy/) [Svenska](https://worthtrail.app/sv/privacy/) [Dansk](https://worthtrail.app/da/privacy/) [Norsk](https://worthtrail.app/no/privacy/) [Suomi](https://worthtrail.app/fi/privacy/) [Русский](https://worthtrail.app/ru/privacy/) [日本語](https://worthtrail.app/ja/privacy/) [한국어](https://worthtrail.app/ko/privacy/) [العربية](https://worthtrail.app/ar/privacy/) 零银行登录 不接入 Plaid 或券商账号 本地优先 仅存本机 SwiftData 与私人 iCloud 零追踪广告 无广告、无第三方分析 SDK 完全掌控 加密本地备份，随时彻底删除
 
 ## 数据流向一览
 
@@ -71,4 +71,4 @@ WorthTrail 不包含任何广告、跨应用追踪代码或第三方分析 SDK�
 
 当 App 行为发生变化时，本隐私政策可能会相应更新。如有任何隐私问题，请通过[支持页面](https://worthtrail.app/zh/support/)联系我们，或发送邮件至 [support@worthtrail.app](mailto:support@worthtrail.app)。
 
-最后更新 2026-12-11
+最后更新 2026-12-12

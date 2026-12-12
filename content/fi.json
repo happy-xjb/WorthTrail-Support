@@ -530,7 +530,32 @@
         "heading": "Kauppavahvistuksesta kaupparekisteriin",
         "body": "<ol><li>Osakkeiden osto: \"Kesäkuussa 2 ostin 10 lisää osaketta hintaan 125 dollaria 1 dollarin palkkiolla.\" Käytä <code>list_positions</code> sovittaaksesi sijoituspositiota ja mitä tahansa saman valuutan selvitystiliä, sitten <code>record_buy</code>.</li><li>Rahastokauppa: \"Tilaa 800 osuutta hintaan NAV 1.25\" ja \"Lunasta 300 osuutta hintaan NAV 1.30\". Ilmoita vahvistetut yksiköt, päivämäärät, maksut ja valuutta. Olemassa olevalle kartalle, jolla nämä kartat ovat <code>record_buy</code> ja <code>record_sell</code>.</li><li>Useita kauppoja tai vanha lausunto: pyydä osaavaa asiakasta ottamaan päivätty taulukko täyttöistä ja kassaliikkeistä. Vertaa olemassa oleviin merkintöihin, lajittele kaupankäyntiajan mukaan ja lähetä tuetut rivit numeroon <code>record_batch_transactions</code>.</li><li>Lue esikatselu. Hyväksynnän jälkeen asiakassovellus toistaa saman puhelun kertakäyttökoodilla. Tarkista reskontra numerolla <code>list_history</code>, kustannukset ja tuotot luvulla <code>get_cost_basis</code> ja kokonaisvarallisuus ja nettovarallisuus numerolla <code>get_net_worth</code>.</li></ol>"
       }
-    ]
+    ],
+    "setup": {
+      "desktop_intro": "Asenna Node.js, jotta Claude Desktop voi suorittaa komennon <code>npx</code>. Yhdistä <code>worthtrail</code>-merkintä osioon <code>mcpServers</code> tiedostossa <code>~/Library/Application Support/Claude/claude_desktop_config.json</code> (Mac) tai <code>%APPDATA%\\Claude\\claude_desktop_config.json</code> (Windows) ja käynnistä Claude Desktop uudelleen. Esimerkki käyttää paikallista kolmannen osapuolen <code>mcp-remote</code>-siltaa. Pilvipohjainen mukautettu liitin ei tavoita tätä paikallista osoitetta.",
+      "copy": "Kopioi määritys",
+      "copied": "Kopioitu.",
+      "copy_failed": "Valittu. Kopioi painamalla Ctrl+C tai ⌘C.",
+      "guardrails_caption": "Neljä suojakeinoa",
+      "guardrails": [
+        [
+          "Pois päältä oletuksena",
+          "Ota Agent-käyttö käyttöön WorthTrailissa ennen kuin asiakasohjelma voi yhdistää."
+        ],
+        [
+          "Avainnipun Bearer-tunnus",
+          "Asiakkaan on lähetettävä WorthTrailissa näkyvä tunnus. Voit nollata sen Asetuksissa."
+        ],
+        [
+          "Vain luku oletuksena",
+          "Salli kirjaaminen erikseen, ennen kuin asiakas voi ehdottaa muutoksia."
+        ],
+        [
+          "Esikatselu ja vahvistuskoodi",
+          "Tarkista ehdotettu muutos. Hyväksyntäsi jälkeen asiakas lähettää saman pyynnön kertakäyttökoodilla."
+        ]
+      ]
+    }
   },
   "support": {
     "title": "WorthTrail Tuki — Ohjeet, vianmääritys & yhteydenotto",

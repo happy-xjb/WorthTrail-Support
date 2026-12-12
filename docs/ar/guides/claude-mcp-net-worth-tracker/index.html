@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>تتبّع الاستثمارات باستخدام Claude Code وMCP | WorthTrail</title>
+  <meta name="description" content="اربط Claude Code بتطبيق WorthTrail على Mac أو عبر iPhone وiPad في المقدمة. تحقّق من صافي الثروة أولاً ثم استعرض معاينة الصفقة.">
+  <link rel="canonical" href="https://worthtrail.app/ar/guides/claude-mcp-net-worth-tracker/">
+  <link rel="alternate" hreflang="en" href="https://worthtrail.app/guides/claude-mcp-net-worth-tracker/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/guides/claude-mcp-net-worth-tracker/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://worthtrail.app/zh-hant/guides/claude-mcp-net-worth-tracker/">
+  <link rel="alternate" hreflang="de" href="https://worthtrail.app/de/guides/claude-mcp-net-worth-tracker/">
+  <link rel="alternate" hreflang="fr" href="https://worthtrail.app/fr/guides/claude-mcp-net-worth-tracker/">
+  <link rel="alternate" hreflang="es" href="https://worthtrail.app/es/guides/claude-mcp-net-worth-tracker/">
+  <link rel="alternate" hreflang="it" href="https://worthtrail.app/it/guides/claude-mcp-net-worth-tracker/">
+  <link rel="alternate" hreflang="pt-PT" href="https://worthtrail.app/pt-pt/guides/claude-mcp-net-worth-tracker/">
+  <link rel="alternate" hreflang="nl" href="https://worthtrail.app/nl/guides/claude-mcp-net-worth-tracker/">
+  <link rel="alternate" hreflang="sv" href="https://worthtrail.app/sv/guides/claude-mcp-net-worth-tracker/">
+  <link rel="alternate" hreflang="da" href="https://worthtrail.app/da/guides/claude-mcp-net-worth-tracker/">
+  <link rel="alternate" hreflang="no" href="https://worthtrail.app/no/guides/claude-mcp-net-worth-tracker/">
+  <link rel="alternate" hreflang="fi" href="https://worthtrail.app/fi/guides/claude-mcp-net-worth-tracker/">
+  <link rel="alternate" hreflang="ru" href="https://worthtrail.app/ru/guides/claude-mcp-net-worth-tracker/">
+  <link rel="alternate" hreflang="ja" href="https://worthtrail.app/ja/guides/claude-mcp-net-worth-tracker/">
+  <link rel="alternate" hreflang="ko" href="https://worthtrail.app/ko/guides/claude-mcp-net-worth-tracker/">
+  <link rel="alternate" hreflang="ar" href="https://worthtrail.app/ar/guides/claude-mcp-net-worth-tracker/">
+  <link rel="alternate" hreflang="x-default" href="https://worthtrail.app/guides/claude-mcp-net-worth-tracker/">
+  <link rel="alternate" type="text/markdown" href="https://worthtrail.app/ar/guides/claude-mcp-net-worth-tracker/index.md">
+  <link rel="describedby" href="/ar/llms.txt">
+  <script src="/assets/site-language.js" defer></script>
+  <link rel="icon" type="image/png" href="/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:locale" content="ar_SA">
+  <meta property="og:title" content="تتبّع الاستثمارات باستخدام Claude Code وMCP | WorthTrail">
+  <meta property="og:description" content="اربط Claude Code بتطبيق WorthTrail على Mac أو عبر iPhone وiPad في المقدمة. تحقّق من صافي الثروة أولاً ثم استعرض معاينة الصفقة.">
+  <meta property="og:url" content="https://worthtrail.app/ar/guides/claude-mcp-net-worth-tracker/">
+  <meta property="og:image" content="https://worthtrail.app/assets/share.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WorthTrail">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="تتبّع الاستثمارات باستخدام Claude Code وMCP | WorthTrail">
+  <meta name="twitter:description" content="اربط Claude Code بتطبيق WorthTrail على Mac أو عبر iPhone وiPad في المقدمة. تحقّق من صافي الثروة أولاً ثم استعرض معاينة الصفقة.">
+  <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
+  <meta name="twitter:image:alt" content="WorthTrail">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "استخدام Claude Code لقراءة محفظتك وتسجيل صفقة",
+      "description": "اربط Claude Code بتطبيق WorthTrail على Mac أو عبر iPhone وiPad في المقدمة. تحقّق من صافي الثروة أولاً ثم استعرض معاينة الصفقة.",
+      "inLanguage": "ar",
+      "@id": "https://worthtrail.app/ar/guides/claude-mcp-net-worth-tracker/#article",
+      "mainEntityOfPage": {
+        "@id": "https://worthtrail.app/ar/guides/claude-mcp-net-worth-tracker/#page"
+      },
+      "author": {
+        "@id": "https://worthtrail.app/#publisher"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      },
+      "datePublished": "2026-12-12",
+      "dateModified": "2026-12-12"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "يعرض هاتفي عنواناً لكن Claude لا يستطيع الاتصال، ماذا أتحقق منه؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "استخدم عنوان ومنفذ LAN الظاهرين وأبقِ الشاشة مفتوحة واستخدم أحدث رمز؛ فعنوان 127.0.0.1 على الحاسوب يشير إلى الحاسوب نفسه."
+          }
+        }
+      ],
+      "@id": "https://worthtrail.app/ar/guides/claude-mcp-net-worth-tracker/#page",
+      "url": "https://worthtrail.app/ar/guides/claude-mcp-net-worth-tracker/",
+      "name": "تتبّع الاستثمارات باستخدام Claude Code وMCP | WorthTrail",
+      "description": "اربط Claude Code بتطبيق WorthTrail على Mac أو عبر iPhone وiPad في المقدمة. تحقّق من صافي الثروة أولاً ثم استعرض معاينة الصفقة.",
+      "inLanguage": "ar",
+      "isPartOf": {
+        "@id": "https://worthtrail.app/#website"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      },
+      "breadcrumb": {
+        "@id": "https://worthtrail.app/ar/guides/claude-mcp-net-worth-tracker/#breadcrumbs"
+      },
+      "datePublished": "2026-12-12",
+      "dateModified": "2026-12-12"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "نظرة عامة",
+          "item": "https://worthtrail.app/ar/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "الأدلة",
+          "item": "https://worthtrail.app/ar/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "استخدام Claude Code لقراءة محفظتك وتسجيل صفقة",
+          "item": "https://worthtrail.app/ar/guides/claude-mcp-net-worth-tracker/"
+        }
+      ],
+      "@id": "https://worthtrail.app/ar/guides/claude-mcp-net-worth-tracker/#breadcrumbs"
+    }
+  ]
+}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="/ar/">
+        <img src="/assets/icon-192.png" alt="أيقونة WorthTrail" width="28" height="28">
+        <span>WorthTrail</span>
+      </a>
+      <nav class="nav-links" aria-label="التنقل الرئيسي">
+        <a href="/ar/">نظرة عامة</a>
+        <a href="/ar/faq/">الأسئلة</a>
+        <a href="/ar/vs/">المقارنة</a>
+        <a href="/ar/mcp/">MCP محلي</a>
+        <a href="/ar/support/">الدعم</a>
+        <a href="/ar/privacy/">الخصوصية</a>
+        <a href="/ar/changelog/">سجل الإصدارات</a>
+        <details class="lang-menu">
+          <summary aria-label="اللغة">AR &#9662;</summary>
+          <div class="lang-menu-panel">
+            <a href="/guides/claude-mcp-net-worth-tracker/" data-site-language="en"><span>English</span><span class="lang-code">EN</span></a>
+            <a href="/zh/guides/claude-mcp-net-worth-tracker/" data-site-language="zh-Hans"><span>简体中文</span><span class="lang-code">简中</span></a>
+            <a href="/zh-hant/guides/claude-mcp-net-worth-tracker/" data-site-language="zh-Hant"><span>繁體中文</span><span class="lang-code">繁中</span></a>
+            <a href="/de/guides/claude-mcp-net-worth-tracker/" data-site-language="de"><span>Deutsch</span><span class="lang-code">DE</span></a>
+            <a href="/fr/guides/claude-mcp-net-worth-tracker/" data-site-language="fr"><span>Français</span><span class="lang-code">FR</span></a>
+            <a href="/es/guides/claude-mcp-net-worth-tracker/" data-site-language="es"><span>Español</span><span class="lang-code">ES</span></a>
+            <a href="/it/guides/claude-mcp-net-worth-tracker/" data-site-language="it"><span>Italiano</span><span class="lang-code">IT</span></a>
+            <a href="/pt-pt/guides/claude-mcp-net-worth-tracker/" data-site-language="pt-PT"><span>Português</span><span class="lang-code">PT</span></a>
+            <a href="/nl/guides/claude-mcp-net-worth-tracker/" data-site-language="nl"><span>Nederlands</span><span class="lang-code">NL</span></a>
+            <a href="/sv/guides/claude-mcp-net-worth-tracker/" data-site-language="sv"><span>Svenska</span><span class="lang-code">SV</span></a>
+            <a href="/da/guides/claude-mcp-net-worth-tracker/" data-site-language="da"><span>Dansk</span><span class="lang-code">DA</span></a>
+            <a href="/no/guides/claude-mcp-net-worth-tracker/" data-site-language="no"><span>Norsk</span><span class="lang-code">NO</span></a>
+            <a href="/fi/guides/claude-mcp-net-worth-tracker/" data-site-language="fi"><span>Suomi</span><span class="lang-code">FI</span></a>
+            <a href="/ru/guides/claude-mcp-net-worth-tracker/" data-site-language="ru"><span>Русский</span><span class="lang-code">RU</span></a>
+            <a href="/ja/guides/claude-mcp-net-worth-tracker/" data-site-language="ja"><span>日本語</span><span class="lang-code">JA</span></a>
+            <a href="/ko/guides/claude-mcp-net-worth-tracker/" data-site-language="ko"><span>한국어</span><span class="lang-code">KO</span></a>
+            <a href="/ar/guides/claude-mcp-net-worth-tracker/" data-site-language="ar" aria-current="true"><span>العربية</span><span class="lang-code">AR</span></a>
+          </div>
+        </details>
+        <a class="nav-cta" href="https://apps.apple.com/app/id6777620163" rel="noopener">App Store</a>
+      </nav>
+      <details class="mobile-nav">
+        <summary>القائمة</summary>
+        <div class="mobile-menu-panel">
+          <a href="/ar/">نظرة عامة</a>
+          <a href="/ar/faq/">الأسئلة الشائعة</a>
+          <a href="/ar/vs/">مقارنة البدائل</a>
+          <a href="/ar/mcp/">خادم MCP المحلي</a>
+          <a href="/ar/support/">الدعم</a>
+          <a href="/ar/privacy/">سياسة الخصوصية</a>
+          <a href="/ar/changelog/">سجل الإصدارات</a>
+          <details class="mobile-lang">
+            <summary>اللغة · العربية</summary>
+            <div class="mobile-lang-grid">
+              <a href="/guides/claude-mcp-net-worth-tracker/" data-site-language="en">English</a>
+              <a href="/zh/guides/claude-mcp-net-worth-tracker/" data-site-language="zh-Hans">简体中文</a>
+              <a href="/zh-hant/guides/claude-mcp-net-worth-tracker/" data-site-language="zh-Hant">繁體中文</a>
+              <a href="/de/guides/claude-mcp-net-worth-tracker/" data-site-language="de">Deutsch</a>
+              <a href="/fr/guides/claude-mcp-net-worth-tracker/" data-site-language="fr">Français</a>
+              <a href="/es/guides/claude-mcp-net-worth-tracker/" data-site-language="es">Español</a>
+              <a href="/it/guides/claude-mcp-net-worth-tracker/" data-site-language="it">Italiano</a>
+              <a href="/pt-pt/guides/claude-mcp-net-worth-tracker/" data-site-language="pt-PT">Português</a>
+              <a href="/nl/guides/claude-mcp-net-worth-tracker/" data-site-language="nl">Nederlands</a>
+              <a href="/sv/guides/claude-mcp-net-worth-tracker/" data-site-language="sv">Svenska</a>
+              <a href="/da/guides/claude-mcp-net-worth-tracker/" data-site-language="da">Dansk</a>
+              <a href="/no/guides/claude-mcp-net-worth-tracker/" data-site-language="no">Norsk</a>
+              <a href="/fi/guides/claude-mcp-net-worth-tracker/" data-site-language="fi">Suomi</a>
+              <a href="/ru/guides/claude-mcp-net-worth-tracker/" data-site-language="ru">Русский</a>
+              <a href="/ja/guides/claude-mcp-net-worth-tracker/" data-site-language="ja">日本語</a>
+              <a href="/ko/guides/claude-mcp-net-worth-tracker/" data-site-language="ko">한국어</a>
+              <a href="/ar/guides/claude-mcp-net-worth-tracker/" data-site-language="ar" aria-current="true">العربية</a>
+            </div>
+          </details>
+          <a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163" rel="noopener">التنزيل من App Store</a>
+        </div>
+      </details>
+    </div>
+  </header>
+<div class="container-narrow crumbs"><a href="/ar/">نظرة عامة</a> / <a href="/ar/guides/">الأدلة</a> / <span aria-current="page">استخدام Claude Code لقراءة محفظتك وتسجيل صفقة</span></div>
+<main>
+  <header class="hero"><div class="hero-compact">
+    <h1>استخدام Claude Code لقراءة محفظتك وتسجيل صفقة</h1>
+    <p class="lead">شغّل Claude Code على جهاز Mac الذي يعمل عليه WorthTrail أو على حاسوب قريب على نفس شبكة Wi-Fi الموثوقة مع iPhone أو iPad. ابدأ بقراءة مثل «ما إجمالي أصولي والتزاماتي؟» وفعّل التسجيل فقط عند الحاجة لإدخال قيود.</p>
+  </div></header>
+  <div class="page-sections container-narrow"><section><h2>الاتصال من الطرفية</h2><ol><li>على Mac افتح وصول الوكيل. وعلى iPhone أو iPad ابدأ الجلسة واسمح بإذن الشبكة المحلية وأبقِ الشاشة مفتوحة على شبكة Wi-Fi موثوقة.</li><li>استخدم العنوان والرمز المعروضين في WorthTrail لتسجيل الخادم بالأمر التالي (استبدل العنوان بعرض الهاتف في جلسة LAN).</li><li>في Claude Code افتح <code>/mcp</code> للتحقق من الاتصال واطلب <code>get_net_worth</code> و<code>list_positions</code> قبل تفعيل الكتابة.</li></ol><pre><code>claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/mcp --header "Authorization: Bearer YOUR_TOKEN"</code></pre></section>
+<section><h2>من أول قراءة إلى قيد مؤكّد</h2><p>جرّب «أي صناديقي لديه تكلفة مسجّلة؟» ثم فعّل السماح للوكلاء بتسجيل التغييرات واطلب معاينة شراء 12 وحدة إضافية بسعر 8.50 بعملة الصندوق. راجع الأصل والتاريخ والسعر وحساب النقد ثم وافق ليعتمد Claude القيد برمز التأكيد.</p></section>
+<section><h2>Claude Desktop والموصلات البعيدة</h2><p>الأمر أعلاه يضبط Claude Code، بينما تتصل موصلات Anthropic البعيدة من السحابة ولا تستطيع الوصول مباشرة إلى نقطة HTTP محلية على جهازك. <a href="https://code.claude.com/docs/en/mcp">وثائق Claude Code MCP</a> · <a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp">متطلبات موصلات Anthropic</a>.</p></section><section><h2>الأسئلة الشائعة</h2><div class="faq-item"><h3>يعرض هاتفي عنواناً لكن Claude لا يستطيع الاتصال، ماذا أتحقق منه؟</h3><p>استخدم عنوان ومنفذ LAN الظاهرين وأبقِ الشاشة مفتوحة واستخدم أحدث رمز؛ فعنوان 127.0.0.1 على الحاسوب يشير إلى الحاسوب نفسه.</p></div></section><p class="availability">توفّرت دفعات المعاملات الأصلية على Mac في 1.4.64 وجلسات الشبكة المحلية على iPhone وiPad في 1.4.65. المراجعة على 1.4.69.</p><section><h2>أدلة ذات صلة</h2><ul><li><a href="/ar/mcp/">قراءة محفظتك وتسجيل صفقات الاستثمار عبر MCP</a></li><li><a href="/ar/guides/bulk-investment-transactions/">إدخال كشف صفقات تاريخية في دفعة واحدة معتمدة</a></li><li><a href="/ar/guides/codex-investment-tracking/">تسجيل صفقات الأسهم والصناديق باستخدام Codex</a></li><li><a href="/ar/mcp/tools/transactions/">صفقات الاستثمار والنقد</a></li></ul></section>
+    <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163">التنزيل من App Store</a></p>
+  </div>
+<p class="page-updated container-narrow">آخر تحديث <time datetime="2026-12-12">2026-12-12</time></p>
+</main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://apps.apple.com/app/id6777620163" rel="noopener">App Store</a>
+        <a href="/ar/">نظرة عامة</a>
+        <a href="/ar/faq/">الأسئلة</a>
+        <a href="/ar/vs/">المقارنة</a>
+        <a href="/ar/mcp/">MCP محلي</a>
+        <a href="/ar/privacy/">سياسة الخصوصية</a>
+        <a href="/ar/support/">الدعم</a>
+        <a href="/ar/guides/">الأدلة</a>
+        <a href="/ar/mcp/tools/">مرجع أدوات MCP</a>
+        <a href="/ar/changelog/">سجل الإصدارات</a>
+        <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
+      </div>
+      <p class="disclaimer">تطبيق WorthTrail مخصّص لتسجيل الأصول الشخصية وتحليلها فقط ولا يقدّم نصائح استثمارية. قد تكون بيانات السوق متأخرة أو غير مكتملة؛ يُرجى الرجوع إلى حساباتك وكشوفاتك الرسمية.</p>
+    </div>
+  </footer>
+</body></html>

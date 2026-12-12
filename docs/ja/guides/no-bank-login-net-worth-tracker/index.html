@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>銀行連携なしのローカル優先純資産管理 | WorthTrail</title>
+  <meta name="description" content="投資・定期預金・負債を端末内で管理。ローカルに留まるデータ、任意の iCloud 同期範囲、接続 AI クライアントが閲覧できる範囲を整理します。">
+  <link rel="canonical" href="https://worthtrail.app/ja/guides/no-bank-login-net-worth-tracker/">
+  <link rel="alternate" hreflang="en" href="https://worthtrail.app/guides/no-bank-login-net-worth-tracker/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/guides/no-bank-login-net-worth-tracker/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://worthtrail.app/zh-hant/guides/no-bank-login-net-worth-tracker/">
+  <link rel="alternate" hreflang="de" href="https://worthtrail.app/de/guides/no-bank-login-net-worth-tracker/">
+  <link rel="alternate" hreflang="fr" href="https://worthtrail.app/fr/guides/no-bank-login-net-worth-tracker/">
+  <link rel="alternate" hreflang="es" href="https://worthtrail.app/es/guides/no-bank-login-net-worth-tracker/">
+  <link rel="alternate" hreflang="it" href="https://worthtrail.app/it/guides/no-bank-login-net-worth-tracker/">
+  <link rel="alternate" hreflang="pt-PT" href="https://worthtrail.app/pt-pt/guides/no-bank-login-net-worth-tracker/">
+  <link rel="alternate" hreflang="nl" href="https://worthtrail.app/nl/guides/no-bank-login-net-worth-tracker/">
+  <link rel="alternate" hreflang="sv" href="https://worthtrail.app/sv/guides/no-bank-login-net-worth-tracker/">
+  <link rel="alternate" hreflang="da" href="https://worthtrail.app/da/guides/no-bank-login-net-worth-tracker/">
+  <link rel="alternate" hreflang="no" href="https://worthtrail.app/no/guides/no-bank-login-net-worth-tracker/">
+  <link rel="alternate" hreflang="fi" href="https://worthtrail.app/fi/guides/no-bank-login-net-worth-tracker/">
+  <link rel="alternate" hreflang="ru" href="https://worthtrail.app/ru/guides/no-bank-login-net-worth-tracker/">
+  <link rel="alternate" hreflang="ja" href="https://worthtrail.app/ja/guides/no-bank-login-net-worth-tracker/">
+  <link rel="alternate" hreflang="ko" href="https://worthtrail.app/ko/guides/no-bank-login-net-worth-tracker/">
+  <link rel="alternate" hreflang="ar" href="https://worthtrail.app/ar/guides/no-bank-login-net-worth-tracker/">
+  <link rel="alternate" hreflang="x-default" href="https://worthtrail.app/guides/no-bank-login-net-worth-tracker/">
+  <link rel="alternate" type="text/markdown" href="https://worthtrail.app/ja/guides/no-bank-login-net-worth-tracker/index.md">
+  <link rel="describedby" href="/ja/llms.txt">
+  <script src="/assets/site-language.js" defer></script>
+  <link rel="icon" type="image/png" href="/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="銀行連携なしのローカル優先純資産管理 | WorthTrail">
+  <meta property="og:description" content="投資・定期預金・負債を端末内で管理。ローカルに留まるデータ、任意の iCloud 同期範囲、接続 AI クライアントが閲覧できる範囲を整理します。">
+  <meta property="og:url" content="https://worthtrail.app/ja/guides/no-bank-login-net-worth-tracker/">
+  <meta property="og:image" content="https://worthtrail.app/assets/share.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WorthTrail">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="銀行連携なしのローカル優先純資産管理 | WorthTrail">
+  <meta name="twitter:description" content="投資・定期預金・負債を端末内で管理。ローカルに留まるデータ、任意の iCloud 同期範囲、接続 AI クライアントが閲覧できる範囲を整理します。">
+  <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
+  <meta name="twitter:image:alt" content="WorthTrail">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "銀行を連携せずに個人の投資帳簿を維持する",
+      "description": "投資・定期預金・負債を端末内で管理。ローカルに留まるデータ、任意の iCloud 同期範囲、接続 AI クライアントが閲覧できる範囲を整理します。",
+      "inLanguage": "ja",
+      "@id": "https://worthtrail.app/ja/guides/no-bank-login-net-worth-tracker/#article",
+      "mainEntityOfPage": {
+        "@id": "https://worthtrail.app/ja/guides/no-bank-login-net-worth-tracker/#page"
+      },
+      "author": {
+        "@id": "https://worthtrail.app/#publisher"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      },
+      "datePublished": "2026-12-12",
+      "dateModified": "2026-12-12"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "銀行ログインなしで株価や為替を自動更新できますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "はい。登録した銘柄と通貨に対して公開の市場価格と為替レートを自動取得します。銀行口座から残高や明細を自動取得する仕組みではありません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "対応端末と無料上限を教えてください。",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "iOS/iPadOS 17 以降および macOS 14 以降に対応しています。資産・現金口座・負債を合わせて最大 10 項目まで全機能を無料で利用でき、Pro で上限を解除できます。"
+          }
+        }
+      ],
+      "@id": "https://worthtrail.app/ja/guides/no-bank-login-net-worth-tracker/#page",
+      "url": "https://worthtrail.app/ja/guides/no-bank-login-net-worth-tracker/",
+      "name": "銀行連携なしのローカル優先純資産管理 | WorthTrail",
+      "description": "投資・定期預金・負債を端末内で管理。ローカルに留まるデータ、任意の iCloud 同期範囲、接続 AI クライアントが閲覧できる範囲を整理します。",
+      "inLanguage": "ja",
+      "isPartOf": {
+        "@id": "https://worthtrail.app/#website"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      },
+      "breadcrumb": {
+        "@id": "https://worthtrail.app/ja/guides/no-bank-login-net-worth-tracker/#breadcrumbs"
+      },
+      "datePublished": "2026-12-12",
+      "dateModified": "2026-12-12"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "概要",
+          "item": "https://worthtrail.app/ja/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "ガイド",
+          "item": "https://worthtrail.app/ja/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "銀行を連携せずに個人の投資帳簿を維持する",
+          "item": "https://worthtrail.app/ja/guides/no-bank-login-net-worth-tracker/"
+        }
+      ],
+      "@id": "https://worthtrail.app/ja/guides/no-bank-login-net-worth-tracker/#breadcrumbs"
+    }
+  ]
+}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="/ja/">
+        <img src="/assets/icon-192.png" alt="WorthTrail アイコン" width="28" height="28">
+        <span>WorthTrail</span>
+      </a>
+      <nav class="nav-links" aria-label="メインナビゲーション">
+        <a href="/ja/">概要</a>
+        <a href="/ja/faq/">FAQ</a>
+        <a href="/ja/vs/">比較</a>
+        <a href="/ja/mcp/">ローカル MCP</a>
+        <a href="/ja/support/">サポート</a>
+        <a href="/ja/privacy/">プライバシー</a>
+        <a href="/ja/changelog/">リリース履歴</a>
+        <details class="lang-menu">
+          <summary aria-label="言語">JA &#9662;</summary>
+          <div class="lang-menu-panel">
+            <a href="/guides/no-bank-login-net-worth-tracker/" data-site-language="en"><span>English</span><span class="lang-code">EN</span></a>
+            <a href="/zh/guides/no-bank-login-net-worth-tracker/" data-site-language="zh-Hans"><span>简体中文</span><span class="lang-code">简中</span></a>
+            <a href="/zh-hant/guides/no-bank-login-net-worth-tracker/" data-site-language="zh-Hant"><span>繁體中文</span><span class="lang-code">繁中</span></a>
+            <a href="/de/guides/no-bank-login-net-worth-tracker/" data-site-language="de"><span>Deutsch</span><span class="lang-code">DE</span></a>
+            <a href="/fr/guides/no-bank-login-net-worth-tracker/" data-site-language="fr"><span>Français</span><span class="lang-code">FR</span></a>
+            <a href="/es/guides/no-bank-login-net-worth-tracker/" data-site-language="es"><span>Español</span><span class="lang-code">ES</span></a>
+            <a href="/it/guides/no-bank-login-net-worth-tracker/" data-site-language="it"><span>Italiano</span><span class="lang-code">IT</span></a>
+            <a href="/pt-pt/guides/no-bank-login-net-worth-tracker/" data-site-language="pt-PT"><span>Português</span><span class="lang-code">PT</span></a>
+            <a href="/nl/guides/no-bank-login-net-worth-tracker/" data-site-language="nl"><span>Nederlands</span><span class="lang-code">NL</span></a>
+            <a href="/sv/guides/no-bank-login-net-worth-tracker/" data-site-language="sv"><span>Svenska</span><span class="lang-code">SV</span></a>
+            <a href="/da/guides/no-bank-login-net-worth-tracker/" data-site-language="da"><span>Dansk</span><span class="lang-code">DA</span></a>
+            <a href="/no/guides/no-bank-login-net-worth-tracker/" data-site-language="no"><span>Norsk</span><span class="lang-code">NO</span></a>
+            <a href="/fi/guides/no-bank-login-net-worth-tracker/" data-site-language="fi"><span>Suomi</span><span class="lang-code">FI</span></a>
+            <a href="/ru/guides/no-bank-login-net-worth-tracker/" data-site-language="ru"><span>Русский</span><span class="lang-code">RU</span></a>
+            <a href="/ja/guides/no-bank-login-net-worth-tracker/" data-site-language="ja" aria-current="true"><span>日本語</span><span class="lang-code">JA</span></a>
+            <a href="/ko/guides/no-bank-login-net-worth-tracker/" data-site-language="ko"><span>한국어</span><span class="lang-code">KO</span></a>
+            <a href="/ar/guides/no-bank-login-net-worth-tracker/" data-site-language="ar"><span>العربية</span><span class="lang-code">AR</span></a>
+          </div>
+        </details>
+        <a class="nav-cta" href="https://apps.apple.com/jp/app/id6777620163" rel="noopener">App Store</a>
+      </nav>
+      <details class="mobile-nav">
+        <summary>メニュー</summary>
+        <div class="mobile-menu-panel">
+          <a href="/ja/">概要</a>
+          <a href="/ja/faq/">よくある質問</a>
+          <a href="/ja/vs/">他社アプリ比較</a>
+          <a href="/ja/mcp/">ローカル MCP サーバー</a>
+          <a href="/ja/support/">サポート</a>
+          <a href="/ja/privacy/">プライバシーポリシー</a>
+          <a href="/ja/changelog/">リリース履歴</a>
+          <details class="mobile-lang">
+            <summary>言語 · 日本語</summary>
+            <div class="mobile-lang-grid">
+              <a href="/guides/no-bank-login-net-worth-tracker/" data-site-language="en">English</a>
+              <a href="/zh/guides/no-bank-login-net-worth-tracker/" data-site-language="zh-Hans">简体中文</a>
+              <a href="/zh-hant/guides/no-bank-login-net-worth-tracker/" data-site-language="zh-Hant">繁體中文</a>
+              <a href="/de/guides/no-bank-login-net-worth-tracker/" data-site-language="de">Deutsch</a>
+              <a href="/fr/guides/no-bank-login-net-worth-tracker/" data-site-language="fr">Français</a>
+              <a href="/es/guides/no-bank-login-net-worth-tracker/" data-site-language="es">Español</a>
+              <a href="/it/guides/no-bank-login-net-worth-tracker/" data-site-language="it">Italiano</a>
+              <a href="/pt-pt/guides/no-bank-login-net-worth-tracker/" data-site-language="pt-PT">Português</a>
+              <a href="/nl/guides/no-bank-login-net-worth-tracker/" data-site-language="nl">Nederlands</a>
+              <a href="/sv/guides/no-bank-login-net-worth-tracker/" data-site-language="sv">Svenska</a>
+              <a href="/da/guides/no-bank-login-net-worth-tracker/" data-site-language="da">Dansk</a>
+              <a href="/no/guides/no-bank-login-net-worth-tracker/" data-site-language="no">Norsk</a>
+              <a href="/fi/guides/no-bank-login-net-worth-tracker/" data-site-language="fi">Suomi</a>
+              <a href="/ru/guides/no-bank-login-net-worth-tracker/" data-site-language="ru">Русский</a>
+              <a href="/ja/guides/no-bank-login-net-worth-tracker/" data-site-language="ja" aria-current="true">日本語</a>
+              <a href="/ko/guides/no-bank-login-net-worth-tracker/" data-site-language="ko">한국어</a>
+              <a href="/ar/guides/no-bank-login-net-worth-tracker/" data-site-language="ar">العربية</a>
+            </div>
+          </details>
+          <a class="btn btn-primary" href="https://apps.apple.com/jp/app/id6777620163" rel="noopener">App Store でダウンロード</a>
+        </div>
+      </details>
+    </div>
+  </header>
+<div class="container-narrow crumbs"><a href="/ja/">概要</a> / <a href="/ja/guides/">ガイド</a> / <span aria-current="page">銀行を連携せずに個人の投資帳簿を維持する</span></div>
+<main>
+  <header class="hero"><div class="hero-compact">
+    <h1>銀行を連携せずに個人の投資帳簿を維持する</h1>
+    <p class="lead">WorthTrail は銀行や証券会社のログイン情報なしで動作します。ポートフォリオは Apple SwiftData で端末内に保存され、プライベート iCloud 同期や AI クライアント接続はすべて任意で選択できます。</p>
+  </div></header>
+  <div class="page-sections container-narrow"><section><h2>ローカルで貸借対照表をつくる</h2><ol><li>現金残高、株式・投資信託、負債を登録します。保有数が多い場合は保有銘柄 CSV または端末内スクリーンショット取り込みを活用できます。</li><li>基準通貨を設定して概要を確認します。対応銘柄と為替は公開データソースから更新でき、不動産などの手動評価資産は任意に評価額を入力できます。</li><li>持ち運び可能なコピーにはパスワード暗号化ローカルバックアップを使い、自分の Apple 端末間で共有したい場合はプライベート iCloud 同期を有効にします。</li></ol></section>
+<section><h2>AI クライアントに渡す範囲を選ぶ</h2><p>エージェントアクセスは任意機能です。ローカル接続は認可したクライアントへ要求されたツール結果のみを返します。クライアントがクラウドモデルを利用する場合、返却データや共有ファイルはその提供元の規約下で処理されるため、明細抽出時は不要な個人情報を除いてください。残高確認は読み取り専用で行い、書き込みは変更を確認する場面だけ有効にします。</p></section><section><h2>よくある質問</h2><div class="faq-item"><h3>銀行ログインなしで株価や為替を自動更新できますか？</h3><p>はい。登録した銘柄と通貨に対して公開の市場価格と為替レートを自動取得します。銀行口座から残高や明細を自動取得する仕組みではありません。</p></div><div class="faq-item"><h3>対応端末と無料上限を教えてください。</h3><p>iOS/iPadOS 17 以降および macOS 14 以降に対応しています。資産・現金口座・負債を合わせて最大 10 項目まで全機能を無料で利用でき、Pro で上限を解除できます。</p></div></section><p class="availability">WorthTrail 1.4.69（iOS/iPadOS 17+・macOS 14+）で確認済み。</p><section><h2>関連ガイド</h2><ul><li><a href="/ja/privacy/">プライバシーポリシー</a></li><li><a href="/ja/guides/multi-account-portfolio/">複数証券の保有資産・現金・負債をまとめて把握</a></li><li><a href="/ja/mcp/">MCP でポートフォリオを確認し投資取引を記録</a></li><li><a href="/ja/guides/claude-mcp-net-worth-tracker/">Claude Code でポートフォリオを確認し取引を記録</a></li></ul></section>
+    <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/jp/app/id6777620163">App Store でダウンロード</a></p>
+  </div>
+<p class="page-updated container-narrow">更新日 <time datetime="2026-12-12">2026-12-12</time></p>
+</main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://apps.apple.com/jp/app/id6777620163" rel="noopener">App Store</a>
+        <a href="/ja/">概要</a>
+        <a href="/ja/faq/">FAQ</a>
+        <a href="/ja/vs/">比較</a>
+        <a href="/ja/mcp/">ローカル MCP</a>
+        <a href="/ja/privacy/">プライバシーポリシー</a>
+        <a href="/ja/support/">サポート</a>
+        <a href="/ja/guides/">ガイド</a>
+        <a href="/ja/mcp/tools/">MCP ツールリファレンス</a>
+        <a href="/ja/changelog/">リリース履歴</a>
+        <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
+      </div>
+      <p class="disclaimer">WorthTrail は個人の資産記録と分析のみを目的としており、投資助言を行うものではありません。市場データは遅延・不完全・不正確な場合があります。正確な数値は各金融機関の公式明細をご確認ください。</p>
+    </div>
+  </footer>
+</body></html>

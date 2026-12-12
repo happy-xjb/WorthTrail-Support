@@ -403,9 +403,9 @@ def render_llms(docs, origin, localized, articles, catalog, notes, longtail, lan
         for item in home.get("pillars", []):
             full.extend(["", f"## {item['title']}", "", plain_text(item["desc"])])
         if cfg.get("landing"):
-            for sec in home["sections"]:
+            for sec in home.get("sections", []):
                 full.extend(["", f"## {sec['heading']}", "", plain_text(sec["body"])])
-            for question, answer in home["faq"]:
+            for question, answer in home.get("faq", []):
                 full.extend(["", f"### {question}", "", answer])
         if "faq" in core:
             full.extend(["", f"## [{core['faq']['h1']}]({origin}{prefix}faq/)"])

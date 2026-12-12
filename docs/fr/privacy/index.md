@@ -5,7 +5,7 @@ Architecture de confidentialité
 # Politique de confidentialité
 
 WorthTrail est conçu pour que l’intégralité de votre patrimoine reste sur vos appareils et votre iCloud privé — jamais sur un serveur éditeur.
-Date d’effet : 27 novembre 2026 S’applique à WorthTrail sur iPhone, iPad et Mac [English](https://worthtrail.app/privacy/) [简体中文](https://worthtrail.app/zh/privacy/) [繁體中文](https://worthtrail.app/zh-hant/privacy/) [Deutsch](https://worthtrail.app/de/privacy/) [Français](https://worthtrail.app/fr/privacy/) [Español](https://worthtrail.app/es/privacy/) [Italiano](https://worthtrail.app/it/privacy/) [Português](https://worthtrail.app/pt-pt/privacy/) [Nederlands](https://worthtrail.app/nl/privacy/) [Svenska](https://worthtrail.app/sv/privacy/) [Dansk](https://worthtrail.app/da/privacy/) [Norsk](https://worthtrail.app/no/privacy/) [Suomi](https://worthtrail.app/fi/privacy/) [Русский](https://worthtrail.app/ru/privacy/) Zéro banque Ni Plaid ni identifiants bancaires Local-first SwiftData et iCloud privé uniquement Zéro suivi Aucune pub ni SDK d’analyse tiers Votre contrôle Sauvegardes chiffrées et suppression
+Date d’effet : 27 novembre 2026 S’applique à WorthTrail sur iPhone, iPad et Mac [English](https://worthtrail.app/privacy/) [简体中文](https://worthtrail.app/zh/privacy/) [繁體中文](https://worthtrail.app/zh-hant/privacy/) [Deutsch](https://worthtrail.app/de/privacy/) [Français](https://worthtrail.app/fr/privacy/) [Español](https://worthtrail.app/es/privacy/) [Italiano](https://worthtrail.app/it/privacy/) [Português](https://worthtrail.app/pt-pt/privacy/) [Nederlands](https://worthtrail.app/nl/privacy/) [Svenska](https://worthtrail.app/sv/privacy/) [Dansk](https://worthtrail.app/da/privacy/) [Norsk](https://worthtrail.app/no/privacy/) [Suomi](https://worthtrail.app/fi/privacy/) [Русский](https://worthtrail.app/ru/privacy/) [日本語](https://worthtrail.app/ja/privacy/) [한국어](https://worthtrail.app/ko/privacy/) [العربية](https://worthtrail.app/ar/privacy/) Zéro banque Ni Plaid ni identifiants bancaires Local-first SwiftData et iCloud privé uniquement Zéro suivi Aucune pub ni SDK d’analyse tiers Votre contrôle Sauvegardes chiffrées et suppression
 
 ## Flux de données en un coup d’œil
 
@@ -71,4 +71,4 @@ Supprimez l’app pour effacer toutes les données locales. Gérez ou supprimez 
 
 Cette politique peut être mise à jour lors d’évolutions de l’app. Pour toute question, consultez la page [Assistance](https://worthtrail.app/fr/support/) ou écrivez à [support@worthtrail.app](mailto:support@worthtrail.app).
 
-Mis à jour le 2026-12-11
+Mis à jour le 2026-12-12

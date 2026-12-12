@@ -5,7 +5,7 @@ Personvernarkitektur
 # Personvernerklæring
 
 WorthTrail er bygget slik at hele nettoformuen din forblir på enhetene dine og i din personlige iCloud — aldri på en utviklerserver.
-Ikrafttredelsesdato: 27. november 2026 Gjelder for WorthTrail på iPhone, iPad og Mac [English](https://worthtrail.app/privacy/) [简体中文](https://worthtrail.app/zh/privacy/) [繁體中文](https://worthtrail.app/zh-hant/privacy/) [Deutsch](https://worthtrail.app/de/privacy/) [Français](https://worthtrail.app/fr/privacy/) [Español](https://worthtrail.app/es/privacy/) [Italiano](https://worthtrail.app/it/privacy/) [Português](https://worthtrail.app/pt-pt/privacy/) [Nederlands](https://worthtrail.app/nl/privacy/) [Svenska](https://worthtrail.app/sv/privacy/) [Dansk](https://worthtrail.app/da/privacy/) [Norsk](https://worthtrail.app/no/privacy/) [Suomi](https://worthtrail.app/fi/privacy/) [Русский](https://worthtrail.app/ru/privacy/) Ingen banklogin Ingen Plaid eller bankopplysninger Lokal-først Kun SwiftData & privat iCloud Ingen sporing Ingen reklame eller analyse-SDK-er Din kontroll Krypterte kopier & enkel sletting
+Ikrafttredelsesdato: 27. november 2026 Gjelder for WorthTrail på iPhone, iPad og Mac [English](https://worthtrail.app/privacy/) [简体中文](https://worthtrail.app/zh/privacy/) [繁體中文](https://worthtrail.app/zh-hant/privacy/) [Deutsch](https://worthtrail.app/de/privacy/) [Français](https://worthtrail.app/fr/privacy/) [Español](https://worthtrail.app/es/privacy/) [Italiano](https://worthtrail.app/it/privacy/) [Português](https://worthtrail.app/pt-pt/privacy/) [Nederlands](https://worthtrail.app/nl/privacy/) [Svenska](https://worthtrail.app/sv/privacy/) [Dansk](https://worthtrail.app/da/privacy/) [Norsk](https://worthtrail.app/no/privacy/) [Suomi](https://worthtrail.app/fi/privacy/) [Русский](https://worthtrail.app/ru/privacy/) [日本語](https://worthtrail.app/ja/privacy/) [한국어](https://worthtrail.app/ko/privacy/) [العربية](https://worthtrail.app/ar/privacy/) Ingen banklogin Ingen Plaid eller bankopplysninger Lokal-først Kun SwiftData & privat iCloud Ingen sporing Ingen reklame eller analyse-SDK-er Din kontroll Krypterte kopier & enkel sletting
 
 ## Dataflyt på et øyeblikk
 
@@ -71,4 +71,4 @@ Du fjerner alle lokale data ved å slette WorthTrail fra enheten. Synkroniserte 
 
 Denne erklæringen kan oppdateres ved endringer i appen. Ved spørsmål om personvern kan du bruke [Støttesiden](https://worthtrail.app/no/support/) eller skrive til [support@worthtrail.app](mailto:support@worthtrail.app).
 
-Oppdatert 2026-12-11
+Oppdatert 2026-12-12

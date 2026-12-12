@@ -5,7 +5,7 @@
 # 隱私權政策
 
 WorthTrail 的設計宗旨是讓你的完整淨資產始終留存在你的裝置與個人 iCloud 中，絕不經過開發者伺服器。
-生效日期：2026 年 11 月 27 日 適用於 WorthTrail iPhone、iPad 與 Mac 版 [English](https://worthtrail.app/privacy/) [简体中文](https://worthtrail.app/zh/privacy/) [繁體中文](https://worthtrail.app/zh-hant/privacy/) [Deutsch](https://worthtrail.app/de/privacy/) [Français](https://worthtrail.app/fr/privacy/) [Español](https://worthtrail.app/es/privacy/) [Italiano](https://worthtrail.app/it/privacy/) [Português](https://worthtrail.app/pt-pt/privacy/) [Nederlands](https://worthtrail.app/nl/privacy/) [Svenska](https://worthtrail.app/sv/privacy/) [Dansk](https://worthtrail.app/da/privacy/) [Norsk](https://worthtrail.app/no/privacy/) [Suomi](https://worthtrail.app/fi/privacy/) [Русский](https://worthtrail.app/ru/privacy/) 零銀行登入 不串接 Plaid 或券商帳號 本機優先 僅存本機 SwiftData 與私人 iCloud 零追蹤廣告 無廣告、無第三方分析 SDK 完全掌控 加密本機備份，隨時徹底刪除
+生效日期：2026 年 11 月 27 日 適用於 WorthTrail iPhone、iPad 與 Mac 版 [English](https://worthtrail.app/privacy/) [简体中文](https://worthtrail.app/zh/privacy/) [繁體中文](https://worthtrail.app/zh-hant/privacy/) [Deutsch](https://worthtrail.app/de/privacy/) [Français](https://worthtrail.app/fr/privacy/) [Español](https://worthtrail.app/es/privacy/) [Italiano](https://worthtrail.app/it/privacy/) [Português](https://worthtrail.app/pt-pt/privacy/) [Nederlands](https://worthtrail.app/nl/privacy/) [Svenska](https://worthtrail.app/sv/privacy/) [Dansk](https://worthtrail.app/da/privacy/) [Norsk](https://worthtrail.app/no/privacy/) [Suomi](https://worthtrail.app/fi/privacy/) [Русский](https://worthtrail.app/ru/privacy/) [日本語](https://worthtrail.app/ja/privacy/) [한국어](https://worthtrail.app/ko/privacy/) [العربية](https://worthtrail.app/ar/privacy/) 零銀行登入 不串接 Plaid 或券商帳號 本機優先 僅存本機 SwiftData 與私人 iCloud 零追蹤廣告 無廣告、無第三方分析 SDK 完全掌控 加密本機備份，隨時徹底刪除
 
 ## 資料流向一覽
 
@@ -71,4 +71,4 @@ App 內購買與訂閱全數由 Apple StoreKit 處理。Face ID 與 Touch ID 由
 
 當 App 行為有所變更時，本政策可能隨之更新。如有任何隱私疑問，請透過[支援頁面](https://worthtrail.app/zh-hant/support/)聯絡我們，或寄信至 [support@worthtrail.app](mailto:support@worthtrail.app)。
 
-最後更新 2026-12-11
+最後更新 2026-12-12

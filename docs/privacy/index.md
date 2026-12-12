@@ -5,7 +5,7 @@ Privacy and data handling
 # Privacy Policy
 
 WorthTrail is built so your complete net worth stays on your devices and your personal iCloud—never on a developer server.
-Effective date: November 27, 2026 Applies to WorthTrail for iPhone, iPad, and Mac [English](https://worthtrail.app/privacy/) [简体中文](https://worthtrail.app/zh/privacy/) [繁體中文](https://worthtrail.app/zh-hant/privacy/) [Deutsch](https://worthtrail.app/de/privacy/) [Français](https://worthtrail.app/fr/privacy/) [Español](https://worthtrail.app/es/privacy/) [Italiano](https://worthtrail.app/it/privacy/) [Português](https://worthtrail.app/pt-pt/privacy/) [Nederlands](https://worthtrail.app/nl/privacy/) [Svenska](https://worthtrail.app/sv/privacy/) [Dansk](https://worthtrail.app/da/privacy/) [Norsk](https://worthtrail.app/no/privacy/) [Suomi](https://worthtrail.app/fi/privacy/) [Русский](https://worthtrail.app/ru/privacy/) No bank logins No Plaid or brokerage credentials Local-first SwiftData + private iCloud only No tracking No ads or third-party analytics SDKs Your control Encrypted backups & instant deletion
+Effective date: November 27, 2026 Applies to WorthTrail for iPhone, iPad, and Mac [English](https://worthtrail.app/privacy/) [简体中文](https://worthtrail.app/zh/privacy/) [繁體中文](https://worthtrail.app/zh-hant/privacy/) [Deutsch](https://worthtrail.app/de/privacy/) [Français](https://worthtrail.app/fr/privacy/) [Español](https://worthtrail.app/es/privacy/) [Italiano](https://worthtrail.app/it/privacy/) [Português](https://worthtrail.app/pt-pt/privacy/) [Nederlands](https://worthtrail.app/nl/privacy/) [Svenska](https://worthtrail.app/sv/privacy/) [Dansk](https://worthtrail.app/da/privacy/) [Norsk](https://worthtrail.app/no/privacy/) [Suomi](https://worthtrail.app/fi/privacy/) [Русский](https://worthtrail.app/ru/privacy/) [日本語](https://worthtrail.app/ja/privacy/) [한국어](https://worthtrail.app/ko/privacy/) [العربية](https://worthtrail.app/ar/privacy/) No bank logins No Plaid or brokerage credentials Local-first SwiftData + private iCloud only No tracking No ads or third-party analytics SDKs Your control Encrypted backups & instant deletion
 
 ## Data flow at a glance
 
@@ -71,4 +71,4 @@ You can remove all local data at any time by deleting WorthTrail from your devic
 
 This privacy policy may be updated when app capabilities change. If you have any privacy questions, please reach out via the [Support page](https://worthtrail.app/support/) or email [support@worthtrail.app](mailto:support@worthtrail.app).
 
-Updated 2026-12-11
+Updated 2026-12-12

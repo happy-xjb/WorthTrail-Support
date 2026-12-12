@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>負債・定期預金・積立プラン | WorthTrail MCP</title>
+  <meta name="description" content="「負債・定期預金・積立プラン」ツールの権限、入力引数、戻り値、呼び出し例。">
+  <link rel="canonical" href="https://worthtrail.app/ja/mcp/tools/plans/">
+  <link rel="alternate" hreflang="en" href="https://worthtrail.app/mcp/tools/plans/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/mcp/tools/plans/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://worthtrail.app/zh-hant/mcp/tools/plans/">
+  <link rel="alternate" hreflang="de" href="https://worthtrail.app/de/mcp/tools/plans/">
+  <link rel="alternate" hreflang="fr" href="https://worthtrail.app/fr/mcp/tools/plans/">
+  <link rel="alternate" hreflang="es" href="https://worthtrail.app/es/mcp/tools/plans/">
+  <link rel="alternate" hreflang="it" href="https://worthtrail.app/it/mcp/tools/plans/">
+  <link rel="alternate" hreflang="pt-PT" href="https://worthtrail.app/pt-pt/mcp/tools/plans/">
+  <link rel="alternate" hreflang="nl" href="https://worthtrail.app/nl/mcp/tools/plans/">
+  <link rel="alternate" hreflang="sv" href="https://worthtrail.app/sv/mcp/tools/plans/">
+  <link rel="alternate" hreflang="da" href="https://worthtrail.app/da/mcp/tools/plans/">
+  <link rel="alternate" hreflang="no" href="https://worthtrail.app/no/mcp/tools/plans/">
+  <link rel="alternate" hreflang="fi" href="https://worthtrail.app/fi/mcp/tools/plans/">
+  <link rel="alternate" hreflang="ru" href="https://worthtrail.app/ru/mcp/tools/plans/">
+  <link rel="alternate" hreflang="ja" href="https://worthtrail.app/ja/mcp/tools/plans/">
+  <link rel="alternate" hreflang="ko" href="https://worthtrail.app/ko/mcp/tools/plans/">
+  <link rel="alternate" hreflang="ar" href="https://worthtrail.app/ar/mcp/tools/plans/">
+  <link rel="alternate" hreflang="x-default" href="https://worthtrail.app/mcp/tools/plans/">
+  <link rel="alternate" type="text/markdown" href="https://worthtrail.app/ja/mcp/tools/plans/index.md">
+  <link rel="describedby" href="/ja/llms.txt">
+  <script src="/assets/site-language.js" defer></script>
+  <link rel="icon" type="image/png" href="/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="負債・定期預金・積立プラン | WorthTrail MCP">
+  <meta property="og:description" content="「負債・定期預金・積立プラン」ツールの権限、入力引数、戻り値、呼び出し例。">
+  <meta property="og:url" content="https://worthtrail.app/ja/mcp/tools/plans/">
+  <meta property="og:image" content="https://worthtrail.app/assets/share.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WorthTrail">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="負債・定期預金・積立プラン | WorthTrail MCP">
+  <meta name="twitter:description" content="「負債・定期預金・積立プラン」ツールの権限、入力引数、戻り値、呼び出し例。">
+  <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
+  <meta name="twitter:image:alt" content="WorthTrail">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "負債・定期預金・積立プラン",
+      "description": "「負債・定期預金・積立プラン」ツールの権限、入力引数、戻り値、呼び出し例。",
+      "inLanguage": "ja",
+      "@id": "https://worthtrail.app/ja/mcp/tools/plans/#article",
+      "mainEntityOfPage": {
+        "@id": "https://worthtrail.app/ja/mcp/tools/plans/#page"
+      },
+      "author": {
+        "@id": "https://worthtrail.app/#publisher"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      },
+      "datePublished": "2026-12-12",
+      "dateModified": "2026-12-12"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "概要",
+          "item": "https://worthtrail.app/ja/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "ローカル MCP",
+          "item": "https://worthtrail.app/ja/mcp/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "MCP ツールリファレンス",
+          "item": "https://worthtrail.app/ja/mcp/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "負債・定期預金・積立プラン",
+          "item": "https://worthtrail.app/ja/mcp/tools/plans/"
+        }
+      ],
+      "@id": "https://worthtrail.app/ja/mcp/tools/plans/#breadcrumbs"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://worthtrail.app/ja/mcp/tools/plans/#page",
+      "url": "https://worthtrail.app/ja/mcp/tools/plans/",
+      "name": "負債・定期預金・積立プラン | WorthTrail MCP",
+      "description": "「負債・定期預金・積立プラン」ツールの権限、入力引数、戻り値、呼び出し例。",
+      "inLanguage": "ja",
+      "isPartOf": {
+        "@id": "https://worthtrail.app/#website"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      },
+      "breadcrumb": {
+        "@id": "https://worthtrail.app/ja/mcp/tools/plans/#breadcrumbs"
+      },
+      "datePublished": "2026-12-12",
+      "dateModified": "2026-12-12"
+    }
+  ]
+}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="/ja/">
+        <img src="/assets/icon-192.png" alt="WorthTrail アイコン" width="28" height="28">
+        <span>WorthTrail</span>
+      </a>
+      <nav class="nav-links" aria-label="メインナビゲーション">
+        <a href="/ja/">概要</a>
+        <a href="/ja/faq/">FAQ</a>
+        <a href="/ja/vs/">比較</a>
+        <a href="/ja/mcp/">ローカル MCP</a>
+        <a href="/ja/support/">サポート</a>
+        <a href="/ja/privacy/">プライバシー</a>
+        <a href="/ja/changelog/">リリース履歴</a>
+        <details class="lang-menu">
+          <summary aria-label="言語">JA &#9662;</summary>
+          <div class="lang-menu-panel">
+            <a href="/mcp/tools/plans/" data-site-language="en"><span>English</span><span class="lang-code">EN</span></a>
+            <a href="/zh/mcp/tools/plans/" data-site-language="zh-Hans"><span>简体中文</span><span class="lang-code">简中</span></a>
+            <a href="/zh-hant/mcp/tools/plans/" data-site-language="zh-Hant"><span>繁體中文</span><span class="lang-code">繁中</span></a>
+            <a href="/de/mcp/tools/plans/" data-site-language="de"><span>Deutsch</span><span class="lang-code">DE</span></a>
+            <a href="/fr/mcp/tools/plans/" data-site-language="fr"><span>Français</span><span class="lang-code">FR</span></a>
+            <a href="/es/mcp/tools/plans/" data-site-language="es"><span>Español</span><span class="lang-code">ES</span></a>
+            <a href="/it/mcp/tools/plans/" data-site-language="it"><span>Italiano</span><span class="lang-code">IT</span></a>
+            <a href="/pt-pt/mcp/tools/plans/" data-site-language="pt-PT"><span>Português</span><span class="lang-code">PT</span></a>
+            <a href="/nl/mcp/tools/plans/" data-site-language="nl"><span>Nederlands</span><span class="lang-code">NL</span></a>
+            <a href="/sv/mcp/tools/plans/" data-site-language="sv"><span>Svenska</span><span class="lang-code">SV</span></a>
+            <a href="/da/mcp/tools/plans/" data-site-language="da"><span>Dansk</span><span class="lang-code">DA</span></a>
+            <a href="/no/mcp/tools/plans/" data-site-language="no"><span>Norsk</span><span class="lang-code">NO</span></a>
+            <a href="/fi/mcp/tools/plans/" data-site-language="fi"><span>Suomi</span><span class="lang-code">FI</span></a>
+            <a href="/ru/mcp/tools/plans/" data-site-language="ru"><span>Русский</span><span class="lang-code">RU</span></a>
+            <a href="/ja/mcp/tools/plans/" data-site-language="ja" aria-current="true"><span>日本語</span><span class="lang-code">JA</span></a>
+            <a href="/ko/mcp/tools/plans/" data-site-language="ko"><span>한국어</span><span class="lang-code">KO</span></a>
+            <a href="/ar/mcp/tools/plans/" data-site-language="ar"><span>العربية</span><span class="lang-code">AR</span></a>
+          </div>
+        </details>
+        <a class="nav-cta" href="https://apps.apple.com/jp/app/id6777620163" rel="noopener">App Store</a>
+      </nav>
+      <details class="mobile-nav">
+        <summary>メニュー</summary>
+        <div class="mobile-menu-panel">
+          <a href="/ja/">概要</a>
+          <a href="/ja/faq/">よくある質問</a>
+          <a href="/ja/vs/">他社アプリ比較</a>
+          <a href="/ja/mcp/">ローカル MCP サーバー</a>
+          <a href="/ja/support/">サポート</a>
+          <a href="/ja/privacy/">プライバシーポリシー</a>
+          <a href="/ja/changelog/">リリース履歴</a>
+          <details class="mobile-lang">
+            <summary>言語 · 日本語</summary>
+            <div class="mobile-lang-grid">
+              <a href="/mcp/tools/plans/" data-site-language="en">English</a>
+              <a href="/zh/mcp/tools/plans/" data-site-language="zh-Hans">简体中文</a>
+              <a href="/zh-hant/mcp/tools/plans/" data-site-language="zh-Hant">繁體中文</a>
+              <a href="/de/mcp/tools/plans/" data-site-language="de">Deutsch</a>
+              <a href="/fr/mcp/tools/plans/" data-site-language="fr">Français</a>
+              <a href="/es/mcp/tools/plans/" data-site-language="es">Español</a>
+              <a href="/it/mcp/tools/plans/" data-site-language="it">Italiano</a>
+              <a href="/pt-pt/mcp/tools/plans/" data-site-language="pt-PT">Português</a>
+              <a href="/nl/mcp/tools/plans/" data-site-language="nl">Nederlands</a>
+              <a href="/sv/mcp/tools/plans/" data-site-language="sv">Svenska</a>
+              <a href="/da/mcp/tools/plans/" data-site-language="da">Dansk</a>
+              <a href="/no/mcp/tools/plans/" data-site-language="no">Norsk</a>
+              <a href="/fi/mcp/tools/plans/" data-site-language="fi">Suomi</a>
+              <a href="/ru/mcp/tools/plans/" data-site-language="ru">Русский</a>
+              <a href="/ja/mcp/tools/plans/" data-site-language="ja" aria-current="true">日本語</a>
+              <a href="/ko/mcp/tools/plans/" data-site-language="ko">한국어</a>
+              <a href="/ar/mcp/tools/plans/" data-site-language="ar">العربية</a>
+            </div>
+          </details>
+          <a class="btn btn-primary" href="https://apps.apple.com/jp/app/id6777620163" rel="noopener">App Store でダウンロード</a>
+        </div>
+      </details>
+    </div>
+  </header>
+<div class="container-narrow crumbs"><a href="/ja/">概要</a> / <a href="/ja/mcp/">ローカル MCP</a> / <a href="/ja/mcp/tools/">MCP ツールリファレンス</a> / <span aria-current="page">負債・定期預金・積立プラン</span></div>
+<main>
+  <header class="hero"><div class="hero-compact">
+    <h1>負債・定期預金・積立プラン</h1>
+    <p class="lead">「負債・定期預金・積立プラン」ツールの権限、入力引数、戻り値、呼び出し例。 v1.4.69 で検証済み。<a href="/ja/mcp/tools/#protocol">共通の権限・応答・エラー・再試行ルール</a>を確認してください。</p>
+  </div></header>
+  <div class="page-sections container-narrow"><section><h2>このページのツール</h2><ul class="tool-index"><li><a href="#add_liability"><code>add_liability</code></a></li><li><a href="#delete_liability"><code>delete_liability</code></a></li><li><a href="#list_liability_transactions"><code>list_liability_transactions</code></a></li><li><a href="#list_plan_occurrences"><code>list_plan_occurrences</code></a></li><li><a href="#list_recurring_plans"><code>list_recurring_plans</code></a></li><li><a href="#list_term_deposit_events"><code>list_term_deposit_events</code></a></li><li><a href="#list_term_deposits"><code>list_term_deposits</code></a></li><li><a href="#open_term_deposit"><code>open_term_deposit</code></a></li><li><a href="#record_liability_increase"><code>record_liability_increase</code></a></li><li><a href="#record_liability_repayment"><code>record_liability_repayment</code></a></li><li><a href="#save_investment_plan"><code>save_investment_plan</code></a></li><li><a href="#save_repayment_plan"><code>save_repayment_plan</code></a></li><li><a href="#set_liability_balance"><code>set_liability_balance</code></a></li><li><a href="#set_plan_state"><code>set_plan_state</code></a></li><li><a href="#settle_term_deposit"><code>settle_term_deposit</code></a></li><li><a href="#update_liability"><code>update_liability</code></a></li></ul></section><section id="add_liability" class="tool"><h2><code>add_liability</code></h2><p>書き込み · 記録権限とプレビュー確認が必要</p><p>開始残高と通貨を指定した負債の作成をプレビューします。</p><p>戻り値フィールド（該当分） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">引数</th><th scope="col">型と必須区分</th><th scope="col">意味・既定値・制約</th></tr></thead><tbody><tr><th scope="row"><code>balance</code></th><td>number<br>必須</td><td>借入残高（完済済みのクレジットカードや与信枠は 0 可）。<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>currency</code></th><td>string<br>必須</td><td>ISO 通貨コード。</td></tr><tr><th scope="row"><code>name</code></th><td>string<br>必須</td><td>負債名。<div class="parameter-rule">maxLength = 100 / minLength = 1</div></td></tr><tr><th scope="row"><code>date</code></th><td>string<br>任意</td><td>発生日時。ISO 8601（オフセットなしは端末ローカル時刻）または YYYY-MM-DD（当日正午）。既定は現在時刻、未来日時は不可。</td></tr><tr><th scope="row"><code>notes</code></th><td>string<br>任意</td><td>WorthTrail に表示される任意のメモ。<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>tags</code></th><td>object<br>任意</td><td>list_tags の名前または ID による {&quot;タググループ&quot;: &quot;タグ&quot;} 形式の任意タグ。null で解除、省略グループは維持。未作成のグループ・タグは先に save_tag_group で作成します。<div class="parameter-rule">additionalProperties = {&quot;type&quot;: [&quot;string&quot;, &quot;null&quot;]}</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>任意</td><td>本ツールのプレビューで返された確認コード。プレビュー取得時は省略します。</td></tr></tbody></table></div><h3>呼び出し例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;add_liability&quot;,
+  &quot;arguments&quot;: {
+    &quot;name&quot;: &quot;Loan&quot;,
+    &quot;currency&quot;: &quot;USD&quot;,
+    &quot;balance&quot;: 10000
+  }
+}</code></pre></section>
+<section id="delete_liability" class="tool"><h2><code>delete_liability</code></h2><p>書き込み · 記録権限とプレビュー確認が必要</p><p>負債とその明細・自動返済プランの完全削除をプレビューします。</p><p>戻り値フィールド（該当分） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">引数</th><th scope="col">型と必須区分</th><th scope="col">意味・既定値・制約</th></tr></thead><tbody><tr><th scope="row"><code>liability_id</code></th><td>string<br>必須</td><td>list_liabilities から取得。</td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>任意</td><td>本ツールのプレビューで返された確認コード。プレビュー取得時は省略します。</td></tr></tbody></table></div><h3>呼び出し例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;delete_liability&quot;,
+  &quot;arguments&quot;: {
+    &quot;liability_id&quot;: &quot;00000000-0000-4000-8000-000000000005&quot;
+  }
+}</code></pre></section>
+<section id="list_liability_transactions" class="tool"><h2><code>list_liability_transactions</code></h2><p>読み取り · Agent Access 有効・アプリロック解除時</p><p>負債残高と、返済・増加・残高補正の履歴を返します。</p><p>戻り値フィールド（該当分） · <code>liability</code> · <code>balance</code> · <code>state</code> · <code>transactions</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">引数</th><th scope="col">型と必須区分</th><th scope="col">意味・既定値・制約</th></tr></thead><tbody><tr><th scope="row"><code>liability_id</code></th><td>string<br>必須</td><td>list_liabilities から取得。</td></tr><tr><th scope="row"><code>limit</code></th><td>integer<br>任意</td><td>既定は 50。<div class="parameter-rule">maximum = 500 / minimum = 1</div></td></tr></tbody></table></div><h3>呼び出し例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;list_liability_transactions&quot;,
+  &quot;arguments&quot;: {
+    &quot;liability_id&quot;: &quot;00000000-0000-4000-8000-000000000005&quot;
+  }
+}</code></pre></section>
+<section id="list_plan_occurrences" class="tool"><h2><code>list_plan_occurrences</code></h2><p>読み取り · Agent Access 有効・アプリロック解除時</p><p>積立・返済プランの実行履歴をページ送りで返します。</p><p>戻り値フィールド（該当分） · <code>runs</code> · <code>next_offset</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">引数</th><th scope="col">型と必須区分</th><th scope="col">意味・既定値・制約</th></tr></thead><tbody><tr><th scope="row"><code>end_date</code></th><td>string<br>任意</td><td>予定日がこの日以前。<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>limit</code></th><td>integer<br>任意</td><td>既定は 200。<div class="parameter-rule">maximum = 5000 / minimum = 1</div></td></tr><tr><th scope="row"><code>offset</code></th><td>integer<br>任意</td><td>次ページ取得用にスキップする行数。既定は 0。<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>plan_id</code></th><td>string<br>任意</td><td>list_recurring_plans のこのプランの実行履歴のみ。</td></tr><tr><th scope="row"><code>plan_kind</code></th><td>string<br>任意</td><td><div class="parameter-rule">investment · repayment</div></td></tr><tr><th scope="row"><code>start_date</code></th><td>string<br>任意</td><td>予定日がこの日以降。<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr></tbody></table></div><h3>呼び出し例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;list_plan_occurrences&quot;,
+  &quot;arguments&quot;: {
+    &quot;limit&quot;: 20
+  }
+}</code></pre></section>
+<section id="list_recurring_plans" class="tool"><h2><code>list_recurring_plans</code></h2><p>読み取り · Agent Access 有効・アプリロック解除時</p><p>積立投資プランと返済プランを返します。任意で終了済みプランも含められます。</p><p>戻り値フィールド（該当分） · <code>plans</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">引数</th><th scope="col">型と必須区分</th><th scope="col">意味・既定値・制約</th></tr></thead><tbody><tr><th scope="row"><code>include_ended</code></th><td>boolean<br>任意</td><td>終了済みプランも含めます。既定は false。</td></tr></tbody></table></div><h3>呼び出し例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;list_recurring_plans&quot;,
+  &quot;arguments&quot;: {
+    &quot;include_ended&quot;: true
+  }
+}</code></pre></section>
+<section id="list_term_deposit_events" class="tool"><h2><code>list_term_deposit_events</code></h2><p>読み取り · Agent Access 有効・アプリロック解除時</p><p>利息付与や決済を含む定期預金のライフサイクル履歴をページ送りで返します。</p><p>戻り値フィールド（該当分） · <code>events</code> · <code>next_offset</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">引数</th><th scope="col">型と必須区分</th><th scope="col">意味・既定値・制約</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>任意</td><td>この定期預金のイベントのみ。</td></tr><tr><th scope="row"><code>limit</code></th><td>integer<br>任意</td><td>既定は 200。<div class="parameter-rule">maximum = 5000 / minimum = 1</div></td></tr><tr><th scope="row"><code>offset</code></th><td>integer<br>任意</td><td>次ページ取得用にスキップする行数。既定は 0。<div class="parameter-rule">minimum = 0</div></td></tr></tbody></table></div><h3>呼び出し例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;list_term_deposit_events&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;
+  }
+}</code></pre></section>
+<section id="list_term_deposits" class="tool"><h2><code>list_term_deposits</code></h2><p>読み取り · Agent Access 有効・アプリロック解除時</p><p>定期預金の元本、金利、満期日、決済設定を返します。</p><p>戻り値フィールド（該当分） · <code>term_deposits</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">引数</th><th scope="col">型と必須区分</th><th scope="col">意味・既定値・制約</th></tr></thead><tbody><tr><th scope="row"><code>include_closed</code></th><td>boolean<br>任意</td><td>満期・解約・継続済みの定期預金も含めます。既定は false。</td></tr></tbody></table></div><h3>呼び出し例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;list_term_deposits&quot;,
+  &quot;arguments&quot;: {}
+}</code></pre></section>
+<section id="open_term_deposit" class="tool"><h2><code>open_term_deposit</code></h2><p>書き込み · 記録権限とプレビュー確認が必要</p><p>定期預金の開設をプレビューします。期間または満期日と、小数の年利率を指定します。</p><p>戻り値フィールド（該当分） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">引数</th><th scope="col">型と必須区分</th><th scope="col">意味・既定値・制約</th></tr></thead><tbody><tr><th scope="row"><code>annual_rate</code></th><td>number<br>必須</td><td>名目年利率（小数）。例: 0.0215 は 2.15%。<div class="parameter-rule">maximum = 1 / minimum = 0</div></td></tr><tr><th scope="row"><code>currency</code></th><td>string<br>必須</td><td>ISO 通貨コード。</td></tr><tr><th scope="row"><code>name</code></th><td>string<br>必須</td><td>商品名。<div class="parameter-rule">maxLength = 100 / minLength = 1</div></td></tr><tr><th scope="row"><code>principal</code></th><td>number<br>必須</td><td><div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>at_maturity</code></th><td>string<br>任意</td><td>既定は confirm_manually（満期時にユーザーが金額を確認）。<div class="parameter-rule">confirm_manually · pay_out_automatically · renew_automatically</div></td></tr><tr><th scope="row"><code>cash_account_id</code></th><td>string<br>任意</td><td>元本の出金元となる任意の現金口座。</td></tr><tr><th scope="row"><code>institution</code></th><td>string<br>任意</td><td>任意の銀行または金融機関名。<div class="parameter-rule">maxLength = 100</div></td></tr><tr><th scope="row"><code>interest_destination</code></th><td>string<br>任意</td><td>利息の受取先。cash_account 指定時は payout_cash_account_id が必須。既定は add_to_deposit。<div class="parameter-rule">add_to_deposit · cash_account · external</div></td></tr><tr><th scope="row"><code>interest_frequency</code></th><td>string<br>任意</td><td>既定は at_maturity（満期時受取）。<div class="parameter-rule">at_maturity · monthly · quarterly · semiannual · annual</div></td></tr><tr><th scope="row"><code>maturity_date</code></th><td>string<br>任意</td><td><div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>notes</code></th><td>string<br>任意</td><td>WorthTrail に表示される任意のメモ。<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>payout_cash_account_id</code></th><td>string<br>任意</td><td>利息および満期償還金を受け取る現金口座。</td></tr><tr><th scope="row"><code>start_date</code></th><td>string<br>任意</td><td>YYYY-MM-DD。既定は本日、未来日は不可。<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>tags</code></th><td>object<br>任意</td><td>list_tags の名前または ID による {&quot;タググループ&quot;: &quot;タグ&quot;} 形式の任意タグ。null で解除、省略グループは維持。未作成のグループ・タグは先に save_tag_group で作成します。<div class="parameter-rule">additionalProperties = {&quot;type&quot;: [&quot;string&quot;, &quot;null&quot;]}</div></td></tr><tr><th scope="row"><code>term_days</code></th><td>integer<br>任意</td><td><div class="parameter-rule">maximum = 18250 / minimum = 1</div></td></tr><tr><th scope="row"><code>term_months</code></th><td>integer<br>任意</td><td><div class="parameter-rule">maximum = 600 / minimum = 1</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>任意</td><td>本ツールのプレビューで返された確認コード。プレビュー取得時は省略します。</td></tr></tbody></table></div><h3>呼び出し例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;open_term_deposit&quot;,
+  &quot;arguments&quot;: {
+    &quot;name&quot;: &quot;Six-month deposit&quot;,
+    &quot;currency&quot;: &quot;USD&quot;,
+    &quot;principal&quot;: 1000,
+    &quot;annual_rate&quot;: 0.02,
+    &quot;term_months&quot;: 6
+  }
+}</code></pre></section>
+<section id="record_liability_increase" class="tool"><h2><code>record_liability_increase</code></h2><p>書き込み · 記録権限とプレビュー確認が必要</p><p>既存負債を正の金額で増加させる操作をプレビューします。</p><p>戻り値フィールド（該当分） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">引数</th><th scope="col">型と必須区分</th><th scope="col">意味・既定値・制約</th></tr></thead><tbody><tr><th scope="row"><code>amount</code></th><td>number<br>必須</td><td>負債に追加する金額。<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>liability_id</code></th><td>string<br>必須</td><td>list_liabilities から取得した有効な負債。</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>任意</td><td>発生日時。ISO 8601（オフセットなしは端末ローカル時刻）または YYYY-MM-DD（当日正午）。既定は現在時刻、未来日時は不可。</td></tr><tr><th scope="row"><code>note</code></th><td>string<br>任意</td><td>WorthTrail に表示される任意のメモ。<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>任意</td><td>本ツールのプレビューで返された確認コード。プレビュー取得時は省略します。</td></tr></tbody></table></div><h3>呼び出し例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_liability_increase&quot;,
+  &quot;arguments&quot;: {
+    &quot;liability_id&quot;: &quot;00000000-0000-4000-8000-000000000005&quot;,
+    &quot;amount&quot;: 250
+  }
+}</code></pre></section>
+<section id="record_liability_repayment" class="tool"><h2><code>record_liability_repayment</code></h2><p>書き込み · 記録権限とプレビュー確認が必要</p><p>返済および任意の現金口座からの出金をプレビューします。</p><p>戻り値フィールド（該当分） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">引数</th><th scope="col">型と必須区分</th><th scope="col">意味・既定値・制約</th></tr></thead><tbody><tr><th scope="row"><code>amount</code></th><td>number<br>必須</td><td>返済額（借入残高以下）。<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>liability_id</code></th><td>string<br>必須</td><td>list_liabilities から取得した有効な負債。</td></tr><tr><th scope="row"><code>cash_account_id</code></th><td>string<br>任意</td><td>返済資金の出金元となる任意の現金口座。</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>任意</td><td>発生日時。ISO 8601（オフセットなしは端末ローカル時刻）または YYYY-MM-DD（当日正午）。既定は現在時刻、未来日時は不可。</td></tr><tr><th scope="row"><code>note</code></th><td>string<br>任意</td><td>WorthTrail に表示される任意のメモ。<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>任意</td><td>本ツールのプレビューで返された確認コード。プレビュー取得時は省略します。</td></tr></tbody></table></div><h3>呼び出し例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_liability_repayment&quot;,
+  &quot;arguments&quot;: {
+    &quot;liability_id&quot;: &quot;00000000-0000-4000-8000-000000000005&quot;,
+    &quot;amount&quot;: 200
+  }
+}</code></pre></section>
+<section id="save_investment_plan" class="tool"><h2><code>save_investment_plan</code></h2><p>書き込み · 記録権限とプレビュー確認が必要</p><p>積立投資プランの新規作成または更新をプレビューします。新規時は対象銘柄と金額または数量が必要です。</p><p>戻り値フィールド（該当分） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">引数</th><th scope="col">型と必須区分</th><th scope="col">意味・既定値・制約</th></tr></thead><tbody><tr><th scope="row"><code>amount</code></th><td>number<br>任意</td><td>1 回あたりの買付金額（fixed_quantity の場合は数量）。新規プランでは必須。<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>amount_mode</code></th><td>string<br>任意</td><td>定額投資（既定）または定量買付を選択。<div class="parameter-rule">fixed_amount · fixed_quantity</div></td></tr><tr><th scope="row"><code>asset_id</code></th><td>string<br>任意</td><td>買付対象銘柄（list_positions から取得）。新規プランでは必須。</td></tr><tr><th scope="row"><code>cash_account_id</code></th><td>string<br>任意</td><td>支払元となる同通貨の任意現金口座。編集時に null で解除。</td></tr><tr><th scope="row"><code>day_of_month</code></th><td>integer<br>任意</td><td>毎月プランの実行日。日数が短い月は月末。既定は開始日の日付。<div class="parameter-rule">maximum = 31 / minimum = 1</div></td></tr><tr><th scope="row"><code>end_date</code></th><td>string | null<br>任意</td><td>任意の終了日（YYYY-MM-DD）。編集時に null で解除。</td></tr><tr><th scope="row"><code>fixed_price</code></th><td>number<br>任意</td><td>市場価格の代わりに毎回使用する固定買付価格。手動評価資産では必須。<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>frequency</code></th><td>string<br>任意</td><td>新規プランでは必須。<div class="parameter-rule">daily · weekly · biweekly · monthly</div></td></tr><tr><th scope="row"><code>plan_id</code></th><td>string<br>任意</td><td>編集対象のプラン（list_recurring_plans から取得）。</td></tr><tr><th scope="row"><code>start_date</code></th><td>string<br>任意</td><td>開始日（YYYY-MM-DD、本日以降）。新規プランの既定は本日。<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>time</code></th><td>string<br>任意</td><td>ローカル時刻 HH:mm。既定は 09:00。<div class="parameter-rule">pattern = &quot;^\\d{2}:\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>weekday</code></th><td>integer<br>任意</td><td>毎週・隔週プランの曜日（1=日曜 … 7=土曜）。既定は開始日の曜日。<div class="parameter-rule">maximum = 7 / minimum = 1</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>任意</td><td>本ツールのプレビューで返された確認コード。プレビュー取得時は省略します。</td></tr></tbody></table></div><h3>呼び出し例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;save_investment_plan&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;,
+    &quot;amount&quot;: 100,
+    &quot;frequency&quot;: &quot;monthly&quot;
+  }
+}</code></pre></section>
+<section id="save_repayment_plan" class="tool"><h2><code>save_repayment_plan</code></h2><p>書き込み · 記録権限とプレビュー確認が必要</p><p>返済プランの新規作成または更新をプレビューします。新規時は対象負債と返済額が必要です。</p><p>戻り値フィールド（該当分） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">引数</th><th scope="col">型と必須区分</th><th scope="col">意味・既定値・制約</th></tr></thead><tbody><tr><th scope="row"><code>allows_negative_cash</code></th><td>boolean<br>任意</td><td>現金口座がマイナスになっても返済を継続するか。既定は false。</td></tr><tr><th scope="row"><code>amount</code></th><td>number<br>任意</td><td>1 回あたりの返済額。新規プランでは必須。<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>cash_account_id</code></th><td>string<br>任意</td><td>支払元となる同通貨の任意現金口座。編集時に null で解除。</td></tr><tr><th scope="row"><code>day_of_month</code></th><td>integer<br>任意</td><td>毎月プランの実行日。日数が短い月は月末。既定は開始日の日付。<div class="parameter-rule">maximum = 31 / minimum = 1</div></td></tr><tr><th scope="row"><code>end_date</code></th><td>string | null<br>任意</td><td>任意の終了日（YYYY-MM-DD）。編集時に null で解除。</td></tr><tr><th scope="row"><code>frequency</code></th><td>string<br>任意</td><td>新規プランでは必須。<div class="parameter-rule">daily · weekly · biweekly · monthly</div></td></tr><tr><th scope="row"><code>liability_id</code></th><td>string<br>任意</td><td>list_liabilities から取得。新規プランでは必須。</td></tr><tr><th scope="row"><code>plan_id</code></th><td>string<br>任意</td><td>編集対象のプラン（list_recurring_plans から取得）。</td></tr><tr><th scope="row"><code>start_date</code></th><td>string<br>任意</td><td>開始日（YYYY-MM-DD、本日以降）。新規プランの既定は本日。<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>time</code></th><td>string<br>任意</td><td>ローカル時刻 HH:mm。既定は 09:00。<div class="parameter-rule">pattern = &quot;^\\d{2}:\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>weekday</code></th><td>integer<br>任意</td><td>毎週・隔週プランの曜日（1=日曜 … 7=土曜）。既定は開始日の曜日。<div class="parameter-rule">maximum = 7 / minimum = 1</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>任意</td><td>本ツールのプレビューで返された確認コード。プレビュー取得時は省略します。</td></tr></tbody></table></div><h3>呼び出し例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;save_repayment_plan&quot;,
+  &quot;arguments&quot;: {
+    &quot;liability_id&quot;: &quot;00000000-0000-4000-8000-000000000005&quot;,
+    &quot;amount&quot;: 200,
+    &quot;frequency&quot;: &quot;monthly&quot;
+  }
+}</code></pre></section>
+<section id="set_liability_balance" class="tool"><h2><code>set_liability_balance</code></h2><p>書き込み · 記録権限とプレビュー確認が必要</p><p>実際の借入残高への補正をプレビューします。</p><p>戻り値フィールド（該当分） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">引数</th><th scope="col">型と必須区分</th><th scope="col">意味・既定値・制約</th></tr></thead><tbody><tr><th scope="row"><code>balance</code></th><td>number<br>必須</td><td>その日付時点の借入残高。<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>liability_id</code></th><td>string<br>必須</td><td>list_liabilities から取得。</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>任意</td><td>発生日時。ISO 8601（オフセットなしは端末ローカル時刻）または YYYY-MM-DD（当日正午）。既定は現在時刻、未来日時は不可。</td></tr><tr><th scope="row"><code>note</code></th><td>string<br>任意</td><td>WorthTrail に表示される任意のメモ。<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>任意</td><td>本ツールのプレビューで返された確認コード。プレビュー取得時は省略します。</td></tr></tbody></table></div><h3>呼び出し例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;set_liability_balance&quot;,
+  &quot;arguments&quot;: {
+    &quot;liability_id&quot;: &quot;00000000-0000-4000-8000-000000000005&quot;,
+    &quot;balance&quot;: 8500
+  }
+}</code></pre></section>
+<section id="set_plan_state" class="tool"><h2><code>set_plan_state</code></h2><p>書き込み · 記録権限とプレビュー確認が必要</p><p>定期プランの一時停止、再開、終了をプレビューします。</p><p>戻り値フィールド（該当分） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">引数</th><th scope="col">型と必須区分</th><th scope="col">意味・既定値・制約</th></tr></thead><tbody><tr><th scope="row"><code>plan_id</code></th><td>string<br>必須</td><td>list_recurring_plans から取得。</td></tr><tr><th scope="row"><code>state</code></th><td>string<br>必須</td><td><div class="parameter-rule">paused · active · ended</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>任意</td><td>本ツールのプレビューで返された確認コード。プレビュー取得時は省略します。</td></tr></tbody></table></div><h3>呼び出し例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;set_plan_state&quot;,
+  &quot;arguments&quot;: {
+    &quot;plan_id&quot;: &quot;00000000-0000-4000-8000-000000000007&quot;,
+    &quot;state&quot;: &quot;paused&quot;
+  }
+}</code></pre></section>
+<section id="settle_term_deposit" class="tool"><h2><code>settle_term_deposit</code></h2><p>書き込み · 記録権限とプレビュー確認が必要</p><p>満期決済または中途解約をプレビューします。一部解約時は元本額が必要です。</p><p>戻り値フィールド（該当分） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">引数</th><th scope="col">型と必須区分</th><th scope="col">意味・既定値・制約</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>必須</td><td>list_term_deposits から取得した定期預金の asset_id。</td></tr><tr><th scope="row"><code>kind</code></th><td>string<br>必須</td><td><div class="parameter-rule">maturity · full_withdrawal · partial_withdrawal</div></td></tr><tr><th scope="row"><code>cash_account_id</code></th><td>string<br>任意</td><td>資金を受け取る同通貨の任意の現金口座。</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>任意</td><td>発生日時。ISO 8601（オフセットなしは端末ローカル時刻）または YYYY-MM-DD（当日正午）。既定は現在時刻、未来日時は不可。</td></tr><tr><th scope="row"><code>fee</code></th><td>number<br>任意</td><td><div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>interest</code></th><td>number<br>任意</td><td>同時に受け取った利息。<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>note</code></th><td>string<br>任意</td><td>WorthTrail に表示される任意のメモ。<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>penalty</code></th><td>number<br>任意</td><td>中途解約違約金（該当する場合）。<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>principal</code></th><td>number<br>任意</td><td>引き出す元本額。既定は全額。partial_withdrawal では必須。<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>任意</td><td>本ツールのプレビューで返された確認コード。プレビュー取得時は省略します。</td></tr></tbody></table></div><h3>呼び出し例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;settle_term_deposit&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;,
+    &quot;kind&quot;: &quot;partial_withdrawal&quot;,
+    &quot;principal&quot;: 100
+  }
+}</code></pre></section>
+<section id="update_liability" class="tool"><h2><code>update_liability</code></h2><p>書き込み · 記録権限とプレビュー確認が必要</p><p>負債の名前、開始日、メモ、タグの編集をプレビューします。</p><p>戻り値フィールド（該当分） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">引数</th><th scope="col">型と必須区分</th><th scope="col">意味・既定値・制約</th></tr></thead><tbody><tr><th scope="row"><code>liability_id</code></th><td>string<br>必須</td><td>list_liabilities から取得。</td></tr><tr><th scope="row"><code>name</code></th><td>string<br>任意</td><td>新しい名前。<div class="parameter-rule">maxLength = 100 / minLength = 1</div></td></tr><tr><th scope="row"><code>notes</code></th><td>string<br>任意</td><td>WorthTrail に表示される任意のメモ。<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>start_date</code></th><td>string<br>任意</td><td>期首残高の開始日時（ISO 8601 または YYYY-MM-DD で正午）。省略時は維持。現在時刻、初回明細、自動返済開始日より後にはできません。</td></tr><tr><th scope="row"><code>tags</code></th><td>object<br>任意</td><td>list_tags の名前または ID による {&quot;タググループ&quot;: &quot;タグ&quot;} 形式の任意タグ。null で解除、省略グループは維持。未作成のグループ・タグは先に save_tag_group で作成します。<div class="parameter-rule">additionalProperties = {&quot;type&quot;: [&quot;string&quot;, &quot;null&quot;]}</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>任意</td><td>本ツールのプレビューで返された確認コード。プレビュー取得時は省略します。</td></tr></tbody></table></div><h3>呼び出し例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;update_liability&quot;,
+  &quot;arguments&quot;: {
+    &quot;liability_id&quot;: &quot;00000000-0000-4000-8000-000000000005&quot;,
+    &quot;name&quot;: &quot;Home loan&quot;
+  }
+}</code></pre></section><section><h2>関連ガイド</h2><ul><li><a href="/ja/mcp/tools/">WorthTrail MCP ツールリファレンス</a></li><li><a href="/ja/mcp/">MCP でポートフォリオを確認し投資取引を記録</a></li><li><a href="/ja/changelog/">リリース履歴</a></li></ul></section>
+    <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/jp/app/id6777620163">App Store でダウンロード</a></p>
+  </div>
+<p class="page-updated container-narrow">更新日 <time datetime="2026-12-12">2026-12-12</time></p>
+</main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://apps.apple.com/jp/app/id6777620163" rel="noopener">App Store</a>
+        <a href="/ja/">概要</a>
+        <a href="/ja/faq/">FAQ</a>
+        <a href="/ja/vs/">比較</a>
+        <a href="/ja/mcp/">ローカル MCP</a>
+        <a href="/ja/privacy/">プライバシーポリシー</a>
+        <a href="/ja/support/">サポート</a>
+        <a href="/ja/guides/">ガイド</a>
+        <a href="/ja/mcp/tools/">MCP ツールリファレンス</a>
+        <a href="/ja/changelog/">リリース履歴</a>
+        <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
+      </div>
+      <p class="disclaimer">WorthTrail は個人の資産記録と分析のみを目的としており、投資助言を行うものではありません。市場データは遅延・不完全・不正確な場合があります。正確な数値は各金融機関の公式明細をご確認ください。</p>
+    </div>
+  </footer>
+</body></html>

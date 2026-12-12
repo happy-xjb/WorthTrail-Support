@@ -20,6 +20,9 @@
   <link rel="alternate" hreflang="no" href="https://worthtrail.app/no/mcp/">
   <link rel="alternate" hreflang="fi" href="https://worthtrail.app/fi/mcp/">
   <link rel="alternate" hreflang="ru" href="https://worthtrail.app/ru/mcp/">
+  <link rel="alternate" hreflang="ja" href="https://worthtrail.app/ja/mcp/">
+  <link rel="alternate" hreflang="ko" href="https://worthtrail.app/ko/mcp/">
+  <link rel="alternate" hreflang="ar" href="https://worthtrail.app/ar/mcp/">
   <link rel="alternate" hreflang="x-default" href="https://worthtrail.app/mcp/">
   <link rel="alternate" type="text/markdown" href="https://worthtrail.app/fi/mcp/index.md">
   <link rel="describedby" href="/fi/llms.txt">
@@ -63,7 +66,7 @@
         "@id": "https://worthtrail.app/#application"
       },
       "datePublished": "2026-11-27",
-      "dateModified": "2026-12-11"
+      "dateModified": "2026-12-12"
     },
     {
       "@type": "BreadcrumbList",
@@ -100,7 +103,7 @@
         "@id": "https://worthtrail.app/fi/mcp/#breadcrumbs"
       },
       "datePublished": "2026-11-27",
-      "dateModified": "2026-12-11"
+      "dateModified": "2026-12-12"
     }
   ]
 }</script>
@@ -137,6 +140,9 @@
             <a href="/no/mcp/" data-site-language="no"><span>Norsk</span><span class="lang-code">NO</span></a>
             <a href="/fi/mcp/" data-site-language="fi" aria-current="true"><span>Suomi</span><span class="lang-code">FI</span></a>
             <a href="/ru/mcp/" data-site-language="ru"><span>Русский</span><span class="lang-code">RU</span></a>
+            <a href="/ja/mcp/" data-site-language="ja"><span>日本語</span><span class="lang-code">JA</span></a>
+            <a href="/ko/mcp/" data-site-language="ko"><span>한국어</span><span class="lang-code">KO</span></a>
+            <a href="/ar/mcp/" data-site-language="ar"><span>العربية</span><span class="lang-code">AR</span></a>
           </div>
         </details>
         <a class="nav-cta" href="https://apps.apple.com/app/id6777620163" rel="noopener">App Store</a>
@@ -168,6 +174,9 @@
               <a href="/no/mcp/" data-site-language="no">Norsk</a>
               <a href="/fi/mcp/" data-site-language="fi" aria-current="true">Suomi</a>
               <a href="/ru/mcp/" data-site-language="ru">Русский</a>
+              <a href="/ja/mcp/" data-site-language="ja">日本語</a>
+              <a href="/ko/mcp/" data-site-language="ko">한국어</a>
+              <a href="/ar/mcp/" data-site-language="ar">العربية</a>
             </div>
           </details>
           <a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163" rel="noopener">Lataa App Storesta</a>
@@ -238,11 +247,28 @@
     <section>
       <h2>Näin yhdistät</h2>
       <p>Avaa <strong>WorthTrail &rarr; Asetukset &rarr; Agenttien käyttöoikeus</strong> Macissa, iPhonessa tai iPadissa, ota käyttöoikeus käyttöön ja kopioi asennuskehote (tai jaa se tietokoneelle). Käytä Macissa <code>http://127.0.0.1:47821/mcp</code>; yhdistäessäsi Windows-/Mac-koneelta iPhoneen tai iPadiin korvaa <code>127.0.0.1</code> Asetuksissa näkyvällä lähiverkon IP-osoitteella (Windowsissa: <code>%USERPROFILE%\.claude.json</code> tai <code>%USERPROFILE%\.codex\config.toml</code>). Aseta Codexin tunniste ympäristömuuttujaan <code>WORTHTRAIL_MCP_TOKEN</code>.</p>
-      <h3>Claude Code</h3><pre><code>claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/mcp \
-  --header &quot;Authorization: Bearer YOUR_TOKEN&quot;</code></pre>
-<h3>Codex</h3><p><code>~/.codex/config.toml</code> · <code>%USERPROFILE%\.codex\config.toml</code></p><pre><code>[mcp_servers.worthtrail]
+      <h3>Claude Desktop</h3><p>Asenna Node.js, jotta Claude Desktop voi suorittaa komennon <code>npx</code>. Yhdistä <code>worthtrail</code>-merkintä osioon <code>mcpServers</code> tiedostossa <code>~/Library/Application Support/Claude/claude_desktop_config.json</code> (Mac) tai <code>%APPDATA%\Claude\claude_desktop_config.json</code> (Windows) ja käynnistä Claude Desktop uudelleen. Esimerkki käyttää paikallista kolmannen osapuolen <code>mcp-remote</code>-siltaa. Pilvipohjainen mukautettu liitin ei tavoita tätä paikallista osoitetta.</p><pre data-copy="Kopioi määritys" data-copied="Kopioitu." data-copy-failed="Valittu. Kopioi painamalla Ctrl+C tai ⌘C."><code>{
+  &quot;mcpServers&quot;: {
+    &quot;worthtrail&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;mcp-remote@0.18.1&quot;,
+        &quot;http://127.0.0.1:47821/mcp&quot;,
+        &quot;--transport&quot;,
+        &quot;http-only&quot;,
+        &quot;--allow-http&quot;,
+        &quot;--header&quot;,
+        &quot;Authorization:Bearer YOUR_KEYCHAIN_TOKEN&quot;
+      ]
+    }
+  }
+}</code></pre>
+<h3>Claude Code</h3><pre data-copy="Kopioi määritys" data-copied="Kopioitu." data-copy-failed="Valittu. Kopioi painamalla Ctrl+C tai ⌘C."><code>claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/mcp \
+  --header &quot;Authorization: Bearer YOUR_KEYCHAIN_TOKEN&quot;</code></pre>
+<h3>Codex</h3><p><code>~/.codex/config.toml</code> · <code>%USERPROFILE%\.codex\config.toml</code></p><pre data-copy="Kopioi määritys" data-copied="Kopioitu." data-copy-failed="Valittu. Kopioi painamalla Ctrl+C tai ⌘C."><code>[mcp_servers.worthtrail]
 url = &quot;http://127.0.0.1:47821/mcp&quot;
-bearer_token_env_var = &quot;WORTHTRAIL_MCP_TOKEN&quot;</code></pre>
+http_headers = { Authorization = &quot;Bearer YOUR_KEYCHAIN_TOKEN&quot; }</code></pre>
     </section>
 
     <section>
@@ -282,6 +308,7 @@ bearer_token_env_var = &quot;WORTHTRAIL_MCP_TOKEN&quot;</code></pre>
 
     <section>
       <h2 id="security">Tietoturvamalli</h2>
+      <div class="table-wrap mcp-guardrails"><table><caption>Neljä suojakeinoa</caption><tbody><tr><th scope="row">Pois päältä oletuksena</th><td>Ota Agent-käyttö käyttöön WorthTrailissa ennen kuin asiakasohjelma voi yhdistää.</td></tr><tr><th scope="row">Avainnipun Bearer-tunnus</th><td>Asiakkaan on lähetettävä WorthTrailissa näkyvä tunnus. Voit nollata sen Asetuksissa.</td></tr><tr><th scope="row">Vain luku oletuksena</th><td>Salli kirjaaminen erikseen, ennen kuin asiakas voi ehdottaa muutoksia.</td></tr><tr><th scope="row">Esikatselu ja vahvistuskoodi</th><td>Tarkista ehdotettu muutos. Hyväksyntäsi jälkeen asiakas lähettää saman pyynnön kertakäyttökoodilla.</td></tr></tbody></table></div>
       <ul>
         <li><strong>Paikallinen verkkoraja:</strong> Macissa kuuntelee vain osoitetta <code>127.0.0.1</code>. iPhonessa ja iPadissa sallitaan vain yksityisen lähiverkon asiakkaat tiukalla <code>Host</code>- ja <code>Origin</code>-tarkistuksella, ja palvelin pysähtyy automaattisesti sovellusta vaihtaessa tai näyttöä lukittaessa (käytä vain luotetussa yksityisessä Wi-Fi-verkossa tai Oma hotspotissa).</li>
         <li><strong>Noudattaa sovelluslukkoa:</strong> kaikki pyynnöt estetään, kun WorthTrail on lukittuna.</li>
@@ -290,7 +317,7 @@ bearer_token_env_var = &quot;WORTHTRAIL_MCP_TOKEN&quot;</code></pre>
       </ul>
     </section><section><h2>Aiheeseen liittyvät oppaat</h2><ul><li><a href="/fi/mcp/tools/">MCP-työkalujen viiteopas</a></li><li><a href="/fi/guides/ai-investment-tracker/">Kirjaa osake- ja rahastokaupat tekoälyavustajalla</a></li><li><a href="/fi/guides/bulk-investment-transactions/">Kirjaa tiliotteen kaupat yhtenä eränä</a></li><li><a href="/fi/guides/claude-mcp-net-worth-tracker/">Tarkastele salkkua ja kirjaa kauppa Claude Codella</a></li><li><a href="/fi/guides/codex-investment-tracking/">Kirjaa osake- ja rahastokaupat Codexilla</a></li><li><a href="/fi/privacy/">Tietosuojakäytäntö</a></li><li><a href="/fi/changelog/">Versiohistoria</a></li><li><a href="/fi/mcp/#security">Tietoturvamalli</a></li></ul></section>
   </div>
-  <p class="page-updated container-narrow">Päivitetty <time datetime="2026-12-11">2026-12-11</time></p>
+  <p class="page-updated container-narrow">Päivitetty <time datetime="2026-12-12">2026-12-12</time></p>
 </main>
 
   <footer class="site-footer">
@@ -310,6 +337,6 @@ bearer_token_env_var = &quot;WORTHTRAIL_MCP_TOKEN&quot;</code></pre>
       <p class="disclaimer">WorthTrail on tarkoitettu vain henkilökohtaiseen varallisuuden seurantaan ja analyysiin eikä tarjoa sijoitusneuvontaa. Markkinatiedot voivat olla viivästyneitä, puutteellisia tai epätarkkoja. Tarkista tiedot aina omilta tileiltäsi ja virallisista tiliotteista.</p>
     </div>
   </footer>
-
+<script defer src="/assets/copy-code.js"></script>
 </body>
 </html>

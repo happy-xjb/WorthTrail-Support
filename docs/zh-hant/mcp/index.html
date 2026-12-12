@@ -20,6 +20,9 @@
   <link rel="alternate" hreflang="no" href="https://worthtrail.app/no/mcp/">
   <link rel="alternate" hreflang="fi" href="https://worthtrail.app/fi/mcp/">
   <link rel="alternate" hreflang="ru" href="https://worthtrail.app/ru/mcp/">
+  <link rel="alternate" hreflang="ja" href="https://worthtrail.app/ja/mcp/">
+  <link rel="alternate" hreflang="ko" href="https://worthtrail.app/ko/mcp/">
+  <link rel="alternate" hreflang="ar" href="https://worthtrail.app/ar/mcp/">
   <link rel="alternate" hreflang="x-default" href="https://worthtrail.app/mcp/">
   <link rel="alternate" type="text/markdown" href="https://worthtrail.app/zh-hant/mcp/index.md">
   <link rel="describedby" href="/zh-hant/llms.txt">
@@ -63,7 +66,7 @@
         "@id": "https://worthtrail.app/#application"
       },
       "datePublished": "2026-11-27",
-      "dateModified": "2026-12-11"
+      "dateModified": "2026-12-12"
     },
     {
       "@type": "BreadcrumbList",
@@ -100,7 +103,7 @@
         "@id": "https://worthtrail.app/zh-hant/mcp/#breadcrumbs"
       },
       "datePublished": "2026-11-27",
-      "dateModified": "2026-12-11"
+      "dateModified": "2026-12-12"
     }
   ]
 }</script>
@@ -137,6 +140,9 @@
             <a href="/no/mcp/" data-site-language="no"><span>Norsk</span><span class="lang-code">NO</span></a>
             <a href="/fi/mcp/" data-site-language="fi"><span>Suomi</span><span class="lang-code">FI</span></a>
             <a href="/ru/mcp/" data-site-language="ru"><span>Русский</span><span class="lang-code">RU</span></a>
+            <a href="/ja/mcp/" data-site-language="ja"><span>日本語</span><span class="lang-code">JA</span></a>
+            <a href="/ko/mcp/" data-site-language="ko"><span>한국어</span><span class="lang-code">KO</span></a>
+            <a href="/ar/mcp/" data-site-language="ar"><span>العربية</span><span class="lang-code">AR</span></a>
           </div>
         </details>
         <a class="nav-cta" href="https://apps.apple.com/app/id6777620163" rel="noopener">App Store</a>
@@ -168,6 +174,9 @@
               <a href="/no/mcp/" data-site-language="no">Norsk</a>
               <a href="/fi/mcp/" data-site-language="fi">Suomi</a>
               <a href="/ru/mcp/" data-site-language="ru">Русский</a>
+              <a href="/ja/mcp/" data-site-language="ja">日本語</a>
+              <a href="/ko/mcp/" data-site-language="ko">한국어</a>
+              <a href="/ar/mcp/" data-site-language="ar">العربية</a>
             </div>
           </details>
           <a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163" rel="noopener">前往 App Store 下載</a>
@@ -238,11 +247,28 @@
     <section>
       <h2>如何連線</h2>
       <p>在 Mac、iPhone 或 iPad 開啟 <strong>WorthTrail &rarr; 設定 &rarr; Agent 存取</strong>，開啟開關並複製設定提示詞（iOS 端可一鍵分享至電腦）。Mac 本機使用 <code>http://127.0.0.1:47821/mcp</code>；從 Windows 或 Mac 電腦連線 iPhone / iPad 時，請將下方 <code>127.0.0.1</code> 替換為設定頁顯示的區網 IP（Windows 設定檔路徑為 <code>%USERPROFILE%\.claude.json</code> 與 <code>%USERPROFILE%\.codex\config.toml</code>）。 將權杖設為啟動 Codex 時可用的環境變數 <code>WORTHTRAIL_MCP_TOKEN</code>.</p>
-      <h3>Claude Code</h3><pre><code>claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/mcp \
-  --header &quot;Authorization: Bearer YOUR_TOKEN&quot;</code></pre>
-<h3>Codex</h3><p><code>~/.codex/config.toml</code> · <code>%USERPROFILE%\.codex\config.toml</code></p><pre><code>[mcp_servers.worthtrail]
+      <h3>Claude Desktop</h3><p>安裝 Node.js，讓 Claude Desktop 可執行 <code>npx</code>。將 <code>worthtrail</code> 合併至 Mac 的 <code>~/Library/Application Support/Claude/claude_desktop_config.json</code> 或 Windows 的 <code>%APPDATA%\Claude\claude_desktop_config.json</code> 中的 <code>mcpServers</code>，然後重新啟動 Claude Desktop。此範例使用在本機執行的第三方 <code>mcp-remote</code> 橋接。Claude 雲端自訂連接器無法連線至這個本機位址。</p><pre data-copy="複製設定" data-copied="已複製。" data-copy-failed="已選取，請按 Ctrl+C 或 ⌘C 複製。"><code>{
+  &quot;mcpServers&quot;: {
+    &quot;worthtrail&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;-y&quot;,
+        &quot;mcp-remote@0.18.1&quot;,
+        &quot;http://127.0.0.1:47821/mcp&quot;,
+        &quot;--transport&quot;,
+        &quot;http-only&quot;,
+        &quot;--allow-http&quot;,
+        &quot;--header&quot;,
+        &quot;Authorization:Bearer YOUR_KEYCHAIN_TOKEN&quot;
+      ]
+    }
+  }
+}</code></pre>
+<h3>Claude Code</h3><pre data-copy="複製設定" data-copied="已複製。" data-copy-failed="已選取，請按 Ctrl+C 或 ⌘C 複製。"><code>claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/mcp \
+  --header &quot;Authorization: Bearer YOUR_KEYCHAIN_TOKEN&quot;</code></pre>
+<h3>Codex</h3><p><code>~/.codex/config.toml</code> · <code>%USERPROFILE%\.codex\config.toml</code></p><pre data-copy="複製設定" data-copied="已複製。" data-copy-failed="已選取，請按 Ctrl+C 或 ⌘C 複製。"><code>[mcp_servers.worthtrail]
 url = &quot;http://127.0.0.1:47821/mcp&quot;
-bearer_token_env_var = &quot;WORTHTRAIL_MCP_TOKEN&quot;</code></pre>
+http_headers = { Authorization = &quot;Bearer YOUR_KEYCHAIN_TOKEN&quot; }</code></pre>
     </section>
 
     <section>
@@ -282,6 +308,7 @@ bearer_token_env_var = &quot;WORTHTRAIL_MCP_TOKEN&quot;</code></pre>
 
     <section>
       <h2 id="security">安全模型</h2>
+      <div class="table-wrap mcp-guardrails"><table><caption>四項存取保護</caption><tbody><tr><th scope="row">預設關閉</th><td>在 WorthTrail 中開啟「Agent 存取」後，用戶端才能連線。</td></tr><tr><th scope="row">鑰匙圈 Bearer 權杖</th><td>用戶端必須傳送 WorthTrail 顯示的權杖。你可隨時在設定中重設。</td></tr><tr><th scope="row">預設唯讀</th><td>需另行開啟記錄權限，用戶端才能提出帳本變更。</td></tr><tr><th scope="row">預覽與確認碼</th><td>先檢視變更預覽。你同意後，用戶端會攜帶一次性確認碼提交相同請求。</td></tr></tbody></table></div>
       <ul>
         <li><strong>本機網路邊界隔離：</strong>Mac 端僅監聽 <code>127.0.0.1</code> 本機回環；iPhone / iPad 端僅放行同一私網/區域網路 IP 來源並嚴格檢查 <code>Host</code> 與 <code>Origin</code> 白名單，切至背景或鎖定螢幕立即停止（請僅於受信任的私人 Wi-Fi 或個人熱點使用）。</li>
         <li><strong>遵循應用程式鎖：</strong>當 WorthTrail 上鎖時，所有請求一律阻擋。</li>
@@ -290,7 +317,7 @@ bearer_token_env_var = &quot;WORTHTRAIL_MCP_TOKEN&quot;</code></pre>
       </ul>
     </section><section><h2>延伸閱讀</h2><ul><li><a href="/zh-hant/mcp/tools/">MCP 工具參考</a></li><li><a href="/zh-hant/guides/ai-investment-tracker/">讓 AI 幫你記一筆股票或基金交易</a></li><li><a href="/zh-hant/guides/bulk-investment-transactions/">把歷史交割單整理成一批投資交易</a></li><li><a href="/zh-hant/guides/claude-mcp-net-worth-tracker/">用 Claude Code 查詢資產並記一筆交易</a></li><li><a href="/zh-hant/guides/codex-investment-tracking/">用 Codex 核對持倉、輸入股票基金交易</a></li><li><a href="/zh-hant/privacy/">隱私權政策</a></li><li><a href="/zh-hant/changelog/">版本更新紀錄</a></li><li><a href="/zh-hant/mcp/#security">安全模型</a></li></ul></section>
   </div>
-  <p class="page-updated container-narrow">最後更新 <time datetime="2026-12-11">2026-12-11</time></p>
+  <p class="page-updated container-narrow">最後更新 <time datetime="2026-12-12">2026-12-12</time></p>
 </main>
 
   <footer class="site-footer">
@@ -310,6 +337,6 @@ bearer_token_env_var = &quot;WORTHTRAIL_MCP_TOKEN&quot;</code></pre>
       <p class="disclaimer">WorthTrail 僅供個人資產記錄與分析使用，不提供任何投資建議。市場資料可能存在延遲、不完整或不準確之情形，請以您的實際帳戶及官方對帳單為準。</p>
     </div>
   </footer>
-
+<script defer src="/assets/copy-code.js"></script>
 </body>
 </html>

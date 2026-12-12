@@ -5,7 +5,7 @@
 # Политика конфиденциальности
 
 WorthTrail устроен так, чтобы весь ваш чистый капитал оставался на ваших устройствах и в личном iCloud — никогда на сервере разработчика.
-Дата вступления в силу: 27 ноября 2026 г. Применяется к WorthTrail для iPhone, iPad и Mac [English](https://worthtrail.app/privacy/) [简体中文](https://worthtrail.app/zh/privacy/) [繁體中文](https://worthtrail.app/zh-hant/privacy/) [Deutsch](https://worthtrail.app/de/privacy/) [Français](https://worthtrail.app/fr/privacy/) [Español](https://worthtrail.app/es/privacy/) [Italiano](https://worthtrail.app/it/privacy/) [Português](https://worthtrail.app/pt-pt/privacy/) [Nederlands](https://worthtrail.app/nl/privacy/) [Svenska](https://worthtrail.app/sv/privacy/) [Dansk](https://worthtrail.app/da/privacy/) [Norsk](https://worthtrail.app/no/privacy/) [Suomi](https://worthtrail.app/fi/privacy/) [Русский](https://worthtrail.app/ru/privacy/) Без банков Без Plaid и паролей от банков Локально Только SwiftData и личный iCloud Без слежки Без рекламы и SDK аналитики Ваш контроль Шифрованные копии и удаление
+Дата вступления в силу: 27 ноября 2026 г. Применяется к WorthTrail для iPhone, iPad и Mac [English](https://worthtrail.app/privacy/) [简体中文](https://worthtrail.app/zh/privacy/) [繁體中文](https://worthtrail.app/zh-hant/privacy/) [Deutsch](https://worthtrail.app/de/privacy/) [Français](https://worthtrail.app/fr/privacy/) [Español](https://worthtrail.app/es/privacy/) [Italiano](https://worthtrail.app/it/privacy/) [Português](https://worthtrail.app/pt-pt/privacy/) [Nederlands](https://worthtrail.app/nl/privacy/) [Svenska](https://worthtrail.app/sv/privacy/) [Dansk](https://worthtrail.app/da/privacy/) [Norsk](https://worthtrail.app/no/privacy/) [Suomi](https://worthtrail.app/fi/privacy/) [Русский](https://worthtrail.app/ru/privacy/) [日本語](https://worthtrail.app/ja/privacy/) [한국어](https://worthtrail.app/ko/privacy/) [العربية](https://worthtrail.app/ar/privacy/) Без банков Без Plaid и паролей от банков Локально Только SwiftData и личный iCloud Без слежки Без рекламы и SDK аналитики Ваш контроль Шифрованные копии и удаление
 
 ## Движение данных в одном обзоре
 
@@ -71,4 +71,4 @@ WorthTrail не содержит рекламы, межприложенческ�
 
 Настоящая политика может обновляться при изменении возможностей приложения. По вопросам конфиденциальности обращайтесь через страницу [Поддержки](https://worthtrail.app/ru/support/) или на [support@worthtrail.app](mailto:support@worthtrail.app).
 
-Обновлено 2026-12-11
+Обновлено 2026-12-12

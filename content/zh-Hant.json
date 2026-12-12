@@ -533,7 +533,32 @@
         "heading": "從成交憑證到記入帳本",
         "body": "<ol><li>股票買入：告訴 AI「6 月 2 日買入已有持倉 10 股，每股 125 美元，佣金 1 美元」。它用 <code>list_positions</code> 匹配同幣別帳戶，交給 <code>record_buy</code>。</li><li>基金申贖：把確認單上的份額和淨值交給 AI，如「按 1.25 元申購 800 份」和「按 1.30 元贖回 300 份」。已有持倉分別用 <code>record_buy</code> 與 <code>record_sell</code>，標明各自日期和費用。</li><li>多筆或歷史交割單：讓能讀取檔案的用戶端先整理時間、份額、成交價與費用。對照已有流水排重，按時間排列可支援的行，透過 <code>record_batch_transactions</code> 預覽整批。</li><li>用戶端展示預覽，等你同意後帶一次性確認碼和原參數再次呼叫。只修改 WorthTrail 帳本。用 <code>list_history</code> 回查記錄、<code>get_cost_basis</code> 核對收益、<code>get_net_worth</code> 核對總資產及淨資產。</li></ol>"
       }
-    ]
+    ],
+    "setup": {
+      "desktop_intro": "安裝 Node.js，讓 Claude Desktop 可執行 <code>npx</code>。將 <code>worthtrail</code> 合併至 Mac 的 <code>~/Library/Application Support/Claude/claude_desktop_config.json</code> 或 Windows 的 <code>%APPDATA%\\Claude\\claude_desktop_config.json</code> 中的 <code>mcpServers</code>，然後重新啟動 Claude Desktop。此範例使用在本機執行的第三方 <code>mcp-remote</code> 橋接。Claude 雲端自訂連接器無法連線至這個本機位址。",
+      "copy": "複製設定",
+      "copied": "已複製。",
+      "copy_failed": "已選取，請按 Ctrl+C 或 ⌘C 複製。",
+      "guardrails_caption": "四項存取保護",
+      "guardrails": [
+        [
+          "預設關閉",
+          "在 WorthTrail 中開啟「Agent 存取」後，用戶端才能連線。"
+        ],
+        [
+          "鑰匙圈 Bearer 權杖",
+          "用戶端必須傳送 WorthTrail 顯示的權杖。你可隨時在設定中重設。"
+        ],
+        [
+          "預設唯讀",
+          "需另行開啟記錄權限，用戶端才能提出帳本變更。"
+        ],
+        [
+          "預覽與確認碼",
+          "先檢視變更預覽。你同意後，用戶端會攜帶一次性確認碼提交相同請求。"
+        ]
+      ]
+    }
   },
   "support": {
     "title": "WorthTrail 支援與說明 — 聯絡我們、疑難排解與診斷指南",

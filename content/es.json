@@ -530,7 +530,32 @@
         "heading": "Desde la confirmación comercial hasta el registro de la transacción",
         "body": "<ol><li>Compra de acciones: “El 2 de junio compré 10 acciones más a $125 con una comisión de $1”. Utilice <code>list_positions</code> para hacer coincidir la posición de inversión y cualquier cuenta de liquidación en la misma moneda, luego <code>record_buy</code>.</li><li>Negociación de fondos: \"Suscríbase a 800 unidades a NAV 1.25\" y \"Canjee 300 unidades a NAV 1.30\". Proporcione las unidades, fechas, tarifas y moneda confirmadas. Para un mapa existente que contenga estos mapas en <code>record_buy</code> y <code>record_sell</code>.</li><li>Varias operaciones o un extracto antiguo: solicite a un cliente capacitado que extraiga una tabla fechada de rellenos y movimientos de efectivo. Compare con las entradas existentes, ordene por hora de negociación y envíe filas admitidas a <code>record_batch_transactions</code>.</li><li>Lea la vista previa. Luego de su aprobación, la aplicación del cliente repite la misma llamada con el código de un solo uso. Consulte el libro mayor con <code>list_history</code>, los costos y ganancias con <code>get_cost_basis</code> y los activos totales y el patrimonio neto con <code>get_net_worth</code>.</li></ol>"
       }
-    ]
+    ],
+    "setup": {
+      "desktop_intro": "Instala Node.js para que Claude Desktop pueda ejecutar <code>npx</code>. Combina la entrada <code>worthtrail</code> dentro de <code>mcpServers</code> en <code>~/Library/Application Support/Claude/claude_desktop_config.json</code> (Mac) o <code>%APPDATA%\\Claude\\claude_desktop_config.json</code> (Windows) y reinicia Claude Desktop. Este ejemplo usa el puente local de terceros <code>mcp-remote</code>. El conector en la nube no puede acceder a esta dirección local.",
+      "copy": "Copiar configuración",
+      "copied": "Copiado.",
+      "copy_failed": "Seleccionado. Pulsa Ctrl+C o ⌘C para copiar.",
+      "guardrails_caption": "Cuatro salvaguardas",
+      "guardrails": [
+        [
+          "Desactivado por defecto",
+          "Activa el acceso de agentes en WorthTrail antes de que un cliente pueda conectarse."
+        ],
+        [
+          "Token Bearer en Keychain",
+          "El cliente debe enviar el token mostrado en WorthTrail. Puedes restablecerlo en Ajustes."
+        ],
+        [
+          "Solo lectura por defecto",
+          "Habilita el registro por separado antes de que el cliente pueda proponer cambios."
+        ],
+        [
+          "Vista previa y código de confirmación",
+          "Revisa el cambio propuesto. Tras aprobarlo, el cliente reenvía la misma solicitud con el código de un solo uso."
+        ]
+      ]
+    }
   },
   "support": {
     "title": "Soporte de WorthTrail — Ayuda, resolución de problemas y contacto",

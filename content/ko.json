@@ -1,92 +1,792 @@
 {
   "nav": {
     "brand_alt": "WorthTrail 아이콘",
-    "aria_label": "주 메뉴",
+    "aria_label": "기본 탐색",
     "overview": "개요",
-    "language_label": "언어 선택",
+    "faq": "FAQ",
+    "faq_long": "자주 묻는 질문",
+    "compare": "비교",
+    "compare_long": "대안 앱 비교",
+    "mcp": "로컬 MCP",
+    "mcp_long": "로컬 MCP 서버",
+    "support": "지원",
+    "privacy": "개인정보",
+    "privacy_long": "개인정보 처리방침",
+    "language_label": "언어",
     "menu": "메뉴",
-    "download_cta": "App Store에서 보기"
-  },
-  "reference": {
-    "labels": {
-      "faq": "자주 묻는 질문",
-      "related": "관련 정보"
-    }
+    "download_cta": "App Store에서 다운로드"
   },
   "footer": {
-    "disclaimer": "WorthTrail은 개인 자산 관리 도구입니다. 투자 자문이나 주문 체결을 제공하지 않습니다."
+    "disclaimer": "WorthTrail은 개인 자산 기록 및 분석 전용이며 투자 자문을 제공하지 않습니다. 시장 데이터는 지연되거나 부정확할 수 있으므로 실제 계좌 및 공식 명세서를 확인해 주세요."
   },
   "home": {
-    "title": "은행 연결 없이 순자산과 투자 내역 관리 | WorthTrail",
-    "h1": "은행 연결 없이 순자산 관리",
-    "description": "여러 계좌의 주식, ETF, 펀드, 현금, 예금, 부채를 모아 평가손익과 실현 손익, 배당금을 확인하세요. iPhone, iPad, Mac 지원.",
-    "lead": "WorthTrail은 여러 계좌와 통화에 흩어진 투자 자산, 현금, 예금, 부채를 한 장부에 모아 보여 줍니다. 은행이나 증권사의 로그인 정보를 입력할 필요가 없습니다.",
-    "feature_list": [
-      "기기 내 저장 및 개인 iCloud 동기화: Apple SwiftData로 기기에 저장하고 선택 시 개인 iCloud(CloudKit)로만 동기화합니다. 은행 로그인, 광고, 서드파티 분석 SDK가 없습니다.",
-      "다중 통화 및 다양한 자산 지원: 국내외 주식, ETF, 펀드, 암호화폐, 옵션, 정기예금, 현금, 부동산 등 수동 자산과 부채를 기준 통화로 자동 환산해 관리합니다.",
-      "수익률 및 손익 캘린더: 일간·주간·월간·연간 손익, 매입 단가, 실현 손익과 평가손익, 낙폭을 한눈에 확인합니다.",
-      "배당 캘린더·적립식 투자·FIRE 계산: 배당락일과 지급일, 세후 배당금, 적립식 투자(DCA) 계획, 목표 비중 리밸런싱, FIRE 목표액 및 자산 유지 기간을 계산합니다.",
-      "내장 로컬 MCP 서버: Mac 루프백 또는 iPhone/iPad 신뢰 LAN 세션으로 Claude Code·Codex와 연결해 포트폴리오 조회 및 미리보기 승인 기반 거래 기록을 지원합니다.",
-      "리포트 내보내기 및 암호화 백업: Excel(.xlsx)과 PDF 보고서 내보내기, 비밀번호 암호화 백업, Face ID 앱 잠금과 금액 숨기기를 제공합니다."
+    "title": "은행 연동 없는 순자산·포트폴리오 트래커 | WorthTrail",
+    "meta_description": "iPhone, iPad, Mac에서 순자산·투자·현금·부채를 관리하세요. 은행 로그인 없이 기기와 개인 iCloud에 안전하게 저장합니다.",
+    "og_title": "은행 연동 없는 순자산·포트폴리오 트래커 | WorthTrail",
+    "og_description": "iPhone, iPad, Mac에서 순자산·투자·현금·부채를 관리하세요. 은행 로그인 없이 기기와 개인 iCloud에 안전하게 저장합니다.",
+    "offer_prices": [
+      "2.99",
+      "19.99",
+      "49.99"
     ],
     "offers": [
-      "무료 플랜 (전체 기능, 최대 10개 항목)",
+      "무료 플랜 (전체 기능, 최대 __FACT_FREE_LIMIT__개 항목)",
       "WorthTrail Pro 월간 구독 (무제한 항목, 미국 기준 참고가)",
       "WorthTrail Pro 연간 구독 (무제한 항목, 미국 기준 참고가)",
       "WorthTrail Pro 평생 구매 (무제한 항목, 미국 기준 참고가)"
     ],
-    "faq": [
-      [
-        "장부는 어디에 저장되나요?",
-        "장부는 Apple SwiftData를 통해 기기에 저장되며, 원할 경우 개인 Apple iCloud(CloudKit) 데이터베이스로만 동기화할 수 있습니다. 개발자 서버에는 자산 데이터가 저장되지 않습니다."
-      ],
-      [
-        "은행이나 증권사 계좌를 연동해야 하나요?",
-        "아니요. 은행·증권사 로그인이나 계좌 연동 없이 보유 종목, 현금, 정기예금, 부채를 직접 관리할 수 있으며, 지원 종목의 공개 시세와 환율은 자동으로 업데이트됩니다."
-      ],
-      [
-        "여러 종목을 한꺼번에 가져올 수 있나요?",
-        "보유 내역 CSV나 증권사 화면 스크린샷을 가져올 수 있습니다. 이미지는 기기 내에서 OCR로 인식되며 저장 전에 종목, 수량, 매입금액을 직접 확인하고 수정할 수 있습니다."
-      ],
-      [
-        "무료 버전과 Pro의 차이는 무엇인가요? 평생 구매도 있나요?",
-        "무료 버전에서도 자산·현금 계좌·부채 합계 10개 항목까지 모든 기능을 사용할 수 있습니다. WorthTrail Pro는 10개 항목 제한만 해제하며 월간·연간 구독 외에 일회성 평생 구매 옵션도 제공합니다. 실제 원화 가격은 App Store에서 확인하세요."
-      ],
-      [
-        "로컬 MCP 서버는 어떻게 작동하나요?",
-        "Mac에서는 로컬 루프백(127.0.0.1), iPhone/iPad에서는 신뢰할 수 있는 Wi-Fi나 개인용 핫스팟의 포그라운드 LAN 세션으로 동작합니다. 기본값은 비활성화 및 읽기 전용이며, 기록 작업에는 별도 허용과 미리보기·일회용 확인 코드가 필요합니다."
-      ],
-      [
-        "어떤 기기와 언어를 지원하나요?",
-        "iPhone, iPad, Mac 네이티브 앱으로 제공되며 __FACT_LANGUAGES__개 언어를 지원합니다. Android 및 웹 버전은 현재 제공하지 않습니다."
-      ]
+    "hero_eyebrow": "Apple 기기를 위한 순자산 및 투자 관리",
+    "hero_h1": "은행 연동 없이 순자산을 한눈에",
+    "hero_lead_html": "<strong>WorthTrail</strong>은 여러 계좌의 주식·ETF·펀드·현금·정기예금·부채를 개인 장부로 통합합니다. 은행 로그인 없이 다중 통화 환산, 배당 추적, FIRE 계획을 관리하세요.",
+    "cta_primary": "App Store에서 다운로드",
+    "cta_secondary": "다른 앱과 비교",
+    "hero_trust": [
+      "은행 로그인·Plaid 불필요",
+      "전체 기능 무료(최대 __FACT_FREE_LIMIT__개 항목)",
+      "__FACT_PRICE_LIFETIME__ 평생 구매 옵션"
     ],
-    "type": "WebPage",
-    "sections": [
+    "hero_img_alt": "통합 순자산, 총자산, 부채 및 일일 변동을 보여 주는 WorthTrail iOS 개요 화면",
+    "kpis": [
       {
-        "heading": "여러 계좌의 보유 종목과 거래 손익 통합 관리",
-        "body": "<p>증권사와 은행별로 계좌 태그를 나눠 주식, ETF, 펀드, 암호화폐, 정기예금, 현금, 대출 등 부채를 하나의 기준 통화로 집계합니다. 수량, 체결가, 수수료를 기록하면 보유 종목의 평가손익과 매도 후 실현 손익, 일간·월간·연간 손익 캘린더를 정확하게 추적할 수 있습니다.</p>"
+        "val": "Plaid 없음",
+        "lbl": "은행·증권사 로그인 정보 불필요",
+        "nums": false
       },
       {
-        "heading": "배당금 캘린더, 적립식 투자(DCA), FIRE 시뮬레이션",
-        "body": "<p>배당 캘린더에서 배당락일과 지급일을 확인하고 이미 수령한 배당금과 예정 배당금을 월별로 비교할 수 있습니다. 세후 배당 수입과 종목별 집중도는 물론, 적립식 투자 계획, 목표 비중 리밸런싱, 연간 지출과 인출률 기준 FIRE 목표액 및 자산 지속 기간 계산도 지원합니다.</p>"
+        "val": "__FACT_LANGUAGES__개 언어",
+        "lbl": "실시간 다중 통화 자동 환산",
+        "nums": true
       },
       {
-        "heading": "로컬 우선 프라이버시와 내보내기·백업",
-        "body": "<p>금융기관 로그인 정보나 개발자 클라우드 서버를 사용하지 않으며 광고나 서드파티 분석 SDK도 포함하지 않습니다. Face ID 앱 잠금과 화면 금액 숨기기 기능을 제공하고, 필요할 때 Excel(<code>.xlsx</code>)·PDF 리포트 내보내기 및 비밀번호로 보호된 로컬 백업을 만들 수 있습니다.</p>"
+        "val": "__FACT_PRICE_LIFETIME__ 일시불",
+        "lbl": "선택형 평생 잠금 해제 제공",
+        "nums": true
       },
       {
-        "heading": "AI 어시스턴트를 위한 내장 로컬 MCP 서버",
-        "body": "<p>Mac 루프백 또는 iPhone·iPad의 신뢰 LAN 포그라운드 세션을 통해 Claude Code나 Codex 같은 로컬 MCP 클라이언트로 보유 자산을 조회하고 최대 100건의 거래를 한 번에 미리보기 후 기록할 수 있습니다. WorthTrail 클라우드 중계 없이 동작하며, 모든 쓰기 작업은 미리보기와 일회용 확인 코드 승인을 거칩니다.</p>"
+        "val": "로컬 MCP",
+        "lbl": "Mac·iPhone·iPad 내장 AI 서버",
+        "nums": false
+      }
+    ],
+    "screens_eyebrow": "WorthTrail 살펴보기",
+    "screens_h2": "모든 자산군을 한눈에 명확하게",
+    "screens_lead": "광고나 불필요한 요소 없는 깔끔한 화면으로 글로벌 포트폴리오와 수익률을 확인하세요.",
+    "screens": [
+      {
+        "alt": "일·월·연간 투자 손익을 보여 주는 WorthTrail 손익 캘린더",
+        "title": "수익률과 손익 캘린더",
+        "desc": "일·주·월·연간 수익, 취득 원가, 최대 낙폭을 하나의 타임라인에서 확인합니다."
       },
       {
-        "heading": "요금제 및 지원 기기",
-        "body": "<p>자산, 현금 계좌, 부채를 합쳐 최대 __FACT_FREE_LIMIT__개 항목까지는 모든 기능이 무료입니다. WorthTrail Pro는 항목 수 제한만 해제하며 월간·연간 구독과 일회성 평생 구매 중 선택할 수 있습니다(지역별 실제 가격은 App Store에서 확인). iPhone, iPad, Mac에서 이용할 수 있습니다.</p>"
+        "alt": "배당 일정과 패시브 인컴 분석을 보여 주는 WorthTrail 화면",
+        "title": "배당과 패시브 인컴",
+        "desc": "배당락일, 세후 예상 배당금, 수익 집중도 및 FIRE 지출 충당률을 추적합니다."
       },
       {
-        "heading": "자세한 안내는 영어로 제공됩니다",
-        "body": "<p><a href=\"/privacy/\" hreflang=\"en\" lang=\"en\">Privacy Policy</a> · <a href=\"/support/\" hreflang=\"en\" lang=\"en\">Support</a> · <a href=\"/mcp/\" hreflang=\"en\" lang=\"en\">MCP guide</a> · <a href=\"/faq/\" hreflang=\"en\" lang=\"en\">FAQ</a> · <a href=\"/vs/\" hreflang=\"en\" lang=\"en\">Compare</a></p>"
+        "alt": "맞춤 태그별 자산 배분과 리밸런싱 화면",
+        "title": "자산 배분과 리밸런싱",
+        "desc": "계좌·가족·섹터·지역별로 그룹화하고 목표 비중 대비 리밸런싱을 계산합니다."
+      },
+      {
+        "alt": "iPhone, iPad, Mac용 로컬 MCP 설정 화면",
+        "title": "MCP로 AI 어시스턴트 연결",
+        "desc": "Claude Code나 Codex에서 보유 자산을 조회하고 미리보기 승인 후 거래를 기록합니다."
+      }
+    ],
+    "pillars_eyebrow": "WorthTrail 작동 방식",
+    "pillars_h2": "장기 투자를 위해 설계",
+    "pillars_lead": "모든 보유 자산, 통화, 배당, 부채를 사용자가 완전히 통제하는 하나의 장부로 정리합니다.",
+    "pillars": [
+      {
+        "num": "01 / PRIVACY",
+        "title": "기기 내 저장 및 개인 iCloud 동기화",
+        "desc": "Apple SwiftData로 기기에 저장하고 선택 시 개인 CloudKit 데이터베이스로만 동기화합니다. 개발자 서버, 은행 로그인, 광고, 서드파티 분석 SDK가 없습니다."
+      },
+      {
+        "num": "02 / MULTI-ASSET",
+        "title": "글로벌 시장과 정기예금 통합",
+        "desc": "미국·한국·홍콩·중국·대만 등 글로벌 주식, ETF, 펀드, 암호화폐, 옵션, 정기예금, 현금, 부동산, 대출을 한곳에서 관리하고 공개 시세로 자동 업데이트합니다."
+      },
+      {
+        "num": "03 / PLANNING",
+        "title": "FIRE, 배당 및 리밸런싱",
+        "desc": "FIRE 달성 시점과 자산 지속 기간을 시뮬레이션하고, 세후 배당·정기 투자(DCA)·액면분할 조정·Excel 및 PDF 보고서 내보내기를 지원합니다."
+      }
+    ],
+    "mcp_eyebrow": "Model Context Protocol · iPhone, iPad 및 Mac",
+    "mcp_h2": "AI로 보유 자산 조회 및 거래 기록",
+    "mcp_lead_html": "로컬 Claude Code 또는 Codex 클라이언트를 연결해 계좌 태그와 보유 종목을 조회하고, 한 번의 배치로 최대 100건의 거래를 미리보기 승인 후 기록할 수 있습니다. Mac 루프백(<code>__FACT_MAC_ENDPOINT__</code>) 또는 iPhone/iPad의 개인 LAN에서 직접 실행되며 클라우드 중계는 없습니다.",
+    "mcp_callout_html": "<strong>보안 중심 설계:</strong> 기본값은 꺼짐 상태이며 Mac 루프백 또는 iOS 개인 LAN에서만 동작합니다. 기본적으로 읽기 전용이며, 모든 쓰기에는 2단계 미리보기와 일회용 확인 코드가 필요합니다.",
+    "mcp_link": "MCP 권한 및 거래 예시 보기",
+    "mcp_img_alt": "WorthTrail 에이전트 액세스 MCP 설정 화면",
+    "pricing_eyebrow": "요금제",
+    "pricing_h2": "모든 기능 무료. __FACT_FREE_LIMIT__개 항목을 넘을 때만 Pro.",
+    "pricing_lead": "무료 플랜에 모든 기능이 포함되어 있습니다. WorthTrail Pro는 __FACT_FREE_LIMIT__개 항목 제한만 해제합니다.",
+    "plans": [
+      {
+        "tag": "무료",
+        "unit": "",
+        "desc": "자산, 현금 계좌, 부채를 합쳐 최대 __FACT_FREE_LIMIT__개 항목까지 모든 기능 사용 가능."
+      },
+      {
+        "tag": "Pro 구독",
+        "unit": "/ 년",
+        "desc": "항목 수 제한 해제. 월 __FACT_PRICE_MONTHLY__ 플랜도 선택할 수 있습니다."
+      },
+      {
+        "tag": "Pro 평생 구매",
+        "unit": "일시불",
+        "featured": true,
+        "desc": "한 번의 결제로 항목 수 제한을 영구 해제합니다."
+      }
+    ],
+    "explore_h2": "가이드 및 기술 문서",
+    "explore_items": [
+      {
+        "page": "faq",
+        "title": "자주 묻는 질문(FAQ)",
+        "desc": "지원 자산, 데이터 소스, 프라이버시 구조 및 요금 안내."
+      },
+      {
+        "page": "vs",
+        "title": "다른 순자산·투자 앱과 비교",
+        "desc": "Monarch Money, Copilot Money, Kubera 및 스프레드시트와의 차이."
+      },
+      {
+        "page": "support",
+        "title": "지원 및 문제 해결",
+        "desc": "문의 방법, 암호화 진단 파일 및 주요 설정 가이드."
+      },
+      {
+        "href": "/ko/guides/ai-investment-tracker/",
+        "title": "AI 어시스턴트로 주식·펀드 거래 기록하기",
+        "desc": "자연어 거래 내역을 미리보기 확인 후 MCP로 기록하는 방법."
+      },
+      {
+        "href": "/ko/mcp/tools/",
+        "title": "WorthTrail MCP 도구 레퍼런스",
+        "desc": "공개 도구 스키마, 권한, 배치 제한 및 실행 취소 안내."
       }
     ]
+  },
+  "faq": {
+    "title": "포트폴리오 관리·AI 기록·순자산 FAQ | WorthTrail",
+    "meta_description": "다중 계좌 자산 합산, 주식·펀드 손익 계산, 과거 거래 일괄 기록, MCP 권한, 로컬 저장과 iCloud 동기화에 대한 답변.",
+    "eyebrow": "제품 FAQ",
+    "h1": "순자산 및 투자 관리 자주 묻는 질문",
+    "lead": "WorthTrail의 프라이버시 구조, 지원 자산, 요금 및 로컬 MCP 서버에 대한 명확한 답변입니다.",
+    "items": [
+      {
+        "q": "여러 증권사와 은행 계좌의 자산을 한 번에 합산하려면 어떻게 하나요?",
+        "a_html": "각 보유 종목과 현금 잔액을 한 번 기록하고 계좌 태그를 지정하면 기준 통화로 통합 집계됩니다. 순자산은 부채도 자동으로 차감합니다. <a href=\"/ko/guides/multi-account-portfolio/\">다중 계좌 보유 자산·현금·부채 한눈에 보기</a>."
+      },
+      {
+        "q": "주식과 펀드 매매 내역을 기록하고 수익률을 계산할 수 있나요?",
+        "a_html": "네. 기초 취득 원가, 체결 수량, 가격, 수수료를 입력하면 실현 손익과 평가 손익을 모두 추적할 수 있습니다. 평가 금액만으로는 취득 원가가 확정되지 않습니다. <a href=\"/ko/guides/investment-performance/\">보유 자산 변화와 수익률 이해하기</a>."
+      },
+      {
+        "q": "AI 어시스턴트가 거래를 대신 입력해 줄 수 있나요?",
+        "a_html": "네. 연결된 클라이언트가 자연어 설명이나 읽을 수 있는 명세서를 구조화 항목으로 변환하고, WorthTrail이 보유 자산과 현금에 미치는 영향을 미리 보여 준 뒤 승인 시 기록합니다. <a href=\"/ko/guides/ai-investment-tracker/\">AI 어시스턴트로 주식·펀드 거래 기록하기</a>."
+      },
+      {
+        "q": "MCP로 여러 거래를 한 번에 일괄 기록할 수 있나요?",
+        "a_html": "네. 네이티브 배치 도구는 1~100건을 한 번에 받아 단일 승인으로 기록합니다. 사전 검증에 실패하면 문제 행을 반환하며 확인 코드를 발급하지 않습니다. <a href=\"/ko/guides/bulk-investment-transactions/\">과거 거래 명세서를 배치로 일괄 입력하기</a>."
+      },
+      {
+        "q": "몇 년 치 과거 매매 내역을 복원할 수 있나요?",
+        "a_html": "네. 시작 시점의 보유 수량과 현금을 먼저 설정한 뒤 날짜순 명세서를 배치로 대조 기록할 수 있습니다. 거래일은 종목의 최초 보유 개시일보다 앞설 수 없습니다. <a href=\"/ko/guides/bulk-investment-transactions/\">과거 거래 명세서를 배치로 일괄 입력하기</a>."
+      },
+      {
+        "q": "Claude나 Codex로 투자를 추적할 수 있나요?",
+        "a_html": "네. 로컬 Claude Code 또는 Codex 클라이언트를 내장 MCP 서버에 연결할 수 있습니다. 개인 장부만 기록하며 증권사 주문 실행이나 자금 이체 권한은 전혀 없습니다. <a href=\"/ko/mcp/\">MCP로 포트폴리오 조회 및 거래 기록하기</a>."
+      },
+      {
+        "q": "AI 쓰기 작업에는 항상 내 확인이 필요한가요?",
+        "a_html": "네. 기록 권한을 켠 뒤 클라이언트가 미리보기를 표시하고, 승인 후 일회용 확인 코드와 동일한 인자를 다시 전송해야 반영됩니다. 결과에는 실행 취소 가능 여부도 포함됩니다. <a href=\"/ko/mcp/tools/\">WorthTrail MCP 도구 레퍼런스</a>."
+      },
+      {
+        "q": "별도의 서버를 직접 호스팅해야 하나요?",
+        "a_html": "아니요. WorthTrail이 Mac 루프백 또는 iPhone/iPad 포그라운드 LAN 세션에서 직접 서버를 실행합니다. 클라이언트가 기기에 로컬로 연결할 수 있으면 됩니다. <a href=\"/ko/mcp/\">로컬 MCP 연결 가이드</a>."
+      },
+      {
+        "q": "은행이나 증권사 계좌 로그인이 필요한가요?",
+        "a_html": "<strong>아니요.</strong> WorthTrail은 은행 로그인이나 Plaid 없이 작동하도록 설계되었습니다. 보유 종목, 현금, 정기예금, 부채를 직접 기록하면 공개 시장 시세와 환율이 자동으로 업데이트됩니다."
+      },
+      {
+        "q": "포트폴리오 데이터는 어디에 저장되나요?",
+        "a_html": "데이터는 Apple SwiftData를 통해 기기에 로컬 저장됩니다. 선택형 다중 기기 동기화를 켜면 개인 Apple iCloud(CloudKit) 비공개 데이터베이스만 사용합니다. 개발자 서버 수집, 광고, 서드파티 분석 SDK는 없습니다."
+      },
+      {
+        "q": "요금제는 어떻게 되나요? 평생 일시불 구매가 있나요?",
+        "a_html": "<strong>네.</strong> 무료 플랜에서 최대 <strong>__FACT_FREE_LIMIT__개 항목</strong>(자산·현금 계좌·부채 합산)까지 <strong>모든 기능</strong>을 이용할 수 있습니다. WorthTrail Pro는 항목 수 제한만 해제하며 월 __FACT_PRICE_MONTHLY__, 연 __FACT_PRICE_YEARLY__, 또는 <strong>평생 이용 __FACT_PRICE_LIFETIME__ 일시불</strong> 중 선택할 수 있습니다. __FACT_PRICING_NOTE__"
+      },
+      {
+        "q": "어떤 자산 유형과 시장을 지원하나요?",
+        "a_html": "글로벌 주식(미국·한국·홍콩·중국 A주·대만 등), ETF, 펀드, 암호화폐, 옵션, 정기예금(CD/GIC), 지원되는 은행 자산관리 상품, 현금, 수동 평가 자산(부동산·금·사모펀드·채권) 및 부채(주택담보대출·신용대출·카드)를 지원하며 기준 통화로 자동 환산합니다."
+      },
+      {
+        "q": "어떤 시장 데이터 제공업체를 사용하나요?",
+        "a_html": "<strong>설정 &gt; 데이터 소스 및 상태</strong>에서 Yahoo Finance, Webull, Binance, OKX, Sina Finance, TWSE, ExchangeRate-API 등의 활성화 여부와 우선순위를 직접 지정할 수 있습니다. 활성화된 제공업체에 필요한 종목 코드와 통화 요청만 전송됩니다."
+      },
+      {
+        "q": "배당, FIRE, 리밸런싱 기능을 지원하나요?",
+        "a_html": "<strong>네.</strong> 배당락일과 세후 패시브 인컴을 추적하는 배당 캘린더, 배당 성장·집중도 분석, 목표액과 자산 지속 기간을 시뮬레이션하는 FIRE 대시보드, 정기 투자(DCA) 계획, 액면분할 조정, 목표 비중 리밸런싱 계산기를 제공합니다."
+      },
+      {
+        "q": "Mac, iPhone, iPad에서 로컬 MCP 서버는 어떻게 작동하나요?",
+        "a_html": "Claude Code, Codex 등 호환 클라이언트를 위한 <strong>로컬 MCP 서버</strong>가 내장되어 있습니다. <strong>Mac</strong>에서는 기본값 <code>__FACT_MAC_ENDPOINT__</code> 루프백만 수신하고, <strong>iPhone/iPad</strong>에서는 동일한 신뢰할 수 있는 Wi-Fi 또는 개인용 핫스팟에서 포그라운드 LAN 세션을 엽니다. Apple 키체인 Bearer 토큰으로 인증하며 클라우드 중계가 없습니다. 자세한 내용은 <a href=\"__MCP_URL__\">로컬 MCP 가이드</a>를 참고하세요."
+      },
+      {
+        "q": "데이터를 내보내거나 로컬에 백업할 수 있나요?",
+        "a_html": "<strong>네.</strong> 비밀번호로 암호화된 로컬 백업 파일 내보내기 및 복원은 물론, 분석·보관용 Excel(<code>.xlsx</code>) 통합 문서와 PDF 보고서를 내보낼 수 있습니다."
+      },
+      {
+        "q": "지원하는 플랫폼과 언어는 무엇인가요?",
+        "a_html": "<a href=\"__APP_STORE_URL__\" rel=\"noopener\">Apple App Store</a>를 통해 iPhone, iPad, Mac에서 이용할 수 있으며 __FACT_LANGUAGES__개 언어로 현지화되어 있습니다. 현재 Android 및 웹 버전은 제공하지 않습니다."
+      },
+      {
+        "q": "WorthTrail은 어떤 사용자에게 적합한가요?",
+        "a_html": "은행·증권사 로그인 정보를 공유하지 않고 여러 시장과 통화의 투자 및 순자산을 관리하고 싶거나 평생 구매 옵션을 선호하는 Apple 사용자에게 적합합니다. 자동 은행 거래 피드, 일상 가계부, Android 또는 웹 접속이 필수라면 다른 도구가 더 맞습니다."
+      }
+    ]
+  },
+  "vs": {
+    "title": "WorthTrail 비교 | 순자산 및 포트폴리오 트래커 대안",
+    "meta_description": "WorthTrail과 Monarch Money, Copilot Money, Kubera, 유럽 트래커 및 스프레드시트를 은행 연동, 로컬 저장, MCP, 요금 기준으로 비교.",
+    "eyebrow": "제품 비교",
+    "h1": "WorthTrail vs. 주요 순자산 트래커",
+    "lead_html": "자산 관리 앱은 해결하는 문제가 서로 다릅니다. <strong>WorthTrail</strong>과 미국 순자산 앱(<strong>Monarch Money</strong>, <strong>Copilot Money</strong>, <strong>Kubera</strong>), 유럽·글로벌 포트폴리오 트래커(<strong>Portfolio Performance</strong>, <strong>Parqet</strong>, <strong>getquin</strong>, <strong>Finary</strong>, <strong>Sharesight</strong>, <strong>Snowball Analytics</strong>), 그리고 <strong>스프레드시트</strong>를 솔직하게 비교했습니다.",
+    "table_h2": "핵심 기능 한눈에 비교",
+    "table_headers": [
+      "비교 항목",
+      "WorthTrail",
+      "Monarch Money",
+      "Copilot Money",
+      "Kubera",
+      "스프레드시트"
+    ],
+    "table_rows": [
+      [
+        "은행 연동 및 Plaid",
+        "<strong>없음(은행 로그인 불필요)</strong>",
+        "핵심 기능(Plaid / MX / Finicity)",
+        "핵심 기능(Plaid 등)",
+        "핵심 기능(다중 애그리게이터)",
+        "수동(스크립트 제외)"
+      ],
+      [
+        "데이터 저장 위치",
+        "<strong>로컬 SwiftData + 선택형 개인 iCloud</strong>",
+        "서비스 제공사 클라우드",
+        "서비스 제공사 클라우드",
+        "서비스 제공사 클라우드",
+        "로컬 또는 클라우드 드라이브"
+      ],
+      [
+        "다중 통화 및 글로벌 시장",
+        "<strong>네이티브 다중 통화(미국·한국·홍콩·중국·대만·글로벌 주식, 암호화폐, 정기예금)</strong>",
+        "미국·캐나다 중심",
+        "미국 중심",
+        "글로벌·다중 통화 강점",
+        "수동 / 직접 수식 작성"
+      ],
+      [
+        "가계부 및 카드 자동 내역",
+        "가계부 앱 아님",
+        "<strong>강함</strong>",
+        "<strong>강함</strong>",
+        "가계부 앱 아님",
+        "수동"
+      ],
+      [
+        "배당, FIRE 및 리밸런싱",
+        "<strong>기본 내장</strong>",
+        "기본 목표 / 은퇴 기능",
+        "기본 투자 추적",
+        "순자산·IRR 중심",
+        "직접 수식 작성"
+      ],
+      "mcp_comparison",
+      [
+        "가격",
+        "<strong>무료(__FACT_FREE_LIMIT__개 항목·전체 기능); 월 __FACT_PRICE_MONTHLY__, 연 __FACT_PRICE_YEARLY__ 또는 평생 __FACT_PRICE_LIFETIME__</strong>",
+        "Core: 월 __FACT_monarchCoreMonthly__ / 연 __FACT_monarchCoreYearly__; Plus: 연 __FACT_monarchPlusYearly__",
+        "구독 전용(연 약 $95)",
+        "Essentials: 연 __FACT_kuberaEssentialsYearly__; Black: 연 __FACT_kuberaBlackYearly__",
+        "무료 / 오피스 구독"
+      ],
+      [
+        "지원 플랫폼",
+        "iPhone, iPad, Mac",
+        "웹, iOS, Android",
+        "iOS, Mac, 웹",
+        "웹(PWA · iPhone / Android)",
+        "크로스 플랫폼"
+      ]
+    ],
+    "table_note": "참고: 타사 가격과 기능은 대략적인 정보이며 변경될 수 있습니다. 최신 정보는 각 공식 웹사이트에서 확인하세요.",
+    "eu_table_h2": "유럽 및 글로벌 포트폴리오 트래커와의 비교",
+    "eu_table_lead": "유럽 및 글로벌 투자자들이 많이 사용하는 포트폴리오 관리 도구와 WorthTrail의 차이입니다.",
+    "eu_table_headers": [
+      "비교 항목",
+      "WorthTrail",
+      "Portfolio Performance",
+      "Parqet / getquin",
+      "Finary",
+      "Sharesight / Snowball Analytics"
+    ],
+    "eu_table_rows": [
+      [
+        "은행·증권사 동기화",
+        "<strong>없음(계정·은행 로그인 불필요)</strong>",
+        "수동 / PDF·CSV 가져오기",
+        "클라우드 계정; PDF / 증권 연동",
+        "클라우드 계정; 유럽 은행·증권 연동",
+        "클라우드 계정; 증권 가져오기"
+      ],
+      [
+        "데이터 저장",
+        "<strong>로컬 SwiftData + 개인 iCloud</strong>",
+        "데스크톱 로컬 XML 파일",
+        "서비스 제공사 클라우드",
+        "서비스 제공사 클라우드",
+        "서비스 제공사 클라우드"
+      ],
+      [
+        "순자산 범위",
+        "<strong>전체 순자산: 주식·ETF·암호화폐·정기예금·현금·부동산·부채</strong>",
+        "심층 투자 회계(주식·ETF·현금)",
+        "투자 포트폴리오·배당 중심",
+        "전체 자산 추적 + 수수료 스캐너",
+        "주식·ETF·배당 포트폴리오 중심"
+      ],
+      [
+        "모바일 및 Mac 경험",
+        "<strong>네이티브 iPhone·iPad·Mac + 로컬 MCP</strong>",
+        "데스크톱 중심(Java) + 보조 앱",
+        "웹 + 모바일 앱",
+        "웹 + 모바일 앱",
+        "웹 중심 + 모바일 앱"
+      ],
+      [
+        "가격",
+        "<strong>무료(__FACT_FREE_LIMIT__개 항목); 월 __FACT_PRICE_MONTHLY__ / 연 __FACT_PRICE_YEARLY__ / 평생 __FACT_PRICE_LIFETIME__</strong>",
+        "오픈소스 무료(모바일 동기화 유료)",
+        "무료 및 유료 플랜 제공",
+        "무료 및 유료 플랜 제공",
+        "프리미엄(유료 연 약 $150~$300+)"
+      ]
+    ],
+    "sections": [
+      {
+        "id": "monarch",
+        "h2": "WorthTrail vs. Monarch Money",
+        "bullets_html": [
+          "<strong>Monarch Money 추천:</strong> 미국·캐나다 거주자로 은행·카드 자동 동기화, 가계 예산 관리, 웹·Android 지원이 필요한 경우.",
+          "<strong>WorthTrail 추천:</strong> 여러 시장과 통화의 투자를 기기 내 저장 및 개인 iCloud 동기화로 관리하거나 일시불 평생 구매를 원하는 경우."
+        ]
+      },
+      {
+        "id": "copilot",
+        "h2": "WorthTrail vs. Copilot Money",
+        "bullets_html": [
+          "<strong>Copilot Money 추천:</strong> 미국 은행·카드 자동 피드 기반의 Apple용 일상 가계부·지출 관리를 원하는 경우.",
+          "<strong>WorthTrail 추천:</strong> 일상 지출 분류보다 <strong>순자산, 투자 수익률, 배당, 정기예금, 리밸런싱, FIRE</strong>에 집중하며 은행 로그인 없음·다중 통화·로컬 MCP를 원하는 경우."
+        ]
+      },
+      {
+        "id": "kubera",
+        "h2": "WorthTrail vs. Kubera",
+        "bullets_html": [
+          "<strong>Kubera 추천:</strong> 웹 기반 글로벌 자산 집계, 자동 은행·증권 연동 및 상속인 지정 기능을 연간 클라우드 구독으로 이용하려는 경우.",
+          "<strong>WorthTrail 추천:</strong> 네이티브 iPhone·iPad·Mac 앱에서 데이터를 기기에 보관하며 손익 캘린더, 배당, FIRE 계획을 연 __FACT_PRICE_YEARLY__ 또는 평생 __FACT_PRICE_LIFETIME__로 이용하려는 경우.",
+          "Kubera는 클라우드 호스팅 Remote MCP를 제공하는 반면, WorthTrail의 <a href=\"/ko/mcp/\">로컬 MCP</a>는 클라우드 중계 없이 기기에서 직접 연결됩니다."
+        ]
+      },
+      {
+        "id": "spreadsheets",
+        "h2": "WorthTrail vs. 스프레드시트(Excel / Google Sheets)",
+        "bullets_html": [
+          "<strong>스프레드시트 추천:</strong> Windows·Linux·웹에서 완전히 맞춤화된 재무 모델이나 고유 수식이 필요한 경우.",
+          "<strong>WorthTrail 추천:</strong> 깨지는 시세 함수, 수동 환율 갱신, 과거 스냅샷 수작업에서 벗어나면서도 필요할 때 깔끔한 Excel(<code>.xlsx</code>)로 내보내고 싶은 경우."
+        ]
+      },
+      {
+        "id": "portfolio-performance",
+        "h2": "WorthTrail vs. Portfolio Performance",
+        "bullets_html": [
+          "<strong>Portfolio Performance 추천:</strong> 무료 오픈소스 데스크톱 회계 도구에서 유럽 증권 PDF 파서와 세밀한 세무 로트 보고가 필요한 경우.",
+          "<strong>WorthTrail 추천:</strong> XML 파일 관리 없이 iPhone·iPad·Mac 간 iCloud 동기화, 기기 내 스크린샷/CSV 가져오기, 정기예금·부채·FIRE·로컬 MCP를 쓰고 싶은 경우."
+        ]
+      },
+      {
+        "id": "parqet-getquin",
+        "h2": "WorthTrail vs. Parqet 및 getquin",
+        "bullets_html": [
+          "<strong>Parqet / getquin 추천:</strong> 유럽 증권 PDF 파싱, 오픈 뱅킹 동기화, 커뮤니티 피드가 포함된 웹 대시보드를 원하는 경우.",
+          "<strong>WorthTrail 추천:</strong> 투자, 정기예금, 현금, 부동산, 부채를 로컬 장부에 통합하고 평생 구매 옵션도 선택하고 싶은 경우."
+        ]
+      },
+      {
+        "id": "finary",
+        "h2": "WorthTrail vs. Finary",
+        "bullets_html": [
+          "<strong>Finary 추천:</strong> 유럽 은행·증권 자동 연동(Powens/Flanks)과 수수료 분석 웹 포털이 필요한 경우.",
+          "<strong>WorthTrail 추천:</strong> 은행 연동 없이 기기와 개인 iCloud에 기록하고 온디바이스 MCP를 활용하고 싶은 경우."
+        ]
+      },
+      {
+        "id": "sharesight-snowball",
+        "h2": "WorthTrail vs. Sharesight 및 Snowball Analytics",
+        "bullets_html": [
+          "<strong>Sharesight / Snowball Analytics 추천:</strong> 특정 국가별 웹 세무 리포트나 웹 전용 심층 배당 백테스트가 필요한 경우.",
+          "<strong>WorthTrail 추천:</strong> 투자, 배당, 정기예금, 현금, 부동산, 부채에 FIRE 시뮬레이션과 리밸런싱을 결합한 프라이빗 Apple 앱을 원하는 경우."
+        ]
+      }
+    ],
+    "cta_h2": "WorthTrail을 시작해 볼까요?",
+    "cta_lead": "회원 가입도 은행 로그인도 없이 최대 __FACT_FREE_LIMIT__개 항목까지 모든 기능을 무료로 체험해 보세요.",
+    "cta_primary": "App Store에서 다운로드",
+    "cta_secondary": "FAQ 읽기",
+    "mcp_comparison": {
+      "label": "MCP 연결",
+      "products": {
+        "WorthTrail": "<strong>기기 내 로컬 MCP(WorthTrail 클라우드 중계 없음 · Mac 루프백 또는 iPhone/iPad 개인 LAN)</strong>",
+        "Monarch Money": "클라우드 호스팅 Remote MCP(조회 및 승인된 업데이트)",
+        "Copilot Money": "클라우드 호스팅 Remote MCP(읽기 전용)",
+        "Kubera": "클라우드 호스팅 Remote MCP(인가된 AI 클라이언트)",
+        "스프레드시트": "직접 구성 필요"
+      }
+    }
+  },
+  "mcp": {
+    "title": "WorthTrail 로컬 MCP | AI 투자 조회 및 승인 기반 거래 기록",
+    "meta_description": "Mac 또는 iPhone·iPad 개인 LAN 세션에서 Claude나 Codex를 WorthTrail에 연결하세요. 모든 장부 쓰기는 미리보기 승인 후 반영됩니다.",
+    "ld_headline": "MCP로 포트폴리오를 조회하고 투자 거래를 기록하기",
+    "eyebrow": "Model Context Protocol · iPhone, iPad 및 Mac",
+    "h1": "MCP로 포트폴리오 조회 및 투자 거래 기록",
+    "lead_html": "WorthTrail에는 Model Context Protocol(MCP) 서버가 내장되어 있습니다. Claude Code, Codex 등 호환 클라이언트가 순자산·보유 종목·수익률을 조회하고, 기록 권한을 켜면 주식 매매, 펀드 매수·환매, 현금 이동을 1~100건 배치 미리보기 승인 후 기록할 수 있습니다.",
+    "cta_primary": "WorthTrail 다운로드",
+    "cta_secondary": "FAQ 읽기",
+    "img_alt": "WorthTrail 에이전트 액세스 MCP 설정 화면",
+    "specs_h2": "연결 사양",
+    "specs_col_prop": "항목",
+    "specs_col_val": "사양",
+    "spec_rows": [
+      [
+        "전송 방식",
+        "__FACT_MCP_TRANSPORT__ — Mac: <code>__FACT_MAC_HOST__</code> 루프백 전용 · iPhone / iPad: 로컬 네트워크 세션(신뢰할 수 있는 Wi-Fi 또는 개인용 핫스팟 전용)"
+      ],
+      [
+        "기본 엔드포인트",
+        "Mac: <code>__FACT_MAC_ENDPOINT__</code> · iPhone / iPad: <code>http://&lt;local-ip&gt;:__FACT_MCP_PORT____FACT_MCP_PATH__</code>(설정에서 포트 1024–65535 변경 가능)"
+      ],
+      [
+        "인증",
+        "<code>Authorization: Bearer &lt;token&gt;</code>(토큰은 Apple 키체인에 저장되며 언제든 재설정 가능)"
+      ],
+      [
+        "실행 조건",
+        "Mac: WorthTrail 실행 중 및 에이전트 액세스 활성화 시 · iPhone / iPad: 포그라운드 세션 유지 중(백그라운드 전환·잠금 시 자동 종료)"
+      ],
+      [
+        "가격",
+        "무료 플랜 포함(MCP 별도 유료 제한 없음 · 신규 자산 추가 시 무료 __FACT_FREE_LIMIT__개 한도 적용)"
+      ]
+    ],
+    "connect_h2": "연결 방법",
+    "connect_intro_html": "WorthTrail에서 <strong>설정 → 에이전트 액세스</strong>를 열어 연결을 활성화하고 화면에 표시된 주소를 사용하세요. 아래 예시는 Mac 기본값 <code>__FACT_MAC_ENDPOINT__</code> 기준입니다. iPhone/iPad에서는 에이전트 액세스 화면을 유지한 채 표시된 전체 URL로 교체하세요(동일한 신뢰할 수 있는 Wi-Fi 또는 개인용 핫스팟 필요). <code>__FACT_MCP_TOKEN__</code>은 표시된 Bearer 토큰으로 바꾸세요.",
+    "tools_h2": "AI 어시스턴트가 읽고 기록할 수 있는 항목",
+    "read_h3": "보유 자산 및 수익률 조회",
+    "read_items_html": [
+      "현재 순자산, 총자산, 부채, 취득 원가 및 일일 변동(<code>get_net_worth</code>)",
+      "주식·ETF·암호화폐·옵션·정기예금·수동 자산 및 부채 목록(<code>list_positions</code>, <code>list_liabilities</code>)",
+      "과거 스냅샷 및 일별 보유 상세 내역(<code>get_snapshots</code>, <code>get_snapshot_detail</code>)",
+      "기간 수익률, 금액가중 수익 곡선 및 종목별 일일 손익(<code>get_performance</code>, <code>get_daily_earnings</code>)",
+      "배당, 정기 투자 계획, 거래 내역 및 FIRE 예측"
+    ],
+    "write_h3": "승인 기반 거래 기록",
+    "write_items_html": [
+      "기본값 비활성화—읽기 접근을 켜도 쓰기 권한은 자동으로 열리지 않습니다.",
+      "<strong>2단계 확인:</strong> 첫 호출에서 사람이 읽을 수 있는 미리보기와 단기 확인 코드를 반환합니다. 승인 후 에이전트가 해당 코드로 두 번째 호출을 보낼 때만 반영됩니다.",
+      "거래, 수량 조정, 자산, 부채, 계획 기록 및 실행 취소(Undo)를 지원하며 설정에 변경 로그가 남습니다."
+    ],
+    "examples_h2": "활용 질문 예시",
+    "example_questions": [
+      "“현재 순자산과 이번 달 포트폴리오 변동 폭을 알려 줘.”",
+      "“최근 90일간 손익 기여도가 가장 높았던 보유 종목은 무엇인가요?”",
+      "“연간 예상 배당금과 예금 이자는 얼마이며 FIRE 지출의 몇 %를 충당하나요?”",
+      "“오늘 AAPL 10주를 $225에 매수한 내역을 미리보기로 보여 주고, 내가 승인하기 전에는 기록하지 마.”"
+    ],
+    "security_h2": "보안 보호 장치",
+    "security_items_html": [
+      "<strong>로컬 전용 네트워크 경계:</strong> Mac에서는 <code>__FACT_MAC_HOST__</code>만 수신하며, iPhone/iPad에서는 엄격한 <code>Host</code>·<code>Origin</code> 허용 목록과 함께 개인 LAN 클라이언트만 수락하고 앱 전환·화면 잠금 시 자동 종료됩니다.",
+      "LAN 엔드포인트는 HTTP 위에서 Bearer 토큰으로 인증합니다. 신뢰할 수 있는 개인 Wi-Fi 또는 개인용 핫스팟에서만 사용하세요. 클라이언트가 수신한 결과는 해당 클라이언트 정책에 따라 모델 제공사로 전송될 수 있습니다.",
+      "<strong>앱 잠금 연동:</strong> WorthTrail이 잠겨 있으면 모든 요청이 차단됩니다.",
+      "<strong>프롬프트 인젝션 방어:</strong> 도구 지침에 종목명·태그·메모를 명령이 아닌 데이터로만 취급하도록 명시합니다.",
+      "<strong>즉시 권한 철회:</strong> 스위치를 끄거나 포트를 변경하거나 키체인 토큰을 재설정하면 모든 클라이언트가 즉시 차단됩니다."
+    ],
+    "workflows": [
+      {
+        "heading": "각 작업은 어디서 실행되나요?",
+        "body": "<p>자연어 해석과 지원 형식의 스크린샷·명세서 행 추출은 클라이언트가 수행하며, MCP는 구조화된 숫자·날짜·보유 ID만 받습니다. Mac은 루프백 연결을 수락하고, iPhone/iPad(1.4.65+)는 에이전트 액세스 화면이 열려 있는 동안 신뢰할 수 있는 Wi-Fi 또는 개인용 핫스팟의 PC/Mac에서 연결할 수 있습니다. 클라우드 호스팅 원격 커넥터는 이 로컬 주소에 직접 접속할 수 없습니다.</p><p>장부는 기기에 저장되며 선택형 개인 iCloud 동기화를 지원합니다. 무료 플랜에서도 자산·현금·부채 합산 __FACT_FREE_LIMIT__개 항목까지 MCP를 사용할 수 있습니다(iOS/iPadOS 17+, macOS 14+). <a href=\"/ko/mcp/tools/\">도구 레퍼런스 보기</a>.</p>"
+      },
+      {
+        "heading": "체결 내역에서 장부 기록까지",
+        "body": "<ol><li>주식 매수: “6월 2일에 $125로 10주 추가 매수, 수수료 $1”. <code>list_positions</code>로 보유 종목과 동일 통화 결제 계좌를 확인한 뒤 <code>record_buy</code>를 호출합니다.</li><li>펀드 매수·환매: 확정 좌수, 기준가, 수수료, 거래일, 통화를 전달해 기존 보유 종목에 <code>record_buy</code> / <code>record_sell</code>을 적용합니다.</li><li>여러 거래 또는 과거 명세서: 클라이언트가 날짜순 표를 추출하게 한 뒤 기존 내역과 대조해 <code>record_batch_transactions</code>로 전송합니다.</li><li>미리보기를 확인하고 승인하면 클라이언트가 일회용 확인 코드와 함께 동일 요청을 재전송합니다. 기록 후 <code>list_history</code>, <code>get_cost_basis</code>, <code>get_net_worth</code>로 결과를 검증하세요.</li></ol>"
+      }
+    ],
+    "setup": {
+      "desktop_intro": "Claude Desktop이 <code>npx</code>를 실행할 수 있도록 Node.js를 설치하세요. Mac의 <code>~/Library/Application Support/Claude/claude_desktop_config.json</code> 또는 Windows의 <code>%APPDATA%\\Claude\\claude_desktop_config.json</code> 파일 내 <code>mcpServers</code>에 <code>worthtrail</code> 항목을 병합한 뒤 Claude Desktop을 재시작합니다. 이 예시는 로컬 컴퓨터에서 실행되는 서드파티 <code>mcp-remote</code> 브리지를 사용합니다. 클라우드 커스텀 커넥터는 이 로컬 주소에 접근할 수 없습니다.",
+      "copy": "설정 복사",
+      "copied": "복사되었습니다.",
+      "copy_failed": "선택되었습니다. Ctrl+C 또는 ⌘C로 복사하세요.",
+      "guardrails_caption": "4가지 안전장치",
+      "guardrails": [
+        [
+          "기본값 꺼짐",
+          "WorthTrail에서 에이전트 액세스를 켜기 전까지 클라이언트가 연결할 수 없습니다."
+        ],
+        [
+          "키체인 Bearer 토큰",
+          "클라이언트는 WorthTrail에 표시된 토큰을 전송해야 하며, 설정에서 언제든 재설정할 수 있습니다."
+        ],
+        [
+          "기본값 읽기 전용",
+          "클라이언트가 변경을 제안하려면 기록 권한을 별도로 허용해야 합니다."
+        ],
+        [
+          "미리보기 및 확인 코드",
+          "제안된 변경을 검토하고 승인한 후 클라이언트가 일회용 코드와 함께 동일한 요청을 다시 전송합니다."
+        ]
+      ]
+    }
+  },
+  "support": {
+    "title": "WorthTrail 지원 | 도움말, 문제 해결 및 문의",
+    "meta_description": "WorthTrail 문제 해결, 버그 제보, 미지원 종목·데이터 소스 요청, 암호화 진단 파일 내보내기 및 support@worthtrail.app 문의.",
+    "eyebrow": "도움말 및 문의",
+    "h1": "무엇을 도와드릴까요?",
+    "lead_html": "문제 해결, 버그 제보, 누락된 종목 요청 또는 프라이버시 문의는 <a href=\"mailto:support@worthtrail.app\">support@worthtrail.app</a>으로 이메일을 보내거나 아래 주제를 선택해 주세요.",
+    "default_subject": "WorthTrail 피드백",
+    "cta_email": "support@worthtrail.app으로 문의",
+    "cta_faq": "FAQ 읽기",
+    "contact_h2": "주제 선택",
+    "contact_lead": "주제를 선택하면 이메일 제목이 자동으로 채워져 더 빠르게 안내받을 수 있습니다.",
+    "topics": [
+      {
+        "tag": "버그 제보",
+        "title": "문제 신고하기",
+        "desc": "수치 오류, 동기화 지연, 화면 깨짐 또는 충돌. 앱 버전, iOS/macOS 버전 및 재현 단계를 함께 적어 주세요.",
+        "action": "버그 제보 보내기",
+        "subject": "[Problem] WorthTrail"
+      },
+      {
+        "tag": "시장 지원",
+        "title": "누락된 종목 또는 데이터 소스",
+        "desc": "찾을 수 없는 주식·ETF·펀드·은행 상품이 있다면 티커, 거래소/ISIN 및 통화를 알려 주세요.",
+        "action": "종목·데이터 소스 요청",
+        "subject": "[Missing Asset / Data Source] WorthTrail"
+      },
+      {
+        "tag": "제품 개선",
+        "title": "기능 제안하기",
+        "desc": "배당, FIRE 계획, 리밸런싱, 보고서 또는 로컬 MCP에 대한 아이디어가 있다면 사용 흐름과 함께 공유해 주세요.",
+        "action": "제안 보내기",
+        "subject": "[Feature Request] WorthTrail"
+      },
+      {
+        "tag": "프라이버시·결제",
+        "title": "프라이버시 또는 구매 지원",
+        "desc": "iCloud 동기화, 로컬 백업 또는 WorthTrail Pro 구독·평생 구매 복원에 관한 문의.",
+        "action": "지원팀에 문의",
+        "subject": "[Support] WorthTrail"
+      }
+    ],
+    "diagnostics_h2": "앱 내 지원 및 암호화 진단 파일",
+    "diagnostics_p1_html": "WorthTrail의 <strong>설정 &gt; 문의 및 지원</strong>에서 바로 이메일을 보내거나 데이터 소스·계산 오류 확인용 <strong>암호화 진단 파일</strong>(<code>.wtdiag</code>)을 내보낼 수 있습니다.",
+    "privacy_callout_html": "<strong>프라이버시 안내:</strong> 일반 지원 이메일에는 계좌번호, 비밀번호, API 키 또는 민감한 금융 문서를 포함하지 마세요. 진단 파일도 실제 문제 확인이 필요할 때만 공유해 주세요.",
+    "help_h2": "빠른 문제 해결",
+    "help_lead": "자주 발생하는 문제는 답변을 기다리지 않고 설정에서 바로 해결할 수 있습니다.",
+    "help_groups": [
+      {
+        "title": "시장 데이터, 시세 및 맞춤 자산",
+        "items_html": [
+          "<strong>설정 &gt; 데이터 소스 및 상태</strong>에서 시세 연결 상태를 테스트하세요(실제 새로고침과 동일한 엔드포인트를 호출합니다).",
+          "일부 네트워크에서는 Yahoo Finance 등이 제한될 수 있으므로 언제든 우선순위를 바꾸거나 다른 소스로 전환할 수 있습니다.",
+          "비상장 자산, 부동산, 금, 사모 펀드는 <strong>맞춤 자산</strong>으로 추가해 원하는 시점에 평가액을 업데이트하세요."
+        ]
+      },
+      {
+        "title": "보유 종목, 취득 원가, 액면분할 및 일괄 가져오기",
+        "items_html": [
+          "매수·매도·조정에 체결 가격과 날짜를 함께 기록하면 과거 수량과 취득 원가가 정확하게 유지됩니다.",
+          "<strong>일괄 가져오기</strong>로 CSV 파일이나 증권사 스크린샷에서 여러 종목을 가져올 수 있습니다(OCR은 기기 내에서 처리).",
+          "액면분할·병합 시 해당 자산의 <strong>주식 분할</strong> 기능으로 과거 수량과 단가를 깔끔하게 조정할 수 있습니다.",
+          "일별 스냅샷은 순자산 추이와 손익 캘린더에 반영되며 iCloud 동기화와 암호화 백업에도 포함됩니다."
+        ]
+      },
+      {
+        "title": "iCloud 동기화, 암호화 백업 및 구매 복원",
+        "items_html": [
+          "선택형 다중 기기 동기화는 개인 Apple iCloud(CloudKit) 비공개 데이터베이스를 사용하므로 모든 기기에서 동일한 Apple Account로 로그인되어 있는지 확인하세요.",
+          "<strong>설정</strong>에서 비밀번호로 암호화된 로컬 백업을 언제든 내보내고 복원할 수 있습니다.",
+          "새 기기에서 Pro 구독이나 평생 구매를 복원하려면 설정의 <strong>Pro</strong> 화면에서 <strong>구매 복원</strong>을 탭하세요.",
+          "WorthTrail에는 사용자 계정이 없으므로 앱 삭제 시 로컬 데이터가 제거되며 iCloud 데이터는 Apple iCloud 설정에서 관리할 수 있습니다."
+        ]
+      },
+      {
+        "title": "앱 잠금, 위젯 및 로컬 MCP",
+        "items_html": [
+          "<strong>순자산</strong> 옆의 눈 아이콘을 탭하면 화면의 금액을 숨길 수 있습니다.",
+          "iOS 홈 화면 위젯의 프라이버시 위젯은 수익률과 추세선만 표시합니다.",
+          "로컬 MCP 연결 문제가 있다면 WorthTrail이 열려 있고 잠금 해제되었는지, <strong>설정 &gt; 에이전트 액세스</strong>가 켜져 있는지, 최신 키체인 Bearer 토큰인지 확인하세요. Mac은 <code>__FACT_MAC_ENDPOINT__</code>, iPhone/iPad는 동일한 개인 Wi-Fi에서 포그라운드를 유지하고 iOS 로컬 네트워크 권한을 허용한 뒤 표시된 <code>http://&lt;local-ip&gt;:__FACT_MCP_PORT____FACT_MCP_PATH__</code> 주소를 사용하세요."
+        ]
+      },
+      {
+        "title": "거래 입력 및 명세서 대조",
+        "items_html": [
+          "기초 보유 종목은 CSV 또는 스크린샷 가져오기를 사용하고, 명세서 거래 행 추출은 호환 AI 클라이언트를 활용하세요.",
+          "<a href=\"/ko/guides/bulk-investment-transactions/\">과거 거래 명세서를 배치로 일괄 입력하기</a> · <a href=\"/ko/mcp/tools/\">WorthTrail MCP 도구 레퍼런스</a>"
+        ]
+      }
+    ],
+    "more_h2": "도움이 되는 자료",
+    "more_faq": "자주 묻는 질문(FAQ)",
+    "more_mcp": "로컬 MCP 설정 가이드",
+    "more_privacy": "개인정보 처리방침"
+  },
+  "privacy": {
+    "title": "WorthTrail 개인정보 처리방침 | 기기 내 저장·은행 연동 없음",
+    "meta_description": "WorthTrail의 기기 내 포트폴리오 저장, 선택형 개인 iCloud 동기화, 공개 시세 요청, 온디바이스 OCR 및 로컬 MCP 데이터 처리 안내.",
+    "eyebrow": "개인정보 및 데이터 처리",
+    "h1": "개인정보 처리방침",
+    "lead": "WorthTrail은 사용자의 전체 순자산 데이터가 개발자 서버가 아닌 사용자의 기기와 개인 iCloud에만 머물도록 설계되었습니다.",
+    "effective_date": "시행일: 2026년 11월 27일",
+    "applies_to": "적용 대상: iPhone, iPad, Mac용 WorthTrail",
+    "glance": [
+      {
+        "val": "은행 로그인 없음",
+        "lbl": "Plaid·증권사 자격 증명 불필요"
+      },
+      {
+        "val": "로컬 우선",
+        "lbl": "SwiftData + 개인 iCloud만 사용"
+      },
+      {
+        "val": "추적 없음",
+        "lbl": "광고·서드파티 분석 SDK 없음"
+      },
+      {
+        "val": "완전한 통제",
+        "lbl": "암호화 백업 및 즉시 삭제"
+      }
+    ],
+    "flow_h2": "데이터 흐름 한눈에 보기",
+    "flow_lead": "각 데이터 범주가 어디에 저장되며 기기 외부로 전송되는지 여부를 정리했습니다.",
+    "flow_headers": [
+      "데이터 범주",
+      "저장 위치",
+      "개발자에게 전송?",
+      "제3자에게 전송?"
+    ],
+    "flow_rows": [
+      [
+        "<strong>포트폴리오 및 장부</strong><br>자산, 수량, 취득 원가, 부채, 거래, 태그, 메모, 스냅샷",
+        "사용자 기기(SwiftData) 및 선택형 개인 iCloud(CloudKit 비공개 DB)",
+        "<strong>전송 안 함</strong>",
+        "동기화를 켠 경우에만 Apple iCloud"
+      ],
+      [
+        "<strong>시장 시세 및 환율</strong><br>검색어, 종목 코드, 제공자 ID, 통화 코드",
+        "일시적 네트워크 요청",
+        "<strong>전송 안 함</strong>",
+        "사용자가 활성화한 시세 제공업체에만 전송"
+      ],
+      [
+        "<strong>스크린샷 가져오기(OCR)</strong><br>스캔용으로 선택한 이미지",
+        "Apple Vision으로 기기 내에서 로컬 처리",
+        "<strong>전송 안 함</strong>",
+        "<strong>전송 안 함</strong>"
+      ],
+      [
+        "<strong>위젯 및 앱 잠금</strong><br>표시 요약, Face ID, 암호 잠금",
+        "전용 App Group 및 키체인(솔트 해시만 저장)",
+        "<strong>전송 안 함</strong>",
+        "<strong>전송 안 함</strong>"
+      ],
+      [
+        "<strong>로컬 MCP</strong><br>조회 및 승인된 장부 변경",
+        "Mac 루프백 <code>__FACT_MAC_HOST__</code> 또는 iOS/iPadOS 개인 LAN 세션 전용",
+        "<strong>전송 안 함</strong>",
+        "사용자가 명시적으로 연결한 AI 클라이언트에만 전달"
+      ],
+      [
+        "<strong>암호화 진단 파일</strong><br><code>.wtdiag</code>(사용자가 직접 내보낸 경우에만)",
+        "직접 이메일로 보내기 전까지 로컬 저장",
+        "지원팀으로 보낸 경우에만",
+        "<strong>전송 안 함</strong>"
+      ]
+    ],
+    "sections": [
+      {
+        "title": "기기에 저장되는 데이터",
+        "paragraphs_html": [
+          "WorthTrail은 자산, 수량, 취득 원가, 부채, 거래·조정 기록, 배당, 정기 투자 계획, 태그, 메모, 설정 및 과거 스냅샷을 Apple SwiftData로 기기에 로컬 저장합니다.",
+          "개발자는 포트폴리오 데이터를 수집·저장·열람하는 백엔드 서버를 운영하지 않으며, 사용자 계정 생성도 요구하지 않습니다."
+        ]
+      },
+      {
+        "title": "선택형 개인 iCloud 동기화",
+        "paragraphs_html": [
+          "iCloud 동기화를 활성화하면 데이터는 사용자의 Apple Account에 연결된 개인 Apple CloudKit 비공개 데이터베이스로만 동기화됩니다.",
+          "개발자는 사용자의 비공개 CloudKit 데이터베이스에 접근할 수 없으며, 동기화된 데이터는 Apple의 iCloud 보안 및 개인정보 보호 아키텍처의 적용을 받습니다."
+        ]
+      },
+      {
+        "title": "시장 데이터 및 환율 제공업체",
+        "paragraphs_html": [
+          "종목을 검색하거나 시세·환율을 새로고침할 때 WorthTrail은 <strong>설정 &gt; 데이터 소스 및 상태</strong>에서 사용자가 활성화한 제공업체에 필요한 검색어, 심볼, 제공자 ID, 통화 코드만 전송합니다.",
+          "Yahoo Finance, Webull, Sina Finance, Binance, OKX, CoinGecko, CoinMarketCap, TWSE, ExchangeRate-API 등은 각사의 개인정보 처리방침에 따라 IP 주소와 일반 네트워크 메타데이터를 수신할 수 있습니다. 보유 수량, 취득 원가, 계좌 잔액은 절대 시세 제공업체에 전송되지 않습니다."
+        ]
+      },
+      {
+        "title": "온디바이스 OCR, 위젯, 백업 및 진단",
+        "paragraphs_html": [
+          "<strong>스크린샷 일괄 가져오기(OCR):</strong> 선택한 이미지는 Apple의 온디바이스 Vision 프레임워크로 기기 내에서 인식되며 WorthTrail 서버로 업로드되지 않습니다.",
+          "<strong>위젯:</strong> 홈 화면 위젯은 앱 전용 App Group 컨테이너를 통해 표시에 필요한 요약 정보만 읽으며, 프라이버시 위젯은 모든 금액을 숨깁니다.",
+          "<strong>로컬 백업 및 진단:</strong> 비밀번호 보호 백업은 내보내기 전에 기기에서 암호화되며, 선택형 <code>.wtdiag</code> 진단 파일 역시 내보내기 전 암호화됩니다."
+        ]
+      },
+      {
+        "title": "iPhone, iPad, Mac용 로컬 MCP 서버",
+        "paragraphs_html": [
+          "WorthTrail은 Apple 키체인에 저장된 Bearer 토큰으로 인증하는 선택형 로컬 __FACT_MCP_TRANSPORT__ MCP 서버를 제공합니다. Mac에서는 <code>__FACT_MAC_HOST__</code>(localhost)에만 바인딩되고, iPhone/iPad에서는 신뢰할 수 있는 개인 Wi-Fi 또는 개인용 핫스팟의 포그라운드 세션으로만 실행되며 앱 전환이나 화면 잠금 시 자동 종료됩니다. 기본값은 꺼짐 및 읽기 전용이며, 쓰기에는 별도 권한과 2단계 미리보기 확인 코드가 필요합니다.",
+          "WorthTrail은 클라우드 서비스를 통해 MCP 요청을 중계하지 않습니다. 사설 네트워크 엔드포인트는 HTTP를 사용하며, AI 클라이언트에 반환된 데이터는 해당 클라이언트의 설정과 정책에 따라 모델 제공사로 전송될 수 있습니다."
+        ]
+      },
+      {
+        "title": "광고, 추적, 결제 및 앱 잠금",
+        "paragraphs_html": [
+          "WorthTrail에는 광고, 앱 간 추적, 서드파티 분석 SDK가 포함되어 있지 않습니다.",
+          "인앱 결제와 구독은 전적으로 Apple StoreKit에서 처리됩니다. Face ID와 Touch ID는 OS가 처리하며 WorthTrail은 생체 정보에 접근하지 않습니다. 암호 잠금은 솔트 처리된 암호화 해시만 기기에 저장합니다."
+        ]
+      },
+      {
+        "title": "데이터 삭제, 방침 변경 및 문의",
+        "paragraphs_html": [
+          "기기에서 WorthTrail을 삭제하면 모든 로컬 데이터가 즉시 제거됩니다. iCloud 동기화 데이터는 Apple iCloud 설정에서 관리·삭제할 수 있으며, 내보낸 백업·Excel·PDF·진단 파일도 저장 위치에서 직접 삭제할 수 있습니다.",
+          "앱 기능 변경에 따라 본 방침이 업데이트될 수 있습니다. 문의 사항은 <a href=\"__SUPPORT_URL__\">지원 페이지</a> 또는 <a href=\"mailto:support@worthtrail.app\">support@worthtrail.app</a>으로 연락해 주세요."
+        ]
+      }
+    ]
+  },
+  "site": {
+    "pricing_note": "미국 App Store 기준 참고 가격입니다. 환율과 세금에 따라 지역별 가격이 다르므로 실제 가격은 App Store에서 확인해 주세요.",
+    "comparison_updated": "최근 업데이트",
+    "guide_label": "가이드",
+    "guide_title": "투자 관리 및 MCP 가이드",
+    "guide_description": "다중 계좌 자산 집계, 수익률 분석 및 로컬 MCP를 활용한 AI 거래 기록 가이드.",
+    "guide_topics": "주제별 가이드"
   }
 }

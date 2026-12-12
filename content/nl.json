@@ -530,7 +530,32 @@
         "heading": "Van handelsbevestiging tot transactierecord",
         "body": "<ol><li>Aankoop van aandelen: “Op 2 juni kocht ik 10 extra aandelen voor $125 met een commissie van $1.” Gebruik <code>list_positions</code> om de investeringspositie en een vereffeningsrekening in dezelfde valuta te matchen, en vervolgens <code>record_buy</code>.</li><li>Fondshandel: \"Abonneer u op 800 eenheden tegen NAV 1.25\" en \"Wissel 300 eenheden in tegen NAV 1.30.\" Geef de bevestigde eenheden, data, kosten en valuta op. Voor een bestaande holding wijzen deze op <code>record_buy</code> en <code>record_sell</code>.</li><li>Verschillende transacties of een oude verklaring: vraag een bekwame klant om een gedateerde tabel met vullingen en geldbewegingen te extraheren. Vergelijk met bestaande vermeldingen, sorteer op handelstijd en stuur ondersteunde rijen naar <code>record_batch_transactions</code>.</li><li>Lees het voorproefje. Na uw goedkeuring herhaalt de clientapplicatie dezelfde oproep met de eenmalige code. Controleer het grootboek met <code>list_history</code>, kosten en winsten met <code>get_cost_basis</code>, en totale activa en vermogenssaldo met <code>get_net_worth</code>.</li></ol>"
       }
-    ]
+    ],
+    "setup": {
+      "desktop_intro": "Installeer Node.js zodat Claude Desktop <code>npx</code> kan uitvoeren. Voeg <code>worthtrail</code> toe onder <code>mcpServers</code> in <code>~/Library/Application Support/Claude/claude_desktop_config.json</code> (Mac) of <code>%APPDATA%\\Claude\\claude_desktop_config.json</code> (Windows) en herstart Claude Desktop. Dit voorbeeld gebruikt de lokale third-party bridge <code>mcp-remote</code>. De cloudconnector kan dit lokale adres niet bereiken.",
+      "copy": "Configuratie kopiëren",
+      "copied": "Gekopieerd.",
+      "copy_failed": "Geselecteerd. Druk op Ctrl+C of ⌘C om te kopiëren.",
+      "guardrails_caption": "Vier waarborgen",
+      "guardrails": [
+        [
+          "Standaard uitgeschakeld",
+          "Schakel Agent Access in WorthTrail in voordat een client verbinding kan maken."
+        ],
+        [
+          "Sleutelhanger Bearer-token",
+          "De client moet het token uit WorthTrail meesturen. Je kunt het op elk moment resetten in Instellingen."
+        ],
+        [
+          "Standaard alleen-lezen",
+          "Sta vastleggen apart toe voordat de client wijzigingen mag voorstellen."
+        ],
+        [
+          "Voorbeeld en bevestigingscode",
+          "Controleer de voorgestelde wijziging. Na jouw goedkeuring stuurt de client hetzelfde verzoek met de eenmalige code."
+        ]
+      ]
+    }
   },
   "support": {
     "title": "WorthTrail Ondersteuning — Hulp, probleemoplossing & contact",

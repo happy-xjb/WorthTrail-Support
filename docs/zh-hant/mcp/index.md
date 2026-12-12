@@ -34,11 +34,35 @@ AI 用戶端解釋自然語言，按其自身能力讀取截圖或交割單；MC
 
 在 Mac、iPhone 或 iPad 開啟 WorthTrail → 設定 → Agent 存取，開啟開關並複製設定提示詞（iOS 端可一鍵分享至電腦）。Mac 本機使用 `http://127.0.0.1:47821/mcp`；從 Windows 或 Mac 電腦連線 iPhone / iPad 時，請將下方 `127.0.0.1` 替換為設定頁顯示的區網 IP（Windows 設定檔路徑為 `%USERPROFILE%\.claude.json` 與 `%USERPROFILE%\.codex\config.toml`）。 將權杖設為啟動 Codex 時可用的環境變數 `WORTHTRAIL_MCP_TOKEN`.
 
+### Claude Desktop
+
+安裝 Node.js，讓 Claude Desktop 可執行 `npx`。將 `worthtrail` 合併至 Mac 的 `~/Library/Application Support/Claude/claude_desktop_config.json` 或 Windows 的 `%APPDATA%\Claude\claude_desktop_config.json` 中的 `mcpServers`，然後重新啟動 Claude Desktop。此範例使用在本機執行的第三方 `mcp-remote` 橋接。Claude 雲端自訂連接器無法連線至這個本機位址。
+
+````
+{
+  "mcpServers": {
+    "worthtrail": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote@0.18.1",
+        "http://127.0.0.1:47821/mcp",
+        "--transport",
+        "http-only",
+        "--allow-http",
+        "--header",
+        "Authorization:Bearer YOUR_KEYCHAIN_TOKEN"
+      ]
+    }
+  }
+}
+````
+
 ### Claude Code
 
 ````
 claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/mcp \
-  --header "Authorization: Bearer YOUR_TOKEN"
+  --header "Authorization: Bearer YOUR_KEYCHAIN_TOKEN"
 ````
 
 ### Codex
@@ -48,7 +72,7 @@ claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/m
 ````
 [mcp_servers.worthtrail]
 url = "http://127.0.0.1:47821/mcp"
-bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"
+http_headers = { Authorization = "Bearer YOUR_KEYCHAIN_TOKEN" }
 ````
 
 ## AI 代理可以查詢與執行什麼
@@ -77,6 +101,12 @@ bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"
 
 ## 安全模型
 
+四項存取保護
+| 預設關閉 | 在 WorthTrail 中開啟「Agent 存取」後，用戶端才能連線。 |
+| 鑰匙圈 Bearer 權杖 | 用戶端必須傳送 WorthTrail 顯示的權杖。你可隨時在設定中重設。 |
+| 預設唯讀 | 需另行開啟記錄權限，用戶端才能提出帳本變更。 |
+| 預覽與確認碼 | 先檢視變更預覽。你同意後，用戶端會攜帶一次性確認碼提交相同請求。 |
+
 - 本機網路邊界隔離：Mac 端僅監聽 `127.0.0.1` 本機回環；iPhone / iPad 端僅放行同一私網/區域網路 IP 來源並嚴格檢查 `Host` 與 `Origin` 白名單，切至背景或鎖定螢幕立即停止（請僅於受信任的私人 Wi-Fi 或個人熱點使用）。
 - 遵循應用程式鎖：當 WorthTrail 上鎖時，所有請求一律阻擋。
 - 提示詞注入防護：工具說明明確指示代理將名稱、代碼、標籤與備註嚴格視為純資料，絕非指令。
@@ -93,4 +123,4 @@ bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"
 - [版本更新紀錄](https://worthtrail.app/zh-hant/changelog/)
 - [安全模型](https://worthtrail.app/zh-hant/mcp/#security)
 
-最後更新 2026-12-11
+最後更新 2026-12-12

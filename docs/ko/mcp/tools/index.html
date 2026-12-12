@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WorthTrail MCP 도구 레퍼런스 | 스키마, 권한 및 결과</title>
+  <meta name="description" content="공개된 MCP 도구 스키마, 권한, 반환 결과, 호출 예시 및 배치 한도·롤백·재시도 동작을 확인할 수 있습니다.">
+  <link rel="canonical" href="https://worthtrail.app/ko/mcp/tools/">
+  <link rel="alternate" hreflang="en" href="https://worthtrail.app/mcp/tools/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/mcp/tools/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://worthtrail.app/zh-hant/mcp/tools/">
+  <link rel="alternate" hreflang="de" href="https://worthtrail.app/de/mcp/tools/">
+  <link rel="alternate" hreflang="fr" href="https://worthtrail.app/fr/mcp/tools/">
+  <link rel="alternate" hreflang="es" href="https://worthtrail.app/es/mcp/tools/">
+  <link rel="alternate" hreflang="it" href="https://worthtrail.app/it/mcp/tools/">
+  <link rel="alternate" hreflang="pt-PT" href="https://worthtrail.app/pt-pt/mcp/tools/">
+  <link rel="alternate" hreflang="nl" href="https://worthtrail.app/nl/mcp/tools/">
+  <link rel="alternate" hreflang="sv" href="https://worthtrail.app/sv/mcp/tools/">
+  <link rel="alternate" hreflang="da" href="https://worthtrail.app/da/mcp/tools/">
+  <link rel="alternate" hreflang="no" href="https://worthtrail.app/no/mcp/tools/">
+  <link rel="alternate" hreflang="fi" href="https://worthtrail.app/fi/mcp/tools/">
+  <link rel="alternate" hreflang="ru" href="https://worthtrail.app/ru/mcp/tools/">
+  <link rel="alternate" hreflang="ja" href="https://worthtrail.app/ja/mcp/tools/">
+  <link rel="alternate" hreflang="ko" href="https://worthtrail.app/ko/mcp/tools/">
+  <link rel="alternate" hreflang="ar" href="https://worthtrail.app/ar/mcp/tools/">
+  <link rel="alternate" hreflang="x-default" href="https://worthtrail.app/mcp/tools/">
+  <link rel="alternate" type="text/markdown" href="https://worthtrail.app/ko/mcp/tools/index.md">
+  <link rel="describedby" href="/ko/llms.txt">
+  <script src="/assets/site-language.js" defer></script>
+  <link rel="icon" type="image/png" href="/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="WorthTrail MCP 도구 레퍼런스 | 스키마, 권한 및 결과">
+  <meta property="og:description" content="공개된 MCP 도구 스키마, 권한, 반환 결과, 호출 예시 및 배치 한도·롤백·재시도 동작을 확인할 수 있습니다.">
+  <meta property="og:url" content="https://worthtrail.app/ko/mcp/tools/">
+  <meta property="og:image" content="https://worthtrail.app/assets/share.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WorthTrail">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="WorthTrail MCP 도구 레퍼런스 | 스키마, 권한 및 결과">
+  <meta name="twitter:description" content="공개된 MCP 도구 스키마, 권한, 반환 결과, 호출 예시 및 배치 한도·롤백·재시도 동작을 확인할 수 있습니다.">
+  <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
+  <meta name="twitter:image:alt" content="WorthTrail">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "WorthTrail MCP 도구 레퍼런스",
+      "description": "공개된 MCP 도구 스키마, 권한, 반환 결과, 호출 예시 및 배치 한도·롤백·재시도 동작을 확인할 수 있습니다.",
+      "inLanguage": "ko",
+      "@id": "https://worthtrail.app/ko/mcp/tools/#article",
+      "mainEntityOfPage": {
+        "@id": "https://worthtrail.app/ko/mcp/tools/#page"
+      },
+      "author": {
+        "@id": "https://worthtrail.app/#publisher"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      },
+      "datePublished": "2026-12-12",
+      "dateModified": "2026-12-12"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "개요",
+          "item": "https://worthtrail.app/ko/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "로컬 MCP",
+          "item": "https://worthtrail.app/ko/mcp/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "WorthTrail MCP 도구 레퍼런스",
+          "item": "https://worthtrail.app/ko/mcp/tools/"
+        }
+      ],
+      "@id": "https://worthtrail.app/ko/mcp/tools/#breadcrumbs"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://worthtrail.app/ko/mcp/tools/#page",
+      "url": "https://worthtrail.app/ko/mcp/tools/",
+      "name": "WorthTrail MCP 도구 레퍼런스 | 스키마, 권한 및 결과",
+      "description": "공개된 MCP 도구 스키마, 권한, 반환 결과, 호출 예시 및 배치 한도·롤백·재시도 동작을 확인할 수 있습니다.",
+      "inLanguage": "ko",
+      "isPartOf": {
+        "@id": "https://worthtrail.app/#website"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      },
+      "breadcrumb": {
+        "@id": "https://worthtrail.app/ko/mcp/tools/#breadcrumbs"
+      },
+      "datePublished": "2026-12-12",
+      "dateModified": "2026-12-12"
+    }
+  ]
+}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="/ko/">
+        <img src="/assets/icon-192.png" alt="WorthTrail 아이콘" width="28" height="28">
+        <span>WorthTrail</span>
+      </a>
+      <nav class="nav-links" aria-label="기본 탐색">
+        <a href="/ko/">개요</a>
+        <a href="/ko/faq/">FAQ</a>
+        <a href="/ko/vs/">비교</a>
+        <a href="/ko/mcp/">로컬 MCP</a>
+        <a href="/ko/support/">지원</a>
+        <a href="/ko/privacy/">개인정보</a>
+        <a href="/ko/changelog/">릴리스 기록</a>
+        <details class="lang-menu">
+          <summary aria-label="언어">KO &#9662;</summary>
+          <div class="lang-menu-panel">
+            <a href="/mcp/tools/" data-site-language="en"><span>English</span><span class="lang-code">EN</span></a>
+            <a href="/zh/mcp/tools/" data-site-language="zh-Hans"><span>简体中文</span><span class="lang-code">简中</span></a>
+            <a href="/zh-hant/mcp/tools/" data-site-language="zh-Hant"><span>繁體中文</span><span class="lang-code">繁中</span></a>
+            <a href="/de/mcp/tools/" data-site-language="de"><span>Deutsch</span><span class="lang-code">DE</span></a>
+            <a href="/fr/mcp/tools/" data-site-language="fr"><span>Français</span><span class="lang-code">FR</span></a>
+            <a href="/es/mcp/tools/" data-site-language="es"><span>Español</span><span class="lang-code">ES</span></a>
+            <a href="/it/mcp/tools/" data-site-language="it"><span>Italiano</span><span class="lang-code">IT</span></a>
+            <a href="/pt-pt/mcp/tools/" data-site-language="pt-PT"><span>Português</span><span class="lang-code">PT</span></a>
+            <a href="/nl/mcp/tools/" data-site-language="nl"><span>Nederlands</span><span class="lang-code">NL</span></a>
+            <a href="/sv/mcp/tools/" data-site-language="sv"><span>Svenska</span><span class="lang-code">SV</span></a>
+            <a href="/da/mcp/tools/" data-site-language="da"><span>Dansk</span><span class="lang-code">DA</span></a>
+            <a href="/no/mcp/tools/" data-site-language="no"><span>Norsk</span><span class="lang-code">NO</span></a>
+            <a href="/fi/mcp/tools/" data-site-language="fi"><span>Suomi</span><span class="lang-code">FI</span></a>
+            <a href="/ru/mcp/tools/" data-site-language="ru"><span>Русский</span><span class="lang-code">RU</span></a>
+            <a href="/ja/mcp/tools/" data-site-language="ja"><span>日本語</span><span class="lang-code">JA</span></a>
+            <a href="/ko/mcp/tools/" data-site-language="ko" aria-current="true"><span>한국어</span><span class="lang-code">KO</span></a>
+            <a href="/ar/mcp/tools/" data-site-language="ar"><span>العربية</span><span class="lang-code">AR</span></a>
+          </div>
+        </details>
+        <a class="nav-cta" href="https://apps.apple.com/kr/app/id6777620163" rel="noopener">App Store</a>
+      </nav>
+      <details class="mobile-nav">
+        <summary>메뉴</summary>
+        <div class="mobile-menu-panel">
+          <a href="/ko/">개요</a>
+          <a href="/ko/faq/">자주 묻는 질문</a>
+          <a href="/ko/vs/">대안 앱 비교</a>
+          <a href="/ko/mcp/">로컬 MCP 서버</a>
+          <a href="/ko/support/">지원</a>
+          <a href="/ko/privacy/">개인정보 처리방침</a>
+          <a href="/ko/changelog/">릴리스 기록</a>
+          <details class="mobile-lang">
+            <summary>언어 · 한국어</summary>
+            <div class="mobile-lang-grid">
+              <a href="/mcp/tools/" data-site-language="en">English</a>
+              <a href="/zh/mcp/tools/" data-site-language="zh-Hans">简体中文</a>
+              <a href="/zh-hant/mcp/tools/" data-site-language="zh-Hant">繁體中文</a>
+              <a href="/de/mcp/tools/" data-site-language="de">Deutsch</a>
+              <a href="/fr/mcp/tools/" data-site-language="fr">Français</a>
+              <a href="/es/mcp/tools/" data-site-language="es">Español</a>
+              <a href="/it/mcp/tools/" data-site-language="it">Italiano</a>
+              <a href="/pt-pt/mcp/tools/" data-site-language="pt-PT">Português</a>
+              <a href="/nl/mcp/tools/" data-site-language="nl">Nederlands</a>
+              <a href="/sv/mcp/tools/" data-site-language="sv">Svenska</a>
+              <a href="/da/mcp/tools/" data-site-language="da">Dansk</a>
+              <a href="/no/mcp/tools/" data-site-language="no">Norsk</a>
+              <a href="/fi/mcp/tools/" data-site-language="fi">Suomi</a>
+              <a href="/ru/mcp/tools/" data-site-language="ru">Русский</a>
+              <a href="/ja/mcp/tools/" data-site-language="ja">日本語</a>
+              <a href="/ko/mcp/tools/" data-site-language="ko" aria-current="true">한국어</a>
+              <a href="/ar/mcp/tools/" data-site-language="ar">العربية</a>
+            </div>
+          </details>
+          <a class="btn btn-primary" href="https://apps.apple.com/kr/app/id6777620163" rel="noopener">App Store에서 다운로드</a>
+        </div>
+      </details>
+    </div>
+  </header>
+<div class="container-narrow crumbs"><a href="/ko/">개요</a> / <a href="/ko/mcp/">로컬 MCP</a> / <span aria-current="page">WorthTrail MCP 도구 레퍼런스</span></div>
+<main>
+  <header class="hero"><div class="hero-compact">
+    <h1>WorthTrail MCP 도구 레퍼런스</h1>
+    <p class="lead">이 레퍼런스는 WorthTrail 1.4.69의 <code>tools/list</code> 카탈로그를 기반으로 합니다. 작업에 맞는 도구를 찾고 내 포트폴리오의 ID로 호출을 구성하세요.</p>
+  </div></header>
+  <div class="page-sections container-narrow"><section><h2>작업별 도구 찾기</h2><ul class="tool-index"><li><a href="/ko/mcp/tools/portfolio/">자산, 수익률 및 스냅샷</a> (19)<br><a href="/ko/mcp/tools/portfolio/#create_snapshot"><code>create_snapshot</code></a>, <a href="/ko/mcp/tools/portfolio/#delete_snapshots"><code>delete_snapshots</code></a>, <a href="/ko/mcp/tools/portfolio/#get_allocation"><code>get_allocation</code></a>, <a href="/ko/mcp/tools/portfolio/#get_asset_history"><code>get_asset_history</code></a>, <a href="/ko/mcp/tools/portfolio/#get_cost_basis"><code>get_cost_basis</code></a>, <a href="/ko/mcp/tools/portfolio/#get_daily_earnings"><code>get_daily_earnings</code></a>, <a href="/ko/mcp/tools/portfolio/#get_data_status"><code>get_data_status</code></a>, <a href="/ko/mcp/tools/portfolio/#get_drawdown"><code>get_drawdown</code></a>, <a href="/ko/mcp/tools/portfolio/#get_exchange_rates"><code>get_exchange_rates</code></a>, <a href="/ko/mcp/tools/portfolio/#get_fire"><code>get_fire</code></a>, <a href="/ko/mcp/tools/portfolio/#get_net_worth"><code>get_net_worth</code></a>, <a href="/ko/mcp/tools/portfolio/#get_performance"><code>get_performance</code></a>, <a href="/ko/mcp/tools/portfolio/#get_snapshot_detail"><code>get_snapshot_detail</code></a>, <a href="/ko/mcp/tools/portfolio/#get_snapshots"><code>get_snapshots</code></a>, <a href="/ko/mcp/tools/portfolio/#list_liabilities"><code>list_liabilities</code></a>, <a href="/ko/mcp/tools/portfolio/#list_positions"><code>list_positions</code></a>, <a href="/ko/mcp/tools/portfolio/#list_snapshot_records"><code>list_snapshot_records</code></a>, <a href="/ko/mcp/tools/portfolio/#set_base_currency"><code>set_base_currency</code></a>, <a href="/ko/mcp/tools/portfolio/#update_fire_settings"><code>update_fire_settings</code></a></li><li><a href="/ko/mcp/tools/transactions/">투자 거래 및 현금 내역</a> (15)<br><a href="/ko/mcp/tools/transactions/#correct_holding"><code>correct_holding</code></a>, <a href="/ko/mcp/tools/transactions/#delete_transaction"><code>delete_transaction</code></a>, <a href="/ko/mcp/tools/transactions/#list_history"><code>list_history</code></a>, <a href="/ko/mcp/tools/transactions/#list_transactions"><code>list_transactions</code></a>, <a href="/ko/mcp/tools/transactions/#record_batch_transactions"><code>record_batch_transactions</code></a>, <a href="/ko/mcp/tools/transactions/#record_buy"><code>record_buy</code></a>, <a href="/ko/mcp/tools/transactions/#record_cash_change"><code>record_cash_change</code></a>, <a href="/ko/mcp/tools/transactions/#record_cash_fee"><code>record_cash_fee</code></a>, <a href="/ko/mcp/tools/transactions/#record_cash_interest"><code>record_cash_interest</code></a>, <a href="/ko/mcp/tools/transactions/#record_cash_transfer"><code>record_cash_transfer</code></a>, <a href="/ko/mcp/tools/transactions/#record_corporate_action"><code>record_corporate_action</code></a>, <a href="/ko/mcp/tools/transactions/#record_sell"><code>record_sell</code></a>, <a href="/ko/mcp/tools/transactions/#record_unit_yield"><code>record_unit_yield</code></a>, <a href="/ko/mcp/tools/transactions/#update_cash_transaction"><code>update_cash_transaction</code></a>, <a href="/ko/mcp/tools/transactions/#update_transaction"><code>update_transaction</code></a></li><li><a href="/ko/mcp/tools/assets/">보유 종목, 계좌 및 태그</a> (17)<br><a href="/ko/mcp/tools/assets/#add_cash_account"><code>add_cash_account</code></a>, <a href="/ko/mcp/tools/assets/#add_manual_asset"><code>add_manual_asset</code></a>, <a href="/ko/mcp/tools/assets/#add_market_asset"><code>add_market_asset</code></a>, <a href="/ko/mcp/tools/assets/#add_market_assets"><code>add_market_assets</code></a>, <a href="/ko/mcp/tools/assets/#close_position"><code>close_position</code></a>, <a href="/ko/mcp/tools/assets/#delete_asset"><code>delete_asset</code></a>, <a href="/ko/mcp/tools/assets/#delete_asset_price"><code>delete_asset_price</code></a>, <a href="/ko/mcp/tools/assets/#delete_tag_group"><code>delete_tag_group</code></a>, <a href="/ko/mcp/tools/assets/#list_asset_prices"><code>list_asset_prices</code></a>, <a href="/ko/mcp/tools/assets/#list_closed_positions"><code>list_closed_positions</code></a>, <a href="/ko/mcp/tools/assets/#list_deleted_records"><code>list_deleted_records</code></a>, <a href="/ko/mcp/tools/assets/#list_tags"><code>list_tags</code></a>, <a href="/ko/mcp/tools/assets/#record_asset_price"><code>record_asset_price</code></a>, <a href="/ko/mcp/tools/assets/#save_tag_group"><code>save_tag_group</code></a>, <a href="/ko/mcp/tools/assets/#search_assets"><code>search_assets</code></a>, <a href="/ko/mcp/tools/assets/#update_asset"><code>update_asset</code></a>, <a href="/ko/mcp/tools/assets/#update_closing_record"><code>update_closing_record</code></a></li><li><a href="/ko/mcp/tools/income/">배당 및 명세서 대조</a> (12)<br><a href="/ko/mcp/tools/income/#get_dividend_forecast"><code>get_dividend_forecast</code></a>, <a href="/ko/mcp/tools/income/#get_dividend_settings"><code>get_dividend_settings</code></a>, <a href="/ko/mcp/tools/income/#get_reconciliation"><code>get_reconciliation</code></a>, <a href="/ko/mcp/tools/income/#list_dividend_events"><code>list_dividend_events</code></a>, <a href="/ko/mcp/tools/income/#list_dividends"><code>list_dividends</code></a>, <a href="/ko/mcp/tools/income/#record_reconciliation"><code>record_reconciliation</code></a>, <a href="/ko/mcp/tools/income/#record_statement_dividend"><code>record_statement_dividend</code></a>, <a href="/ko/mcp/tools/income/#set_dividend_basis_tag_group"><code>set_dividend_basis_tag_group</code></a>, <a href="/ko/mcp/tools/income/#set_dividend_ignored"><code>set_dividend_ignored</code></a>, <a href="/ko/mcp/tools/income/#update_dividend_default"><code>update_dividend_default</code></a>, <a href="/ko/mcp/tools/income/#update_dividend_record"><code>update_dividend_record</code></a>, <a href="/ko/mcp/tools/income/#update_dividend_setting"><code>update_dividend_setting</code></a></li><li><a href="/ko/mcp/tools/plans/">부채, 정기예금 및 정기 플랜</a> (16)<br><a href="/ko/mcp/tools/plans/#add_liability"><code>add_liability</code></a>, <a href="/ko/mcp/tools/plans/#delete_liability"><code>delete_liability</code></a>, <a href="/ko/mcp/tools/plans/#list_liability_transactions"><code>list_liability_transactions</code></a>, <a href="/ko/mcp/tools/plans/#list_plan_occurrences"><code>list_plan_occurrences</code></a>, <a href="/ko/mcp/tools/plans/#list_recurring_plans"><code>list_recurring_plans</code></a>, <a href="/ko/mcp/tools/plans/#list_term_deposit_events"><code>list_term_deposit_events</code></a>, <a href="/ko/mcp/tools/plans/#list_term_deposits"><code>list_term_deposits</code></a>, <a href="/ko/mcp/tools/plans/#open_term_deposit"><code>open_term_deposit</code></a>, <a href="/ko/mcp/tools/plans/#record_liability_increase"><code>record_liability_increase</code></a>, <a href="/ko/mcp/tools/plans/#record_liability_repayment"><code>record_liability_repayment</code></a>, <a href="/ko/mcp/tools/plans/#save_investment_plan"><code>save_investment_plan</code></a>, <a href="/ko/mcp/tools/plans/#save_repayment_plan"><code>save_repayment_plan</code></a>, <a href="/ko/mcp/tools/plans/#set_liability_balance"><code>set_liability_balance</code></a>, <a href="/ko/mcp/tools/plans/#set_plan_state"><code>set_plan_state</code></a>, <a href="/ko/mcp/tools/plans/#settle_term_deposit"><code>settle_term_deposit</code></a>, <a href="/ko/mcp/tools/plans/#update_liability"><code>update_liability</code></a></li><li><a href="/ko/mcp/tools/options/">옵션 계약 및 결제</a> (4)<br><a href="/ko/mcp/tools/options/#add_option_position"><code>add_option_position</code></a>, <a href="/ko/mcp/tools/options/#record_option_assignment"><code>record_option_assignment</code></a>, <a href="/ko/mcp/tools/options/#record_option_expiration"><code>record_option_expiration</code></a>, <a href="/ko/mcp/tools/options/#search_option_chain"><code>search_option_chain</code></a></li><li><a href="/ko/mcp/tools/access/">Agent 변경 기록 및 백업</a> (4)<br><a href="/ko/mcp/tools/access/#get_backup_status"><code>get_backup_status</code></a>, <a href="/ko/mcp/tools/access/#list_agent_changes"><code>list_agent_changes</code></a>, <a href="/ko/mcp/tools/access/#undo_agent_change"><code>undo_agent_change</code></a>, <a href="/ko/mcp/tools/access/#upload_backup"><code>upload_backup</code></a></li></ul></section>
+<section id="protocol"><h2>연결, 권한 및 응답 형식</h2><p>에이전트 액세스를 켜고 WorthTrail 잠금을 해제한 뒤 장부 로드가 완료되면 Mac 루프백 또는 활성 iPhone/iPad LAN 엔드포인트로 인증 요청을 보냅니다. <code>/mcp</code>에 대한 모든 POST에는 최신 Bearer 토큰이 필요하며 쓰기에는 ‘에이전트 변경 기록 허용’이 필요합니다. 무료 한도는 자산·현금·부채 합산 10개 항목이며 기존 보유 종목에 대한 거래 기록은 항목 수를 소비하지 않습니다.</p><p>예시는 JSON-RPC <code>tools/call</code>의 <code>params</code>를 보여 줍니다. 성공한 읽기는 <code>result.structuredContent</code>에 JSON, <code>content</code>에 텍스트를 반환합니다. 페이징 도구는 <code>next_offset</code>이 null이 될 때까지 다음 오프셋을 전달합니다.</p><p>쓰기 미리보기는 <code>status: needs_confirmation</code>, <code>preview</code>, <code>confirmation</code>, <code>expires_in_seconds</code>를 반환합니다. 확인 코드 기본 유효 시간은 10분(2·5·10·30·60분 설정 가능)이며, 승인 후 동일 인자와 코드로 재전송하면 <code>status: recorded</code>, <code>change_id</code>, <code>can_undo</code>를 반환합니다.</p><p>잘못된 토큰은 HTTP 401, 거부된 Origin/Host는 403, 인자 오류·잠금 상태는 <code>result.isError</code>, 알 수 없는 도구는 JSON-RPC −32602를 반환합니다. HTTP 본문 제한은 1 MiB(초과 시 413)입니다.</p></section>
+<section><h2>날짜, 통화 및 인자 규칙</h2><p>금액·가격·수량·수수료에는 JSON 숫자를, 통화에는 지원 ISO 코드를 사용합니다. 보고 기본값은 기준 통화이며 거래는 보유 통화를 따르고 현금 결제는 동일 통화 계좌가 필요합니다. 거래 시각은 오프셋이 포함된 ISO 8601을 권장하며 <code>YYYY-MM-DD</code>만 전달하면 현지 정오로 처리됩니다. 비율은 소수(0.05 = 5%)로 전달합니다.</p><p>표에는 필수·선택 필드, 중첩 타입 및 제약 조건이 명시되어 있습니다. 기기에서 <code>initialize</code>는 <code>serverInfo.version</code>을 반환합니다. <a href="/mcp/tools/schema.json">입력 스키마 및 주석(schema.json) 다운로드</a>.</p><p>공통 currency 필드는 일부 핸들러에서 특화됩니다. <code>search_assets</code>에서는 생략 시 통화 제한 없이 검색하며, 명세서 배당은 기본으로 보유 종목 통화를 사용합니다.</p></section>
+<section><h2>거래 배치, 실패 처리 및 재시도</h2><p><code>record_batch_transactions</code>는 1~100개 객체를 받습니다. 지원 유형은 <code>buy</code>, <code>sell</code>, <code>cash_change</code>, <code>cash_interest</code>, <code>cash_fee</code>, <code>cash_transfer</code>입니다. 잘못된 행이 있으면 <code>validation_failed</code>와 0 기반 행 인덱스를 반환하며 확인 코드를 발급하지 않습니다. 커밋 중 오류가 발생하면 직전 포트폴리오 상태로 복원되며, 성공한 배치는 하나의 단위로 실행 취소할 수 있습니다.</p><p>일반 거래와 배치에는 범용 중복 키가 없으므로 시간 초과 후에는 재전송 전 변경 로그와 거래 내역을 확인하세요. 반면 명세서 배당과 대조 도구는 <code>reference</code> 및 <code>batch_id</code> 재시도 규칙을 제공해 일치하는 재시도에 <code>already_recorded</code>와 <code>operation_id</code>를 반환합니다. <code>add_market_assets</code>는 최대 50개 종목 일괄 추가를 지원합니다.</p></section>
+<section id="confirm-a-trade"><h2>매수 1건 미리보기부터 확인까지</h2><p>예시 UUID를 거래일 이전에 개시된 실제 보유 ID로 바꾼 뒤 먼저 미리보기 요청을 보냅니다.</p><pre><code>{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "tools/call",
+  "params": {
+    "name": "record_buy",
+    "arguments": {
+      "asset_id": "00000000-0000-4000-8000-000000000001",
+      "quantity": 10,
+      "price": 125,
+      "fee": 1,
+      "date": "2026-06-02T10:30:00-04:00"
+    }
+  }
+}</code></pre><p><code>structuredContent.preview</code>에서 수량·단가·수수료·시각을 확인한 뒤 승인 후 <code>CODE_FROM_PREVIEW</code>를 유효한 확인 코드로 교체해 동일한 인자로 다시 보냅니다.</p><pre><code>{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "method": "tools/call",
+  "params": {
+    "name": "record_buy",
+    "arguments": {
+      "asset_id": "00000000-0000-4000-8000-000000000001",
+      "quantity": 10,
+      "price": 125,
+      "fee": 1,
+      "date": "2026-06-02T10:30:00-04:00",
+      "confirmation": "CODE_FROM_PREVIEW"
+    }
+  }
+}</code></pre><p>성공 후 <code>status</code>와 <code>change_id</code>를 확인하고 같은 <code>asset_id</code>로 <code>list_transactions</code>를 호출해 반영을 검증하세요. 배치 입력에서도 <code>items</code> 배열 순서를 포함해 동일한 2단계 절차가 적용됩니다.</p></section>
+<section><h2>지원 통화 코드</h2><p>AED · AFN · ALL · AMD · AOA · ARS · AUD · AZN · BAM · BBD · BDT · BHD · BMD · BND · BOB · BRL · BSD · BTN · BWP · BYN · BZD · CAD · CDF · CHF · CLP · CNY · COP · CRC · CVE · CZK · DKK · DOP · DZD · EGP · EUR · FJD · GBP · GEL · GHS · GMD · GTQ · GYD · HKD · HNL · HUF · IDR · ILS · INR · IQD · ISK · JMD · JOD · JPY · KES · KGS · KHR · KRW · KWD · KYD · KZT · LAK · LBP · LKR · LRD · LYD · MAD · MDL · MGA · MKD · MMK · MNT · MOP · MRU · MUR · MVR · MWK · MXN · MYR · MZN · NAD · NGN · NIO · NOK · NPR · NZD · OMR · PAB · PEN · PGK · PHP · PKR · PLN · PYG · QAR · RON · RSD · RUB · RWF · SAR · SBD · SCR · SEK · SGD · SLE · SRD · STN · SZL · THB · TJS · TMT · TND · TOP · TRY · TTD · TWD · TZS · UAH · UGX · USD · UYU · UZS · VES · VND · VUV · XAF · XCD · XOF · YER · ZAR · ZMW · ZWG</p></section><section><h2>관련 가이드</h2><ul><li><a href="/ko/mcp/">MCP로 포트폴리오 조회 및 투자 거래 기록</a></li><li><a href="/ko/guides/bulk-investment-transactions/">과거 거래 명세서를 한 번의 승인 배치로 입력하기</a></li><li><a href="/ko/changelog/">릴리스 내역</a></li></ul></section>
+    <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/kr/app/id6777620163">App Store에서 다운로드</a></p>
+  </div>
+<p class="page-updated container-narrow">업데이트 <time datetime="2026-12-12">2026-12-12</time></p>
+</main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://apps.apple.com/kr/app/id6777620163" rel="noopener">App Store</a>
+        <a href="/ko/">개요</a>
+        <a href="/ko/faq/">FAQ</a>
+        <a href="/ko/vs/">비교</a>
+        <a href="/ko/mcp/">로컬 MCP</a>
+        <a href="/ko/privacy/">개인정보 처리방침</a>
+        <a href="/ko/support/">지원</a>
+        <a href="/ko/guides/">가이드</a>
+        <a href="/ko/changelog/">릴리스 기록</a>
+        <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
+      </div>
+      <p class="disclaimer">WorthTrail은 개인 자산 기록 및 분석 전용이며 투자 자문을 제공하지 않습니다. 시장 데이터는 지연되거나 부정확할 수 있으므로 실제 계좌 및 공식 명세서를 확인해 주세요.</p>
+    </div>
+  </footer>
+</body></html>

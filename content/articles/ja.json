@@ -1,0 +1,336 @@
+{
+  "guides/ai-investment-tracker": {
+    "title": "AI で株式・ETF・投資信託の取引を記録 | WorthTrail",
+    "h1": "AI アシスタントで株式・投信の取引を記録する",
+    "description": "自然言語の取引メモをポートフォリオ記録に変換。保有銘柄・数量・手数料・現金決済をプレビューで確認し、MCP クライアントから承認して記録します。",
+    "lead": "接続した AI アシスタントに売買内容を伝えると、WorthTrail が帳簿への影響を計算してプレビューを返します。承認した場合のみ記録され、現金・定期預金・負債と合わせて純資産に反映されます。",
+    "sections": [
+      {
+        "heading": "まずは約定明細を用意する",
+        "body": "<p>株式の購入記録には保有銘柄、約定日、株数が必要です。取得原価を追跡するには約定単価と手数料も含めてください。投資信託では確定口数と約定基準価額を使用します。口座からの引き落とし額だけでは手数料込みか未約定の注文か判別できない場合があります。</p>"
+      },
+      {
+        "heading": "一文のメモから記録完了まで",
+        "body": "<ol><li>WorthTrail でエージェントアクセスを有効にし、クライアントを接続します。保有銘柄一覧を取得してティッカー・通貨・口座タグを一致させます。新規銘柄の場合は先に初期保有を登録してください。</li><li>既存の USD 銘柄なら「6 月 2 日に $125 で 10 株購入、手数料 $1。まずプレビューを見せて」と指示します。エージェントは保有 ID・数量・単価・手数料・日付で <code>record_buy</code> を呼び出します。連動する現金口座も USD である必要があります。</li><li>10 株の増加と手数料、現金流出 $1,251 を確認して会話内で承認すると、クライアントが確認コード付きで再送信します。記録後は <code>list_transactions</code> で確認できます。</li></ol>"
+      },
+      {
+        "heading": "投資信託の購入と解約",
+        "body": "<p>既存の投資信託では、確定口数・基準価額・手数料を指定した購入が <code>record_buy</code>、解約が <code>record_sell</code> に対応します。実際の約定日を渡し、個別に確認するか一括バッチでプレビューしてください。売却には約定日時点で十分な保有口数が必要です。</p>"
+      }
+    ],
+    "faq": [
+      [
+        "AI アシスタントはスクリーンショットを読み取れますか？",
+        "クライアントとファイル形式に依存します。下書き表を抽出させて不明瞭な項目を確認してください。WorthTrail MCP が受け取るのは構造化引数のみで、アプリ内蔵の端末内 OCR インポートとは別機能です。"
+      ],
+      [
+        "証券会社へ実際の発注は行われますか？",
+        "いいえ。更新されるのは手元の個人帳簿のみです。証券口座ログインや発注ルートには一切接続しません。"
+      ]
+    ],
+    "related": [
+      "mcp",
+      "guides/bulk-investment-transactions",
+      "guides/investment-performance",
+      "mcp/tools/transactions",
+      "changelog"
+    ],
+    "availability": "ネイティブ一括取引は Mac 版 1.4.64、iPhone／iPad の LAN セッションは 1.4.65 で追加されました。仕様確認対象：{version}。"
+  },
+  "guides/bulk-investment-transactions": {
+    "title": "過去の投資取引明細を一括バッチ記録 | WorthTrail",
+    "h1": "過去の取引明細を 1 回の承認バッチで記録する",
+    "description": "AI クライアント経由で株式・投信の過去取引をまとめて入力。対応する 6 種類の行タイプ、100 行上限、エラー処理と重複確認を解説します。",
+    "lead": "取引報告書を AI クライアントに読み取らせて行データを整え、WorthTrail のネイティブ一括ツールで 1〜100 行をまとめて承認記録できます。現在の保有残高一覧を取り込む場合は CSV または端末内スクリーンショット取り込みを使います。",
+    "sections": [
+      {
+        "heading": "適切な開始方法を選ぶ",
+        "body": "<p>保有銘柄 CSV やスクリーンショットはある時点の銘柄・数量・取得原価を登録するのに適しており、一括インポートで列マッピングやローカル OCR 確認を行えます。約定通知書や取引履歴明細は日付付きの売買と現金移動を含むため、読み取り対応クライアントに日付順の表を作らせます。WorthTrail MCP は構造化された取引配列のみを受け付け、ファイルアップロード引数は持ちません。</p>"
+      },
+      {
+        "heading": "日付順に帳簿を再構築する",
+        "body": "<ol><li>最初の取引行より前の初期保有残高と現金残高を登録し、通貨と口座タグを揃えます。既存履歴を確認して重複登録を防ぎます（現在の残高スナップショットに過去の買い増しを重ねると数量が二重計上されます）。</li><li>クライアントに約定日時順で並べ替えさせ、数量・単価・手数料・通貨・決済口座を一覧化します。判定不能な行は保留し、売買行に含まれる手数料は独立した手数料行と重複させないようにします。</li><li>最大 100 行を <code>record_batch_transactions</code> へ送信します。対応タイプは <code>buy</code>、<code>sell</code>、<code>cash_change</code>、<code>cash_fee</code>、<code>cash_interest</code>、<code>cash_transfer</code> です。配当は専用の配当または突合ツールを使用します。</li><li>プレビューと明細を照合してバッチ全体を承認し、保有残高と期末現金を確認します。100 行を超える場合は複数バッチに分けて承認します。</li></ol>"
+      },
+      {
+        "heading": "具体例",
+        "body": "<p>明細に ETF 5 口の $80 購入、保管料 $2、現金利息 $4 が記載されている場合、既存保有と同一通貨の現金口座に対し $400 の買い決済、現金手数料、現金利息の 3 行として構成され、現金変動は −$398 となります。確認した順序のまま送信します。</p>"
+      },
+      {
+        "heading": "エラー処理と安全な再試行",
+        "body": "<p>プレビュー検証に失敗した場合は該当行のインデックスを返し、確認コードは発行されません。入力を修正して再度プレビューしてください。確定時にエラーが発生した場合はバッチ処理が直前の状態へ復元します。承認済みバッチは 1 つの change ID で取り消せます。タイムアウト時は再送信前に変更ログと取引履歴を確認してください。</p>"
+      }
+    ],
+    "faq": [
+      [
+        "数年前の過去取引もさかのぼって入力できますか？",
+        "はい。ただし取引日は保有銘柄の開始日より前にはできません。開始時点の保有残高を復元し、期間ごとに突合しながら進めてください。"
+      ],
+      [
+        "1 回の承認でファイル全体が登録されますか？",
+        "1 回の確認コードは同一引数で送信した 1 バッチのみに有効です。行数が多いファイルは複数バッチに分けて都度プレビュー承認します。"
+      ]
+    ],
+    "related": [
+      "guides/ai-investment-tracker",
+      "mcp/tools/transactions",
+      "mcp/tools/income",
+      "guides/claude-mcp-net-worth-tracker",
+      "guides/codex-investment-tracking",
+      "changelog"
+    ],
+    "availability": "ネイティブ一括取引は Mac 版 1.4.64、iPhone／iPad の LAN セッションは 1.4.65 で追加されました。仕様確認対象：{version}。"
+  },
+  "guides/multi-account-portfolio": {
+    "title": "複数口座のポートフォリオと純資産を一元管理 | WorthTrail",
+    "h1": "複数証券の保有資産・現金・負債をまとめて把握",
+    "description": "株式・投資信託・現金を口座タグで整理し、プラットフォーム横断で保有状況を比較。基準通貨へ自動換算して純資産を把握します。",
+    "lead": "どの口座ともログイン連携せずに、複数の証券会社・投信口座・定期預金・住宅ローンをまとめて追跡できます。口座タグで帰属を保ち、公開の市場価格と為替レートで評価額を自動更新します。",
+    "sections": [
+      {
+        "heading": "口座別ビューを整える",
+        "body": "<ol><li>口座用のタググループを作成し、証券会社・銀行・投信プラットフォームごとのタグを用意します。各保有資産と決済用現金残高を登録し、負債も別項目として追加します。</li><li>保有銘柄と現金に対応する口座タグを付与します。同じ ETF を 2 つの証券会社で異なる取得原価で保有する場合は、それぞれタグを付けた 2 銘柄として管理します。</li><li>基準通貨を設定して概要画面で総資産・負債を確認し、口座グループ別に比較します。追跡中の現金口座間振替は連動振替として 1 件で記録できます。</li></ol>"
+      },
+      {
+        "heading": "2 口座の運用例",
+        "body": "<p>証券 A タグに USD 建て ETF と USD 現金を紐づけ、証券 B タグに円建て投資信託と円現金を紐づけます。ポートフォリオ全体は基準通貨で合算評価され、定期預金やローン残高を加えれば家計の純資産が見えます。MCP では <code>list_tags</code> と <code>get_allocation</code> で口座グループ別の資産・負債・純額を取得できます。</p>"
+      }
+    ],
+    "faq": [
+      [
+        "証券会社での新しい売買は自動で取り込まれますか？",
+        "売買記録は手動またはインポート／MCP で登録します。自動更新されるのは公開の市場価格と為替レートです。複数端末間は任意のプライベート iCloud 同期で共有できます。"
+      ],
+      [
+        "証券口座連携用の専用ツールはありますか？",
+        "口座タグと保有・現金口座 ID を使って管理します。MCP は一覧や配分を取得できますが、証券口座へログインする機能はありません。"
+      ]
+    ],
+    "related": [
+      "guides/investment-performance",
+      "guides/no-bank-login-net-worth-tracker",
+      "guides/ai-investment-tracker",
+      "mcp/tools/portfolio"
+    ],
+    "availability": "WorthTrail {version}（iOS/iPadOS 17+・macOS 14+）で確認済み。"
+  },
+  "guides/investment-performance": {
+    "title": "取得原価・実現損益・評価損益の追跡ガイド | WorthTrail",
+    "h1": "保有資産の変化と投資リターンを正しく理解する",
+    "description": "株式・投資信託の取得原価、売却時の実現損益、保有中の評価損益を追跡し、期間収益を純資産や入出金と比較する方法を解説します。",
+    "lead": "WorthTrail は現在の保有残高とこれまでの運用成績を並べて表示します。初期取得原価と単価付き売買が原価レポートを支え、日次記録とキャッシュフローが損益カレンダーとリターン曲線を構成します。",
+    "sections": [
+      {
+        "heading": "一部売却と残存保有の見方",
+        "body": "<p>1 株 $100 で 10 株取得し、うち 4 株を $110・売却手数料 $2 で売却したとします。他の調整がなければ実現損益は $38 です。残る 6 株は時価 $110 時点で評価損益 $60 となり、以降の株価変動は残存 6 株の評価損益に反映されます。</p>"
+      },
+      {
+        "heading": "数値の確認手順",
+        "body": "<ol><li>初期数量と取得原価を登録し、売買時は実際の約定単価と手数料を入力します。数量のみの増減では実現損益を算出できません。</li><li>パフォーマンス画面で原価内訳・損益カレンダー・期間曲線を開き、対象期間とスコープが意図と合っているか確認します。</li><li>MCP からは <code>get_cost_basis</code> で原価と決済済み損益、<code>get_daily_earnings</code> で日次損益、<code>get_performance</code>（例：<code>range: 1M</code>）で月次推移を取得できます。</li></ol>"
+      },
+      {
+        "heading": "運用リターンと追加入金を分けて見る",
+        "body": "<p>追加入金は残高を増やしますが、収益計算ではキャッシュフローの影響を調整します。純資産の増減には負債残高や為替変動も含まれるため、数値を突合する際は基準通貨・価格履歴・集計期間を確認してください。</p>"
+      }
+    ],
+    "faq": [
+      [
+        "損益が表示されない銘柄があるのはなぜですか？",
+        "取得原価が未登録の銘柄でも時価評価は表示されますが、原価レポートでは取得原価がある銘柄のみ損益を計算します。履歴データが不足している期間の変化率も算出できない場合があります。"
+      ]
+    ],
+    "related": [
+      "guides/multi-account-portfolio",
+      "guides/ai-investment-tracker",
+      "mcp/tools/portfolio",
+      "changelog"
+    ],
+    "availability": "WorthTrail {version}（iOS/iPadOS 17+・macOS 14+）で確認済み。"
+  },
+  "guides/claude-mcp-net-worth-tracker": {
+    "title": "Claude Code とローカル MCP で投資管理 | WorthTrail",
+    "h1": "Claude Code でポートフォリオを確認し取引を記録",
+    "description": "Mac 上またはフォアグラウンドの iPhone・iPad で Claude Code を WorthTrail に接続。純資産の確認からプレビュー付き取引記録まで解説します。",
+    "lead": "WorthTrail を起動している Mac 上、または iPhone／iPad と同じ信頼できる Wi-Fi・インターネット共有上の PC／Mac から Claude Code を接続できます。まずは「総資産と負債は？」のような読み取りから始め、取引入力が必要なときだけ記録権限を有効にします。",
+    "sections": [
+      {
+        "heading": "ターミナルから接続する",
+        "body": "<ol><li>Mac ではエージェントアクセスを開きます。iPhone／iPad ではセッションを開始し、ローカルネットワーク権限を許可したうえで信頼できる Wi-Fi 上で画面を開いたままにします。</li><li>WorthTrail に表示される URL とトークンを使い、下のコマンドでユーザー単位の MCP サーバーを登録します（LAN 接続時は表示 URL に置換）。</li><li>Claude Code で <code>/mcp</code> を開いて接続を確認し、書き込みを許可する前に <code>get_net_worth</code> と <code>list_positions</code> を試します。</li></ol><pre><code>claude mcp add --transport http --scope user worthtrail __FACT_MAC_ENDPOINT__ --header \"Authorization: Bearer YOUR_TOKEN\"</code></pre>"
+      },
+      {
+        "heading": "初回読み取りから承認付き記録へ",
+        "body": "<p>「取得原価が登録されている投資信託はどれ？」と確認したあと、「エージェントによる変更記録を許可」をオンにして「このファンドを単価 8.50 で 12 口追加購入するプレビューを作って」と依頼します。銘柄・日付・単価・現金口座を確認して承認すると、Claude が確認コード付きで確定します。</p>"
+      },
+      {
+        "heading": "Claude Desktop とリモートコネクタの違い",
+        "body": "<p>上のコマンドは Claude Code 用です。Anthropic のリモートカスタムコネクタはクラウドから接続するため、端末ローカルの HTTP エンドポイントへは直接到達できません。ローカル到達可能なクライアントランタイムを使用しているか確認してください。<a href=\"https://code.claude.com/docs/en/mcp\">Claude Code MCP ドキュメント</a> · <a href=\"https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp\">Anthropic コネクタ要件</a>。</p>"
+      }
+    ],
+    "faq": [
+      [
+        "iPhone にアドレスが表示されているのに Claude から接続できません",
+        "表示されている LAN アドレスとポートを使い、エージェントアクセス画面を開いたまま最新のトークンを指定しているか確認してください。PC 上の __FACT_MAC_HOST__ はその PC 自身を指します。"
+      ]
+    ],
+    "related": [
+      "mcp",
+      "guides/bulk-investment-transactions",
+      "guides/codex-investment-tracking",
+      "mcp/tools/transactions"
+    ],
+    "availability": "ネイティブ一括取引は Mac 版 1.4.64、iPhone／iPad の LAN セッションは 1.4.65 で追加されました。仕様確認対象：{version}。"
+  },
+  "guides/codex-investment-tracking": {
+    "title": "Codex とローカル MCP で投資帳簿を連携 | WorthTrail",
+    "h1": "Codex で株式・投資信託の取引を記録する",
+    "description": "ローカル Codex の MCP 接続を設定し、保有資産の確認から過去の投資信託取引のプレビュー承認・記録まで行う手順を解説します。",
+    "lead": "ローカルの Codex クライアントは __FACT_MCP_TRANSPORT__ 経由で WorthTrail を読み取り、取引データを作成できます。Mac のループバックまたは iPhone／iPad のアクティブなプライベート LAN セッションに到達できる PC で設定します。",
+    "sections": [
+      {
+        "heading": "PC で Codex を設定する",
+        "body": "<ol><li>WorthTrail でエージェントアクセスを開き、エンドポイントとトークンをコピーして Codex プロセスから参照できる環境変数 <code>WORTHTRAIL_MCP_TOKEN</code> に設定します。</li><li>Codex のユーザー設定（<code>~/.codex/config.toml</code>）に以下を追加します。iPhone／iPad 接続時は localhost の代わりに端末表示のアドレスへ置き換えてください。</li><li>ローカルの Codex セッションを開き <code>codex mcp list</code> を確認したうえで、記録前に保有銘柄と通貨一覧を取得します。</li></ol><pre><code>[mcp_servers.worthtrail]\nurl = \"__FACT_MAC_ENDPOINT__\"\nbearer_token_env_var = \"WORTHTRAIL_MCP_TOKEN\"</code></pre>"
+      },
+      {
+        "heading": "投資信託の解約をプレビューする",
+        "body": "<p>「証券 B タグのファンドに対して、50 口・単価 1.20・手数料 0.50 の解約プレビューを作成して」と指示すると、Codex が該当 ID で <code>record_sell</code> を呼び出します。約定日と残存口数を確認し、記録許可がオンの状態で承認後、登録結果を照会します。</p><p>ローカル明細ファイルを渡す場合は対象ファイルのみアクセスを許可し、曖昧な行は書き込み前に下書き確認してください。<a href=\"https://developers.openai.com/codex/mcp/\">Codex MCP 設定ドキュメント</a>。</p>"
+      }
+    ],
+    "faq": [
+      [
+        "Codex を接続すると証券口座での売買権限まで渡されますか？",
+        "いいえ。照会および記録許可オン時の WorthTrail 帳簿更新のみで、証券会社の発注認証情報は保持していません。"
+      ],
+      [
+        "承認した呼び出しが期限切れになった場合は？",
+        "現在のセッションとトークンを確認し、新しいプレビューを取得して内容を確認したうえで同一引数＋新コードで送信してください。"
+      ]
+    ],
+    "related": [
+      "mcp",
+      "guides/ai-investment-tracker",
+      "guides/bulk-investment-transactions",
+      "mcp/tools/transactions"
+    ],
+    "availability": "ネイティブ一括取引は Mac 版 1.4.64、iPhone／iPad の LAN セッションは 1.4.65 で追加されました。仕様確認対象：{version}。"
+  },
+  "guides/no-bank-login-net-worth-tracker": {
+    "title": "銀行連携なしのローカル優先純資産管理 | WorthTrail",
+    "h1": "銀行を連携せずに個人の投資帳簿を維持する",
+    "description": "投資・定期預金・負債を端末内で管理。ローカルに留まるデータ、任意の iCloud 同期範囲、接続 AI クライアントが閲覧できる範囲を整理します。",
+    "lead": "WorthTrail は銀行や証券会社のログイン情報なしで動作します。ポートフォリオは Apple SwiftData で端末内に保存され、プライベート iCloud 同期や AI クライアント接続はすべて任意で選択できます。",
+    "sections": [
+      {
+        "heading": "ローカルで貸借対照表をつくる",
+        "body": "<ol><li>現金残高、株式・投資信託、負債を登録します。保有数が多い場合は保有銘柄 CSV または端末内スクリーンショット取り込みを活用できます。</li><li>基準通貨を設定して概要を確認します。対応銘柄と為替は公開データソースから更新でき、不動産などの手動評価資産は任意に評価額を入力できます。</li><li>持ち運び可能なコピーにはパスワード暗号化ローカルバックアップを使い、自分の Apple 端末間で共有したい場合はプライベート iCloud 同期を有効にします。</li></ol>"
+      },
+      {
+        "heading": "AI クライアントに渡す範囲を選ぶ",
+        "body": "<p>エージェントアクセスは任意機能です。ローカル接続は認可したクライアントへ要求されたツール結果のみを返します。クライアントがクラウドモデルを利用する場合、返却データや共有ファイルはその提供元の規約下で処理されるため、明細抽出時は不要な個人情報を除いてください。残高確認は読み取り専用で行い、書き込みは変更を確認する場面だけ有効にします。</p>"
+      }
+    ],
+    "faq": [
+      [
+        "銀行ログインなしで株価や為替を自動更新できますか？",
+        "はい。登録した銘柄と通貨に対して公開の市場価格と為替レートを自動取得します。銀行口座から残高や明細を自動取得する仕組みではありません。"
+      ],
+      [
+        "対応端末と無料上限を教えてください。",
+        "iOS/iPadOS 17 以降および macOS 14 以降に対応しています。資産・現金口座・負債を合わせて最大 10 項目まで全機能を無料で利用でき、Pro で上限を解除できます。"
+      ]
+    ],
+    "related": [
+      "privacy",
+      "guides/multi-account-portfolio",
+      "mcp",
+      "guides/claude-mcp-net-worth-tracker"
+    ],
+    "availability": "WorthTrail {version}（iOS/iPadOS 17+・macOS 14+）で確認済み。"
+  },
+  "mcp/tools": {
+    "title": "WorthTrail MCP ツールリファレンス | スキーマ・権限・応答",
+    "h1": "WorthTrail MCP ツールリファレンス",
+    "description": "公開されている MCP ツールスキーマ、権限、応答形式、呼び出し例、バッチ上限、ロールバックおよび再試行仕様を一覧で確認できます。",
+    "lead": "本リファレンスは WorthTrail {version} の <code>tools/list</code> カタログに基づいています。目的のツールを探し、ご自身のポートフォリオ ID を使って呼び出しを構成してください。",
+    "sections": [
+      {
+        "heading": "接続・権限・レスポンス形式",
+        "body": "<p>エージェントアクセスを有効にし、WorthTrail のロックを解除して帳簿読み込み完了後に Mac ループバックまたはアクティブな iPhone／iPad LAN エンドポイントへ認証付きリクエストを送信します。<code>/mcp</code> への各 POST には最新の Bearer トークンが必要で、書き込みには「エージェントによる変更記録を許可」も必要です。無料枠は資産・現金・負債合計 10 項目までですが、既存保有への取引追加は項目数を消費しません。</p><p>各ツールの例は JSON-RPC <code>tools/call</code> の <code>params</code> を示します。成功した読み取りは <code>result.structuredContent</code> に JSON、<code>content</code> にテキスト表現を返します。ページング対応ツールは <code>next_offset</code> が null になるまで次オフセットを渡します。</p><p>書き込みプレビューは <code>status: needs_confirmation</code>、<code>preview</code>、<code>confirmation</code>、<code>expires_in_seconds</code> を返します。確認コードの有効時間は既定 10 分（2・5・10・30・60 分を選択可能）です。承認後に同一ツール・同一引数とコードを再送信すると <code>status: recorded</code>、<code>change_id</code>、<code>can_undo</code> を返します。</p><p>無効なトークンは HTTP 401、拒否された Origin/Host は 403、引数エラーやロック中は <code>result.isError</code>、未定義ツール名は JSON-RPC −32602 となります。HTTP リクエスト本文の上限は 1 MiB（超過時は 413）です。</p>",
+        "id": "protocol"
+      },
+      {
+        "heading": "日付・通貨・引数の規約",
+        "body": "<p>金額・単価・数量・手数料には JSON 数値を使用し、通貨は対応 ISO コードを指定します。集計の既定は基準通貨、売買は保有通貨に従い、任意の現金決済には同一通貨の現金口座が必要です。取引日時はオフセット付き ISO 8601 を推奨し、<code>YYYY-MM-DD</code> のみの場合は現地正午として扱われます。割合は小数（0.05 = 5%）で指定します。</p><p>各パラメータ表には必須／任意、ネスト型、制約を記載しています。端末側では <code>initialize</code> が <code>serverInfo.version</code> を返します。<a href=\"/mcp/tools/schema.json\">入力スキーマとアノテーション（schema.json）をダウンロード</a>。</p><p>共通の currency フィールドは一部ハンドラで特化されています。<code>search_assets</code> では省略時に通貨制限なしで検索し、明細配当は既定で保有銘柄の通貨を使用します。</p>"
+      },
+      {
+        "heading": "取引バッチ・失敗時挙動・再試行",
+        "body": "<p><code>record_batch_transactions</code> は 1〜100 個のオブジェクトを受け付けます。対応タイプは <code>buy</code>、<code>sell</code>、<code>cash_change</code>、<code>cash_interest</code>、<code>cash_fee</code>、<code>cash_transfer</code> です。不正行がある場合は <code>validation_failed</code> と 0 始まりの行インデックスを返し、確認コードは発行されません。確定中にエラーが発生した場合は直前のポートフォリオ状態へロールバックされます。成功したバッチは 1 単位で取り消し可能です。</p><p>通常の売買やバッチには汎用的な重複排除キーがないため、タイムアウト等で応答を失った場合は再送信前に変更ログと取引履歴を確認してください。一方、明細配当と突合ツールは <code>reference</code> および <code>batch_id</code> による再試行判定を備えており、一致する再送には <code>already_recorded</code> と <code>operation_id</code> を返します。<code>add_market_assets</code> は最大 50 件の一括追加に対応します。</p>"
+      },
+      {
+        "heading": "購入 1 件のプレビューから確定まで",
+        "id": "confirm-a-trade",
+        "body": "<p>サンプル UUID を取引日より前に開始された実保有 ID に置き換え、まずプレビューリクエストを送ります。</p><pre><code>{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"record_buy\",\n    \"arguments\": {\n      \"asset_id\": \"00000000-0000-4000-8000-000000000001\",\n      \"quantity\": 10,\n      \"price\": 125,\n      \"fee\": 1,\n      \"date\": \"2026-06-02T10:30:00-04:00\"\n    }\n  }\n}</code></pre><p><code>structuredContent.preview</code> で数量・単価・手数料・日時を確認し、承認後に <code>CODE_FROM_PREVIEW</code> を有効な確認コードへ置換して同一引数で再送信します。</p><pre><code>{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 2,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"record_buy\",\n    \"arguments\": {\n      \"asset_id\": \"00000000-0000-4000-8000-000000000001\",\n      \"quantity\": 10,\n      \"price\": 125,\n      \"fee\": 1,\n      \"date\": \"2026-06-02T10:30:00-04:00\",\n      \"confirmation\": \"CODE_FROM_PREVIEW\"\n    }\n  }\n}</code></pre><p>成功後は <code>status</code> と <code>change_id</code> を確認し、同じ <code>asset_id</code> で <code>list_transactions</code> を呼んで反映を確認します。バッチ登録でも <code>items</code> 配列の順序を含め同じ 2 段階手順が適用されます。</p>"
+      }
+    ],
+    "faq": [],
+    "related": [
+      "mcp",
+      "guides/bulk-investment-transactions",
+      "changelog"
+    ]
+  },
+  "changelog": {
+    "title": "リリース履歴 | WorthTrail",
+    "h1": "リリース履歴",
+    "description": "iPhone・iPad・Mac 向け WorthTrail の公開バージョンごとの変更点とマイルストーン。",
+    "lead": "最近のリリースと主な機能マイルストーンの一覧です。各項目には App Store の対応プラットフォームと公開日を示しています。<a href=\"https://apps.apple.com/jp/app/id6777620163\">Apple バージョン履歴</a>。",
+    "sections": [
+      {
+        "id": "v1-4-69",
+        "body": "<ul><li>パフォーマンス画面のスコープ選択をシンプル化しました。</li><li>パフォーマンス画面下部からモジュールの並び替えができるようになりました。</li><li>ドイツ語・韓国語・ノルウェー語・デンマーク語・スウェーデン語・オランダ語の翻訳を改善しました。</li><li>CSV インポート例に地域の通貨を使用するようになりました。</li><li>インポートプレビューが地域の数値・通貨表記に従うようになりました。</li><li>パーセントおよびパーセントポイント表示を地域表記に統一しました。</li><li>負債詳細での通貨コード重複表示を修正しました。</li><li>積立投資詳細の口数ラベルを修正しました。</li></ul>"
+      },
+      {
+        "id": "v1-4-68",
+        "body": "<ul><li>通貨別の資産配分と履歴を表示できるようになりました。</li><li>資産・パフォーマンス・取引履歴で通貨フィルタを追加しました。</li><li>複数言語の翻訳と金融用語を改善しました。</li><li>起動時に手動評価資産の履歴が一時的に再読み込みされる不具合を修正しました。</li></ul><p><a href=\"/ja/guides/investment-performance/\">パフォーマンスガイドを読む</a>。</p>"
+      },
+      {
+        "id": "v1-4-67",
+        "body": "<ul><li>保有銘柄への追加口数として受け取ったリワードを記録できるようになりました。</li><li>一括決済やオプション満期を含む決済時の手数料記録に対応しました。</li><li>AI エージェントから決済記録の編集やオプション満期手数料の記録が可能になりました。</li><li>暗号化バックアップダイアログの動作と進捗表示を修正しました。</li><li>起動時の不要な履歴再構築を修正しました。</li></ul>"
+      },
+      {
+        "id": "v1-4-66",
+        "body": "<ul><li>アプリ起動速度を向上しました。</li><li>ダッシュボードの表示アニメーションをより滑らかにしました。</li><li>データの読み込みおよび保存中の応答性を改善しました。</li></ul>"
+      },
+      {
+        "id": "v1-4-65",
+        "body": "<p>iPhone／iPad でのフォアグラウンドローカルネットワーク・エージェントアクセスを追加し、一括インポートに AI エージェント入口を設けました。Mac 版は引き続きループバック接続を維持します。<a href=\"/ja/mcp/\">デバイス別の設定と権限を比較</a>。</p>"
+      },
+      {
+        "id": "v1-4-64",
+        "body": "<p>1 回のプレビューと承認で混在取引を記録できるネイティブバッチツールを追加し、取引・為替手数料やオプションのライフサイクル記録に対応しました。<a href=\"/ja/mcp/tools/transactions/#record_batch_transactions\">バッチ取引スキーマを見る</a>。</p>"
+      },
+      {
+        "id": "v1-4-57",
+        "body": "<p>端末内スクリーンショット認識と列マッピング対応 CSV インポートにより、初期保有残高をまとめて追加できるようになりました。<a href=\"/ja/guides/bulk-investment-transactions/\">ファイル形式に合う手順を選ぶ</a>。</p>"
+      },
+      {
+        "id": "v1-4-46",
+        "body": "<p>累積収益曲線を追加し、ローカルエージェントが日次履歴・保有状況・取引記録を参照できるようになりました。</p>"
+      },
+      {
+        "id": "v1-4-31",
+        "body": "<p>初代 Mac 版でローカルポートフォリオ照会と承認付き帳簿書き込みを同時リリースしました。書き込みには個別スイッチ・プレビュー・確認コードが必要です。モバイル版サーバーは 1.4.65 で対応しました。<a href=\"/ja/mcp/#security\">アクセス制御と確認フローを見る</a>。</p>"
+      }
+    ],
+    "faq": [],
+    "related": [
+      "mcp",
+      "mcp/tools",
+      "guides/bulk-investment-transactions"
+    ],
+    "type": "Article",
+    "platforms": {
+      "ios": "iPhone・iPad",
+      "ios+mac": "iPhone・iPad・Mac",
+      "mac": "Mac"
+    }
+  }
+}

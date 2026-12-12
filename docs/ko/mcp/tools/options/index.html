@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>옵션 계약 및 결제 | WorthTrail MCP</title>
+  <meta name="description" content="&#x27;옵션 계약 및 결제&#x27; 도구의 권한, 입력 인수, 결과 및 호출 예시.">
+  <link rel="canonical" href="https://worthtrail.app/ko/mcp/tools/options/">
+  <link rel="alternate" hreflang="en" href="https://worthtrail.app/mcp/tools/options/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/mcp/tools/options/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://worthtrail.app/zh-hant/mcp/tools/options/">
+  <link rel="alternate" hreflang="de" href="https://worthtrail.app/de/mcp/tools/options/">
+  <link rel="alternate" hreflang="fr" href="https://worthtrail.app/fr/mcp/tools/options/">
+  <link rel="alternate" hreflang="es" href="https://worthtrail.app/es/mcp/tools/options/">
+  <link rel="alternate" hreflang="it" href="https://worthtrail.app/it/mcp/tools/options/">
+  <link rel="alternate" hreflang="pt-PT" href="https://worthtrail.app/pt-pt/mcp/tools/options/">
+  <link rel="alternate" hreflang="nl" href="https://worthtrail.app/nl/mcp/tools/options/">
+  <link rel="alternate" hreflang="sv" href="https://worthtrail.app/sv/mcp/tools/options/">
+  <link rel="alternate" hreflang="da" href="https://worthtrail.app/da/mcp/tools/options/">
+  <link rel="alternate" hreflang="no" href="https://worthtrail.app/no/mcp/tools/options/">
+  <link rel="alternate" hreflang="fi" href="https://worthtrail.app/fi/mcp/tools/options/">
+  <link rel="alternate" hreflang="ru" href="https://worthtrail.app/ru/mcp/tools/options/">
+  <link rel="alternate" hreflang="ja" href="https://worthtrail.app/ja/mcp/tools/options/">
+  <link rel="alternate" hreflang="ko" href="https://worthtrail.app/ko/mcp/tools/options/">
+  <link rel="alternate" hreflang="ar" href="https://worthtrail.app/ar/mcp/tools/options/">
+  <link rel="alternate" hreflang="x-default" href="https://worthtrail.app/mcp/tools/options/">
+  <link rel="alternate" type="text/markdown" href="https://worthtrail.app/ko/mcp/tools/options/index.md">
+  <link rel="describedby" href="/ko/llms.txt">
+  <script src="/assets/site-language.js" defer></script>
+  <link rel="icon" type="image/png" href="/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="옵션 계약 및 결제 | WorthTrail MCP">
+  <meta property="og:description" content="&#x27;옵션 계약 및 결제&#x27; 도구의 권한, 입력 인수, 결과 및 호출 예시.">
+  <meta property="og:url" content="https://worthtrail.app/ko/mcp/tools/options/">
+  <meta property="og:image" content="https://worthtrail.app/assets/share.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WorthTrail">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="옵션 계약 및 결제 | WorthTrail MCP">
+  <meta name="twitter:description" content="&#x27;옵션 계약 및 결제&#x27; 도구의 권한, 입력 인수, 결과 및 호출 예시.">
+  <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
+  <meta name="twitter:image:alt" content="WorthTrail">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "옵션 계약 및 결제",
+      "description": "'옵션 계약 및 결제' 도구의 권한, 입력 인수, 결과 및 호출 예시.",
+      "inLanguage": "ko",
+      "@id": "https://worthtrail.app/ko/mcp/tools/options/#article",
+      "mainEntityOfPage": {
+        "@id": "https://worthtrail.app/ko/mcp/tools/options/#page"
+      },
+      "author": {
+        "@id": "https://worthtrail.app/#publisher"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      },
+      "datePublished": "2026-12-12",
+      "dateModified": "2026-12-12"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "개요",
+          "item": "https://worthtrail.app/ko/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "로컬 MCP",
+          "item": "https://worthtrail.app/ko/mcp/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "MCP 도구 레퍼런스",
+          "item": "https://worthtrail.app/ko/mcp/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "옵션 계약 및 결제",
+          "item": "https://worthtrail.app/ko/mcp/tools/options/"
+        }
+      ],
+      "@id": "https://worthtrail.app/ko/mcp/tools/options/#breadcrumbs"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://worthtrail.app/ko/mcp/tools/options/#page",
+      "url": "https://worthtrail.app/ko/mcp/tools/options/",
+      "name": "옵션 계약 및 결제 | WorthTrail MCP",
+      "description": "'옵션 계약 및 결제' 도구의 권한, 입력 인수, 결과 및 호출 예시.",
+      "inLanguage": "ko",
+      "isPartOf": {
+        "@id": "https://worthtrail.app/#website"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      },
+      "breadcrumb": {
+        "@id": "https://worthtrail.app/ko/mcp/tools/options/#breadcrumbs"
+      },
+      "datePublished": "2026-12-12",
+      "dateModified": "2026-12-12"
+    }
+  ]
+}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="/ko/">
+        <img src="/assets/icon-192.png" alt="WorthTrail 아이콘" width="28" height="28">
+        <span>WorthTrail</span>
+      </a>
+      <nav class="nav-links" aria-label="기본 탐색">
+        <a href="/ko/">개요</a>
+        <a href="/ko/faq/">FAQ</a>
+        <a href="/ko/vs/">비교</a>
+        <a href="/ko/mcp/">로컬 MCP</a>
+        <a href="/ko/support/">지원</a>
+        <a href="/ko/privacy/">개인정보</a>
+        <a href="/ko/changelog/">릴리스 기록</a>
+        <details class="lang-menu">
+          <summary aria-label="언어">KO &#9662;</summary>
+          <div class="lang-menu-panel">
+            <a href="/mcp/tools/options/" data-site-language="en"><span>English</span><span class="lang-code">EN</span></a>
+            <a href="/zh/mcp/tools/options/" data-site-language="zh-Hans"><span>简体中文</span><span class="lang-code">简中</span></a>
+            <a href="/zh-hant/mcp/tools/options/" data-site-language="zh-Hant"><span>繁體中文</span><span class="lang-code">繁中</span></a>
+            <a href="/de/mcp/tools/options/" data-site-language="de"><span>Deutsch</span><span class="lang-code">DE</span></a>
+            <a href="/fr/mcp/tools/options/" data-site-language="fr"><span>Français</span><span class="lang-code">FR</span></a>
+            <a href="/es/mcp/tools/options/" data-site-language="es"><span>Español</span><span class="lang-code">ES</span></a>
+            <a href="/it/mcp/tools/options/" data-site-language="it"><span>Italiano</span><span class="lang-code">IT</span></a>
+            <a href="/pt-pt/mcp/tools/options/" data-site-language="pt-PT"><span>Português</span><span class="lang-code">PT</span></a>
+            <a href="/nl/mcp/tools/options/" data-site-language="nl"><span>Nederlands</span><span class="lang-code">NL</span></a>
+            <a href="/sv/mcp/tools/options/" data-site-language="sv"><span>Svenska</span><span class="lang-code">SV</span></a>
+            <a href="/da/mcp/tools/options/" data-site-language="da"><span>Dansk</span><span class="lang-code">DA</span></a>
+            <a href="/no/mcp/tools/options/" data-site-language="no"><span>Norsk</span><span class="lang-code">NO</span></a>
+            <a href="/fi/mcp/tools/options/" data-site-language="fi"><span>Suomi</span><span class="lang-code">FI</span></a>
+            <a href="/ru/mcp/tools/options/" data-site-language="ru"><span>Русский</span><span class="lang-code">RU</span></a>
+            <a href="/ja/mcp/tools/options/" data-site-language="ja"><span>日本語</span><span class="lang-code">JA</span></a>
+            <a href="/ko/mcp/tools/options/" data-site-language="ko" aria-current="true"><span>한국어</span><span class="lang-code">KO</span></a>
+            <a href="/ar/mcp/tools/options/" data-site-language="ar"><span>العربية</span><span class="lang-code">AR</span></a>
+          </div>
+        </details>
+        <a class="nav-cta" href="https://apps.apple.com/kr/app/id6777620163" rel="noopener">App Store</a>
+      </nav>
+      <details class="mobile-nav">
+        <summary>메뉴</summary>
+        <div class="mobile-menu-panel">
+          <a href="/ko/">개요</a>
+          <a href="/ko/faq/">자주 묻는 질문</a>
+          <a href="/ko/vs/">대안 앱 비교</a>
+          <a href="/ko/mcp/">로컬 MCP 서버</a>
+          <a href="/ko/support/">지원</a>
+          <a href="/ko/privacy/">개인정보 처리방침</a>
+          <a href="/ko/changelog/">릴리스 기록</a>
+          <details class="mobile-lang">
+            <summary>언어 · 한국어</summary>
+            <div class="mobile-lang-grid">
+              <a href="/mcp/tools/options/" data-site-language="en">English</a>
+              <a href="/zh/mcp/tools/options/" data-site-language="zh-Hans">简体中文</a>
+              <a href="/zh-hant/mcp/tools/options/" data-site-language="zh-Hant">繁體中文</a>
+              <a href="/de/mcp/tools/options/" data-site-language="de">Deutsch</a>
+              <a href="/fr/mcp/tools/options/" data-site-language="fr">Français</a>
+              <a href="/es/mcp/tools/options/" data-site-language="es">Español</a>
+              <a href="/it/mcp/tools/options/" data-site-language="it">Italiano</a>
+              <a href="/pt-pt/mcp/tools/options/" data-site-language="pt-PT">Português</a>
+              <a href="/nl/mcp/tools/options/" data-site-language="nl">Nederlands</a>
+              <a href="/sv/mcp/tools/options/" data-site-language="sv">Svenska</a>
+              <a href="/da/mcp/tools/options/" data-site-language="da">Dansk</a>
+              <a href="/no/mcp/tools/options/" data-site-language="no">Norsk</a>
+              <a href="/fi/mcp/tools/options/" data-site-language="fi">Suomi</a>
+              <a href="/ru/mcp/tools/options/" data-site-language="ru">Русский</a>
+              <a href="/ja/mcp/tools/options/" data-site-language="ja">日本語</a>
+              <a href="/ko/mcp/tools/options/" data-site-language="ko" aria-current="true">한국어</a>
+              <a href="/ar/mcp/tools/options/" data-site-language="ar">العربية</a>
+            </div>
+          </details>
+          <a class="btn btn-primary" href="https://apps.apple.com/kr/app/id6777620163" rel="noopener">App Store에서 다운로드</a>
+        </div>
+      </details>
+    </div>
+  </header>
+<div class="container-narrow crumbs"><a href="/ko/">개요</a> / <a href="/ko/mcp/">로컬 MCP</a> / <a href="/ko/mcp/tools/">MCP 도구 레퍼런스</a> / <span aria-current="page">옵션 계약 및 결제</span></div>
+<main>
+  <header class="hero"><div class="hero-compact">
+    <h1>옵션 계약 및 결제</h1>
+    <p class="lead">'옵션 계약 및 결제' 도구의 권한, 입력 인수, 결과 및 호출 예시. v1.4.69 기준으로 검증됨. <a href="/ko/mcp/tools/#protocol">공통 권한, 응답, 오류 및 재시도 규칙</a>을 먼저 확인하세요.</p>
+  </div></header>
+  <div class="page-sections container-narrow"><section><h2>이 페이지의 도구</h2><ul class="tool-index"><li><a href="#add_option_position"><code>add_option_position</code></a></li><li><a href="#record_option_assignment"><code>record_option_assignment</code></a></li><li><a href="#record_option_expiration"><code>record_option_expiration</code></a></li><li><a href="#search_option_chain"><code>search_option_chain</code></a></li></ul></section><section id="add_option_position" class="tool"><h2><code>add_option_position</code></h2><p>쓰기 · 기록 권한 및 미리보기 확인 필요</p><p>검색 결과 또는 수동 계약 조건으로 롱/숏 포지션을 미리봅니다. asset_id를 반환합니다.</p><p>반환 필드(해당 시) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code> · <code>asset_id</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">인수</th><th scope="col">유형 및 필수 여부</th><th scope="col">의미, 기본값 및 제약</th></tr></thead><tbody><tr><th scope="row"><code>premium</code></th><td>number<br>필수</td><td>계약 통화 기준 체결 주당 프리미엄.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>quantity</code></th><td>integer<br>필수</td><td>0이 아닌 정수 계약 수. 양수는 롱(매수 개설), 음수는 숏(매도 개설).</td></tr><tr><th scope="row"><code>cash_account_id</code></th><td>string<br>선택</td><td>선택적 동일 통화 현금 계좌. 롱은 (수량×프리미엄×승수+수수료) 지급, 숏은 (|수량|×프리미엄×승수−수수료) 수취.</td></tr><tr><th scope="row"><code>currency</code></th><td>string<br>선택</td><td>수동 입력 시 계약 통화 ISO 코드. 기본값은 USD.</td></tr><tr><th scope="row"><code>current_price</code></th><td>number<br>선택</td><td>수동/과거 계약의 현재 주당 평가 프리미엄(선택). 기본값은 premium.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>date</code></th><td>string<br>선택</td><td>발생 시각. ISO 8601(오프셋 없으면 기기 로컬 시각) 또는 YYYY-MM-DD(당일 정오). 기본값은 현재 시각이며 미래는 불가합니다.</td></tr><tr><th scope="row"><code>expiration</code></th><td>string<br>선택</td><td>만기일 YYYY-MM-DD(result_id 생략 시 필수). 과거 이력 보완용 과거 날짜 허용.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>fee</code></th><td>number<br>선택</td><td>계약 통화 기준 선택적 개설 수수료.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>multiplier</code></th><td>number<br>선택</td><td>수동 입력 시 계약 승수(계약당 주식 수). 기본값은 100.<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>name</code></th><td>string<br>선택</td><td>표시 이름 재정의(선택).<div class="parameter-rule">maxLength = 100</div></td></tr><tr><th scope="row"><code>notes</code></th><td>string<br>선택</td><td>WorthTrail에 표시되는 선택적 메모.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>result_id</code></th><td>string<br>선택</td><td>실시간 시세 연동 계약은 search_option_chain에서 가져옵니다. 수동 입력 시 생략합니다.</td></tr><tr><th scope="row"><code>side</code></th><td>string<br>선택</td><td>옵션 유형: call 또는 put(result_id 생략 시 필수).<div class="parameter-rule">call · put</div></td></tr><tr><th scope="row"><code>strike</code></th><td>number<br>선택</td><td>주당 행사가격(result_id 생략 시 필수).<div class="parameter-rule">exclusiveMinimum = 0</div></td></tr><tr><th scope="row"><code>tags</code></th><td>object<br>선택</td><td>list_tags의 이름 또는 ID를 사용한 {&quot;태그 그룹&quot;: &quot;태그&quot;} 형식의 선택적 태그. null은 그룹을 해제하고 생략된 그룹은 유지합니다. 없는 그룹/태그는 먼저 save_tag_group으로 생성합니다.<div class="parameter-rule">additionalProperties = {&quot;type&quot;: [&quot;string&quot;, &quot;null&quot;]}</div></td></tr><tr><th scope="row"><code>underlying</code></th><td>string<br>선택</td><td>기초자산 심볼(result_id 생략 시 필수, 예: AMD).<div class="parameter-rule">maxLength = 30 / minLength = 1</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>선택</td><td>이 도구의 미리보기에서 반환된 확인 코드. 미리보기를 요청할 때는 생략합니다.</td></tr></tbody></table></div><h3>호출 예시 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;add_option_position&quot;,
+  &quot;arguments&quot;: {
+    &quot;underlying&quot;: &quot;AAPL&quot;,
+    &quot;expiration&quot;: &quot;2027-01-15&quot;,
+    &quot;side&quot;: &quot;put&quot;,
+    &quot;strike&quot;: 100,
+    &quot;currency&quot;: &quot;USD&quot;,
+    &quot;quantity&quot;: -1,
+    &quot;premium&quot;: 2
+  }
+}</code></pre></section>
+<section id="record_option_assignment" class="tool"><h2><code>record_option_assignment</code></h2><p>쓰기 · 기록 권한 및 미리보기 확인 필요</p><p>권리 배정 또는 행사, 기초자산 인도 및 선택적 현금 정산을 미리봅니다. 기초자산과 계약 방향을 일치시키세요.</p><p>반환 필드(해당 시) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">인수</th><th scope="col">유형 및 필수 여부</th><th scope="col">의미, 기본값 및 제약</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>필수</td><td>list_positions의 미결제 옵션 포지션.</td></tr><tr><th scope="row"><code>adjust_stock_cost_by_premium</code></th><td>boolean<br>선택</td><td>주식 매수 시 옵션 순프리미엄을 주식 취득원가에 합산(IBKR 방식)하고 옵션 실현손익을 0으로 설정합니다. 기본값은 true.</td></tr><tr><th scope="row"><code>cash_account_id</code></th><td>string<br>선택</td><td>취득 주식 대금을 지급하거나 매도 대금을 수취하는 동일 통화의 선택적 현금 계좌.</td></tr><tr><th scope="row"><code>create_manual_underlying</code></th><td>boolean<br>선택</td><td>underlying_asset_id 또는 underlying_result_id 없이 주식을 매수할 때 true로 설정하면 수동 평가 주식 포지션을 생성합니다. 기본값은 false.</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>선택</td><td>발생 시각. ISO 8601(오프셋 없으면 기기 로컬 시각) 또는 YYYY-MM-DD(당일 정오). 기본값은 현재 시각이며 미래는 불가합니다.</td></tr><tr><th scope="row"><code>kind</code></th><td>string<br>선택</td><td>숏 옵션은 기본 assignment, 롱 옵션은 기본 exercise.<div class="parameter-rule">assignment · exercise</div></td></tr><tr><th scope="row"><code>note</code></th><td>string<br>선택</td><td>WorthTrail에 표시되는 선택적 메모.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>stock_fee</code></th><td>number<br>선택</td><td>주식 인도 거래의 선택적 수수료.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>underlying_asset_id</code></th><td>string<br>선택</td><td>기초자산 주식의 기존 보유 포지션. 매도 시 필수이며 매수 시에는 underlying_asset_id, underlying_result_id, create_manual_underlying: true 중 하나를 전달합니다.</td></tr><tr><th scope="row"><code>underlying_result_id</code></th><td>string<br>선택</td><td>주식 매수 시 새 시세 연동 포지션을 생성할 때 사용하는 search_assets 결과 ID(정확한 거래소 및 데이터 소스 유지).</td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>선택</td><td>이 도구의 미리보기에서 반환된 확인 코드. 미리보기를 요청할 때는 생략합니다.</td></tr></tbody></table></div><h3>호출 예시 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_option_assignment&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000008&quot;,
+    &quot;kind&quot;: &quot;assignment&quot;,
+    &quot;underlying_asset_id&quot;: &quot;00000000-0000-4000-8000-000000000001&quot;
+  }
+}</code></pre></section>
+<section id="record_option_expiration" class="tool"><h2><code>record_option_expiration</code></h2><p>쓰기 · 기록 권한 및 미리보기 확인 필요</p><p>무가치 만기 소멸 옵션의 청산을 미리봅니다(선택적 수수료 포함).</p><p>반환 필드(해당 시) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">인수</th><th scope="col">유형 및 필수 여부</th><th scope="col">의미, 기본값 및 제약</th></tr></thead><tbody><tr><th scope="row"><code>asset_id</code></th><td>string<br>필수</td><td>list_positions의 미결제 옵션 포지션.</td></tr><tr><th scope="row"><code>date</code></th><td>string<br>선택</td><td>발생 시각. ISO 8601(오프셋 없으면 기기 로컬 시각) 또는 YYYY-MM-DD(당일 정오). 기본값은 현재 시각이며 미래는 불가합니다.</td></tr><tr><th scope="row"><code>fee</code></th><td>number<br>선택</td><td>계약 통화 기준 선택적 만기·결제 수수료.<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>note</code></th><td>string<br>선택</td><td>WorthTrail에 표시되는 선택적 메모.<div class="parameter-rule">maxLength = 500</div></td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>선택</td><td>이 도구의 미리보기에서 반환된 확인 코드. 미리보기를 요청할 때는 생략합니다.</td></tr></tbody></table></div><h3>호출 예시 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;record_option_expiration&quot;,
+  &quot;arguments&quot;: {
+    &quot;asset_id&quot;: &quot;00000000-0000-4000-8000-000000000008&quot;,
+    &quot;fee&quot;: 1
+  }
+}</code></pre></section>
+<section id="search_option_chain" class="tool"><h2><code>search_option_chain</code></h2><p>읽기 · Agent Access 활성화 및 앱 잠금 해제 시</p><p>기초자산의 옵션 만기일과 일치하는 계약을 검색 결과 ID와 함께 반환합니다.</p><p>반환 필드(해당 시) · <code>underlying</code> · <code>expirations</code> · <code>contracts</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">인수</th><th scope="col">유형 및 필수 여부</th><th scope="col">의미, 기본값 및 제약</th></tr></thead><tbody><tr><th scope="row"><code>underlying</code></th><td>string<br>필수</td><td>기초자산 티커 심볼(예: AMD, KO, META, AAPL).<div class="parameter-rule">maxLength = 30 / minLength = 1</div></td></tr><tr><th scope="row"><code>expiration</code></th><td>string<br>선택</td><td>선택적 만기일(YYYY-MM-DD). 생략 시 가능한 만기일과 가장 가까운 옵션 체인을 반환합니다.<div class="parameter-rule">pattern = &quot;^\\d{4}-\\d{2}-\\d{2}$&quot;</div></td></tr><tr><th scope="row"><code>max_strike</code></th><td>number<br>선택</td><td>최대 행사가격 필터(선택).<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>min_strike</code></th><td>number<br>선택</td><td>최소 행사가격 필터(선택).<div class="parameter-rule">minimum = 0</div></td></tr><tr><th scope="row"><code>side</code></th><td>string<br>선택</td><td>call 또는 put 계약 필터(선택).<div class="parameter-rule">call · put</div></td></tr><tr><th scope="row"><code>source</code></th><td>string<br>선택</td><td>옵션 데이터 소스. 기본값은 yahooFinance.<div class="parameter-rule">yahooFinance · webull</div></td></tr></tbody></table></div><h3>호출 예시 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;search_option_chain&quot;,
+  &quot;arguments&quot;: {
+    &quot;underlying&quot;: &quot;AAPL&quot;,
+    &quot;side&quot;: &quot;put&quot;
+  }
+}</code></pre></section><section><h2>관련 가이드</h2><ul><li><a href="/ko/mcp/tools/">WorthTrail MCP 도구 레퍼런스</a></li><li><a href="/ko/mcp/">MCP로 포트폴리오 조회 및 투자 거래 기록</a></li><li><a href="/ko/changelog/">릴리스 내역</a></li></ul></section>
+    <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/kr/app/id6777620163">App Store에서 다운로드</a></p>
+  </div>
+<p class="page-updated container-narrow">업데이트 <time datetime="2026-12-12">2026-12-12</time></p>
+</main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://apps.apple.com/kr/app/id6777620163" rel="noopener">App Store</a>
+        <a href="/ko/">개요</a>
+        <a href="/ko/faq/">FAQ</a>
+        <a href="/ko/vs/">비교</a>
+        <a href="/ko/mcp/">로컬 MCP</a>
+        <a href="/ko/privacy/">개인정보 처리방침</a>
+        <a href="/ko/support/">지원</a>
+        <a href="/ko/guides/">가이드</a>
+        <a href="/ko/mcp/tools/">MCP 도구 레퍼런스</a>
+        <a href="/ko/changelog/">릴리스 기록</a>
+        <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
+      </div>
+      <p class="disclaimer">WorthTrail은 개인 자산 기록 및 분석 전용이며 투자 자문을 제공하지 않습니다. 시장 데이터는 지연되거나 부정확할 수 있으므로 실제 계좌 및 공식 명세서를 확인해 주세요.</p>
+    </div>
+  </footer>
+</body></html>

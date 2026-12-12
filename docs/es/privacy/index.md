@@ -5,7 +5,7 @@ Arquitectura de privacidad
 # Política de privacidad
 
 WorthTrail está diseñado para que todo tu patrimonio neto permanezca en tus dispositivos y tu iCloud personal, nunca en un servidor del desarrollador.
-Fecha de entrada en vigor: 27 de noviembre de 2026 Aplicable a WorthTrail para iPhone, iPad y Mac [English](https://worthtrail.app/privacy/) [简体中文](https://worthtrail.app/zh/privacy/) [繁體中文](https://worthtrail.app/zh-hant/privacy/) [Deutsch](https://worthtrail.app/de/privacy/) [Français](https://worthtrail.app/fr/privacy/) [Español](https://worthtrail.app/es/privacy/) [Italiano](https://worthtrail.app/it/privacy/) [Português](https://worthtrail.app/pt-pt/privacy/) [Nederlands](https://worthtrail.app/nl/privacy/) [Svenska](https://worthtrail.app/sv/privacy/) [Dansk](https://worthtrail.app/da/privacy/) [Norsk](https://worthtrail.app/no/privacy/) [Suomi](https://worthtrail.app/fi/privacy/) [Русский](https://worthtrail.app/ru/privacy/) Sin bancos Ni Plaid ni credenciales bancarias Local-first Solo SwiftData e iCloud privado Cero rastreo Sin anuncios ni SDK de analítica Tu control Copias cifradas y borrado total
+Fecha de entrada en vigor: 27 de noviembre de 2026 Aplicable a WorthTrail para iPhone, iPad y Mac [English](https://worthtrail.app/privacy/) [简体中文](https://worthtrail.app/zh/privacy/) [繁體中文](https://worthtrail.app/zh-hant/privacy/) [Deutsch](https://worthtrail.app/de/privacy/) [Français](https://worthtrail.app/fr/privacy/) [Español](https://worthtrail.app/es/privacy/) [Italiano](https://worthtrail.app/it/privacy/) [Português](https://worthtrail.app/pt-pt/privacy/) [Nederlands](https://worthtrail.app/nl/privacy/) [Svenska](https://worthtrail.app/sv/privacy/) [Dansk](https://worthtrail.app/da/privacy/) [Norsk](https://worthtrail.app/no/privacy/) [Suomi](https://worthtrail.app/fi/privacy/) [Русский](https://worthtrail.app/ru/privacy/) [日本語](https://worthtrail.app/ja/privacy/) [한국어](https://worthtrail.app/ko/privacy/) [العربية](https://worthtrail.app/ar/privacy/) Sin bancos Ni Plaid ni credenciales bancarias Local-first Solo SwiftData e iCloud privado Cero rastreo Sin anuncios ni SDK de analítica Tu control Copias cifradas y borrado total
 
 ## Flujo de datos de un vistazo
 
@@ -71,4 +71,4 @@ Puedes borrar todos los datos locales eliminando WorthTrail de tu dispositivo. G
 
 Esta política puede actualizarse cuando cambie el funcionamiento de la app. Si tienes dudas, visita la página de [Soporte](https://worthtrail.app/es/support/) o escribe a [support@worthtrail.app](mailto:support@worthtrail.app).
 
-Actualizado el 2026-12-11
+Actualizado el 2026-12-12

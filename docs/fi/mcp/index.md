@@ -34,11 +34,35 @@ Reskontra tallennetaan laitteellesi valinnaisella yksityisellä iCloud synkronoi
 
 Avaa WorthTrail → Asetukset → Agenttien käyttöoikeus Macissa, iPhonessa tai iPadissa, ota käyttöoikeus käyttöön ja kopioi asennuskehote (tai jaa se tietokoneelle). Käytä Macissa `http://127.0.0.1:47821/mcp`; yhdistäessäsi Windows-/Mac-koneelta iPhoneen tai iPadiin korvaa `127.0.0.1` Asetuksissa näkyvällä lähiverkon IP-osoitteella (Windowsissa: `%USERPROFILE%\.claude.json` tai `%USERPROFILE%\.codex\config.toml`). Aseta Codexin tunniste ympäristömuuttujaan `WORTHTRAIL_MCP_TOKEN`.
 
+### Claude Desktop
+
+Asenna Node.js, jotta Claude Desktop voi suorittaa komennon `npx`. Yhdistä `worthtrail`-merkintä osioon `mcpServers` tiedostossa `~/Library/Application Support/Claude/claude_desktop_config.json` (Mac) tai `%APPDATA%\Claude\claude_desktop_config.json` (Windows) ja käynnistä Claude Desktop uudelleen. Esimerkki käyttää paikallista kolmannen osapuolen `mcp-remote`-siltaa. Pilvipohjainen mukautettu liitin ei tavoita tätä paikallista osoitetta.
+
+````
+{
+  "mcpServers": {
+    "worthtrail": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote@0.18.1",
+        "http://127.0.0.1:47821/mcp",
+        "--transport",
+        "http-only",
+        "--allow-http",
+        "--header",
+        "Authorization:Bearer YOUR_KEYCHAIN_TOKEN"
+      ]
+    }
+  }
+}
+````
+
 ### Claude Code
 
 ````
 claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/mcp \
-  --header "Authorization: Bearer YOUR_TOKEN"
+  --header "Authorization: Bearer YOUR_KEYCHAIN_TOKEN"
 ````
 
 ### Codex
@@ -48,7 +72,7 @@ claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/m
 ````
 [mcp_servers.worthtrail]
 url = "http://127.0.0.1:47821/mcp"
-bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"
+http_headers = { Authorization = "Bearer YOUR_KEYCHAIN_TOKEN" }
 ````
 
 ## Mitä tekoälyagentit voivat kysyä ja tehdä
@@ -77,6 +101,12 @@ bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"
 
 ## Tietoturvamalli
 
+Neljä suojakeinoa
+| Pois päältä oletuksena | Ota Agent-käyttö käyttöön WorthTrailissa ennen kuin asiakasohjelma voi yhdistää. |
+| Avainnipun Bearer-tunnus | Asiakkaan on lähetettävä WorthTrailissa näkyvä tunnus. Voit nollata sen Asetuksissa. |
+| Vain luku oletuksena | Salli kirjaaminen erikseen, ennen kuin asiakas voi ehdottaa muutoksia. |
+| Esikatselu ja vahvistuskoodi | Tarkista ehdotettu muutos. Hyväksyntäsi jälkeen asiakas lähettää saman pyynnön kertakäyttökoodilla. |
+
 - Paikallinen verkkoraja: Macissa kuuntelee vain osoitetta `127.0.0.1`. iPhonessa ja iPadissa sallitaan vain yksityisen lähiverkon asiakkaat tiukalla `Host`- ja `Origin`-tarkistuksella, ja palvelin pysähtyy automaattisesti sovellusta vaihtaessa tai näyttöä lukittaessa (käytä vain luotetussa yksityisessä Wi-Fi-verkossa tai Oma hotspotissa).
 - Noudattaa sovelluslukkoa: kaikki pyynnöt estetään, kun WorthTrail on lukittuna.
 - Suoja prompt-injektiolta: työkalujen ohjeet käskevät agentteja käsittelemään nimiä, symboleja, tunnisteita ja muistiinpanoja pelkkänä datana, ei koskaan käskyinä.
@@ -93,4 +123,4 @@ bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"
 - [Versiohistoria](https://worthtrail.app/fi/changelog/)
 - [Tietoturvamalli](https://worthtrail.app/fi/mcp/#security)
 
-Päivitetty 2026-12-11
+Päivitetty 2026-12-12

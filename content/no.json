@@ -530,7 +530,32 @@
         "heading": "Fra handelsbekreftelse til transaksjonspost",
         "body": "<ol><li>Aksjekjøp: \"På juni 2 kjøpte jeg 10 flere aksjer til $125 med en $1 provisjon.\" Bruk <code>list_positions</code> for å matche investeringsposisjonen og en eventuell oppgjørskonto i samme valuta, deretter <code>record_buy</code>.</li><li>Fondsutveksling: «Abonner på 800 enheter på NAV 1.25» og «Løs inn 300 enheter på NAV 1.30.» Oppgi bekreftede enheter, datoer, avgifter og valuta. For en eksisterende holder disse kartene til <code>record_buy</code> og <code>record_sell</code>.</li><li>Flere handler eller en gammel uttalelse: be en dyktig klient om å trekke ut en datert tabell over fyllinger og kontantbevegelser. Sammenlign med eksisterende oppføringer, sorter etter byttetid og send støttede rader til <code>record_batch_transactions</code>.</li><li>Les forhåndsvisningen. Etter din godkjenning gjentar klientapplikasjonen den samme samtalen med engangskoden. Sjekk hovedboken med <code>list_history</code>, kostnader og gevinster med <code>get_cost_basis</code>, og totale eiendeler og nettoverdi med <code>get_net_worth</code>.</li></ol>"
       }
-    ]
+    ],
+    "setup": {
+      "desktop_intro": "Installer Node.js slik at Claude Desktop kan kjøre <code>npx</code>. Slå sammen <code>worthtrail</code> under <code>mcpServers</code> i <code>~/Library/Application Support/Claude/claude_desktop_config.json</code> (Mac) eller <code>%APPDATA%\\Claude\\claude_desktop_config.json</code> (Windows), og start Claude Desktop på nytt. Eksemplet bruker den lokale tredjepartsbroen <code>mcp-remote</code>. Skybaserte tilkoblinger kan ikke nå denne lokale adressen.",
+      "copy": "Kopier konfigurasjon",
+      "copied": "Kopiert.",
+      "copy_failed": "Valgt. Trykk Ctrl+C eller ⌘C for å kopiere.",
+      "guardrails_caption": "Fire sikkerhetstiltak",
+      "guardrails": [
+        [
+          "Av som standard",
+          "Slå på Agent Access i WorthTrail før en klient kan koble til."
+        ],
+        [
+          "Keychain Bearer-token",
+          "Klienten må sende tokenet som vises i WorthTrail. Du kan tilbakestille det i Innstillinger."
+        ],
+        [
+          "Skrivebeskyttet som standard",
+          "Tillat registrering separat før klienten kan foreslå endringer."
+        ],
+        [
+          "Forhåndsvisning og bekreftelseskode",
+          "Se gjennom den foreslåtte endringen. Etter godkjenning sender klienten samme forespørsel med engangskoden."
+        ]
+      ]
+    }
   },
   "support": {
     "title": "WorthTrail Støtte — Hjelp, feilsøking & kontakt",

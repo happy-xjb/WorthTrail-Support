@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent 変更履歴とバックアップ | WorthTrail MCP</title>
+  <meta name="description" content="「Agent 変更履歴とバックアップ」ツールの権限、入力引数、戻り値、呼び出し例。">
+  <link rel="canonical" href="https://worthtrail.app/ja/mcp/tools/access/">
+  <link rel="alternate" hreflang="en" href="https://worthtrail.app/mcp/tools/access/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/mcp/tools/access/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://worthtrail.app/zh-hant/mcp/tools/access/">
+  <link rel="alternate" hreflang="de" href="https://worthtrail.app/de/mcp/tools/access/">
+  <link rel="alternate" hreflang="fr" href="https://worthtrail.app/fr/mcp/tools/access/">
+  <link rel="alternate" hreflang="es" href="https://worthtrail.app/es/mcp/tools/access/">
+  <link rel="alternate" hreflang="it" href="https://worthtrail.app/it/mcp/tools/access/">
+  <link rel="alternate" hreflang="pt-PT" href="https://worthtrail.app/pt-pt/mcp/tools/access/">
+  <link rel="alternate" hreflang="nl" href="https://worthtrail.app/nl/mcp/tools/access/">
+  <link rel="alternate" hreflang="sv" href="https://worthtrail.app/sv/mcp/tools/access/">
+  <link rel="alternate" hreflang="da" href="https://worthtrail.app/da/mcp/tools/access/">
+  <link rel="alternate" hreflang="no" href="https://worthtrail.app/no/mcp/tools/access/">
+  <link rel="alternate" hreflang="fi" href="https://worthtrail.app/fi/mcp/tools/access/">
+  <link rel="alternate" hreflang="ru" href="https://worthtrail.app/ru/mcp/tools/access/">
+  <link rel="alternate" hreflang="ja" href="https://worthtrail.app/ja/mcp/tools/access/">
+  <link rel="alternate" hreflang="ko" href="https://worthtrail.app/ko/mcp/tools/access/">
+  <link rel="alternate" hreflang="ar" href="https://worthtrail.app/ar/mcp/tools/access/">
+  <link rel="alternate" hreflang="x-default" href="https://worthtrail.app/mcp/tools/access/">
+  <link rel="alternate" type="text/markdown" href="https://worthtrail.app/ja/mcp/tools/access/index.md">
+  <link rel="describedby" href="/ja/llms.txt">
+  <script src="/assets/site-language.js" defer></script>
+  <link rel="icon" type="image/png" href="/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="WorthTrail">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="Agent 変更履歴とバックアップ | WorthTrail MCP">
+  <meta property="og:description" content="「Agent 変更履歴とバックアップ」ツールの権限、入力引数、戻り値、呼び出し例。">
+  <meta property="og:url" content="https://worthtrail.app/ja/mcp/tools/access/">
+  <meta property="og:image" content="https://worthtrail.app/assets/share.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WorthTrail">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Agent 変更履歴とバックアップ | WorthTrail MCP">
+  <meta name="twitter:description" content="「Agent 変更履歴とバックアップ」ツールの権限、入力引数、戻り値、呼び出し例。">
+  <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
+  <meta name="twitter:image:alt" content="WorthTrail">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Agent 変更履歴とバックアップ",
+      "description": "「Agent 変更履歴とバックアップ」ツールの権限、入力引数、戻り値、呼び出し例。",
+      "inLanguage": "ja",
+      "@id": "https://worthtrail.app/ja/mcp/tools/access/#article",
+      "mainEntityOfPage": {
+        "@id": "https://worthtrail.app/ja/mcp/tools/access/#page"
+      },
+      "author": {
+        "@id": "https://worthtrail.app/#publisher"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      },
+      "datePublished": "2026-12-12",
+      "dateModified": "2026-12-12"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "概要",
+          "item": "https://worthtrail.app/ja/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "ローカル MCP",
+          "item": "https://worthtrail.app/ja/mcp/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "MCP ツールリファレンス",
+          "item": "https://worthtrail.app/ja/mcp/tools/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Agent 変更履歴とバックアップ",
+          "item": "https://worthtrail.app/ja/mcp/tools/access/"
+        }
+      ],
+      "@id": "https://worthtrail.app/ja/mcp/tools/access/#breadcrumbs"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://worthtrail.app/ja/mcp/tools/access/#page",
+      "url": "https://worthtrail.app/ja/mcp/tools/access/",
+      "name": "Agent 変更履歴とバックアップ | WorthTrail MCP",
+      "description": "「Agent 変更履歴とバックアップ」ツールの権限、入力引数、戻り値、呼び出し例。",
+      "inLanguage": "ja",
+      "isPartOf": {
+        "@id": "https://worthtrail.app/#website"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      },
+      "breadcrumb": {
+        "@id": "https://worthtrail.app/ja/mcp/tools/access/#breadcrumbs"
+      },
+      "datePublished": "2026-12-12",
+      "dateModified": "2026-12-12"
+    }
+  ]
+}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="/ja/">
+        <img src="/assets/icon-192.png" alt="WorthTrail アイコン" width="28" height="28">
+        <span>WorthTrail</span>
+      </a>
+      <nav class="nav-links" aria-label="メインナビゲーション">
+        <a href="/ja/">概要</a>
+        <a href="/ja/faq/">FAQ</a>
+        <a href="/ja/vs/">比較</a>
+        <a href="/ja/mcp/">ローカル MCP</a>
+        <a href="/ja/support/">サポート</a>
+        <a href="/ja/privacy/">プライバシー</a>
+        <a href="/ja/changelog/">リリース履歴</a>
+        <details class="lang-menu">
+          <summary aria-label="言語">JA &#9662;</summary>
+          <div class="lang-menu-panel">
+            <a href="/mcp/tools/access/" data-site-language="en"><span>English</span><span class="lang-code">EN</span></a>
+            <a href="/zh/mcp/tools/access/" data-site-language="zh-Hans"><span>简体中文</span><span class="lang-code">简中</span></a>
+            <a href="/zh-hant/mcp/tools/access/" data-site-language="zh-Hant"><span>繁體中文</span><span class="lang-code">繁中</span></a>
+            <a href="/de/mcp/tools/access/" data-site-language="de"><span>Deutsch</span><span class="lang-code">DE</span></a>
+            <a href="/fr/mcp/tools/access/" data-site-language="fr"><span>Français</span><span class="lang-code">FR</span></a>
+            <a href="/es/mcp/tools/access/" data-site-language="es"><span>Español</span><span class="lang-code">ES</span></a>
+            <a href="/it/mcp/tools/access/" data-site-language="it"><span>Italiano</span><span class="lang-code">IT</span></a>
+            <a href="/pt-pt/mcp/tools/access/" data-site-language="pt-PT"><span>Português</span><span class="lang-code">PT</span></a>
+            <a href="/nl/mcp/tools/access/" data-site-language="nl"><span>Nederlands</span><span class="lang-code">NL</span></a>
+            <a href="/sv/mcp/tools/access/" data-site-language="sv"><span>Svenska</span><span class="lang-code">SV</span></a>
+            <a href="/da/mcp/tools/access/" data-site-language="da"><span>Dansk</span><span class="lang-code">DA</span></a>
+            <a href="/no/mcp/tools/access/" data-site-language="no"><span>Norsk</span><span class="lang-code">NO</span></a>
+            <a href="/fi/mcp/tools/access/" data-site-language="fi"><span>Suomi</span><span class="lang-code">FI</span></a>
+            <a href="/ru/mcp/tools/access/" data-site-language="ru"><span>Русский</span><span class="lang-code">RU</span></a>
+            <a href="/ja/mcp/tools/access/" data-site-language="ja" aria-current="true"><span>日本語</span><span class="lang-code">JA</span></a>
+            <a href="/ko/mcp/tools/access/" data-site-language="ko"><span>한국어</span><span class="lang-code">KO</span></a>
+            <a href="/ar/mcp/tools/access/" data-site-language="ar"><span>العربية</span><span class="lang-code">AR</span></a>
+          </div>
+        </details>
+        <a class="nav-cta" href="https://apps.apple.com/jp/app/id6777620163" rel="noopener">App Store</a>
+      </nav>
+      <details class="mobile-nav">
+        <summary>メニュー</summary>
+        <div class="mobile-menu-panel">
+          <a href="/ja/">概要</a>
+          <a href="/ja/faq/">よくある質問</a>
+          <a href="/ja/vs/">他社アプリ比較</a>
+          <a href="/ja/mcp/">ローカル MCP サーバー</a>
+          <a href="/ja/support/">サポート</a>
+          <a href="/ja/privacy/">プライバシーポリシー</a>
+          <a href="/ja/changelog/">リリース履歴</a>
+          <details class="mobile-lang">
+            <summary>言語 · 日本語</summary>
+            <div class="mobile-lang-grid">
+              <a href="/mcp/tools/access/" data-site-language="en">English</a>
+              <a href="/zh/mcp/tools/access/" data-site-language="zh-Hans">简体中文</a>
+              <a href="/zh-hant/mcp/tools/access/" data-site-language="zh-Hant">繁體中文</a>
+              <a href="/de/mcp/tools/access/" data-site-language="de">Deutsch</a>
+              <a href="/fr/mcp/tools/access/" data-site-language="fr">Français</a>
+              <a href="/es/mcp/tools/access/" data-site-language="es">Español</a>
+              <a href="/it/mcp/tools/access/" data-site-language="it">Italiano</a>
+              <a href="/pt-pt/mcp/tools/access/" data-site-language="pt-PT">Português</a>
+              <a href="/nl/mcp/tools/access/" data-site-language="nl">Nederlands</a>
+              <a href="/sv/mcp/tools/access/" data-site-language="sv">Svenska</a>
+              <a href="/da/mcp/tools/access/" data-site-language="da">Dansk</a>
+              <a href="/no/mcp/tools/access/" data-site-language="no">Norsk</a>
+              <a href="/fi/mcp/tools/access/" data-site-language="fi">Suomi</a>
+              <a href="/ru/mcp/tools/access/" data-site-language="ru">Русский</a>
+              <a href="/ja/mcp/tools/access/" data-site-language="ja" aria-current="true">日本語</a>
+              <a href="/ko/mcp/tools/access/" data-site-language="ko">한국어</a>
+              <a href="/ar/mcp/tools/access/" data-site-language="ar">العربية</a>
+            </div>
+          </details>
+          <a class="btn btn-primary" href="https://apps.apple.com/jp/app/id6777620163" rel="noopener">App Store でダウンロード</a>
+        </div>
+      </details>
+    </div>
+  </header>
+<div class="container-narrow crumbs"><a href="/ja/">概要</a> / <a href="/ja/mcp/">ローカル MCP</a> / <a href="/ja/mcp/tools/">MCP ツールリファレンス</a> / <span aria-current="page">Agent 変更履歴とバックアップ</span></div>
+<main>
+  <header class="hero"><div class="hero-compact">
+    <h1>Agent 変更履歴とバックアップ</h1>
+    <p class="lead">「Agent 変更履歴とバックアップ」ツールの権限、入力引数、戻り値、呼び出し例。 v1.4.69 で検証済み。<a href="/ja/mcp/tools/#protocol">共通の権限・応答・エラー・再試行ルール</a>を確認してください。</p>
+  </div></header>
+  <div class="page-sections container-narrow"><section><h2>このページのツール</h2><ul class="tool-index"><li><a href="#get_backup_status"><code>get_backup_status</code></a></li><li><a href="#list_agent_changes"><code>list_agent_changes</code></a></li><li><a href="#undo_agent_change"><code>undo_agent_change</code></a></li><li><a href="#upload_backup"><code>upload_backup</code></a></li></ul></section><section id="get_backup_status" class="tool"><h2><code>get_backup_status</code></h2><p>読み取り · Agent Access 有効・アプリロック解除時</p><p>明示的バックアップ用の iCloud 利用可否、バックアップ日時、ローカル変更状態を返します。</p><p>戻り値フィールド（該当分） · <code>icloud_account</code> · <code>icloud_available</code> · <code>changed_since_last_upload</code></p><p>引数なし。</p><h3>呼び出し例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;get_backup_status&quot;,
+  &quot;arguments&quot;: {}
+}</code></pre></section>
+<section id="list_agent_changes" class="tool"><h2><code>list_agent_changes</code></h2><p>読み取り · Agent Access 有効・アプリロック解除時</p><p>最近のローカル Agent 変更履歴と取消可否を返します。</p><p>戻り値フィールド（該当分） · <code>changes</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">引数</th><th scope="col">型と必須区分</th><th scope="col">意味・既定値・制約</th></tr></thead><tbody><tr><th scope="row"><code>limit</code></th><td>integer<br>任意</td><td>既定は 20。<div class="parameter-rule">maximum = 200 / minimum = 1</div></td></tr></tbody></table></div><h3>呼び出し例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;list_agent_changes&quot;,
+  &quot;arguments&quot;: {
+    &quot;limit&quot;: 10
+  }
+}</code></pre></section>
+<section id="undo_agent_change" class="tool"><h2><code>undo_agent_change</code></h2><p>書き込み · 記録権限とプレビュー確認が必要</p><p>取消可能な変更の取り消しをプレビューします。取消操作自体は新たな取消可能ログを作成しません。</p><p>戻り値フィールド（該当分） · <code>status</code> · <code>preview</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">引数</th><th scope="col">型と必須区分</th><th scope="col">意味・既定値・制約</th></tr></thead><tbody><tr><th scope="row"><code>change_id</code></th><td>string<br>必須</td><td>list_agent_changes から取得。</td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>任意</td><td>本ツールのプレビューで返された確認コード。プレビュー取得時は省略します。</td></tr></tbody></table></div><h3>呼び出し例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;undo_agent_change&quot;,
+  &quot;arguments&quot;: {
+    &quot;change_id&quot;: &quot;00000000-0000-4000-8000-000000000004&quot;
+  }
+}</code></pre></section>
+<section id="upload_backup" class="tool"><h2><code>upload_backup</code></h2><p>書き込み · 記録権限とプレビュー確認が必要</p><p>プライベート iCloud データベースへのバックアップ送信をプレビューします。新しいクラウドバックアップがある場合は送信が阻止されることがあります。</p><p>戻り値フィールド（該当分） · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">引数</th><th scope="col">型と必須区分</th><th scope="col">意味・既定値・制約</th></tr></thead><tbody><tr><th scope="row"><code>confirmation</code></th><td>string<br>任意</td><td>本ツールのプレビューで返された確認コード。プレビュー取得時は省略します。</td></tr></tbody></table></div><h3>呼び出し例 · tools/call</h3><pre><code>{
+  &quot;name&quot;: &quot;upload_backup&quot;,
+  &quot;arguments&quot;: {}
+}</code></pre></section><section><h2>関連ガイド</h2><ul><li><a href="/ja/mcp/tools/">WorthTrail MCP ツールリファレンス</a></li><li><a href="/ja/mcp/">MCP でポートフォリオを確認し投資取引を記録</a></li><li><a href="/ja/changelog/">リリース履歴</a></li></ul></section>
+    <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/jp/app/id6777620163">App Store でダウンロード</a></p>
+  </div>
+<p class="page-updated container-narrow">更新日 <time datetime="2026-12-12">2026-12-12</time></p>
+</main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://apps.apple.com/jp/app/id6777620163" rel="noopener">App Store</a>
+        <a href="/ja/">概要</a>
+        <a href="/ja/faq/">FAQ</a>
+        <a href="/ja/vs/">比較</a>
+        <a href="/ja/mcp/">ローカル MCP</a>
+        <a href="/ja/privacy/">プライバシーポリシー</a>
+        <a href="/ja/support/">サポート</a>
+        <a href="/ja/guides/">ガイド</a>
+        <a href="/ja/mcp/tools/">MCP ツールリファレンス</a>
+        <a href="/ja/changelog/">リリース履歴</a>
+        <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
+      </div>
+      <p class="disclaimer">WorthTrail は個人の資産記録と分析のみを目的としており、投資助言を行うものではありません。市場データは遅延・不完全・不正確な場合があります。正確な数値は各金融機関の公式明細をご確認ください。</p>
+    </div>
+  </footer>
+</body></html>
