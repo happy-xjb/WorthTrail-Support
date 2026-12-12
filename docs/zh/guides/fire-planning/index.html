@@ -50,7 +50,52 @@
         "@id": "https://worthtrail.app/#application"
       },
       "datePublished": "2026-12-11",
-      "dateModified": "2026-12-11"
+      "dateModified": "2026-12-12"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "可以把自住房产排除在 FIRE 可投资资产之外吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以。FIRE 页面支持自定义计入的资产范围，你可以只勾选股票、ETF、基金、存款和现金等流动性或生息资产，排除自住房或特定账户。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "多币种资产如何参与 FIRE 计算？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "所有纳入范围的外币持仓、现金和存款都会按当前汇率折算为你设定的主币种，再与主币种年支出进行对比。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "测算时可以把股息和定期存款利息算进去吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以。你可以决定是否把常规股息与符合条件的定期存款利息纳入被动收入覆盖率，直观衡量被动现金流能覆盖多少日常支出。"
+          }
+        }
+      ],
+      "@id": "https://worthtrail.app/zh/guides/fire-planning/#page",
+      "url": "https://worthtrail.app/zh/guides/fire-planning/",
+      "name": "FIRE 财务自由计算器 | WorthTrail",
+      "description": "用年支出与提取率测算 FIRE 目标、预计达成时间和现有资产能支撑多久。",
+      "inLanguage": "zh-Hans",
+      "isPartOf": {
+        "@id": "https://worthtrail.app/#website"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      },
+      "breadcrumb": {
+        "@id": "https://worthtrail.app/zh/guides/fire-planning/#breadcrumbs"
+      },
+      "datePublished": "2026-12-11",
+      "dateModified": "2026-12-12"
     },
     {
       "@type": "BreadcrumbList",
@@ -75,25 +120,6 @@
         }
       ],
       "@id": "https://worthtrail.app/zh/guides/fire-planning/#breadcrumbs"
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://worthtrail.app/zh/guides/fire-planning/#page",
-      "url": "https://worthtrail.app/zh/guides/fire-planning/",
-      "name": "FIRE 财务自由计算器 | WorthTrail",
-      "description": "用年支出与提取率测算 FIRE 目标、预计达成时间和现有资产能支撑多久。",
-      "inLanguage": "zh-Hans",
-      "isPartOf": {
-        "@id": "https://worthtrail.app/#website"
-      },
-      "about": {
-        "@id": "https://worthtrail.app/#application"
-      },
-      "breadcrumb": {
-        "@id": "https://worthtrail.app/zh/guides/fire-planning/#breadcrumbs"
-      },
-      "datePublished": "2026-12-11",
-      "dateModified": "2026-12-11"
     }
   ]
 }</script>
@@ -148,13 +174,13 @@
 <main>
   <header class="hero"><div class="hero-compact">
     <h1>FIRE 财务自由计算器</h1>
-    <p class="lead">WorthTrail 的 FIRE 页面按年支出和提取率计算目标金额，用你选入的资产显示进度，并估算被动收入能覆盖多少支出。</p>
+    <p class="lead">WorthTrail 的 FIRE 页面按年支出和提取率计算目标金额，直接关联你选入的真实投资组合显示达成进度，并估算被动收入覆盖率与资产可支撑年限。</p>
   </div></header>
-  <div class="page-sections container-narrow"><section><h2>设定目标和计入范围</h2><p>目标金额等于年支出除以提取率。例如年支出 12 万元、提取率 4%，对应目标 300 万元。选择计入的资产，并决定是否纳入符合条件的股息与定期存款利息。</p></section>
-<section><h2>测算达成时间和资产够用多久</h2><p>调整每年投入与预期年化收益，查看预计达成时间。打开「够用多久」，可以按设定的条件比较已计入资产可支撑的支出年限。市场、通胀和日常开支都会变化，测算结果供情景比较。</p></section><section><h2>延伸阅读</h2><ul><li><a href="/zh/guides/dividend-tracker/">分红追踪与股息日历</a></li><li><a href="/zh/guides/term-deposit-rollover/">定期存款到期提醒与续存记录</a></li></ul></section>
+  <div class="page-sections container-narrow"><section><h2>设定 FIRE 目标与计入资产范围</h2><p>核心公式为：<strong>FIRE 目标金额 = 预计年支出 ÷ 安全提取率</strong>。例如年支出 12 万元、提取率 4%（25 倍年支出），对应目标 300 万元；若采用更保守的 3.5% 提取率，对应目标约 342.9 万元。</p><p>在 WorthTrail 中无需手工重新填资产总额，你可以直接勾选要纳入 FIRE 盘子的资产（例如剔除自住房产或不可动用资金，只计入股票、ETF、基金、定存与现金），并选择是否将符合条件的股息与定期存款利息计入被动收入覆盖率。</p></section>
+<section><h2>测算达成时间与「够用多久」</h2><ol><li><strong>预计达成时间</strong>：调整每年新增储蓄/定投投入金额与预期年化收益率，实时查看投资组合跨越目标线的预计年份。</li><li><strong>资产够用多久</strong>：设定退休后年支出、预期回报与计划年龄，对比现有资产在不同情景下能够持续覆盖支出的年数。</li><li><strong>结合真实账本复盘</strong>：由于市场回报、通胀与家庭开支会动态变化，建议把测算结果作为情景对比参考，并随季度净资产更新同步校准。</li></ol></section><section><h2>常见问题</h2><div class="faq-item"><h3>可以把自住房产排除在 FIRE 可投资资产之外吗？</h3><p>可以。FIRE 页面支持自定义计入的资产范围，你可以只勾选股票、ETF、基金、存款和现金等流动性或生息资产，排除自住房或特定账户。</p></div><div class="faq-item"><h3>多币种资产如何参与 FIRE 计算？</h3><p>所有纳入范围的外币持仓、现金和存款都会按当前汇率折算为你设定的主币种，再与主币种年支出进行对比。</p></div><div class="faq-item"><h3>测算时可以把股息和定期存款利息算进去吗？</h3><p>可以。你可以决定是否把常规股息与符合条件的定期存款利息纳入被动收入覆盖率，直观衡量被动现金流能覆盖多少日常支出。</p></div></section><section><h2>延伸阅读</h2><ul><li><a href="/zh/guides/dividend-tracker/">分红追踪与股息日历</a></li><li><a href="/zh/guides/term-deposit-rollover/">定期存款到期提醒与续存记录</a></li></ul></section>
     <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/cn/app/id6777620163">前往 App Store 下载</a></p>
   </div>
-<p class="page-updated container-narrow">最后更新 <time datetime="2026-12-11">2026-12-11</time></p>
+<p class="page-updated container-narrow">最后更新 <time datetime="2026-12-12">2026-12-12</time></p>
 </main>
   <footer class="site-footer">
     <div class="container">

@@ -50,7 +50,44 @@
         "@id": "https://worthtrail.app/#application"
       },
       "datePublished": "2026-12-11",
-      "dateModified": "2026-12-11"
+      "dateModified": "2026-12-12"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "如果以后不再使用 WorthTrail，我的数据能完整导出来吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以。你可以随时免费导出 Excel（.xlsx）工作簿和 PDF 报告，不存在数据锁定或付费墙限制。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "开启了 iCloud 同步，还需要做本地加密备份吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "私人 iCloud 用于多设备日常同步；如果你希望保留某个时间点的离线归档副本或防范误操作，定期导出本地加密备份是最稳妥的做法。"
+          }
+        }
+      ],
+      "@id": "https://worthtrail.app/zh/guides/export-and-backup/#page",
+      "url": "https://worthtrail.app/zh/guides/export-and-backup/",
+      "name": "Excel 与 PDF 投资报表及加密备份 | WorthTrail",
+      "description": "从 WorthTrail 导出 Excel 工作簿和 PDF 报告，用独立的加密备份恢复账本。",
+      "inLanguage": "zh-Hans",
+      "isPartOf": {
+        "@id": "https://worthtrail.app/#website"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      },
+      "breadcrumb": {
+        "@id": "https://worthtrail.app/zh/guides/export-and-backup/#breadcrumbs"
+      },
+      "datePublished": "2026-12-11",
+      "dateModified": "2026-12-12"
     },
     {
       "@type": "BreadcrumbList",
@@ -75,25 +112,6 @@
         }
       ],
       "@id": "https://worthtrail.app/zh/guides/export-and-backup/#breadcrumbs"
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://worthtrail.app/zh/guides/export-and-backup/#page",
-      "url": "https://worthtrail.app/zh/guides/export-and-backup/",
-      "name": "Excel 与 PDF 投资报表及加密备份 | WorthTrail",
-      "description": "从 WorthTrail 导出 Excel 工作簿和 PDF 报告，用独立的加密备份恢复账本。",
-      "inLanguage": "zh-Hans",
-      "isPartOf": {
-        "@id": "https://worthtrail.app/#website"
-      },
-      "about": {
-        "@id": "https://worthtrail.app/#application"
-      },
-      "breadcrumb": {
-        "@id": "https://worthtrail.app/zh/guides/export-and-backup/#breadcrumbs"
-      },
-      "datePublished": "2026-12-11",
-      "dateModified": "2026-12-11"
     }
   ]
 }</script>
@@ -148,13 +166,13 @@
 <main>
   <header class="hero"><div class="hero-compact">
     <h1>Excel 与 PDF 投资报表及加密备份</h1>
-    <p class="lead">WorthTrail 支持导出 Excel 工作簿，方便在表格中分析，也可导出 PDF 报告用于阅读或分享。需要恢复账本时，请使用 App 内的加密备份。</p>
+    <p class="lead">数据完全由你掌控，随时可以带走。WorthTrail 支持导出 Excel（.xlsx）工作簿做二次分析、导出 PDF 报告用于存档阅读，并提供独立的密码加密本地备份用于完整恢复账本。</p>
   </div></header>
-  <div class="page-sections container-narrow"><section><h2>选择报表格式</h2><p>在设置中找到报表导出，选择 Excel 或 PDF。分享前核对导出范围和文件内容，报表可能包含持仓代码与金额。</p></section>
-<section><h2>保留可恢复的备份</h2><p>通过备份与恢复流程保存账本副本，并妥善留存恢复所需信息。报表用于查看和分析，加密诊断文件用于联系支持排查问题。</p></section><section><h2>延伸阅读</h2><ul><li><a href="/zh/support/">需要什么帮助？</a></li><li><a href="/zh/privacy/">隐私政策</a></li></ul></section>
+  <div class="page-sections container-narrow"><section><h2>三种导出文件的区别与用途</h2><div class="table-wrap"><table><thead><tr><th scope="col">文件类型</th><th scope="col">主要用途</th><th scope="col">能否用于完整恢复账本</th></tr></thead><tbody><tr><th scope="row">Excel 工作簿（.xlsx）</th><td>在 Excel 或 Numbers 中自定义透视、公式和二次分析</td><td>否（用于分析与存档）</td></tr><tr><th scope="row">PDF 投资报告</th><td>按期间归档净资产、持仓构成与收益摘要，方便阅读或打印</td><td>否（用于阅读与分享）</td></tr><tr><th scope="row">密码加密备份</th><td>离线保存完整账本副本，换机或需要回滚时一键恢复</td><td>是（需妥善保管备份密码）</td></tr></tbody></table></div><p>分享 Excel 或 PDF 报表前，请检查导出范围与文件内容，确认是否包含你不希望对外展示的持仓代码或具体金额。</p></section>
+<section><h2>加密备份与诊断文件的区分</h2><p>建议在进行大批量交易导入或重要账本调整前，先在设置中导出一份密码加密备份并存放在个人网盘或离线硬盘中。加密备份的密码不会上传给开发者，请务必自行妥善保管。另外，联系技术支持时使用的加密诊断文件（<code>.wtdiag</code>）仅用于排查问题，不能替代完整账本备份。</p></section><section><h2>常见问题</h2><div class="faq-item"><h3>如果以后不再使用 WorthTrail，我的数据能完整导出来吗？</h3><p>可以。你可以随时免费导出 Excel（.xlsx）工作簿和 PDF 报告，不存在数据锁定或付费墙限制。</p></div><div class="faq-item"><h3>开启了 iCloud 同步，还需要做本地加密备份吗？</h3><p>私人 iCloud 用于多设备日常同步；如果你希望保留某个时间点的离线归档副本或防范误操作，定期导出本地加密备份是最稳妥的做法。</p></div></section><section><h2>延伸阅读</h2><ul><li><a href="/zh/support/">需要什么帮助？</a></li><li><a href="/zh/privacy/">隐私政策</a></li></ul></section>
     <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/cn/app/id6777620163">前往 App Store 下载</a></p>
   </div>
-<p class="page-updated container-narrow">最后更新 <time datetime="2026-12-11">2026-12-11</time></p>
+<p class="page-updated container-narrow">最后更新 <time datetime="2026-12-12">2026-12-12</time></p>
 </main>
   <footer class="site-footer">
     <div class="container">

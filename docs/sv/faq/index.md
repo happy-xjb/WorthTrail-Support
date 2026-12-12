@@ -72,6 +72,6 @@ Ja. Du kan exportera lösenordsskyddade, krypterade lokala säkerhetskopior (och
 
 ## Vilka plattformar stöds?
 
-WorthTrail finns för iPhone, iPad och Mac i [Apple App Store](https://apps.apple.com/app/id6777620163) på över 45 språk. Android- och webbversion finns inte i dagsläget.
+WorthTrail finns för iPhone, iPad och Mac i [Apple App Store](https://apps.apple.com/app/id6777620163) på 44 språk. Android- och webbversion finns inte i dagsläget.
 
-Uppdaterad 2026-12-11
+Uppdaterad 2026-12-12

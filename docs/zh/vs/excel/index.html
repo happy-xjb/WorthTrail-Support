@@ -48,7 +48,52 @@
         "@id": "https://worthtrail.app/#application"
       },
       "datePublished": "2026-12-11",
-      "dateModified": "2026-12-11"
+      "dateModified": "2026-12-12"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "用了 WorthTrail 之后，还能把数据导出成 Excel 自己做分析吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以。WorthTrail 原生支持导出 Excel（.xlsx）工作簿和 PDF 报告，免费版同样开放导出功能，不会被套牢。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "从 Excel 导入 CSV 时，不同币种的股票能一起导入吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以。在 CSV 中标明各持仓对应的代码和币种，在导入预览阶段核对识别出的市场、数量与成本后即可统一建账。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "我的 Excel 里既有当前持仓又有历史买卖记录，应该怎么迁入？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不要把当前持仓和过去的历史买入同时导入，否则会把份额算两次。建议选一种：只导入当前持仓作为新起点，或者先建立期初余额再按日期分批补录历史交易。"
+          }
+        }
+      ],
+      "@id": "https://worthtrail.app/zh/vs/excel/#page",
+      "url": "https://worthtrail.app/zh/vs/excel/",
+      "name": "WorthTrail 与 Excel 投资记账对比 | WorthTrail",
+      "description": "比较自建 Excel 投资账本和 WorthTrail 的行情、分红、汇率与定投记录。",
+      "inLanguage": "zh-Hans",
+      "isPartOf": {
+        "@id": "https://worthtrail.app/#website"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      },
+      "breadcrumb": {
+        "@id": "https://worthtrail.app/zh/vs/excel/#breadcrumbs"
+      },
+      "datePublished": "2026-12-11",
+      "dateModified": "2026-12-12"
     },
     {
       "@type": "BreadcrumbList",
@@ -73,25 +118,6 @@
         }
       ],
       "@id": "https://worthtrail.app/zh/vs/excel/#breadcrumbs"
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://worthtrail.app/zh/vs/excel/#page",
-      "url": "https://worthtrail.app/zh/vs/excel/",
-      "name": "WorthTrail 与 Excel 投资记账对比 | WorthTrail",
-      "description": "比较自建 Excel 投资账本和 WorthTrail 的行情、分红、汇率与定投记录。",
-      "inLanguage": "zh-Hans",
-      "isPartOf": {
-        "@id": "https://worthtrail.app/#website"
-      },
-      "about": {
-        "@id": "https://worthtrail.app/#application"
-      },
-      "breadcrumb": {
-        "@id": "https://worthtrail.app/zh/vs/excel/#breadcrumbs"
-      },
-      "datePublished": "2026-12-11",
-      "dateModified": "2026-12-11"
     }
   ]
 }</script>
@@ -144,16 +170,17 @@
 <main>
   <header class="hero"><div class="hero-compact">
     <h1>WorthTrail 与 Excel 投资记账对比</h1>
-    <p class="lead">Excel 适合自定义字段、公式和报表。WorthTrail 提供预设的持仓、净资产、分红和定投记录流程，也可以将报表导出为 Excel 工作簿继续分析。</p>
+    <p class="lead">自建 Excel 或 Numbers 表格胜在绝对自由、公式完全自定义；但跨市场行情更新、多币种汇率换算、拆股分红维护和手机端随时记账的维护成本很高。WorthTrail 提供开箱即用的本地投资账本，同时支持随时导出 Excel（.xlsx）继续分析。</p>
     <p class="comparison-updated">最后更新: <time datetime="2026-12">2026-12</time></p>
       <p><em>第三方产品功能与价格仅供参考，请以各产品官方信息为准。</em></p>
       <p class="pricing-note">各地区价格可能因 App Store 汇率与税费调整，具体以当地 App Store 实际显示为准。</p>
   </div></header>
-  <div class="page-sections container-narrow"><section><h2>表格可自定义，应用可减少维护</h2><p>用 Excel 可以自行定义估值时点、币种换算与数据输入方式。用 WorthTrail 可让覆盖范围内的行情和汇率随刷新更新，记入实际成交并检查分红、费用和净资产。</p></section>
-<section><h2>从表格建立期初持仓</h2><p>按持仓 CSV 说明整理代码、数量和成本，导入预览前核对币种与标签。历史成交另按日期录入，避免把持仓快照和同一批历史买入叠加。</p></section><section><h2>延伸阅读</h2><ul><li><a href="/zh/guides/screenshot-csv-import/">从券商持仓截图或 CSV 导入持仓</a></li><li><a href="/zh/guides/export-and-backup/">Excel 与 PDF 投资报表及加密备份</a></li></ul></section>
+  <div class="page-sections container-narrow"><section><h2>怎么选更适合你？</h2><ul><li><strong>优先选 WorthTrail</strong>：你厌倦了反复修 Excel 行情公式、手动查汇率、手工算拆股和除息日，希望在 iPhone、iPad 和 Mac 上原生快速记账、收到定存到期和定投提醒，同时保留和 Excel 一样的<strong>本地私密控制权与免费导出能力</strong>。</li><li><strong>优先选 Excel / Google Sheets</strong>：你需要高度非标的计算模型、复杂税务试算模板，或者必须在 Windows/Linux 桌面端多人协同编辑同一张表。</li></ul></section>
+<section><h2>核心维度对比</h2><div class="table-wrap"><table><thead><tr><th scope="col">对比维度</th><th scope="col">WorthTrail</th><th scope="col">自建 Excel 表格</th></tr></thead><tbody><tr><th scope="row">行情与多币种汇率</th><td><strong>内置多数据源自动刷新美/港/A/台股、基金、加密货币、部分银行理财与汇率</strong></td><td>需依赖插件、脚本或频繁手工录入更新</td></tr><tr><th scope="row">分红、拆股与定存续存</th><td><strong>内置股息日历、拆股调整、定投计划与定存到期续存提醒</strong></td><td>需手动维护多张关联 Sheet 和复杂公式</td></tr><tr><th scope="row">移动端体验与录入</th><td><strong>原生 iOS/iPadOS/macOS，支持截图 OCR、快捷指令、小组件与本地 MCP</strong></td><td>手机端编辑表格和录入交易体验较差</td></tr><tr><th scope="row">公式自由度</th><td>预设标准化净资产、成本、盈亏与 FIRE 口径</td><td><strong>完全自定义字段、公式和图表</strong></td></tr><tr><th scope="row">数据控制权</th><td><strong>纯本机存储 + 私人 iCloud + 随时导出 Excel（.xlsx）/ PDF / 加密备份</strong></td><td>本地文件完全可控</td></tr></tbody></table></div></section>
+<section><h2>如何把现有 Excel 持仓表迁入 WorthTrail</h2><p>将你现有 Excel 中的当前持仓整理为标准 CSV（包含证券代码、数量、成本价、币种与账户标签），在 WorthTrail 的「批量导入」中映射对应列并预览金额格式，确认无误即可一次建立期初账本。以后需要做自定义透视或年度复盘时，再从 WorthTrail 一键导出 <code>.xlsx</code> 工作簿即可，兼顾低维护成本与表格自由度。</p></section><section><h2>常见问题</h2><div class="faq-item"><h3>用了 WorthTrail 之后，还能把数据导出成 Excel 自己做分析吗？</h3><p>可以。WorthTrail 原生支持导出 Excel（.xlsx）工作簿和 PDF 报告，免费版同样开放导出功能，不会被套牢。</p></div><div class="faq-item"><h3>从 Excel 导入 CSV 时，不同币种的股票能一起导入吗？</h3><p>可以。在 CSV 中标明各持仓对应的代码和币种，在导入预览阶段核对识别出的市场、数量与成本后即可统一建账。</p></div><div class="faq-item"><h3>我的 Excel 里既有当前持仓又有历史买卖记录，应该怎么迁入？</h3><p>不要把当前持仓和过去的历史买入同时导入，否则会把份额算两次。建议选一种：只导入当前持仓作为新起点，或者先建立期初余额再按日期分批补录历史交易。</p></div></section><section><h2>延伸阅读</h2><ul><li><a href="/zh/guides/screenshot-csv-import/">从券商持仓截图或 CSV 导入持仓</a></li><li><a href="/zh/guides/export-and-backup/">Excel 与 PDF 投资报表及加密备份</a></li><li><a href="/zh/guides/bulk-investment-transactions/">把历史交割单整理成一批投资交易</a></li></ul></section>
     <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/cn/app/id6777620163">前往 App Store 下载</a></p>
   </div>
-<p class="page-updated container-narrow">最后更新 <time datetime="2026-12-11">2026-12-11</time></p>
+<p class="page-updated container-narrow">最后更新 <time datetime="2026-12-12">2026-12-12</time></p>
 </main>
   <footer class="site-footer">
     <div class="container">

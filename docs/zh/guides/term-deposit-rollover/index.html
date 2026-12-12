@@ -50,7 +50,52 @@
         "@id": "https://worthtrail.app/#application"
       },
       "datePublished": "2026-12-11",
-      "dateModified": "2026-12-11"
+      "dateModified": "2026-12-12"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "支持记录外币定期存款（如美元或港币定存）吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "支持。每笔定期存款按原币种记录本金、利率与利息，汇总净资产时会按汇率自动折算为你的主币种。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "大额存单或可转让存单能用这个功能记吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以。只需录入本金、利率、期限或到期日即可统一管理，并在到期或提前支取时按实际到账金额核对。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "开启自动续存后需要手动核对吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "建议核对。各银行续存时的挂牌利率可能随市场调整，收到银行新一期确认单后，在账本中更新实际利率即可保持准确。"
+          }
+        }
+      ],
+      "@id": "https://worthtrail.app/zh/guides/term-deposit-rollover/#page",
+      "url": "https://worthtrail.app/zh/guides/term-deposit-rollover/",
+      "name": "定期存款到期提醒与续存记录 | WorthTrail",
+      "description": "汇总各银行定期存款，查看到期提醒、本息续存或仅本金续存及每一期的历史。",
+      "inLanguage": "zh-Hans",
+      "isPartOf": {
+        "@id": "https://worthtrail.app/#website"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      },
+      "breadcrumb": {
+        "@id": "https://worthtrail.app/zh/guides/term-deposit-rollover/#breadcrumbs"
+      },
+      "datePublished": "2026-12-11",
+      "dateModified": "2026-12-12"
     },
     {
       "@type": "BreadcrumbList",
@@ -75,25 +120,6 @@
         }
       ],
       "@id": "https://worthtrail.app/zh/guides/term-deposit-rollover/#breadcrumbs"
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://worthtrail.app/zh/guides/term-deposit-rollover/#page",
-      "url": "https://worthtrail.app/zh/guides/term-deposit-rollover/",
-      "name": "定期存款到期提醒与续存记录 | WorthTrail",
-      "description": "汇总各银行定期存款，查看到期提醒、本息续存或仅本金续存及每一期的历史。",
-      "inLanguage": "zh-Hans",
-      "isPartOf": {
-        "@id": "https://worthtrail.app/#website"
-      },
-      "about": {
-        "@id": "https://worthtrail.app/#application"
-      },
-      "breadcrumb": {
-        "@id": "https://worthtrail.app/zh/guides/term-deposit-rollover/#breadcrumbs"
-      },
-      "datePublished": "2026-12-11",
-      "dateModified": "2026-12-11"
     }
   ]
 }</script>
@@ -148,13 +174,13 @@
 <main>
   <header class="hero"><div class="hero-compact">
     <h1>定期存款到期提醒与续存记录</h1>
-    <p class="lead">WorthTrail 可跟踪不同银行的定期存款。登记本金、利率和到期日后，可查看待到期存款，并设置到期后的账本处理方式。</p>
+    <p class="lead">WorthTrail 可跨银行、跨币种跟踪定期存款和大额存单。登记本金、年利率、起息日与到期日后，可查看到期提醒，并按本息续存、仅续本金或到期转出记录每一期历史。</p>
   </div></header>
-  <div class="page-sections container-narrow"><section><h2>选择本息续存或仅续本金</h2><p>到期可以记录本息转出，也可以登记本息一起续存，或只续本金、将利息转入现金账户。启用自动续存估算后，请按银行新一期合同核对并修正利率。</p></section>
-<section><h2>回查每一期合同</h2><p>通过到期提醒和续存历史核对本金、利息及日期。WorthTrail 更新的是个人账本，实际支取或续存由银行办理。</p></section><section><h2>延伸阅读</h2><ul><li><a href="/zh/guides/reminders-and-todo/">到期提醒与总览待办</a></li><li><a href="/zh/guides/fire-planning/">FIRE 财务自由计算器</a></li></ul></section>
+  <div class="page-sections container-narrow"><section><h2>到期处理的三种方式</h2><ul><li><strong>本息转出</strong>：到期后关闭该笔定存，将本金与实际利息一并转入指定的活期或现金账户。</li><li><strong>本息续存</strong>：把上一期本金加上利息作为新一期本金继续滚动计息，保留连续续存记录。</li><li><strong>仅本金续存</strong>：保持原定存本金滚动进入下一期，仅将到期利息转入现金账户（适合用于覆盖日常支出或再投资）。</li></ul><p>若启用了自动续存估算，请在新一期存款生效后，按银行最新挂牌利率或电子回单核对并修正利率与到期日。</p></section>
+<section><h2>到期提醒、续存历史与被动收入</h2><p>所有临近到期的定期存款会出现在总览待办和系统通知提醒中，帮助你提前安排资金去向，避免错过高息窗口或被自动按较低利率转存。每一期的本金、利率、利息与日期都会保留在续存历史中，便于和银行对账单核对；符合条件的定存利息也可纳入 FIRE 被动收入统计。</p></section><section><h2>常见问题</h2><div class="faq-item"><h3>支持记录外币定期存款（如美元或港币定存）吗？</h3><p>支持。每笔定期存款按原币种记录本金、利率与利息，汇总净资产时会按汇率自动折算为你的主币种。</p></div><div class="faq-item"><h3>大额存单或可转让存单能用这个功能记吗？</h3><p>可以。只需录入本金、利率、期限或到期日即可统一管理，并在到期或提前支取时按实际到账金额核对。</p></div><div class="faq-item"><h3>开启自动续存后需要手动核对吗？</h3><p>建议核对。各银行续存时的挂牌利率可能随市场调整，收到银行新一期确认单后，在账本中更新实际利率即可保持准确。</p></div></section><section><h2>延伸阅读</h2><ul><li><a href="/zh/guides/reminders-and-todo/">到期提醒与总览待办</a></li><li><a href="/zh/guides/fire-planning/">FIRE 财务自由计算器</a></li></ul></section>
     <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/cn/app/id6777620163">前往 App Store 下载</a></p>
   </div>
-<p class="page-updated container-narrow">最后更新 <time datetime="2026-12-11">2026-12-11</time></p>
+<p class="page-updated container-narrow">最后更新 <time datetime="2026-12-12">2026-12-12</time></p>
 </main>
   <footer class="site-footer">
     <div class="container">

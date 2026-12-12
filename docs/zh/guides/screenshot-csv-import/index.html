@@ -50,7 +50,44 @@
         "@id": "https://worthtrail.app/#application"
       },
       "datePublished": "2026-12-11",
-      "dateModified": "2026-12-11"
+      "dateModified": "2026-12-12"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "持仓截图识别会把我的图片上传到云端吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不会。持仓截图 OCR 完全在你的 iPhone、iPad 或 Mac 设备本地完成，不会上传到开发者服务器。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "免费版可以使用截图识别和 CSV 批量导入吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以。包括截图 OCR 与 CSV 导入在内的所有功能对免费版全部开放，仅受合计 10 项资产/现金/负债的数量上限限制。"
+          }
+        }
+      ],
+      "@id": "https://worthtrail.app/zh/guides/screenshot-csv-import/#page",
+      "url": "https://worthtrail.app/zh/guides/screenshot-csv-import/",
+      "name": "从券商持仓截图或 CSV 导入持仓 | WorthTrail",
+      "description": "在设备上识别持仓截图，或通过 CSV 批量导入，保存前核对代码、数量和成本。",
+      "inLanguage": "zh-Hans",
+      "isPartOf": {
+        "@id": "https://worthtrail.app/#website"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      },
+      "breadcrumb": {
+        "@id": "https://worthtrail.app/zh/guides/screenshot-csv-import/#breadcrumbs"
+      },
+      "datePublished": "2026-12-11",
+      "dateModified": "2026-12-12"
     },
     {
       "@type": "BreadcrumbList",
@@ -75,25 +112,6 @@
         }
       ],
       "@id": "https://worthtrail.app/zh/guides/screenshot-csv-import/#breadcrumbs"
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://worthtrail.app/zh/guides/screenshot-csv-import/#page",
-      "url": "https://worthtrail.app/zh/guides/screenshot-csv-import/",
-      "name": "从券商持仓截图或 CSV 导入持仓 | WorthTrail",
-      "description": "在设备上识别持仓截图，或通过 CSV 批量导入，保存前核对代码、数量和成本。",
-      "inLanguage": "zh-Hans",
-      "isPartOf": {
-        "@id": "https://worthtrail.app/#website"
-      },
-      "about": {
-        "@id": "https://worthtrail.app/#application"
-      },
-      "breadcrumb": {
-        "@id": "https://worthtrail.app/zh/guides/screenshot-csv-import/#breadcrumbs"
-      },
-      "datePublished": "2026-12-11",
-      "dateModified": "2026-12-11"
     }
   ]
 }</script>
@@ -148,13 +166,13 @@
 <main>
   <header class="hero"><div class="hero-compact">
     <h1>从券商持仓截图或 CSV 导入持仓</h1>
-    <p class="lead">WorthTrail 的批量导入支持在设备上识别券商持仓截图，也可导入持仓 CSV。你可以逐项核对识别结果，再把持仓写入账本。</p>
+    <p class="lead">不用绑定券商账号，也能快速建账。WorthTrail 支持在设备本地通过 OCR 识别券商持仓截图，也支持映射 CSV 表格列批量导入，所有识别结果都会先经你核对后再写入账本。</p>
   </div></header>
-  <div class="page-sections container-narrow"><section><h2>检查持仓快照</h2><p>用清晰截图或按导入说明准备 CSV。核对证券代码、市场、份额、币种和成本。同一证券在不同券商的持仓应保留各自的账户标签。</p></section>
-<section><h2>交割单应按交易记录处理</h2><p>持仓快照反映某个时点的份额和成本。带成交日期的买卖、手续费等属于交易历史。若计划还原历史，应先确定期初持仓，避免把同一批份额计入两次。</p></section><section><h2>延伸阅读</h2><ul><li><a href="/zh/guides/bulk-investment-transactions/">把历史交割单整理成一批投资交易</a></li><li><a href="/zh/guides/multi-account-portfolio/">把不同券商和基金平台的资产汇总到一处</a></li></ul></section>
+  <div class="page-sections container-narrow"><section><h2>本地截图 OCR 与 CSV 导入怎么选</h2><div class="table-wrap"><table><thead><tr><th scope="col">导入方式</th><th scope="col">适合场景</th><th scope="col">隐私与核对流程</th></tr></thead><tbody><tr><th scope="row">持仓截图 OCR</th><td>手机端直接截取券商或基金 App 持仓页</td><td>完全在设备本地识别文字，图片不上传开发者服务器；保存前逐行核对代码、数量和成本</td></tr><tr><th scope="row">持仓 CSV 导入</th><td>从券商、Excel 或其他工具导出的当前持仓表</td><td>自定义映射列头并按地区格式预览金额与币种，确认无误后一次性导入</td></tr><tr><th scope="row">历史交割单（MCP）</th><td>需要还原多笔历史买卖、手续费和现金流水</td><td>通过本地 MCP 客户端整理逐笔交易并按批预览（每批最多 100 笔）</td></tr></tbody></table></div></section>
+<section><h2>导入前后的关键核对项</h2><ol><li><strong>核对代码与市场</strong>：确认港股、美股、A股或场外基金代码与对应市场、币种一致。</li><li><strong>保留账户标签</strong>：同一只 ETF 或股票若分散在两个券商且成本不同，应分别导入并打上各自券商的账户标签。</li><li><strong>区分持仓快照与历史流水</strong>：截图和持仓 CSV 反映的是某个时点的当前余额；若之后还要补录历史成交，应先从期初持仓开始，避免把同一批份额重复计算两次。</li></ol></section><section><h2>常见问题</h2><div class="faq-item"><h3>持仓截图识别会把我的图片上传到云端吗？</h3><p>不会。持仓截图 OCR 完全在你的 iPhone、iPad 或 Mac 设备本地完成，不会上传到开发者服务器。</p></div><div class="faq-item"><h3>免费版可以使用截图识别和 CSV 批量导入吗？</h3><p>可以。包括截图 OCR 与 CSV 导入在内的所有功能对免费版全部开放，仅受合计 10 项资产/现金/负债的数量上限限制。</p></div></section><section><h2>延伸阅读</h2><ul><li><a href="/zh/guides/bulk-investment-transactions/">把历史交割单整理成一批投资交易</a></li><li><a href="/zh/guides/multi-account-portfolio/">把不同券商和基金平台的资产汇总到一处</a></li></ul></section>
     <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/cn/app/id6777620163">前往 App Store 下载</a></p>
   </div>
-<p class="page-updated container-narrow">最后更新 <time datetime="2026-12-11">2026-12-11</time></p>
+<p class="page-updated container-narrow">最后更新 <time datetime="2026-12-12">2026-12-12</time></p>
 </main>
   <footer class="site-footer">
     <div class="container">

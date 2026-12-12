@@ -337,18 +337,32 @@
     "title": "Dividend tracker and payment calendar | WorthTrail",
     "h1": "Dividend tracker and payment calendar",
     "description": "See received and expected stock and ETF dividends, after-tax income by month, and payment dates in one calendar.",
-    "lead": "WorthTrail tracks stock and ETF dividends across accounts. The dividend calendar distinguishes ex-dividend dates from payment dates, and monthly totals separate money received from expected payments.",
+    "lead": "WorthTrail tracks stock and ETF dividends across accounts without linking a brokerage login. The dividend calendar separates ex-dividend dates from payment dates, and monthly totals distinguish received cash from expected payouts.",
     "type": "Article",
     "market_only": true,
     "sections": [
       {
-        "heading": "Find the next payment",
-        "body": "<p>Use the full dividend calendar to see upcoming dates and past payments for supported holdings. Estimates depend on source data and the shares held. Where a provider has no usable record, enter or reconcile the payment from your statement.</p>"
+        "heading": "Track ex-dates and upcoming payments",
+        "body": "<p>For supported global stocks and ETFs, the full dividend calendar lists upcoming ex-dividend dates, payment dates, and historical payouts. Expected amounts are estimated from published dividend data and the shares held on the ex-date.</p><p>Where a data provider lacks a record or a broker’s net payout differs, enter or reconcile the dividend directly from your brokerage statement.</p>"
       },
       {
-        "heading": "Track what you actually received",
-        "body": "<p>Record the cash payment and withholding where applicable so you can compare after-tax income over time. The dividend page also shows which holdings contribute most to expected income. The FIRE page can include regular dividends alongside eligible deposit interest.</p>"
+        "heading": "Measure after-tax income and concentration",
+        "body": "<p>Record the gross payout, withholding tax, and settlement cash account to track true after-tax passive income by month and year.</p><ul><li><strong>Received vs. expected</strong>: Keep confirmed payouts separate from projected distributions so annual income estimates stay grounded.</li><li><strong>Income concentration</strong>: See which stocks or ETFs contribute the largest share of your projected dividends.</li><li><strong>FIRE coverage</strong>: Include regular dividends alongside eligible fixed-term deposit interest when measuring passive income coverage in the FIRE view.</li></ul>"
       }
+    ],
+    "faq": [
+      [
+        "Does WorthTrail track dividend withholding tax?",
+        "Yes. You can record withholding tax alongside each dividend or reconcile the net payout from your broker statement so monthly and annual totals reflect after-tax income."
+      ],
+      [
+        "How are multi-currency dividends totaled?",
+        "Each dividend is recorded in the holding’s native currency and automatically converted into your chosen base currency for consolidated monthly and annual summaries."
+      ],
+      [
+        "Can I combine dividend income with fixed-term deposit interest?",
+        "Yes. In the FIRE dashboard you can include eligible dividends and term deposit interest together to see how much of your annual spending passive income covers."
+      ]
     ],
     "related": [
       "guides/fire-planning",
@@ -359,18 +373,32 @@
     "title": "FIRE calculator for financial independence | WorthTrail",
     "h1": "FIRE calculator for financial independence",
     "description": "Calculate a FIRE target, estimate when you might reach it and see how long a portfolio could cover spending.",
-    "lead": "WorthTrail’s FIRE calculator uses annual spending and a withdrawal rate to show a target, compares it with the assets you choose to include, and estimates how much spending passive income could cover.",
+    "lead": "WorthTrail’s FIRE calculator links directly to your real portfolio ledger. Enter annual spending and a withdrawal rate to compute your FIRE target, track progress across selected assets, and estimate how many years your portfolio could fund spending.",
     "type": "Article",
     "market_only": true,
     "sections": [
       {
-        "heading": "Set the target and asset scope",
-        "body": "<p>The target is annual spending divided by your chosen withdrawal rate. An annual budget of 40,000 and a 4% rate imply a target of 1,000,000 in the same currency. Select the holdings to count and decide whether to include eligible dividends and deposit interest.</p>"
+        "heading": "Set your target and eligible asset scope",
+        "body": "<p>The core formula is <strong>FIRE Target = Annual Spending ÷ Withdrawal Rate</strong>. For example, annual spending of 40,000 at a 4% withdrawal rate implies a 1,000,000 target (25× spending), while a more conservative 3.5% rate implies roughly 1,142,857.</p><p>Rather than retyping balances into a standalone calculator, choose which accounts and holdings count toward FIRE—for instance excluding a primary residence while including equities, ETFs, funds, term deposits, and cash—and decide whether to count eligible dividends and deposit interest toward passive expense coverage.</p>"
       },
       {
-        "heading": "Explore time to target and years of spending",
-        "body": "<p>Adjust annual contributions and assumed growth to estimate when the portfolio crosses the target. The spending-duration view explores how long the selected assets can fund spending under your assumptions. Market returns, inflation and expenses can change, so treat the figures as scenarios.</p>"
+        "heading": "Project time to target and portfolio sustainability",
+        "body": "<ol><li><strong>Projected FIRE date</strong>: Adjust annual contributions and expected return assumptions to see when the selected portfolio may cross your target.</li><li><strong>Plan-to-age sustainability</strong>: Compare how long your selected assets could sustain spending under your chosen assumptions.</li><li><strong>Scenario comparisons</strong>: Because real-world returns, inflation, and spending shift over time, treat projections as planning scenarios and revisit them as your net worth updates.</li></ol>"
       }
+    ],
+    "faq": [
+      [
+        "Can I exclude my primary home from my FIRE portfolio?",
+        "Yes. You can select which holdings and accounts count toward your FIRE target so illiquid assets like a primary residence stay in net worth without inflating investable FIRE progress."
+      ],
+      [
+        "Does the FIRE calculator handle multi-currency portfolios?",
+        "Yes. All included foreign-currency holdings, cash accounts, and term deposits convert automatically into your base currency before comparing against your annual spending target."
+      ],
+      [
+        "Does WorthTrail include passive income in FIRE progress?",
+        "Yes. You can include regular stock/ETF dividends and eligible term deposit interest to measure what percentage of your annual spending is already covered by passive income."
+      ]
     ],
     "related": [
       "guides/dividend-tracker",
@@ -381,18 +409,28 @@
     "title": "Recurring investments and dollar-cost averaging | WorthTrail",
     "h1": "Recurring investments and dollar-cost averaging",
     "description": "Set up an investment schedule, link a cash account and review backfilled purchases in your portfolio ledger.",
-    "lead": "WorthTrail records recurring investment purchases in your ledger. Use a plan to follow regular stock, ETF or fund purchases and backfill missed or historical entries where supported market data is available.",
+    "lead": "WorthTrail records recurring investment (DCA) purchases in your local ledger. Set a fixed-amount or fixed-quantity schedule for stocks, ETFs, or funds, link a settlement cash account, and backfill historical scheduled buys where market data is available.",
     "type": "Article",
     "market_only": true,
     "sections": [
       {
-        "heading": "Set up the schedule",
-        "body": "<p>Choose an existing holding, a schedule and a fixed cash amount or quantity. With a matching-currency cash account, the recorded purchase can also update your cash balance. The bank or broker executes the actual investment.</p>"
+        "heading": "Configure a DCA schedule and cash link",
+        "body": "<ol><li>Select an existing stock, ETF, or mutual fund holding, choose a cadence (weekly, biweekly, or monthly), and specify a fixed cash amount or share quantity.</li><li>Link a matching-currency cash account so each recorded purchase also deducts cash. If projected cash is short before the next deduction, Overview highlights it in your to-dos.</li><li>Your broker or fund platform executes the real trade; WorthTrail keeps your personal ledger synchronized.</li></ol>"
       },
       {
-        "heading": "Check historical entries",
-        "body": "<p>Review the plan’s activity and any items that need attention. If the date or execution price on a real confirmation differs from the ledger estimate, reconcile it against the statement. Before backfilling, check the opening holdings and any purchases already recorded.</p>"
+        "heading": "Reconcile backfilled and executed entries",
+        "body": "<p>Before backfilling historical plan entries, verify your opening holdings and existing transaction history so past shares are not counted twice. Whenever an actual brokerage confirmation has a slightly different execution date, fill price, or fee than the estimate, edit that transaction to keep cost basis exact.</p>"
       }
+    ],
+    "faq": [
+      [
+        "Does a recurring investment plan place real orders at my broker?",
+        "No. WorthTrail does not connect to brokerage order routing. Recurring plans automate ledger entries and reminders while your broker executes the actual purchase."
+      ],
+      [
+        "What if an automated purchase falls on a market holiday or fills at a different price?",
+        "Open the recorded entry and update the actual execution date, units, price, and fee from your broker confirmation."
+      ]
     ],
     "related": [
       "guides/bulk-investment-transactions",
@@ -403,18 +441,28 @@
     "title": "Term deposit maturity and rollover tracker | WorthTrail",
     "h1": "Term deposit maturity and rollover tracker",
     "description": "Record fixed-term deposits, see upcoming maturities and follow estimated renewals or interest paid to cash.",
-    "lead": "WorthTrail tracks fixed-term deposits across banks. Record the principal, rate and maturity date, inspect upcoming maturities and choose how a rollover should be reflected in your ledger.",
+    "lead": "WorthTrail tracks fixed-term deposits (CDs, GICs, and bank term deposits) across banks and currencies. Enter principal, rate, and maturity date to receive maturity reminders and log payouts or rollovers cleanly.",
     "type": "Article",
     "market_only": true,
     "sections": [
       {
-        "heading": "Choose what happens at maturity",
-        "body": "<p>Track a payout or record a renewal with principal and interest carried forward, or renew only the principal and record the interest separately. If you enable estimated automatic rollover, review the estimated renewal rate against the bank’s new terms.</p>"
+        "heading": "Choose how each maturity settles",
+        "body": "<ul><li><strong>Full payout</strong>: Close the matured deposit and credit principal plus interest to a chosen cash account.</li><li><strong>Roll over principal and interest</strong>: Compound the prior principal and earned interest into a new term while keeping full term history.</li><li><strong>Roll over principal only</strong>: Renew the original principal for another term and transfer interest to cash for spending or reinvestment.</li></ul><p>If you turn on estimated automatic rollover, review and update the renewal rate once the bank confirms the new term’s rate.</p>"
       },
       {
-        "heading": "Keep a record of each term",
-        "body": "<p>Use the maturity reminder and renewal history to compare each term with your bank statement. The app updates your records. Any actual withdrawal or renewal takes place with the bank.</p>"
+        "heading": "Track term history and upcoming maturities",
+        "body": "<p>Upcoming maturities surface in Overview to-dos and optional local notifications so you do not miss renewal windows. Each term’s principal, rate, interest, and dates remain in renewal history for statement reconciliation, and eligible deposit interest can count toward FIRE passive income.</p>"
       }
+    ],
+    "faq": [
+      [
+        "Can I track foreign-currency CDs or term deposits?",
+        "Yes. Record each deposit in its native currency; WorthTrail converts principal and interest into your base currency automatically for net worth."
+      ],
+      [
+        "Does WorthTrail automatically renew the deposit with my bank?",
+        "No. WorthTrail updates your personal ledger and sends reminders; any actual withdrawal or renewal is handled directly with your bank."
+      ]
     ],
     "related": [
       "guides/reminders-and-todo",
@@ -425,18 +473,28 @@
     "title": "Mortgage and debt repayment tracker | WorthTrail",
     "h1": "Mortgage and debt repayment tracker",
     "description": "Record outstanding liabilities and scheduled repayments alongside the assets in your net worth.",
-    "lead": "WorthTrail includes mortgages, loans and other liabilities in net worth. Record repayments against a debt and see how the remaining balance and any linked cash account change.",
+    "lead": "WorthTrail tracks mortgages, auto loans, personal loans, and credit card balances directly inside net worth. Separate principal from interest, link a funding cash account, and log both scheduled and extra principal repayments.",
     "type": "Article",
     "market_only": true,
     "sections": [
       {
-        "heading": "Record principal and interest",
-        "body": "<p>Use the lender’s statement to separate the amount that reduces your outstanding balance from interest or fees. Record manual repayments as they happen, including an extra principal payment when one appears on the statement.</p>"
+        "heading": "Separate principal, interest and extra payments",
+        "body": "<p>Using your lender’s statement, split each payment into <strong>principal reduction</strong> (which lowers the remaining debt balance) and <strong>interest or fees</strong>. When you make an extra principal prepayment, record it against the liability and linked cash account so both remaining debt and net worth update accurately.</p>"
       },
       {
-        "heading": "Plan a recurring repayment",
-        "body": "<p>Set up an automatic repayment record with the relevant debt and cash account. Review upcoming deductions and estimated cash shortfalls in Overview. The lender handles the actual payment.</p>"
+        "heading": "Schedule recurring repayments",
+        "body": "<p>Configure a recurring repayment plan tied to a liability and cash account. WorthTrail tracks upcoming deductions in Overview and flags projected cash shortfalls before the due date. Your lender processes the actual bank debit.</p>"
       }
+    ],
+    "faq": [
+      [
+        "How do liabilities affect net worth in WorthTrail?",
+        "Consolidated net worth equals total assets and cash minus all recorded liabilities, converted into your base currency using current exchange rates."
+      ],
+      [
+        "Can I track multiple mortgages or loans in different currencies?",
+        "Yes. Create a separate liability entry for each loan with its own currency, balance, and optional repayment schedule."
+      ]
     ],
     "related": [
       "guides/reminders-and-todo",
@@ -447,18 +505,28 @@
     "title": "Options tracking and stock split adjustments | WorthTrail",
     "h1": "Options tracking and stock split adjustments",
     "description": "Track option contracts alongside stocks and handle changes in stock quantity and per-share cost after a split.",
-    "lead": "WorthTrail tracks option positions and their contract details alongside stock holdings. For supported stock corporate actions, a split or reverse split can be reviewed and recorded as a holding adjustment.",
+    "lead": "WorthTrail tracks option contracts alongside stock holdings in one ledger, supporting close and expiration fees as well as stock split and reverse-split adjustments that preserve total cost basis.",
     "type": "Article",
     "market_only": true,
     "sections": [
       {
-        "heading": "Record an option contract",
-        "body": "<p>Check the underlying, call or put, strike, expiry and contract multiplier. Use the actual contract terms and execution price. Quote availability depends on the provider and the contract.</p>"
+        "heading": "Record option contracts and expirations",
+        "body": "<p>Specify the underlying symbol, call or put type, strike price, expiration date, and contract multiplier (such as 100 for standard U.S. equity options) along with execution price and fees. When closing positions or recording an option expiration, include any closing or expiration fees so realized P&amp;L stays accurate. Live quote availability depends on the enabled provider and contract.</p>"
       },
       {
-        "heading": "Review a split or reverse split",
-        "body": "<p>Check the ratio and effective date before applying the adjustment. A split changes share count and per-share cost while leaving total cost unchanged. If a recurring plan buys a fixed number of shares, review its next order quantity separately.</p>"
+        "heading": "Apply stock splits without distorting cost basis",
+        "body": "<p>A split (such as 10-for-1) or reverse split updates share count and per-share cost proportionally while leaving <strong>total cost basis unchanged</strong>. Review the ratio and effective date before applying an adjustment, and check any fixed-share recurring investment plan to see if its next share quantity should be updated.</p>"
       }
+    ],
+    "faq": [
+      [
+        "Does a stock split change my total cost basis?",
+        "No. A split or reverse split adjusts share quantity and per-share average cost proportionally while keeping total invested cost unchanged."
+      ],
+      [
+        "Can I record fees when an option expires or is closed?",
+        "Yes. WorthTrail supports recording fees on single closes, batch closes, and option expirations—including through local MCP tools."
+      ]
     ],
     "related": [
       "guides/investment-performance",
@@ -469,18 +537,28 @@
     "title": "Import portfolio holdings from screenshots or CSV | WorthTrail",
     "h1": "Import portfolio holdings from screenshots or CSV",
     "description": "Use on-device OCR or a holdings CSV to add positions, then review symbols, quantities and costs before saving.",
-    "lead": "WorthTrail can import current holdings from a brokerage screenshot with on-device OCR or from a CSV. Review which holdings were recognized and correct the fields before adding them to your ledger.",
+    "lead": "Set up a multi-broker portfolio without sharing bank credentials. WorthTrail imports current holdings via on-device screenshot OCR or column-mapped CSV files, letting you review every symbol, quantity, and cost before saving.",
     "type": "Article",
     "market_only": true,
     "sections": [
       {
-        "heading": "Prepare a holdings snapshot",
-        "body": "<p>Use a readable screenshot or a CSV with the fields expected by the import guide. Check symbol and market, quantity, currency and cost. Positions with the same symbol at two brokers should retain their separate account tags.</p>"
+        "heading": "Choose the right import method",
+        "body": "<div class=\"table-wrap\"><table><thead><tr><th scope=\"col\">Method</th><th scope=\"col\">Best for</th><th scope=\"col\">Privacy &amp; review</th></tr></thead><tbody><tr><th scope=\"row\">Screenshot OCR</th><td>Quickly importing a brokerage app’s holdings screen on iPhone, iPad, or Mac</td><td>Runs 100% on-device; images are never sent to a developer server. Review and edit every row before saving</td></tr><tr><th scope=\"row\">Holdings CSV</th><td>Importing a spreadsheet or broker holdings export</td><td>Map columns with local number/currency preview and confirm before importing</td></tr><tr><th scope=\"row\">Historical statements (MCP)</th><td>Reconstructing dated buys, sells, fees, and cash movements</td><td>Prepare up to 100 rows per batch in a local MCP client and approve the preview</td></tr></tbody></table></div>"
       },
       {
-        "heading": "Distinguish holdings from fills",
-        "body": "<p>A holdings import starts from the positions on the statement date. Dated purchases, sales and fees belong in transaction history. If you plan to backfill those entries, choose an opening position first so the same units are not counted twice.</p>"
+        "heading": "Avoid double-counting when importing",
+        "body": "<ol><li>Verify ticker symbol, exchange market, share count, currency, and cost basis in the preview screen.</li><li>Tag holdings by broker if you hold the same ETF in two accounts with different costs.</li><li>Treat screenshot and CSV imports as point-in-time holdings snapshots. If you later backfill historical trades, start from opening balances rather than stacking past buys on top of today’s snapshot.</li></ol>"
       }
+    ],
+    "faq": [
+      [
+        "Does screenshot OCR upload my brokerage screenshots to a cloud server?",
+        "No. Screenshot recognition runs locally on your Apple device and never uploads images to a developer server."
+      ],
+      [
+        "Is CSV and screenshot import included in the free plan?",
+        "Yes. All features—including screenshot OCR and CSV import—are available in the free tier within the 10-item limit."
+      ]
     ],
     "related": [
       "guides/bulk-investment-transactions",
@@ -491,18 +569,24 @@
     "title": "Excel and PDF reports, export and backup | WorthTrail",
     "h1": "Excel and PDF reports, export and backup",
     "description": "Export a WorthTrail portfolio report to Excel or PDF, and save a separate encrypted backup for recovery.",
-    "lead": "WorthTrail exports an Excel workbook for spreadsheet analysis and a PDF report for reading or sharing. Use the in-app encrypted backup when you need a restorable copy of your ledger.",
+    "lead": "Your financial records stay portable at all times. Export Excel (.xlsx) workbooks for custom spreadsheet analysis, generate PDF portfolio reports for archiving, and create password-encrypted local backups for full ledger recovery.",
     "type": "Article",
     "market_only": true,
     "sections": [
       {
-        "heading": "Choose an export",
-        "body": "<p>In Settings, open the report export option and select Excel or PDF. Review the export scope and the generated file before sharing. A report may contain financial figures and holding identifiers.</p>"
-      },
-      {
-        "heading": "Keep a restorable copy",
-        "body": "<p>Use the app’s backup and restore flow for a ledger you can recover. Keep the backup and the requested recovery information safe. A report is for review, and an encrypted support diagnostic is for troubleshooting.</p>"
+        "heading": "Compare export formats and backups",
+        "body": "<div class=\"table-wrap\"><table><thead><tr><th scope=\"col\">Format</th><th scope=\"col\">Purpose</th><th scope=\"col\">Restorable ledger backup?</th></tr></thead><tbody><tr><th scope=\"row\">Excel (.xlsx)</th><td>Custom pivot tables, tax review, and external spreadsheet analysis</td><td>No (analysis &amp; archive)</td></tr><tr><th scope=\"row\">PDF report</th><td>Readable snapshot of net worth, allocation, and returns for filing or sharing</td><td>No (reading &amp; archive)</td></tr><tr><th scope=\"row\">Encrypted backup</th><td>Full password-protected offline copy of your WorthTrail ledger</td><td>Yes (keep your backup password safe)</td></tr></tbody></table></div><p>Review exported Excel or PDF files before sharing, as they may contain holding symbols and balances. Encrypted diagnostics (<code>.wtdiag</code>) are strictly for support troubleshooting and do not replace a ledger backup.</p>"
       }
+    ],
+    "faq": [
+      [
+        "Can I export my data to Excel on the free plan?",
+        "Yes. Excel (.xlsx), PDF reports, and password-encrypted local backups are included in the free plan with no feature paywall."
+      ],
+      [
+        "Should I still make encrypted local backups if I use iCloud sync?",
+        "Private iCloud keeps your Apple devices synchronized, while periodic password-encrypted backups give you an independent offline snapshot you can restore anytime."
+      ]
     ],
     "related": [
       "support",
@@ -513,18 +597,28 @@
     "title": "Apple Shortcuts, Siri and portfolio widgets | WorthTrail",
     "h1": "Apple Shortcuts, Siri and portfolio widgets",
     "description": "Record an asset change with an Apple Shortcut or compatible Siri phrase, and put portfolio information in a widget.",
-    "lead": "WorthTrail’s Record Asset Change shortcut can record a change to an existing holding or cash account without opening the app. Use Apple Shortcuts to set it up and invoke it with Siri where available. Widgets show selected portfolio information at a glance.",
+    "lead": "Log a fund purchase or cash balance change without opening the app using WorthTrail’s Record Asset Change action in Apple Shortcuts, invoke it via Siri where supported, and glance at net worth or privacy widgets on your Home Screen.",
     "type": "Article",
     "market_only": true,
     "sections": [
       {
-        "heading": "Record a fund purchase or cash change",
-        "body": "<p>Add Record Asset Change in Apple Shortcuts. For a fund, choose the existing holding, direction, confirmed units, execution price and date. For a cash account, choose the balance change and amount. Optional fields depend on the action. This records a ledger entry on your device.</p>"
+        "heading": "Record a trade or cash change via Apple Shortcuts",
+        "body": "<ol><li>Open Apple Shortcuts and add WorthTrail’s <strong>Record Asset Change</strong> action.</li><li>For a fund or stock, choose the existing holding, direction, confirmed units, execution price, and date; for a cash account, select the account and balance change amount.</li><li>Pin the shortcut to your Home Screen, Control Center, or Action Button—or trigger it with Siri in supported languages—to write directly to your on-device ledger.</li></ol>"
       },
       {
-        "heading": "Choose a widget",
-        "body": "<p>Add a WorthTrail widget from the system widget picker on supported devices. Choose among net worth, holdings, upcoming items or the privacy widget. Widget data reflects the last snapshot available to the system.</p>"
+        "heading": "Add net worth, holdings and privacy widgets",
+        "body": "<p>Open the system widget picker on iPhone, iPad, or Mac and search for WorthTrail. Choose from <strong>net worth, holdings, upcoming schedule</strong>, or the <strong>privacy widget</strong> designed to hide exact currency figures in public spaces. Widgets reflect the latest snapshot refreshed by the system.</p>"
       }
+    ],
+    "faq": [
+      [
+        "Can I hide exact dollar balances on my Home Screen widget?",
+        "Yes. WorthTrail includes a dedicated privacy widget so you can monitor trends without exposing exact net worth figures on your Home Screen."
+      ],
+      [
+        "Does the shortcut create brand-new holdings?",
+        "Record Asset Change is designed for existing holdings and cash accounts in your ledger; add new holdings inside the app first."
+      ]
     ],
     "related": [
       "guides/reminders-and-todo",
@@ -536,18 +630,28 @@
     "title": "Maturity reminders and portfolio to-dos | WorthTrail",
     "h1": "Maturity reminders and portfolio to-dos",
     "description": "See term deposits, upcoming deductions and investment plans that need attention in WorthTrail’s Overview.",
-    "lead": "WorthTrail can remind you about term deposit maturities, dividends and scheduled investment or loan deductions. The Overview to-do list shows upcoming events and plans that need your attention.",
+    "lead": "WorthTrail gathers upcoming term deposit maturities, dividend dates, scheduled DCA purchases, and loan repayments into Overview to-dos—highlighting projected cash shortfalls before they happen.",
     "type": "Article",
     "market_only": true,
     "sections": [
       {
-        "heading": "See what needs attention",
-        "body": "<p>Review a maturing deposit, upcoming deduction or plan with missing information. Tap an item to open the relevant holding or debt. Estimated cash balances use the transactions and plans already in your ledger.</p>"
+        "heading": "What appears in Overview to-dos",
+        "body": "<ul><li><strong>Maturing term deposits</strong>: Advance reminders so you can plan renewals or payouts before maturity.</li><li><strong>Scheduled DCA and debt deductions</strong>: Upcoming recurring entries, including warnings if a linked cash account is projected to run short.</li><li><strong>Plans needing review</strong>: Tap any item to jump straight to the underlying deposit, holding, or liability.</li></ul><p>Projected cash balances reflect transactions and plans already recorded in your ledger and do not include unrecorded income.</p>"
       },
       {
-        "heading": "Choose when to be notified",
-        "body": "<p>Enable WorthTrail notifications on your device and use the reminder settings to choose what to receive. Recurring deductions can surface when the linked account is projected to be short. A reminder does not initiate a financial transaction.</p>"
+        "heading": "Customize local notifications",
+        "body": "<p>Grant notification access on your device and toggle individual reminder categories in WorthTrail settings. Notifications run locally on-device for ledger reconciliation and cash planning—they never initiate bank transfers or trades.</p>"
       }
+    ],
+    "faq": [
+      [
+        "How are projected cash shortfalls calculated?",
+        "WorthTrail compares the current balance of a linked cash account in your ledger against upcoming recurring investment and loan repayment deductions scheduled on that account."
+      ],
+      [
+        "Will to-dos still show inside the app if I disable push notifications?",
+        "Yes. Disabling system notifications only stops alerts outside the app; Overview to-dos still display upcoming maturities and deductions when you open WorthTrail."
+      ]
     ],
     "related": [
       "guides/recurring-investments",
@@ -559,18 +663,28 @@
     "title": "Face ID app lock and hidden amounts | WorthTrail",
     "h1": "Face ID app lock and hidden amounts",
     "description": "Protect access to WorthTrail with device authentication and hide amounts when showing a portfolio screen.",
-    "lead": "WorthTrail offers an app lock using supported device authentication, such as Face ID, and a separate option to hide financial amounts on screen.",
+    "lead": "Pair WorthTrail’s local-first storage with Face ID / Touch ID app lock and one-tap Hide Amounts mode so your portfolio stays private on your device and in public spaces.",
     "type": "Article",
     "market_only": true,
     "sections": [
       {
-        "heading": "Lock access on your device",
-        "body": "<p>Enable the app lock in Settings and authenticate through the system. Available methods depend on your device and system configuration.</p>"
+        "heading": "Enable Face ID or Touch ID app lock",
+        "body": "<p>Turn on App Lock in Settings to require Face ID, Touch ID, or your device passcode whenever WorthTrail opens. Authentication is handled directly by Apple’s system framework without sharing biometric data with the app.</p>"
       },
       {
-        "heading": "Hide amounts before sharing a view",
-        "body": "<p>Use Hide Amounts when you need to show the structure of your portfolio while masking balances. Check widget settings, exports and screenshots separately before showing or sharing them.</p>"
+        "heading": "Mask balances with Hide Amounts",
+        "body": "<p>Enable <strong>Hide Amounts</strong> to mask net worth totals, position values, and gain amounts while keeping asset names, weights, and percentage changes visible. Check widget styles, screenshots, and Excel/PDF exports separately before sharing.</p>"
       }
+    ],
+    "faq": [
+      [
+        "Can a local MCP client access my ledger while the app is locked?",
+        "WorthTrail must be unlocked and loaded before serving MCP requests. On iPhone and iPad, LAN sessions also stop automatically when the app leaves the foreground or the screen locks."
+      ],
+      [
+        "Does Hide Amounts change exported reports?",
+        "No. Hide Amounts masks balances on screen inside the app; always review Excel/PDF exports and widget settings separately before sharing."
+      ]
     ],
     "related": [
       "privacy",
@@ -581,18 +695,28 @@
     "title": "Net worth and portfolio tracking on Mac | WorthTrail",
     "h1": "Net worth and portfolio tracking on Mac",
     "description": "Use WorthTrail on Mac to review investments, cash, liabilities and dividend income alongside your work.",
-    "lead": "WorthTrail on Mac uses the same portfolio, transactions and planning workflows as the iPhone and iPad apps in a compact window. Review holdings, export reports and optionally sync with your private iCloud.",
+    "lead": "WorthTrail runs natively on macOS with the same holdings, P&amp;L calendar, dividend, FIRE, and reporting workflows as iPhone and iPad—plus a built-in loopback MCP server for local AI workflows.",
     "type": "Article",
     "market_only": true,
     "sections": [
       {
-        "heading": "Follow the same ledger on multiple devices",
-        "body": "<p>Use the same Apple Account and enable iCloud sync in WorthTrail if you want the ledger on your Mac, iPhone and iPad. You can also keep an independent local ledger on one device.</p>"
+        "heading": "Private iCloud sync or standalone Mac ledger",
+        "body": "<p>Sign in with the same Apple Account and enable iCloud sync to keep your Mac, iPhone, and iPad synchronized via your personal Apple CloudKit private database with no developer server. You can also leave sync off to keep a standalone local ledger on your Mac.</p>"
       },
       {
-        "heading": "Connect a local client if needed",
-        "body": "<p>Mac can run the built-in local MCP server for supported clients. Set permissions in Agent Access and review write previews before approval. The portfolio features also work independently of an AI client.</p>"
+        "heading": "Local loopback MCP and spreadsheet exports",
+        "body": "<p>Mac makes it convenient to import brokerage CSVs, reconcile statements, and export Excel (<code>.xlsx</code>) or PDF reports. When enabled in Agent Access, the built-in MCP server listens on Mac loopback (<code>http://127.0.0.1:47821/mcp</code>) so local Claude Code or Codex clients can query holdings and preview up to 100 transactions per batch without opening a network port. All portfolio features work independently without AI.</p>"
       }
+    ],
+    "faq": [
+      [
+        "If I unlock WorthTrail Pro on iPhone, do I need to pay again on Mac?",
+        "No. Pro purchases are shared across your iPhone, iPad, and Mac under the same Apple Account via Restore Purchases."
+      ],
+      [
+        "What macOS version does WorthTrail require?",
+        "WorthTrail requires macOS 14 or later (and iOS/iPadOS 17 or later on iPhone and iPad)."
+      ]
     ],
     "related": [
       "guides/export-and-backup",

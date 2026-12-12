@@ -2,15 +2,25 @@
 
 # Face ID app lock and hidden amounts
 
-WorthTrail offers an app lock using supported device authentication, such as Face ID, and a separate option to hide financial amounts on screen.
+Pair WorthTrail’s local-first storage with Face ID / Touch ID app lock and one-tap Hide Amounts mode so your portfolio stays private on your device and in public spaces.
 
-## Lock access on your device
+## Enable Face ID or Touch ID app lock
 
-Enable the app lock in Settings and authenticate through the system. Available methods depend on your device and system configuration.
+Turn on App Lock in Settings to require Face ID, Touch ID, or your device passcode whenever WorthTrail opens. Authentication is handled directly by Apple’s system framework without sharing biometric data with the app.
 
-## Hide amounts before sharing a view
+## Mask balances with Hide Amounts
 
-Use Hide Amounts when you need to show the structure of your portfolio while masking balances. Check widget settings, exports and screenshots separately before showing or sharing them.
+Enable Hide Amounts to mask net worth totals, position values, and gain amounts while keeping asset names, weights, and percentage changes visible. Check widget styles, screenshots, and Excel/PDF exports separately before sharing.
+
+## Frequently asked questions
+
+### Can a local MCP client access my ledger while the app is locked?
+
+WorthTrail must be unlocked and loaded before serving MCP requests. On iPhone and iPad, LAN sessions also stop automatically when the app leaves the foreground or the screen locks.
+
+### Does Hide Amounts change exported reports?
+
+No. Hide Amounts masks balances on screen inside the app; always review Excel/PDF exports and widget settings separately before sharing.
 
 ## Related guides
 
@@ -19,4 +29,4 @@ Use Hide Amounts when you need to show the structure of your portfolio while mas
 
 [Download on the App Store](https://apps.apple.com/app/id6777620163)
 
-Updated 2026-12-11
+Updated 2026-12-12

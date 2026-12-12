@@ -326,14 +326,15 @@ def comparison_notes(note, data):
     return f'<p class="comparison-updated">{label}: <time datetime="__EDITION_MONTH__">__EDITION_MONTH__</time></p>\n      <p><em>{e(note)}</em></p>\n      {pricing_note(data)}'
 
 
-def home_entities(lang_cfg: dict, full_home: dict, description: str) -> list[dict]:
+def home_entities(lang_cfg: dict, full_home: dict, description: str, local_home: dict | None = None) -> list[dict]:
     reference_cfg = LANGUAGES[0] if lang_cfg.get("landing") else lang_cfg
     sc = reference_cfg["screen"]
     region = offer_region(lang_cfg["id"])
     overview_img = f"{SITE_ORIGIN}/assets/screens/{sc}-overview.webp"
-    feature_list = [
+    feature_list = (local_home or {}).get("feature_list") or [
         f"{item['title']}: {item['desc']}" for item in (*full_home["pillars"], *full_home["screens"])
     ]
+    offer_names = (local_home or {}).get("offers") or full_home["offers"]
 
     return [
         {
@@ -360,7 +361,7 @@ def home_entities(lang_cfg: dict, full_home: dict, description: str) -> list[dic
                            for name in ("overview", "returns", "dividends", "composition", "ai")],
             "description": description,
             "featureList": feature_list,
-            "offers": software_offers(full_home["offers"], region),
+            "offers": software_offers(offer_names, region),
         },
         {"@type": "WebSite", "@id": SITE_ORIGIN + "/#website", "name": "WorthTrail",
          "url": SITE_ORIGIN + "/", "publisher": {"@id": PUBLISHER_ID}},
@@ -1328,7 +1329,7 @@ def build(refresh_on=None) -> int:
         data = loaded[cfg["id"]]
         if cfg.get("landing"):
             home = data["home"]
-            entities = home_entities(cfg, loaded["en"]["home"], home["description"])
+            entities = home_entities(cfg, loaded["en"]["home"], home["description"], home)
             collect(cfg, "home", render_article(cfg, data, "home", home, entities=entities), home)
         else:
             for page in PAGES:

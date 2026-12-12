@@ -82,19 +82,18 @@
       ],
       "description": "اجمع الأسهم والصناديق والنقد والودائع والالتزامات، وتابع الأرباح والخسائر وتوزيعات الأرباح على iPhone وiPad وMac.",
       "featureList": [
-        "On-device storage and private iCloud sync: Stored on your device with Apple SwiftData and synced exclusively through your personal CloudKit database. No developer server, no bank logins, no ads, and no third-party analytics SDKs.",
-        "Global markets and term deposits: Track stocks (US, HK, CN, TW, global), ETFs, funds, crypto, options, CDs/GICs/term deposits, bank wealth products, cash, property, and loans with configurable quote providers.",
-        "FIRE, dividends, and rebalancing: Project your FIRE date and portfolio sustainability, monitor after-tax dividend and deposit interest income, run DCA plans, adjust stock splits, and export Excel or PDF reports.",
-        "Returns and P&L calendar: Daily, weekly, monthly, and yearly earnings, cost basis, and drawdowns on one timeline.",
-        "Dividends and passive income: Ex-date tracking, after-tax passive income, yield concentration, and FIRE coverage.",
-        "Allocation and rebalancing: Group by account, family member, sector, or region—and calculate target rebalancing.",
-        "Connect AI assistants with MCP: Read holdings, preview a trade and approve its entry through MCP."
+        "تخزين محلي ومزامنة iCloud خاصة: تُحفظ البيانات على جهازك عبر Apple SwiftData مع مزامنة اختيارية عبر قاعدة iCloud الخاصة بك، بدون ربط بنكي أو إعلانات أو أدوات تتبّع.",
+        "تغطية متعددة العملات والأصول: تتبّع الأسهم العالمية وصناديق المؤشرات والصناديق المشتركة والعملات الرقمية والخيارات والودائع لأجل والنقد والعقارات والالتزامات مع تحويل تلقائي للعملات.",
+        "تقويم الأرباح والخسائر وتكلفة الاقتناء: تابع الأرباح والخسائر اليومية والشهرية والسنوية والنتائج المحققة وغير المحققة في خط زمني واحد.",
+        "توزيعات الأرباح وخطط الاستثمار وFIRE: تقويم مواعيد التوزيعات وصافي الدخل بعد الضريبة وخطط الشراء الدوري وإعادة التوازن وحاسبة الاستقلال المالي FIRE.",
+        "خادم MCP محلي مدمج: اربط Claude Code أو Codex محليًا على Mac أو عبر شبكة Wi-Fi موثوقة على iPhone وiPad للاستعلام وتسجيل الصفقات بعد المعاينة والموافقة.",
+        "تصدير التقارير والنسخ الاحتياطي المشفّر: صدّر تقارير Excel وPDF واحتفظ بنسخة احتياطية مشفّرة بكلمة مرور مع قفل التطبيق عبر Face ID وإخفاء المبالغ."
       ],
       "offers": [
         {
           "@type": "Offer",
           "@id": "https://worthtrail.app/#offer-us-free",
-          "name": "Free Plan (All features, up to 10 assets & liabilities)",
+          "name": "الخطة المجانية (جميع الميزات حتى 10 عناصر)",
           "price": "0",
           "priceCurrency": "USD",
           "eligibleRegion": {
@@ -106,7 +105,7 @@
         {
           "@type": "Offer",
           "@id": "https://worthtrail.app/#offer-us-monthly",
-          "name": "WorthTrail Pro Monthly (Unlimited assets)",
+          "name": "WorthTrail Pro شهري (عناصر غير محدودة - السعر المرجعي الأمريكي)",
           "price": "2.99",
           "priceCurrency": "USD",
           "eligibleRegion": {
@@ -124,7 +123,7 @@
         {
           "@type": "Offer",
           "@id": "https://worthtrail.app/#offer-us-yearly",
-          "name": "WorthTrail Pro Annual (Unlimited assets)",
+          "name": "WorthTrail Pro سنوي (عناصر غير محدودة - السعر المرجعي الأمريكي)",
           "price": "19.99",
           "priceCurrency": "USD",
           "eligibleRegion": {
@@ -142,7 +141,7 @@
         {
           "@type": "Offer",
           "@id": "https://worthtrail.app/#offer-us-lifetime",
-          "name": "WorthTrail Pro Lifetime (One-time purchase, unlimited assets)",
+          "name": "WorthTrail Pro شراء لمرة واحدة مدى الحياة (عناصر غير محدودة - السعر المرجعي الأمريكي)",
           "price": "49.99",
           "priceCurrency": "USD",
           "eligibleRegion": {
@@ -187,7 +186,15 @@
           "name": "أين يُحفظ سجل الأصول؟",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "يُحفظ على جهازك. يمكنك اختيار مزامنته عبر حساب iCloud الخاص بك."
+            "text": "يُحفظ السجل محليًا على جهازك باستخدام Apple SwiftData. يمكنك اختيار مزامنته عبر قاعدة بيانات iCloud (CloudKit) الخاصة بك فقط، من دون أي خادم مطوّر يجمع بياناتك."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "هل أحتاج إلى ربط حسابي البنكي أو حساب الوسيط؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "لا. صُمم WorthTrail للعمل بالكامل دون ربط بنكي أو إدخال بيانات الدخول. تسجّل حيازاتك وأرصدتك وودائعك والتزاماتك مباشرة، بينما تتحدّث الأسعار العامة وأسعار الصرف تلقائيًا."
           }
         },
         {
@@ -195,15 +202,31 @@
           "name": "هل يمكنني استيراد الحيازات دفعة واحدة؟",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "يمكن استيراد الحيازات من ملف CSV أو لقطة شاشة. تُقرأ الصورة على الجهاز، ويمكنك مراجعة الرموز والكميات والتكاليف قبل الحفظ."
+            "text": "نعم. يمكن استيراد الحيازات من ملف CSV أو لقطة شاشة. تُقرأ الصورة على الجهاز عبر OCR، ويمكنك مراجعة الرموز والكميات والتكاليف وتعديلها قبل الحفظ."
           }
         },
         {
           "@type": "Question",
-          "name": "ما الأجهزة المدعومة؟",
+          "name": "ما الفرق بين النسخة المجانية وPro؟ وهل يوجد شراء لمرة واحدة؟",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "يتوفر التطبيق على iPhone وiPad وMac. يمكنك التحقق من إصدارات النظام المطلوبة في App Store."
+            "text": "تشمل الخطة المجانية جميع الميزات حتى 10 عناصر إجمالاً (الأصول والحسابات النقدية والالتزامات معًا). تزيل خطة WorthTrail Pro حد العناصر فقط، وتتوفر باشتراك شهري أو سنوي أو شراء لمرة واحدة مدى الحياة. تحقّق من السعر المحلي في App Store."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "كيف يعمل خادم MCP المحلي؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "يعمل على Mac عبر الاتصال المحلي (127.0.0.1)، وعلى iPhone وiPad عبر جلسة شبكة محلية أمامية على Wi-Fi موثوق أو نقطة اتصال شخصية. يكون مغلقًا ومخصصًا للقراءة فقط افتراضيًا، وتتطلب أي عملية كتابة إذنًا منفصلاً ومعاينة ورمز تأكيد لمرة واحدة."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ما الأجهزة واللغات المدعومة؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "يتوفر التطبيق أصليًا على iPhone وiPad وMac ومترجم إلى 44 لغة. لا تتوفر حاليًا نسخة لنظام Android أو الويب."
           }
         }
       ],
@@ -219,7 +242,7 @@
         "@id": "https://worthtrail.app/#application"
       },
       "datePublished": "2026-12-11",
-      "dateModified": "2026-12-11"
+      "dateModified": "2026-12-12"
     }
   ]
 }</script>
@@ -294,12 +317,15 @@
     <h1>تتبّع صافي الثروة بدون ربط حسابك البنكي</h1>
     <p class="lead">يجمع WorthTrail استثماراتك وأرصدتك النقدية وودائعك والتزاماتك في سجل واحد عبر الحسابات والعملات. تحتفظ بالسجل على جهازك من دون إدخال بيانات الدخول إلى البنك أو الوسيط.</p>
   </div></header>
-  <div class="page-sections container-narrow"><section><h2>الحيازات ونتائج صفقاتك</h2><p>صنّف حيازات الأسهم والصناديق حسب الحساب وسجّل الكمية وسعر التنفيذ والرسوم. راجع تكلفة الاقتناء والأرباح أو الخسائر المحققة وغير المحققة. يحدّث التطبيق الأسعار العامة للأدوات التي تغطيها مصادره.</p></section>
-<section><h2>توزيعات الأرباح والاستقلال المالي</h2><p>راجع مواعيد التوزيعات في التقويم وقارن المبالغ المستلمة بالمبالغ المتوقعة. اضبط الإنفاق السنوي ومعدل السحب لمقارنة الأصول المختارة بهدف الاستقلال المالي (FIRE).</p></section>
-<section><h2>مزيد من المعلومات بالإنجليزية</h2><p><a href="/privacy/" hreflang="en" lang="en">Privacy Policy</a> · <a href="/support/" hreflang="en" lang="en">Support</a> · <a href="/mcp/" hreflang="en" lang="en">MCP guide</a></p></section><section><h2>الأسئلة الشائعة</h2><div class="faq-item"><h3>أين يُحفظ سجل الأصول؟</h3><p>يُحفظ على جهازك. يمكنك اختيار مزامنته عبر حساب iCloud الخاص بك.</p></div><div class="faq-item"><h3>هل يمكنني استيراد الحيازات دفعة واحدة؟</h3><p>يمكن استيراد الحيازات من ملف CSV أو لقطة شاشة. تُقرأ الصورة على الجهاز، ويمكنك مراجعة الرموز والكميات والتكاليف قبل الحفظ.</p></div><div class="faq-item"><h3>ما الأجهزة المدعومة؟</h3><p>يتوفر التطبيق على iPhone وiPad وMac. يمكنك التحقق من إصدارات النظام المطلوبة في App Store.</p></div></section>
+  <div class="page-sections container-narrow"><section><h2>توحيد الحيازات ونتائج الصفقات عبر الحسابات</h2><p>صنّف الأسهم وصناديق المؤشرات والصناديق المشتركة والعملات الرقمية والودائع لأجل والنقد والالتزامات حسب الحساب والعملة. سجّل الكمية وسعر التنفيذ والرسوم لمتابعة تكلفة الاقتناء والأرباح والخسائر المحققة وغير المحققة وتقويم الأرباح اليومي والشهري والسنوي.</p></section>
+<section><h2>توزيعات الأرباح والاستثمار الدوري والاستقلال المالي (FIRE)</h2><p>راجع مواعيد الاستحقاق والدفع في تقويم التوزيعات وقارن المبالغ المستلمة بالمتوقعة بعد الضريبة. يمكنك أيضًا إعداد خطط الشراء الدوري (DCA) وحساب إعادة التوازن ومقارنة الأصول المختارة بهدف الاستقلال المالي (FIRE) ومدة استدامة المحفظة.</p></section>
+<section><h2>خصوصية محلية أولاً وتقارير قابلة للتصدير</h2><p>لا يتطلب التطبيق تسجيل حساب سحابي ولا يحتوي على إعلانات أو أدوات تحليل خارجية. يدعم قفل التطبيق عبر Face ID وإخفاء المبالغ على الشاشة، كما يتيح تصدير تقارير Excel (<code>.xlsx</code>) وPDF وحفظ نسخ احتياطية محلية مشفّرة بكلمة مرور.</p></section>
+<section><h2>خادم MCP محلي مدمج لمساعدي الذكاء الاصطناعي</h2><p>اربط عملاء MCP المحليين مثل Claude Code أو Codex عبر الاتصال المحلي على Mac أو جلسة شبكة محلية أمامية على iPhone وiPad لاستعراض المحفظة أو تسجيل ما يصل إلى 100 معاملة في دفعة واحدة. لا يمرر WorthTrail بيانات MCP عبر خادم سحابي، وتتطلب كل عملية كتابة معاينة وموافقة برمز تأكيد لمرة واحدة.</p></section>
+<section><h2>الخطط والأجهزة المدعومة</h2><p>تتوفر جميع الميزات مجانًا حتى 10 عناصر (الأصول والحسابات النقدية والالتزامات مجتمعة). تزيل خطة WorthTrail Pro حد العناصر فقط عبر اشتراك شهري أو سنوي أو شراء لمرة واحدة مدى الحياة (تختلف الأسعار حسب المنطقة في App Store). يعمل التطبيق على iPhone وiPad وMac.</p></section>
+<section><h2>مزيد من المعلومات بالإنجليزية</h2><p><a href="/privacy/" hreflang="en" lang="en">Privacy Policy</a> · <a href="/support/" hreflang="en" lang="en">Support</a> · <a href="/mcp/" hreflang="en" lang="en">MCP guide</a> · <a href="/faq/" hreflang="en" lang="en">FAQ</a> · <a href="/vs/" hreflang="en" lang="en">Compare</a></p></section><section><h2>الأسئلة الشائعة</h2><div class="faq-item"><h3>أين يُحفظ سجل الأصول؟</h3><p>يُحفظ السجل محليًا على جهازك باستخدام Apple SwiftData. يمكنك اختيار مزامنته عبر قاعدة بيانات iCloud (CloudKit) الخاصة بك فقط، من دون أي خادم مطوّر يجمع بياناتك.</p></div><div class="faq-item"><h3>هل أحتاج إلى ربط حسابي البنكي أو حساب الوسيط؟</h3><p>لا. صُمم WorthTrail للعمل بالكامل دون ربط بنكي أو إدخال بيانات الدخول. تسجّل حيازاتك وأرصدتك وودائعك والتزاماتك مباشرة، بينما تتحدّث الأسعار العامة وأسعار الصرف تلقائيًا.</p></div><div class="faq-item"><h3>هل يمكنني استيراد الحيازات دفعة واحدة؟</h3><p>نعم. يمكن استيراد الحيازات من ملف CSV أو لقطة شاشة. تُقرأ الصورة على الجهاز عبر OCR، ويمكنك مراجعة الرموز والكميات والتكاليف وتعديلها قبل الحفظ.</p></div><div class="faq-item"><h3>ما الفرق بين النسخة المجانية وPro؟ وهل يوجد شراء لمرة واحدة؟</h3><p>تشمل الخطة المجانية جميع الميزات حتى 10 عناصر إجمالاً (الأصول والحسابات النقدية والالتزامات معًا). تزيل خطة WorthTrail Pro حد العناصر فقط، وتتوفر باشتراك شهري أو سنوي أو شراء لمرة واحدة مدى الحياة. تحقّق من السعر المحلي في App Store.</p></div><div class="faq-item"><h3>كيف يعمل خادم MCP المحلي؟</h3><p>يعمل على Mac عبر الاتصال المحلي (127.0.0.1)، وعلى iPhone وiPad عبر جلسة شبكة محلية أمامية على Wi-Fi موثوق أو نقطة اتصال شخصية. يكون مغلقًا ومخصصًا للقراءة فقط افتراضيًا، وتتطلب أي عملية كتابة إذنًا منفصلاً ومعاينة ورمز تأكيد لمرة واحدة.</p></div><div class="faq-item"><h3>ما الأجهزة واللغات المدعومة؟</h3><p>يتوفر التطبيق أصليًا على iPhone وiPad وMac ومترجم إلى 44 لغة. لا تتوفر حاليًا نسخة لنظام Android أو الويب.</p></div></section>
     <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163">العرض في App Store</a></p>
   </div>
-<p class="page-updated container-narrow">آخر تحديث <time datetime="2026-12-11">2026-12-11</time></p>
+<p class="page-updated container-narrow">آخر تحديث <time datetime="2026-12-12">2026-12-12</time></p>
 </main>
   <footer class="site-footer">
     <div class="container">

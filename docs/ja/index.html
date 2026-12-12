@@ -82,19 +82,18 @@
       ],
       "description": "株式、ETF、投資信託、現金、定期預金と負債をまとめ、評価損益・実現損益や配当を追跡。iPhone、iPad、Mac向けの資産管理アプリです。",
       "featureList": [
-        "On-device storage and private iCloud sync: Stored on your device with Apple SwiftData and synced exclusively through your personal CloudKit database. No developer server, no bank logins, no ads, and no third-party analytics SDKs.",
-        "Global markets and term deposits: Track stocks (US, HK, CN, TW, global), ETFs, funds, crypto, options, CDs/GICs/term deposits, bank wealth products, cash, property, and loans with configurable quote providers.",
-        "FIRE, dividends, and rebalancing: Project your FIRE date and portfolio sustainability, monitor after-tax dividend and deposit interest income, run DCA plans, adjust stock splits, and export Excel or PDF reports.",
-        "Returns and P&L calendar: Daily, weekly, monthly, and yearly earnings, cost basis, and drawdowns on one timeline.",
-        "Dividends and passive income: Ex-date tracking, after-tax passive income, yield concentration, and FIRE coverage.",
-        "Allocation and rebalancing: Group by account, family member, sector, or region—and calculate target rebalancing.",
-        "Connect AI assistants with MCP: Read holdings, preview a trade and approve its entry through MCP."
+        "端末保存とプライベートiCloud同期: Apple SwiftDataで端末に保存し、必要に応じてご自身のiCloudのみで同期。銀行ログイン、広告、第三者分析SDKはありません。",
+        "複数通貨・幅広い資産クラス: 日本株・米国株・ETF・投資信託・暗号資産・オプション・定期預金・現金・不動産などの手動資産と負債を一括管理し、基準通貨へ自動換算。",
+        "損益カレンダーと取得単価: 日次・月次・年次の損益、実現損益と評価損益、ドローダウンを一つの画面で確認。",
+        "配当カレンダーとFIRE試算: 権利落ち日・支払日、税引後配当、積立（DCA）計画、目標配分のリバランス、FIRE目標額と資産持続年数を試算。",
+        "ローカルMCPサーバー内蔵: MacのループバックまたはiPhone/iPadの信頼済みLAN上でClaude CodeやCodexと連携し、保有確認やプレビュー付き取引記録に対応。",
+        "レポート出力と暗号化バックアップ: Excel（.xlsx）やPDFレポートの出力、パスワード付き暗号化バックアップ、Face IDロックと金額非表示に対応。"
       ],
       "offers": [
         {
           "@type": "Offer",
           "@id": "https://worthtrail.app/#offer-us-free",
-          "name": "Free Plan (All features, up to 10 assets & liabilities)",
+          "name": "無料プラン（全機能・最大10項目まで）",
           "price": "0",
           "priceCurrency": "USD",
           "eligibleRegion": {
@@ -106,7 +105,7 @@
         {
           "@type": "Offer",
           "@id": "https://worthtrail.app/#offer-us-monthly",
-          "name": "WorthTrail Pro Monthly (Unlimited assets)",
+          "name": "WorthTrail Pro 月額（項目数無制限・米国参考価格）",
           "price": "2.99",
           "priceCurrency": "USD",
           "eligibleRegion": {
@@ -124,7 +123,7 @@
         {
           "@type": "Offer",
           "@id": "https://worthtrail.app/#offer-us-yearly",
-          "name": "WorthTrail Pro Annual (Unlimited assets)",
+          "name": "WorthTrail Pro 年額（項目数無制限・米国参考価格）",
           "price": "19.99",
           "priceCurrency": "USD",
           "eligibleRegion": {
@@ -142,7 +141,7 @@
         {
           "@type": "Offer",
           "@id": "https://worthtrail.app/#offer-us-lifetime",
-          "name": "WorthTrail Pro Lifetime (One-time purchase, unlimited assets)",
+          "name": "WorthTrail Pro 買い切り（項目数無制限・米国参考価格）",
           "price": "49.99",
           "priceCurrency": "USD",
           "eligibleRegion": {
@@ -187,7 +186,15 @@
           "name": "資産データはどこに保存されますか？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "台帳は端末に保存されます。必要に応じて、ご自身のiCloudで同期できます。"
+            "text": "台帳はApple SwiftDataで端末に保存されます。複数端末で共有したい場合は、ご自身のプライベートiCloud（CloudKit）で同期でき、開発者サーバーへ送信されません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "銀行や証券口座のログイン連携は必要ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不要です。銀行や証券会社のID・パスワードやPlaid等の連携を使わずに、保有銘柄・現金・定期預金・負債を管理できます。対応銘柄の公開価格と為替レートは自動で更新されます。"
           }
         },
         {
@@ -195,15 +202,31 @@
           "name": "保有銘柄の一覧をまとめて取り込めますか？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "保有銘柄のCSVやスクリーンショットを取り込めます。画像は端末上で認識し、登録前に銘柄、数量、取得金額を確認できます。"
+            "text": "保有銘柄のCSVや証券アプリのスクリーンショットを取り込めます。画像は端末上でOCR認識され、保存前に銘柄コード・数量・取得金額を確認・修正できます。"
           }
         },
         {
           "@type": "Question",
-          "name": "どの端末で利用できますか？",
+          "name": "無料版とProの違いは何ですか？買い切りはありますか？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "iPhone、iPad、Macに対応しています。必要なOSバージョンはApp Storeで確認できます。"
+            "text": "無料版は資産・現金口座・負債の合計10項目まで全機能を利用できます。WorthTrail Proはその10項目の上限のみを解除し、月額・年額サブスクリプションのほか一度きりの買い切りプランも用意しています。日本円の最新価格はApp Storeでご確認ください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ローカルMCPサーバーはどのように動作しますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Macではループバック（127.0.0.1）、iPhone/iPadでは信頼済みWi-Fiまたはインターネット共有上のフォアグラウンドLANセッションで動作します。初期設定はオフかつ読み取り専用で、書き込みには別途許可とプレビュー確認コードが必要です。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "どの端末・言語で利用できますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "iPhone、iPad、Macに対応しており、44言語にローカライズされています。Android版やWeb版は現在提供していません。"
           }
         }
       ],
@@ -219,7 +242,7 @@
         "@id": "https://worthtrail.app/#application"
       },
       "datePublished": "2026-12-11",
-      "dateModified": "2026-12-11"
+      "dateModified": "2026-12-12"
     }
   ]
 }</script>
@@ -294,12 +317,15 @@
     <h1>銀行口座を連携せずに純資産を管理</h1>
     <p class="lead">WorthTrailは、複数の証券口座に分かれた資産と、現金、定期預金、負債を一つの台帳にまとめるアプリです。銀行や証券会社のログイン情報を登録する必要はありません。</p>
   </div></header>
-  <div class="page-sections container-narrow"><section><h2>保有資産と売買の損益を確認</h2><p>口座ごとに株式、ETF、投資信託を分類。数量、約定価格、手数料を記録し、保有中の評価損益と売却時の実現損益を確認できます。対応銘柄の公開価格は更新時に取得します。</p></section>
-<section><h2>配当とFIREの進捗を確認</h2><p>配当カレンダーで配当の日付を確認し、受取済みと見込みを分けて表示します。FIREの試算では年間支出と取り崩し率を設定し、対象資産が目標額にどこまで達しているかを確認できます。</p></section>
-<section><h2>英語で読める詳しい情報</h2><p><a href="/privacy/" hreflang="en" lang="en">Privacy Policy</a> · <a href="/support/" hreflang="en" lang="en">Support</a> · <a href="/mcp/" hreflang="en" lang="en">MCP guide</a></p></section><section><h2>よくある質問</h2><div class="faq-item"><h3>資産データはどこに保存されますか？</h3><p>台帳は端末に保存されます。必要に応じて、ご自身のiCloudで同期できます。</p></div><div class="faq-item"><h3>保有銘柄の一覧をまとめて取り込めますか？</h3><p>保有銘柄のCSVやスクリーンショットを取り込めます。画像は端末上で認識し、登録前に銘柄、数量、取得金額を確認できます。</p></div><div class="faq-item"><h3>どの端末で利用できますか？</h3><p>iPhone、iPad、Macに対応しています。必要なOSバージョンはApp Storeで確認できます。</p></div></section>
+  <div class="page-sections container-narrow"><section><h2>複数口座の保有資産と売買損益を一元管理</h2><p>証券会社や銀行ごとにタグで口座を分類し、日本株・米国株・ETF・投資信託・暗号資産・定期預金・現金・住宅ローンなどの負債を基準通貨で合算します。数量・約定価格・手数料を記録することで、保有中の評価損益と売却済みの実現損益、日次・月次・年次の損益カレンダーを正確に把握できます。</p></section>
+<section><h2>配当カレンダー、積立計画、FIRE試算</h2><p>配当カレンダーで権利落ち日と支払日を確認し、受取済みと予定配当を月別に分けて表示します。税引後の受取額や銘柄別の配当集中度も確認可能です。さらに、定額積立（DCA）計画や目標配分のリバランス計算、年間支出と取り崩し率に基づくFIRE目標額・資産持続年数のシミュレーションに対応しています。</p></section>
+<section><h2>ローカル優先のプライバシー設計とデータ出力</h2><p>口座ログインや開発者クラウドを使わず、広告や第三者分析SDKも含みません。Face ID等のアプリロックや画面上の金額非表示機能を備え、いつでもExcel（<code>.xlsx</code>）やPDFレポートの出力、および復元可能なパスワード付き暗号化バックアップを作成できます。</p></section>
+<section><h2>AIアシスタント向け内蔵ローカルMCPサーバー</h2><p>Mac本体のループバック接続や、iPhone/iPadの信頼済みLAN上のフォアグラウンドセッションを通じて、Claude CodeやCodexなどのローカルMCPクライアントから保有資産の照会や最大100件の取引バッチ記録が行えます。WorthTrail側のクラウド中継は一切行わず、すべての書き込みはプレビューとワンタイム確認コードによる承認が必要です。</p></section>
+<section><h2>料金と対応環境</h2><p>すべての機能は合計10項目（資産・現金口座・負債の合計）まで無料で利用できます。WorthTrail Proは項目数の上限のみを解除し、月額・年額プランに加え買い切りオプションを提供しています（地域ごとの実際の日本円価格はApp Storeに表示されます）。iPhone、iPad、Macのネイティブアプリとして動作します。</p></section>
+<section><h2>英語で読める詳しい情報</h2><p><a href="/privacy/" hreflang="en" lang="en">Privacy Policy</a> · <a href="/support/" hreflang="en" lang="en">Support</a> · <a href="/mcp/" hreflang="en" lang="en">MCP guide</a> · <a href="/faq/" hreflang="en" lang="en">FAQ</a> · <a href="/vs/" hreflang="en" lang="en">Compare</a></p></section><section><h2>よくある質問</h2><div class="faq-item"><h3>資産データはどこに保存されますか？</h3><p>台帳はApple SwiftDataで端末に保存されます。複数端末で共有したい場合は、ご自身のプライベートiCloud（CloudKit）で同期でき、開発者サーバーへ送信されません。</p></div><div class="faq-item"><h3>銀行や証券口座のログイン連携は必要ですか？</h3><p>不要です。銀行や証券会社のID・パスワードやPlaid等の連携を使わずに、保有銘柄・現金・定期預金・負債を管理できます。対応銘柄の公開価格と為替レートは自動で更新されます。</p></div><div class="faq-item"><h3>保有銘柄の一覧をまとめて取り込めますか？</h3><p>保有銘柄のCSVや証券アプリのスクリーンショットを取り込めます。画像は端末上でOCR認識され、保存前に銘柄コード・数量・取得金額を確認・修正できます。</p></div><div class="faq-item"><h3>無料版とProの違いは何ですか？買い切りはありますか？</h3><p>無料版は資産・現金口座・負債の合計10項目まで全機能を利用できます。WorthTrail Proはその10項目の上限のみを解除し、月額・年額サブスクリプションのほか一度きりの買い切りプランも用意しています。日本円の最新価格はApp Storeでご確認ください。</p></div><div class="faq-item"><h3>ローカルMCPサーバーはどのように動作しますか？</h3><p>Macではループバック（127.0.0.1）、iPhone/iPadでは信頼済みWi-Fiまたはインターネット共有上のフォアグラウンドLANセッションで動作します。初期設定はオフかつ読み取り専用で、書き込みには別途許可とプレビュー確認コードが必要です。</p></div><div class="faq-item"><h3>どの端末・言語で利用できますか？</h3><p>iPhone、iPad、Macに対応しており、44言語にローカライズされています。Android版やWeb版は現在提供していません。</p></div></section>
     <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/jp/app/id6777620163">App Storeで見る</a></p>
   </div>
-<p class="page-updated container-narrow">更新日 <time datetime="2026-12-11">2026-12-11</time></p>
+<p class="page-updated container-narrow">更新日 <time datetime="2026-12-12">2026-12-12</time></p>
 </main>
   <footer class="site-footer">
     <div class="container">

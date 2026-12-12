@@ -72,6 +72,6 @@ Sì. Puoi esportare backup locali protetti da password e crittografati (ripristi
 
 ## Quali piattaforme sono supportate?
 
-WorthTrail è disponibile su iPhone, iPad e Mac tramite [Apple App Store](https://apps.apple.com/app/id6777620163) in oltre 45 lingue. Al momento non sono disponibili versioni Android o web.
+WorthTrail è disponibile su iPhone, iPad e Mac tramite [Apple App Store](https://apps.apple.com/app/id6777620163) in 44 lingue. Al momento non sono disponibili versioni Android o web.
 
-Aggiornato il 2026-12-11
+Aggiornato il 2026-12-12

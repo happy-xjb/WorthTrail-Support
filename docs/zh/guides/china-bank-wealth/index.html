@@ -48,7 +48,52 @@
         "@id": "https://worthtrail.app/#application"
       },
       "datePublished": "2026-12-11",
-      "dateModified": "2026-12-11"
+      "dateModified": "2026-12-12"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "为什么同一只银行理财搜出来好几个结果，净值还不一样？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "很多理财产品会按销售渠道或起购门槛拆分 A/B/C/E 等不同份额，管理费和成立时间不同，单位净值也不同。请核对持仓凭证上的完整产品代码和最新一期净值进行匹配。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "如果我买的某只小众理财或私募搜不到怎么办？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以使用「手动资产」记录该笔理财的本金与最新估值，同样支持打上银行账户标签、计入总资产和资产构成统计。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "追踪银行理财净值需要绑定我的银行卡或登录网银吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "完全不需要。WorthTrail 只通过公开产品代码刷新披露的单位净值，不接触任何网银账号、密码或交易流水。"
+          }
+        }
+      ],
+      "@id": "https://worthtrail.app/zh/guides/china-bank-wealth/#page",
+      "url": "https://worthtrail.app/zh/guides/china-bank-wealth/",
+      "name": "银行理财净值追踪和持仓记账 | WorthTrail",
+      "description": "按产品代码记录银行理财，查看招银、工银、中银、平安、兴银理财等已覆盖份额的公开单位净值。",
+      "inLanguage": "zh-Hans",
+      "isPartOf": {
+        "@id": "https://worthtrail.app/#website"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      },
+      "breadcrumb": {
+        "@id": "https://worthtrail.app/zh/guides/china-bank-wealth/#breadcrumbs"
+      },
+      "datePublished": "2026-12-11",
+      "dateModified": "2026-12-12"
     },
     {
       "@type": "BreadcrumbList",
@@ -73,25 +118,6 @@
         }
       ],
       "@id": "https://worthtrail.app/zh/guides/china-bank-wealth/#breadcrumbs"
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://worthtrail.app/zh/guides/china-bank-wealth/#page",
-      "url": "https://worthtrail.app/zh/guides/china-bank-wealth/",
-      "name": "银行理财净值追踪和持仓记账 | WorthTrail",
-      "description": "按产品代码记录银行理财，查看招银、工银、中银、平安、兴银理财等已覆盖份额的公开单位净值。",
-      "inLanguage": "zh-Hans",
-      "isPartOf": {
-        "@id": "https://worthtrail.app/#website"
-      },
-      "about": {
-        "@id": "https://worthtrail.app/#application"
-      },
-      "breadcrumb": {
-        "@id": "https://worthtrail.app/zh/guides/china-bank-wealth/#breadcrumbs"
-      },
-      "datePublished": "2026-12-11",
-      "dateModified": "2026-12-11"
     }
   ]
 }</script>
@@ -144,14 +170,14 @@
 <main>
   <header class="hero"><div class="hero-compact">
     <h1>银行理财净值追踪和持仓记账</h1>
-    <p class="lead">WorthTrail 可按具体产品和份额跟踪银行理财持仓，利用公开数据更新已覆盖产品的单位净值。数据源覆盖招银理财、工银理财、中银理财、平安理财、兴银理财等部分产品与份额。</p>
+    <p class="lead">WorthTrail 可按具体产品代码和份额跟踪中国银行理财持仓，利用公开披露数据更新已覆盖产品的单位净值。数据源覆盖招银理财、工银理财、中银理财、平安理财、兴银理财等部分公募产品与份额，全程无需登录网银。</p>
   </div></header>
-  <div class="page-sections container-narrow"><section><h2>按完整产品代码匹配份额</h2><p>在资产搜索时输入持仓凭证上的产品代码，核对发行机构、渠道份额、币种和名称。录入确认份额和买入成本。即使名称相近，不同渠道或份额也可能对应不同的净值序列。</p></section>
-<section><h2>单位净值如何更新</h2><p>刷新时读取公开披露的数据，以数据源提供的净值日期为准。银行披露可能滞后，部分渠道或私募份额没有可用公开净值。搜索不到准确份额时，可用手动资产记录估值。</p></section>
-<section><h2>与银行账单对账</h2><p>公开净值用于估算持仓市值。买入、赎回及实际到账金额仍按银行确认单记账。WorthTrail 无需登录网银，也不会从银行读取个人交易。</p></section><section><h2>延伸阅读</h2><ul><li><a href="/zh/guides/multi-account-portfolio/">把不同券商和基金平台的资产汇总到一处</a></li><li><a href="/zh/guides/investment-performance/">看清股票基金持仓、成本与交易盈亏</a></li><li><a href="/zh/guides/term-deposit-rollover/">定期存款到期提醒与续存记录</a></li></ul></section>
+  <div class="page-sections container-narrow"><section><h2>如何按完整产品代码精准匹配份额</h2><ol><li>打开银行 App 或理财持仓凭证，抄录完整的<strong>产品代码</strong>（如理财登记编码或行内销售代码），不要只凭简称搜索。</li><li>在 WorthTrail 搜索资产时输入产品代码，仔细核对<strong>发行理财子公司、销售渠道份额（如 A/B/C 类）、币种（人民币/美元等）与产品全称</strong>。</li><li>录入银行确认单上的<strong>确认份额</strong>与<strong>买入成本/确认净值</strong>，并为该笔持仓打上对应银行的账户标签（如「招商银行」「工商银行」），即可与股票、基金、定期存款汇总在同一张净资产总览中。</li></ol><p>注意：名称非常接近的理财产品，不同代销渠道或 A/C 份额的费率与单位净值序列可能完全不同，请务必核对代码与最新净值日期。</p></section>
+<section><h2>公开单位净值覆盖范围与更新说明</h2><div class="table-wrap"><table><thead><tr><th scope="col">产品情况</th><th scope="col">在 WorthTrail 中的记录方式</th><th scope="col">估值更新方式</th></tr></thead><tbody><tr><th scope="row">数据源已覆盖的公募净值型理财（招银、工银、中银、平安、兴银等部分份额）</th><td>按产品代码搜索添加，录入确认份额与成本</td><td>刷新时自动获取公开披露的单位净值，以数据源披露日期为准</td></tr><tr><th scope="row">未覆盖的渠道专享/私募份额或现金管理类产品</th><td>添加为手动估值资产或现金/活期账户</td><td>按银行 App 定期手动更新估值或收益</td></tr></tbody></table></div><p>银行理财的公开净值披露通常存在 T+1 或 T+2 交易日滞后；净值用于估算每日持仓市值，实际申购、赎回及分红到账金额仍以银行确认单为准。</p></section>
+<section><h2>不绑网银也能看清全家庭固收与权益配比</h2><p>WorthTrail 无需登录任何银行网银或读取短信账单，所有持仓保存在本地 SwiftData 与可选私人 iCloud 中。把银行理财、定期存款、A股/港美股、公募基金和房贷放进同一账本后，可以一眼看清固收资产与权益资产的实际占比，并测算再平衡与 FIRE 进度。</p></section><section><h2>常见问题</h2><div class="faq-item"><h3>为什么同一只银行理财搜出来好几个结果，净值还不一样？</h3><p>很多理财产品会按销售渠道或起购门槛拆分 A/B/C/E 等不同份额，管理费和成立时间不同，单位净值也不同。请核对持仓凭证上的完整产品代码和最新一期净值进行匹配。</p></div><div class="faq-item"><h3>如果我买的某只小众理财或私募搜不到怎么办？</h3><p>可以使用「手动资产」记录该笔理财的本金与最新估值，同样支持打上银行账户标签、计入总资产和资产构成统计。</p></div><div class="faq-item"><h3>追踪银行理财净值需要绑定我的银行卡或登录网银吗？</h3><p>完全不需要。WorthTrail 只通过公开产品代码刷新披露的单位净值，不接触任何网银账号、密码或交易流水。</p></div></section><section><h2>延伸阅读</h2><ul><li><a href="/zh/guides/multi-account-portfolio/">把不同券商和基金平台的资产汇总到一处</a></li><li><a href="/zh/guides/investment-performance/">看清股票基金持仓、成本与交易盈亏</a></li><li><a href="/zh/guides/term-deposit-rollover/">定期存款到期提醒与续存记录</a></li></ul></section>
     <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/cn/app/id6777620163">前往 App Store 下载</a></p>
   </div>
-<p class="page-updated container-narrow">最后更新 <time datetime="2026-12-11">2026-12-11</time></p>
+<p class="page-updated container-narrow">最后更新 <time datetime="2026-12-12">2026-12-12</time></p>
 </main>
   <footer class="site-footer">
     <div class="container">

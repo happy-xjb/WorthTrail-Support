@@ -2,15 +2,25 @@
 
 # Mortgage and debt repayment tracker
 
-WorthTrail includes mortgages, loans and other liabilities in net worth. Record repayments against a debt and see how the remaining balance and any linked cash account change.
+WorthTrail tracks mortgages, auto loans, personal loans, and credit card balances directly inside net worth. Separate principal from interest, link a funding cash account, and log both scheduled and extra principal repayments.
 
-## Record principal and interest
+## Separate principal, interest and extra payments
 
-Use the lender’s statement to separate the amount that reduces your outstanding balance from interest or fees. Record manual repayments as they happen, including an extra principal payment when one appears on the statement.
+Using your lender’s statement, split each payment into principal reduction (which lowers the remaining debt balance) and interest or fees. When you make an extra principal prepayment, record it against the liability and linked cash account so both remaining debt and net worth update accurately.
 
-## Plan a recurring repayment
+## Schedule recurring repayments
 
-Set up an automatic repayment record with the relevant debt and cash account. Review upcoming deductions and estimated cash shortfalls in Overview. The lender handles the actual payment.
+Configure a recurring repayment plan tied to a liability and cash account. WorthTrail tracks upcoming deductions in Overview and flags projected cash shortfalls before the due date. Your lender processes the actual bank debit.
+
+## Frequently asked questions
+
+### How do liabilities affect net worth in WorthTrail?
+
+Consolidated net worth equals total assets and cash minus all recorded liabilities, converted into your base currency using current exchange rates.
+
+### Can I track multiple mortgages or loans in different currencies?
+
+Yes. Create a separate liability entry for each loan with its own currency, balance, and optional repayment schedule.
 
 ## Related guides
 
@@ -19,4 +29,4 @@ Set up an automatic repayment record with the relevant debt and cash account. Re
 
 [Download on the App Store](https://apps.apple.com/app/id6777620163)
 
-Updated 2026-12-11
+Updated 2026-12-12

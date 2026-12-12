@@ -2,15 +2,25 @@
 
 # Net worth and portfolio tracking on Mac
 
-WorthTrail on Mac uses the same portfolio, transactions and planning workflows as the iPhone and iPad apps in a compact window. Review holdings, export reports and optionally sync with your private iCloud.
+WorthTrail runs natively on macOS with the same holdings, P&L calendar, dividend, FIRE, and reporting workflows as iPhone and iPad—plus a built-in loopback MCP server for local AI workflows.
 
-## Follow the same ledger on multiple devices
+## Private iCloud sync or standalone Mac ledger
 
-Use the same Apple Account and enable iCloud sync in WorthTrail if you want the ledger on your Mac, iPhone and iPad. You can also keep an independent local ledger on one device.
+Sign in with the same Apple Account and enable iCloud sync to keep your Mac, iPhone, and iPad synchronized via your personal Apple CloudKit private database with no developer server. You can also leave sync off to keep a standalone local ledger on your Mac.
 
-## Connect a local client if needed
+## Local loopback MCP and spreadsheet exports
 
-Mac can run the built-in local MCP server for supported clients. Set permissions in Agent Access and review write previews before approval. The portfolio features also work independently of an AI client.
+Mac makes it convenient to import brokerage CSVs, reconcile statements, and export Excel (`.xlsx`) or PDF reports. When enabled in Agent Access, the built-in MCP server listens on Mac loopback (`http://127.0.0.1:47821/mcp`) so local Claude Code or Codex clients can query holdings and preview up to 100 transactions per batch without opening a network port. All portfolio features work independently without AI.
+
+## Frequently asked questions
+
+### If I unlock WorthTrail Pro on iPhone, do I need to pay again on Mac?
+
+No. Pro purchases are shared across your iPhone, iPad, and Mac under the same Apple Account via Restore Purchases.
+
+### What macOS version does WorthTrail require?
+
+WorthTrail requires macOS 14 or later (and iOS/iPadOS 17 or later on iPhone and iPad).
 
 ## Related guides
 
@@ -20,4 +30,4 @@ Mac can run the built-in local MCP server for supported clients. Set permissions
 
 [Download on the App Store](https://apps.apple.com/app/id6777620163)
 
-Updated 2026-12-11
+Updated 2026-12-12

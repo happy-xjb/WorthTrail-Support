@@ -2,15 +2,25 @@
 
 # Options tracking and stock split adjustments
 
-WorthTrail tracks option positions and their contract details alongside stock holdings. For supported stock corporate actions, a split or reverse split can be reviewed and recorded as a holding adjustment.
+WorthTrail tracks option contracts alongside stock holdings in one ledger, supporting close and expiration fees as well as stock split and reverse-split adjustments that preserve total cost basis.
 
-## Record an option contract
+## Record option contracts and expirations
 
-Check the underlying, call or put, strike, expiry and contract multiplier. Use the actual contract terms and execution price. Quote availability depends on the provider and the contract.
+Specify the underlying symbol, call or put type, strike price, expiration date, and contract multiplier (such as 100 for standard U.S. equity options) along with execution price and fees. When closing positions or recording an option expiration, include any closing or expiration fees so realized P&L stays accurate. Live quote availability depends on the enabled provider and contract.
 
-## Review a split or reverse split
+## Apply stock splits without distorting cost basis
 
-Check the ratio and effective date before applying the adjustment. A split changes share count and per-share cost while leaving total cost unchanged. If a recurring plan buys a fixed number of shares, review its next order quantity separately.
+A split (such as 10-for-1) or reverse split updates share count and per-share cost proportionally while leaving total cost basis unchanged. Review the ratio and effective date before applying an adjustment, and check any fixed-share recurring investment plan to see if its next share quantity should be updated.
+
+## Frequently asked questions
+
+### Does a stock split change my total cost basis?
+
+No. A split or reverse split adjusts share quantity and per-share average cost proportionally while keeping total invested cost unchanged.
+
+### Can I record fees when an option expires or is closed?
+
+Yes. WorthTrail supports recording fees on single closes, batch closes, and option expirations—including through local MCP tools.
 
 ## Related guides
 
@@ -19,4 +29,4 @@ Check the ratio and effective date before applying the adjustment. A split chang
 
 [Download on the App Store](https://apps.apple.com/app/id6777620163)
 
-Updated 2026-12-11
+Updated 2026-12-12

@@ -40,12 +40,14 @@ class TextReader(HTMLParser):
         self.parts = []
 
     def handle_starttag(self, tag, attrs):
-        if tag in ("p", "li", "h2", "h3", "pre", "section"):
+        if tag in ("p", "li", "h2", "h3", "pre", "section", "tr"):
             self.parts.append("\n")
 
     def handle_endtag(self, tag):
-        if tag in ("p", "li", "pre", "h2", "h3"):
+        if tag in ("p", "li", "pre", "h2", "h3", "tr"):
             self.parts.append("\n")
+        elif tag in ("th", "td"):
+            self.parts.append(" | ")
 
     def handle_data(self, data):
         self.parts.append(data)

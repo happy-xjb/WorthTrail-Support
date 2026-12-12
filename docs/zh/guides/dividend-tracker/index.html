@@ -50,7 +50,52 @@
         "@id": "https://worthtrail.app/#application"
       },
       "datePublished": "2026-12-11",
-      "dateModified": "2026-12-11"
+      "dateModified": "2026-12-12"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "能自动扣除美股或港股的股息预扣税吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以在记录分红时填写实际预扣税或直接按券商结单的税后到账金额核对，月度与年度统计均以税后实收口径展示。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "多币种股票和 ETF 的分红如何汇总？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "每笔分红按持仓原币种记录，汇总视图会按汇率自动折算为你的主币种，方便统一查看月度被动收入。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "定期存款利息也能和股息一起看吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以。在 FIRE 与被动收入统计中，可将常规股票/ETF 股息与符合条件的定期存款利息一并纳入支出覆盖率测算。"
+          }
+        }
+      ],
+      "@id": "https://worthtrail.app/zh/guides/dividend-tracker/#page",
+      "url": "https://worthtrail.app/zh/guides/dividend-tracker/",
+      "name": "分红追踪与股息日历 | WorthTrail",
+      "description": "按月查看股票和 ETF 已收与预计分红、税后股息收入、除息日和到账日。",
+      "inLanguage": "zh-Hans",
+      "isPartOf": {
+        "@id": "https://worthtrail.app/#website"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      },
+      "breadcrumb": {
+        "@id": "https://worthtrail.app/zh/guides/dividend-tracker/#breadcrumbs"
+      },
+      "datePublished": "2026-12-11",
+      "dateModified": "2026-12-12"
     },
     {
       "@type": "BreadcrumbList",
@@ -75,25 +120,6 @@
         }
       ],
       "@id": "https://worthtrail.app/zh/guides/dividend-tracker/#breadcrumbs"
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://worthtrail.app/zh/guides/dividend-tracker/#page",
-      "url": "https://worthtrail.app/zh/guides/dividend-tracker/",
-      "name": "分红追踪与股息日历 | WorthTrail",
-      "description": "按月查看股票和 ETF 已收与预计分红、税后股息收入、除息日和到账日。",
-      "inLanguage": "zh-Hans",
-      "isPartOf": {
-        "@id": "https://worthtrail.app/#website"
-      },
-      "about": {
-        "@id": "https://worthtrail.app/#application"
-      },
-      "breadcrumb": {
-        "@id": "https://worthtrail.app/zh/guides/dividend-tracker/#breadcrumbs"
-      },
-      "datePublished": "2026-12-11",
-      "dateModified": "2026-12-11"
     }
   ]
 }</script>
@@ -148,13 +174,13 @@
 <main>
   <header class="hero"><div class="hero-compact">
     <h1>分红追踪与股息日历</h1>
-    <p class="lead">WorthTrail 可集中追踪不同券商的股票和 ETF 分红。股息日历区分除息日和到账日，月度统计将已收分红与预计分红分开。</p>
+    <p class="lead">WorthTrail 可集中追踪不同券商的股票和 ETF 分红。股息日历区分除息日和到账日，月度统计将已收分红与预计分红分开，无需绑定券商账号。</p>
   </div></header>
-  <div class="page-sections container-narrow"><section><h2>查看哪一天预计到账</h2><p>对数据源覆盖的持仓，在完整日历查看即将到来的派息及历史记录。预计金额取决于派息资料与持股数量。缺少记录或实际到账不一致时，可以按券商对账单手动记录或核对。</p></section>
-<section><h2>关注实际到手的股息</h2><p>记录到账金额与预扣税，比较每月税后收入。分红页还能查看收入集中在哪些持仓。常规股息和符合条件的定期存款利息可计入 FIRE 的被动收入测算。</p></section><section><h2>延伸阅读</h2><ul><li><a href="/zh/guides/fire-planning/">FIRE 财务自由计算器</a></li><li><a href="/zh/guides/investment-performance/">看清股票基金持仓、成本与交易盈亏</a></li></ul></section>
+  <div class="page-sections container-narrow"><section><h2>按除息日与到账日查看股息日历</h2><p>对数据源覆盖的美股、港股、A股、台股及全球股票与 ETF，在完整股息日历中可查看即将到来的除息日、派息日与历史分红。预计金额依据公开派息资料与除息日持股数量估算。</p><p>不同券商或数据源的披露时间可能存在差异；如某只标的缺少公开派息记录或实际到账金额不同，可依据券商结单手动录入或核对。</p></section>
+<section><h2>记录税后实际到手股息与集中度</h2><p>录入派息时可分别记录税前金额、预扣税（如美股股息税或港股红利税）与实际入账现金账户，按月、按年对比真实税后被动收入。</p><ul><li><strong>已收与预计分离</strong>：月度统计清晰区分已入账分红与尚未派发的预计分红，避免高估当年现金流。</li><li><strong>持仓集中度分析</strong>：直观展示哪些股票或 ETF 贡献了主要股息，便于控制单一高息标的的集中风险。</li><li><strong>联动 FIRE 测算</strong>：常规股息可与符合条件的定期存款利息一并计入 FIRE 被动收入覆盖率。</li></ul></section><section><h2>常见问题</h2><div class="faq-item"><h3>能自动扣除美股或港股的股息预扣税吗？</h3><p>可以在记录分红时填写实际预扣税或直接按券商结单的税后到账金额核对，月度与年度统计均以税后实收口径展示。</p></div><div class="faq-item"><h3>多币种股票和 ETF 的分红如何汇总？</h3><p>每笔分红按持仓原币种记录，汇总视图会按汇率自动折算为你的主币种，方便统一查看月度被动收入。</p></div><div class="faq-item"><h3>定期存款利息也能和股息一起看吗？</h3><p>可以。在 FIRE 与被动收入统计中，可将常规股票/ETF 股息与符合条件的定期存款利息一并纳入支出覆盖率测算。</p></div></section><section><h2>延伸阅读</h2><ul><li><a href="/zh/guides/fire-planning/">FIRE 财务自由计算器</a></li><li><a href="/zh/guides/investment-performance/">看清股票基金持仓、成本与交易盈亏</a></li></ul></section>
     <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/cn/app/id6777620163">前往 App Store 下载</a></p>
   </div>
-<p class="page-updated container-narrow">最后更新 <time datetime="2026-12-11">2026-12-11</time></p>
+<p class="page-updated container-narrow">最后更新 <time datetime="2026-12-12">2026-12-12</time></p>
 </main>
   <footer class="site-footer">
     <div class="container">

@@ -50,7 +50,44 @@
         "@id": "https://worthtrail.app/#application"
       },
       "datePublished": "2026-12-11",
-      "dateModified": "2026-12-11"
+      "dateModified": "2026-12-12"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does screenshot OCR upload my brokerage screenshots to a cloud server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Screenshot recognition runs locally on your Apple device and never uploads images to a developer server."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is CSV and screenshot import included in the free plan?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. All features—including screenshot OCR and CSV import—are available in the free tier within the 10-item limit."
+          }
+        }
+      ],
+      "@id": "https://worthtrail.app/guides/screenshot-csv-import/#page",
+      "url": "https://worthtrail.app/guides/screenshot-csv-import/",
+      "name": "Import portfolio holdings from screenshots or CSV | WorthTrail",
+      "description": "Use on-device OCR or a holdings CSV to add positions, then review symbols, quantities and costs before saving.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://worthtrail.app/#website"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      },
+      "breadcrumb": {
+        "@id": "https://worthtrail.app/guides/screenshot-csv-import/#breadcrumbs"
+      },
+      "datePublished": "2026-12-11",
+      "dateModified": "2026-12-12"
     },
     {
       "@type": "BreadcrumbList",
@@ -75,25 +112,6 @@
         }
       ],
       "@id": "https://worthtrail.app/guides/screenshot-csv-import/#breadcrumbs"
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://worthtrail.app/guides/screenshot-csv-import/#page",
-      "url": "https://worthtrail.app/guides/screenshot-csv-import/",
-      "name": "Import portfolio holdings from screenshots or CSV | WorthTrail",
-      "description": "Use on-device OCR or a holdings CSV to add positions, then review symbols, quantities and costs before saving.",
-      "inLanguage": "en",
-      "isPartOf": {
-        "@id": "https://worthtrail.app/#website"
-      },
-      "about": {
-        "@id": "https://worthtrail.app/#application"
-      },
-      "breadcrumb": {
-        "@id": "https://worthtrail.app/guides/screenshot-csv-import/#breadcrumbs"
-      },
-      "datePublished": "2026-12-11",
-      "dateModified": "2026-12-11"
     }
   ]
 }</script>
@@ -148,13 +166,13 @@
 <main>
   <header class="hero"><div class="hero-compact">
     <h1>Import portfolio holdings from screenshots or CSV</h1>
-    <p class="lead">WorthTrail can import current holdings from a brokerage screenshot with on-device OCR or from a CSV. Review which holdings were recognized and correct the fields before adding them to your ledger.</p>
+    <p class="lead">Set up a multi-broker portfolio without sharing bank credentials. WorthTrail imports current holdings via on-device screenshot OCR or column-mapped CSV files, letting you review every symbol, quantity, and cost before saving.</p>
   </div></header>
-  <div class="page-sections container-narrow"><section><h2>Prepare a holdings snapshot</h2><p>Use a readable screenshot or a CSV with the fields expected by the import guide. Check symbol and market, quantity, currency and cost. Positions with the same symbol at two brokers should retain their separate account tags.</p></section>
-<section><h2>Distinguish holdings from fills</h2><p>A holdings import starts from the positions on the statement date. Dated purchases, sales and fees belong in transaction history. If you plan to backfill those entries, choose an opening position first so the same units are not counted twice.</p></section><section><h2>Related guides</h2><ul><li><a href="/guides/bulk-investment-transactions/">Enter a statement of historical trades in one reviewed batch</a></li><li><a href="/guides/multi-account-portfolio/">See holdings across brokers alongside cash and debt</a></li></ul></section>
+  <div class="page-sections container-narrow"><section><h2>Choose the right import method</h2><div class="table-wrap"><table><thead><tr><th scope="col">Method</th><th scope="col">Best for</th><th scope="col">Privacy &amp; review</th></tr></thead><tbody><tr><th scope="row">Screenshot OCR</th><td>Quickly importing a brokerage app’s holdings screen on iPhone, iPad, or Mac</td><td>Runs 100% on-device; images are never sent to a developer server. Review and edit every row before saving</td></tr><tr><th scope="row">Holdings CSV</th><td>Importing a spreadsheet or broker holdings export</td><td>Map columns with local number/currency preview and confirm before importing</td></tr><tr><th scope="row">Historical statements (MCP)</th><td>Reconstructing dated buys, sells, fees, and cash movements</td><td>Prepare up to 100 rows per batch in a local MCP client and approve the preview</td></tr></tbody></table></div></section>
+<section><h2>Avoid double-counting when importing</h2><ol><li>Verify ticker symbol, exchange market, share count, currency, and cost basis in the preview screen.</li><li>Tag holdings by broker if you hold the same ETF in two accounts with different costs.</li><li>Treat screenshot and CSV imports as point-in-time holdings snapshots. If you later backfill historical trades, start from opening balances rather than stacking past buys on top of today’s snapshot.</li></ol></section><section><h2>Frequently asked questions</h2><div class="faq-item"><h3>Does screenshot OCR upload my brokerage screenshots to a cloud server?</h3><p>No. Screenshot recognition runs locally on your Apple device and never uploads images to a developer server.</p></div><div class="faq-item"><h3>Is CSV and screenshot import included in the free plan?</h3><p>Yes. All features—including screenshot OCR and CSV import—are available in the free tier within the 10-item limit.</p></div></section><section><h2>Related guides</h2><ul><li><a href="/guides/bulk-investment-transactions/">Enter a statement of historical trades in one reviewed batch</a></li><li><a href="/guides/multi-account-portfolio/">See holdings across brokers alongside cash and debt</a></li></ul></section>
     <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163">Download on the App Store</a></p>
   </div>
-<p class="page-updated container-narrow">Updated <time datetime="2026-12-11">2026-12-11</time></p>
+<p class="page-updated container-narrow">Updated <time datetime="2026-12-12">2026-12-12</time></p>
 </main>
   <footer class="site-footer">
     <div class="container">

@@ -72,6 +72,6 @@ Sim. Pode exportar cópias de segurança locais encriptadas com palavra-passe (e
 
 ## Que plataformas são suportadas?
 
-O WorthTrail está disponível para iPhone, iPad e Mac na [Apple App Store](https://apps.apple.com/app/id6777620163) em mais de 45 idiomas. De momento não estão disponíveis versões Android nem web.
+O WorthTrail está disponível para iPhone, iPad e Mac na [Apple App Store](https://apps.apple.com/app/id6777620163) em 44 idiomas. De momento não estão disponíveis versões Android nem web.
 
-Atualizado em 2026-12-11
+Atualizado em 2026-12-12

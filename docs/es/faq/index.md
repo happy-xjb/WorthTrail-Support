@@ -72,6 +72,6 @@ Sí. Puedes exportar copias de seguridad locales cifradas con contraseña (y res
 
 ## ¿En qué plataformas está disponible?
 
-WorthTrail está disponible en iPhone, iPad y Mac mediante el [Apple App Store](https://apps.apple.com/app/id6777620163) en más de 45 idiomas. Actualmente no dispone de versión Android ni web.
+WorthTrail está disponible en iPhone, iPad y Mac mediante el [Apple App Store](https://apps.apple.com/app/id6777620163) en 44 idiomas. Actualmente no dispone de versión Android ni web.
 
-Actualizado el 2026-12-11
+Actualizado el 2026-12-12

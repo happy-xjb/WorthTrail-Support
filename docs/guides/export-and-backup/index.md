@@ -2,15 +2,27 @@
 
 # Excel and PDF reports, export and backup
 
-WorthTrail exports an Excel workbook for spreadsheet analysis and a PDF report for reading or sharing. Use the in-app encrypted backup when you need a restorable copy of your ledger.
+Your financial records stay portable at all times. Export Excel (.xlsx) workbooks for custom spreadsheet analysis, generate PDF portfolio reports for archiving, and create password-encrypted local backups for full ledger recovery.
 
-## Choose an export
+## Compare export formats and backups
 
-In Settings, open the report export option and select Excel or PDF. Review the export scope and the generated file before sharing. A report may contain financial figures and holding identifiers.
+| Format | Purpose | Restorable ledger backup? |
+| --- | --- | --- |
+| Excel (.xlsx) | Custom pivot tables, tax review, and external spreadsheet analysis | No (analysis & archive) |
+| PDF report | Readable snapshot of net worth, allocation, and returns for filing or sharing | No (reading & archive) |
+| Encrypted backup | Full password-protected offline copy of your WorthTrail ledger | Yes (keep your backup password safe) |
 
-## Keep a restorable copy
+Review exported Excel or PDF files before sharing, as they may contain holding symbols and balances. Encrypted diagnostics (`.wtdiag`) are strictly for support troubleshooting and do not replace a ledger backup.
 
-Use the app’s backup and restore flow for a ledger you can recover. Keep the backup and the requested recovery information safe. A report is for review, and an encrypted support diagnostic is for troubleshooting.
+## Frequently asked questions
+
+### Can I export my data to Excel on the free plan?
+
+Yes. Excel (.xlsx), PDF reports, and password-encrypted local backups are included in the free plan with no feature paywall.
+
+### Should I still make encrypted local backups if I use iCloud sync?
+
+Private iCloud keeps your Apple devices synchronized, while periodic password-encrypted backups give you an independent offline snapshot you can restore anytime.
 
 ## Related guides
 
@@ -19,4 +31,4 @@ Use the app’s backup and restore flow for a ledger you can recover. Keep the b
 
 [Download on the App Store](https://apps.apple.com/app/id6777620163)
 
-Updated 2026-12-11
+Updated 2026-12-12

@@ -50,7 +50,52 @@
         "@id": "https://worthtrail.app/#application"
       },
       "datePublished": "2026-12-11",
-      "dateModified": "2026-12-11"
+      "dateModified": "2026-12-12"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "开启定投计划会自动从银行卡扣钱买基金吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不会。WorthTrail 不绑定银行卡也不执行真实下单，定投计划用于在你的个人账本中按周期自动记账并提醒核对。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "定投遇到节假日或实际成交价不同怎么办？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "计划记录生成后可随时打开单笔流水，按券商或基金平台的实际确认日期、成交价、份额和手续费进行修正。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "遇到股票拆股或合股，定投计划需要调整吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "按固定金额定投的计划一般不受影响；如果是按固定股数定投，拆股或合股后建议检查下一期的设定股数是否需要同步修改。"
+          }
+        }
+      ],
+      "@id": "https://worthtrail.app/zh/guides/recurring-investments/#page",
+      "url": "https://worthtrail.app/zh/guides/recurring-investments/",
+      "name": "定投计划与历史补录 | WorthTrail",
+      "description": "记录股票、ETF 和基金定投，关联扣款账户，核对计划自动记账和历史补录。",
+      "inLanguage": "zh-Hans",
+      "isPartOf": {
+        "@id": "https://worthtrail.app/#website"
+      },
+      "about": {
+        "@id": "https://worthtrail.app/#application"
+      },
+      "breadcrumb": {
+        "@id": "https://worthtrail.app/zh/guides/recurring-investments/#breadcrumbs"
+      },
+      "datePublished": "2026-12-11",
+      "dateModified": "2026-12-12"
     },
     {
       "@type": "BreadcrumbList",
@@ -75,25 +120,6 @@
         }
       ],
       "@id": "https://worthtrail.app/zh/guides/recurring-investments/#breadcrumbs"
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://worthtrail.app/zh/guides/recurring-investments/#page",
-      "url": "https://worthtrail.app/zh/guides/recurring-investments/",
-      "name": "定投计划与历史补录 | WorthTrail",
-      "description": "记录股票、ETF 和基金定投，关联扣款账户，核对计划自动记账和历史补录。",
-      "inLanguage": "zh-Hans",
-      "isPartOf": {
-        "@id": "https://worthtrail.app/#website"
-      },
-      "about": {
-        "@id": "https://worthtrail.app/#application"
-      },
-      "breadcrumb": {
-        "@id": "https://worthtrail.app/zh/guides/recurring-investments/#breadcrumbs"
-      },
-      "datePublished": "2026-12-11",
-      "dateModified": "2026-12-11"
     }
   ]
 }</script>
@@ -148,13 +174,13 @@
 <main>
   <header class="hero"><div class="hero-compact">
     <h1>定投计划与历史补录</h1>
-    <p class="lead">WorthTrail 能按计划在账本中记录股票、ETF 或基金定投。支持按金额或份额设定计划，在有可用历史行情的情况下补记过往的计划买入。</p>
+    <p class="lead">WorthTrail 能按计划在本地账本中记录股票、ETF 或基金定投。支持按固定金额或固定份额设定周期计划，并在有可用历史行情时补录过往的计划买入。</p>
   </div></header>
-  <div class="page-sections container-narrow"><section><h2>设置定投规则</h2><p>选择已有持仓、周期和固定金额或数量。关联同币种现金账户后，定投记账可同时反映扣款。实际申购或买入仍由你使用的券商、银行或基金平台办理。</p></section>
-<section><h2>补录前先对账</h2><p>检查初始持仓与已经记入的成交，避免重复补入同一笔。查看计划记录和需要处理的事项，对照确认单核对执行日期、价格和份额。</p></section><section><h2>延伸阅读</h2><ul><li><a href="/zh/guides/bulk-investment-transactions/">把历史交割单整理成一批投资交易</a></li><li><a href="/zh/guides/reminders-and-todo/">到期提醒与总览待办</a></li></ul></section>
+  <div class="page-sections container-narrow"><section><h2>设置定投规则与扣款联动</h2><ol><li>选择已有的股票、ETF 或基金持仓，设定扣款频率（如每周、双周或每月固定日期）以及每期投入的固定金额或份额。</li><li>关联同币种的现金账户后，每期定投记账可同步扣减现金余额；若预计下次扣款前现金不足，总览待办会提前提示。</li><li>WorthTrail 仅维护个人账本，实际资金扣款与份额申购仍由你使用的券商、银行或基金平台完成。</li></ol></section>
+<section><h2>历史补录与账单核对</h2><p>如果定投已持续一段时间，可利用历史补录按过往计划日期和可用历史行情生成待核对的买入记录。补录前请务必先检查初始持仓与已有流水，避免把已经计入当前持仓的份额重复叠加。</p><p>当银行或基金确认单上的实际成交日期、确认净值、申购费与计划估算存在细微偏差时，可直接按确认单修改该笔流水，保证持仓成本与份额精确。</p></section><section><h2>常见问题</h2><div class="faq-item"><h3>开启定投计划会自动从银行卡扣钱买基金吗？</h3><p>不会。WorthTrail 不绑定银行卡也不执行真实下单，定投计划用于在你的个人账本中按周期自动记账并提醒核对。</p></div><div class="faq-item"><h3>定投遇到节假日或实际成交价不同怎么办？</h3><p>计划记录生成后可随时打开单笔流水，按券商或基金平台的实际确认日期、成交价、份额和手续费进行修正。</p></div><div class="faq-item"><h3>遇到股票拆股或合股，定投计划需要调整吗？</h3><p>按固定金额定投的计划一般不受影响；如果是按固定股数定投，拆股或合股后建议检查下一期的设定股数是否需要同步修改。</p></div></section><section><h2>延伸阅读</h2><ul><li><a href="/zh/guides/bulk-investment-transactions/">把历史交割单整理成一批投资交易</a></li><li><a href="/zh/guides/reminders-and-todo/">到期提醒与总览待办</a></li></ul></section>
     <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/cn/app/id6777620163">前往 App Store 下载</a></p>
   </div>
-<p class="page-updated container-narrow">最后更新 <time datetime="2026-12-11">2026-12-11</time></p>
+<p class="page-updated container-narrow">最后更新 <time datetime="2026-12-12">2026-12-12</time></p>
 </main>
   <footer class="site-footer">
     <div class="container">
