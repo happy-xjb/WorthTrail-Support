@@ -1,14 +1,14 @@
 [HTML](https://worthtrail.app/nl/guides/codex-investment-tracking/)
 
-# Aandelen- en fondstransacties boeken met Codex
+# Aandelen- en fondstransacties vastleggen met Codex
 
-Een lokale Codex-client kan WorthTrail over Streamable HTTP lezen en transactie-invoer voorbereiden. Gebruik een computer met toegang tot het Mac-loopback-eindpunt of tot de actieve privénetwerksessie van iPhone of iPad.
+Een lokale Codex-client kan WorthTrail uitlezen via Streamable HTTP en transactieboekingen voorbereiden. Gebruik een computer met toegang tot het Mac-loopback-eindpunt of tot de actieve lokale netwerksessie op je iPhone of iPad.
 
-## Configureer Codex op uw computer
+## Codex op je computer configureren
 
-- Open Agenttoegang in WorthTrail. Kopieer het eindpunt en plaats het token ervan in de omgevingsvariabele `WORTHTRAIL_MCP_TOKEN` die beschikbaar is voor uw Codex proces.
-- Voeg het volgende toe aan uw Codex gebruikersconfiguratie (`~/.codex/config.toml`). Voor een iPhone of iPad gebruikt u het weergegeven adres in plaats van localhost. Bewaar de inloggegevens op uw computer.
-- Open een lokale Codex sessie en vink `codex mcp list` aan. Vraag het om posities en hun valuta op te sommen voordat u iets opneemt.
+- Open Agenttoegang in WorthTrail. Kopieer het eindpunt en zet het token in de omgevingsvariabele `WORTHTRAIL_MCP_TOKEN` zodat je Codex-proces erbij kan.
+- Voeg het onderstaande blok toe aan je Codex-gebruikersconfiguratie (`~/.codex/config.toml`). Gebruik voor een iPhone of iPad het daar getoonde adres in plaats van localhost. Bewaar toegangsgegevens op je eigen computer.
+- Start een lokale Codex-sessie en controleer `codex mcp list`. Laat eerst alle posities en hun valuta's opvragen voordat je iets vastlegt.
 
 ````
 [mcp_servers.worthtrail]
@@ -16,30 +16,30 @@ url = "http://127.0.0.1:47821/mcp"
 bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"
 ````
 
-## Bekijk een voorbeeld van een terugbetaling van een fonds
+## Voorvertoning van een fondsverkoop
 
-Vraag 'Verbind deze verklaring met mijn fonds onder Broker B. Bekijk een voorbeeld van de terugbetaling van 50 eenheden tegen 1.20, vergoeding 0.50, in de valuta van het fonds.' Codex levert de overeenkomende ID aan `record_sell`. Controleer de uitvoeringsdatum en resterende eenheden. Zorg ervoor dat opnemen is ingeschakeld, keur het voorbeeld goed en vraag Codex om de opgeslagen rij te verifiëren.
+Vraag bijvoorbeeld: „Koppel dit afschrift aan mijn fonds bij Broker B. Toon een voorvertoning voor de verkoop van 50 participaties tegen 1,20, kosten 0,50, in de valuta van het fonds.” Codex geeft de gekoppelde ID door aan `record_sell`. Controleer de uitvoeringsdatum en de resterende participaties. Met vastleggen ingeschakeld keur je de voorvertoning goed en laat je Codex de opgeslagen regel controleren.
 
-Voor een lokaal overzichtsbestand verleent u de clienttoepassing alleen toegang tot het relevante bestand. Vraag om een concept van dubbelzinnige rijen voordat u schrijfoproepen verzendt. [Codex MCP configuratie](https://developers.openai.com/codex/mcp/).
+Geef de client bij een lokaal afschriftbestand alleen toegang tot dat specifieke bestand en vraag eerst om een concept van onduidelijke regels voordat je schrijfopdrachten verstuurt. [Codex MCP-configuratie](https://developers.openai.com/codex/mcp/).
 
 ## Veelgestelde vragen
 
-### Geeft het verbinden van Codex handelsautoriteit?
+### Krijgt Codex hiermee handelsbevoegdheid?
 
-Het kan uw WorthTrail grootboek opvragen en, als opnemen is ingeschakeld, bijwerken. De service heeft geen inloggegevens voor makelaardij.
+Codex kan je WorthTrail-logboek opvragen en, als vastleggen is ingeschakeld, bijwerken. De dienst beschikt niet over inloggegevens van je broker.
 
-### Waarom is een bevestigd gesprek verlopen?
+### Waarom is een bevestigde aanroep verlopen?
 
-Controleer de huidige sessie en het token. Vraag een nieuwe preview aan, bekijk de rijen opnieuw en verzend de nieuwe code met ongewijzigde argumenten.
+Controleer de actieve sessie en het huidige token. Vraag een nieuwe voorvertoning op, controleer de regels opnieuw en verstuur de nieuwe code met ongewijzigde parameters.
 
-Native transactiebatches zijn in 1.4.64 op de Mac aangekomen. iPhone en iPad LAN-sessies zijn aangekomen in 1.4.65. Regels gecontroleerd aan de hand van 1.4.69.
+Native transactiebatches verschenen op de Mac in 1.4.64; LAN-sessies op iPhone en iPad volgden in 1.4.65. Regels gecontroleerd voor 1.4.69.
 
-## Gerelateerde handleidingen
+## Gerelateerde gidsen
 
 - [Vermogen opvragen en beleggingstransacties vastleggen](https://worthtrail.app/nl/mcp/)
 - [Aandelen- en fondstransacties vastleggen met een AI-assistent](https://worthtrail.app/nl/guides/ai-investment-tracker/)
-- [Transacties uit een rekeningoverzicht in één keer invoeren](https://worthtrail.app/nl/guides/bulk-investment-transactions/)
-- [Beleggingstransacties en geldmutaties](https://worthtrail.app/nl/mcp/tools/transactions/)
+- [Een afschrift met historische transacties in één gecontroleerde batch vastleggen](https://worthtrail.app/nl/guides/bulk-investment-transactions/)
+- [Beleggingstransacties en geldrekeningen](https://worthtrail.app/nl/mcp/tools/transactions/)
 
 [Download in de App Store](https://apps.apple.com/app/id6777620163)
 

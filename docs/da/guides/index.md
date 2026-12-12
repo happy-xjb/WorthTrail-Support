@@ -7,14 +7,14 @@ Se, hvordan du registrerer investeringer, gennemgår afkast og forbinder en AI-k
 ## Vejledninger efter emne
 
 - [Registrer aktie- og fondshandler med en AI-assistent](https://worthtrail.app/da/guides/ai-investment-tracker/)
-- [Registrer handlerne fra et kontoudtog samlet](https://worthtrail.app/da/guides/bulk-investment-transactions/)
-- [Få overblik over beholdninger, kontosaldi og gæld på tværs af konti](https://worthtrail.app/da/guides/multi-account-portfolio/)
-- [Forstå ændringer i beholdninger og afkast](https://worthtrail.app/da/guides/investment-performance/)
-- [Se porteføljen og registrer handler med Claude Code](https://worthtrail.app/da/guides/claude-mcp-net-worth-tracker/)
-- [Registrer aktie- og fondshandler med Codex](https://worthtrail.app/da/guides/codex-investment-tracking/)
-- [Før regnskab med investeringer uden at forbinde banken](https://worthtrail.app/da/guides/no-bank-login-net-worth-tracker/)
+- [Indtast et kontoudtog med historiske handler i én gennemgået batch](https://worthtrail.app/da/guides/bulk-investment-transactions/)
+- [Se beholdninger hos flere mæglere samlet med kontanter og gæld](https://worthtrail.app/da/guides/multi-account-portfolio/)
+- [Forstå, hvad der ændrede dine beholdninger og dit afkast](https://worthtrail.app/da/guides/investment-performance/)
+- [Brug Claude Code til at læse din portefølje og registrere en handel](https://worthtrail.app/da/guides/claude-mcp-net-worth-tracker/)
+- [Registrer aktie- og fondstransaktioner med Codex](https://worthtrail.app/da/guides/codex-investment-tracking/)
+- [Før en personlig investeringsjournal uden at forbinde din bank](https://worthtrail.app/da/guides/no-bank-login-net-worth-tracker/)
 
-## Relaterede vejledninger
+## Relaterede guides
 
 - [Se din formue og registrer handler](https://worthtrail.app/da/mcp/)
 - [Ofte stillede spørgsmål](https://worthtrail.app/da/faq/)
@@ -24,4 +24,4 @@ Se, hvordan du registrerer investeringer, gennemgår afkast og forbinder en AI-k
 
 [Hent i App Store](https://apps.apple.com/app/id6777620163)
 
-Opdateret 2026-12-11
+Opdateret 2026-12-12

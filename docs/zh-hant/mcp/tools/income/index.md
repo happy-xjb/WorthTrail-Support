@@ -306,7 +306,7 @@
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
 | --- | --- | --- |
 | `default_id` | string 必填 | 用於預設規則的標籤 ID，或 untagged。從 get_dividend_settings 獲取。 |
-| `cash_accounts` | object 可選 | 幣別程式碼對應同幣別現金帳戶 ID。null 清除該幣別關聯，省略的幣別保留原帳戶。 additionalProperties = {"type": ["string", "null"]} |
+| `cash_accounts` | object 可選 | 幣別代碼對應同幣別現金帳戶 ID。null 清除該幣別關聯，省略的幣別保留原帳戶。 additionalProperties = {"type": ["string", "null"]} |
 | `receipt_method` | string 可選 |  cash · reinvested |
 | `update_existing_records` | boolean 可選 | 按原稅率記帳的已有記錄也重新計算，預設 false。 |
 | `withholding_rate` | number | null 可選 | 稅率以小數表示，null 表示不預扣。 maximum = 1 / minimum = 0 |

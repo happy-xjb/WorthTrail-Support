@@ -79,7 +79,7 @@ http_headers = { Authorization = "Bearer YOUR_KEYCHAIN_TOKEN" }
 
 ### 保有資産とパフォーマンスの読み取り
 
-- 現在の純資産、総資産、負債、取得原価、前日比（`get_net_worth`）
+- 現在の純資産、総資産、負債、取得金額、前日比（`get_net_worth`）
 - 株式・ETF・暗号資産・オプション・定期預金・手動資産の保有状況と負債一覧（`list_positions`、`list_liabilities`）
 - 過去のスナップショットと日次保有内訳（`get_snapshots`、`get_snapshot_detail`）
 - 期間パフォーマンス、資金加重リターン曲線、銘柄別の日次損益（`get_performance`、`get_daily_earnings`）

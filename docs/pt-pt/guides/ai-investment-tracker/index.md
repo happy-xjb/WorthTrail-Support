@@ -1,41 +1,41 @@
 [HTML](https://worthtrail.app/pt-pt/guides/ai-investment-tracker/)
 
-# Registar operações sobre ações e fundos com um assistente de IA
+# Registar operações de ações e fundos com um assistente de IA
 
-Diga a um assistente ligado o que comprou ou vendeu. WorthTrail encontra o efeito no seu diário de investimento e devolve uma visualização. Você decide se quer gravá-lo. A participação resultante fica ao lado do seu dinheiro, depósitos e dívidas no capital próprio.
+Indique a um assistente ligado o que comprou ou vendeu. O WorthTrail calcula o impacto no seu diário de investimento e devolve uma pré-visualização. Cabe-lhe decidir se pretende registar a operação. A posição atualizada surge junto das suas contas de numerário, depósitos a prazo e dívidas no património líquido.
 
-## Comece pela confirmação da negociação
+## Começar pela nota de execução
 
-Para uma compra de ações necessita da posição de investimento, data da negociação e quantidade de ações. Inclua o preço de enchimento e a comissão para acompanhar o custo. Para um fundo de investimento, utilize as unidades confirmadas e NAV na confirmação. Um valor debitado apenas ao seu banco pode incluir uma taxa ou cobrir uma encomenda ainda a aguardar alocação.
+Para uma compra de ações, precisa da posição, da data da operação e do número de títulos. Inclua o preço de execução e a comissão para acompanhar o preço de custo. Num fundo de investimento, utilize as unidades confirmadas e o valor patrimonial líquido (NAV) de execução constantes da confirmação. Um simples débito bancário pode incluir comissões ou corresponder a uma ordem ainda por liquidar.
 
-## De uma sentença a uma negociação registada
+## De uma frase a uma operação registada
 
-- Active Acesso de agentes em WorthTrail e ligue o seu cliente. Peça para listar as posições. Combine o símbolo, a moeda e a etiqueta da conta. Se se tratar de uma nova participação, estabeleça primeiro a sua posição de abertura.
-- Para uma posição USD existente, tente "Registar a minha compra de 2 de junho de 10 ações a $125, com uma comissão de $1. Mostre-me primeiro a antevisão." O agente utiliza o `record_buy` com o seu ID de participação, quantidade, preço, taxa e data. Uma conta em dinheiro vinculada deve estar em USD.
-- Verifique o aumento de 10 ações e a taxa. Com ações ordinárias e liquidação vinculada, a saída de caixa é de $1,251. Aprove na conversa. A aplicação cliente repete a chamada com o código de confirmação. Verifique a entrada com `list_transactions`.
+- Ative o Acesso de agentes no WorthTrail e ligue o seu cliente. Peça-lhe para listar as posições e confirme o símbolo, a moeda e a etiqueta de conta. Se for uma posição nova, crie primeiro a posição inicial.
+- Para uma posição existente em USD, experimente: «Registe a minha compra de 2 de junho de 10 ações a 125 $, com 1 $ de comissão. Mostre primeiro a pré-visualização.» O agente utiliza `record_buy` com o ID da posição, quantidade, preço, comissão e data. Uma conta de numerário associada tem de estar em USD.
+- Verifique o acréscimo de 10 ações e a comissão. Em ações ordinárias com liquidação associada, a saída de numerário é de 1 251 $. Aprove na conversa e o cliente repete a chamada com o código de confirmação. Confira o registo com `list_transactions`.
 
-## Uma compra de unidades de participação de fundo e resgate
+## Subscrição e resgate de um fundo
 
-Para um fundo CNY existente, “Subscrever 800 unidades confirmadas em NAV 1.25, com uma taxa de ¥2” mapeia para `record_buy`. “Resgatar 300 unidades em NAV 1.30, taxa ¥1” mapeia para `record_sell`. Forneça as datas reais de execução. Reveja-os separadamente ou solicite uma visualização em lote. A venda requer unidades suficientes à data da negociação.
+Num fundo existente em CNY, «Subscreva 800 unidades confirmadas a um NAV de 1,25, com 2 ¥ de comissão» corresponde a `record_buy`. «Resgate 300 unidades a um NAV de 1,30, comissão de 1 ¥» corresponde a `record_sell`. Indique as datas reais de execução. Pode revê-las separadamente ou pedir uma única pré-visualização em lote. Para vender, é necessário dispor de unidades suficientes na data da operação.
 
 ## Perguntas frequentes
 
-### O meu assistente pode ler uma captura de ecrã?
+### O meu assistente consegue ler uma captura de ecrã?
 
-Isto depende da aplicação cliente e do formato do ficheiro. Peça para extrair uma tabela de rascunho e sinalizar campos ilegíveis. WorthTrail MCP recebe argumentos estruturados. O importador separado de capturas de ecrã no dispositivo da aplicação cria acervos.
+Depende do cliente e do formato do ficheiro. Peça-lhe para extrair uma tabela de rascunho e assinalar os campos pouco legíveis. O WorthTrail MCP recebe parâmetros estruturados; para criar posições diretamente a partir de imagens, a aplicação dispõe de um importador local de capturas de ecrã no próprio dispositivo.
 
-### Ele faz um pedido ao vivo?
+### Isto envia uma ordem real para o mercado?
 
-Não. A alteração atualiza o seu livro de registo pessoal. As cotações podem ser atualizadas de forma independente. O login do corretor e a ligação de encaminhamento de encomendas estão fora deste fluxo de trabalho.
+Não. A alteração atualiza apenas o seu registo pessoal. As cotações atualizam-se de forma independente. Inícios de sessão em corretoras e envio de ordens não fazem parte deste fluxo.
 
-Os lotes de transações nativas chegaram ao Mac em 1.4.64. As sessões LAN iPhone e iPad chegaram às 1.4.65. Regras verificadas em 1.4.69.
+Os lotes nativos de transações chegaram ao Mac na versão 1.4.64 e as sessões em rede local no iPhone e iPad na 1.4.65. Regras verificadas para 1.4.69.
 
 ## Guias relacionados
 
 - [Consultar o património e registar operações de investimento](https://worthtrail.app/pt-pt/mcp/)
-- [Registar em lote as operações de um extrato da corretora](https://worthtrail.app/pt-pt/guides/bulk-investment-transactions/)
-- [Compreender a evolução das posições e da rendibilidade](https://worthtrail.app/pt-pt/guides/investment-performance/)
-- [Operações de investimento e movimentos de numerário](https://worthtrail.app/pt-pt/mcp/tools/transactions/)
+- [Introduzir um extrato de operações históricas num único lote revisto](https://worthtrail.app/pt-pt/guides/bulk-investment-transactions/)
+- [Compreender o que alterou as suas posições e a sua rentabilidade](https://worthtrail.app/pt-pt/guides/investment-performance/)
+- [Transações de investimento e contas de numerário](https://worthtrail.app/pt-pt/mcp/tools/transactions/)
 - [Histórico de versões](https://worthtrail.app/pt-pt/changelog/)
 
 [Descarregar na App Store](https://apps.apple.com/app/id6777620163)

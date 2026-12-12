@@ -1,31 +1,31 @@
 {
   "guides/ai-investment-tracker": {
-    "title": "Kirjaa osake- ja rahastokaupat tekoälyavustajalla | WorthTrail",
-    "h1": "Kirjaa osake- ja rahastokaupat tekoälyavustajalla",
-    "description": "Muuta kauppa omin sanoin portfoliomerkinnäksi. Yhdistä sijoitusasema, sekkiosuudet, palkkiot ja käteissuoritus ja hyväksy sitten asiakkaasi MCP kirjoitus.",
-    "lead": "Kerro yhdistetylle avustajalle, mitä ostit tai myit. WorthTrail löytää vaikutuksen sijoituspäiväkirjaasi ja palauttaa esikatselun. Sinä päätät, tallennatko sen. Tuloksena oleva omistus on käteisen, talletusten ja nettovarallisuuden rinnalla.",
+    "title": "Tekoälypohjainen sijoitusten seuranta osakkeille ja rahastoille",
+    "h1": "Kirjaa osake- ja rahastokaupat tekoälyavustajan avulla",
+    "description": "Muunna omin sanoin kerrottu kauppa salkkukirjaukseksi. Yhdistä omistus, tarkista määrä, kulut ja kassatili, ja hyväksy kirjaus MCP-asiakkaassa.",
+    "lead": "Kerro yhdistetylle avustajalle, mitä ostit tai myit. WorthTrail laskee vaikutuksen sijoituspäiväkirjaasi ja palauttaa esikatselun. Sinä päätät, tallennetaanko kirjaus. Päivitetty omistus näkyy kassatiliesi, määräaikaistalletustesi ja velkojesi rinnalla nettovarallisuudessa.",
     "sections": [
       {
-        "heading": "Aloita kaupan vahvistuksesta",
-        "body": "<p>Osakeostoa varten tarvitset sijoitusaseman, kaupantekopäivän ja osakkeiden lukumäärän. Sisällytä täyttöhinta ja provisio kustannusten seuraamiseksi. Jos kyseessä on sijoitusrahasto, käytä vahvistuksessa vahvistettuja osuuksia ja kaupankäyntiä NAV. Pelkästään pankistasi veloitettu summa voi sisältää maksun tai kattaa tilauksen, joka odottaa edelleen kohdentamista.</p>"
+        "heading": "Aloita kauppalaskelmasta",
+        "body": "<p>Osakeostoon tarvitset omistuksen, kauppapäivän ja osakkeiden määrän. Lisää toteutushinta ja välityspalkkio hankintamenon seurantaa varten. Sijoitusrahastossa käytä vahvistuksessa mainittua osuusmäärää ja toteutunutta osuuden arvoa (NAV). Pelkkä pankkitililtä veloitettu summa voi jo sisältää kulun tai liittyä vielä vahvistamattomaan toimeksiantoon.</p>"
       },
       {
-        "heading": "Lauseesta tallennettuun kauppaan",
-        "body": "<ol><li>Ota Agenttien käyttöoikeus käyttöön kohdassa WorthTrail ja yhdistä asiakkaasi. Pyydä sitä listaamaan paikat. Yhdistä symboli, valuutta ja tilitunniste. Jos kyseessä on uusi tila, määritä ensin sen avausasema.</li><li>Jos haluat olemassa olevan USD-aseman, kokeile ”Tallenna kesäkuun 2 10 osakkeen ostoni hintaan 125 dollaria 1 dollarin välityspalkkiolla. Näytä ensin esikatselu.” Välittäjä käyttää numeroa <code>record_buy</code> tilatunnuksesi, määrän, hinnan, maksun ja päivämäärän kanssa. Yhdistetyn kassatilin on oltava kohdassa USD.</li><li>Tarkista 10-osakkeen korotus ja maksu. Kantaosakkeilla ja sidottuilla maksuilla kassavirta on 1,251 dollaria. Hyväksy keskustelussa. Asiakassovellus toistaa puhelun vahvistuskoodilla. Tarkista merkintä painikkeella <code>list_transactions</code>.</li></ol>"
+        "heading": "Yhdestä lauseesta kirjattuun kauppaan",
+        "body": "<ol><li>Ota Agenttien käyttöoikeus käyttöön WorthTrailissa ja yhdistä asiakasohjelmasi. Pyydä sitä listaamaan omistuksesi ja tarkista tunnus, valuutta ja tilitunniste. Jos kyseessä on uusi omistus, luo ensin sen avauspositio.</li><li>Olemassa olevalle USD-omistukselle voit kokeilla: ”Kirjaa 2. kesäkuuta tekemäni osto: 10 osaketta hintaan 125 $, välityspalkkio 1 $. Näytä esikatselu ensin.” Agentti kutsuu työkalua <code>record_buy</code> omistuksen tunnisteella, määrällä, hinnalla, kululla ja päivämäärällä. Linkitetyn kassatilin on oltava USD-määräinen.</li><li>Tarkista 10 osakkeen lisäys ja kulu. Tavallisilla osakkeilla ja linkitetyllä kassatilillä kassavirta ulos on 1 251 $. Hyväksy kirjaus keskustelussa, jolloin asiakasohjelma toistaa kutsun vahvistuskoodin kanssa. Tarkista kirjaus komennolla <code>list_transactions</code>.</li></ol>"
       },
       {
-        "heading": "Rahasto-osuuksien osto ja lunastus",
-        "body": "<p>Olemassa olevan CNY rahaston kohdalla \"Tilaa 800 vahvistettuja osuuksia hintaan NAV 1.25, ¥2 maksulla\" on kohdistettu osoitteeseen <code>record_buy</code>. “Lunasta 300 yksikköä osoitteessa NAV 1.30, maksu ¥1” karttaa <code>record_sell</code>. Ilmoita todelliset toteutuspäivät. Tarkista nämä erikseen tai pyydä yhden erän esikatselu. Myynti vaatii riittävästi yksiköitä kaupantekopäivänä.</p>"
+        "heading": "Rahaston merkintä ja lunastus",
+        "body": "<p>Olemassa olevalle CNY-rahastolle ”Merkitse 800 vahvistettua osuutta arvolla 1,25, kulu 2 ¥” vastaa kutsua <code>record_buy</code>. ”Lunasta 300 osuutta arvolla 1,30, kulu 1 ¥” vastaa kutsua <code>record_sell</code>. Ilmoita todelliset toteutuspäivät. Voit tarkistaa ne erikseen tai pyytää yhden eräesikatselun. Myynti edellyttää riittävää osuusmäärää kauppapäivänä.</p>"
       }
     ],
     "faq": [
       [
-        "Voiko avustajani lukea kuvakaappauksen?",
-        "Se riippuu asiakassovelluksesta ja tiedostomuodosta. Pyydä sitä purkamaan luonnostaulukko ja merkitsemään lukukelvottomat kentät. WorthTrail MCP vastaanottaa jäsennellyt argumentit. Sovelluksen erillinen kuvakaappausten maahantuoja luo omistuksia."
+        "Osaako avustajani lukea kuvakaappauksen?",
+        "Se riippuu asiakasohjelmasta ja tiedostomuodosta. Pyydä sitä poimimaan luonnostaulukko ja merkitsemään epäselvät kentät. WorthTrail MCP vastaanottaa jäsenneltyjä parametreja; suoraan kuvakaappauksista omistuksia luo sovelluksen oma laitteella toimiva kuvakaappaustuonti."
       ],
       [
-        "Tekeekö se live-tilauksen?",
-        "Ei. Muutos päivittää henkilökohtaisen kirjanpitosi. Lainaukset voivat päivittää itsenäisesti. Välittäjäkirjautuminen ja tilauksen reititysyhteys ovat tämän työnkulun ulkopuolella."
+        "Lähettääkö tämä oikean pörssitoimeksiannon?",
+        "Ei. Muutos päivittää ainoastaan henkilökohtaista kirjanpitoasi. Markkinahinnat päivittyvät itsenäisesti. Välittäjäkirjautuminen ja toimeksiantojen reititys eivät kuulu tähän työnkulkuun."
       ]
     ],
     "related": [
@@ -35,39 +35,39 @@
       "mcp/tools/transactions",
       "changelog"
     ],
-    "availability": "Natiivitapahtumaerät saapuivat Macille vuonna 1.4.64. iPhone ja iPad LAN-istunnot saapuivat vuonna 1.4.65. Säännöt tarkistettu {version} mukaan."
+    "availability": "Natiivit tapahtumaerät tulivat Maciin versiossa 1.4.64 ja iPhonen sekä iPadin lähiverkkoistunnot versiossa 1.4.65. Säännöt tarkistettu versiolle {version}."
   },
   "guides/bulk-investment-transactions": {
-    "title": "Kirjaa tiliotteen kaupat yhtenä eränä | WorthTrail",
-    "h1": "Kirjaa tiliotteen kaupat yhtenä eränä",
-    "description": "Tuo osake- ja rahastotapahtumahistoria tekoälyasiakkaan kautta. Katso kuusi tuettua rivityyppiä, 100-rivien raja, vikojen käsittely ja päällekkäiset tarkistukset.",
-    "lead": "Assistentti voi lukea jakamasi lausunnon, valmistella rivejä ja kutsua WorthTrail:n alkuperäistä erätyökalua. Yksi hyväksyntä kattaa 1–100 riviä. Käytä CSV- ja laitteen kuvakaappausten tuojia, kun sinulla on luettelo nykyisistä omistuksista.",
+    "title": "Historiallisten sijoitustapahtumien eräkirjaus | WorthTrail",
+    "h1": "Kirjaa historiallisten kauppojen tiliote yhdessä tarkistetussa erässä",
+    "description": "Tuo historialliset osake- ja rahastotapahtumat tekoälyasiakkaalla. Kuusi rivityyppiä, 100 rivin raja, virheenkäsittely ja kaksoiskappaleet.",
+    "lead": "Avustaja voi lukea jakamasi tiliotteen, valmistella rivit ja kutsua WorthTrailin natiivia erätyökalua. Yksi hyväksyntä kattaa 1–100 riviä. Käytä CSV-tuontia tai laitteella toimivaa kuvakaappaustuontia, kun sinulla on vain lista nykyisistä omistuksistasi.",
     "sections": [
       {
         "heading": "Valitse oikea lähtökohta",
-        "body": "<p>Omistus CSV tai kuvakaappaus antaa sinulle sijainnit, määrät ja kustannukset kerralla. Käytä Erätuonti kartoittaaksesi sarakkeita tai tarkastellaksesi paikallisesti tunnustettuja tiloja. Kaupan vahvistus tai välittäjän lausunto on tehnyt kauppoja päivämäärillä ja kassaliikkeillä. Anna tiedosto asiakassovellukselle, joka voi lukea sen ja pyytää päivättyä taulukkoa. WorthTrail MCP hyväksyy tapahtumaobjektit. Sillä ei ole lausunto-tiedoston latausargumenttia.</p>"
+        "body": "<p>Omistusten CSV tai kuvakaappaus antaa omistukset, määrät ja hankintamenot yhdeltä ajanhetkeltä. Käytä Erätuontia sarakkeiden yhdistämiseen tai paikallisesti tunnistettujen omistusten tarkistamiseen. Kauppalaskelma tai välittäjän tiliote taas sisältää päivättyjä toteutuksia ja kassatapahtumia. Anna tiedosto sitä lukemaan pystyvälle asiakasohjelmalle ja pyydä aikajärjestyksessä oleva taulukko. WorthTrail MCP hyväksyy tapahtumaobjekteja, eikä siinä ole suoraa tiedostonlatausta tiliotteille.</p>"
       },
       {
-        "heading": "Rakenna pääkirja uudelleen päivämääräjärjestyksessä",
-        "body": "<ol><li>Aloita avausvaroista ja ennen ensimmäistä riviä tosiasiallisesti hallussa olevasta käteisestä. Yhdistä valuutat ja tilitunnisteet. Tarkista olemassa oleva historia jo syötettyjen rivien varalta. Nykyisen omistuksen tilannekuva ja samat historialliset ostot laskevat yksiköt kaksinkertaisesti.</li><li>Pyydä asiakassovellusta lajittelemaan kaupankäyntiajan ja näyttöyksiköiden, toteutushinnan, palkkioiden, valuutan ja selvitystilin mukaan. Pidä tuntemattomat rivit sivussa. Jätä erillinen palkkiorivi pois, jos sama maksu on jo kaupassa.</li><li>Lähetä enintään 100 riviä numeroon <code>record_batch_transactions</code>. Se ymmärtää sanat <code>buy</code>, <code>sell</code>, <code>cash_change</code>, <code>cash_fee</code>, <code>cash_interest</code> ja <code>cash_transfer</code>. Osingot käyttävät erillisiä osinko- tai täsmäytystyökaluja.</li><li>Vertaa esikatselua tiliotteeseen, hyväksy koko erä ja shekkitilastot ja sulkemiskassat. Yli 100 riviä tarvitsee useita hyväksyntöjä. Käytä pienempiä peräkkäisiä eriä, jos rivi riippuu aikaisemmasta muutoksesta, jota ei ole vielä kirjattu.</li></ol>"
+        "heading": "Rakenna kirjanpito aikajärjestyksessä",
+        "body": "<ol><li>Aloita todellisista alkuomistuksista ja kassasaldoista ennen ensimmäistä riviä. Varmista valuutat ja tilitunnisteet ja tarkista olemassa oleva historia jo kirjattujen rivien varalta. Nykyinen omistustilannekuva yhdistettynä samoihin historiallisiin ostoihin laskisi osuudet kahteen kertaan.</li><li>Pyydä asiakasta lajittelemaan kauppa-ajan mukaan ja näyttämään määrät, toteutushinta, kulut, valuutta ja kassatili. Jätä tunnistamattomat rivit sivuun ja jätä erillinen palkkiorivi pois, jos sama kulu on jo merkitty kauppaan.</li><li>Lähetä enintään 100 riviä työkalulle <code>record_batch_transactions</code>, joka tukee tyyppejä <code>buy</code>, <code>sell</code>, <code>cash_change</code>, <code>cash_fee</code>, <code>cash_interest</code> ja <code>cash_transfer</code>. Osingot kirjataan erillisillä osinko- tai täsmäytystyökaluilla.</li><li>Vertaa esikatselua tiliotteeseen, hyväksy koko erä ja tarkista omistukset sekä loppusaldo. Yli 100 riviä vaatii useamman hyväksynnän. Käytä pienempiä peräkkäisiä eriä, jos rivi riippuu aiemmasta vielä tallentamattomasta muutoksesta.</li></ol>"
       },
       {
-        "heading": "Toiminut esimerkki",
-        "body": "<p>Tiliotteessa luetellaan viiden ETF yksikön osto hintaan 80 dollaria, erillinen 2 dollarin säilytysmaksu ja 4 dollarin käteiskorko. Olemassa olevalla omistustilillä ja vastaavalla kassatilillä näistä tulee ostoksia, joista maksetaan 400 dollaria, käteispalkkio ja käteiskorko. Odotettu käteisen muutos on −$398. Asiakassovellus lähettää rivit tarkistamassasi järjestyksessä.</p>"
+        "heading": "Käytännön esimerkki",
+        "body": "<p>Tiliotteessa on viiden ETF-osuuden osto hintaan 80 $, erillinen 2 $ säilytyspalkkio ja 4 $ talletuskorko. Olemassa olevalla omistuksella ja vastaavalla kassatilillä näistä muodostuu 400 $ osto, kassatiliveloitus ja korkotulo. Odotettu kassamuutos on −398 $. Asiakasohjelma lähettää rivit tarkistamassasi järjestyksessä.</p>"
       },
       {
         "heading": "Virheet ja turvalliset uudelleenyritykset",
-        "body": "<p>Hylätty esikatselu tunnistaa rivihakemistot eikä palauta koodia. Korjaa rivit ja esikatsele uudelleen. Toimitusvirheen yhteydessä eräkäsittelijä palauttaa aiemman portfolion tilan. Hyväksytyssä erässä on yksi muutostunnus kumoamista varten. Aikakatkaisu voi piilottaa onnistuneen sitoumuksen. Tarkista edustajan muutokset ja tapahtumahistoria ennen uudelleen lähettämistä. Tällä työkalulla ei ole yleistä päällekkäistä avainta tai kaatumiskestävyystakuuta eri erissä.</p>"
+        "body": "<p>Hylätty esikatselu ilmoittaa virheellisten rivien indeksit eikä palauta vahvistuskoodia. Korjaa rivit ja pyydä uusi esikatselu. Tallennusvirheen sattuessa eräkäsittelijä palauttaa salkun aiemman tilan. Hyväksytty erä saa yhden muutostunnisteen, jolla koko erän voi kumota. Koska aikakatkaisu voi peittää onnistuneen tallennuksen, tarkista aina agenttimuutokset ja tapahtumahistoria ennen uutta lähetystä. Työkalulla ei ole yleistä kaksoiskappaleavainta tai kaatumissuojaa erillisten erien välillä.</p>"
       }
     ],
     "faq": [
       [
-        "Voinko tehdä kauppoja usean vuoden takaa?",
-        "Kyllä, pääkirjan päivämääräsääntöjen mukaisesti. Kauppa ei voi tapahtua ennen sijoitusaseman avauspäivää. Muodosta avaussijainti, tarkista päivämäärät ja sovita jokainen tilikausi ennen jatkamista."
+        "Voinko kirjata useiden vuosien takaisia kauppoja?",
+        "Kyllä, kirjanpidon päivämääräsääntöjen puitteissa. Kauppa ei voi olla omistuksen avauspäivää aiempi. Rakenna avauspositio, tarkista päivämäärät ja täsmäytä jokainen tiliotejakso ennen jatkamista."
       ],
       [
         "Kattaako yksi vahvistus koko tiedoston?",
-        "Se kattaa täsmälleen yhden lähetetyn erän samoilla argumenteilla. Tiedosto voi vaatia useita eriä tai muita työkaluja, joista jokaisella on oma esikatselu."
+        "Se kattaa täsmälleen yhden lähetetyn erän samoilla parametreilla. Laaja tiedosto voi vaatia useita eriä tai muita työkaluja, joista jokaisella on oma esikatselunsa."
       ]
     ],
     "related": [
@@ -78,31 +78,31 @@
       "guides/codex-investment-tracking",
       "changelog"
     ],
-    "availability": "Natiivitapahtumaerät saapuivat Macille vuonna 1.4.64. iPhone ja iPad LAN-istunnot saapuivat vuonna 1.4.65. Säännöt tarkistettu {version} mukaan."
+    "availability": "Natiivit tapahtumaerät tulivat Maciin versiossa 1.4.64 ja iPhonen sekä iPadin lähiverkkoistunnot versiossa 1.4.65. Säännöt tarkistettu versiolle {version}."
   },
   "guides/multi-account-portfolio": {
-    "title": "Kokoa usean sijoitustilin tiedot | WorthTrail",
-    "h1": "Tarkastele eri tilien omistuksia, käteisvaroja ja velkoja",
-    "description": "Ryhmittele osakkeet, varat ja käteisvarat tilikohtaisesti, vertaile eri alustojen positioita ja muunna ne perusvaluuttaksi konsolidoitua nettovarallisuutta varten.",
-    "lead": "Voit seurata useita välittäjiä, rahastoalustaa, talletuksia ja asuntolainaa yhdessä yhdistämättä mitään näistä tileistä. Tilitunnisteet säilyttävät kunkin sijainnin. Markkinakurssit ja FX -kurssit arvostavat tallentamiasi sijoituspositioita.",
+    "title": "Usean tilin salkku ja nettovarallisuuden seuranta | WorthTrail",
+    "h1": "Näe eri välittäjien omistukset yhdessä käteisen ja velkojen kanssa",
+    "description": "Ryhmittele osakkeet, rahastot ja kassatilit tileittäin, vertaile omistuksia eri alustojen välillä ja muunna kaikki perusvaluuttaan kokonaisnettovarallisuutta varten.",
+    "lead": "Voit seurata useita välittäjiä, rahastoalustaa, määräaikaistalletuksia ja asuntolainaa yhdessä yhdistämättä yhtäkään pankkitiliä. Tilitunnisteet säilyttävät tiedon siitä, mihin kukin omistus kuuluu, ja markkinahinnat sekä valuuttakurssit arvostavat kirjaamasi varat.",
     "sections": [
       {
-        "heading": "Määritä tilinäkymä",
-        "body": "<ol><li>Luo tunnisteryhmä tileille ja tunniste jokaiselle välitys-, pankki- tai rahastoalustalle. Kirjaa kukin omistus- ja selvityssaldo kerran. Lisää velat erikseen.</li><li>Merkitse paikat ja käteisraha vastaavaan tiliin. Jos samaa ETF pidetään kahdella välittäjällä eri kustannuksin, säilytä kaksi merkittyä asemaa. Kohdassa MCP tarkista olemassa olevat vastaavuudet ennen kuin sallit symbolin kaksoiskappaleen.</li><li>Valitse raportointivaluutta. Tarkista varat ja velat yleiskatsauksessa ja vertaa sitten tiliryhmiä. Seurattujen kassatilien väliset siirrot voidaan tallentaa yhdeksi linkitetyksi siirroksi.</li></ol>"
+        "heading": "Luo tilikohtainen näkymä",
+        "body": "<ol><li>Luo tunnisteryhmä tileille ja oma tunniste jokaiselle välittäjälle, pankille tai rahastoalustalle. Kirjaa kukin omistus ja kassatili kerran ja lisää velat erikseen.</li><li>Merkitse omistukset ja kassatilit vastaavalla tilitunnisteella. Jos omistat samaa ETF:ää kahdella välittäjällä eri hankintahinnoin, pidä kaksi erikseen merkittyä omistusta. Tarkista MCP:ssä olemassa olevat osumat ennen kaksoistunnuksen sallimista.</li><li>Valitse raportointivaluuttasi. Tarkastele varoja ja velkoja yleisnäkymässä ja vertaile sitten tiliryhmiä. Siirrot seuraamiesi kassatilien välillä voidaan kirjata yhtenä yhdistettynä siirtona.</li></ol>"
       },
       {
-        "heading": "Esimerkki kahden välittäjän kanssa",
-        "body": "<p>Sijoita USD ETF ja sen saldo USD Välittäjä A -kohtaan. Merkitse rahasto CNY ja sen käteisvarat Välittäjä B -kohtaan. Salkun arvo on molemmat perusvaluutassasi. Lisää talletuksesi ja erääntyvä laina nähdäksesi kotitalouden nettovarallisuuden. Käytä <code>list_tags</code> ja <code>get_allocation</code> tilitunnisteryhmän kanssa lukeaksesi kunkin ryhmän varat, velat ja nettoarvon.</p>"
+        "heading": "Esimerkki kahdella välittäjällä",
+        "body": "<p>Merkitse USD-ETF ja sen USD-kassatili Välittäjä A:n alle ja CNY-rahasto kassatileineen Välittäjä B:n alle. Salkku arvostaa molemmat perusvaluutassasi. Lisää määräaikaistalletus ja jäljellä oleva laina nähdäksesi kotitalouden nettovarallisuuden. Käytä komentoja <code>list_tags</code> ja <code>get_allocation</code> tilitunnisteryhmällä nähdäksesi kunkin ryhmän varat, velat ja nettoarvon.</p>"
       }
     ],
     "faq": [
       [
-        "Näkyvätkö välittäjäni uudet kaupat automaattisesti?",
-        "Tallennat tai tuot kaupat. Automaattiset hintapäivitykset muuttavat arvostuksia. Valinnainen yksityinen iCloud-synkronointi siirtää WorthTrail-tietosi laitteidesi välillä."
+        "Ilmestyvätkö välittäjäni uudet kaupat automaattisesti?",
+        "Kirjaat tai tuot kaupat itse; automaattiset kurssipäivitykset päivittävät arvostukset. Valinnainen yksityinen iCloud-synkronointi pitää WorthTrail-tietosi ajan tasalla kaikilla omilla laitteillasi."
       ],
       [
-        "Onko olemassa erillistä välitystilin yhdistämistyökalua?",
-        "Käytä tilitunnisteita sekä omistusten ja kassatilien tunnuksia. MCP voi luetella nämä ja niiden allokoinnin. Se ei kirjaudu välittäjiin."
+        "Onko arvo-osuustilin yhdistämiseen erillistä työkalua?",
+        "Käytä tilitunnisteita sekä omistusten ja kassatilien tunnisteita. MCP voi listata ne ja niiden jakauman, mutta se ei koskaan kirjaudu välittäjille."
       ]
     ],
     "related": [
@@ -111,31 +111,31 @@
       "guides/ai-investment-tracker",
       "mcp/tools/portfolio"
     ],
-    "availability": "Vahvistettu arvoilla WorthTrail {version} iOS/iPadOS 17+ ja macOS 14+."
+    "availability": "Tarkistettu WorthTrail-versiolla {version} (iOS/iPadOS 17+ ja macOS 14+)."
   },
   "guides/investment-performance": {
-    "title": "Selvitä, miten omistukset ja tuotto ovat muuttuneet | WorthTrail",
-    "h1": "Selvitä, miten omistukset ja tuotto ovat muuttuneet",
-    "description": "Seuraa kustannusperusteita, myyntivoittoja ja realisoitumattomia voittoja avoimissa osake- ja rahastopositioissa.",
-    "lead": "WorthTrail näyttää, mitä omistat tänään ja kuinka se on toiminut ajan mittaan. Avauskustannus ja hinnoitellut kaupat tukevat kustannusperusteista raportointia. Päivittäiset tietueet ja kassavirrat tukevat tuloskalenteria ja tuloskäyrää.",
+    "title": "Hankintameno, toteutuneet voitot ja avoin P&L | WorthTrail",
+    "h1": "Ymmärrä, mikä muutti omistuksiasi ja tuottoasi",
+    "description": "Seuraa hankintamenoa, myyntivoittoja ja realisoitumattomia voittoja osakkeissa ja rahastoissa. Vertaile tuottoa nettovarallisuuteen ja rahavirtoihin.",
+    "lead": "WorthTrail näyttää, mitä omistat tänään ja miten salkkusi on kehittynyt ajan myötä. Alkuperäinen hankintameno ja hinnoitellut kaupat tukevat hankintamenoraportointia; päivittäiset tiedot ja rahavirrat muodostavat P&amp;L-kalenterin ja tuottokäyrän.",
     "sections": [
       {
-        "heading": "Lue myynti jäljellä olevaa omistusta vastaan",
-        "body": "<p>Aloita 10 osakkeella, joiden kirjattu hinta on 100 dollaria. Myy neljä hintaan 110 dollaria kappale 2 dollarin myyntimaksulla. Ilman muita säätöjä toteutunut voitto on $38. Kuusi osaketta jäljellä. Kun lainaus on $110, heidän realisoitumaton voittonsa on $60. Myöhemmät hintamuutokset vaikuttavat avoimeen kuuteen osakkeeseen.</p>"
+        "heading": "Myynnin vaikutus jäljelle jäävään omistukseen",
+        "body": "<p>Aloita 10 osakkeella, joiden kirjattu hankintahinta on 100 $ kappaleelta. Myy neljä hintaan 110 $ kappaleelta 2 $ myyntikululla. Ilman muita oikaisuja toteutunut voitto on 38 $. Jäljelle jää kuusi osaketta; 110 $ kurssilla niiden realisoitumaton voitto on 60 $. Myöhemmät kurssimuutokset vaikuttavat vain näihin kuuteen avoimeen osakkeeseen.</p>"
       },
       {
-        "heading": "Etsi hahmot",
-        "body": "<ol><li>Syötä avausyksiköt ja hinta ja kirjaa sitten ostot ja myynnit todellisten hintojen ja maksujen kanssa. Pelkän määrän myynti ei voi luoda toteutunutta voittoa.</li><li>Avaa Suorituskyky nähdäksesi kustannuserittelyn, kalenterin tai ajanjakson käyrän. Tarkista, että ajanjakso ja laajuus vastaavat kysymystä.</li><li>Pyydä numeroa MCP kautta <code>get_cost_basis</code> kustannustetuista omistuksista ja suljetuista tuloksista tai <code>get_daily_earnings</code> kalenteri P&amp;L kautta. Käytä <code>get_performance</code> ja <code>range: 1M</code> kuukausinäkymää varten.</li></ol>"
+        "heading": "Mistä löydät luvut",
+        "body": "<ol><li>Syötä alkumäärä ja hankintameno, ja kirjaa ostot ja myynnit todellisilla hinnoilla ja kuluilla. Pelkkä kappalemääräinen myynti ilman hintaa ei pysty laskemaan toteutunutta voittoa.</li><li>Avaa Tuotto nähdäksesi kustannuserittelyn, P&amp;L-kalenterin tai jakson tuottokäyrän. Varmista, että aikaväli ja rajaus vastaavat kysymystäsi.</li><li>MCP:n kautta voit kutsua <code>get_cost_basis</code> hankintamenollisia omistuksia ja suljettuja tuloksia varten, tai <code>get_daily_earnings</code> kalenterin P&amp;L-lukuihin. Käytä <code>get_performance</code>-työkalua parametrilla <code>range: 1M</code> kuukausinäkymää varten.</li></ol>"
       },
       {
-        "heading": "Lisätty rahasta erillinen sijoitustuotto",
-        "body": "<p>Talletus nostaa tilin saldoa. Tuloslaskelma mukautuu pääomavirtoihin. Nettovarallisuuden muutos voi sisältää myös velkoja ja valuuttakurssimuutoksia. Tarkista perusvaluutta, hintahistoria ja raportointikausi lukujen täsmäytyksen yhteydessä.</p>"
+        "heading": "Erota sijoitustuotto omista talletuksista",
+        "body": "<p>Talletus kasvattaa tilin saldoa, mutta tuottolaskenta oikaisee pääomavirrat. Nettovarallisuuden muutos voi sisältää myös velkoja ja valuuttakurssien liikkeitä. Tarkista aina perusvaluutta, hintahistoria ja raportointijakso lukuja täsmäyttäessäsi.</p>"
       }
     ],
     "faq": [
       [
-        "Miksi voitto puuttuu?",
-        "Omistuksilla, joilla ei ole kirjattua kustannusta, voi silti olla markkina-arvoa. Kustannusraportti tunnistaa positiot kuluineen. Jakson muutos ei voi olla käytettävissä, jos historiaa ei ole riittävästi."
+        "Miksi voittoluku puuttuu?",
+        "Omistuksilla ilman kirjattua hankintamenoa voi silti olla markkina-arvo, mutta hankintamenoraportti näyttää vain hankintamenolliset omistukset. Jakson muutos voi myös puuttua, jos historiaa ei vielä ole riittävästi."
       ]
     ],
     "related": [
@@ -144,31 +144,31 @@
       "mcp/tools/portfolio",
       "changelog"
     ],
-    "availability": "Vahvistettu arvoilla WorthTrail {version} iOS/iPadOS 17+ ja macOS 14+."
+    "availability": "Tarkistettu WorthTrail-versiolla {version} (iOS/iPadOS 17+ ja macOS 14+)."
   },
   "guides/claude-mcp-net-worth-tracker": {
-    "title": "Tarkastele salkkua ja kirjaa kauppa Claude Codella | WorthTrail",
-    "h1": "Tarkastele salkkua ja kirjaa kauppa Claude Codella",
-    "description": "Yhdistä Claude Code kohtaan WorthTrail Macissa tai etualaan iPhone tai iPad.",
-    "lead": "Käytä numeroa Claude Code tietokoneessa, joka voi tavoittaa numeron WorthTrail. Aloita lukemalla esimerkiksi \"Mitä varojani ja velkojani ovat yhteensä?\" Ota tallennus käyttöön, kun haluat Claude laatia ja käyttää pääkirjamerkintöjä.",
+    "title": "Seuraa sijoituksia Claude Codella ja paikallisella MCP:llä | WorthTrail",
+    "h1": "Käytä Claude Codea salkkusi lukemiseen ja kaupan kirjaamiseen",
+    "description": "Yhdistä Claude Code Macin WorthTrailiin tai etualalla olevaan iPhoneen tai iPadiin. Tarkista ensin nettovarallisuus ja esikatsele sitten osake- tai rahastokirjaus.",
+    "lead": "Aja Claude Codea samalla Macilla, jossa WorthTrail toimii, tai lähistöllä olevalla Windows-tietokoneella tai Macilla samassa luotetussa Wi-Fi-verkossa tai Oma yhteyspiste -verkossa kuin iPhonesi tai iPadisi. Pidä WorthTrail etualalla mobiili-istunnon ajan. Aloita lukukyselyllä, kuten ”Mitkä ovat kokonaisvarani ja velkani?”, ja ota kirjaaminen käyttöön vasta, kun haluat Claude Coden luonnostelevan ja tallentavan kirjauksia.",
     "sections": [
       {
-        "heading": "Yhdistä terminaalista",
-        "body": "<ol><li>Avaa Macissa Agenttien käyttöoikeus. Aloita istunto iPhone tai iPad, salli pääsy paikalliseen verkkoon ja pysy näytöllä Agenttien käyttöoikeus luotetussa Wi-Fi-yhteydessä tai henkilökohtaisessa hotspotissa.</li><li>Käytä tietokoneessa URL-osoitetta ja tunnusta, jotka näkyvät merkillä WorthTrail. Mac-oletusportille alla oleva komento rekisteröi käyttäjäkohtaisen palvelimen. Korvaa LAN-istunto puhelimen näkyvällä URL-osoitteella.</li><li>Avaa kohdassa Claude Code <code>/mcp</code> tarkistaaksesi yhteyden. Pyydä <code>get_net_worth</code> ja <code>list_positions</code> ennen kuin otat kirjoitusten käyttöön.</li></ol><pre><code>claude mcp add --transport http --scope user worthtrail __FACT_MAC_ENDPOINT__ --header \"Authorization: Bearer YOUR_TOKEN\"</code></pre>"
+        "heading": "Yhdistä päätteestä",
+        "body": "<ol><li>Avaa Macissa Agenttien käyttöoikeus. iPhonessa tai iPadissa käynnistä istunto, salli Lähiverkko-käyttö ja pysy Agenttien käyttöoikeus -näkymässä luotetussa Wi-Fi-verkossa tai Oma yhteyspiste -verkossa.</li><li>Käytä tietokoneella WorthTrailin näyttämää URL-osoitetta ja tunnusta. Macin oletusportille alla oleva komento rekisteröi käyttäjäkohtaisen palvelimen. Korvaa URL puhelimen näyttämällä osoitteella lähiverkkoistunnossa.</li><li>Avaa Claude Codessa <code>/mcp</code> tarkistaaksesi yhteyden. Pyydä ensin <code>get_net_worth</code> ja <code>list_positions</code> ennen kirjoittamisen sallimista.</li></ol><pre><code>claude mcp add --transport http --scope user worthtrail __FACT_MAC_ENDPOINT__ --header \"Authorization: Bearer YOUR_TOKEN\"</code></pre>"
       },
       {
-        "heading": "Ensimmäisestä lukemisesta vahvistettuun merkintään",
-        "body": "<p>Kokeile \"Millä varoillani on kirjattu kulu?\" Ota sitten käyttöön Salli agenttien kirjata muutoksia ja kysy \"Esikatsele 12 lisäyksikön ostoa tässä tilassa hintaan 8.50 omassa valuutassaan.\" Tarkista sijoitusasema, toteutuspäivä, hinta ja kassatili. Hyväksynnän jälkeen Claude lähettää samat argumentit koodin kanssa. Pyydä sijoituspositioiden tapahtumaluettelo tarkistaaksesi tuloksen.</p>"
+        "heading": "Ensimmäisestä lukemisesta vahvistettuun kirjaukseen",
+        "body": "<p>Kokeile ensin: ”Millä rahastoistani on kirjattu hankintameno?” Ota sitten käyttöön ”Salli agenttien kirjata muutoksia” ja pyydä: ”Esikatsele 12 lisäosuuden osto tähän omistukseen hintaan 8,50 omassa valuutassaan.” Tarkista omistus, toteutuspäivä, hinta ja kassatili. Hyväksyntäsi jälkeen Claude lähettää samat parametrit koodin kanssa. Pyydä lopuksi omistuksen tapahtumalista tuloksen varmistamiseksi.</p>"
       },
       {
-        "heading": "Claude Työpöytä- ja etäliittimet",
-        "body": "<p>Päätteen komento määrittää Claude Code. Anthropicin mukautetut etäliittimet muodostavat yhteyden sen pilvestä, myös kun ne lisätään työpöytäkeskusteluun. Laitteen paikallinen HTTP-päätepiste vaatii asiakkaan suoritusajan, jolla on paikallinen reitti. Tarkista, mikä Claude-pinta käyttää palvelinyhteyttä, ennen kuin käytät asennusohjetta. <a href=\"https://code.claude.com/docs/en/mcp\">Claude Code MCP dokumentaatio</a> · <a href=\"https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp\">Antrooppiset liitinvaatimukset</a>.</p>"
+        "heading": "Claude Desktop ja etäliittimet",
+        "body": "<p>Päätekomento määrittää Claude Coden. Anthropicin mukautetut etäliittimet yhdistävät pilvestä myös silloin, kun ne lisätään Desktop-keskustelussa. Laitteen paikallinen HTTP-päätepiste edellyttää kuitenkin asiakasympäristöä, jolla on paikallinen verkkoreitti. Tarkista siis ennen asennusohjeen seuraamista, mikä Claude-käyttöliittymä muodostaa palvelinyhteyden. <a href=\"https://code.claude.com/docs/en/mcp\">Claude Code MCP -dokumentaatio</a> · <a href=\"https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp\">Anthropic-liittimien vaatimukset</a>.</p>"
       }
     ],
     "faq": [
       [
-        "Puhelimeni näyttää osoitteen, mutta Claude ei voi muodostaa yhteyttä. Mitä minun pitäisi tarkistaa?",
-        "Käytä näytössä näkyvää LAN-osoitetta ja porttia, pidä näyttö auki ja käytä nykyistä merkkiä. Tietokoneessa __FACT_MAC_HOST__ osoittaa itse tietokonetta."
+        "Puhelimeni näyttää osoitteen, mutta Claude ei saa yhteyttä. Mitä tarkistan?",
+        "Käytä täsmälleen näytettyä lähiverkko-osoitetta ja porttia, pidä näyttö auki ja käytä nykyistä tunnusta. Tietokoneella __FACT_MAC_HOST__ osoittaa aina tietokoneeseen itseensä."
       ]
     ],
     "related": [
@@ -177,31 +177,31 @@
       "guides/codex-investment-tracking",
       "mcp/tools/transactions"
     ],
-    "availability": "Natiivitapahtumaerät saapuivat Macille vuonna 1.4.64. iPhone ja iPad LAN-istunnot saapuivat vuonna 1.4.65. Säännöt tarkistettu {version} mukaan."
+    "availability": "Natiivit tapahtumaerät tulivat Maciin versiossa 1.4.64 ja iPhonen sekä iPadin lähiverkkoistunnot versiossa 1.4.65. Säännöt tarkistettu versiolle {version}."
   },
   "guides/codex-investment-tracking": {
-    "title": "Kirjaa osake- ja rahastokaupat Codexilla | WorthTrail",
-    "h1": "Kirjaa osake- ja rahastokaupat Codexilla",
-    "description": "Määritä paikallinen Codex MCP-yhteys, tarkista salkkusi ja tarkista historiallinen rahastotapahtuma ennen sen kirjaamista.",
-    "lead": "Paikallinen Codex asiakas voi lukea WorthTrail yli __FACT_MCP_TRANSPORT__ ja valmistella tapahtumamerkintöjä. Käytä tietokonetta, jolla on pääsy Macin takaisinkytkentäpäätepisteeseen tai iPhone tai iPad:n aktiiviseen yksityisen verkon istuntoon.",
+    "title": "Yhdistä Codex sijoituskirjanpitoon MCP:n kautta | WorthTrail",
+    "h1": "Kirjaa osake- ja rahastotapahtumat Codexilla",
+    "description": "Määritä paikallinen Codex MCP -yhteys, tarkista salkkusi ja käy läpi historiallinen rahastolunastus ennen sen tallentamista.",
+    "lead": "Paikallinen Codex-asiakas voi lukea WorthTrailia protokollan __FACT_MCP_TRANSPORT__ yli ja valmistella tapahtumakirjauksia. Käytä tietokonetta, jolla on pääsy Macin loopback-päätepisteeseen tai iPhonen tai iPadin aktiiviseen lähiverkkoistuntoon.",
     "sections": [
       {
         "heading": "Määritä Codex tietokoneellasi",
-        "body": "<ol><li>Avaa Agenttien käyttöoikeus kohdassa WorthTrail. Kopioi päätepiste ja aseta sen tunnus ympäristömuuttujaan <code>WORTHTRAIL_MCP_TOKEN</code> prosessisi Codex käyttöön.</li><li>Lisää seuraava Codex-käyttäjämääritykseen (<code>~/.codex/config.toml</code>). Jos kyseessä on iPhone tai iPad, käytä sen näkyvää osoitetta localhost-osoitteen sijaan. Pidä kirjautumistiedot tietokoneellasi.</li><li>Avaa paikallinen Codex-istunto ja tarkista <code>codex mcp list</code>. Pyydä sitä listaamaan paikat ja niiden valuutat ennen kuin tallennat mitään.</li></ol><pre><code>[mcp_servers.worthtrail]\nurl = \"__FACT_MAC_ENDPOINT__\"\nbearer_token_env_var = \"WORTHTRAIL_MCP_TOKEN\"</code></pre>"
+        "body": "<ol><li>Avaa Agenttien käyttöoikeus WorthTrailissa. Kopioi päätepiste ja aseta tunnus ympäristömuuttujaan <code>WORTHTRAIL_MCP_TOKEN</code> Codex-prosessisi saataville.</li><li>Lisää seuraava lohko Codexin käyttäjäasetuksiin (<code>~/.codex/config.toml</code>). iPhonelle tai iPadille käytä laitteen näyttämää osoitetta localhostin sijaan. Pidä tunnukset vain omalla tietokoneellasi.</li><li>Avaa paikallinen Codex-istunto ja tarkista <code>codex mcp list</code>. Pyydä sitä listaamaan omistukset ja niiden valuutat ennen kuin kirjaat mitään.</li></ol><pre><code>[mcp_servers.worthtrail]\nurl = \"__FACT_MAC_ENDPOINT__\"\nbearer_token_env_var = \"WORTHTRAIL_MCP_TOKEN\"</code></pre>"
       },
       {
-        "heading": "Esikatsele rahaston lunastusta",
-        "body": "<p>Kysy \"Yhdistä tämä lausunto rahastooni kohtaan Broker B. Esikatsele 50 osuuksien lunastusta hintaan 1.20, maksu 0.50, rahaston valuutassa.\" Codex toimittaa vastaavan tunnuksen numerolle <code>record_sell</code>. Tarkista suorituspäivä ja jäljellä olevat yksiköt. Kun tallennus on käytössä, hyväksy esikatselu ja pyydä Codex vahvistamaan tallennettu rivi.</p><p>Jos kyseessä on paikallinen tiliotetiedosto, anna asiakassovellukselle pääsy vain asiaankuuluvaan tiedostoon. Pyydä luonnos moniselitteisistä riveistä ennen kuin lähetät kirjoituspuheluita. <a href=\"https://developers.openai.com/codex/mcp/\">Codex MCP määritys</a>.</p>"
+        "heading": "Rahastolunastuksen esikatselu",
+        "body": "<p>Pyydä: ”Yhdistä tämä tiliote Välittäjä B:n rahastooni. Esikatsele 50 osuuden lunastus hintaan 1,20, kulu 0,50, rahaston valuutassa.” Codex välittää oikean tunnisteen työkalulle <code>record_sell</code>. Tarkista toteutuspäivä ja jäljelle jäävät osuudet. Kun kirjaaminen on käytössä, hyväksy esikatselu ja pyydä Codexia tarkistamaan tallennettu rivi.</p><p>Paikalliselle tiliotetiedostolle kannattaa antaa pääsy vain kyseiseen tiedostoon ja pyytää luonnos epäselvistä riveistä ennen kirjoituskutsujen lähettämistä. <a href=\"https://developers.openai.com/codex/mcp/\">Codex MCP -asetukset</a>.</p>"
       }
     ],
     "faq": [
       [
-        "Antaako Codex yhdistäminen sille kaupankäyntivaltuudet?",
-        "Se voi tehdä kyselyjä ja päivittää WorthTrail-kirjanpitoasi, kun tallennus on käytössä. Palvelulla ei ole välityskaupan valtuuksia."
+        "Antaako Codexin yhdistäminen sille kaupankäyntioikeuden?",
+        "Se voi lukea ja kirjaamisen ollessa päällä päivittää WorthTrail-kirjanpitoasi. Palvelussa ei ole minkään välittäjän kirjautumistietoja."
       ],
       [
-        "Miksi vahvistettu puhelu vanhentui?",
-        "Tarkista nykyinen istunto ja tunnus. Pyydä uusi esikatselu, tarkista rivit uudelleen ja lähetä uusi koodi muuttumattomilla argumenteilla."
+        "Miksi vahvistettu kutsu vanheni?",
+        "Tarkista aktiivinen istunto ja nykyinen tunnus. Pyydä uusi esikatselu, tarkista rivit uudelleen ja lähetä uusi koodi muuttamattomilla parametreilla."
       ]
     ],
     "related": [
@@ -210,31 +210,31 @@
       "guides/bulk-investment-transactions",
       "mcp/tools/transactions"
     ],
-    "availability": "Natiivitapahtumaerät saapuivat Macille vuonna 1.4.64. iPhone ja iPad LAN-istunnot saapuivat vuonna 1.4.65. Säännöt tarkistettu {version} mukaan."
+    "availability": "Natiivit tapahtumaerät tulivat Maciin versiossa 1.4.64 ja iPhonen sekä iPadin lähiverkkoistunnot versiossa 1.4.65. Säännöt tarkistettu versiolle {version}."
   },
   "guides/no-bank-login-net-worth-tracker": {
-    "title": "Seuraa sijoituksia ilman pankkiyhteyttä | WorthTrail",
-    "h1": "Seuraa sijoituksia ilman pankkiyhteyttä",
-    "description": "Seuraa sijoituksia ilman pankkitunnuksia. Katso, mitkä tiedot jäävät laitteelle ja miten iCloud-synkronointi ja tekoälyn käyttö toimivat.",
-    "lead": "Voit käyttää numeroa WorthTrail ilman pankin tai välittäjän tunnistetietoja. Salkkusi tallennetaan paikallisesti SwiftDatan avulla. Voit valita, synkronoidaanko yksityisen iCloud-tietokantasi kautta vai myönnetäänkö tekoälyasiakkaalle käyttöoikeus.",
+    "title": "Nettovarallisuuden seuranta ilman pankkiyhteyttä | WorthTrail",
+    "h1": "Pidä henkilökohtaista sijoituspäiväkirjaa yhdistämättä pankkiasi",
+    "description": "Seuraa sijoituksia, määräaikaistalletuksia ja velkoja omalla laitteellasi. Katso, mikä jää paikalliseksi, mitä iCloud jakaa ja mitä tekoäly näkee.",
+    "lead": "Voit käyttää WorthTrailia ilman pankki- tai välittäjätunnuksia. Salkkusi tallennetaan paikallisesti SwiftDatalla. Päätät itse, synkronoitko yksityisen iCloud-tietokantasi kautta vai annatko tekoälyasiakkaalle pääsyn.",
     "sections": [
       {
-        "heading": "Rakenna paikallinen tase",
-        "body": "<ol><li>Lisää kassasaldo, osake tai rahasto ja velka. Käytä sijoituspositiota CSV tai laitteessa olevaa kuvakaappausten maahantuojaa saadaksesi suuremman aloitussalkun.</li><li>Aseta raportointivaluutta ja katso yleiskatsaus. Tuetut symbolit ja valuutat voidaan päivittää markkinatietojen tarjoajilta. Anna omaisuuden tai muun käsin arvostetun omaisuuden arvio itse.</li><li>Käytä salasanalla salattua paikallista varmuuskopiota kannettavaa kopiota varten. Ota yksityinen iCloud synkronointi käyttöön, kun haluat omien Apple-laitteidesi jakavan kirjanpidon.</li></ol>"
+        "heading": "Rakenna paikallinen varallisuustase",
+        "body": "<ol><li>Lisää kassatili, osake tai rahasto sekä velka. Käytä omistus-CSV:tä tai laitteella toimivaa kuvakaappaustuontia suuremmalle aloitussalkulle.</li><li>Valitse raportointivaluutta ja tarkastele yleisnäkymää. Tuetut tunnukset ja valuutat päivittyvät markkinadatapalveluista. Kiinteistöille tai muille manuaalisesti arvostetuille omaisuuserille syötät arvon itse.</li><li>Luo salasanalla salattu paikallinen varmuuskopio siirrettävää kopiota varten. Ota yksityinen iCloud-synkronointi käyttöön, kun haluat omien Apple-laitteidesi jakavan kirjanpidon.</li></ol>"
       },
       {
-        "heading": "Valitse, mitä tekoälyasiakkaasi vastaanottaa",
-        "body": "<p>Agenttien käyttöoikeus on valinnainen. Paikallinen yhteys toimittaa pyydetyt työkalutulokset valtuutetulle asiakassovellukselle. Isännöity malli voi vastaanottaa nämä tulokset tai minkä tahansa tiedoston, jonka annat asiakassovellukselle sen omin ehdoin. Selvityksen poimimista varten poista epäolennaiset henkilötiedot ennen jakamista. Käytä lukuoikeutta saldon tarkistamiseen ja ota tallennus käyttöön vain niiden muutosten osalta, jotka aiot tarkistaa.</p>"
+        "heading": "Valitse, mitä tekoälyasiakkaasi saa",
+        "body": "<p>Agenttien käyttöoikeus on valinnainen. Paikallinen yhteys toimittaa pyydetyt työkalutulokset vain valtuuttamallesi asiakasohjelmalle. Pilvipohjainen malli voi vastaanottaa nämä tulokset tai asiakasohjelmalle antamasi tiedostot omien ehtojensa mukaisesti. Poista tiliotteista tarpeettomat henkilötiedot ennen jakamista. Käytä lukuoikeutta saldotarkistuksiin ja ota kirjaaminen käyttöön vain muutoksille, jotka aiot tarkistaa.</p>"
       }
     ],
     "faq": [
       [
-        "Voinko seurata hintoja ilman pankkikirjautumista?",
-        "Kyllä. Julkinen tarjous ja FX päivitykset arvostavat toimittamasi sijoituspositiot. Hintasyöte ei tuo saldoja, kauppoja tai kassaliikkeitä pankista."
+        "Voinko seurata kursseja ilman pankkikirjautumista?",
+        "Kyllä. Julkiset kurssi- ja valuuttapäivitykset arvostavat syöttämäsi omistukset. Kurssisyöte ei tuo saldoja, kauppoja tai tilitapahtumia pankista."
       ],
       [
-        "Mitä laitteita ja rajoituksia sovelletaan?",
-        "Käytä iOS tai iPadOS 17 tai uudempaa tai macOS 14 tai uudempaa. Kaikki ominaisuudet ovat käytettävissä jopa kymmenelle yhdistetylle omaisuudelle, kassatilille ja veloille. Pro nostaa tuoterajaa."
+        "Mitkä laitteet ja rajoitukset pätevät?",
+        "Vaatii iOS- tai iPadOS 17:n tai uudemman taikka macOS 14:n tai uudemman. Kaikki ominaisuudet ovat käytettävissä enintään kymmenelle yhteiselle omaisuuserälle, kassatilille ja velalle. Pro poistaa rajan."
       ]
     ],
     "related": [
@@ -243,31 +243,31 @@
       "mcp",
       "guides/claude-mcp-net-worth-tracker"
     ],
-    "availability": "Vahvistettu arvoilla WorthTrail {version} iOS/iPadOS 17+ ja macOS 14+."
+    "availability": "Tarkistettu WorthTrail-versiolla {version} (iOS/iPadOS 17+ ja macOS 14+)."
   },
   "mcp/tools": {
-    "title": "MCP-työkalujen viiteopas | WorthTrail",
-    "h1": "MCP-työkalujen viiteopas",
-    "description": "Etsi julkaistut työkalumallit, käyttöoikeudet, tulokset ja esimerkit. Tarkista erän koko, vahvistuksen laajuus, tapahtuman palautus ja uudelleenyritys.",
-    "lead": "Opas perustuu WorthTrail-version {version} <code>tools/list</code>-luetteloon. Valitse tehtävään sopiva työkalu ja käytä kutsussa oman salkkusi tunnisteita.",
+    "title": "WorthTrail MCP -työkalureferenssi | Skeemat, käyttöoikeudet ja tulokset",
+    "h1": "WorthTrail MCP -työkalureferenssi",
+    "description": "Selaa julkaistuja työkaluskeemoja, käyttöoikeuksia, tuloksia ja esimerkkikutsuja. Tarkista eräkoko, vahvistuksen kattavuus, peruutus ja uudelleenyritykset.",
+    "lead": "Tämä referenssi perustuu WorthTrailin version {version} <code>tools/list</code>-luetteloon. Etsi työkalu tehtävän mukaan ja käytä oman salkkusi tunnisteita kutsun rakentamiseen.",
     "sections": [
       {
         "heading": "Yhteys, käyttöoikeudet ja vastaukset",
-        "body": "<p>Kytke Agenttien käyttöoikeus päälle, avaa WorthTrail ja odota, että kirjanpito latautuu. Lähetä todennettuja pyyntöjä Macin takaisinkytkentäpäätepisteeseen tai aktiiviseen LAN-päätepisteeseen iPhone tai iPad. Jokainen POST kohteeseen <code>/mcp</code> vaatii nykyisen Bearer-tunnuksen. Kirjoituksiin tarvitaan myös Salli agenttien kirjata muutoksia. Discovery luettelee kaikki työkalun määritelmät, vaikka tallennus pois päältä. Maksuton korvaus kattaa kymmenen omaisuutta, kassatiliä ja velkaa. Olemassa olevien positioiden tapahtumat eivät kuluta tuotetta.</p><p>Esimerkeissä näkyy <code>params</code> luvusta JSON-RPC <code>tools/call</code>. Korvaa kuvaavat UUID-tunnukset, päivämäärät ja summat etsityillä tunnuksilla ja todellisilla tiliotteen tiedoilla. Onnistuneet lukemat palauttavat numeron JSON muodossa <code>result.structuredContent</code> ja tekstin renderöinnin muodossa <code>content</code>. Jokainen työkalumerkintä kuvaa sen tulosta. Syötä sivuttujen lukujen kohdalla <code>next_offset</code> seuraavaksi siirtymäksi null asti.</p><p>Kirjoituksen esikatselu palauttaa numerot <code>status: needs_confirmation</code>, <code>preview</code>, <code>confirmation</code> ja <code>expires_in_seconds</code>. Asiakassovellus näyttää esikatselun, saa hyväksyntäsi ja lähettää saman työkalun ja argumentit sekä kertakäyttöisen koodin. Koodit ovat oletuksena kymmenen minuuttia, ja käytettävissä on 2, 5, 10, 30 ja 60 minuuttia. Palvelin tarkistaa tunnuksen, asetukset, argumentit ja koodin. Ihmisen hyväksyntä tapahtuu asiakassovelluksessa. Onnistunut muutos palauttaa yleensä <code>status: recorded</code>, sen esikatselun, <code>change_id</code> ja <code>can_undo</code>. Itse kumoaminen ei luo uutta muutostunnusta.</p><p>Virheellinen tunnus palauttaa HTTP 401. Hylätty alkuperä tai isäntä palauttaa 403. Työkaluargumentti ja lukkovirheet palauttavat <code>result.isError</code> ja viestin. Tuntematon työkalun nimi on JSON-RPC −32602. Tarkista myös strukturoitu tila erän vahvistusvirheiden varalta. Korjaa syöte ja esikatsele uudelleen vanhentuneen tai käytetyn koodin jälkeen.</p><p>Pyyntöteksti HTTP on rajoitettu 1 MiB:iin. Suuremmat pyynnöt palautuvat 413. Tapahtumariviraja tarkistetaan erikseen.</p>",
+        "body": "<p>Ota Agenttien käyttöoikeus käyttöön, avaa WorthTrailin lukitus ja odota, että kirjanpito on latautunut. Lähetä todennetut pyynnöt Macin loopback-päätepisteeseen tai iPhonen tai iPadin aktiiviseen lähiverkkopäätepisteeseen. Jokainen POST-pyyntö osoitteeseen <code>/mcp</code> vaatii voimassa olevan Bearer-tunnuksen. Kirjoitukset edellyttävät lisäksi asetusta ”Salli agenttien kirjata muutoksia”. Discovery listaa kaikki työkalumäärittelyt myös kirjoittamisen ollessa pois päältä. Ilmainen kiintiö kattaa kymmenen yhteistä omaisuuserää, kassatiliä ja velkaa; olemassa olevien omistusten tapahtumat eivät kuluta kiintiötä.</p><p>Esimerkit näyttävät JSON-RPC-kutsun <code>tools/call</code> <code>params</code>-kentän. Korvaa esimerkki-UUID:t, päivämäärät ja summat haetuilla tunnisteilla ja todellisilla tiliotetiedoilla. Onnistuneet lukukutsut palauttavat JSON-datan kentässä <code>result.structuredContent</code> ja tekstiesityksen kentässä <code>content</code>. Kukin työkalukuvaus selittää palautusarvot. Sivutetuissa luvuissa välitä <code>next_offset</code> seuraavana siirtymänä, kunnes arvo on null.</p><p>Kirjoituksen esikatselu palauttaa kentät <code>status: needs_confirmation</code>, <code>preview</code>, <code>confirmation</code> ja <code>expires_in_seconds</code>. Asiakas näyttää esikatselun, pyytää hyväksyntäsi ja lähettää saman työkalun ja parametrit uudelleen kertakäyttökoodin kanssa. Koodit ovat oletuksena voimassa kymmenen minuuttia (valittavissa 2, 5, 10, 30 tai 60 minuuttia). Palvelin tarkistaa tunnuksen, asetukset, parametrit ja koodin; käyttäjän hyväksyntä tapahtuu asiakkaassa. Onnistunut muutos palauttaa normaalisti <code>status: recorded</code>, esikatselun, <code>change_id</code>-tunnisteen ja <code>can_undo</code>-kentän. Kumoaminen ei luo uutta muutostunnistetta.</p><p>Virheellinen tunnus palauttaa HTTP 401; hylätty origin tai isäntä palauttaa HTTP 403. Parametri- ja lukitusvirheet palauttavat <code>result.isError</code> sekä virheilmoituksen. Tuntematon työkalunimi palauttaa JSON-RPC −32602. Tarkista erien validointivirheissä myös jäsennelty tila. Korjaa syöte ja pyydä uusi esikatselu vanhentuneen tai käytetyn koodin jälkeen.</p><p>HTTP-pyynnön rungon enimmäiskoko on 1 MiB; suuremmat pyynnöt saavat vastauksen HTTP 413. Tapahtumarivien enimmäismäärä tarkistetaan erikseen.</p>",
         "id": "protocol"
       },
       {
-        "heading": "Päivämäärä, valuutta ja argumentit",
-        "body": "<p>Käytä numeroita JSON määriä, hintoja, määriä ja maksuja varten. Käytä tuettuja ISO-valuuttakoodeja. Raportoinnin oletusarvo on perusvaluutta. Kaupoissa käytetään sijoituspositioiden valuuttaa ja valinnainen käteissuoritus edellyttää vastaavaa tilivaluuttaa. Käytä ISO 8601 siirtymän kanssa kaupan aikaleimaan. Ilman siirtymää sovelletaan paikallista laiteaikaa. Paljas YYYY-MM-DD kaupassa tarkoittaa paikallista keskipäivää. Ajanjakson suodattimet hyväksyvät YYYY-MM-DD. Lausunnon täsmäytys hyväksyy myös IANA aikavyöhykkeen. Prosentit ovat murtolukuja, joten 0.05 tarkoittaa 5%.</p><p>Taulukot sisältävät pakollisia ja valinnaisia kenttiä, sisäkkäisiä tyyppejä ja mainostettuja rajoituksia. Pois jätetyt arvot noudattavat ilmoitettuja oletusasetuksia tai käsittelijän ehdollisia sääntöjä. Uudet sopimukset tarvitsevat taajuuden, CUSTOM-välit tarvitsevat kaksi päivämäärää ja talletus tarkalleen yhden ajanjakson tai maturiteettimäärityksen. Tarkista työkalun käyttötarkoitus kyseiselle omaisuudelle tai tietuetyypille. Laitteessasi <code>initialize</code> palauttaa numeron <code>serverInfo.version</code>. <a href=\"/mcp/tools/schema.json\">Lataa syöttökaaviot ja huomautukset</a>.</p><p>Kaksi käsittelijää on erikoistunut jaetun valuuttakentän kuvaukseen raakaskeemassa. Kohdassa search_assets se suodattaa tulokset ilman valuuttarajoituksia, jos se jätetään pois. Osinkolausunnossa käytetään oletusarvoisesti sijoitusposition valuuttaa, myös täsmäytyserän sisällä. Taulukot dokumentoivat nämä käsittelijän säännöt. Ladattavat mallit säilyttävät mainostetut määritelmät.</p>"
+        "heading": "Päivämäärä-, valuutta- ja parametrikäytännöt",
+        "body": "<p>Käytä JSON-numeroita summille, hinnoille, määrille ja kuluille sekä tuettuja ISO-valuuttakoodeja. Raportointi käyttää oletuksena perusvaluuttaa. Kaupat käyttävät omistuksen valuuttaa, ja valinnainen kassatiliselvitys vaatii samanvaluuttaisen tilin. Käytä kaupan aikaleimaan ISO 8601 -muotoa aikavyöhykepoikkeamalla; ilman poikkeamaa käytetään laitteen paikallista aikaa. Pelkkä YYYY-MM-DD kaupassa tarkoittaa klo 12.00 paikallista aikaa. Päivämääräsuodattimet hyväksyvät muodon YYYY-MM-DD, ja tiliotteen täsmäytys hyväksyy myös IANA-aikavyöhykkeen. Prosentit annetaan desimaalilukuina, joten 0,05 tarkoittaa 5 %.</p><p>Taulukot sisältävät pakolliset ja valinnaiset kentät, sisäkkäiset tyypit ja ilmoitetut rajoitteet. Pois jätetyt arvot noudattavat ilmoitettuja oletuksia tai käsittelijän ehdollisia sääntöjä: uudet suunnitelmat vaativat toistuvuuden, CUSTOM-aikavälit kaksi päivämäärää ja määräaikaistalletus täsmälleen yhden keston tai erääntymispäivän. Tarkista työkalun tarkoitus kullekin omaisuus- tai kirjauslajille. Laitteellasi <code>initialize</code> palauttaa version kentässä <code>serverInfo.version</code>. <a href=\"/mcp/tools/schema.json\">Lataa syöteskeemat ja merkinnät</a>.</p><p>Kaksi käsittelijää tarkentaa raakaskeeman yhteistä valuuttakentän kuvausta: search_assets-työkalussa se suodattaa hakutuloksia (ei valuuttarajoitusta, jos jätetään pois). Tilioteosinko käyttää oletuksena omistuksen valuuttaa, myös täsmäytyserän sisällä. Taulukot dokumentoivat nämä säännöt; ladattavat skeemat säilyttävät julkaistut määritelmät.</p>"
       },
       {
-        "heading": "Tapahtumaerät, epäonnistumiset ja uudelleenyritykset",
-        "body": "<p><code>record_batch_transactions</code> hyväksyy 1–100 objektia. Jokaisella on <code>type</code> ja vastaavat yhden työkalun argumentit. Tuetut tyypit ovat <code>buy</code>, <code>sell</code>, <code>cash_change</code>, <code>cash_interest</code>, <code>cash_fee</code> ja <code>cash_transfer</code>. Soittaja toimittaa tilauksen. Virheelliset rivit palauttavat <code>validation_failed</code>, nollapohjaiset riviindeksit ja virheet ilman koodia. Vahvistus sitoo rivit järjestyksessä. Ilmoitettu toimitusvirhe palauttaa aiemman portfolion tilan. Onnistunut erä kirjataan lokiin, ja se voidaan kumota yksikkönä. Ristiinatomiisuus ja palautuminen prosessin päättymisestä ovat tämän takuun ulkopuolella.</p><p>Tavallisilla kaupoilla ja tapahtumaerillä ei ole yleistä ulkoista kauppatunnusta, kaksoissuodatinta tai idempotenssiavainta. Vahvistuskoodi estää kyseisen koodin toistamisen. Uusi esikatselu voi tallentaa samat kaupat kahdesti. Tarkista loki ja kirjanpito, kun vastaus on kadonnut. Lausunnon osingoilla ja täsmäytyksillä on erityinen uudelleenyrityssemantiikka kohdille <code>reference</code> ja <code>batch_id</code>. Vastaava uudelleenyritys voi palauttaa <code>already_recorded</code> ja <code>operation_id</code>. Ristiriitaiset väitteet hylätään. Jokainen täsmäytysrivitaulukko hyväksyy enintään 1,000 merkintää. <code>add_market_assets</code> avaa 50 noteerattua omistusta omilla kaksoissymboleilla.</p>"
+        "heading": "Tapahtumaerät, virheet ja uudelleenyritykset",
+        "body": "<p><code>record_batch_transactions</code> hyväksyy 1–100 objektia, joista jokaisella on <code>type</code> ja vastaavan yksittäisen työkalun parametrit. Tuetut tyypit ovat <code>buy</code>, <code>sell</code>, <code>cash_change</code>, <code>cash_interest</code>, <code>cash_fee</code> ja <code>cash_transfer</code>. Kutsuja määrää järjestyksen. Mikä tahansa virheellinen rivi palauttaa <code>validation_failed</code>, nollapohjaiset rivi-indeksit ja virheet ilman koodia. Vahvistus tallentaa rivit järjestyksessä; tallennusvirhe palauttaa salkun aiemman tilan. Onnistunut erä kirjataan lokiin ja voidaan kumota yhtenä kokonaisuutena. Erien välinen atomisuus ja palautuminen prosessin kaatumisesta eivät kuulu takuuseen.</p><p>Tavallisilla kaupoilla ja tapahtumaerillä ei ole yleistä ulkoista kauppatunnistetta, kaksoiskappalesuodatinta tai idempotenssiavainta. Vahvistuskoodi estää vain saman koodin uudelleenkäytön, mutta uusi esikatselu voi kirjata samat kaupat kahdesti. Tarkista loki ja kirjanpito kadonneen vastauksen jälkeen. Tilioteosingoilla ja täsmäytyksellä on sen sijaan omat uudelleenyrityssäännöt kentille <code>reference</code> ja <code>batch_id</code>: vastaava uudelleenyritys voi palauttaa <code>already_recorded</code> ja <code>operation_id</code>-tunnisteen, kun taas ristiriitaiset parametrit hylätään. Kukin täsmäytyksen rivitaulukko hyväksyy enintään 1 000 merkintää. <code>add_market_assets</code> avaa enintään 50 noteerattua omistusta omalla kaksoistunnustarkistuksellaan.</p>"
       },
       {
-        "heading": "Yksi ostos esikatselusta vahvistukseen",
+        "heading": "Yksi osto esikatselusta vahvistukseen",
         "id": "confirm-a-trade",
-        "body": "<p>Korvaa näyte UUID todellisella omistusosuudella, joka on avattu ennen kaupantekopäivää. Lähetä esikatselupyyntö ensin.</p><pre><code>{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"record_buy\",\n    \"arguments\": {\n      \"asset_id\": \"00000000-0000-4000-8000-000000000001\",\n      \"quantity\": 10,\n      \"price\": 125,\n      \"fee\": 1,\n      \"date\": \"2026-06-02T10:30:00-04:00\"\n    }\n  }\n}</code></pre><p>Tarkista yksiköt, hinta, maksut, aika ja sijoitusasema muuttuvat structuredContent.preview. Hyväksynnän jälkeen korvaa CODE_FROM_PREVIEW kyseisen vastauksen vanhentumattomalla vahvistuksella. Pidä sijoitusaseman tunnus ja kaikki kauppaargumentit identtisinä.</p><pre><code>{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 2,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"record_buy\",\n    \"arguments\": {\n      \"asset_id\": \"00000000-0000-4000-8000-000000000001\",\n      \"quantity\": 10,\n      \"price\": 125,\n      \"fee\": 1,\n      \"date\": \"2026-06-02T10:30:00-04:00\",\n      \"confirmation\": \"CODE_FROM_PREVIEW\"\n    }\n  }\n}</code></pre><p>Jos onnistut, tarkista tila ja change_id ja soita sitten list_transactions samalla asset_id-numerolla. Erän syöttämisessä samat kaksi vaihetta koskevat koko nimiketaulukkoa, mukaan lukien sen järjestys.</p>"
+        "body": "<p>Korvaa esimerkki-UUID todellisella omistuksella, joka on avattu ennen kauppapäivää, ja lähetä ensin esikatselupyyntö.</p><pre><code>{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"record_buy\",\n    \"arguments\": {\n      \"asset_id\": \"00000000-0000-4000-8000-000000000001\",\n      \"quantity\": 10,\n      \"price\": 125,\n      \"fee\": 1,\n      \"date\": \"2026-06-02T10:30:00-04:00\"\n    }\n  }\n}</code></pre><p>Tarkista määrä, hinta, kulut, ajankohta ja omistuksen muutos kentästä structuredContent.preview. Hyväksynnän jälkeen korvaa CODE_FROM_PREVIEW vastauksesta saadulla voimassa olevalla vahvistuskoodilla ja pidä omistuksen tunniste sekä kaikki kaupan parametrit muuttumattomina.</p><pre><code>{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 2,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"record_buy\",\n    \"arguments\": {\n      \"asset_id\": \"00000000-0000-4000-8000-000000000001\",\n      \"quantity\": 10,\n      \"price\": 125,\n      \"fee\": 1,\n      \"date\": \"2026-06-02T10:30:00-04:00\",\n      \"confirmation\": \"CODE_FROM_PREVIEW\"\n    }\n  }\n}</code></pre><p>Onnistuessaan tarkista status ja change_id, ja kutsu sitten list_transactions samalla asset_id:llä. Eräkirjauksessa samat kaksi vaihetta koskevat koko items-taulukkoa järjestyksineen.</p>"
       }
     ],
     "faq": [],
@@ -280,44 +280,44 @@
   "changelog": {
     "title": "Versiohistoria | WorthTrail",
     "h1": "Versiohistoria",
-    "description": "Katso, mitä WorthTrailin iPhone-, iPad- ja Mac-versioissa on muuttunut.",
-    "lead": "Katso uusimmat julkaisut ja aiemmat merkittävät päivitykset. Päivämäärät ja alustat ovat App Storen mukaiset. <a href=\"https://apps.apple.com/app/id6777620163\">Applen versiohistoria</a>.",
+    "description": "Katso, mitä on muuttunut julkaistuissa WorthTrail-versioissa iPhonelle, iPadille ja Macille.",
+    "lead": "Selaa uusimpia päivityksiä ja aiempia virstanpylväitä. Kukin merkintä näyttää App Storessa ilmoitetut alustat ja julkaisupäivän. <a href=\"https://apps.apple.com/app/id6777620163\">Applen versiohistoria</a>.",
     "sections": [
       {
         "id": "v1-4-69",
-        "body": "<ul><li>Kehitysnäkymässä on helpompi valita analyysin laajuus.</li><li>Vaihda kehitysosion moduulien järjestystä sivun alareunassa.</li><li>Saksan, korean, norjan, tanskan, ruotsin ja hollannin käännöksiä on parannettu.</li><li>CSV-tuonnin esimerkit käyttävät alueesi valuuttaa.</li><li>Tuonnin esikatselu käyttää paikallisia luku- ja valuuttamuotoja.</li><li>Prosentit ja prosenttiyksiköt näkyvät paikallisessa muodossa.</li><li>Velan tiedoissa ei enää näy kahta valuuttakoodia.</li><li>Säännöllisten sijoitusten yksikkömerkintä on korjattu.</li></ul>"
+        "body": "<ul><li>Yksinkertaistettu rajausvalitsin Tuotto-sivulla.</li><li>Järjestä Tuotto-sivun moduulit uudelleen sivun alareunasta.</li><li>Viimeistellyt saksan, korean, norjan, tanskan, ruotsin ja hollannin käännökset.</li><li>CSV-tuonnin esimerkit käyttävät nyt alueesi valuuttaa.</li><li>Tuonnin esikatselut noudattavat paikallisia numero- ja valuuttamuotoja.</li><li>Prosentit ja prosenttiyksiköt noudattavat paikallisia muotoiluja.</li><li>Korjattu päällekkäiset valuuttakoodit velkojen tiedoissa.</li><li>Korjattu osuusmerkintä toistuvien sijoitusten tiedoissa.</li></ul>"
       },
       {
         "id": "v1-4-68",
-        "body": "<ul><li>Katso varojen jakauma ja sen kehitys valuutoittain.</li><li>Suodata varoja, tuottoja ja tapahtumia valuutan mukaan.</li><li>Käännöksiä ja rahoitustermejä parannettu useilla kielillä.</li><li>Korjattu manuaalisesti hinnoiteltujen varojen historian hetkellinen uudelleenlataus käynnistyessä.</li></ul><p><a href=\"/fi/guides/investment-performance/\">Lue suorituskykyopas</a>.</p>"
+        "body": "<ul><li>Tarkastele omaisuuden allokaatiota ja sen historiaa valuutoittain.</li><li>Suodata valuutan mukaan Varat-, Tuotto- ja tapahtumahistorianäkymissä.</li><li>Parannettu käännöksiä ja talousterminologiaa useilla kielillä.</li><li>Korjattu käsin arvostettujen omaisuuserien historian lyhyt uudelleenlataus käynnistyksessä.</li></ul><p><a href=\"/fi/guides/investment-performance/\">Lue tuotto-opas</a>.</p>"
       },
       {
         "id": "v1-4-67",
-        "body": "<ul><li>Kirjaa omistuksiisi kertyvät tuotot, jotka maksetaan lisäyksikköinä.</li><li>Kirjaa palkkiot positioiden sulkemisesta, joukkosulkemisesta ja optioiden erääntymisestä.</li><li>Tekoälyagentit voivat muokata sulkemistietoja ja kirjata optioiden erääntymispalkkioita.</li><li>Salatun varmuuskopion valintaikkunat on korjattu, ja viennin sekä palautuksen edistyminen näkyy.</li><li>Korjattu historian tarpeeton uudelleenlaskenta käynnistyessä.</li></ul>"
+        "body": "<ul><li>Kirjaa lisäosuuksina saadut palkkiot suoraan omistuksiisi.</li><li>Kirjaa kulut omistuksia suljettaessa, mukaan lukien eräsulkemiset ja optioiden erääntymiset.</li><li>Tekoälyagentit voivat muokata sulkukirjauksia ja kirjata optioiden erääntymiskuluja.</li><li>Salattujen varmuuskopioiden valintaikkunat toimivat jälleen ja näyttävät viennin ja palautuksen edistymisen.</li><li>Poistettu tarpeettomat historian uudelleenrakennukset käynnistyksessä.</li></ul>"
       },
       {
         "id": "v1-4-66",
-        "body": "<ul><li>Sovellus käynnistyy nopeammin.</li><li>Sulavammat animaatiot yhteenvetoa avattaessa.</li><li>Sovellus reagoi paremmin tietoja ladattaessa ja tallennettaessa.</li></ul>"
+        "body": "<ul><li>Nopeampi käynnistys sovellusta avattaessa.</li><li>Sujuvammat aloitusanimaatiot Yleisnäkymässä.</li><li>Sovellus reagoi herkemmin tietoja ladattaessa ja tallennettaessa.</li></ul>"
       },
       {
         "id": "v1-4-65",
-        "body": "<p>Etualan paikallinen verkko Agenttien käyttöoikeus saapui iPhone ja iPad. Erätuonti sai tekoälyagentin sisääntulopisteen. Mac säilyttää silmukkayhteyden. <a href=\"/fi/mcp/\">Vertaa laitteen asetuksia ja käyttöoikeuksia</a>.</p>"
+        "body": "<p>Etualalla toimiva lähiverkon Agenttien käyttöoikeus saapui iPhonelle ja iPadille. Erätuontiin lisättiin tekoälyagentin aloituspiste; Mac säilyttää loopback-yhteytensä. <a href=\"/fi/mcp/\">Vertaile laiteasetuksia ja käyttöoikeuksia</a>.</p>"
       },
       {
         "id": "v1-4-64",
-        "body": "<p>Julkaistu työkalusarja sisältää alkuperäiset sekatapahtumaerät yhdellä esikatselulla ja vahvistuksella. Kauppa- ja FX-palkkiot ja optioiden elinkaaritietueet ovat tuettuja. <a href=\"/fi/mcp/tools/transactions/#record_batch_transactions\">Katso erätapahtumakaavio</a>.</p>"
+        "body": "<p>Julkaistu työkalupaketti sisältää natiivit yhdistelmätapahtumaerät yhdellä esikatselulla ja vahvistuksella. Kauppa- ja valuuttakulut sekä optioiden elinkaarikirjaukset ovat tuettuja. <a href=\"/fi/mcp/tools/transactions/#record_batch_transactions\">Katso tapahtumaerien skeema</a>.</p>"
       },
       {
         "id": "v1-4-57",
-        "body": "<p>Laitteen kuvakaappauksen tunnistus ja sarakekartoitettu CSV tuonti lisätyt avausvarastot kerralla. <a href=\"/fi/guides/bulk-investment-transactions/\">Valitse tiedostosi työnkulku</a>.</p>"
+        "body": "<p>Laitteella toimiva kuvakaappauksen tunnistus ja sarakkeet yhdistävä CSV-tuonti mahdollistivat avausomistusten lisäämisen kerralla. <a href=\"/fi/guides/bulk-investment-transactions/\">Valitse tiedostollesi sopiva työnkulku</a>.</p>"
       },
       {
         "id": "v1-4-46",
-        "body": "<p>Kumulatiivinen ansiokäyrä lisättiin. Paikalliset edustajat pääsivät päivittäiseen historiaan, omistuksiin ja tapahtumatietoihin.</p>"
+        "body": "<p>Lisätty kumulatiivinen tuottokäyrä. Paikalliset agentit saivat pääsyn päivähistoriaan, omistuksiin ja tapahtumatietoihin.</p>"
       },
       {
         "id": "v1-4-31",
-        "body": "<p>Ensimmäinen Mac-julkaisu toimitti paikalliset portfoliokyselyt ja valtuutetut pääkirjakirjoitukset yhdessä. Tallennus vaati erillisen kytkimen, esikatselun ja vahvistuskoodin. Nykyaikainen iPhone-näyttö selitti Macin asennuksen. Mobiilipalvelin seurasi kohdassa 1.4.65. <a href=\"/fi/mcp/#security\">Lue pääsystä ja vahvistuksesta</a>.</p><p>Lokakuun 6, 2026 iPhone julkaisutiedot esittelivät Mac-ominaisuuden iPhone-käyttäjille. Tämä päivämäärä ilmaisee julkaisun iPhone.</p><p><a href=\"https://apps.apple.com/de/app/worthtrail-verm%C3%B6gen-schulden/id6777620163?platform=mac\">Saksan Mac App Storen versiohistoria</a></p>"
+        "body": "<p>Ensimmäinen Mac-julkaisu toi yhdessä paikalliset salkkukyselyt ja valtuutetut kirjanpitokirjaukset. Kirjaaminen edellytti erillistä kytkintä, esikatselua ja vahvistuskoodia. Silloinen iPhone-näkymä esitteli Mac-asetukset; mobiilipalvelin seurasi versiossa 1.4.65. <a href=\"/fi/mcp/#security\">Lue käyttöoikeuksista ja vahvistuksesta</a>.</p><p>6. lokakuuta 2026 julkaistut iPhonen julkaisutiedot esittelivät Mac-ominaisuuden iPhone-käyttäjille; kyseinen päivämäärä viittaa iPhone-julkaisuun.</p><p><a href=\"https://apps.apple.com/de/app/worthtrail-verm%C3%B6gen-schulden/id6777620163?platform=mac\">Saksan Mac App Storen versiohistoria</a></p>"
       }
     ],
     "faq": [],

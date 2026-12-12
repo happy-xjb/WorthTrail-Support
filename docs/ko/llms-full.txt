@@ -14,7 +14,7 @@ Apple SwiftData로 기기에 저장하고 선택 시 개인 CloudKit 데이터�
 
 ## FIRE, 배당 및 리밸런싱
 
-FIRE 달성 시점과 자산 지속 기간을 시뮬레이션하고, 세후 배당·정기 투자(DCA)·액면분할 조정·Excel 및 PDF 보고서 내보내기를 지원합니다.
+FIRE 달성 시점과 자산 지속 기간을 시뮬레이션하고, 세후 배당·적립식 투자(DCA)·액면분할 조정·Excel 및 PDF 보고서 내보내기를 지원합니다.
 
 ## [순자산 및 투자 관리 자주 묻는 질문](https://worthtrail.app/ko/faq/)
 
@@ -24,7 +24,7 @@ FIRE 달성 시점과 자산 지속 기간을 시뮬레이션하고, 세후 배�
 
 ### 주식과 펀드 매매 내역을 기록하고 수익률을 계산할 수 있나요?
 
-네. 기초 취득 원가, 체결 수량, 가격, 수수료를 입력하면 실현 손익과 평가 손익을 모두 추적할 수 있습니다. 평가 금액만으로는 취득 원가가 확정되지 않습니다. 보유 자산 변화와 수익률 이해하기.
+네. 기초 매입금액, 체결 수량, 가격, 수수료를 입력하면 실현 손익과 평가 손익을 모두 추적할 수 있습니다. 평가 금액만으로는 매입금액가 확정되지 않습니다. 보유 자산 변화와 수익률 이해하기.
 
 ### AI 어시스턴트가 거래를 대신 입력해 줄 수 있나요?
 
@@ -64,7 +64,7 @@ FIRE 달성 시점과 자산 지속 기간을 시뮬레이션하고, 세후 배�
 
 ### 어떤 자산 유형과 시장을 지원하나요?
 
-글로벌 주식(미국·한국·홍콩·중국 A주·대만 등), ETF, 펀드, 암호화폐, 옵션, 정기예금(CD/GIC), 지원되는 은행 자산관리 상품, 현금, 수동 평가 자산(부동산·금·사모펀드·채권) 및 부채(주택담보대출·신용대출·카드)를 지원하며 기준 통화로 자동 환산합니다.
+글로벌 주식(미국·한국·홍콩·중국 A주·대만 등), ETF, 펀드, 암호화폐, 옵션, 정기예금, 지원되는 은행 자산관리 상품, 현금, 수동 평가 자산(부동산·금·사모펀드·채권) 및 부채(주택담보대출·신용대출·카드)를 지원하며 기준 통화로 자동 환산합니다.
 
 ### 어떤 시장 데이터 제공업체를 사용하나요?
 
@@ -72,7 +72,7 @@ FIRE 달성 시점과 자산 지속 기간을 시뮬레이션하고, 세후 배�
 
 ### 배당, FIRE, 리밸런싱 기능을 지원하나요?
 
-네. 배당락일과 세후 패시브 인컴을 추적하는 배당 캘린더, 배당 성장·집중도 분석, 목표액과 자산 지속 기간을 시뮬레이션하는 FIRE 대시보드, 정기 투자(DCA) 계획, 액면분할 조정, 목표 비중 리밸런싱 계산기를 제공합니다.
+네. 배당락일과 세후 수동 소득을 추적하는 배당 캘린더, 배당 성장·집중도 분석, 목표액과 자산 지속 기간을 시뮬레이션하는 FIRE 대시보드, 적립식 투자(DCA) 계획, 액면분할 조정, 목표 비중 리밸런싱 계산기를 제공합니다.
 
 ### Mac, iPhone, iPad에서 로컬 MCP 서버는 어떻게 작동하나요?
 
@@ -112,11 +112,11 @@ Apple App Store를 통해 iPhone, iPad, Mac에서 이용할 수 있으며 44개 
 
 ### 체결 내역서로 시작하기
 
-주식 매수 기록에는 보유 종목, 거래일, 수량이 필요하며 취득 원가 추적을 위해 체결가와 수수료를 함께 입력하세요. 펀드는 확정 좌수와 기준가를 사용합니다. 계좌 출금액만으로는 수수료 포함 여부나 미체결 주문 여부를 구분하기 어렵습니다.
+주식 매수 기록에는 보유 종목, 거래일, 수량이 필요하며 매입금액 추적을 위해 체결가와 수수료를 함께 입력하세요. 펀드는 확정 좌수와 기준가를 사용합니다. 계좌 출금액만으로는 수수료 포함 여부나 미체결 주문 여부를 구분하기 어렵습니다.
 
 ### 한 문장에서 장부 기록까지
 
-WorthTrail에서 에이전트 액세스를 켜고 클라이언트를 연결한 뒤 보유 종목 목록을 조회해 티커·통화·계좌 태그를 일치시킵니다. 신규 종목이라면 먼저 기초 보유 항목을 추가하세요.
+WorthTrail에서 에이전트 접근를 켜고 클라이언트를 연결한 뒤 보유 종목 목록을 조회해 티커·통화·계좌 태그를 일치시킵니다. 신규 종목이라면 먼저 기초 보유 항목을 추가하세요.
 기존 USD 종목이라면 “6월 2일에 $125로 10주 매수, 수수료 $1. 먼저 미리보기 보여 줘”라고 요청합니다. 에이전트는 보유 ID, 수량, 단가, 수수료, 날짜로 record_buy를 호출하며 연결 현금 계좌도 USD여야 합니다.
 10주 증가, 수수료, 현금 유출 $1,251을 확인하고 대화에서 승인하면 클라이언트가 확인 코드와 함께 다시 호출합니다. 기록 후 list_transactions로 확인하세요.
 
@@ -138,7 +138,7 @@ AI 어시스턴트가 공유한 명세서를 읽어 행 데이터를 구성하�
 
 ### 알맞은 시작 방식 고르기
 
-보유 종목 CSV나 스크린샷은 특정 시점의 종목·수량·취득 원가를 등록하는 데 적합합니다. 반면 체결 내역서나 거래 명세서에는 날짜별 매매와 현금 이동이 담겨 있으므로, 이를 읽을 수 있는 클라이언트에게 날짜순 표를 만들게 하세요. WorthTrail MCP는 구조화된 거래 객체 배열만 받으며 파일 업로드 인자는 없습니다.
+보유 종목 CSV나 스크린샷은 특정 시점의 종목·수량·매입금액를 등록하는 데 적합합니다. 반면 체결 내역서나 거래 명세서에는 날짜별 매매와 현금 이동이 담겨 있으므로, 이를 읽을 수 있는 클라이언트에게 날짜순 표를 만들게 하세요. WorthTrail MCP는 구조화된 거래 객체 배열만 받으며 파일 업로드 인자는 없습니다.
 
 ### 날짜순으로 장부 재구성하기
 
@@ -205,7 +205,7 @@ MCP에서는 get_cost_basis로 원가·청산 손익, get_daily_earnings로 일�
 
 **일부 종목의 손익이 표시되지 않는 이유는 무엇인가요?**
 
-취득 원가가 없는 종목도 시가 평가는 표시되지만 원가 리포트는 원가가 기록된 보유 종목만 손익을 계산합니다. 이력이 부족한 기간에는 변동률이 표시되지 않을 수 있습니다.
+매입금액가 없는 종목도 시가 평가는 표시되지만 원가 리포트는 원가가 기록된 보유 종목만 손익을 계산합니다. 이력이 부족한 기간에는 변동률이 표시되지 않을 수 있습니다.
 
 ## [Claude Code로 포트폴리오를 조회하고 거래 기록하기](https://worthtrail.app/ko/guides/claude-mcp-net-worth-tracker/)
 
@@ -213,14 +213,14 @@ WorthTrail이 실행 중인 Mac이나 iPhone/iPad와 동일한 신뢰할 수 있
 
 ### 터미널에서 연결하기
 
-Mac에서는 에이전트 액세스를 엽니다. iPhone/iPad에서는 세션을 시작하고 로컬 네트워크 권한을 허용한 뒤 신뢰할 수 있는 Wi-Fi에서 에이전트 액세스 화면을 열어 두세요.
+Mac에서는 에이전트 접근를 엽니다. iPhone/iPad에서는 세션을 시작하고 로컬 네트워크 권한을 허용한 뒤 신뢰할 수 있는 Wi-Fi에서 에이전트 접근 화면을 열어 두세요.
 WorthTrail에 표시된 URL과 토큰으로 아래 명령을 실행해 사용자 범위 MCP 서버를 등록합니다(LAN 세션은 표시된 URL로 교체).
 Claude Code에서 /mcp를 열어 연결을 확인하고 쓰기 활성화 전에 get_net_worth와 list_positions를 먼저 호출합니다.
 claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/mcp --header "Authorization: Bearer YOUR_TOKEN"
 
 ### 첫 조회에서 승인된 거래 기록까지
 
-“취득 원가가 기록된 펀드는 어떤 것인가요?”를 확인한 뒤 ‘에이전트 변경 기록 허용’을 켜고 “이 펀드를 기준가 8.50으로 12좌 추가 매수하는 미리보기를 보여 줘”라고 요청합니다. 종목, 거래일, 가격, 현금 계좌를 확인하고 승인하면 Claude가 확인 코드와 함께 확정합니다.
+“매입금액가 기록된 펀드는 어떤 것인가요?”를 확인한 뒤 ‘에이전트 변경 기록 허용’을 켜고 “이 펀드를 기준가 8.50으로 12좌 추가 매수하는 미리보기를 보여 줘”라고 요청합니다. 종목, 거래일, 가격, 현금 계좌를 확인하고 승인하면 Claude가 확인 코드와 함께 확정합니다.
 
 ### Claude Desktop과 원격 커넥터
 
@@ -228,7 +228,7 @@ claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/m
 
 **휴대폰에 주소가 뜨는데 Claude가 연결되지 않을 때는?**
 
-표시된 LAN 주소와 포트를 사용하고 에이전트 액세스 화면을 열어 둔 채 최신 토큰을 넣었는지 확인하세요. 컴퓨터에서 127.0.0.1는 해당 컴퓨터 자신을 가리킵니다.
+표시된 LAN 주소와 포트를 사용하고 에이전트 접근 화면을 열어 둔 채 최신 토큰을 넣었는지 확인하세요. 컴퓨터에서 127.0.0.1는 해당 컴퓨터 자신을 가리킵니다.
 
 ## [Codex로 주식과 펀드 거래 기록하기](https://worthtrail.app/ko/guides/codex-investment-tracking/)
 
@@ -236,7 +236,7 @@ claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/m
 
 ### 컴퓨터에서 Codex 설정하기
 
-WorthTrail에서 에이전트 액세스를 열고 엔드포인트와 토큰을 복사해 Codex 프로세스가 읽을 수 있는 환경 변수 WORTHTRAIL_MCP_TOKEN에 저장합니다.
+WorthTrail에서 에이전트 접근를 열고 엔드포인트와 토큰을 복사해 Codex 프로세스가 읽을 수 있는 환경 변수 WORTHTRAIL_MCP_TOKEN에 저장합니다.
 Codex 사용자 설정(~/.codex/config.toml)에 아래 내용을 추가하세요. iPhone/iPad 연결 시에는 localhost 대신 기기에 표시된 주소를 입력합니다.
 로컬 Codex 세션을 열고 codex mcp list를 확인한 뒤 기록 전 보유 종목과 통화를 먼저 조회하세요.
 [mcp_servers.worthtrail]
@@ -268,7 +268,7 @@ WorthTrail은 은행이나 증권사 자격 증명 없이 사용할 수 있습�
 
 ### AI 클라이언트가 받는 정보 통제하기
 
-에이전트 액세스는 선택 기능입니다. 로컬 연결은 허가한 클라이언트에만 요청된 도구 결과를 전달합니다. 호스팅 모델을 쓰는 클라이언트는 자체 약관에 따라 결과를 모델 제공사로 보낼 수 있으므로 명세서 추출 시 불필요한 개인정보를 제거하세요. 잔액 확인은 읽기 전용으로 하고, 검토할 변경이 있을 때만 기록 권한을 켜세요.
+에이전트 접근는 선택 기능입니다. 로컬 연결은 허가한 클라이언트에만 요청된 도구 결과를 전달합니다. 호스팅 모델을 쓰는 클라이언트는 자체 약관에 따라 결과를 모델 제공사로 보낼 수 있으므로 명세서 추출 시 불필요한 개인정보를 제거하세요. 잔액 확인은 읽기 전용으로 하고, 검토할 변경이 있을 때만 기록 권한을 켜세요.
 
 **은행 로그인 없이 시세를 자동 추적할 수 있나요?**
 
@@ -284,7 +284,7 @@ iOS/iPadOS 17 이상 또는 macOS 14 이상에서 사용할 수 있습니다. �
 
 ### 연결, 권한 및 응답 형식
 
-에이전트 액세스를 켜고 WorthTrail 잠금을 해제한 뒤 장부 로드가 완료되면 Mac 루프백 또는 활성 iPhone/iPad LAN 엔드포인트로 인증 요청을 보냅니다. /mcp에 대한 모든 POST에는 최신 Bearer 토큰이 필요하며 쓰기에는 ‘에이전트 변경 기록 허용’이 필요합니다. 무료 한도는 자산·현금·부채 합산 10개 항목이며 기존 보유 종목에 대한 거래 기록은 항목 수를 소비하지 않습니다.
+에이전트 접근를 켜고 WorthTrail 잠금을 해제한 뒤 장부 로드가 완료되면 Mac 루프백 또는 활성 iPhone/iPad LAN 엔드포인트로 인증 요청을 보냅니다. /mcp에 대한 모든 POST에는 최신 Bearer 토큰이 필요하며 쓰기에는 ‘에이전트 변경 기록 허용’이 필요합니다. 무료 한도는 자산·현금·부채 합산 10개 항목이며 기존 보유 종목에 대한 거래 기록은 항목 수를 소비하지 않습니다.
 예시는 JSON-RPC tools/call의 params를 보여 줍니다. 성공한 읽기는 result.structuredContent에 JSON, content에 텍스트를 반환합니다. 페이징 도구는 next_offset이 null이 될 때까지 다음 오프셋을 전달합니다.
 쓰기 미리보기는 status: needs_confirmation, preview, confirmation, expires_in_seconds를 반환합니다. 확인 코드 기본 유효 시간은 10분(2·5·10·30·60분 설정 가능)이며, 승인 후 동일 인자와 코드로 재전송하면 status: recorded, change_id, can_undo를 반환합니다.
 잘못된 토큰은 HTTP 401, 거부된 Origin/Host는 403, 인자 오류·잠금 상태는 result.isError, 알 수 없는 도구는 JSON-RPC −32602를 반환합니다. HTTP 본문 제한은 1 MiB(초과 시 413)입니다.
@@ -354,7 +354,7 @@ CSV 가져오기 예시가 지역 통화를 사용하도록 개선했습니다.
 가져오기 미리보기가 지역 숫자 및 통화 형식을 따릅니다.
 백분율 및 퍼센트포인트 표시를 지역 형식에 맞췄습니다.
 부채 상세 화면의 통화 코드 중복 표시를 수정했습니다.
-정기 투자 상세 화면의 수량 라벨을 수정했습니다.
+적립식 투자 상세 화면의 수량 라벨을 수정했습니다.
 
 ### 1.4.68 · 2026-12-09 · iPhone 및 iPad
 
@@ -380,7 +380,7 @@ AI 에이전트가 청산 기록을 편집하고 옵션 만기 수수료를 기�
 
 ### 1.4.65 · 2026-12-04 · iPhone, iPad 및 Mac
 
-iPhone과 iPad에서 포그라운드 로컬 네트워크 에이전트 액세스를 지원하며 일괄 가져오기에 AI 에이전트 진입점을 추가했습니다. Mac은 기존 루프백 연결을 유지합니다. 기기별 설정 및 권한 비교.
+iPhone과 iPad에서 포그라운드 로컬 네트워크 에이전트 접근를 지원하며 일괄 가져오기에 AI 에이전트 진입점을 추가했습니다. Mac은 기존 루프백 연결을 유지합니다. 기기별 설정 및 권한 비교.
 
 ### 1.4.64 · 2026-12-03 · Mac
 
@@ -414,7 +414,7 @@ Codex로 주식과 펀드 거래 기록하기
 
 ### 각 작업은 어디서 실행되나요?
 
-자연어 해석과 지원 형식의 스크린샷·명세서 행 추출은 클라이언트가 수행하며, MCP는 구조화된 숫자·날짜·보유 ID만 받습니다. Mac은 루프백 연결을 수락하고, iPhone/iPad(1.4.65+)는 에이전트 액세스 화면이 열려 있는 동안 신뢰할 수 있는 Wi-Fi 또는 개인용 핫스팟의 PC/Mac에서 연결할 수 있습니다. 클라우드 호스팅 원격 커넥터는 이 로컬 주소에 직접 접속할 수 없습니다.
+자연어 해석과 지원 형식의 스크린샷·명세서 행 추출은 클라이언트가 수행하며, MCP는 구조화된 숫자·날짜·보유 ID만 받습니다. Mac은 루프백 연결을 수락하고, iPhone/iPad(1.4.65+)는 에이전트 접근 화면이 열려 있는 동안 신뢰할 수 있는 Wi-Fi 또는 개인용 핫스팟의 PC/Mac에서 연결할 수 있습니다. 클라우드 호스팅 원격 커넥터는 이 로컬 주소에 직접 접속할 수 없습니다.
 장부는 기기에 저장되며 선택형 개인 iCloud 동기화를 지원합니다. 무료 플랜에서도 자산·현금·부채 합산 10개 항목까지 MCP를 사용할 수 있습니다(iOS/iPadOS 17+, macOS 14+). 도구 레퍼런스 보기.
 
 ### 체결 내역에서 장부 기록까지
@@ -431,21 +431,21 @@ Codex로 주식과 펀드 거래 기록하기
 
 - [create_snapshot](https://worthtrail.app/ko/mcp/tools/portfolio/#create_snapshot) · 쓰기 · 기록 권한 및 미리보기 확인 필요
 - [delete_snapshots](https://worthtrail.app/ko/mcp/tools/portfolio/#delete_snapshots) · 쓰기 · 기록 권한 및 미리보기 확인 필요
-- [get_allocation](https://worthtrail.app/ko/mcp/tools/portfolio/#get_allocation) · 읽기 · Agent Access 활성화 및 앱 잠금 해제 시
-- [get_asset_history](https://worthtrail.app/ko/mcp/tools/portfolio/#get_asset_history) · 읽기 · Agent Access 활성화 및 앱 잠금 해제 시
-- [get_cost_basis](https://worthtrail.app/ko/mcp/tools/portfolio/#get_cost_basis) · 읽기 · Agent Access 활성화 및 앱 잠금 해제 시
-- [get_daily_earnings](https://worthtrail.app/ko/mcp/tools/portfolio/#get_daily_earnings) · 읽기 · Agent Access 활성화 및 앱 잠금 해제 시
-- [get_data_status](https://worthtrail.app/ko/mcp/tools/portfolio/#get_data_status) · 읽기 · Agent Access 활성화 및 앱 잠금 해제 시
-- [get_drawdown](https://worthtrail.app/ko/mcp/tools/portfolio/#get_drawdown) · 읽기 · Agent Access 활성화 및 앱 잠금 해제 시
-- [get_exchange_rates](https://worthtrail.app/ko/mcp/tools/portfolio/#get_exchange_rates) · 읽기 · Agent Access 활성화 및 앱 잠금 해제 시
-- [get_fire](https://worthtrail.app/ko/mcp/tools/portfolio/#get_fire) · 읽기 · Agent Access 활성화 및 앱 잠금 해제 시
-- [get_net_worth](https://worthtrail.app/ko/mcp/tools/portfolio/#get_net_worth) · 읽기 · Agent Access 활성화 및 앱 잠금 해제 시
-- [get_performance](https://worthtrail.app/ko/mcp/tools/portfolio/#get_performance) · 읽기 · Agent Access 활성화 및 앱 잠금 해제 시
-- [get_snapshot_detail](https://worthtrail.app/ko/mcp/tools/portfolio/#get_snapshot_detail) · 읽기 · Agent Access 활성화 및 앱 잠금 해제 시
-- [get_snapshots](https://worthtrail.app/ko/mcp/tools/portfolio/#get_snapshots) · 읽기 · Agent Access 활성화 및 앱 잠금 해제 시
-- [list_liabilities](https://worthtrail.app/ko/mcp/tools/portfolio/#list_liabilities) · 읽기 · Agent Access 활성화 및 앱 잠금 해제 시
-- [list_positions](https://worthtrail.app/ko/mcp/tools/portfolio/#list_positions) · 읽기 · Agent Access 활성화 및 앱 잠금 해제 시
-- [list_snapshot_records](https://worthtrail.app/ko/mcp/tools/portfolio/#list_snapshot_records) · 읽기 · Agent Access 활성화 및 앱 잠금 해제 시
+- [get_allocation](https://worthtrail.app/ko/mcp/tools/portfolio/#get_allocation) · 읽기 · 에이전트 접근 활성화 및 앱 잠금 해제 시
+- [get_asset_history](https://worthtrail.app/ko/mcp/tools/portfolio/#get_asset_history) · 읽기 · 에이전트 접근 활성화 및 앱 잠금 해제 시
+- [get_cost_basis](https://worthtrail.app/ko/mcp/tools/portfolio/#get_cost_basis) · 읽기 · 에이전트 접근 활성화 및 앱 잠금 해제 시
+- [get_daily_earnings](https://worthtrail.app/ko/mcp/tools/portfolio/#get_daily_earnings) · 읽기 · 에이전트 접근 활성화 및 앱 잠금 해제 시
+- [get_data_status](https://worthtrail.app/ko/mcp/tools/portfolio/#get_data_status) · 읽기 · 에이전트 접근 활성화 및 앱 잠금 해제 시
+- [get_drawdown](https://worthtrail.app/ko/mcp/tools/portfolio/#get_drawdown) · 읽기 · 에이전트 접근 활성화 및 앱 잠금 해제 시
+- [get_exchange_rates](https://worthtrail.app/ko/mcp/tools/portfolio/#get_exchange_rates) · 읽기 · 에이전트 접근 활성화 및 앱 잠금 해제 시
+- [get_fire](https://worthtrail.app/ko/mcp/tools/portfolio/#get_fire) · 읽기 · 에이전트 접근 활성화 및 앱 잠금 해제 시
+- [get_net_worth](https://worthtrail.app/ko/mcp/tools/portfolio/#get_net_worth) · 읽기 · 에이전트 접근 활성화 및 앱 잠금 해제 시
+- [get_performance](https://worthtrail.app/ko/mcp/tools/portfolio/#get_performance) · 읽기 · 에이전트 접근 활성화 및 앱 잠금 해제 시
+- [get_snapshot_detail](https://worthtrail.app/ko/mcp/tools/portfolio/#get_snapshot_detail) · 읽기 · 에이전트 접근 활성화 및 앱 잠금 해제 시
+- [get_snapshots](https://worthtrail.app/ko/mcp/tools/portfolio/#get_snapshots) · 읽기 · 에이전트 접근 활성화 및 앱 잠금 해제 시
+- [list_liabilities](https://worthtrail.app/ko/mcp/tools/portfolio/#list_liabilities) · 읽기 · 에이전트 접근 활성화 및 앱 잠금 해제 시
+- [list_positions](https://worthtrail.app/ko/mcp/tools/portfolio/#list_positions) · 읽기 · 에이전트 접근 활성화 및 앱 잠금 해제 시
+- [list_snapshot_records](https://worthtrail.app/ko/mcp/tools/portfolio/#list_snapshot_records) · 읽기 · 에이전트 접근 활성화 및 앱 잠금 해제 시
 - [set_base_currency](https://worthtrail.app/ko/mcp/tools/portfolio/#set_base_currency) · 쓰기 · 기록 권한 및 미리보기 확인 필요
 - [update_fire_settings](https://worthtrail.app/ko/mcp/tools/portfolio/#update_fire_settings) · 쓰기 · 기록 권한 및 미리보기 확인 필요
 
@@ -453,8 +453,8 @@ Codex로 주식과 펀드 거래 기록하기
 
 - [correct_holding](https://worthtrail.app/ko/mcp/tools/transactions/#correct_holding) · 쓰기 · 기록 권한 및 미리보기 확인 필요
 - [delete_transaction](https://worthtrail.app/ko/mcp/tools/transactions/#delete_transaction) · 쓰기 · 기록 권한 및 미리보기 확인 필요
-- [list_history](https://worthtrail.app/ko/mcp/tools/transactions/#list_history) · 읽기 · Agent Access 활성화 및 앱 잠금 해제 시
-- [list_transactions](https://worthtrail.app/ko/mcp/tools/transactions/#list_transactions) · 읽기 · Agent Access 활성화 및 앱 잠금 해제 시
+- [list_history](https://worthtrail.app/ko/mcp/tools/transactions/#list_history) · 읽기 · 에이전트 접근 활성화 및 앱 잠금 해제 시
+- [list_transactions](https://worthtrail.app/ko/mcp/tools/transactions/#list_transactions) · 읽기 · 에이전트 접근 활성화 및 앱 잠금 해제 시
 - [record_batch_transactions](https://worthtrail.app/ko/mcp/tools/transactions/#record_batch_transactions) · 쓰기 · 기록 권한 및 미리보기 확인 필요
 - [record_buy](https://worthtrail.app/ko/mcp/tools/transactions/#record_buy) · 쓰기 · 기록 권한 및 미리보기 확인 필요
 - [record_cash_change](https://worthtrail.app/ko/mcp/tools/transactions/#record_cash_change) · 쓰기 · 기록 권한 및 미리보기 확인 필요
@@ -477,23 +477,23 @@ Codex로 주식과 펀드 거래 기록하기
 - [delete_asset](https://worthtrail.app/ko/mcp/tools/assets/#delete_asset) · 쓰기 · 기록 권한 및 미리보기 확인 필요
 - [delete_asset_price](https://worthtrail.app/ko/mcp/tools/assets/#delete_asset_price) · 쓰기 · 기록 권한 및 미리보기 확인 필요
 - [delete_tag_group](https://worthtrail.app/ko/mcp/tools/assets/#delete_tag_group) · 쓰기 · 기록 권한 및 미리보기 확인 필요
-- [list_asset_prices](https://worthtrail.app/ko/mcp/tools/assets/#list_asset_prices) · 읽기 · Agent Access 활성화 및 앱 잠금 해제 시
-- [list_closed_positions](https://worthtrail.app/ko/mcp/tools/assets/#list_closed_positions) · 읽기 · Agent Access 활성화 및 앱 잠금 해제 시
-- [list_deleted_records](https://worthtrail.app/ko/mcp/tools/assets/#list_deleted_records) · 읽기 · Agent Access 활성화 및 앱 잠금 해제 시
-- [list_tags](https://worthtrail.app/ko/mcp/tools/assets/#list_tags) · 읽기 · Agent Access 활성화 및 앱 잠금 해제 시
+- [list_asset_prices](https://worthtrail.app/ko/mcp/tools/assets/#list_asset_prices) · 읽기 · 에이전트 접근 활성화 및 앱 잠금 해제 시
+- [list_closed_positions](https://worthtrail.app/ko/mcp/tools/assets/#list_closed_positions) · 읽기 · 에이전트 접근 활성화 및 앱 잠금 해제 시
+- [list_deleted_records](https://worthtrail.app/ko/mcp/tools/assets/#list_deleted_records) · 읽기 · 에이전트 접근 활성화 및 앱 잠금 해제 시
+- [list_tags](https://worthtrail.app/ko/mcp/tools/assets/#list_tags) · 읽기 · 에이전트 접근 활성화 및 앱 잠금 해제 시
 - [record_asset_price](https://worthtrail.app/ko/mcp/tools/assets/#record_asset_price) · 쓰기 · 기록 권한 및 미리보기 확인 필요
 - [save_tag_group](https://worthtrail.app/ko/mcp/tools/assets/#save_tag_group) · 쓰기 · 기록 권한 및 미리보기 확인 필요
-- [search_assets](https://worthtrail.app/ko/mcp/tools/assets/#search_assets) · 읽기 · Agent Access 활성화 및 앱 잠금 해제 시
+- [search_assets](https://worthtrail.app/ko/mcp/tools/assets/#search_assets) · 읽기 · 에이전트 접근 활성화 및 앱 잠금 해제 시
 - [update_asset](https://worthtrail.app/ko/mcp/tools/assets/#update_asset) · 쓰기 · 기록 권한 및 미리보기 확인 필요
 - [update_closing_record](https://worthtrail.app/ko/mcp/tools/assets/#update_closing_record) · 쓰기 · 기록 권한 및 미리보기 확인 필요
 
 ### [배당 및 명세서 대조](https://worthtrail.app/ko/mcp/tools/income/)
 
-- [get_dividend_forecast](https://worthtrail.app/ko/mcp/tools/income/#get_dividend_forecast) · 읽기 · Agent Access 활성화 및 앱 잠금 해제 시
-- [get_dividend_settings](https://worthtrail.app/ko/mcp/tools/income/#get_dividend_settings) · 읽기 · Agent Access 활성화 및 앱 잠금 해제 시
-- [get_reconciliation](https://worthtrail.app/ko/mcp/tools/income/#get_reconciliation) · 읽기 · Agent Access 활성화 및 앱 잠금 해제 시
-- [list_dividend_events](https://worthtrail.app/ko/mcp/tools/income/#list_dividend_events) · 읽기 · Agent Access 활성화 및 앱 잠금 해제 시
-- [list_dividends](https://worthtrail.app/ko/mcp/tools/income/#list_dividends) · 읽기 · Agent Access 활성화 및 앱 잠금 해제 시
+- [get_dividend_forecast](https://worthtrail.app/ko/mcp/tools/income/#get_dividend_forecast) · 읽기 · 에이전트 접근 활성화 및 앱 잠금 해제 시
+- [get_dividend_settings](https://worthtrail.app/ko/mcp/tools/income/#get_dividend_settings) · 읽기 · 에이전트 접근 활성화 및 앱 잠금 해제 시
+- [get_reconciliation](https://worthtrail.app/ko/mcp/tools/income/#get_reconciliation) · 읽기 · 에이전트 접근 활성화 및 앱 잠금 해제 시
+- [list_dividend_events](https://worthtrail.app/ko/mcp/tools/income/#list_dividend_events) · 읽기 · 에이전트 접근 활성화 및 앱 잠금 해제 시
+- [list_dividends](https://worthtrail.app/ko/mcp/tools/income/#list_dividends) · 읽기 · 에이전트 접근 활성화 및 앱 잠금 해제 시
 - [record_reconciliation](https://worthtrail.app/ko/mcp/tools/income/#record_reconciliation) · 쓰기 · 기록 권한 및 미리보기 확인 필요
 - [record_statement_dividend](https://worthtrail.app/ko/mcp/tools/income/#record_statement_dividend) · 쓰기 · 기록 권한 및 미리보기 확인 필요
 - [set_dividend_basis_tag_group](https://worthtrail.app/ko/mcp/tools/income/#set_dividend_basis_tag_group) · 쓰기 · 기록 권한 및 미리보기 확인 필요
@@ -506,11 +506,11 @@ Codex로 주식과 펀드 거래 기록하기
 
 - [add_liability](https://worthtrail.app/ko/mcp/tools/plans/#add_liability) · 쓰기 · 기록 권한 및 미리보기 확인 필요
 - [delete_liability](https://worthtrail.app/ko/mcp/tools/plans/#delete_liability) · 쓰기 · 기록 권한 및 미리보기 확인 필요
-- [list_liability_transactions](https://worthtrail.app/ko/mcp/tools/plans/#list_liability_transactions) · 읽기 · Agent Access 활성화 및 앱 잠금 해제 시
-- [list_plan_occurrences](https://worthtrail.app/ko/mcp/tools/plans/#list_plan_occurrences) · 읽기 · Agent Access 활성화 및 앱 잠금 해제 시
-- [list_recurring_plans](https://worthtrail.app/ko/mcp/tools/plans/#list_recurring_plans) · 읽기 · Agent Access 활성화 및 앱 잠금 해제 시
-- [list_term_deposit_events](https://worthtrail.app/ko/mcp/tools/plans/#list_term_deposit_events) · 읽기 · Agent Access 활성화 및 앱 잠금 해제 시
-- [list_term_deposits](https://worthtrail.app/ko/mcp/tools/plans/#list_term_deposits) · 읽기 · Agent Access 활성화 및 앱 잠금 해제 시
+- [list_liability_transactions](https://worthtrail.app/ko/mcp/tools/plans/#list_liability_transactions) · 읽기 · 에이전트 접근 활성화 및 앱 잠금 해제 시
+- [list_plan_occurrences](https://worthtrail.app/ko/mcp/tools/plans/#list_plan_occurrences) · 읽기 · 에이전트 접근 활성화 및 앱 잠금 해제 시
+- [list_recurring_plans](https://worthtrail.app/ko/mcp/tools/plans/#list_recurring_plans) · 읽기 · 에이전트 접근 활성화 및 앱 잠금 해제 시
+- [list_term_deposit_events](https://worthtrail.app/ko/mcp/tools/plans/#list_term_deposit_events) · 읽기 · 에이전트 접근 활성화 및 앱 잠금 해제 시
+- [list_term_deposits](https://worthtrail.app/ko/mcp/tools/plans/#list_term_deposits) · 읽기 · 에이전트 접근 활성화 및 앱 잠금 해제 시
 - [open_term_deposit](https://worthtrail.app/ko/mcp/tools/plans/#open_term_deposit) · 쓰기 · 기록 권한 및 미리보기 확인 필요
 - [record_liability_increase](https://worthtrail.app/ko/mcp/tools/plans/#record_liability_increase) · 쓰기 · 기록 권한 및 미리보기 확인 필요
 - [record_liability_repayment](https://worthtrail.app/ko/mcp/tools/plans/#record_liability_repayment) · 쓰기 · 기록 권한 및 미리보기 확인 필요
@@ -526,11 +526,11 @@ Codex로 주식과 펀드 거래 기록하기
 - [add_option_position](https://worthtrail.app/ko/mcp/tools/options/#add_option_position) · 쓰기 · 기록 권한 및 미리보기 확인 필요
 - [record_option_assignment](https://worthtrail.app/ko/mcp/tools/options/#record_option_assignment) · 쓰기 · 기록 권한 및 미리보기 확인 필요
 - [record_option_expiration](https://worthtrail.app/ko/mcp/tools/options/#record_option_expiration) · 쓰기 · 기록 권한 및 미리보기 확인 필요
-- [search_option_chain](https://worthtrail.app/ko/mcp/tools/options/#search_option_chain) · 읽기 · Agent Access 활성화 및 앱 잠금 해제 시
+- [search_option_chain](https://worthtrail.app/ko/mcp/tools/options/#search_option_chain) · 읽기 · 에이전트 접근 활성화 및 앱 잠금 해제 시
 
 ### [Agent 변경 기록 및 백업](https://worthtrail.app/ko/mcp/tools/access/)
 
-- [get_backup_status](https://worthtrail.app/ko/mcp/tools/access/#get_backup_status) · 읽기 · Agent Access 활성화 및 앱 잠금 해제 시
-- [list_agent_changes](https://worthtrail.app/ko/mcp/tools/access/#list_agent_changes) · 읽기 · Agent Access 활성화 및 앱 잠금 해제 시
+- [get_backup_status](https://worthtrail.app/ko/mcp/tools/access/#get_backup_status) · 읽기 · 에이전트 접근 활성화 및 앱 잠금 해제 시
+- [list_agent_changes](https://worthtrail.app/ko/mcp/tools/access/#list_agent_changes) · 읽기 · 에이전트 접근 활성화 및 앱 잠금 해제 시
 - [undo_agent_change](https://worthtrail.app/ko/mcp/tools/access/#undo_agent_change) · 쓰기 · 기록 권한 및 미리보기 확인 필요
 - [upload_backup](https://worthtrail.app/ko/mcp/tools/access/#upload_backup) · 쓰기 · 기록 권한 및 미리보기 확인 필요

@@ -2,7 +2,7 @@
 
 # Opsjonskontrakter og oppgjør
 
-Opsjonskontrakter og oppgjør. Tillatelser, parametere, resultater og eksempler på kall. Kontrollert for v1.4.69. Les [reglene for tillatelser, svar, feil og nye forsøk](https://worthtrail.app/no/mcp/tools/#protocol).
+Opsjonskontrakter og oppgjør: tillatelser, parametere, resultater og eksempelkall. Verifisert mot v1.4.69. Les de [felles reglene for tillatelser, svar, feil og nye forsøk](https://worthtrail.app/no/mcp/tools/#protocol).
 
 ## Verktøy på denne siden
 
@@ -15,18 +15,18 @@ Opsjonskontrakter og oppgjør. Tillatelser, parametere, resultater og eksempler 
 
 Skriving · tillat registrering og bekreft forhåndsvisningen
 
-Dette verktøyet viser en forhåndsvisning før det registrerer følgende endring: en lang eller kort posisjon fra et søkeresultat eller oppgitte kontraktsvilkår. Svaret inneholder asset_id.
+Viser en forhåndsvisning av en long- eller short-opsjonsposisjon fra et søkeresultat eller manuelt oppgitte kontraktsvilkår. Returnerer asset_id.
 
-Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo` · `asset_id`
+Resultatfelt (der det er aktuelt) · `status` · `preview` · `change_id` · `can_undo` · `asset_id`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
-| `premium` | number Obligatorisk | Gjennomføringspremie per aksje i kontraktsvalutaen. minimum = 0 |
-| `quantity` | integer Obligatorisk | Ikke-null hele antall kontrakter. Positiv = lang (kjøp for å åpne), negativ = kort (selg for å åpne). |
+| `premium` | number Påkrevd | Gjennomføringspremie per aksje i kontraktsvalutaen. minimum = 0 |
+| `quantity` | integer Påkrevd | Ikke-null hele antall kontrakter. Positiv = lang (kjøp for å åpne), negativ = kort (selg for å åpne). |
 | `cash_account_id` | string Valgfritt | Valgfri kontantkonto i samme valuta. Lange betalinger (antall × premium × multiplikator + gebyr); korte mottak (|kvant| × premium × multiplikator − avgift). |
 | `currency` | string Valgfritt | Kontraktvaluta ISO-kode ved manuell inntasting. Standard er USD. |
 | `current_price` | number Valgfritt | Valgfri løpende opsjonspremie per aksje for kontrakter inngått manuelt eller i etterkant. Som standard bruker verktøyet verdien premium. minimum = 0 |
-| `date` | string Valgfritt | Når det skjedde: ISO 8601 (lokal tid hvis ingen forskyvning), eller YYYY-MM-DD for middag den dagen. Standard til nå. Kan ikke være i fremtiden. |
+| `date` | string Valgfritt | Tidspunkt: ISO 8601 (lokal tid uten tidssoneforskyvning) eller YYYY-MM-DD for kl. 12:00 den dagen. Standard er nå. Kan ikke være i fremtiden. |
 | `expiration` | string Valgfritt | Utløpsdato YYYY-MM-DD (obligatorisk når result_id er utelatt). Tidligere datoer er tillatt for historisk utfylling. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `fee` | number Valgfritt | Valgfri åpningsprovision/gebyr i kontraktens valuta. minimum = 0 |
 | `multiplier` | number Valgfritt | Kontraktmultiplikator (andeler per kontrakt) ved manuell inntasting. Standard er 100. exclusiveMinimum = 0 |
@@ -39,7 +39,7 @@ Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 | `underlying` | string Valgfritt | Underliggende symbol (påkrevd når result_id er utelatt), f.eks. AMD. maxLength = 30 / minLength = 1 |
 | `confirmation` | string Valgfritt | Koden fra dette verktøyets forhåndsvisning. Utelat det for å få forhåndsvisningen. |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -60,17 +60,17 @@ Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
 Skriving · tillat registrering og bekreft forhåndsvisningen
 
-Dette verktøyet viser en forhåndsvisning før det registrerer følgende endring: tildeling eller utøvelse, underliggende levering og valgfritt kontantoppgjør. Match den underliggende og kontraktsretningen.
+Viser en forhåndsvisning av tildeling eller innløsning, levering av underliggende og valgfritt kontantoppgjør. Avstem underliggende og kontraktsretning.
 
-Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfelt (der det er aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
-| `asset_id` | string Obligatorisk | Den åpne alternativposisjonen, fra list_positions. |
+| `asset_id` | string Påkrevd | Den åpne opsjonsposisjonen, fra list_positions. |
 | `adjust_stock_cost_by_premium` | boolean Valgfritt | Når du kjøper aksjer, rull opsjonens nettopremie inn i aksjens kostnadsgrunnlag (IBKR-konvensjon) og sett opsjonsrealisert P&L til 0. Standard er true. |
 | `cash_account_id` | string Valgfritt | Valgfri kontantkonto i samme valuta som betaler for ervervede aksjer eller mottar salgsproveny. |
 | `create_manual_underlying` | boolean Valgfritt | Sett til true for å opprette en manuelt verdsatt aksjebeholdning (ingen markedsdatakilde) når du kjøper aksjer uten underlying_asset_id eller underlying_result_id. Standard er false. |
-| `date` | string Valgfritt | Når det skjedde: ISO 8601 (lokal tid hvis ingen forskyvning), eller YYYY-MM-DD for middag den dagen. Standard til nå. Kan ikke være i fremtiden. |
+| `date` | string Valgfritt | Tidspunkt: ISO 8601 (lokal tid uten tidssoneforskyvning) eller YYYY-MM-DD for kl. 12:00 den dagen. Standard er nå. Kan ikke være i fremtiden. |
 | `kind` | string Valgfritt | Standard er assignment for korte opsjonsposisjoner og exercise for lange opsjonsposisjoner. assignment · exercise |
 | `note` | string Valgfritt | Valgfri merknad vist i WorthTrail. maxLength = 500 |
 | `stock_fee` | number Valgfritt | Valgfri provisjon på lagerleveringsbenet. minimum = 0 |
@@ -78,7 +78,7 @@ Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 | `underlying_result_id` | string Valgfritt | Fra search_assets, brukt når du kjøper aksjer, skaper en ny markedssporet aksjeposisjon (nøyaktig børs og datakilde). |
 | `confirmation` | string Valgfritt | Koden fra dette verktøyets forhåndsvisning. Utelat det for å få forhåndsvisningen. |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -95,19 +95,19 @@ Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
 Skriving · tillat registrering og bekreft forhåndsvisningen
 
-Dette verktøyet viser en forhåndsvisning før det registrerer følgende endring: lukking av et utløpt alternativ verdiløst, eventuelt med et gebyr.
+Viser en forhåndsvisning av lukking av en verdiløst utløpt opsjon, valgfritt med gebyr.
 
-Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfelt (der det er aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
-| `asset_id` | string Obligatorisk | Den åpne alternativposisjonen, fra list_positions. |
-| `date` | string Valgfritt | Når det skjedde: ISO 8601 (lokal tid hvis ingen forskyvning), eller YYYY-MM-DD for middag den dagen. Standard til nå. Kan ikke være i fremtiden. |
+| `asset_id` | string Påkrevd | Den åpne opsjonsposisjonen, fra list_positions. |
+| `date` | string Valgfritt | Tidspunkt: ISO 8601 (lokal tid uten tidssoneforskyvning) eller YYYY-MM-DD for kl. 12:00 den dagen. Standard er nå. Kan ikke være i fremtiden. |
 | `fee` | number Valgfritt | Valgfritt utløps-/oppgjørsgebyr i kontraktens valuta. minimum = 0 |
 | `note` | string Valgfritt | Valgfri merknad vist i WorthTrail. maxLength = 500 |
 | `confirmation` | string Valgfritt | Koden fra dette verktøyets forhåndsvisning. Utelat det for å få forhåndsvisningen. |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -121,22 +121,22 @@ Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
 ## `search_option_chain`
 
-Lesing · aktiver agenttilgang og lås opp appen
+Lesing · Agenttilgang aktivert og appen låst opp
 
-Svaret inneholder opsjonsutløp og matchende kontrakter for en underliggende, med søkeresultat-IDer.
+Returnerer utløpsdatoer og matchende opsjonskontrakter for et underliggende verdipapir, med resultat-ID-er.
 
-Resultatfelt (som aktuelt) · `underlying` · `expirations` · `contracts`
+Resultatfelt (der det er aktuelt) · `underlying` · `expirations` · `contracts`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
-| `underlying` | string Obligatorisk | Underliggende ticker-symbol, slik som AMD, KO, META eller AAPL. maxLength = 30 / minLength = 1 |
+| `underlying` | string Påkrevd | Underliggende ticker-symbol, slik som AMD, KO, META eller AAPL. maxLength = 30 / minLength = 1 |
 | `expiration` | string Valgfritt | Valgfri utløpsdato (YYYY-MM-DD). Utelat for å liste opp tilgjengelige utløp og nærmeste kjede. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
-| `max_strike` | number Valgfritt | Valgfritt maksimalt innløsningsprisfilter. minimum = 0 |
-| `min_strike` | number Valgfritt | Valgfritt minimumsutløsningsprisfilter. minimum = 0 |
+| `max_strike` | number Valgfritt | Valgfritt filter for høyeste innløsningskurs. minimum = 0 |
+| `min_strike` | number Valgfritt | Valgfritt filter for laveste innløsningskurs. minimum = 0 |
 | `side` | string Valgfritt | For å filtrere opsjonskontrakter, bruk call eller put. call · put |
 | `source` | string Valgfritt | Alternativ datakilde. Standard er yahooFinance. yahooFinance · webull |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -148,9 +148,9 @@ Resultatfelt (som aktuelt) · `underlying` · `expirations` · `contracts`
 }
 ````
 
-## Relaterte veiledninger
+## Relaterte guider
 
-- [Oversikt over MCP-verktøy](https://worthtrail.app/no/mcp/tools/)
+- [WorthTrail MCP-verktøyreferanse](https://worthtrail.app/no/mcp/tools/)
 - [Se formuen og registrer handler](https://worthtrail.app/no/mcp/)
 - [Versjonshistorikk](https://worthtrail.app/no/changelog/)
 

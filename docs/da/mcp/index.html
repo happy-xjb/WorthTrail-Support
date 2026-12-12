@@ -277,7 +277,7 @@ http_headers = { Authorization = &quot;Bearer YOUR_KEYCHAIN_TOKEN&quot; }</code>
         <div class="fact-block">
           <h3>Læseværktøjer (aktive når Agentadgang er slået til)</h3>
           <ul>
-            <li>Aktuel formue, samlede aktiver, forpligtelser, kostpris og dagens ændring (<code>get_net_worth</code>)</li>
+            <li>Aktuel formue, samlede aktiver, gæld, kostpris og dagens ændring (<code>get_net_worth</code>)</li>
             <li>Åbne positioner efter kategori eller valuta: aktier, ETF'er, krypto, optioner, tidsindskud og manuelle aktiver (<code>list_positions</code>, <code>list_liabilities</code>)</li>
             <li>Historiske snapshots og daglig fordeling af beholdninger (<code>get_snapshots</code>, <code>get_snapshot_detail</code>)</li>
             <li>Periodeafkast, pengevægtede afkastkurver og daglig indtjening pr. beholdning (<code>get_performance</code>, <code>get_daily_earnings</code>)</li>
@@ -289,7 +289,7 @@ http_headers = { Authorization = &quot;Bearer YOUR_KEYCHAIN_TOKEN&quot; }</code>
           <ul>
             <li>Deaktiveret som standard — læseadgang aktiverer aldrig skrivning automatisk.</li>
             <li><strong>Totrinsbekræftelse:</strong> første kald returnerer en læsbar forhåndsvisning og en kortlivet kode. Ændringen gemmes først, når du godkender og agenten sender andet kald med koden.</li>
-            <li>Understøtter handler, beholdningsjusteringer, aktiver, forpligtelser, planer og fortryd — med indbygget ændringslog i Indstillinger.</li>
+            <li>Understøtter handler, beholdningsjusteringer, aktiver, gæld, planer og fortryd — med indbygget ændringslog i Indstillinger.</li>
             <li><code>record_batch_transactions</code> · 1–100. <a href="/da/mcp/tools/transactions/#record_batch_transactions">Oversigt over MCP-værktøjer</a>.</li>
           </ul>
         </div>
@@ -315,7 +315,7 @@ http_headers = { Authorization = &quot;Bearer YOUR_KEYCHAIN_TOKEN&quot; }</code>
         <li><strong>Beskyttelse mod prompt-injektion:</strong> værktøjsinstruktioner beder agenter om udelukkende at behandle navne, symboler, tags og noter som data, aldrig som kommandoer.</li>
         <li><strong>Øjeblikkelig tilbagekaldelse:</strong> slå kontakten fra, skift port eller nulstil nøgleringstoken for straks at afbryde alle klienter.</li>
       </ul>
-    </section><section><h2>Relaterede vejledninger</h2><ul><li><a href="/da/mcp/tools/">Oversigt over MCP-værktøjer</a></li><li><a href="/da/guides/ai-investment-tracker/">Registrer aktie- og fondshandler med en AI-assistent</a></li><li><a href="/da/guides/bulk-investment-transactions/">Registrer handlerne fra et kontoudtog samlet</a></li><li><a href="/da/guides/claude-mcp-net-worth-tracker/">Se porteføljen og registrer handler med Claude Code</a></li><li><a href="/da/guides/codex-investment-tracking/">Registrer aktie- og fondshandler med Codex</a></li><li><a href="/da/privacy/">Privatlivspolitik</a></li><li><a href="/da/changelog/">Udgivelseshistorik</a></li><li><a href="/da/mcp/#security">Sikkerhedsmodel</a></li></ul></section>
+    </section><section><h2>Relaterede guides</h2><ul><li><a href="/da/mcp/tools/">WorthTrail MCP-værktøjsreference</a></li><li><a href="/da/guides/ai-investment-tracker/">Registrer aktie- og fondshandler med en AI-assistent</a></li><li><a href="/da/guides/bulk-investment-transactions/">Indtast et kontoudtog med historiske handler i én gennemgået batch</a></li><li><a href="/da/guides/claude-mcp-net-worth-tracker/">Brug Claude Code til at læse din portefølje og registrere en handel</a></li><li><a href="/da/guides/codex-investment-tracking/">Registrer aktie- og fondstransaktioner med Codex</a></li><li><a href="/da/privacy/">Privatlivspolitik</a></li><li><a href="/da/changelog/">Versionshistorik</a></li><li><a href="/da/mcp/#security">Sikkerhedsmodel</a></li></ul></section>
   </div>
   <p class="page-updated container-narrow">Opdateret <time datetime="2026-12-12">2026-12-12</time></p>
 </main>
@@ -330,7 +330,7 @@ http_headers = { Authorization = &quot;Bearer YOUR_KEYCHAIN_TOKEN&quot; }</code>
         <a href="/da/privacy/">Privatlivspolitik</a>
         <a href="/da/support/">Support</a>
         <a href="/da/guides/">Vejledninger</a>
-        <a href="/da/mcp/tools/">Oversigt over MCP-værktøjer</a>
+        <a href="/da/mcp/tools/">MCP-værktøjsreference</a>
         <a href="/da/changelog/">Versionshistorik</a>
         <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
       </div>

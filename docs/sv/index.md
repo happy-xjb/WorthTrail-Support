@@ -12,7 +12,7 @@ Inuti WorthTrail
 ## Utformad för tydlighet över varje tillgångsslag.
 
 Riktiga iOS-skärmar från WorthTrail — ren typografi, tydliga siffror och noll reklam.
-Prestanda & P&L-kalender Daglig, veckovis, månatlig och årlig vinst/förlust, anskaffningsvärde och nedgångar på en tidslinje. Utdelningar & Passiv inkomst X-dagar, passiv inkomst efter skatt, koncentration och FIRE-täckning. Fördelning & Ombalansering Gruppera efter konto, familjemedlem, sektor eller region och räkna ut målvikter. Lokala AI-agenter (MCP) Se ditt innehav och registrera affärer (MCP).
+Prestanda & Resultatkalender Daglig, veckovis, månatlig och årlig vinst/förlust, anskaffningsvärde och nedgångar på en tidslinje. Utdelningar & Passiv inkomst X-dagar, passiv inkomst efter skatt, koncentration och FIRE-täckning. Fördelning & Ombalansering Gruppera efter konto, familjemedlem, sektor eller region och räkna ut målvikter. Lokala AI-agenter (MCP) Se ditt innehav och registrera affärer (MCP).
 
 Arkitektur för klarhet
 
@@ -52,7 +52,7 @@ Transparenta villkor
 iCloud-synk, utdelningar, FIRE, ombalansering, rapporter, widgetar och lokal MCP ingår gratis. WorthTrail Pro tar bara bort gränsen på 10 poster.
 Gratis US$0
 
-Upp till 10 poster (tillgångar, kontantkonton och skulder totalt). Alla funktioner upplåsta utan provperiodsfällor.
+Upp till 10 poster (tillgångar, likvidkonton och skulder totalt). Alla funktioner upplåsta utan provperiodsfällor.
 Pro-prenumeration US$19.99 / år
 
 Obegränsat antal tillgångar och skulder. Även månadsvis för US$2.99/mån.
@@ -72,4 +72,4 @@ Amerikanska referenspriser. App Store-priser kan variera mellan regioner på gru
 - [Support & felsökning](https://worthtrail.app/sv/support/) — kontaktvägar, krypterad diagnostikfil och snabbguider.
 - [llms.txt](https://worthtrail.app/sv/llms.txt) — strukturerad sammanfattning för AI-verktyg och sökmotorer.
 
-Uppdaterad 2026-12-11
+Uppdaterad 2026-12-12

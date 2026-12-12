@@ -80,7 +80,7 @@
 
 ## `list_liability_transactions`
 
-읽기 · Agent Access 활성화 및 앱 잠금 해제 시
+읽기 · 에이전트 접근 활성화 및 앱 잠금 해제 시
 
 부채 잔액과 상환, 증가 및 보정 내역을 반환합니다.
 
@@ -104,7 +104,7 @@
 
 ## `list_plan_occurrences`
 
-읽기 · Agent Access 활성화 및 앱 잠금 해제 시
+읽기 · 에이전트 접근 활성화 및 앱 잠금 해제 시
 
 투자 및 상환 플랜의 실행 내역을 페이지 단위로 반환합니다.
 
@@ -132,7 +132,7 @@
 
 ## `list_recurring_plans`
 
-읽기 · Agent Access 활성화 및 앱 잠금 해제 시
+읽기 · 에이전트 접근 활성화 및 앱 잠금 해제 시
 
 적립식 투자 플랜과 상환 플랜을 반환하며 선택적으로 종료된 플랜도 포함합니다.
 
@@ -155,7 +155,7 @@
 
 ## `list_term_deposit_events`
 
-읽기 · Agent Access 활성화 및 앱 잠금 해제 시
+읽기 · 에이전트 접근 활성화 및 앱 잠금 해제 시
 
 이자 지급과 정산을 포함한 정기예금 전체 이력을 페이지 단위로 반환합니다.
 
@@ -180,7 +180,7 @@
 
 ## `list_term_deposits`
 
-읽기 · Agent Access 활성화 및 앱 잠금 해제 시
+읽기 · 에이전트 접근 활성화 및 앱 잠금 해제 시
 
 정기예금의 원금, 이율, 만기일 및 정산 세부 정보를 반환합니다.
 
@@ -209,7 +209,7 @@
 
 | 인수 | 유형 및 필수 여부 | 의미, 기본값 및 제약 |
 | --- | --- | --- |
-| `annual_rate` | number 필수 | 명목 연이율(소수). 0.0215는 2.15%를 의미합니다. maximum = 1 / minimum = 0 |
+| `annual_rate` | number 필수 | 세전 연이율(소수). 0.0215는 2.15%를 의미합니다. maximum = 1 / minimum = 0 |
 | `currency` | string 필수 | ISO 통화 코드. |
 | `name` | string 필수 | 상품명. maxLength = 100 / minLength = 1 |
 | `principal` | number 필수 |  exclusiveMinimum = 0 |

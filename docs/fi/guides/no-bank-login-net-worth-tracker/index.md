@@ -1,37 +1,37 @@
 [HTML](https://worthtrail.app/fi/guides/no-bank-login-net-worth-tracker/)
 
-# Seuraa sijoituksia ilman pankkiyhteyttä
+# Pidä henkilökohtaista sijoituspäiväkirjaa yhdistämättä pankkiasi
 
-Voit käyttää numeroa WorthTrail ilman pankin tai välittäjän tunnistetietoja. Salkkusi tallennetaan paikallisesti SwiftDatan avulla. Voit valita, synkronoidaanko yksityisen iCloud-tietokantasi kautta vai myönnetäänkö tekoälyasiakkaalle käyttöoikeus.
+Voit käyttää WorthTrailia ilman pankki- tai välittäjätunnuksia. Salkkusi tallennetaan paikallisesti SwiftDatalla. Päätät itse, synkronoitko yksityisen iCloud-tietokantasi kautta vai annatko tekoälyasiakkaalle pääsyn.
 
-## Rakenna paikallinen tase
+## Rakenna paikallinen varallisuustase
 
-- Lisää kassasaldo, osake tai rahasto ja velka. Käytä sijoituspositiota CSV tai laitteessa olevaa kuvakaappausten maahantuojaa saadaksesi suuremman aloitussalkun.
-- Aseta raportointivaluutta ja katso yleiskatsaus. Tuetut symbolit ja valuutat voidaan päivittää markkinatietojen tarjoajilta. Anna omaisuuden tai muun käsin arvostetun omaisuuden arvio itse.
-- Käytä salasanalla salattua paikallista varmuuskopiota kannettavaa kopiota varten. Ota yksityinen iCloud synkronointi käyttöön, kun haluat omien Apple-laitteidesi jakavan kirjanpidon.
+- Lisää kassatili, osake tai rahasto sekä velka. Käytä omistus-CSV:tä tai laitteella toimivaa kuvakaappaustuontia suuremmalle aloitussalkulle.
+- Valitse raportointivaluutta ja tarkastele yleisnäkymää. Tuetut tunnukset ja valuutat päivittyvät markkinadatapalveluista. Kiinteistöille tai muille manuaalisesti arvostetuille omaisuuserille syötät arvon itse.
+- Luo salasanalla salattu paikallinen varmuuskopio siirrettävää kopiota varten. Ota yksityinen iCloud-synkronointi käyttöön, kun haluat omien Apple-laitteidesi jakavan kirjanpidon.
 
-## Valitse, mitä tekoälyasiakkaasi vastaanottaa
+## Valitse, mitä tekoälyasiakkaasi saa
 
-Agenttien käyttöoikeus on valinnainen. Paikallinen yhteys toimittaa pyydetyt työkalutulokset valtuutetulle asiakassovellukselle. Isännöity malli voi vastaanottaa nämä tulokset tai minkä tahansa tiedoston, jonka annat asiakassovellukselle sen omin ehdoin. Selvityksen poimimista varten poista epäolennaiset henkilötiedot ennen jakamista. Käytä lukuoikeutta saldon tarkistamiseen ja ota tallennus käyttöön vain niiden muutosten osalta, jotka aiot tarkistaa.
+Agenttien käyttöoikeus on valinnainen. Paikallinen yhteys toimittaa pyydetyt työkalutulokset vain valtuuttamallesi asiakasohjelmalle. Pilvipohjainen malli voi vastaanottaa nämä tulokset tai asiakasohjelmalle antamasi tiedostot omien ehtojensa mukaisesti. Poista tiliotteista tarpeettomat henkilötiedot ennen jakamista. Käytä lukuoikeutta saldotarkistuksiin ja ota kirjaaminen käyttöön vain muutoksille, jotka aiot tarkistaa.
 
 ## Usein kysytyt kysymykset
 
-### Voinko seurata hintoja ilman pankkikirjautumista?
+### Voinko seurata kursseja ilman pankkikirjautumista?
 
-Kyllä. Julkinen tarjous ja FX päivitykset arvostavat toimittamasi sijoituspositiot. Hintasyöte ei tuo saldoja, kauppoja tai kassaliikkeitä pankista.
+Kyllä. Julkiset kurssi- ja valuuttapäivitykset arvostavat syöttämäsi omistukset. Kurssisyöte ei tuo saldoja, kauppoja tai tilitapahtumia pankista.
 
-### Mitä laitteita ja rajoituksia sovelletaan?
+### Mitkä laitteet ja rajoitukset pätevät?
 
-Käytä iOS tai iPadOS 17 tai uudempaa tai macOS 14 tai uudempaa. Kaikki ominaisuudet ovat käytettävissä jopa kymmenelle yhdistetylle omaisuudelle, kassatilille ja veloille. Pro nostaa tuoterajaa.
+Vaatii iOS- tai iPadOS 17:n tai uudemman taikka macOS 14:n tai uudemman. Kaikki ominaisuudet ovat käytettävissä enintään kymmenelle yhteiselle omaisuuserälle, kassatilille ja velalle. Pro poistaa rajan.
 
-Vahvistettu arvoilla WorthTrail 1.4.69 iOS/iPadOS 17+ ja macOS 14+.
+Tarkistettu WorthTrail-versiolla 1.4.69 (iOS/iPadOS 17+ ja macOS 14+).
 
-## Aiheeseen liittyvät oppaat
+## Liittyvät oppaat
 
 - [Tietosuojakäytäntö](https://worthtrail.app/fi/privacy/)
-- [Tarkastele eri tilien omistuksia, käteisvaroja ja velkoja](https://worthtrail.app/fi/guides/multi-account-portfolio/)
+- [Näe eri välittäjien omistukset yhdessä käteisen ja velkojen kanssa](https://worthtrail.app/fi/guides/multi-account-portfolio/)
 - [Tarkista varallisuus ja kirjaa sijoitustapahtumat](https://worthtrail.app/fi/mcp/)
-- [Tarkastele salkkua ja kirjaa kauppa Claude Codella](https://worthtrail.app/fi/guides/claude-mcp-net-worth-tracker/)
+- [Käytä Claude Codea salkkusi lukemiseen ja kaupan kirjaamiseen](https://worthtrail.app/fi/guides/claude-mcp-net-worth-tracker/)
 
 [Lataa App Storesta](https://apps.apple.com/app/id6777620163)
 

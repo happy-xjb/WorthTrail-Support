@@ -1,14 +1,14 @@
 [HTML](https://worthtrail.app/de/guides/codex-investment-tracking/)
 
-# Aktien- und Fondsgeschäfte mit Codex erfassen
+# Aktien- und Fondstransaktionen mit Codex erfassen
 
-Ein lokaler Codex-Client kann WorthTrail über Streamable HTTP lesen und Transaktionseinträge vorbereiten. Verwenden Sie einen Computer mit Zugriff auf den Mac-Loopback-Endpunkt oder auf die aktive private Netzwerksitzung des iPhone oder iPad.
+Ein lokaler Codex-Client kann WorthTrail über Streamable HTTP auslesen und Buchungsvorschläge erstellen. Nutzen Sie dafür einen Computer mit Zugriff auf den Mac-Loopback-Endpunkt oder auf die aktive lokale Netzwerksitzung Ihres iPhones oder iPads.
 
-## Konfigurieren Sie Codex auf Ihrem Computer
+## Codex auf Ihrem Computer einrichten
 
-- Öffnen Sie Agent-Zugriff in WorthTrail. Kopieren Sie den Endpunkt und platzieren Sie sein Token in der Umgebungsvariablen `WORTHTRAIL_MCP_TOKEN`, die für Ihren Codex-Prozess verfügbar ist.
-- Fügen Sie Folgendes zu Ihrer Codex Benutzerkonfiguration (`~/.codex/config.toml`) hinzu. Verwenden Sie für ein iPhone oder iPad die angezeigte Adresse anstelle von localhost. Behalten Sie die Anmeldeinformationen auf Ihrem Computer.
-- Öffnen Sie eine lokale Codex-Sitzung und aktivieren Sie `codex mcp list`. Bitten Sie es, Positionen und deren Währungen aufzulisten, bevor Sie etwas aufzeichnen.
+- Öffnen Sie in WorthTrail den Bereich Agent-Zugriff. Kopieren Sie den Endpunkt und hinterlegen Sie das Token in der Umgebungsvariable `WORTHTRAIL_MCP_TOKEN` für Ihren Codex-Prozess.
+- Fügen Sie folgenden Abschnitt in Ihre Codex-Benutzerkonfiguration (`~/.codex/config.toml`) ein. Für iPhone oder iPad verwenden Sie die dort angezeigte Adresse statt localhost. Bewahren Sie Zugangsdaten ausschließlich lokal auf Ihrem Computer auf.
+- Starten Sie eine lokale Codex-Sitzung und prüfen Sie die Verbindung mit `codex mcp list`. Lassen Sie sich zunächst alle Positionen samt Währungen auflisten, bevor Sie Änderungen erfassen.
 
 ````
 [mcp_servers.worthtrail]
@@ -16,30 +16,30 @@ url = "http://127.0.0.1:47821/mcp"
 bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"
 ````
 
-## Sehen Sie sich eine Vorschau einer Fondsrücknahme an
+## Eine Fondsrückgabe in der Vorschau prüfen
 
-Fragen Sie: „Ordnen Sie diese Abrechnung meinem Fonds unter Broker B zu. Vorschau der Rücknahme von 50 Anteilen zu 1.20, Gebühr 0.50, in der Währung des Fonds.“ Codex liefert die passende ID an `record_sell`. Überprüfen Sie das Ausführungsdatum und die verbleibenden Einheiten. Genehmigen Sie bei aktivierter Aufzeichnung die Vorschau und bitten Sie Codex, die gespeicherte Zeile zu überprüfen.
+Fragen Sie beispielsweise: „Ordne diese Abrechnung meinem Fonds bei Broker B zu. Zeige eine Vorschau für die Rückgabe von 50 Anteilen zu 1,20 mit 0,50 Gebühr in der Fondswährung.“ Codex übergibt die zugeordnete ID an `record_sell`. Prüfen Sie Ausführungsdatum und verbleibende Anteile. Bei aktivierter Schreibfreigabe bestätigen Sie die Vorschau und lassen Codex den gespeicherten Eintrag kontrollieren.
 
-Gewähren Sie der Clientanwendung bei einer lokalen Kontoauszugsdatei nur Zugriff auf die relevante Datei. Bitten Sie um einen Entwurf mehrdeutiger Zeilen, bevor Sie Schreibaufrufe senden. [Codex MCP Konfiguration](https://developers.openai.com/codex/mcp/).
+Bei einer lokalen Abrechnungsdatei sollten Sie dem Client nur Zugriff auf genau diese Datei gewähren und mehrdeutige Zeilen zuerst als Entwurf prüfen lassen, bevor Schreibaufrufe erfolgen. [Codex MCP-Konfiguration](https://developers.openai.com/codex/mcp/).
 
 ## Häufig gestellte Fragen
 
-### Verleiht die Verbindung mit Codex ihm Handelsberechtigung?
+### Erhält Codex durch die Verbindung Handelsbefugnis?
 
-Es kann Ihr WorthTrail-Hauptbuch abfragen und bei aktivierter Aufzeichnung aktualisieren. Der Dienst verfügt über keine Broker-Handelsberechtigungen.
+Codex kann Ihr WorthTrail-Journal abfragen und – bei aktivierter Schreibfreigabe – aktualisieren. Der Dienst speichert keinerlei Broker-Zugangsdaten.
 
-### Warum ist ein bestätigter Anruf abgelaufen?
+### Warum ist ein Bestätigungsaufruf abgelaufen?
 
-Überprüfen Sie die aktuelle Sitzung und das aktuelle Token. Fordern Sie eine neue Vorschau an, überprüfen Sie die Zeilen erneut und senden Sie den neuen Code mit unveränderten Argumenten.
+Prüfen Sie die laufende Sitzung und das aktuelle Token. Fordern Sie eine neue Vorschau an, kontrollieren Sie die Zeilen erneut und senden Sie den neuen Code mit unveränderten Parametern.
 
-Native Transaktionsstapel kamen im Jahr 1.4.64 auf dem Mac an. iPhone und iPad LAN-Sitzungen kamen in 1.4.65 an. Regeln gegen 1.4.69 geprüft.
+Native Transaktions-Batches wurden auf dem Mac mit 1.4.64 eingeführt, LAN-Sitzungen auf iPhone und iPad mit 1.4.65. Regeln geprüft für 1.4.69.
 
 ## Weiterführende Anleitungen
 
 - [Bestände abfragen und Wertpapiergeschäfte erfassen](https://worthtrail.app/de/mcp/)
-- [Aktien- und Fondsgeschäfte mit einem KI-Assistenten erfassen](https://worthtrail.app/de/guides/ai-investment-tracker/)
-- [Historische Wertpapiergeschäfte aus einer Abrechnung gesammelt erfassen](https://worthtrail.app/de/guides/bulk-investment-transactions/)
-- [Wertpapiergeschäfte und Kontobuchungen](https://worthtrail.app/de/mcp/tools/transactions/)
+- [Aktien- und Fondskäufe mit einem KI-Assistenten erfassen](https://worthtrail.app/de/guides/ai-investment-tracker/)
+- [Historische Abrechnungen in einem geprüften Stapel erfassen](https://worthtrail.app/de/guides/bulk-investment-transactions/)
+- [Wertpapiergeschäfte und Verrechnungskonten](https://worthtrail.app/de/mcp/tools/transactions/)
 
 [Im App Store laden](https://apps.apple.com/app/id6777620163)
 

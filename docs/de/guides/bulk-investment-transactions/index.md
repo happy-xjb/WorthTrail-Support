@@ -1,47 +1,47 @@
 [HTML](https://worthtrail.app/de/guides/bulk-investment-transactions/)
 
-# Historische Wertpapiergeschäfte aus einer Abrechnung gesammelt erfassen
+# Historische Abrechnungen in einem geprüften Stapel erfassen
 
-Ein Assistent kann eine von Ihnen geteilte Anweisung lesen, Zeilen vorbereiten und das native Batch-Tool von WorthTrail aufrufen. Eine Genehmigung umfasst 1–100 Zeilen. Verwenden Sie die CSV- und Screenshot-Importprogramme auf dem Gerät, wenn Sie eine Liste der aktuellen Bestände haben.
+Ein Assistent kann eine von Ihnen bereitgestellte Abrechnung auslesen, Buchungszeilen vorbereiten und das native Sammeltool von WorthTrail aufrufen. Eine Bestätigung deckt 1 bis 100 Zeilen ab. Wenn Sie lediglich eine Liste Ihrer aktuellen Bestände importieren möchten, nutzen Sie den CSV- oder lokalen Screenshot-Import.
 
-## Wählen Sie den richtigen Ausgangspunkt
+## Den richtigen Einstieg wählen
 
-Ein Bestand CSV oder Screenshot zeigt Ihnen Positionen, Mengen und Kosten zu einem bestimmten Zeitpunkt. Verwenden Sie Sammelimport, um Spalten zuzuordnen oder die lokal anerkannten Bestände zu überprüfen. Eine Handelsbestätigung oder ein Broker-Statement enthält ausgeführte Geschäfte mit Daten und Geldbewegungen. Geben Sie diese Datei an eine Clientanwendung weiter, die sie lesen kann, und fordern Sie eine datierte Tabelle an. WorthTrail MCP akzeptiert Transaktionsobjekte. Es gibt kein Argument zum Hochladen der Anweisungsdatei.
+Eine Bestands-CSV oder ein Screenshot bildet Positionen, Stückzahlen und Einstandskosten zu einem bestimmten Stichtag ab. Nutzen Sie dafür den Sammelimport, um Spalten zuzuordnen oder die lokal erkannten Positionen zu prüfen. Eine Wertpapierabrechnung oder ein Depotauszug enthält dagegen datierte Ausführungen und Kontobewegungen. Übergeben Sie diese Datei an einen Client, der sie lesen kann, und lassen Sie eine datierte Tabelle erstellen. WorthTrail MCP nimmt strukturierte Transaktionsobjekte entgegen und verfügt über keinen direkten Datei-Upload für Abrechnungen.
 
-## Erstellen Sie das Hauptbuch in der Reihenfolge des Datums neu
+## Das Journal chronologisch aufbauen
 
-- Beginnen Sie mit den Anfangsbeständen und Bargeldbeständen, die tatsächlich vor der ersten Reihe gehalten wurden. Ordnen Sie Währungen und Konto-Tags zu. Überprüfen Sie den vorhandenen Verlauf auf bereits eingegebene Zeilen. Eine Momentaufnahme der aktuellen Bestände plus die gleichen historischen Käufe würden die Einheiten doppelt zählen.
-- Lassen Sie die Kundenanwendung nach Handelszeit sortieren und Einheiten, Ausführungspreis, Gebühren, Währung und Abrechnungskonto anzeigen. Halten Sie unerkannte Zeilen beiseite. Lassen Sie eine separate Provisionszeile weg, wenn die gleiche Gebühr bereits für einen Trade gilt.
-- Senden Sie bis zu 100 Zeilen an `record_batch_transactions`. Es versteht `buy`, `sell`, `cash_change`, `cash_fee`, `cash_interest` und `cash_transfer`. Für Dividenden werden separate Dividenden- oder Abstimmungstools verwendet.
-- Vergleichen Sie die Vorschau mit dem Kontoauszug, genehmigen Sie den gesamten Stapel und überprüfen Sie die Bestände und den Abschlussbarbetrag. Für mehr als 100 Zeilen sind mehrere Genehmigungen erforderlich. Verwenden Sie kleinere aufeinanderfolgende Chargen, wenn eine Zeile von einer früheren Änderung abhängt, die noch aufgezeichnet werden muss.
+- Beginnen Sie mit den tatsächlichen Anfangsbeständen und Kontoguthaben vor der ersten Buchungszeile. Gleichen Sie Währungen und Kontotags ab und prüfen Sie, ob Einträge bereits im Verlauf vorhanden sind. Ein aktueller Bestandssnapshot plus dieselben historischen Käufe würde Stückzahlen doppelt zählen.
+- Lassen Sie den Client die Zeilen nach Handelszeit sortieren und Stückzahl, Ausführungskurs, Gebühren, Währung sowie Verrechnungskonto ausweisen. Stellen Sie nicht eindeutig erkannte Zeilen zurück und verzichten Sie auf eine separate Gebührenzeile, wenn die Ordergebühr bereits Teil des Kaufs oder Verkaufs ist.
+- Übergeben Sie bis zu 100 Zeilen an `record_batch_transactions`. Unterstützt werden `buy`, `sell`, `cash_change`, `cash_fee`, `cash_interest` und `cash_transfer`. Dividenden werden über die eigenen Dividenden- oder Abgleich-Tools erfasst.
+- Vergleichen Sie die Vorschau mit der Abrechnung, bestätigen Sie den gesamten Stapel und prüfen Sie anschließend Bestände und Endguthaben. Mehr als 100 Zeilen erfordern mehrere Bestätigungen. Teilen Sie die Buchungen in kleinere aufeinanderfolgende Stapel auf, wenn eine Zeile auf einer noch nicht gespeicherten vorherigen Änderung aufbaut.
 
-## Ausgearbeitetes Beispiel
+## Praxisbeispiel
 
-In einer Abrechnung wird ein Kauf von fünf ETF Einheiten zu 80 USD, eine separate Depotgebühr von 2 USD und Barzinsen von 4 USD aufgeführt. Auf einem bestehenden Bestands- und Matching-Geldkonto werden diese zu einem Kaufpreis von 400, einer Bargebühr und Barzinsen abgerechnet. Der erwartete Bargeldwechsel beträgt −$398. Die Clientanwendung übermittelt die Zeilen in der von Ihnen überprüften Reihenfolge.
+Ein Auszug weist den Kauf von fünf ETF-Anteilen zu je 80 $, eine separate Depotgebühr von 2 $ sowie 4 $ Kontozinsen aus. Auf einer bestehenden Position und dem passenden Verrechnungskonto entstehen daraus ein Kauf über 400 $, eine Kontogebühr und eine Zinsgutschrift. Die erwartete Kontoveränderung beträgt −398 $. Der Client übermittelt die Zeilen in der von Ihnen geprüften Reihenfolge.
 
-## Fehler und sichere Wiederholungsversuche
+## Fehler und sichere Wiederholungen
 
-Eine abgelehnte Vorschau identifiziert Zeilenindizes und gibt keinen Code zurück. Korrigieren Sie die Zeilen und zeigen Sie die Vorschau erneut an. Bei einem Commit-Fehler stellt der Batch-Handler den vorherigen Portfolio-Status wieder her. Ein akzeptierter Stapel verfügt über eine Änderungs-ID zum Rückgängigmachen. Ein Timeout kann einen erfolgreichen Commit verbergen. Überprüfen Sie die Agentenänderungen und den Transaktionsverlauf, bevor Sie sie erneut übermitteln. Für dieses Tool gibt es keine allgemeine Garantie für den Duplikatschlüssel oder die Haltbarkeit bei Abstürzen über mehrere Chargen hinweg.
+Eine abgelehnte Vorschau nennt die betroffenen Zeilenindizes und gibt keinen Bestätigungscode zurück. Korrigieren Sie die Angaben und fordern Sie eine neue Vorschau an. Tritt beim Speichern ein Fehler auf, stellt der Batch-Handler den vorherigen Portfoliozustand wieder her. Ein bestätigter Stapel erhält eine einzelne Änderungs-ID, über die er geschlossen rückgängig gemacht werden kann. Da ein Timeout eine erfolgreiche Buchung verdecken kann, prüfen Sie vor einem erneuten Senden immer das Änderungsprotokoll und den Transaktionsverlauf. Das Tool bietet keinen generellen Dublettenschutz und keine Transaktionsgarantie über mehrere getrennte Stapel hinweg.
 
 ## Häufig gestellte Fragen
 
-### Kann ich Trades eingeben, die mehrere Jahre zurückliegen?
+### Kann ich auch Transaktionen erfassen, die mehrere Jahre zurückliegen?
 
-Ja, innerhalb der Datumsregeln des Hauptbuchs. Ein Handel kann nicht vor dem Eröffnungsdatum der Anlageposition erfolgen. Rekonstruieren Sie die Eröffnungsposition, überprüfen Sie die Daten und gleichen Sie jeden Abrechnungszeitraum ab, bevor Sie fortfahren.
+Ja, im Rahmen der Datumsregeln des Journals. Eine Transaktion darf nicht vor dem Eröffnungsdatum der jeweiligen Position liegen. Erfassen Sie zuerst den Anfangsbestand, prüfen Sie alle Daten und gleichen Sie jeden Abrechnungszeitraum ab, bevor Sie fortfahren.
 
-### Deckt eine Bestätigung die gesamte Datei ab?
+### Gilt eine einzige Bestätigung für die gesamte Datei?
 
-Es deckt genau einen eingereichten Stapel mit denselben Argumenten ab. Für eine Datei können mehrere Stapel oder andere Tools erforderlich sein, jeweils mit einer eigenen Vorschau.
+Sie gilt genau für einen übermittelten Stapel mit identischen Parametern. Eine umfangreiche Datei kann mehrere Stapel oder weitere Tools erfordern – jeweils mit eigener Vorschau.
 
-Native Transaktionsstapel kamen im Jahr 1.4.64 auf dem Mac an. iPhone und iPad LAN-Sitzungen kamen in 1.4.65 an. Regeln gegen 1.4.69 geprüft.
+Native Transaktions-Batches wurden auf dem Mac mit 1.4.64 eingeführt, LAN-Sitzungen auf iPhone und iPad mit 1.4.65. Regeln geprüft für 1.4.69.
 
 ## Weiterführende Anleitungen
 
-- [Aktien- und Fondsgeschäfte mit einem KI-Assistenten erfassen](https://worthtrail.app/de/guides/ai-investment-tracker/)
-- [Wertpapiergeschäfte und Kontobuchungen](https://worthtrail.app/de/mcp/tools/transactions/)
-- [Dividenden und Abgleich mit der Abrechnung](https://worthtrail.app/de/mcp/tools/income/)
-- [Portfolio mit Claude Code abfragen und Geschäfte erfassen](https://worthtrail.app/de/guides/claude-mcp-net-worth-tracker/)
-- [Aktien- und Fondsgeschäfte mit Codex erfassen](https://worthtrail.app/de/guides/codex-investment-tracking/)
+- [Aktien- und Fondskäufe mit einem KI-Assistenten erfassen](https://worthtrail.app/de/guides/ai-investment-tracker/)
+- [Wertpapiergeschäfte und Verrechnungskonten](https://worthtrail.app/de/mcp/tools/transactions/)
+- [Dividenden und Abrechnungsabgleich](https://worthtrail.app/de/mcp/tools/income/)
+- [Mit Claude Code das Portfolio abfragen und Transaktionen erfassen](https://worthtrail.app/de/guides/claude-mcp-net-worth-tracker/)
+- [Aktien- und Fondstransaktionen mit Codex erfassen](https://worthtrail.app/de/guides/codex-investment-tracking/)
 - [Versionsverlauf](https://worthtrail.app/de/changelog/)
 
 [Im App Store laden](https://apps.apple.com/app/id6777620163)

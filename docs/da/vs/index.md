@@ -33,7 +33,7 @@ Sådan klarer WorthTrail sig mod populære europæiske og internationale investe
 | --- | --- | --- | --- | --- | --- |
 | Konto & mæglersynk | Ingen konto, intet banklogin | Manuelt / PDF- & CSV-import (ingen sky) | Skykonto; PDF-import / mæglersynk | Skykonto; EU-bank- & mægleraggregering | Skykonto; mæglerimport / synk |
 | Datalagring | Lokal SwiftData + valgfri privat iCloud | Lokal XML-fil på computer | Udbyderens sky | Udbyderens sky | Udbyderens sky |
-| Formueomfang | Fuld formue: aktier, ETF'er, krypto, tidsindskud, kontanter, ejendom & forpligtelser | Dybgående investeringsbogføring | Primært aktieporteføljer & udbytte | Fuld formue + gebyrscanner | Primært aktier, ETF'er & udbytte |
+| Formueomfang | Fuld formue: aktier, ETF'er, krypto, tidsindskud, kontanter, ejendom & gæld | Dybgående investeringsbogføring | Primært aktieporteføljer & udbytte | Fuld formue + gebyrscanner | Primært aktier, ETF'er & udbytte |
 | Mobil- & Mac-oplevelse | Native iPhone, iPad, Mac + lokal MCP | Desktop-først (Java); ledsager-app på mobil | Web + mobilapps | Web + mobilapps | Web-først + mobilapps |
 | Prismodel | Gratis (10 poster, alt); US$2.99/md., US$19.99/år eller US$49.99 livstid | Gratis open-source desktop (betalt mobilsynk) | Freemium; abonnement (~60–150+ €/år) | Freemium; Finary Plus (~149+ €/år) | Freemium; abonnement (~150–300+ $/år) |
 
@@ -60,7 +60,7 @@ Sådan klarer WorthTrail sig mod populære europæiske og internationale investe
 ## WorthTrail vs Portfolio Performance
 
 - Vælg Portfolio Performance hvis du vil have et gratis open-source desktopprogram (Windows/macOS/Linux) med avanceret PDF-import til europæiske mæglere.
-- Vælg WorthTrail hvis du foretrækker en hurtig, native iPhone-, iPad- og Mac-app med privat iCloud-synk, lokal skærmbillede-/CSV-import, tidsindskud, forpligtelser, FIRE og lokal MCP uden XML-filer.
+- Vælg WorthTrail hvis du foretrækker en hurtig, native iPhone-, iPad- og Mac-app med privat iCloud-synk, lokal skærmbillede-/CSV-import, tidsindskud, gæld, FIRE og lokal MCP uden XML-filer.
 
 ## WorthTrail vs Parqet & getquin
 
@@ -75,11 +75,11 @@ Sådan klarer WorthTrail sig mod populære europæiske og internationale investe
 ## WorthTrail vs Sharesight & Snowball Analytics
 
 - Vælg Sharesight eller Snowball Analytics hvis du har brug for landespecifikke skatterapporter i browseren eller dyb webbaseret udbytteanalyse.
-- Vælg WorthTrail hvis du vil have én privat Apple-app, der samler investeringer, udbyttekalender, tidsindskud, kontanter, ejendom og forpligtelser med FIRE og rebalancering til en brøkdel af prisen.
+- Vælg WorthTrail hvis du vil have én privat Apple-app, der samler investeringer, udbyttekalender, tidsindskud, kontanter, ejendom og gæld med FIRE og rebalancering til en brøkdel af prisen.
 
 ## Klar til at prøve WorthTrail?
 
 Start gratis med alle funktioner op til 10 poster — uden kontooprettelse og uden banklogin.
 [Hent i App Store](https://apps.apple.com/app/id6777620163) [Læs FAQ](https://worthtrail.app/da/faq/)
 
-Opdateret 2026-12-11
+Opdateret 2026-12-12

@@ -82,21 +82,21 @@ http_headers = { Authorization = "Bearer YOUR_KEYCHAIN_TOKEN" }
 - 目前淨資產、總資產、負債、持倉成本與今日變動（`get_net_worth`）
 - 依分類或幣別列出全部持倉，含股票、ETF、加密貨幣、期權、定存與自訂資產（`list_positions`、`list_liabilities`）
 - 歷史快照與單日持倉明細（`get_snapshots`、`get_snapshot_detail`）
-- 期間損益表現、資金加權報酬曲線與依標的拆分的每日盈虧（`get_performance`、`get_daily_earnings`）
-- 股利、定投計劃、交易紀錄與 FIRE 預估
+- 期間損益表現、資金加權報酬曲線與依標的拆分的每日損益（`get_performance`、`get_daily_earnings`）
+- 股息、定期投資計畫、交易紀錄與 FIRE 預估
 
 ### 寫入工具（獨立手動開關）
 
 - 預設關閉——開啟唯讀存取絕不會自動開放寫入權限。
 - 兩步驟確認：首次工具呼叫僅回傳可讀預覽與短時效確認碼；唯有你同意並由 AI 攜帶該確認碼發起第二次呼叫才會真正寫入。
-- 支援記錄交易、持倉調整、新增資產/負債、定投計劃與復原操作，並於設定保留變更紀錄。
+- 支援記錄交易、持倉調整、新增資產/負債、定期投資計畫與復原操作，並於設定保留變更紀錄。
 - `record_batch_transactions` · 1–100. [MCP 工具參考](https://worthtrail.app/zh-hant/mcp/tools/transactions/#record_batch_transactions).
 
 ## 試著這樣提問
 
 - 「我目前的淨資產換算台幣是多少？這個月整體變化了多少？」
 - 「過去 90 天裡，哪幾檔持倉對我的損益貢獻最大？」
-- 「今年預計可領取多少稅後股利與定存利息？能覆蓋多少比例的 FIRE 年支出？」
+- 「今年預計可領取多少稅後股息與定存利息？能覆蓋多少比例的 FIRE 年支出？」
 - 「先幫我預覽今天以 225 美元買入 10 股 AAPL 的紀錄，等我確認後再寫入。」
 
 ## 安全模型

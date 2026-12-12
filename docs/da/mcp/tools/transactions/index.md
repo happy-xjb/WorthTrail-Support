@@ -1,8 +1,8 @@
 [HTML](https://worthtrail.app/da/mcp/tools/transactions/)
 
-# Værdipapirhandler og kontobevægelser
+# Investeringstransaktioner og kontantkonti
 
-Værdipapirhandler og kontobevægelser. Tilladelser, parametre, resultater og eksempler på kald. Kontrolleret for v1.4.69. Læs [reglerne for tilladelser, svar, fejl og nye forsøg](https://worthtrail.app/da/mcp/tools/#protocol).
+Investeringstransaktioner og kontantkonti: tilladelser, parametre, resultater og eksempelkald. Verificeret mod v1.4.69. Læs de [fælles regler for tilladelser, svar, fejl og genforsøg](https://worthtrail.app/da/mcp/tools/#protocol).
 
 ## Værktøjer på denne side
 
@@ -26,21 +26,21 @@ Værdipapirhandler og kontobevægelser. Tilladelser, parametre, resultater og ek
 
 Skrivning · tillad registrering, og bekræft forhåndsvisningen
 
-Dette værktøj viser et eksempel, før det registrerer følgende ændring: en dateret korrektion til den faktiske beholdningsmængde eller dens mæglerrapporterede omkostninger.
+Viser en forhåndsvisning af en dateret korrektion af det faktiske antal eller den anskaffelsespris, mægleren oplyser.
 
 Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Type og krav | Betydning, standarder og begrænsninger |
+| Parameter | Type og krav | Betydning, standardværdier og begrænsninger |
 | --- | --- | --- |
 | `asset_id` | string Påkrævet | En bedrift fra list_positions. |
-| `average_cost` | number Valgfrit | Gennemsnitlig pris pr. enhed i aktivets valuta. minimum = 0 |
-| `date` | string Valgfrit | Hvornår det skete: ISO 8601 (lokal tid, hvis ingen forskydning) eller YYYY-MM-DD for middag den dag. Standard til nu. Kan ikke være i fremtiden. |
-| `diluted_cost` | number Valgfrit | Udvandet pris pr. enhed i aktivets valuta i stedet for average_cost. minimum = 0 |
-| `note` | string Valgfrit | Valgfri note vist i WorthTrail. maxLength = 500 |
-| `quantity` | number Valgfrit | Samlet antal enheder, der faktisk holdes på den angivne dato. Hvis den udelades, forbliver mængden uændret, og kun omkostningerne korrigeres. |
-| `confirmation` | string Valgfrit | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
+| `average_cost` | number Valgfri | Gennemsnitlig pris pr. enhed i aktivets valuta. minimum = 0 |
+| `date` | string Valgfri | Tidspunkt: ISO 8601 (lokal tid uden tidszoneforskydning) eller YYYY-MM-DD for kl. 12:00 den dag. Standard er nu. Må ikke ligge i fremtiden. |
+| `diluted_cost` | number Valgfri | Udvandet pris pr. enhed i aktivets valuta i stedet for average_cost. minimum = 0 |
+| `note` | string Valgfri | Valgfri note vist i WorthTrail. maxLength = 500 |
+| `quantity` | number Valgfri | Samlet antal enheder, der faktisk holdes på den angivne dato. Hvis den udelades, forbliver mængden uændret, og kun omkostningerne korrigeres. |
+| `confirmation` | string Valgfri | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
 
-### Eksempel på kald · tools/call
+### Eksempelkald · tools/call
 
 ````
 {
@@ -57,16 +57,16 @@ Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_u
 
 Skrivning · tillad registrering, og bekræft forhåndsvisningen
 
-Dette værktøj viser et eksempel, før det registrerer følgende ændring: fjernelse af en berettiget beholdning, kontant- eller passivpost og genberegning af dens saldo. Denne sletning kan ikke fortrydes.
+Viser en forhåndsvisning af sletning af en beholdnings-, kontant- eller gældspostering med genberegning af saldoen. Kan ikke fortrydes.
 
 Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Type og krav | Betydning, standarder og begrænsninger |
+| Parameter | Type og krav | Betydning, standardværdier og begrænsninger |
 | --- | --- | --- |
 | `transaction_id` | string Påkrævet | Fra list_transactions eller list_liability_transactions. |
-| `confirmation` | string Valgfrit | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
+| `confirmation` | string Valgfri | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
 
-### Eksempel på kald · tools/call
+### Eksempelkald · tools/call
 
 ````
 {
@@ -79,24 +79,24 @@ Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_u
 
 ## `list_history`
 
-Læsning · aktivér agentadgang, og lås appen op
+Læsning · Agentadgang aktiveret, og appen låst op
 
-Svaret indeholder en sidedelt portefølje-dækkende tidslinje filtreret efter dato, besiddelse, ansvar, kategori eller art.
+Returnerer en sideopdelt tidslinje for hele porteføljen filtreret efter dato, beholdning, gæld, kategori eller type.
 
 Resultatfelter (hvis relevant) · `records` · `next_offset`
 
-| Parameter | Type og krav | Betydning, standarder og begrænsninger |
+| Parameter | Type og krav | Betydning, standardværdier og begrænsninger |
 | --- | --- | --- |
-| `asset_id` | string Valgfrit | Kun poster, der involverer dette aktiv, åbne eller lukkede. |
-| `category` | string Valgfrit |  trades · corporateActions · cash · income · liabilities · termDeposits |
-| `end_date` | string Valgfrit | På eller før denne dag. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
-| `kind` | string Valgfrit |  buy · sell · closePosition · setQuantity · cashIn · cashOut · transfer · openingBalance · dividend · interest · unitYield · liabilityRepayment · liabilityIncrease · liabilityAdjustment · liabilityOpening · depositOpening · depositTopUp · depositInterest · depositWithdrawal · depositMaturity · depositSale · depositRenewal · split · reverseSplit · bonusIssue |
-| `liability_id` | string Valgfrit | Kun optegnelser, der involverer dette ansvar. |
-| `limit` | integer Valgfrit | Standard er 200. maximum = 5000 / minimum = 1 |
-| `offset` | integer Valgfrit | Rækker at springe over til næste side. Standard er 0. minimum = 0 |
-| `start_date` | string Valgfrit | På eller efter denne dag. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `asset_id` | string Valgfri | Kun poster, der involverer dette aktiv, åbne eller lukkede. |
+| `category` | string Valgfri |  trades · corporateActions · cash · income · liabilities · termDeposits |
+| `end_date` | string Valgfri | På eller før denne dag. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `kind` | string Valgfri |  buy · sell · closePosition · setQuantity · cashIn · cashOut · transfer · openingBalance · dividend · interest · unitYield · liabilityRepayment · liabilityIncrease · liabilityAdjustment · liabilityOpening · depositOpening · depositTopUp · depositInterest · depositWithdrawal · depositMaturity · depositSale · depositRenewal · split · reverseSplit · bonusIssue |
+| `liability_id` | string Valgfri | Kun posteringer, der vedrører denne gældspost. |
+| `limit` | integer Valgfri | Standard er 200. maximum = 5000 / minimum = 1 |
+| `offset` | integer Valgfri | Rækker at springe over til næste side. Standard er 0. minimum = 0 |
+| `start_date` | string Valgfri | På eller efter denne dag. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 
-### Eksempel på kald · tools/call
+### Eksempelkald · tools/call
 
 ````
 {
@@ -110,18 +110,18 @@ Resultatfelter (hvis relevant) · `records` · `next_offset`
 
 ## `list_transactions`
 
-Læsning · aktivér agentadgang, og lås appen op
+Læsning · Agentadgang aktiveret, og appen låst op
 
-Svaret indeholder handler og rettelser for én beholdning eller posteringer for én kassekonto, inklusive post-id'er.
+Returnerer handler og korrektioner for én beholdning eller posteringer for én kontantkonto inkl. post-ID’er.
 
 Resultatfelter (hvis relevant) · `asset` · `cash_account` · `currency` · `trades` · `entries`
 
-| Parameter | Type og krav | Betydning, standarder og begrænsninger |
+| Parameter | Type og krav | Betydning, standardværdier og begrænsninger |
 | --- | --- | --- |
 | `asset_id` | string Påkrævet | En åben eller lukket beholdning eller kontantkonto, fra list_positions eller list_closed_positions. |
-| `limit` | integer Valgfrit | Standard er 50. maximum = 500 / minimum = 1 |
+| `limit` | integer Valgfri | Standard er 50. maximum = 500 / minimum = 1 |
 
-### Eksempel på kald · tools/call
+### Eksempelkald · tools/call
 
 ````
 {
@@ -136,16 +136,16 @@ Resultatfelter (hvis relevant) · `asset` · `cash_account` · `currency` · `tr
 
 Skrivning · tillad registrering, og bekræft forhåndsvisningen
 
-Kontrollerer 1–100 transaktioner i den leverede ordre. Resultatet indeholder en forhåndsvisning for hver række eller validation_failed. Hele batchen bruger én bekræftelse og producerer én indtastning i agentændringsloggen.
+Validerer 1–100 rækker i den angivne rækkefølge og returnerer rækkevise forhåndsvisninger eller validation_failed. Én bekræftelse og én logpost dækker hele batchen.
 
 Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Type og krav | Betydning, standarder og begrænsninger |
+| Parameter | Type og krav | Betydning, standardværdier og begrænsninger |
 | --- | --- | --- |
 | `items` | array[object] Påkrævet | Liste over transaktioner i udførselsordre. Hver række kræver type (cash_change, cash_interest, cash_fee, cash_transfer, buy eller sell) og parametrene for det tilsvarende individuelle værktøj. Udelad confirmation inde i hver række. maxItems = 100 / minItems = 1 |
-| `confirmation` | string Valgfrit | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
+| `confirmation` | string Valgfri | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
 
-### Eksempel på kald · tools/call
+### Eksempelkald · tools/call
 
 ````
 {
@@ -181,22 +181,22 @@ Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_u
 
 Skrivning · tillad registrering, og bekræft forhåndsvisningen
 
-Viser en forhåndsvisning af et aktiekøb eller et bekræftet tegning af fondsandele i en eksisterende position. Angiv udførelsesprisen ved registrering af gebyrer eller afregning via en kontantkonto i samme valuta.
+Viser en forhåndsvisning af et køb eller en bekræftet tegning af fondsandele i en eksisterende beholdning. Kurs er påkrævet ved gebyrer eller afregning via en kontantkonto i samme valuta.
 
 Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Type og krav | Betydning, standarder og begrænsninger |
+| Parameter | Type og krav | Betydning, standardværdier og begrænsninger |
 | --- | --- | --- |
 | `asset_id` | string Påkrævet | Bedriften, fra list_positions. |
 | `quantity` | number Påkrævet | Enheder handles. exclusiveMinimum = 0 |
-| `cash_account_id` | string Valgfrit | Valgfri kontantkonto i samme valuta, som betaler for et køb eller modtager et salg. |
-| `date` | string Valgfrit | Hvornår det skete: ISO 8601 (lokal tid, hvis ingen forskydning) eller YYYY-MM-DD for middag den dag. Standard til nu. Kan ikke være i fremtiden. |
-| `fee` | number Valgfrit | Valgfrit transaktionsgebyr (provision/skat) i investeringspositionens valuta. Tilføjer til købsomkostningsgrundlag og kontantudstrømning; trækker fra salgsrealiseret gevinst og kontant provenu. Kræver pris. minimum = 0 |
-| `note` | string Valgfrit | Valgfri note vist i WorthTrail. maxLength = 500 |
-| `price` | number Valgfrit | Valgfri pris pr. enhed i investeringspositionens valuta. Uden den ændres investeringspositionen, men dens gennemsnitlige omkostninger gør det ikke, og et salg registrerer ingen realiseret gevinst. Påkrævet med cash_account_id. minimum = 0 |
-| `confirmation` | string Valgfrit | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
+| `cash_account_id` | string Valgfri | Valgfri kontantkonto i samme valuta, som betaler for et køb eller modtager et salg. |
+| `date` | string Valgfri | Tidspunkt: ISO 8601 (lokal tid uden tidszoneforskydning) eller YYYY-MM-DD for kl. 12:00 den dag. Standard er nu. Må ikke ligge i fremtiden. |
+| `fee` | number Valgfri | Valgfrit transaktionsgebyr (provision/skat) i investeringspositionens valuta. Tilføjer til købsomkostningsgrundlag og kontantudstrømning; trækker fra salgsrealiseret gevinst og kontant provenu. Kræver pris. minimum = 0 |
+| `note` | string Valgfri | Valgfri note vist i WorthTrail. maxLength = 500 |
+| `price` | number Valgfri | Valgfri pris pr. enhed i investeringspositionens valuta. Uden den ændres investeringspositionen, men dens gennemsnitlige omkostninger gør det ikke, og et salg registrerer ingen realiseret gevinst. Påkrævet med cash_account_id. minimum = 0 |
+| `confirmation` | string Valgfri | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
 
-### Eksempel på kald · tools/call
+### Eksempelkald · tools/call
 
 ````
 {
@@ -216,19 +216,19 @@ Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_u
 
 Skrivning · tillad registrering, og bekræft forhåndsvisningen
 
-Dette værktøj viser en forhåndsvisning, før det registrerer følgende ændring: en kontant indbetaling eller udbetaling i kontovalutaen. Brug et underskrevet beløb.
+Viser en forhåndsvisning af en indbetaling eller hævning i kontantkontoens valuta. Brug et beløb med fortegn.
 
 Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Type og krav | Betydning, standarder og begrænsninger |
+| Parameter | Type og krav | Betydning, standardværdier og begrænsninger |
 | --- | --- | --- |
 | `amount` | number Påkrævet | Underskrevet beløb i kontoens valuta. |
 | `cash_account_id` | string Påkrævet | ID på kontantkontoen. Brug list_positions og vælg en post med kind = cash. |
-| `date` | string Valgfrit | Hvornår det skete: ISO 8601 (lokal tid, hvis ingen forskydning) eller YYYY-MM-DD for middag den dag. Standard til nu. Kan ikke være i fremtiden. |
-| `note` | string Valgfrit | Valgfri note vist i WorthTrail. maxLength = 500 |
-| `confirmation` | string Valgfrit | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
+| `date` | string Valgfri | Tidspunkt: ISO 8601 (lokal tid uden tidszoneforskydning) eller YYYY-MM-DD for kl. 12:00 den dag. Standard er nu. Må ikke ligge i fremtiden. |
+| `note` | string Valgfri | Valgfri note vist i WorthTrail. maxLength = 500 |
+| `confirmation` | string Valgfri | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
 
-### Eksempel på kald · tools/call
+### Eksempelkald · tools/call
 
 ````
 {
@@ -244,20 +244,20 @@ Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_u
 
 Skrivning · tillad registrering, og bekræft forhåndsvisningen
 
-Dette værktøj viser et eksempel, før det registrerer følgende ændring: en selvstændig investeringsudgift fratrukket kontanter. Angiv et positivt gebyrbeløb.
+Viser en forhåndsvisning af en selvstændig investeringsomkostning trukket fra en kontantkonto. Angiv et positivt beløb.
 
 Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Type og krav | Betydning, standarder og begrænsninger |
+| Parameter | Type og krav | Betydning, standardværdier og begrænsninger |
 | --- | --- | --- |
 | `amount` | number Påkrævet | Positivt gebyrbeløb i kontoens valuta. exclusiveMinimum = 0 |
 | `cash_account_id` | string Påkrævet | ID på den konto, som gebyret er trukket fra. Brug list_positions og vælg en post med kind = cash. |
-| `asset_id` | string Valgfrit | Valgfri afholdelse af dette gebyr vedrører (for eksempel et ADR-depotgebyr). |
-| `date` | string Valgfrit | Hvornår det skete: ISO 8601 (lokal tid, hvis ingen forskydning) eller YYYY-MM-DD for middag den dag. Standard til nu. Kan ikke være i fremtiden. |
-| `note` | string Valgfrit | Valgfri note vist i WorthTrail. maxLength = 500 |
-| `confirmation` | string Valgfrit | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
+| `asset_id` | string Valgfri | Valgfri afholdelse af dette gebyr vedrører (for eksempel et ADR-depotgebyr). |
+| `date` | string Valgfri | Tidspunkt: ISO 8601 (lokal tid uden tidszoneforskydning) eller YYYY-MM-DD for kl. 12:00 den dag. Standard er nu. Må ikke ligge i fremtiden. |
+| `note` | string Valgfri | Valgfri note vist i WorthTrail. maxLength = 500 |
+| `confirmation` | string Valgfri | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
 
-### Eksempel på kald · tools/call
+### Eksempelkald · tools/call
 
 ````
 {
@@ -273,19 +273,19 @@ Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_u
 
 Skrivning · tillad registrering, og bekræft forhåndsvisningen
 
-Dette værktøj viser et eksempel, før det registrerer følgende ændring: positiv rente krediteret til kontanter og inkluderet i investeringsindkomst.
+Viser en forhåndsvisning af positiv rente tilskrevet en kontantkonto og medregnet som investeringsindkomst.
 
 Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Type og krav | Betydning, standarder og begrænsninger |
+| Parameter | Type og krav | Betydning, standardværdier og begrænsninger |
 | --- | --- | --- |
 | `amount` | number Påkrævet | Positivt rentebeløb i kontoens valuta. exclusiveMinimum = 0 |
 | `cash_account_id` | string Påkrævet | ID på kontoen krediteret med renter. Brug list_positions og vælg en post med kind = cash. |
-| `date` | string Valgfrit | Hvornår det skete: ISO 8601 (lokal tid, hvis ingen forskydning) eller YYYY-MM-DD for middag den dag. Standard til nu. Kan ikke være i fremtiden. |
-| `note` | string Valgfrit | Valgfri note vist i WorthTrail. maxLength = 500 |
-| `confirmation` | string Valgfrit | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
+| `date` | string Valgfri | Tidspunkt: ISO 8601 (lokal tid uden tidszoneforskydning) eller YYYY-MM-DD for kl. 12:00 den dag. Standard er nu. Må ikke ligge i fremtiden. |
+| `note` | string Valgfri | Valgfri note vist i WorthTrail. maxLength = 500 |
+| `confirmation` | string Valgfri | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
 
-### Eksempel på kald · tools/call
+### Eksempelkald · tools/call
 
 ````
 {
@@ -301,24 +301,24 @@ Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_u
 
 Skrivning · tillad registrering, og bekræft forhåndsvisningen
 
-Dette værktøj viser et eksempel, før det registrerer følgende ændring: forbundet kontantoverførsel eller FX ben og kommission. Forsyningsdestinationen fortsætter for FX.
+Viser en forhåndsvisning af en tilknyttet overførsel eller valutaveksling inkl. gebyr. Angiv det modtagne beløb i målvalutaen ved veksling.
 
 Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Type og krav | Betydning, standarder og begrænsninger |
+| Parameter | Type og krav | Betydning, standardværdier og begrænsninger |
 | --- | --- | --- |
 | `amount` | number Påkrævet | Beløb, der forlader kildekontoen i kildevalutaen. exclusiveMinimum = 0 |
 | `from_cash_account_id` | string Påkrævet | Kontoen pengene efterlader. |
 | `to_cash_account_id` | string Påkrævet | Kontoen pengene kommer ind på. |
-| `date` | string Valgfrit | Hvornår det skete: ISO 8601 (lokal tid, hvis ingen forskydning) eller YYYY-MM-DD for middag den dag. Standard til nu. Kan ikke være i fremtiden. |
-| `fee` | number Valgfrit | Valgfri overførsel eller FX kommission betalt i gebyrkontoens valuta. Tæller som en investeringsudgift og fortryder atomært ved overførslen. minimum = 0 |
-| `fee_account` | string Valgfrit | Kontoen opkrævede gebyret. For valutaomregning er standarden destination. For overførsler i samme valuta er standard source. source · destination |
-| `fee_cash_account_id` | string Valgfrit | Valgfri tredjepartskontantkonto, der betaler gebyret (f.eks. USD provision på en HKD→CNY børs). Tilsidesætter fee_account. |
-| `note` | string Valgfrit | Valgfri note vist i WorthTrail. maxLength = 500 |
-| `received_amount` | number Valgfrit | Beløb, der ankommer til destinationskontoen i dens valuta. Påkrævet for udvekslinger på tværs af valuta; udelade (eller matche beløb) for overførsler i samme valuta. exclusiveMinimum = 0 |
-| `confirmation` | string Valgfrit | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
+| `date` | string Valgfri | Tidspunkt: ISO 8601 (lokal tid uden tidszoneforskydning) eller YYYY-MM-DD for kl. 12:00 den dag. Standard er nu. Må ikke ligge i fremtiden. |
+| `fee` | number Valgfri | Valgfri overførsel eller FX kommission betalt i gebyrkontoens valuta. Tæller som en investeringsudgift og fortryder atomært ved overførslen. minimum = 0 |
+| `fee_account` | string Valgfri | Kontoen opkrævede gebyret. For valutaomregning er standarden destination. For overførsler i samme valuta er standard source. source · destination |
+| `fee_cash_account_id` | string Valgfri | Valgfri kontantkonto i en tredje valuta, der betaler gebyret (f.eks. USD-gebyr ved en HKD→CNY-valutaveksling). Tilsidesætter fee_account. |
+| `note` | string Valgfri | Valgfri note vist i WorthTrail. maxLength = 500 |
+| `received_amount` | number Valgfri | Beløb, der ankommer til destinationskontoen i dens valuta. Påkrævet for udvekslinger på tværs af valuta; udelade (eller matche beløb) for overførsler i samme valuta. exclusiveMinimum = 0 |
+| `confirmation` | string Valgfri | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
 
-### Eksempel på kald · tools/call
+### Eksempelkald · tools/call
 
 ````
 {
@@ -336,21 +336,21 @@ Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_u
 
 Skrivning · tillad registrering, og bekræft forhåndsvisningen
 
-Dette værktøj viser et eksempel, før det registrerer følgende ændring: en opdeling, omvendt split eller bonusudstedelse på en berettiget beholdning ved brug af ex-dato og ratio.
+Viser en forhåndsvisning af et aktiesplit, omvendt split eller fondsaktieemission på en egnet beholdning ud fra ex-dato og forhold.
 
 Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Type og krav | Betydning, standarder og begrænsninger |
+| Parameter | Type og krav | Betydning, standardværdier og begrænsninger |
 | --- | --- | --- |
 | `asset_id` | string Påkrævet | En børsnoteret bedrift fra list_positions. |
 | `denominator` | integer Påkrævet | Antal aktier før selskabshandlingen: 1 for en 3-for-1 splitte, 5 for en 1-for-5 omvendt split, eller 10 for 2 bonusaktier pr 10 afholdt. Skal afvige fra numerator. minimum = 1 |
 | `ex_date` | string Påkrævet | Ex-datoen (YYYY-MM-DD), hvor split- eller bonusudstedelsen træder i kraft. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `numerator` | integer Påkrævet | Delinger efter handling (f.eks. 3 for en 3-for-1 splitte, 1 for en 1-for-5 omvendt opdeling, 12 for 10-for-2 bonus). minimum = 1 |
-| `kind` | string Valgfrit | Valgfri virksomhedshandlingstype. Standard er split hvis numerator > denominator, ellers reverse_split. split · reverse_split · bonus_issue |
-| `note` | string Valgfrit | Valgfri note vist i WorthTrail. maxLength = 500 |
-| `confirmation` | string Valgfrit | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
+| `kind` | string Valgfri | Valgfri virksomhedshandlingstype. Standard er split hvis numerator > denominator, ellers reverse_split. split · reverse_split · bonus_issue |
+| `note` | string Valgfri | Valgfri note vist i WorthTrail. maxLength = 500 |
+| `confirmation` | string Valgfri | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
 
-### Eksempel på kald · tools/call
+### Eksempelkald · tools/call
 
 ````
 {
@@ -368,22 +368,22 @@ Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_u
 
 Skrivning · tillad registrering, og bekræft forhåndsvisningen
 
-Viser en forhåndsvisning af et salg af aktier eller indløsning af fondsandele. Mængden kan ikke overstige de besidde enheder. Hvis du angiver udførelsesprisen, og prisen er kendt, beregner værktøjet den realiserede gevinst eller tab.
+Viser en forhåndsvisning af et salg eller en fondsindløsning inden for det disponible antal. Et salg med kurs beregner realiseret gevinst, når kostprisen er kendt.
 
 Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Type og krav | Betydning, standarder og begrænsninger |
+| Parameter | Type og krav | Betydning, standardværdier og begrænsninger |
 | --- | --- | --- |
 | `asset_id` | string Påkrævet | Bedriften, fra list_positions. |
 | `quantity` | number Påkrævet | Enheder handles. exclusiveMinimum = 0 |
-| `cash_account_id` | string Valgfrit | Valgfri kontantkonto i samme valuta, som betaler for et køb eller modtager et salg. |
-| `date` | string Valgfrit | Hvornår det skete: ISO 8601 (lokal tid, hvis ingen forskydning) eller YYYY-MM-DD for middag den dag. Standard til nu. Kan ikke være i fremtiden. |
-| `fee` | number Valgfrit | Valgfrit transaktionsgebyr (provision/skat) i investeringspositionens valuta. Tilføjer til købsomkostningsgrundlag og kontantudstrømning; trækker fra salgsrealiseret gevinst og kontant provenu. Kræver pris. minimum = 0 |
-| `note` | string Valgfrit | Valgfri note vist i WorthTrail. maxLength = 500 |
-| `price` | number Valgfrit | Valgfri pris pr. enhed i investeringspositionens valuta. Uden den ændres investeringspositionen, men dens gennemsnitlige omkostninger gør det ikke, og et salg registrerer ingen realiseret gevinst. Påkrævet med cash_account_id. minimum = 0 |
-| `confirmation` | string Valgfrit | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
+| `cash_account_id` | string Valgfri | Valgfri kontantkonto i samme valuta, som betaler for et køb eller modtager et salg. |
+| `date` | string Valgfri | Tidspunkt: ISO 8601 (lokal tid uden tidszoneforskydning) eller YYYY-MM-DD for kl. 12:00 den dag. Standard er nu. Må ikke ligge i fremtiden. |
+| `fee` | number Valgfri | Valgfrit transaktionsgebyr (provision/skat) i investeringspositionens valuta. Tilføjer til købsomkostningsgrundlag og kontantudstrømning; trækker fra salgsrealiseret gevinst og kontant provenu. Kræver pris. minimum = 0 |
+| `note` | string Valgfri | Valgfri note vist i WorthTrail. maxLength = 500 |
+| `price` | number Valgfri | Valgfri pris pr. enhed i investeringspositionens valuta. Uden den ændres investeringspositionen, men dens gennemsnitlige omkostninger gør det ikke, og et salg registrerer ingen realiseret gevinst. Påkrævet med cash_account_id. minimum = 0 |
+| `confirmation` | string Valgfri | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
 
-### Eksempel på kald · tools/call
+### Eksempelkald · tools/call
 
 ````
 {
@@ -401,19 +401,19 @@ Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_u
 
 Skrivning · tillad registrering, og bekræft forhåndsvisningen
 
-Dette værktøj viser et eksempel, før det registrerer følgende ændring: indkomst modtaget som yderligere beholdningsenheder.
+Viser en forhåndsvisning af afkast modtaget som ekstra andele i beholdningen.
 
 Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Type og krav | Betydning, standarder og begrænsninger |
+| Parameter | Type og krav | Betydning, standardværdier og begrænsninger |
 | --- | --- | --- |
 | `asset_id` | string Påkrævet | En bedrift fra list_positions. |
 | `quantity` | number Påkrævet | Modtagne enheder. exclusiveMinimum = 0 |
-| `date` | string Valgfrit | Hvornår det skete: ISO 8601 (lokal tid, hvis ingen forskydning) eller YYYY-MM-DD for middag den dag. Standard til nu. Kan ikke være i fremtiden. |
-| `note` | string Valgfrit | Valgfri note vist i WorthTrail. maxLength = 500 |
-| `confirmation` | string Valgfrit | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
+| `date` | string Valgfri | Tidspunkt: ISO 8601 (lokal tid uden tidszoneforskydning) eller YYYY-MM-DD for kl. 12:00 den dag. Standard er nu. Må ikke ligge i fremtiden. |
+| `note` | string Valgfri | Valgfri note vist i WorthTrail. maxLength = 500 |
+| `confirmation` | string Valgfri | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
 
-### Eksempel på kald · tools/call
+### Eksempelkald · tools/call
 
 ````
 {
@@ -429,22 +429,22 @@ Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_u
 
 Skrivning · tillad registrering, og bekræft forhåndsvisningen
 
-Dette værktøj viser et eksempel, før det registrerer følgende ændring: redigering af en understøttet kontantpost eller linket FX-overførsel. Gyldige felter afhænger af arten.
+Viser en forhåndsvisning af redigering af en understøttet kontantpostering eller tilknyttet FX-overførsel. Gyldige felter afhænger af typen.
 
 Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Type og krav | Betydning, standarder og begrænsninger |
+| Parameter | Type og krav | Betydning, standardværdier og begrænsninger |
 | --- | --- | --- |
 | `transaction_id` | string Påkrævet | Et kontantindgangs-id fra list_transactions. |
-| `amount` | number Valgfrit | Nyt beløb i indtastningens valuta. For manualAdjustment skal du bruge et underskrevet beløb. For openingBalance, brug nul eller et positivt beløb. Overførsler og valutaveksling kræver et positivt beløb. |
-| `date` | string Valgfrit | Hvornår det skete: ISO 8601 (lokal tid, hvis ingen forskydning) eller YYYY-MM-DD for middag den dag. Standard til nu. Kan ikke være i fremtiden. |
-| `fee` | number | null Valgfrit | Kun for overførsler eller FX ombytninger: nyt gebyrbeløb i gebyrkontoens valuta; null eller 0 fjerner det vedhæftede gebyr. minimum = 0 |
-| `note` | string Valgfrit | Valgfri note vist i WorthTrail. maxLength = 500 |
-| `received_amount` | number Valgfrit | Kun ved veksling af FX på tværs af valuta: nyt beløb modtaget i destinationsvalutaen. exclusiveMinimum = 0 |
-| `sent_amount` | number Valgfrit | Kun ved veksling af FX på tværs af valuta: nyt beløb sendt i kildevalutaen. exclusiveMinimum = 0 |
-| `confirmation` | string Valgfrit | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
+| `amount` | number Valgfri | Nyt beløb i indtastningens valuta. For manualAdjustment skal du bruge et underskrevet beløb. For openingBalance, brug nul eller et positivt beløb. Overførsler og valutaveksling kræver et positivt beløb. |
+| `date` | string Valgfri | Tidspunkt: ISO 8601 (lokal tid uden tidszoneforskydning) eller YYYY-MM-DD for kl. 12:00 den dag. Standard er nu. Må ikke ligge i fremtiden. |
+| `fee` | number | null Valgfri | Kun for overførsler eller FX ombytninger: nyt gebyrbeløb i gebyrkontoens valuta; null eller 0 fjerner det vedhæftede gebyr. minimum = 0 |
+| `note` | string Valgfri | Valgfri note vist i WorthTrail. maxLength = 500 |
+| `received_amount` | number Valgfri | Kun ved veksling af FX på tværs af valuta: nyt beløb modtaget i destinationsvalutaen. exclusiveMinimum = 0 |
+| `sent_amount` | number Valgfri | Kun ved veksling af FX på tværs af valuta: nyt beløb sendt i kildevalutaen. exclusiveMinimum = 0 |
+| `confirmation` | string Valgfri | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
 
-### Eksempel på kald · tools/call
+### Eksempelkald · tools/call
 
 ````
 {
@@ -460,23 +460,23 @@ Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_u
 
 Skrivning · tillad registrering, og bekræft forhåndsvisningen
 
-Dette værktøj viser et eksempel, før det registrerer følgende ændring: redigering af en handel, holdkorrektion eller enhedsudbytte. Redigerbare felter afhænger af posttype.
+Viser en forhåndsvisning af redigering af en handel, beholdningskorrektion eller andelsudlodning. Redigerbare felter afhænger af posttypen.
 
 Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Type og krav | Betydning, standarder og begrænsninger |
+| Parameter | Type og krav | Betydning, standardværdier og begrænsninger |
 | --- | --- | --- |
 | `transaction_id` | string Påkrævet | En købs-, salgs- eller beholdningskorrektion fra list_transactions. |
-| `action` | string Valgfrit | Hvis den udelades, bibeholdes den eksisterende handelsretning. Udelad dette felt for en positionskorrektion. buy · sell |
-| `average_cost` | number | null Valgfrit | En bedriftskorrektions gennemsnitlige omkostninger pr. enhed; null lader det udarbejdes til markedsprisen. Kun til korrektion af investeringsposition. minimum = 0 |
-| `date` | string Valgfrit | Hvornår det skete: ISO 8601 (lokal tid, hvis ingen forskydning) eller YYYY-MM-DD for middag den dag. Standard til nu. Kan ikke være i fremtiden. |
-| `fee` | number | null Valgfrit | Transaktionsgebyr i aktivets valuta; null eller 0 rydder det. Standard til det aktuelle gebyr. Ikke til korrektion af investeringsposition. minimum = 0 |
-| `note` | string Valgfrit | Valgfri note vist i WorthTrail. maxLength = 500 |
-| `price` | number | null Valgfrit | Pris pr. enhed i aktivets valuta; null rydder det. Standard til den aktuelle pris. Ikke til korrektion af investeringsposition. minimum = 0 |
-| `quantity` | number Valgfrit | En handels enheder (over nul), eller investeringspositionen en korrektion sætter. Standard til den nuværende. |
-| `confirmation` | string Valgfrit | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
+| `action` | string Valgfri | Hvis den udelades, bibeholdes den eksisterende handelsretning. Udelad dette felt for en positionskorrektion. buy · sell |
+| `average_cost` | number | null Valgfri | En bedriftskorrektions gennemsnitlige omkostninger pr. enhed; null lader det udarbejdes til markedsprisen. Kun til korrektion af investeringsposition. minimum = 0 |
+| `date` | string Valgfri | Tidspunkt: ISO 8601 (lokal tid uden tidszoneforskydning) eller YYYY-MM-DD for kl. 12:00 den dag. Standard er nu. Må ikke ligge i fremtiden. |
+| `fee` | number | null Valgfri | Transaktionsgebyr i aktivets valuta; null eller 0 rydder det. Standard til det aktuelle gebyr. Ikke til korrektion af investeringsposition. minimum = 0 |
+| `note` | string Valgfri | Valgfri note vist i WorthTrail. maxLength = 500 |
+| `price` | number | null Valgfri | Pris pr. enhed i aktivets valuta; null rydder det. Standard til den aktuelle pris. Ikke til korrektion af investeringsposition. minimum = 0 |
+| `quantity` | number Valgfri | En handels enheder (over nul), eller investeringspositionen en korrektion sætter. Standard til den nuværende. |
+| `confirmation` | string Valgfri | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
 
-### Eksempel på kald · tools/call
+### Eksempelkald · tools/call
 
 ````
 {
@@ -489,11 +489,11 @@ Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_u
 }
 ````
 
-## Relaterede vejledninger
+## Relaterede guides
 
-- [Oversigt over MCP-værktøjer](https://worthtrail.app/da/mcp/tools/)
+- [WorthTrail MCP-værktøjsreference](https://worthtrail.app/da/mcp/tools/)
 - [Se din formue og registrer handler](https://worthtrail.app/da/mcp/)
-- [Udgivelseshistorik](https://worthtrail.app/da/changelog/)
+- [Versionshistorik](https://worthtrail.app/da/changelog/)
 
 [Hent i App Store](https://apps.apple.com/app/id6777620163)
 

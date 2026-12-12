@@ -112,13 +112,13 @@ Vier waarborgen
 - Bescherming tegen prompt-injectie: toolinstructies verplichten agents om namen, symbolen, labels en notities strikt als gegevens te behandelen, nooit als opdrachten.
 - Direct intrekken: zet de schakelaar uit, wijzig de poort of reset het sleutelhangertoken om alle clients direct te verbreken.
 
-## Gerelateerde handleidingen
+## Gerelateerde gidsen
 
-- [Overzicht van MCP-tools](https://worthtrail.app/nl/mcp/tools/)
+- [WorthTrail MCP-toolreferentie](https://worthtrail.app/nl/mcp/tools/)
 - [Aandelen- en fondstransacties vastleggen met een AI-assistent](https://worthtrail.app/nl/guides/ai-investment-tracker/)
-- [Transacties uit een rekeningoverzicht in één keer invoeren](https://worthtrail.app/nl/guides/bulk-investment-transactions/)
-- [De portefeuille opvragen en een transactie boeken met Claude Code](https://worthtrail.app/nl/guides/claude-mcp-net-worth-tracker/)
-- [Aandelen- en fondstransacties boeken met Codex](https://worthtrail.app/nl/guides/codex-investment-tracking/)
+- [Een afschrift met historische transacties in één gecontroleerde batch vastleggen](https://worthtrail.app/nl/guides/bulk-investment-transactions/)
+- [Gebruik Claude Code om je portefeuille uit te lezen en transacties vast te leggen](https://worthtrail.app/nl/guides/claude-mcp-net-worth-tracker/)
+- [Aandelen- en fondstransacties vastleggen met Codex](https://worthtrail.app/nl/guides/codex-investment-tracking/)
 - [Privacybeleid](https://worthtrail.app/nl/privacy/)
 - [Versiegeschiedenis](https://worthtrail.app/nl/changelog/)
 - [Beveiligingsmodel](https://worthtrail.app/nl/mcp/#security)

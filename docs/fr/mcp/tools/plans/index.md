@@ -1,10 +1,10 @@
 [HTML](https://worthtrail.app/fr/mcp/tools/plans/)
 
-# Dettes, dépôts à terme et plans périodiques
+# Passifs, dépôts à terme et plans programmés
 
-Dettes, dépôts à terme et plans périodiques – autorisations, paramètres, résultats et exemples d’appel. Vérifié pour la version v1.4.69. Consultez les [règles relatives aux autorisations, aux réponses, aux erreurs et aux nouvelles tentatives](https://worthtrail.app/fr/mcp/tools/#protocol).
+Passifs, dépôts à terme et plans programmés : autorisations, paramètres, résultats et exemples d’appels. Vérifié pour v1.4.69. Consultez les [règles communes d’autorisation, de réponse, d’erreur et de réessai](https://worthtrail.app/fr/mcp/tools/#protocol).
 
-## Outils de cette page
+## Outils sur cette page
 
 - [`add_liability`](https://worthtrail.app/fr/mcp/tools/plans/#add_liability)
 - [`delete_liability`](https://worthtrail.app/fr/mcp/tools/plans/#delete_liability)
@@ -25,20 +25,20 @@ Dettes, dépôts à terme et plans périodiques – autorisations, paramètres, 
 
 ## `add_liability`
 
-Écriture · autoriser la saisie et confirmer l’aperçu
+Écriture · autoriser l’enregistrement et confirmer l’aperçu
 
-Cet outil affiche un aperçu avant d'enregistrer le changement suivant : création d'un passif à son solde d'ouverture et dans sa devise.
+Prévisualise la création d’un passif avec son solde initial et sa devise.
 
-Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
+Champs renvoyés (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
-| Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
+| Paramètre | Type et caractère obligatoire | Signification, valeurs par défaut et contraintes |
 | --- | --- | --- |
 | `balance` | number Obligatoire | Montant dû (0 est autorisé pour une carte de crédit ou une marge de crédit remboursée). minimum = 0 |
 | `currency` | string Obligatoire | Code de devise ISO. |
-| `name` | string Obligatoire | Nom de la responsabilité. maxLength = 100 / minLength = 1 |
-| `date` | string Facultatif | Quand cela s'est produit : ISO 8601 (heure locale s'il n'y a pas de décalage), ou YYYY-MM-DD pour midi ce jour-là. La valeur par défaut est maintenant. Cela ne peut pas être dans le futur. |
+| `name` | string Obligatoire | Nom du passif. maxLength = 100 / minLength = 1 |
+| `date` | string Facultatif | Date et heure de l’opération : ISO 8601 (heure locale sans décalage) ou YYYY-MM-DD pour midi ce jour-là. Par défaut maintenant. Ne peut pas être dans le futur. |
 | `notes` | string Facultatif | Notes facultatives affichées dans WorthTrail. maxLength = 500 |
-| `tags` | object Facultatif | Balises facultatives comme {"tag group": "tag"}, par nom ou identifiant de list_tags ; null efface un groupe et les groupes laissés de côté conservent leur étiquette. Un groupe ou un tag qui n'existe pas encore est créé d'abord avec save_tag_group. additionalProperties = {"type": ["string", "null"]} |
+| `tags` | object Facultatif | Étiquettes facultatives comme {"tag group": "tag"}, par nom ou identifiant de list_tags ; null efface un groupe et les groupes laissés de côté conservent leur étiquette. Un groupe ou un tag qui n'existe pas encore est créé d'abord avec save_tag_group. additionalProperties = {"type": ["string", "null"]} |
 | `confirmation` | string Facultatif | Le code de l'aperçu de cet outil. Omettez-le pour obtenir l’aperçu. |
 
 ### Exemple d’appel · tools/call
@@ -56,13 +56,13 @@ Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` �
 
 ## `delete_liability`
 
-Écriture · autoriser la saisie et confirmer l’aperçu
+Écriture · autoriser l’enregistrement et confirmer l’aperçu
 
-Cet outil affiche un aperçu avant d'enregistrer le changement suivant : suppression définitive d'un passif, de son historique de transactions et du plan de remboursement automatique.
+Prévisualise la suppression définitive d’un passif, de son historique et de son plan de remboursement automatique.
 
-Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
+Champs renvoyés (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
-| Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
+| Paramètre | Type et caractère obligatoire | Signification, valeurs par défaut et contraintes |
 | --- | --- | --- |
 | `liability_id` | string Obligatoire | À partir du list_liabilities. |
 | `confirmation` | string Facultatif | Le code de l'aperçu de cet outil. Omettez-le pour obtenir l’aperçu. |
@@ -80,13 +80,13 @@ Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` �
 
 ## `list_liability_transactions`
 
-Lecture · activer l’accès des agents et déverrouiller l’app
+Lecture · activer Accès des agents et déverrouiller l’app
 
-La réponse contient le solde du passif et les enregistrements des remboursements, des augmentations et des corrections.
+Renvoie le solde du passif ainsi que les remboursements, augmentations et corrections.
 
-Champs de résultat (le cas échéant) · `liability` · `balance` · `state` · `transactions`
+Champs renvoyés (le cas échéant) · `liability` · `balance` · `state` · `transactions`
 
-| Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
+| Paramètre | Type et caractère obligatoire | Signification, valeurs par défaut et contraintes |
 | --- | --- | --- |
 | `liability_id` | string Obligatoire | À partir du list_liabilities. |
 | `limit` | integer Facultatif | La valeur par défaut est 50. maximum = 500 / minimum = 1 |
@@ -104,13 +104,13 @@ Champs de résultat (le cas échéant) · `liability` · `balance` · `state` ·
 
 ## `list_plan_occurrences`
 
-Lecture · activer l’accès des agents et déverrouiller l’app
+Lecture · activer Accès des agents et déverrouiller l’app
 
-La réponse contient des occurrences paginées de plans d'investissement et de remboursement.
+Renvoie la liste paginée des occurrences de plans d’investissement et de remboursement.
 
-Champs de résultat (le cas échéant) · `runs` · `next_offset`
+Champs renvoyés (le cas échéant) · `runs` · `next_offset`
 
-| Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
+| Paramètre | Type et caractère obligatoire | Signification, valeurs par défaut et contraintes |
 | --- | --- | --- |
 | `end_date` | string Facultatif | À payer au plus tard ce jour. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `limit` | integer Facultatif | La valeur par défaut est 200. maximum = 5000 / minimum = 1 |
@@ -132,13 +132,13 @@ Champs de résultat (le cas échéant) · `runs` · `next_offset`
 
 ## `list_recurring_plans`
 
-Lecture · activer l’accès des agents et déverrouiller l’app
+Lecture · activer Accès des agents et déverrouiller l’app
 
-La réponse contient des plans d'investissement et de remboursement, incluant éventuellement des plans terminés.
+Liste les plans d’investissement et de remboursement programmés, incluant éventuellement les plans terminés.
 
-Champs de résultat (le cas échéant) · `plans`
+Champs renvoyés (le cas échéant) · `plans`
 
-| Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
+| Paramètre | Type et caractère obligatoire | Signification, valeurs par défaut et contraintes |
 | --- | --- | --- |
 | `include_ended` | boolean Facultatif | Énumérez également les plans terminés. La valeur par défaut est false. |
 
@@ -155,13 +155,13 @@ Champs de résultat (le cas échéant) · `plans`
 
 ## `list_term_deposit_events`
 
-Lecture · activer l’accès des agents et déverrouiller l’app
+Lecture · activer Accès des agents et déverrouiller l’app
 
-La réponse contient des événements paginés du cycle de vie du dépôt, notamment les intérêts et le règlement.
+Renvoie les événements paginés du cycle de vie d’un dépôt à terme, y compris intérêts et règlement.
 
-Champs de résultat (le cas échéant) · `events` · `next_offset`
+Champs renvoyés (le cas échéant) · `events` · `next_offset`
 
-| Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
+| Paramètre | Type et caractère obligatoire | Signification, valeurs par défaut et contraintes |
 | --- | --- | --- |
 | `asset_id` | string Facultatif | Uniquement les événements de ce dépôt. |
 | `limit` | integer Facultatif | La valeur par défaut est 200. maximum = 5000 / minimum = 1 |
@@ -180,13 +180,13 @@ Champs de résultat (le cas échéant) · `events` · `next_offset`
 
 ## `list_term_deposits`
 
-Lecture · activer l’accès des agents et déverrouiller l’app
+Lecture · activer Accès des agents et déverrouiller l’app
 
-La réponse contient les dépôts à terme, le principal, les taux, les échéances et les détails de règlement.
+Liste les dépôts à terme avec capital, taux, échéance et modalités de règlement.
 
-Champs de résultat (le cas échéant) · `term_deposits`
+Champs renvoyés (le cas échéant) · `term_deposits`
 
-| Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
+| Paramètre | Type et caractère obligatoire | Signification, valeurs par défaut et contraintes |
 | --- | --- | --- |
 | `include_closed` | boolean Facultatif | Répertoriez également les dépôts arrivés à échéance, retirés et renouvelés. La valeur par défaut est false. |
 
@@ -201,13 +201,13 @@ Champs de résultat (le cas échéant) · `term_deposits`
 
 ## `open_term_deposit`
 
-Écriture · autoriser la saisie et confirmer l’aperçu
+Écriture · autoriser l’enregistrement et confirmer l’aperçu
 
-Cet outil affiche un aperçu avant d'enregistrer le changement suivant : l'ouverture d'un dépôt à terme. Fournissez une durée ou une date d’échéance et un taux annuel fractionnaire.
+Prévisualise l’ouverture d’un dépôt à terme. Indiquez une durée ou une date d’échéance et un taux annuel sous forme décimale.
 
-Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
+Champs renvoyés (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
-| Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
+| Paramètre | Type et caractère obligatoire | Signification, valeurs par défaut et contraintes |
 | --- | --- | --- |
 | `annual_rate` | number Obligatoire | Taux annuel nominal en fraction : 0.0215 est 2.15%. maximum = 1 / minimum = 0 |
 | `currency` | string Obligatoire | Code de devise ISO. |
@@ -222,7 +222,7 @@ Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` �
 | `notes` | string Facultatif | Notes facultatives affichées dans WorthTrail. maxLength = 500 |
 | `payout_cash_account_id` | string Facultatif | Compte espèces qui reçoit les intérêts et le paiement à l'échéance. |
 | `start_date` | string Facultatif | YYYY-MM-DD ; par défaut, c'est aujourd'hui. Cela ne peut pas être dans le futur. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
-| `tags` | object Facultatif | Balises facultatives comme {"tag group": "tag"}, par nom ou identifiant de list_tags ; null efface un groupe et les groupes laissés de côté conservent leur étiquette. Un groupe ou un tag qui n'existe pas encore est créé d'abord avec save_tag_group. additionalProperties = {"type": ["string", "null"]} |
+| `tags` | object Facultatif | Étiquettes facultatives comme {"tag group": "tag"}, par nom ou identifiant de list_tags ; null efface un groupe et les groupes laissés de côté conservent leur étiquette. Un groupe ou un tag qui n'existe pas encore est créé d'abord avec save_tag_group. additionalProperties = {"type": ["string", "null"]} |
 | `term_days` | integer Facultatif |  maximum = 18250 / minimum = 1 |
 | `term_months` | integer Facultatif |  maximum = 600 / minimum = 1 |
 | `confirmation` | string Facultatif | Le code de l'aperçu de cet outil. Omettez-le pour obtenir l’aperçu. |
@@ -244,17 +244,17 @@ Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` �
 
 ## `record_liability_increase`
 
-Écriture · autoriser la saisie et confirmer l’aperçu
+Écriture · autoriser l’enregistrement et confirmer l’aperçu
 
-Cet outil affiche un aperçu avant d'enregistrer le changement suivant : augmenter un passif existant d'un montant positif.
+Prévisualise l’augmentation d’un passif existant d’un montant positif.
 
-Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
+Champs renvoyés (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
-| Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
+| Paramètre | Type et caractère obligatoire | Signification, valeurs par défaut et contraintes |
 | --- | --- | --- |
 | `amount` | number Obligatoire | Montant ajouté à la dette. exclusiveMinimum = 0 |
-| `liability_id` | string Obligatoire | Un passif actif, à partir du list_liabilities. |
-| `date` | string Facultatif | Quand cela s'est produit : ISO 8601 (heure locale s'il n'y a pas de décalage), ou YYYY-MM-DD pour midi ce jour-là. La valeur par défaut est maintenant. Cela ne peut pas être dans le futur. |
+| `liability_id` | string Obligatoire | Un passif actif, issu de list_liabilities. |
+| `date` | string Facultatif | Date et heure de l’opération : ISO 8601 (heure locale sans décalage) ou YYYY-MM-DD pour midi ce jour-là. Par défaut maintenant. Ne peut pas être dans le futur. |
 | `note` | string Facultatif | Note facultative affichée en WorthTrail. maxLength = 500 |
 | `confirmation` | string Facultatif | Le code de l'aperçu de cet outil. Omettez-le pour obtenir l’aperçu. |
 
@@ -272,18 +272,18 @@ Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` �
 
 ## `record_liability_repayment`
 
-Écriture · autoriser la saisie et confirmer l’aperçu
+Écriture · autoriser l’enregistrement et confirmer l’aperçu
 
-Cet outil affiche un aperçu avant d'enregistrer le changement suivant : un remboursement et un approvisionnement optionnel à partir d'un compte espèces.
+Prévisualise un remboursement, avec financement optionnel depuis un compte espèces.
 
-Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
+Champs renvoyés (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
-| Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
+| Paramètre | Type et caractère obligatoire | Signification, valeurs par défaut et contraintes |
 | --- | --- | --- |
 | `amount` | number Obligatoire | Montant remboursé ; pas plus que ce qui est dû. exclusiveMinimum = 0 |
-| `liability_id` | string Obligatoire | Un passif actif, à partir du list_liabilities. |
+| `liability_id` | string Obligatoire | Un passif actif, issu de list_liabilities. |
 | `cash_account_id` | string Facultatif | Compte espèces facultatif d’où provient le remboursement. |
-| `date` | string Facultatif | Quand cela s'est produit : ISO 8601 (heure locale s'il n'y a pas de décalage), ou YYYY-MM-DD pour midi ce jour-là. La valeur par défaut est maintenant. Cela ne peut pas être dans le futur. |
+| `date` | string Facultatif | Date et heure de l’opération : ISO 8601 (heure locale sans décalage) ou YYYY-MM-DD pour midi ce jour-là. Par défaut maintenant. Ne peut pas être dans le futur. |
 | `note` | string Facultatif | Note facultative affichée en WorthTrail. maxLength = 500 |
 | `confirmation` | string Facultatif | Le code de l'aperçu de cet outil. Omettez-le pour obtenir l’aperçu. |
 
@@ -301,13 +301,13 @@ Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` �
 
 ## `save_investment_plan`
 
-Écriture · autoriser la saisie et confirmer l’aperçu
+Écriture · autoriser l’enregistrement et confirmer l’aperçu
 
-Cet outil affiche un aperçu avant d'enregistrer le changement suivant : un plan d'investissement nouveau ou mis à jour. Les nouveaux plans nécessitent la position d'investissement et un montant ou une quantité.
+Prévisualise un plan d’investissement nouveau ou modifié. Un nouveau plan requiert une position ainsi qu’un montant ou une quantité.
 
-Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
+Champs renvoyés (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
-| Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
+| Paramètre | Type et caractère obligatoire | Signification, valeurs par défaut et contraintes |
 | --- | --- | --- |
 | `amount` | number Facultatif | Argent par achat, ou unités avec fixed_quantity. Requis pour un nouveau plan. exclusiveMinimum = 0 |
 | `amount_mode` | string Facultatif | Investissez un montant fixe (par défaut) ou achetez un nombre fixe d’unités. fixed_amount · fixed_quantity |
@@ -338,15 +338,15 @@ Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` �
 
 ## `save_repayment_plan`
 
-Écriture · autoriser la saisie et confirmer l’aperçu
+Écriture · autoriser l’enregistrement et confirmer l’aperçu
 
-Cet outil affiche un aperçu avant d'enregistrer le changement suivant : un plan de remboursement nouveau ou mis à jour. Les nouveaux régimes nécessitent un passif et un montant.
+Prévisualise un plan de remboursement nouveau ou modifié. Un nouveau plan requiert un passif et un montant.
 
-Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
+Champs renvoyés (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
-| Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
+| Paramètre | Type et caractère obligatoire | Signification, valeurs par défaut et contraintes |
 | --- | --- | --- |
-| `allows_negative_cash` | boolean Facultatif | Continuez à payer lorsque le compte de trésorerie descend en dessous de zéro. La valeur par défaut est false. |
+| `allows_negative_cash` | boolean Facultatif | Continuez à payer lorsque le compte espèces descend en dessous de zéro. La valeur par défaut est false. |
 | `amount` | number Facultatif | Montant remboursé à chaque fois. Requis pour un nouveau plan. exclusiveMinimum = 0 |
 | `cash_account_id` | string Facultatif | Compte espèces facultatif dans la même devise que celle qui paie ; null le supprime lors de l'édition. |
 | `day_of_month` | integer Facultatif | Pour le mois ; un mois plus court utilise son dernier jour. La valeur par défaut est le jour de la date de début. maximum = 31 / minimum = 1 |
@@ -374,17 +374,17 @@ Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` �
 
 ## `set_liability_balance`
 
-Écriture · autoriser la saisie et confirmer l’aperçu
+Écriture · autoriser l’enregistrement et confirmer l’aperçu
 
-Cet outil affiche un aperçu avant d'enregistrer le changement suivant : une correction du solde réellement dû.
+Prévisualise une correction du solde réellement dû.
 
-Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
+Champs renvoyés (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
-| Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
+| Paramètre | Type et caractère obligatoire | Signification, valeurs par défaut et contraintes |
 | --- | --- | --- |
 | `balance` | number Obligatoire | Le montant dû à cette date. minimum = 0 |
 | `liability_id` | string Obligatoire | À partir du list_liabilities. |
-| `date` | string Facultatif | Quand cela s'est produit : ISO 8601 (heure locale s'il n'y a pas de décalage), ou YYYY-MM-DD pour midi ce jour-là. La valeur par défaut est maintenant. Cela ne peut pas être dans le futur. |
+| `date` | string Facultatif | Date et heure de l’opération : ISO 8601 (heure locale sans décalage) ou YYYY-MM-DD pour midi ce jour-là. Par défaut maintenant. Ne peut pas être dans le futur. |
 | `note` | string Facultatif | Note facultative affichée en WorthTrail. maxLength = 500 |
 | `confirmation` | string Facultatif | Le code de l'aperçu de cet outil. Omettez-le pour obtenir l’aperçu. |
 
@@ -402,13 +402,13 @@ Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` �
 
 ## `set_plan_state`
 
-Écriture · autoriser la saisie et confirmer l’aperçu
+Écriture · autoriser l’enregistrement et confirmer l’aperçu
 
-Cet outil affiche un aperçu avant d'enregistrer la modification suivante : pause, reprise ou fin d'un plan récurrent.
+Prévisualise la mise en pause, la reprise ou l’arrêt d’un plan programmé.
 
-Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
+Champs renvoyés (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
-| Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
+| Paramètre | Type et caractère obligatoire | Signification, valeurs par défaut et contraintes |
 | --- | --- | --- |
 | `plan_id` | string Obligatoire | À partir du list_recurring_plans. |
 | `state` | string Obligatoire |  paused · active · ended |
@@ -428,18 +428,18 @@ Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` �
 
 ## `settle_term_deposit`
 
-Écriture · autoriser la saisie et confirmer l’aperçu
+Écriture · autoriser l’enregistrement et confirmer l’aperçu
 
-Cet outil affiche un aperçu avant d'enregistrer le changement suivant : échéance ou retrait anticipé. Pour un retrait partiel, précisez le montant du capital à retirer.
+Prévisualise l’échéance ou le retrait anticipé d’un dépôt à terme. Un retrait partiel exige le montant du capital.
 
-Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
+Champs renvoyés (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
-| Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
+| Paramètre | Type et caractère obligatoire | Signification, valeurs par défaut et contraintes |
 | --- | --- | --- |
 | `asset_id` | string Obligatoire | Le dépôt est de asset_id, à partir de list_term_deposits. |
 | `kind` | string Obligatoire |  maturity · full_withdrawal · partial_withdrawal |
 | `cash_account_id` | string Facultatif | Compte espèces optionnel dans la même devise que celle qui reçoit l'argent. |
-| `date` | string Facultatif | Quand cela s'est produit : ISO 8601 (heure locale s'il n'y a pas de décalage), ou YYYY-MM-DD pour midi ce jour-là. La valeur par défaut est maintenant. Cela ne peut pas être dans le futur. |
+| `date` | string Facultatif | Date et heure de l’opération : ISO 8601 (heure locale sans décalage) ou YYYY-MM-DD pour midi ce jour-là. Par défaut maintenant. Ne peut pas être dans le futur. |
 | `fee` | number Facultatif |  minimum = 0 |
 | `interest` | number Facultatif | Montant des intérêts payés lors du règlement du dépôt à terme. minimum = 0 |
 | `note` | string Facultatif | Note facultative affichée en WorthTrail. maxLength = 500 |
@@ -462,19 +462,19 @@ Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` �
 
 ## `update_liability`
 
-Écriture · autoriser la saisie et confirmer l’aperçu
+Écriture · autoriser l’enregistrement et confirmer l’aperçu
 
-Cet outil affiche un aperçu avant d'enregistrer le changement suivant : modification du nom d'un passif, de la date de début, des notes ou des balises.
+Prévisualise la modification du nom, de la date de début, des notes ou des étiquettes d’un passif.
 
-Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
+Champs renvoyés (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
-| Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
+| Paramètre | Type et caractère obligatoire | Signification, valeurs par défaut et contraintes |
 | --- | --- | --- |
 | `liability_id` | string Obligatoire | À partir du list_liabilities. |
 | `name` | string Facultatif | Nouveau nom. maxLength = 100 / minLength = 1 |
 | `notes` | string Facultatif | Notes facultatives affichées dans WorthTrail. maxLength = 500 |
 | `start_date` | string Facultatif | Heure de début du solde d'ouverture : ISO 8601 (heure locale sans décalage), ou YYYY-MM-DD pour midi. Omettre pour conserver le début actuel. Ne peut pas être plus tard que maintenant, la première entrée ultérieure ou tout plan de remboursement automatique démarre. |
-| `tags` | object Facultatif | Balises facultatives comme {"tag group": "tag"}, par nom ou identifiant de list_tags ; null efface un groupe et les groupes laissés de côté conservent leur étiquette. Un groupe ou un tag qui n'existe pas encore est créé d'abord avec save_tag_group. additionalProperties = {"type": ["string", "null"]} |
+| `tags` | object Facultatif | Étiquettes facultatives comme {"tag group": "tag"}, par nom ou identifiant de list_tags ; null efface un groupe et les groupes laissés de côté conservent leur étiquette. Un groupe ou un tag qui n'existe pas encore est créé d'abord avec save_tag_group. additionalProperties = {"type": ["string", "null"]} |
 | `confirmation` | string Facultatif | Le code de l'aperçu de cet outil. Omettez-le pour obtenir l’aperçu. |
 
 ### Exemple d’appel · tools/call
@@ -491,7 +491,7 @@ Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` �
 
 ## Guides associés
 
-- [Référence des outils MCP](https://worthtrail.app/fr/mcp/tools/)
+- [Référence des outils MCP WorthTrail](https://worthtrail.app/fr/mcp/tools/)
 - [Consulter son patrimoine et enregistrer ses opérations](https://worthtrail.app/fr/mcp/)
 - [Historique des versions](https://worthtrail.app/fr/changelog/)
 

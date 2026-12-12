@@ -18,7 +18,7 @@ El libro de contabilidad se almacena en su dispositivo con sincronización priva
 - Compra de acciones: “El 2 de junio compré 10 acciones más a $125 con una comisión de $1”. Utilice `list_positions` para hacer coincidir la posición de inversión y cualquier cuenta de liquidación en la misma moneda, luego `record_buy`.
 - Negociación de fondos: "Suscríbase a 800 unidades a NAV 1.25" y "Canjee 300 unidades a NAV 1.30". Proporcione las unidades, fechas, tarifas y moneda confirmadas. Para un mapa existente que contenga estos mapas en `record_buy` y `record_sell`.
 - Varias operaciones o un extracto antiguo: solicite a un cliente capacitado que extraiga una tabla fechada de rellenos y movimientos de efectivo. Compare con las entradas existentes, ordene por hora de negociación y envíe filas admitidas a `record_batch_transactions`.
-- Lea la vista previa. Luego de su aprobación, la aplicación del cliente repite la misma llamada con el código de un solo uso. Consulte el libro mayor con `list_history`, los costos y ganancias con `get_cost_basis` y los activos totales y el patrimonio neto con `get_net_worth`.
+- Lea la vista previa. Luego de su aprobación, la aplicación del cliente repite la misma llamada con el código de un solo uso. Consulte el libro mayor con `list_history`, los costes y ganancias con `get_cost_basis` y los activos totales y el patrimonio neto con `get_net_worth`.
 
 ## Especificaciones de conexión
 
@@ -114,11 +114,11 @@ Cuatro salvaguardas
 
 ## Guías relacionadas
 
-- [Referencia de herramientas MCP](https://worthtrail.app/es/mcp/tools/)
-- [Registrar operaciones con acciones y fondos con un asistente de IA](https://worthtrail.app/es/guides/ai-investment-tracker/)
-- [Registrar por lotes las operaciones de un extracto del bróker](https://worthtrail.app/es/guides/bulk-investment-transactions/)
-- [Consultar la cartera y registrar operaciones con Claude Code](https://worthtrail.app/es/guides/claude-mcp-net-worth-tracker/)
-- [Registrar operaciones con acciones y fondos con Codex](https://worthtrail.app/es/guides/codex-investment-tracking/)
+- [Referencia de herramientas MCP de WorthTrail](https://worthtrail.app/es/mcp/tools/)
+- [Registra operaciones de acciones y fondos con un asistente de IA](https://worthtrail.app/es/guides/ai-investment-tracker/)
+- [Registra un extracto de operaciones históricas en un solo lote revisado](https://worthtrail.app/es/guides/bulk-investment-transactions/)
+- [Usa Claude Code para consultar tu cartera y registrar una operación](https://worthtrail.app/es/guides/claude-mcp-net-worth-tracker/)
+- [Registra operaciones de acciones y fondos con Codex](https://worthtrail.app/es/guides/codex-investment-tracking/)
 - [Política de privacidad](https://worthtrail.app/es/privacy/)
 - [Historial de versiones](https://worthtrail.app/es/changelog/)
 - [Modelo de seguridad](https://worthtrail.app/es/mcp/#security)

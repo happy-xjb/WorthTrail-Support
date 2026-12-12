@@ -1,8 +1,8 @@
 [HTML](https://worthtrail.app/no/mcp/tools/plans/)
 
-# Gjeld, fastrenteinnskudd og faste planer
+# Gjeld, tidsinnskudd og faste planer
 
-Gjeld, fastrenteinnskudd og faste planer. Tillatelser, parametere, resultater og eksempler på kall. Kontrollert for v1.4.69. Les [reglene for tillatelser, svar, feil og nye forsøk](https://worthtrail.app/no/mcp/tools/#protocol).
+Gjeld, tidsinnskudd og faste planer: tillatelser, parametere, resultater og eksempelkall. Verifisert mot v1.4.69. Les de [felles reglene for tillatelser, svar, feil og nye forsøk](https://worthtrail.app/no/mcp/tools/#protocol).
 
 ## Verktøy på denne siden
 
@@ -27,21 +27,21 @@ Gjeld, fastrenteinnskudd og faste planer. Tillatelser, parametere, resultater og
 
 Skriving · tillat registrering og bekreft forhåndsvisningen
 
-Dette verktøyet viser en forhåndsvisning før det registrerer følgende endring: opprettelse av en forpliktelse ved åpningsbalansen og valutaen.
+Viser en forhåndsvisning av opprettelse av en gjeldspost med startsaldo og valuta.
 
-Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfelt (der det er aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
-| `balance` | number Obligatorisk | Skyldt beløp (0 er tillatt for et betalt kredittkort eller kredittlinje). minimum = 0 |
-| `currency` | string Obligatorisk | ISO valutakode. |
-| `name` | string Obligatorisk | Ansvarsnavn. maxLength = 100 / minLength = 1 |
-| `date` | string Valgfritt | Når det skjedde: ISO 8601 (lokal tid hvis ingen forskyvning), eller YYYY-MM-DD for middag den dagen. Standard til nå. Kan ikke være i fremtiden. |
+| `balance` | number Påkrevd | Skyldt beløp (0 er tillatt for et betalt kredittkort eller kredittlinje). minimum = 0 |
+| `currency` | string Påkrevd | ISO valutakode. |
+| `name` | string Påkrevd | Navn på gjeld. maxLength = 100 / minLength = 1 |
+| `date` | string Valgfritt | Tidspunkt: ISO 8601 (lokal tid uten tidssoneforskyvning) eller YYYY-MM-DD for kl. 12:00 den dagen. Standard er nå. Kan ikke være i fremtiden. |
 | `notes` | string Valgfritt | Valgfrie merknader vist i WorthTrail. maxLength = 500 |
 | `tags` | object Valgfritt | Valgfrie tagger som {"tag group": "tag"}, etter navn eller id fra list_tags; null sletter en gruppe og grupper som er utelatt, beholder taggen sin. En gruppe eller tag som ikke eksisterer ennå, opprettes først med save_tag_group. additionalProperties = {"type": ["string", "null"]} |
 | `confirmation` | string Valgfritt | Koden fra dette verktøyets forhåndsvisning. Utelat det for å få forhåndsvisningen. |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -58,16 +58,16 @@ Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
 Skriving · tillat registrering og bekreft forhåndsvisningen
 
-Dette verktøyet viser en forhåndsvisning før det registrerer følgende endring: permanent sletting av en forpliktelse, transaksjonshistorikk og automatisk tilbakebetalingsplan.
+Viser en forhåndsvisning av permanent sletting av en gjeldspost, dens historikk og automatiske nedbetalingsplan.
 
-Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfelt (der det er aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
-| `liability_id` | string Obligatorisk | Fra list_liabilities. |
+| `liability_id` | string Påkrevd | Fra list_liabilities. |
 | `confirmation` | string Valgfritt | Koden fra dette verktøyets forhåndsvisning. Utelat det for å få forhåndsvisningen. |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -80,18 +80,18 @@ Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
 ## `list_liability_transactions`
 
-Lesing · aktiver agenttilgang og lås opp appen
+Lesing · Agenttilgang aktivert og appen låst opp
 
-Svaret inneholder ansvarssaldoen og poster for tilbakebetalinger, økninger og korrigeringer.
+Returnerer gjeldssaldoen og posteringer for nedbetalinger, økninger og korrigeringer.
 
-Resultatfelt (som aktuelt) · `liability` · `balance` · `state` · `transactions`
+Resultatfelt (der det er aktuelt) · `liability` · `balance` · `state` · `transactions`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
-| `liability_id` | string Obligatorisk | Fra list_liabilities. |
+| `liability_id` | string Påkrevd | Fra list_liabilities. |
 | `limit` | integer Valgfritt | Standard er 50. maximum = 500 / minimum = 1 |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -104,13 +104,13 @@ Resultatfelt (som aktuelt) · `liability` · `balance` · `state` · `transactio
 
 ## `list_plan_occurrences`
 
-Lesing · aktiver agenttilgang og lås opp appen
+Lesing · Agenttilgang aktivert og appen låst opp
 
-Svaret inneholder sidesøkte forekomster av investerings- og tilbakebetalingsplaner.
+Returnerer sideinndelte kjøringer av investerings- og nedbetalingsplaner.
 
-Resultatfelt (som aktuelt) · `runs` · `next_offset`
+Resultatfelt (der det er aktuelt) · `runs` · `next_offset`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
 | `end_date` | string Valgfritt | Forfaller denne dagen eller før. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `limit` | integer Valgfritt | Standard er 200. maximum = 5000 / minimum = 1 |
@@ -119,7 +119,7 @@ Resultatfelt (som aktuelt) · `runs` · `next_offset`
 | `plan_kind` | string Valgfritt |  investment · repayment |
 | `start_date` | string Valgfritt | Forfaller denne dagen eller senere. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -132,17 +132,17 @@ Resultatfelt (som aktuelt) · `runs` · `next_offset`
 
 ## `list_recurring_plans`
 
-Lesing · aktiver agenttilgang og lås opp appen
+Lesing · Agenttilgang aktivert og appen låst opp
 
-Svaret inneholder investerings- og tilbakebetalingsplaner, eventuelt inkludert avsluttede planer.
+Lister investerings- og nedbetalingsplaner, valgfritt inkludert avsluttede planer.
 
-Resultatfelt (som aktuelt) · `plans`
+Resultatfelt (der det er aktuelt) · `plans`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
 | `include_ended` | boolean Valgfritt | Vis også avsluttede planer. Standard er false. |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -155,19 +155,19 @@ Resultatfelt (som aktuelt) · `plans`
 
 ## `list_term_deposit_events`
 
-Lesing · aktiver agenttilgang og lås opp appen
+Lesing · Agenttilgang aktivert og appen låst opp
 
-Svaret inneholder sideordnede innskuddslivssyklushendelser inkludert renter og oppgjør.
+Returnerer sideinndelte livssyklushendelser for et tidsinnskudd, inkludert renter og oppgjør.
 
-Resultatfelt (som aktuelt) · `events` · `next_offset`
+Resultatfelt (der det er aktuelt) · `events` · `next_offset`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
 | `asset_id` | string Valgfritt | Bare dette innskuddets hendelser. |
 | `limit` | integer Valgfritt | Standard er 200. maximum = 5000 / minimum = 1 |
 | `offset` | integer Valgfritt | Rader å hoppe over, for neste side. Standard er 0. minimum = 0 |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -180,17 +180,17 @@ Resultatfelt (som aktuelt) · `events` · `next_offset`
 
 ## `list_term_deposits`
 
-Lesing · aktiver agenttilgang og lås opp appen
+Lesing · Agenttilgang aktivert og appen låst opp
 
-Svaret inneholder termininnskudd, hovedstol, renter, forfall og oppgjørsdetaljer.
+Lister tidsinnskudd med hovedstol, rentesatser, utløp og oppgjørsdetaljer.
 
-Resultatfelt (som aktuelt) · `term_deposits`
+Resultatfelt (der det er aktuelt) · `term_deposits`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
 | `include_closed` | boolean Valgfritt | Vis også modnede, trukket og fornyede innskudd. Standard er false. |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -203,16 +203,16 @@ Resultatfelt (som aktuelt) · `term_deposits`
 
 Skriving · tillat registrering og bekreft forhåndsvisningen
 
-Dette verktøyet viser en forhåndsvisning før det registrerer følgende endring: åpne et termininnskudd. Oppgi en termin eller forfallsdato og en årlig brøkdel.
+Viser en forhåndsvisning av opprettelse av et tidsinnskudd. Oppgi løpetid eller utløpsdato og årlig rente som desimaltall.
 
-Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfelt (der det er aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
-| `annual_rate` | number Obligatorisk | Nominell årlig rate som brøk: 0.0215 er 2.15%. maximum = 1 / minimum = 0 |
-| `currency` | string Obligatorisk | ISO valutakode. |
-| `name` | string Obligatorisk | Produktnavn. maxLength = 100 / minLength = 1 |
-| `principal` | number Obligatorisk |  exclusiveMinimum = 0 |
+| `annual_rate` | number Påkrevd | Nominell årlig rate som brøk: 0.0215 er 2.15%. maximum = 1 / minimum = 0 |
+| `currency` | string Påkrevd | ISO valutakode. |
+| `name` | string Påkrevd | Produktnavn. maxLength = 100 / minLength = 1 |
+| `principal` | number Påkrevd |  exclusiveMinimum = 0 |
 | `at_maturity` | string Valgfritt | Standard er confirm_manually: WorthTrail ber brukeren bekrefte beløpet. confirm_manually · pay_out_automatically · renew_automatically |
 | `cash_account_id` | string Valgfritt | Valgfri kontantkonto hovedstolen kommer fra. |
 | `institution` | string Valgfritt | Valgfri bank eller leverandør. maxLength = 100 |
@@ -220,14 +220,14 @@ Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 | `interest_frequency` | string Valgfritt | Standard er at_maturity. at_maturity · monthly · quarterly · semiannual · annual |
 | `maturity_date` | string Valgfritt |  pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `notes` | string Valgfritt | Valgfrie merknader vist i WorthTrail. maxLength = 500 |
-| `payout_cash_account_id` | string Valgfritt | Kontantkonto som mottar renter og utbetalingen ved forfall. |
+| `payout_cash_account_id` | string Valgfritt | Kontantkonto som mottar renter og utbetalingen ved utløp. |
 | `start_date` | string Valgfritt | YYYY-MM-DD; standard til i dag. Kan ikke være i fremtiden. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `tags` | object Valgfritt | Valgfrie tagger som {"tag group": "tag"}, etter navn eller id fra list_tags; null sletter en gruppe og grupper som er utelatt, beholder taggen sin. En gruppe eller tag som ikke eksisterer ennå, opprettes først med save_tag_group. additionalProperties = {"type": ["string", "null"]} |
 | `term_days` | integer Valgfritt |  maximum = 18250 / minimum = 1 |
 | `term_months` | integer Valgfritt |  maximum = 600 / minimum = 1 |
 | `confirmation` | string Valgfritt | Koden fra dette verktøyets forhåndsvisning. Utelat det for å få forhåndsvisningen. |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -246,19 +246,19 @@ Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
 Skriving · tillat registrering og bekreft forhåndsvisningen
 
-Dette verktøyet viser en forhåndsvisning før det registrerer følgende endring: øke en eksisterende forpliktelse med et positivt beløp.
+Viser en forhåndsvisning av økning av en eksisterende gjeldspost med et positivt beløp.
 
-Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfelt (der det er aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
-| `amount` | number Obligatorisk | Beløp lagt til gjelden. exclusiveMinimum = 0 |
-| `liability_id` | string Obligatorisk | Et aktivt ansvar, fra list_liabilities. |
-| `date` | string Valgfritt | Når det skjedde: ISO 8601 (lokal tid hvis ingen forskyvning), eller YYYY-MM-DD for middag den dagen. Standard til nå. Kan ikke være i fremtiden. |
+| `amount` | number Påkrevd | Beløp lagt til gjelden. exclusiveMinimum = 0 |
+| `liability_id` | string Påkrevd | En aktiv gjeldspost fra list_liabilities. |
+| `date` | string Valgfritt | Tidspunkt: ISO 8601 (lokal tid uten tidssoneforskyvning) eller YYYY-MM-DD for kl. 12:00 den dagen. Standard er nå. Kan ikke være i fremtiden. |
 | `note` | string Valgfritt | Valgfri merknad vist i WorthTrail. maxLength = 500 |
 | `confirmation` | string Valgfritt | Koden fra dette verktøyets forhåndsvisning. Utelat det for å få forhåndsvisningen. |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -274,20 +274,20 @@ Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
 Skriving · tillat registrering og bekreft forhåndsvisningen
 
-Dette verktøyet viser en forhåndsvisning før det registrerer følgende endring: en tilbakebetaling og valgfri finansiering fra en kontantkonto.
+Viser en forhåndsvisning av en nedbetaling, valgfritt belastet en kontantkonto.
 
-Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfelt (der det er aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
-| `amount` | number Obligatorisk | Beløp tilbakebetalt; ikke mer enn man skylder. exclusiveMinimum = 0 |
-| `liability_id` | string Obligatorisk | Et aktivt ansvar, fra list_liabilities. |
+| `amount` | number Påkrevd | Beløp tilbakebetalt; ikke mer enn man skylder. exclusiveMinimum = 0 |
+| `liability_id` | string Påkrevd | En aktiv gjeldspost fra list_liabilities. |
 | `cash_account_id` | string Valgfritt | Valgfri kontantkonto tilbakebetalingen kommer ut av. |
-| `date` | string Valgfritt | Når det skjedde: ISO 8601 (lokal tid hvis ingen forskyvning), eller YYYY-MM-DD for middag den dagen. Standard til nå. Kan ikke være i fremtiden. |
+| `date` | string Valgfritt | Tidspunkt: ISO 8601 (lokal tid uten tidssoneforskyvning) eller YYYY-MM-DD for kl. 12:00 den dagen. Standard er nå. Kan ikke være i fremtiden. |
 | `note` | string Valgfritt | Valgfri merknad vist i WorthTrail. maxLength = 500 |
 | `confirmation` | string Valgfritt | Koden fra dette verktøyets forhåndsvisning. Utelat det for å få forhåndsvisningen. |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -303,11 +303,11 @@ Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
 Skriving · tillat registrering og bekreft forhåndsvisningen
 
-Dette verktøyet viser en forhåndsvisning før det registrerer følgende endring: en ny eller oppdatert investeringsplan. Nye planer krever investeringsposisjonen og et beløp eller kvantum.
+Viser en forhåndsvisning av en ny eller oppdatert investeringsplan. Nye planer krever beholdning og beløp eller antall.
 
-Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfelt (der det er aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
 | `amount` | number Valgfritt | Penger per kjøp, eller enheter med fixed_quantity. Nødvendig for en ny plan. exclusiveMinimum = 0 |
 | `amount_mode` | string Valgfritt | Invester et fast beløp (standard) eller kjøp et fast antall enheter. fixed_amount · fixed_quantity |
@@ -323,7 +323,7 @@ Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 | `weekday` | integer Valgfritt | 1 er søndag … 7 er lørdag, for ukentlig og annenhver uke. Standard til startdatoens ukedag. maximum = 7 / minimum = 1 |
 | `confirmation` | string Valgfritt | Koden fra dette verktøyets forhåndsvisning. Utelat det for å få forhåndsvisningen. |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -340,11 +340,11 @@ Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
 Skriving · tillat registrering og bekreft forhåndsvisningen
 
-Dette verktøyet viser en forhåndsvisning før det registrerer følgende endring: en ny eller oppdatert nedbetalingsplan. Nye planer krever et ansvar og beløp.
+Viser en forhåndsvisning av en ny eller oppdatert nedbetalingsplan. Nye planer krever gjeldspost og beløp.
 
-Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfelt (der det er aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
 | `allows_negative_cash` | boolean Valgfritt | Fortsett å betale når kontantkontoen vil gå under null. Standard er false. |
 | `amount` | number Valgfritt | Beløp tilbakebetalt hver gang. Nødvendig for en ny plan. exclusiveMinimum = 0 |
@@ -359,7 +359,7 @@ Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 | `weekday` | integer Valgfritt | 1 er søndag … 7 er lørdag, for ukentlig og annenhver uke. Standard til startdatoens ukedag. maximum = 7 / minimum = 1 |
 | `confirmation` | string Valgfritt | Koden fra dette verktøyets forhåndsvisning. Utelat det for å få forhåndsvisningen. |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -376,19 +376,19 @@ Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
 Skriving · tillat registrering og bekreft forhåndsvisningen
 
-Dette verktøyet viser en forhåndsvisning før det registrerer følgende endring: en korreksjon av den faktiske skyldige saldoen.
+Viser en forhåndsvisning av en korrigering til faktisk skyldig saldo.
 
-Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfelt (der det er aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
-| `balance` | number Obligatorisk | Skyldbeløpet på den datoen. minimum = 0 |
-| `liability_id` | string Obligatorisk | Fra list_liabilities. |
-| `date` | string Valgfritt | Når det skjedde: ISO 8601 (lokal tid hvis ingen forskyvning), eller YYYY-MM-DD for middag den dagen. Standard til nå. Kan ikke være i fremtiden. |
+| `balance` | number Påkrevd | Skyldbeløpet på den datoen. minimum = 0 |
+| `liability_id` | string Påkrevd | Fra list_liabilities. |
+| `date` | string Valgfritt | Tidspunkt: ISO 8601 (lokal tid uten tidssoneforskyvning) eller YYYY-MM-DD for kl. 12:00 den dagen. Standard er nå. Kan ikke være i fremtiden. |
 | `note` | string Valgfritt | Valgfri merknad vist i WorthTrail. maxLength = 500 |
 | `confirmation` | string Valgfritt | Koden fra dette verktøyets forhåndsvisning. Utelat det for å få forhåndsvisningen. |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -404,17 +404,17 @@ Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
 Skriving · tillat registrering og bekreft forhåndsvisningen
 
-Dette verktøyet viser en forhåndsvisning før det registrerer følgende endring: pause, gjenoppta eller avslutte en tilbakevendende plan.
+Viser en forhåndsvisning av å sette en fast plan på pause, gjenoppta eller avslutte den.
 
-Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfelt (der det er aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
-| `plan_id` | string Obligatorisk | Fra list_recurring_plans. |
-| `state` | string Obligatorisk |  paused · active · ended |
+| `plan_id` | string Påkrevd | Fra list_recurring_plans. |
+| `state` | string Påkrevd |  paused · active · ended |
 | `confirmation` | string Valgfritt | Koden fra dette verktøyets forhåndsvisning. Utelat det for å få forhåndsvisningen. |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -430,16 +430,16 @@ Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
 Skriving · tillat registrering og bekreft forhåndsvisningen
 
-Dette verktøyet viser en forhåndsvisning før det registrerer følgende endring: forfall eller tidlig tilbaketrekking. For et delvis uttak, spesifiser hvor mye hovedstol som skal trekkes.
+Viser en forhåndsvisning av utløp eller førtidig uttak. Delvis uttak krever beløp for hovedstol.
 
-Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfelt (der det er aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
-| `asset_id` | string Obligatorisk | Innskuddet er asset_id, fra list_term_deposits. |
-| `kind` | string Obligatorisk |  maturity · full_withdrawal · partial_withdrawal |
+| `asset_id` | string Påkrevd | Innskuddet er asset_id, fra list_term_deposits. |
+| `kind` | string Påkrevd |  maturity · full_withdrawal · partial_withdrawal |
 | `cash_account_id` | string Valgfritt | Valgfri kontantkonto i samme valuta som mottar pengene. |
-| `date` | string Valgfritt | Når det skjedde: ISO 8601 (lokal tid hvis ingen forskyvning), eller YYYY-MM-DD for middag den dagen. Standard til nå. Kan ikke være i fremtiden. |
+| `date` | string Valgfritt | Tidspunkt: ISO 8601 (lokal tid uten tidssoneforskyvning) eller YYYY-MM-DD for kl. 12:00 den dagen. Standard er nå. Kan ikke være i fremtiden. |
 | `fee` | number Valgfritt |  minimum = 0 |
 | `interest` | number Valgfritt | Rentebeløp som betales når termininnskuddet gjøres opp. minimum = 0 |
 | `note` | string Valgfritt | Valgfri merknad vist i WorthTrail. maxLength = 500 |
@@ -447,7 +447,7 @@ Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 | `principal` | number Valgfritt | Rektor tatt ut; standard til alt. Påkrevd for partial_withdrawal. exclusiveMinimum = 0 |
 | `confirmation` | string Valgfritt | Koden fra dette verktøyets forhåndsvisning. Utelat det for å få forhåndsvisningen. |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -464,20 +464,20 @@ Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
 Skriving · tillat registrering og bekreft forhåndsvisningen
 
-Dette verktøyet viser en forhåndsvisning før det registrerer følgende endring: redigering av et ansvars navn, startdato, notater eller tagger.
+Viser en forhåndsvisning av redigering av navn, startdato, notater eller tagger for en gjeldspost.
 
-Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfelt (der det er aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
-| `liability_id` | string Obligatorisk | Fra list_liabilities. |
+| `liability_id` | string Påkrevd | Fra list_liabilities. |
 | `name` | string Valgfritt | Nytt navn. maxLength = 100 / minLength = 1 |
 | `notes` | string Valgfritt | Valgfrie merknader vist i WorthTrail. maxLength = 500 |
 | `start_date` | string Valgfritt | Starttidspunkt for åpningssaldo: ISO 8601 (lokal tid uten forskyvning), eller YYYY-MM-DD for middag. Utelat for å beholde gjeldende start. Kan ikke være senere enn nå, første påfølgende oppføring eller en eventuell automatisk tilbakebetalingsplan starter. |
 | `tags` | object Valgfritt | Valgfrie tagger som {"tag group": "tag"}, etter navn eller id fra list_tags; null sletter en gruppe og grupper som er utelatt, beholder taggen sin. En gruppe eller tag som ikke eksisterer ennå, opprettes først med save_tag_group. additionalProperties = {"type": ["string", "null"]} |
 | `confirmation` | string Valgfritt | Koden fra dette verktøyets forhåndsvisning. Utelat det for å få forhåndsvisningen. |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -489,9 +489,9 @@ Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 }
 ````
 
-## Relaterte veiledninger
+## Relaterte guider
 
-- [Oversikt over MCP-verktøy](https://worthtrail.app/no/mcp/tools/)
+- [WorthTrail MCP-verktøyreferanse](https://worthtrail.app/no/mcp/tools/)
 - [Se formuen og registrer handler](https://worthtrail.app/no/mcp/)
 - [Versjonshistorikk](https://worthtrail.app/no/changelog/)
 

@@ -1,31 +1,31 @@
 {
   "guides/ai-investment-tracker": {
-    "title": "Beleggingen vastleggen met AI | WorthTrail",
+    "title": "AI-beleggingslogboek voor aandelen, ETF's en fondsen | WorthTrail",
     "h1": "Aandelen- en fondstransacties vastleggen met een AI-assistent",
-    "description": "Verander een transactie in uw eigen woorden in een portfolio-invoer.",
-    "lead": "Vertel een verbonden assistent wat u heeft gekocht of verkocht. WorthTrail zoekt het effect op uw beleggingsdagboek en retourneert een voorbeeld. Jij beslist of je het opneemt. De resulterende holding bevindt zich naast uw contant geld, deposito's en schulden in nettowaarde.",
+    "description": "Zet een transactie in je eigen woorden om in een boeking. Koppel de positie, controleer aantal, kosten en geldrekening, en keur goed in je MCP-client.",
+    "lead": "Vertel een gekoppelde assistent wat je hebt gekocht of verkocht. WorthTrail berekent het effect op je beleggingslogboek en toont een voorvertoning. Jij beslist of de transactie wordt vastgelegd. De bijgewerkte positie verschijnt naast je geldrekeningen, spaardeposito's en schulden in je nettovermogen.",
     "sections": [
       {
-        "heading": "Begin met de handelsbevestiging",
-        "body": "<p>Voor een aandelenaankoop heeft u de investeringspositie, de handelsdatum en het aantal aandelen nodig. Voeg de vulprijs en commissie toe om de kosten bij te houden. Voor een beleggingsfonds gebruikt u de bevestigde eenheden en handelt u NAV op de bevestiging. Een bedrag dat alleen van uw bank wordt afgeschreven, kan kosten inhouden of een bestelling dekken die nog in afwachting is van toewijzing.</p>"
+        "heading": "Begin bij het transactieoverzicht",
+        "body": "<p>Voor een aandelenaankoop heb je de positie, transactiedatum en het aantal stukken nodig. Neem ook de uitvoeringskoers en transactiekosten mee om je aankoopwaarde bij te houden. Gebruik voor een beleggingsfonds de bevestigde participaties en de uitvoerings-NAV op de bevestiging. Alleen een afgeschreven bankbedrag kan al kosten bevatten of horen bij een order die nog wordt toegewezen.</p>"
       },
       {
-        "heading": "Van een zin tot een opgenomen transactie",
-        "body": "<ol><li>Schakel Agenttoegang in WorthTrail in en verbind uw client. Vraag het om posities te vermelden. Zorg dat het symbool, de valuta en de accounttag overeenkomen. Als dit een nieuwe holding is, bepaal dan eerst de openingspositie.</li><li>Voor een bestaande USD positie kunt u \"Registreer mijn aankoop van 10 aandelen in juni 2 voor $125, met een commissie van $1. Laat me eerst het voorbeeld zien.\" De agent gebruikt <code>record_buy</code> met uw holding-ID, hoeveelheid, prijs, vergoeding en datum. Een gekoppelde geldrekening moet in USD staan.</li><li>Controleer de 10-aandeelverhoging en de vergoeding. Bij gewone aandelen en gekoppelde afwikkeling bedraagt de kasuitstroom $1,251. Goedkeuren in het gesprek. De clienttoepassing herhaalt de oproep met de bevestigingscode. Controleer de invoer met <code>list_transactions</code>.</li></ol>"
+        "heading": "Van één zin naar een vastgelegde transactie",
+        "body": "<ol><li>Schakel Agenttoegang in WorthTrail in en verbind je client. Laat de assistent je posities opvragen en controleer symbool, valuta en rekeningtag. Gaat het om een nieuwe belegging, leg dan eerst de beginpositie aan.</li><li>Voor een bestaande USD-positie kun je vragen: „Leg mijn aankoop van 2 juni vast: 10 aandelen tegen $125, met $1 transactiekosten. Laat eerst de voorvertoning zien.” De agent roept <code>record_buy</code> aan met je positie-ID, aantal, koers, kosten en datum. Een gekoppelde geldrekening moet in USD luiden.</li><li>Controleer de toename van 10 aandelen en de kosten. Bij gewone aandelen met gekoppelde afwikkeling bedraagt de uitgaande geldstroom $1.251. Keur de boeking goed in het gesprek, waarna de client de aanroep herhaalt met de bevestigingscode. Controleer de boeking met <code>list_transactions</code>.</li></ol>"
       },
       {
-        "heading": "Een aankoop van fondseenheden en aflossing",
-        "body": "<p>Voor een bestaand CNY fonds wordt 'Abonneer je op 800 bevestigde eenheden op NAV 1.25, met een vergoeding van ¥2' toegewezen aan <code>record_buy</code>. “Wissel 300 eenheden in op NAV 1.30, vergoeding ¥1” wordt toegewezen aan <code>record_sell</code>. Geef de daadwerkelijke uitvoeringsdata op. Bekijk deze afzonderlijk of vraag om één batchvoorbeeld. Voor verkoop zijn voldoende eenheden vereist op de handelsdatum.</p>"
+        "heading": "Aankoop en verkoop van een beleggingsfonds",
+        "body": "<p>Voor een bestaand CNY-fonds wordt „Koop 800 bevestigde participaties tegen een NAV van 1,25 met ¥2 kosten” omgezet naar <code>record_buy</code>. „Verkoop 300 participaties tegen een NAV van 1,30, kosten ¥1” wordt <code>record_sell</code>. Geef steeds de werkelijke uitvoeringsdatum op. Je kunt beide los controleren of één gezamenlijke batchvoorvertoning opvragen. Voor een verkoop moet je op de transactiedatum voldoende participaties in bezit hebben.</p>"
       }
     ],
     "faq": [
       [
-        "Kan mijn assistent een screenshot lezen?",
-        "Dat is afhankelijk van de clienttoepassing en het bestandsformaat. Vraag het om een concepttabel uit te pakken en onleesbare velden te markeren. WorthTrail MCP ontvangt gestructureerde argumenten. De afzonderlijke screenshot-importeur op het apparaat van de app maakt holdings aan."
+        "Kan mijn assistent een schermafbeelding uitlezen?",
+        "Dat hangt af van de client en het bestandsformaat. Laat de assistent een concepttabel maken en onleesbare velden markeren. WorthTrail MCP ontvangt gestructureerde parameters. Voor het rechtstreeks aanmaken van posities heeft de app een eigen lokale schermafbeelding-import op het apparaat."
       ],
       [
-        "Plaatst het een live bestelling?",
-        "Nee. Door de wijziging wordt uw persoonlijk grootboek bijgewerkt. Citaten kunnen onafhankelijk worden vernieuwd. Een makelaarsaanmelding en een orderrouteringsverbinding vallen buiten deze workflow."
+        "Wordt er een echte beursorder geplaatst?",
+        "Nee. De wijziging werkt uitsluitend je persoonlijke logboek bij. Koersen worden onafhankelijk ververst. Brokerinloggegevens en orderroutering vallen buiten deze werkwijze."
       ]
     ],
     "related": [
@@ -35,39 +35,39 @@
       "mcp/tools/transactions",
       "changelog"
     ],
-    "availability": "Native transactiebatches zijn in 1.4.64 op de Mac aangekomen. iPhone en iPad LAN-sessies zijn aangekomen in 1.4.65. Regels gecontroleerd aan de hand van {version}."
+    "availability": "Native transactiebatches verschenen op de Mac in 1.4.64; LAN-sessies op iPhone en iPad volgden in 1.4.65. Regels gecontroleerd voor {version}."
   },
   "guides/bulk-investment-transactions": {
-    "title": "Transacties in bulk vastleggen | WorthTrail",
-    "h1": "Transacties uit een rekeningoverzicht in één keer invoeren",
-    "description": "Importeer aandelen- en fondstransactiegeschiedenis via een AI-client.",
-    "lead": "Een assistent kan een verklaring die u deelt voorlezen, rijen voorbereiden en de eigen batchtool van WorthTrail aanroepen. Eén goedkeuring heeft betrekking op rijen 1–100. Gebruik de importeerfunctie CSV en screenshots op het apparaat als u een lijst met huidige bezittingen heeft.",
+    "title": "Historische beleggingstransacties in bulk invoeren | WorthTrail",
+    "h1": "Een afschrift met historische transacties in één gecontroleerde batch vastleggen",
+    "description": "Importeer historische aandelen- en fondstransacties via een AI-client: zes regeltypen, limiet van 100 regels, foutafhandeling en duplicaatcontrole.",
+    "lead": "Een assistent kan een afschrift dat je deelt uitlezen, regels voorbereiden en de native batchtool van WorthTrail aanroepen. Eén goedkeuring dekt 1 tot 100 regels. Gebruik de CSV-import of de lokale schermafbeelding-import als je een overzicht van je huidige posities hebt.",
     "sections": [
       {
         "heading": "Kies het juiste startpunt",
-        "body": "<p>Een holdings CSV of screenshot geeft u posities, hoeveelheden en kosten op een bepaald moment. Gebruik Batchimport om kolommen in kaart te brengen of de lokaal erkende bedrijven te bekijken. Een handelsbevestiging of makelaarsverklaring heeft transacties uitgevoerd met datums en contante bewegingen. Geef dat bestand aan een clienttoepassing die het kan lezen en vraag om een gedateerde tabel. WorthTrail MCP accepteert transactieobjecten. Het heeft geen argument voor het uploaden van instructiebestanden.</p>"
+        "body": "<p>Een CSV of schermafbeelding van je portefeuille geeft posities, aantallen en aankoopwaarden op één peildatum weer. Gebruik Batchimport om kolommen te koppelen of de lokaal herkende posities te controleren. Een nota of brokerafschrift bevat juist gedateerde uitvoeringen en kasbewegingen. Geef dat bestand aan een client die het kan lezen en vraag om een gedateerde tabel. WorthTrail MCP accepteert transactieobjecten en heeft geen parameter om afschriftbestanden rechtstreeks te uploaden.</p>"
       },
       {
-        "heading": "Bouw het grootboek opnieuw op in datumvolgorde",
-        "body": "<ol><li>Begin met de openingsposities en het contante geld dat feitelijk vóór de eerste rij wordt aangehouden. Match valuta's en accounttags. Controleer de bestaande geschiedenis op reeds ingevoerde rijen. Een momentopname van het huidige bezit plus dezelfde historische aankopen zouden de eenheden dubbel tellen.</li><li>Laat de klantapplicatie sorteren op handelstijd en toon eenheden, uitvoeringsprijs, kosten, valuta en vereffeningsrekening. Houd niet-herkende lijnen opzij. Laat een afzonderlijke commissierij weg als dezelfde vergoeding al voor een transactie geldt.</li><li>Stuur maximaal 100 rijen naar <code>record_batch_transactions</code>. Het begrijpt <code>buy</code>, <code>sell</code>, <code>cash_change</code>, <code>cash_fee</code>, <code>cash_interest</code> en <code>cash_transfer</code>. Voor dividenden worden afzonderlijke dividend- of afstemmingsinstrumenten gebruikt.</li><li>Vergelijk het voorbeeld met het afschrift, keur de hele batch goed en controleer de holdings en het afsluiten van contant geld. Voor meer dan 100 rijen zijn meerdere goedkeuringen nodig. Gebruik kleinere opeenvolgende batches als een rij afhankelijk is van een eerdere wijziging die nog moet worden vastgelegd.</li></ol>"
+        "heading": "Bouw het logboek chronologisch op",
+        "body": "<ol><li>Begin met de werkelijke beginposities en het kassaldo vóór de eerste transactieregel. Controleer valuta's en rekeningtags, en check in je geschiedenis of regels al eerder zijn vastgelegd. Een actuele portefeuillesnapshot plus dezelfde historische aankopen telt stukken dubbel.</li><li>Laat de client sorteren op transactietijdstip en toon aantallen, uitvoeringskoers, kosten, valuta en geldrekening. Zet niet-herkende regels apart en sla een losse provisieregel over als die kosten al in de transactie zitten.</li><li>Stuur maximaal 100 regels naar <code>record_batch_transactions</code>. De tool ondersteunt <code>buy</code>, <code>sell</code>, <code>cash_change</code>, <code>cash_fee</code>, <code>cash_interest</code> en <code>cash_transfer</code>. Dividenden gaan via de aparte dividend- of afstemmingstools.</li><li>Vergelijk de voorvertoning met je afschrift, keur de volledige batch goed en controleer posities en eindsaldo. Meer dan 100 regels vragen meerdere goedkeuringen. Gebruik kleinere opeenvolgende batches als een regel afhankelijk is van een eerdere, nog niet vastgelegde wijziging.</li></ol>"
       },
       {
-        "heading": "Uitgewerkt voorbeeld",
-        "body": "<p>Een afschrift vermeldt een aankoop van vijf ETF eenheden tegen $80, een afzonderlijk bewaarloon van $2 en $4 aan contante rente. Op een bestaande holding- en matching-geldrekening worden deze een aankoop die wordt verrekend voor $400, een contante vergoeding en contante rente. Het verwachte wisselgeld is −$398. De clienttoepassing verzendt de rijen in de volgorde die u hebt gecontroleerd.</p>"
+        "heading": "Rekenvoorbeeld",
+        "body": "<p>Een afschrift vermeldt de aankoop van vijf ETF-stukken tegen $80, een losse bewaarloonpost van $2 en $4 rente op de geldrekening. Op een bestaande positie en bijbehorende geldrekening levert dat een aankoop van $400, een kostenboeking en een rentebijschrijving op. De verwachte mutatie op de geldrekening is −$398. De client verstuurt de regels in de volgorde die jij hebt gecontroleerd.</p>"
       },
       {
-        "heading": "Fouten en veilige nieuwe pogingen",
-        "body": "<p>Een afgewezen voorbeeld identificeert rijindexen en retourneert geen code. Corrigeer de rijen en bekijk opnieuw een voorbeeld. Bij een commitfout herstelt de batchhandler de eerdere portfoliostatus. Een geaccepteerde batch heeft één wijzigings-ID waarmee u deze ongedaan kunt maken. Een time-out kan een succesvolle commit verbergen. Controleer agentwijzigingen en transactiegeschiedenis voordat u deze opnieuw verzendt. Deze tool heeft geen algemene garantie op dubbele sleutels of crashduurzaamheid voor afzonderlijke batches.</p>"
+        "heading": "Fouten en veilig opnieuw proberen",
+        "body": "<p>Een afgewezen voorvertoning vermeldt de regelindexen en geeft geen bevestigingscode terug. Corrigeer de regels en vraag opnieuw een voorvertoning op. Bij een fout tijdens het opslaan herstelt de batchhandler de vorige staat van je portefeuille. Een geaccepteerde batch krijgt één wijzigings-ID waarmee je de hele batch kunt terugdraaien. Een time-out kan een geslaagde opslag verbergen: controleer altijd de agentwijzigingen en transactiegeschiedenis voordat je opnieuw verstuurt. Deze tool biedt geen algemene duplicaatsleutel of crashgarantie over afzonderlijke batches heen.</p>"
       }
     ],
     "faq": [
       [
-        "Kan ik transacties van enkele jaren geleden invoeren?",
-        "Ja, binnen de datumregels van het grootboek. Een transactie kan niet voorafgaan aan de openingsdatum van de investeringspositie. Reconstrueer de openingspositie, controleer de datums en stem elke afschriftperiode af voordat u verdergaat."
+        "Kan ik transacties van meerdere jaren geleden invoeren?",
+        "Ja, binnen de datumregels van het logboek. Een transactie kan niet vóór de openingsdatum van de positie liggen. Herstel eerst de beginpositie, controleer alle data en stem elke afschriftperiode af voordat je verdergaat."
       ],
       [
-        "Geldt één bevestiging voor het gehele dossier?",
-        "Het betreft precies één ingediende batch met dezelfde argumenten. Voor een bestand kunnen meerdere batches of andere tools nodig zijn, elk met een eigen voorbeeld."
+        "Geldt één bevestiging voor het hele bestand?",
+        "Een bevestiging geldt precies voor één ingediende batch met identieke parameters. Een bestand kan meerdere batches of andere tools vereisen, elk met een eigen voorvertoning."
       ]
     ],
     "related": [
@@ -78,31 +78,31 @@
       "guides/codex-investment-tracking",
       "changelog"
     ],
-    "availability": "Native transactiebatches zijn in 1.4.64 op de Mac aangekomen. iPhone en iPad LAN-sessies zijn aangekomen in 1.4.65. Regels gecontroleerd aan de hand van {version}."
+    "availability": "Native transactiebatches verschenen op de Mac in 1.4.64; LAN-sessies op iPhone en iPad volgden in 1.4.65. Regels gecontroleerd voor {version}."
   },
   "guides/multi-account-portfolio": {
-    "title": "Meerdere beleggingsrekeningen combineren | WorthTrail",
-    "h1": "Posities, geldsaldi en schulden over meerdere rekeningen bekijken",
-    "description": "Voeg posities, geldrekeningen en schulden uit meerdere accounts samen. Vergelijk je posities en bereken je nettovermogen in je basisvaluta.",
-    "lead": "U kunt verschillende makelaars, een fondsplatform, deposito's en een hypotheek samen volgen zonder een van deze accounts te koppelen. Accounttags behouden waar elke positie thuishoort. Marktkoersen en FX koersen waarderen de beleggingsposities die u vastlegt.",
+    "title": "Portefeuille en nettovermogen over meerdere rekeningen | WorthTrail",
+    "h1": "Bekijk beleggingen bij verschillende brokers naast spaargeld en schulden",
+    "description": "Groepeer aandelen, fondsen en geldrekeningen per rekening, vergelijk brokers en reken alles om naar één basisvaluta voor je totale nettovermogen.",
+    "lead": "Je kunt meerdere brokers, een fondsplatform, spaardeposito's en een hypotheek samen bijhouden zonder ook maar één rekening te koppelen. Rekeningtags bewaren waar elke positie thuishoort. Marktkoersen en wisselkoersen waarderen je vastgelegde bezittingen automatisch.",
     "sections": [
       {
-        "heading": "Stel een accountweergave in",
-        "body": "<ol><li>Maak een taggroep voor accounts en een tag voor elk makelaars-, bank- of fondsplatform. Registreer elk bezits- en vereffeningssaldo één keer. Passiva apart toevoegen.</li><li>Tag posities en contant geld met de bijbehorende rekening. Als dezelfde ETF wordt aangehouden bij twee makelaars met verschillende kosten, behoud dan twee getagde posities. Controleer in MCP bestaande overeenkomsten voordat u ervoor kiest een duplicaatsymbool toe te staan.</li><li>Kies uw rapportagevaluta. Bekijk activa en passiva in het overzicht en vergelijk vervolgens rekeninggroepen. Overboekingen tussen uw bijgehouden geldrekeningen kunnen worden geregistreerd als één gekoppelde overboeking.</li></ol>"
+        "heading": "Een rekeningoverzicht inrichten",
+        "body": "<ol><li>Maak een taggroep voor rekeningen aan en geef elke broker, bank of elk fondsplatform een eigen tag. Leg elke positie en geldrekening eenmalig vast en voeg schulden apart toe.</li><li>Tag posities en geldrekeningen met de bijbehorende rekening. Houd je dezelfde ETF bij twee brokers aan met verschillende aankoopwaarden, bewaar dan twee afzonderlijk getagde posities. Controleer in MCP eerst bestaande matches voordat je een dubbel symbool toestaat.</li><li>Kies je rapportagevaluta. Bekijk bezittingen en schulden in het overzicht en vergelijk daarna je rekeninggroepen. Overboekingen tussen je bijgehouden geldrekeningen leg je vast als één gekoppelde overboeking.</li></ol>"
       },
       {
-        "heading": "Voorbeeld met twee makelaars",
-        "body": "<p>Plaats een USD ETF en zijn USD saldo onder makelaar A. Tag een CNY fonds en zijn contanten onder makelaar B. De portefeuillewaarden zijn beide in uw basisvaluta. Voeg uw storting en uitstaande lening toe om het nettovermogen van uw huishouden te zien. Gebruik <code>list_tags</code> en <code>get_allocation</code> met de accounttaggroep om de activa, passiva en nettowaarde van elke groep te lezen.</p>"
+        "heading": "Voorbeeld met twee brokers",
+        "body": "<p>Zet een USD-ETF en het bijbehorende USD-saldo onder Broker A. Tag een CNY-fonds en de geldrekening onder Broker B. De portefeuille waardeert beide in je basisvaluta. Voeg je spaardeposito en openstaande lening toe voor je totale nettovermogen. Gebruik <code>list_tags</code> en <code>get_allocation</code> met de rekening-taggroep om bezittingen, schulden en nettowaarde per groep uit te lezen.</p>"
       }
     ],
     "faq": [
       [
-        "Zullen de nieuwe transacties van mijn makelaar automatisch verschijnen?",
-        "U registreert of importeert de transacties. Automatische prijsupdates veranderen waarderingen. Optionele privé-iCloud-synchronisatie draagt uw WorthTrail-gegevens over op al uw apparaten."
+        "Verschijnen nieuwe transacties van mijn broker automatisch?",
+        "Transacties leg je zelf vast of importeer je; automatische koersupdates passen de waardering aan. Optionele privé-iCloud-synchronisatie houdt je WorthTrail-gegevens gelijk op al je eigen apparaten."
       ],
       [
-        "Is er een aparte tool voor het koppelen van makelaarsrekeningen?",
-        "Gebruik accounttags en de ID's van tegoeden en geldrekeningen. MCP kan deze en hun toewijzing vermelden. Er wordt niet ingelogd bij makelaars."
+        "Is er een aparte tool om een brokerrekening te koppelen?",
+        "Gebruik rekeningtags en de ID's van posities en geldrekeningen. MCP kan deze gegevens en de verdeling opvragen, maar logt nooit in bij brokers."
       ]
     ],
     "related": [
@@ -111,31 +111,31 @@
       "guides/ai-investment-tracker",
       "mcp/tools/portfolio"
     ],
-    "availability": "Geverifieerd met WorthTrail {version} voor iOS/iPadOS 17+ en macOS 14+."
+    "availability": "Gecontroleerd met WorthTrail {version} voor iOS/iPadOS 17+ en macOS 14+."
   },
   "guides/investment-performance": {
-    "title": "Veranderingen in posities en rendement verklaren | WorthTrail",
-    "h1": "Veranderingen in posities en rendement verklaren",
-    "description": "Volg de kostenbasis, winsten op verkopen en ongerealiseerde winsten op open aandelen- en fondsposities.",
-    "lead": "WorthTrail laat zien wat u vandaag bezit en hoe het in de loop van de tijd heeft gepresteerd. Openingskosten en geprijsde transacties ondersteunen rapportage op basis van kosten. Dagelijkse gegevens en kasstromen ondersteunen de winstkalender en prestatiecurve.",
+    "title": "Aankoopwaarde, gerealiseerde winst en P&L | WorthTrail",
+    "h1": "Begrijp wat je posities en rendement heeft veranderd",
+    "description": "Volg aankoopwaarde, gerealiseerde winst bij verkoop en ongerealiseerd resultaat op aandelen en fondsen. Vergelijk periodes met vermogen en geldstromen.",
+    "lead": "WorthTrail laat zien wat je vandaag bezit en hoe je portefeuille zich door de tijd heen ontwikkelde. Begin-aankoopwaarden en geprijsde transacties voeden de kostenbasisrapportage; dagelijkse cijfers en kasstromen ondersteunen de resultatenkalender en rendementsgrafiek.",
     "sections": [
       {
-        "heading": "Lees een verkoop tegen het resterende belang",
-        "body": "<p>Begin met 10 aandelen tegen een geregistreerde kostprijs van $100 elk. Verkoop er vier voor $110 elk met een verkoopvergoeding van $2. Zonder andere aanpassingen bedraagt de gerealiseerde winst $38. Er blijven zes aandelen over. Bij een koers van $110 bedraagt hun ongerealiseerde winst $60. Latere koerswijzigingen zijn van invloed op de open zes aandelen.</p>"
+        "heading": "Een verkoop afzetten tegen het resterende bezit",
+        "body": "<p>Stel: je begint met 10 aandelen met een vastgelegde aankoopkoers van $100 per stuk. Je verkoopt er vier tegen $110 per stuk met $2 verkoopkosten. Zonder verdere correcties is de gerealiseerde winst $38. Er blijven zes aandelen over; tegen een koers van $110 is hun ongerealiseerde winst $60. Latere koersschommelingen werken alleen door op de zes openstaande aandelen.</p>"
       },
       {
-        "heading": "Zoek de cijfers",
-        "body": "<ol><li>Voer de openingseenheden en kosten in en registreer vervolgens de aankopen en verkopen met de werkelijke prijzen en vergoedingen. Een verkoop op basis van alleen kwantiteit kan geen gerealiseerde winst opleveren.</li><li>Open Prestaties om de kostenspecificatie, kalender- of periodecurve te bekijken. Controleer of het datumbereik en het bereik overeenkomen met de vraag.</li><li>Vraag via MCP naar <code>get_cost_basis</code> voor begroot holdings en gesloten resultaten, of <code>get_daily_earnings</code> voor kalender P&amp;L. Gebruik <code>get_performance</code> met <code>range: 1M</code> voor een maandoverzicht.</li></ol>"
+        "heading": "De cijfers terugvinden",
+        "body": "<ol><li>Voer de beginhoeveelheid en aankoopwaarde in en leg aankopen en verkopen vast met de werkelijke koersen en kosten. Een verkoop met alleen een aantal levert geen gerealiseerde winst op.</li><li>Open Prestaties om de kostenverdeling, resultatenkalender of rendementsgrafiek te bekijken. Controleer of periode en selectie aansluiten op je vraag.</li><li>Vraag via MCP <code>get_cost_basis</code> op voor posities met aankoopwaarde en afgesloten resultaten, of <code>get_daily_earnings</code> voor de kalender-P&amp;L. Gebruik <code>get_performance</code> met <code>range: 1M</code> voor een maandoverzicht.</li></ol>"
       },
       {
-        "heading": "Afzonderlijk beleggingsrendement van toegevoegd geld",
-        "body": "<p>Een storting verhoogt het rekeningsaldo. Bij de winstberekening wordt rekening gehouden met kapitaalstromen. Een verandering in het vermogen kan ook verplichtingen en wisselkoersschommelingen omvatten. Controleer de basisvaluta, prijsgeschiedenis en rapportageperiode bij het afstemmen van cijfers.</p>"
+        "heading": "Beleggingsrendement scheiden van eigen inleg",
+        "body": "<p>Een storting verhoogt het rekeningsaldo, maar de rendementsberekening corrigeert voor kapitaalstromen. Een verandering in je nettovermogen kan daarnaast schulden en wisselkoerseffecten bevatten. Controleer bij het aansluiten van cijfers altijd de basisvaluta, koershistorie en rapportageperiode.</p>"
       }
     ],
     "faq": [
       [
-        "Waarom ontbreekt er een winst?",
-        "Bezittingen zonder geregistreerde kosten kunnen nog steeds een marktwaarde hebben. Het kostenrapport identificeert posities met kosten. Een periodewijziging kan niet beschikbaar zijn als er onvoldoende historie is."
+        "Waarom ontbreekt een winstcijfer?",
+        "Posities zonder vastgelegde aankoopwaarde hebben wel een marktwaarde, maar alleen posities met kostenbasis verschijnen in het kostenrapport. Een periodeverandering kan ontbreken als er nog onvoldoende historie is."
       ]
     ],
     "related": [
@@ -144,31 +144,31 @@
       "mcp/tools/portfolio",
       "changelog"
     ],
-    "availability": "Geverifieerd met WorthTrail {version} voor iOS/iPadOS 17+ en macOS 14+."
+    "availability": "Gecontroleerd met WorthTrail {version} voor iOS/iPadOS 17+ en macOS 14+."
   },
   "guides/claude-mcp-net-worth-tracker": {
-    "title": "Claude Code verbinden via MCP | WorthTrail",
-    "h1": "De portefeuille opvragen en een transactie boeken met Claude Code",
-    "description": "Verbind Claude Code met WorthTrail op Mac of met een voorgrond iPhone of iPad.",
-    "lead": "Gebruik Claude Code op de computer die WorthTrail kan bereiken. Begin met een vraag als 'Wat zijn mijn totale bezittingen en schulden?' Schakel opnemen in wanneer u Claude grootboekposten wilt opstellen en vereffenen.",
+    "title": "Beleggingen bijhouden met Claude Code en lokale MCP | WorthTrail",
+    "h1": "Gebruik Claude Code om je portefeuille uit te lezen en transacties vast te leggen",
+    "description": "Verbind Claude Code met WorthTrail op Mac of een open iPhone/iPad. Bekijk eerst je nettovermogen en vraag een voorvertoning voor een boeking op.",
+    "lead": "Draai Claude Code op de Mac waarop WorthTrail staat, of op een Windows-pc of Mac in hetzelfde vertrouwde wifi-netwerk of dezelfde Persoonlijke hotspot als je iPhone of iPad. Houd WorthTrail op de voorgrond tijdens de mobiele sessie. Begin met een leesvraag zoals „Wat zijn mijn totale bezittingen en schulden?” en schakel vastleggen pas in als Claude Code boekingen mag voorbereiden en doorvoeren.",
     "sections": [
       {
-        "heading": "Maak verbinding vanaf de terminal",
-        "body": "<ol><li>Op Mac open je Agenttoegang. Op iPhone of iPad start u de sessie, staat u toegang tot het lokale netwerk toe en blijft u op het scherm Agenttoegang op vertrouwde Wi-Fi of persoonlijke hotspot.</li><li>Gebruik op de computer de URL en het token weergegeven door WorthTrail. Voor de standaard Mac-poort registreert de onderstaande opdracht een gebruikersgerichte server. Vervang de weergegeven URL van de telefoon voor een LAN-sessie.</li><li>Open in Claude Code <code>/mcp</code> om de verbinding te inspecteren. Vraag om <code>get_net_worth</code> en <code>list_positions</code> voordat u schrijven inschakelt.</li></ol><pre><code>claude mcp add --transport http --scope user worthtrail __FACT_MAC_ENDPOINT__ --header \"Authorization: Bearer YOUR_TOKEN\"</code></pre>"
+        "heading": "Verbinden vanuit de terminal",
+        "body": "<ol><li>Open Agenttoegang op de Mac. Op iPhone of iPad start je de sessie, geef je toegang tot het lokale netwerk en blijf je op het scherm Agenttoegang op een vertrouwd wifi-netwerk of een Persoonlijke hotspot.</li><li>Gebruik op de computer de URL en het token die WorthTrail toont. Voor de standaard Mac-poort registreert het onderstaande commando een server op gebruikersniveau. Vervang de URL bij een LAN-sessie door het adres dat op je telefoon staat.</li><li>Open <code>/mcp</code> in Claude Code om de verbinding te controleren. Vraag eerst <code>get_net_worth</code> en <code>list_positions</code> op voordat je schrijven inschakelt.</li></ol><pre><code>claude mcp add --transport http --scope user worthtrail __FACT_MAC_ENDPOINT__ --header \"Authorization: Bearer YOUR_TOKEN\"</code></pre>"
       },
       {
-        "heading": "Van de eerste lezing tot een bevestigde inzending",
-        "body": "<p>Probeer 'Welke van mijn fondsen heeft geregistreerde kosten?' Schakel vervolgens Agents wijzigingen laten vastleggen in en vraag 'Bekijk een voorbeeld van een aankoop van 12 extra eenheden in deze holding tegen 8.50 in zijn eigen valuta.' Controleer de investeringspositie, uitvoeringsdatum, prijs en geldrekening. Na goedkeuring verzendt Claude dezelfde argumenten met de code. Vraag naar de transactielijst van de investeringspositie om het resultaat te controleren.</p>"
+        "heading": "Van de eerste opvraag naar een bevestigde boeking",
+        "body": "<p>Probeer eerst: „Welke van mijn fondsen hebben een vastgelegde aankoopwaarde?” Schakel daarna „Agenten toestaan wijzigingen vast te leggen” in en vraag: „Toon een voorvertoning voor de aankoop van 12 extra participaties in deze positie tegen 8,50 in de eigen valuta.” Controleer positie, uitvoeringsdatum, koers en geldrekening. Na jouw goedkeuring stuurt Claude dezelfde parameters met de bevestigingscode mee. Vraag daarna de transactielijst van de positie op om het resultaat te controleren.</p>"
       },
       {
-        "heading": "Claude Desktop- en externe connectoren",
-        "body": "<p>Het terminalcommando configureert Claude Code. De aangepaste externe connectoren van Anthropic maken verbinding vanuit de cloud, ook wanneer ze worden toegevoegd in Desktop-chat. Voor een apparaat-lokaal HTTP eindpunt is een clientruntime met een lokale route vereist. Controleer welk Claude oppervlak de serververbinding uitvoert voordat u een installatierecept gebruikt. <a href=\"https://code.claude.com/docs/en/mcp\">Claude Code MCP documentatie</a> · <a href=\"https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp\">Vereisten voor antropische connectoren</a>.</p>"
+        "heading": "Claude Desktop en externe connectors",
+        "body": "<p>Het terminalcommando configureert Claude Code. Externe aangepaste connectors van Anthropic maken verbinding vanuit de cloud, ook wanneer je ze toevoegt in Desktop-chat. Een lokaal HTTP-eindpunt op het apparaat vereist een clientruntime met een lokale netwerkroute. Controleer dus welke Claude-omgeving de serververbinding opzet voordat je een configuratie volgt. <a href=\"https://code.claude.com/docs/en/mcp\">Documentatie Claude Code MCP</a> · <a href=\"https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp\">Vereisten voor Anthropic-connectors</a>.</p>"
       }
     ],
     "faq": [
       [
         "Mijn telefoon toont een adres, maar Claude kan geen verbinding maken. Wat moet ik controleren?",
-        "Gebruik het weergegeven LAN-adres en de weergegeven poort, houd het scherm open en gebruik de huidige token. Op een computer verwijst __FACT_MAC_HOST__ naar de computer zelf."
+        "Gebruik exact het getoonde LAN-adres en poortnummer, houd het scherm open en gebruik het actuele token. Op een computer verwijst __FACT_MAC_HOST__ altijd naar de computer zelf."
       ]
     ],
     "related": [
@@ -177,31 +177,31 @@
       "guides/codex-investment-tracking",
       "mcp/tools/transactions"
     ],
-    "availability": "Native transactiebatches zijn in 1.4.64 op de Mac aangekomen. iPhone en iPad LAN-sessies zijn aangekomen in 1.4.65. Regels gecontroleerd aan de hand van {version}."
+    "availability": "Native transactiebatches verschenen op de Mac in 1.4.64; LAN-sessies op iPhone en iPad volgden in 1.4.65. Regels gecontroleerd voor {version}."
   },
   "guides/codex-investment-tracking": {
-    "title": "Aandelen- en fondstransacties boeken met Codex | WorthTrail",
-    "h1": "Aandelen- en fondstransacties boeken met Codex",
-    "description": "Configureer een lokale Codex MCP verbinding, controleer uw portefeuille en bekijk een historische fondstransactie voordat deze wordt vastgelegd.",
-    "lead": "Een lokale Codex-client kan WorthTrail over __FACT_MCP_TRANSPORT__ lezen en transactie-invoer voorbereiden. Gebruik een computer met toegang tot het Mac-loopback-eindpunt of tot de actieve privénetwerksessie van iPhone of iPad.",
+    "title": "Codex via MCP koppelen aan je beleggingslogboek | WorthTrail",
+    "h1": "Aandelen- en fondstransacties vastleggen met Codex",
+    "description": "Configureer een lokale Codex MCP-verbinding, controleer je portefeuille en bekijk een historische fondstransactie voordat deze wordt vastgelegd.",
+    "lead": "Een lokale Codex-client kan WorthTrail uitlezen via __FACT_MCP_TRANSPORT__ en transactieboekingen voorbereiden. Gebruik een computer met toegang tot het Mac-loopback-eindpunt of tot de actieve lokale netwerksessie op je iPhone of iPad.",
     "sections": [
       {
-        "heading": "Configureer Codex op uw computer",
-        "body": "<ol><li>Open Agenttoegang in WorthTrail. Kopieer het eindpunt en plaats het token ervan in de omgevingsvariabele <code>WORTHTRAIL_MCP_TOKEN</code> die beschikbaar is voor uw Codex proces.</li><li>Voeg het volgende toe aan uw Codex gebruikersconfiguratie (<code>~/.codex/config.toml</code>). Voor een iPhone of iPad gebruikt u het weergegeven adres in plaats van localhost. Bewaar de inloggegevens op uw computer.</li><li>Open een lokale Codex sessie en vink <code>codex mcp list</code> aan. Vraag het om posities en hun valuta op te sommen voordat u iets opneemt.</li></ol><pre><code>[mcp_servers.worthtrail]\nurl = \"__FACT_MAC_ENDPOINT__\"\nbearer_token_env_var = \"WORTHTRAIL_MCP_TOKEN\"</code></pre>"
+        "heading": "Codex op je computer configureren",
+        "body": "<ol><li>Open Agenttoegang in WorthTrail. Kopieer het eindpunt en zet het token in de omgevingsvariabele <code>WORTHTRAIL_MCP_TOKEN</code> zodat je Codex-proces erbij kan.</li><li>Voeg het onderstaande blok toe aan je Codex-gebruikersconfiguratie (<code>~/.codex/config.toml</code>). Gebruik voor een iPhone of iPad het daar getoonde adres in plaats van localhost. Bewaar toegangsgegevens op je eigen computer.</li><li>Start een lokale Codex-sessie en controleer <code>codex mcp list</code>. Laat eerst alle posities en hun valuta's opvragen voordat je iets vastlegt.</li></ol><pre><code>[mcp_servers.worthtrail]\nurl = \"__FACT_MAC_ENDPOINT__\"\nbearer_token_env_var = \"WORTHTRAIL_MCP_TOKEN\"</code></pre>"
       },
       {
-        "heading": "Bekijk een voorbeeld van een terugbetaling van een fonds",
-        "body": "<p>Vraag 'Verbind deze verklaring met mijn fonds onder Broker B. Bekijk een voorbeeld van de terugbetaling van 50 eenheden tegen 1.20, vergoeding 0.50, in de valuta van het fonds.' Codex levert de overeenkomende ID aan <code>record_sell</code>. Controleer de uitvoeringsdatum en resterende eenheden. Zorg ervoor dat opnemen is ingeschakeld, keur het voorbeeld goed en vraag Codex om de opgeslagen rij te verifiëren.</p><p>Voor een lokaal overzichtsbestand verleent u de clienttoepassing alleen toegang tot het relevante bestand. Vraag om een concept van dubbelzinnige rijen voordat u schrijfoproepen verzendt. <a href=\"https://developers.openai.com/codex/mcp/\">Codex MCP configuratie</a>.</p>"
+        "heading": "Voorvertoning van een fondsverkoop",
+        "body": "<p>Vraag bijvoorbeeld: „Koppel dit afschrift aan mijn fonds bij Broker B. Toon een voorvertoning voor de verkoop van 50 participaties tegen 1,20, kosten 0,50, in de valuta van het fonds.” Codex geeft de gekoppelde ID door aan <code>record_sell</code>. Controleer de uitvoeringsdatum en de resterende participaties. Met vastleggen ingeschakeld keur je de voorvertoning goed en laat je Codex de opgeslagen regel controleren.</p><p>Geef de client bij een lokaal afschriftbestand alleen toegang tot dat specifieke bestand en vraag eerst om een concept van onduidelijke regels voordat je schrijfopdrachten verstuurt. <a href=\"https://developers.openai.com/codex/mcp/\">Codex MCP-configuratie</a>.</p>"
       }
     ],
     "faq": [
       [
-        "Geeft het verbinden van Codex handelsautoriteit?",
-        "Het kan uw WorthTrail grootboek opvragen en, als opnemen is ingeschakeld, bijwerken. De service heeft geen inloggegevens voor makelaardij."
+        "Krijgt Codex hiermee handelsbevoegdheid?",
+        "Codex kan je WorthTrail-logboek opvragen en, als vastleggen is ingeschakeld, bijwerken. De dienst beschikt niet over inloggegevens van je broker."
       ],
       [
-        "Waarom is een bevestigd gesprek verlopen?",
-        "Controleer de huidige sessie en het token. Vraag een nieuwe preview aan, bekijk de rijen opnieuw en verzend de nieuwe code met ongewijzigde argumenten."
+        "Waarom is een bevestigde aanroep verlopen?",
+        "Controleer de actieve sessie en het huidige token. Vraag een nieuwe voorvertoning op, controleer de regels opnieuw en verstuur de nieuwe code met ongewijzigde parameters."
       ]
     ],
     "related": [
@@ -210,31 +210,31 @@
       "guides/bulk-investment-transactions",
       "mcp/tools/transactions"
     ],
-    "availability": "Native transactiebatches zijn in 1.4.64 op de Mac aangekomen. iPhone en iPad LAN-sessies zijn aangekomen in 1.4.65. Regels gecontroleerd aan de hand van {version}."
+    "availability": "Native transactiebatches verschenen op de Mac in 1.4.64; LAN-sessies op iPhone en iPad volgden in 1.4.65. Regels gecontroleerd voor {version}."
   },
   "guides/no-bank-login-net-worth-tracker": {
-    "title": "Beleggingen bijhouden zonder bankkoppeling | WorthTrail",
-    "h1": "Beleggingen bijhouden zonder bankkoppeling",
-    "description": "Volg beleggingen zonder banklogin. Lees welke gegevens op je apparaat blijven en hoe iCloud-sync en AI-toegang werken.",
-    "lead": "U kunt WorthTrail gebruiken zonder bank- of makelaarsgegevens. Uw portfolio wordt lokaal opgeslagen bij SwiftData. U kiest of u wilt synchroniseren via uw privé iCloud database of een AI-client toegang wilt verlenen.",
+    "title": "Lokaal nettovermogen bijhouden zonder bankkoppeling | WorthTrail",
+    "h1": "Een persoonlijk beleggingslogboek bijhouden zonder je bank te koppelen",
+    "description": "Volg beleggingen, deposito's en schulden op je eigen apparaat. Zie wat lokaal blijft, wat optionele iCloud-sync deelt en wat een AI-client kan zien.",
+    "lead": "Je gebruikt WorthTrail zonder inloggegevens van banken of brokers. Je portefeuille staat lokaal opgeslagen met SwiftData. Jij kiest of je synchroniseert via je privé-iCloud-database of een AI-client toegang geeft.",
     "sections": [
       {
-        "heading": "Bouw een lokale balans op",
-        "body": "<ol><li>Voeg een kassaldo, een aandeel of fonds en een verplichting toe. Gebruik een investeringspositie CSV of de screenshot-importeur op het apparaat voor een grotere startportfolio.</li><li>Stel de rapportagevaluta in en bekijk het overzicht. Ondersteunde symbolen en valuta's kunnen worden vernieuwd via aanbieders van marktgegevens. Voor onroerend goed of andere handmatig getaxeerde bezittingen voert u zelf een taxatie in.</li><li>Gebruik een met een wachtwoord gecodeerde lokale back-up voor een draagbare kopie. Schakel privésynchronisatie iCloud in als u wilt dat uw eigen Apple-apparaten het grootboek delen.</li></ol>"
+        "heading": "Een lokale vermogensbalans opbouwen",
+        "body": "<ol><li>Voeg een geldrekening, een aandeel of fonds en een schuld toe. Gebruik een portefeuille-CSV of de lokale schermafbeelding-import op het apparaat als je met een grotere portefeuille begint.</li><li>Stel de rapportagevaluta in en bekijk het overzicht. Ondersteunde symbolen en valuta's verversen automatisch via marktdata-aanbieders. Voor vastgoed of andere handmatig gewaardeerde bezittingen vul je zelf de waarde in.</li><li>Maak een met een wachtwoord versleutelde lokale back-up als draagbare kopie. Schakel privé-iCloud-synchronisatie in als je het logboek op al je eigen Apple-apparaten wilt gebruiken.</li></ol>"
       },
       {
-        "heading": "Kies wat uw AI-client ontvangt",
-        "body": "<p>Agenttoegang is optioneel. Een lokale verbinding levert de gevraagde toolresultaten aan de clienttoepassing die u autoriseert. Een gehost model kan deze resultaten of elk bestand dat u aan de clienttoepassing geeft, onder zijn eigen voorwaarden ontvangen. Voor het extraheren van verklaringen verwijdert u irrelevante persoonlijke gegevens voordat u ze deelt. Gebruik leestoegang voor een saldocontrole en schakel het opnemen alleen in voor wijzigingen die u wilt bekijken.</p>"
+        "heading": "Bepaal zelf wat je AI-client ontvangt",
+        "body": "<p>Agenttoegang is optioneel. Een lokale verbinding stuurt opgevraagde toolresultaten alleen naar de client die jij autoriseert. Een gehost model kan die resultaten of bestanden die je aan de client geeft verwerken onder zijn eigen voorwaarden. Verwijder overbodige persoonsgegevens uit afschriften voordat je ze deelt. Gebruik leestoegang voor een saldocontrole en zet vastleggen alleen aan voor wijzigingen die je gericht wilt beoordelen.</p>"
       }
     ],
     "faq": [
       [
-        "Kan ik prijzen volgen zonder banklogin?",
-        "Ja. Openbare koers- en FX-updates waarderen de beleggingsposities die u aanbiedt. Een prijsfeed importeert geen saldi, transacties of geldbewegingen van een bank."
+        "Kan ik koersen bijhouden zonder in te loggen bij mijn bank?",
+        "Ja. Openbare koers- en wisselkoersupdates waarderen de posities die je invoert. Een koersfeed importeert geen saldi, transacties of mutaties van een bank."
       ],
       [
-        "Welke apparaten en limieten zijn van toepassing?",
-        "Gebruik iOS of iPadOS 17 of hoger, of macOS 14 of hoger. Alle functies zijn beschikbaar voor maximaal tien gecombineerde activa, geldrekeningen en passiva. Pro heft de artikellimiet op."
+        "Welke apparaten en limieten gelden er?",
+        "Je hebt iOS of iPadOS 17 of nieuwer, of macOS 14 of nieuwer nodig. Alle functies zijn beschikbaar voor maximaal tien gecombineerde bezittingen, geldrekeningen en schulden. Pro heft die limiet op."
       ]
     ],
     "related": [
@@ -243,31 +243,31 @@
       "mcp",
       "guides/claude-mcp-net-worth-tracker"
     ],
-    "availability": "Geverifieerd met WorthTrail {version} voor iOS/iPadOS 17+ en macOS 14+."
+    "availability": "Gecontroleerd met WorthTrail {version} voor iOS/iPadOS 17+ en macOS 14+."
   },
   "mcp/tools": {
-    "title": "Overzicht van MCP-tools | WorthTrail",
-    "h1": "Overzicht van MCP-tools",
-    "description": "Zoek de gepubliceerde toolschema's, machtigingen, resultaten en voorbeelden.",
-    "lead": "Dit overzicht is gebaseerd op de catalogus <code>tools/list</code> van WorthTrail {version}. Kies een tool voor de gewenste taak en gebruik de ID’s uit je eigen portefeuille voor de aanroep.",
+    "title": "WorthTrail MCP-toolreferentie | Schema's, rechten en resultaten",
+    "h1": "WorthTrail MCP-toolreferentie",
+    "description": "Raadpleeg alle gepubliceerde toolschema's, rechten, resultaten en voorbeelden: batchgroottes, bevestigingsgeldigheid, terugdraaien en herhalen.",
+    "lead": "Deze referentie is gebaseerd op de <code>tools/list</code>-catalogus van WorthTrail {version}. Kies een tool op taak en gebruik de ID's uit je eigen portefeuille om de aanroep samen te stellen.",
     "sections": [
       {
-        "heading": "Verbinding, machtigingen en reacties",
-        "body": "<p>Schakel Agenttoegang in, ontgrendel WorthTrail en wacht tot het grootboek is geladen. Stuur geverifieerde verzoeken naar het Mac-loopback-eindpunt of het actieve iPhone of iPad LAN-eindpunt. Voor elke POST naar <code>/mcp</code> is het huidige Bearer-token vereist. Voor schrijfbewerkingen is ook Agents wijzigingen laten vastleggen vereist. Discovery geeft een overzicht van alle gereedschapsdefinities, zelfs als de registratie is uitgeschakeld. De gratis vergoeding dekt tien gecombineerde activa, kasrekeningen en passiva. Transacties op bestaande posities verbruiken geen item.</p><p>Voorbeelden tonen de <code>params</code> van een JSON-RPC <code>tools/call</code>. Vervang illustratieve UUID's, datums en bedragen door opgezochte ID's en feitelijke afschriftdetails. Succesvolle lezing retourneert JSON in <code>result.structuredContent</code> en een tekstweergave in <code>content</code>. Elke gereedschapsinvoer beschrijft het resultaat ervan. Voor paginalezingen geeft u <code>next_offset</code> door als de volgende offset tot null.</p><p>Een schrijfvoorbeeld retourneert <code>status: needs_confirmation</code>, <code>preview</code>, <code>confirmation</code> en <code>expires_in_seconds</code>. De clientapplicatie toont de preview, verkrijgt uw goedkeuring en verzendt dezelfde tool en argumenten plus de eenmalige code. Codes zijn standaard tien minuten, waarbij 2, 5, 10, 30 en 60 minuten beschikbaar zijn. De server controleert het token, de instellingen, argumenten en code. Menselijke goedkeuring vindt plaats in de clientapplicatie. Een succesvolle wijziging retourneert normaal gesproken <code>status: recorded</code>, het bijbehorende voorbeeld, <code>change_id</code> en <code>can_undo</code>. Ongedaan maken zelf creëert geen nieuwe wijzigings-ID.</p><p>Een ongeldig token retourneert HTTP 401. Een afgewezen herkomst of host retourneert 403. Fouten in het argument van het hulpmiddel en het vergrendelen retourneren <code>result.isError</code> en een bericht. Een onbekende gereedschapsnaam is JSON-RPC −32602. Controleer ook de gestructureerde status op batchvalidatiefouten. Herstel de invoer en bekijk opnieuw een voorbeeld na een verlopen of gebruikte code.</p><p>De HTTP verzoektekst is beperkt tot 1 MiB. Grotere verzoeken retourneren 413. De transactierijlimiet wordt afzonderlijk gecontroleerd.</p>",
+        "heading": "Verbinding, rechten en antwoorden",
+        "body": "<p>Schakel Agenttoegang in, ontgrendel WorthTrail en wacht tot het logboek is geladen. Stuur geauthenticeerde verzoeken naar het Mac-loopback-eindpunt of het actieve LAN-eindpunt op iPhone of iPad. Elke POST naar <code>/mcp</code> vereist het actuele Bearer-token. Voor schrijfbewerkingen moet ook „Agenten toestaan wijzigingen vast te leggen” aanstaan. Discovery toont alle tooldefinities, ook als vastleggen uitstaat. Het gratis gebruik omvat tien gecombineerde bezittingen, geldrekeningen en schulden; transacties op bestaande posities tellen niet als extra item.</p><p>De voorbeelden tonen het <code>params</code>-object van een JSON-RPC-aanroep van <code>tools/call</code>. Vervang voorbeeld-UUID's, datums en bedragen door opgevraagde ID's en echte afschriftgegevens. Geslaagde leesaanroepen geven JSON terug in <code>result.structuredContent</code> en een tekstweergave in <code>content</code>. Elke toolbeschrijving licht de resultaatvelden toe. Geef bij gepagineerde lijsten <code>next_offset</code> door als volgende offset tot de waarde null is.</p><p>Een schrijfvoorvertoning retourneert <code>status: needs_confirmation</code>, <code>preview</code>, <code>confirmation</code> en <code>expires_in_seconds</code>. De client toont de voorvertoning, vraagt om jouw goedkeuring en verstuurt dezelfde tool en parameters opnieuw met de eenmalige code. Codes zijn standaard tien minuten geldig (instelbaar op 2, 5, 10, 30 of 60 minuten). De server controleert token, instellingen, parameters en code; menselijke goedkeuring vindt plaats in de client. Een geslaagde wijziging geeft doorgaans <code>status: recorded</code>, de voorvertoning, <code>change_id</code> en <code>can_undo</code> terug. Ongedaan maken maakt zelf geen nieuwe wijzigings-ID aan.</p><p>Een ongeldig token geeft HTTP 401; een geweigerde origin of host geeft HTTP 403. Ongeldige parameters of vergrendelingsfouten geven <code>result.isError</code> met een foutmelding. Een onbekende toolnaam levert JSON-RPC −32602 op. Controleer ook de gestructureerde status bij validatiefouten in batches. Corrigeer de invoer en vraag een nieuwe voorvertoning aan na een verlopen of al gebruikte code.</p><p>De HTTP-requestbody is beperkt tot 1 MiB. Grotere verzoeken krijgen HTTP 413 terug. De limiet op het aantal transactieregels wordt apart gecontroleerd.</p>",
         "id": "protocol"
       },
       {
-        "heading": "Datum-, valuta- en argumentconventies",
-        "body": "<p>Gebruik JSON cijfers voor bedragen, prijzen, hoeveelheden en vergoedingen. Gebruik ondersteunde ISO-valutacodes. Standaard wordt bij de rapportage gebruik gemaakt van de basisvaluta. Transacties maken gebruik van de valuta van de beleggingspositie en voor optionele contante afwikkeling is een overeenkomende rekeningvaluta vereist. Gebruik ISO 8601 met een offset voor een handelstijdstempel. Zonder offset geldt de lokale apparaattijd. Een kale YYYY-MM-DD op een transactie betekent lokale middag. Datumbereikfilters accepteren YYYY-MM-DD. Afstemming van afschriften accepteert ook een tijdzone IANA. Percentages zijn breuken, dus 0.05 betekent 5%.</p><p>Tabellen bevatten verplichte en optionele velden, geneste typen en geadverteerde beperkingen. Weggelaten waarden volgen de aangegeven standaardwaarden of de voorwaardelijke regels van de handler. Nieuwe plannen hebben een frequentie nodig, CUSTOM bereiken hebben twee datums nodig en een deposito heeft precies één termijn- of looptijdspecificatie nodig. Controleer het doel van het hulpmiddel voor het relevante item of recordtype. Op uw apparaat retourneert <code>initialize</code> <code>serverInfo.version</code>. <a href=\"/mcp/tools/schema.json\">Download de invoerschema's en annotaties</a>.</p><p>Twee handlers specialiseren de beschrijving van het gedeelde valutaveld in het onbewerkte schema. Op search_assets worden de resultaten gefilterd, zonder valutabeperking als deze wordt weggelaten. Een overzichtsdividend gebruikt standaard de valuta van de investeringspositie, ook binnen een afstemmingsbatch. De tabellen documenteren deze handlerregels. De downloadbare schema's behouden de geadverteerde definities.</p>"
+        "heading": "Afspraken voor datums, valuta's en parameters",
+        "body": "<p>Gebruik JSON-getallen voor bedragen, koersen, aantallen en kosten en gebruik ondersteunde ISO-valutacodes. Rapportages gebruiken standaard de basisvaluta. Transacties gebruiken de valuta van de positie en optionele kasafwikkeling vereist een geldrekening in dezelfde valuta. Gebruik ISO 8601 met tijdzoneverschil voor een transactietijdstip; zonder tijdzone geldt de lokale apparaattijd. Een losse YYYY-MM-DD bij een transactie staat voor 12:00 uur lokale tijd. Datumfilters accepteren YYYY-MM-DD; afschriftafstemming accepteert daarnaast een IANA-tijdzone. Percentages worden opgegeven als decimaal getal, dus 0,05 staat voor 5%.</p><p>Tabellen bevatten verplichte en optionele velden, geneste typen en opgegeven beperkingen. Weggelaten waarden volgen de vermelde standaardwaarden of voorwaardelijke handlerregels: nieuwe plannen vereisen een frequentie, CUSTOM-perioden vereisen twee datums en een spaardeposito vereist precies één looptijd- of vervaldatumopgave. Controleer het doel van de tool voor het juiste type bezitting of boeking. Op je apparaat geeft <code>initialize</code> de versie terug in <code>serverInfo.version</code>. <a href=\"/mcp/tools/schema.json\">Download de invoerschema's en annotaties</a>.</p><p>Twee handlers verfijnen de gedeelde beschrijving van het valutaveld in het ruwe schema: bij search_assets filtert het de zoekresultaten, zonder beperking wanneer weggelaten. Een afschriftdividend gebruikt standaard de valuta van de positie, ook binnen een afstemmingsbatch. De tabellen beschrijven deze handlerregels; de downloadbare schema's behouden de gepubliceerde definities.</p>"
       },
       {
-        "heading": "Transactiebatches, mislukkingen en nieuwe pogingen",
-        "body": "<p><code>record_batch_transactions</code> accepteert 1–100 objecten. Elk heeft een <code>type</code> en de bijbehorende argumenten met één tool. Ondersteunde typen zijn <code>buy</code>, <code>sell</code>, <code>cash_change</code>, <code>cash_interest</code>, <code>cash_fee</code> en <code>cash_transfer</code>. De beller geeft de bestelling door. Elke ongeldige rij retourneert <code>validation_failed</code>, op nul gebaseerde rijindexen en fouten zonder code. Bij bevestiging worden de rijen in volgorde vastgelegd. Een gegenereerde commit-fout herstelt de eerdere portfoliostatus. Een succesvolle batch wordt geregistreerd en kan als eenheid ongedaan worden gemaakt. Cross-batch atomiciteit en herstel na procesbeëindiging vallen buiten deze garantie.</p><p>Gewone transacties en transactiebatches hebben geen algemene externe handels-ID, duplicaatfilter of idempotentiesleutel. De bevestigingscode voorkomt herhaling van die code. Een nieuwe preview kan dezelfde transacties twee keer opnemen. Controleer het logboek en het grootboek na een verloren antwoord. Verklaringsdividenden en afstemming hebben specifieke semantiek voor nieuwe pogingen voor <code>reference</code> en <code>batch_id</code>. Een overeenkomende nieuwe poging kan <code>already_recorded</code> retourneren met <code>operation_id</code>. Tegenstrijdige argumenten worden verworpen. Elke afstemmingsrijarray accepteert maximaal 1,000 vermeldingen. <code>add_market_assets</code> opent voor 50 genoteerde holdings met zijn eigen dubbele symboolcontroles.</p>"
+        "heading": "Transactiebatches, fouten en opnieuw proberen",
+        "body": "<p><code>record_batch_transactions</code> accepteert 1 tot 100 objecten, elk met een <code>type</code> en de bijbehorende parameters van de losse tool. Ondersteunde typen zijn <code>buy</code>, <code>sell</code>, <code>cash_change</code>, <code>cash_interest</code>, <code>cash_fee</code> en <code>cash_transfer</code>. De aanroeper bepaalt de volgorde. Elke ongeldige regel geeft <code>validation_failed</code>, op nul gebaseerde regelindexen en foutmeldingen zonder code terug. Bevestiging verwerkt de regels in volgorde; bij een fout tijdens het opslaan wordt de eerdere portefeuillestaat hersteld. Een geslaagde batch wordt vastgelegd in het logboek en kan als geheel ongedaan worden gemaakt. Batchoverstijgende atomiciteit en herstel na procesbeëindiging vallen buiten deze garantie.</p><p>Gewone transacties en transactiebatches hebben geen algemene externe transactie-ID, duplicaatfilter of idempotenciesleutel. De bevestigingscode voorkomt herhaling van die specifieke code, maar een nieuwe voorvertoning kan dezelfde transacties dubbel vastleggen. Controleer het logboek en je transactiegeschiedenis na een weggevallen antwoord. Afschriftdividenden en afschriftafstemming hebben wel specifieke herhaalregels voor <code>reference</code> en <code>batch_id</code>: een overeenkomstige herhaling kan <code>already_recorded</code> met <code>operation_id</code> retourneren, terwijl strijdige parameters worden afgewezen. Elke regelarray bij afstemming accepteert hoogstens 1.000 vermeldingen. <code>add_market_assets</code> opent tot 50 beursgenoteerde posities met eigen controle op dubbele symbolen.</p>"
       },
       {
-        "heading": "Eén aankoop, van preview tot bevestiging",
+        "heading": "Eén aankoop, van voorvertoning tot bevestiging",
         "id": "confirm-a-trade",
-        "body": "<p>Vervang de voorbeeld-UUID door een feitelijke holding die vóór de handelsdatum is geopend. Verstuur eerst het previewverzoek.</p><pre><code>{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"record_buy\",\n    \"arguments\": {\n      \"asset_id\": \"00000000-0000-4000-8000-000000000001\",\n      \"quantity\": 10,\n      \"price\": 125,\n      \"fee\": 1,\n      \"date\": \"2026-06-02T10:30:00-04:00\"\n    }\n  }\n}</code></pre><p>Controleer eenheden, prijs, kosten, tijd en de verandering van de investeringspositie in structuredContent.preview. Na goedkeuring vervangt u CODE_FROM_PREVIEW door de nog niet verlopen bevestiging van dat antwoord. Houd de investeringspositie-ID en alle handelsargumenten identiek.</p><pre><code>{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 2,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"record_buy\",\n    \"arguments\": {\n      \"asset_id\": \"00000000-0000-4000-8000-000000000001\",\n      \"quantity\": 10,\n      \"price\": 125,\n      \"fee\": 1,\n      \"date\": \"2026-06-02T10:30:00-04:00\",\n      \"confirmation\": \"CODE_FROM_PREVIEW\"\n    }\n  }\n}</code></pre><p>Controleer bij succes de status en change_id en roep vervolgens list_transactions aan met dezelfde asset_id. Voor batchinvoer zijn dezelfde twee stappen van toepassing op de gehele itemreeks, inclusief de volgorde ervan.</p>"
+        "body": "<p>Vervang de voorbeeld-UUID door een echte positie die vóór de transactiedatum is geopend en stuur eerst het voorvertoningsverzoek.</p><pre><code>{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"record_buy\",\n    \"arguments\": {\n      \"asset_id\": \"00000000-0000-4000-8000-000000000001\",\n      \"quantity\": 10,\n      \"price\": 125,\n      \"fee\": 1,\n      \"date\": \"2026-06-02T10:30:00-04:00\"\n    }\n  }\n}</code></pre><p>Controleer aantallen, koers, kosten, tijdstip en de wijziging van de positie in structuredContent.preview. Vervang na goedkeuring CODE_FROM_PREVIEW door de geldige bevestigingscode uit dat antwoord. Houd de positie-ID en alle transactieparameters volledig gelijk.</p><pre><code>{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 2,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"record_buy\",\n    \"arguments\": {\n      \"asset_id\": \"00000000-0000-4000-8000-000000000001\",\n      \"quantity\": 10,\n      \"price\": 125,\n      \"fee\": 1,\n      \"date\": \"2026-06-02T10:30:00-04:00\",\n      \"confirmation\": \"CODE_FROM_PREVIEW\"\n    }\n  }\n}</code></pre><p>Controleer bij succes status en change_id en roep vervolgens list_transactions aan met dezelfde asset_id. Voor batchinvoer gelden dezelfde twee stappen voor de volledige items-array, inclusief de volgorde.</p>"
       }
     ],
     "faq": [],
@@ -281,43 +281,43 @@
     "title": "Versiegeschiedenis | WorthTrail",
     "h1": "Versiegeschiedenis",
     "description": "Bekijk wat er is veranderd in uitgebrachte versies van WorthTrail voor iPhone, iPad en Mac.",
-    "lead": "Bekijk recente versies en eerdere mijlpalen. Bij elke versie staan de datum en platforms zoals vermeld in de App Store. <a href=\"https://apps.apple.com/app/id6777620163\">Apple-versiegeschiedenis</a>.",
+    "lead": "Blader door recente updates en eerdere mijlpalen. Elke vermelding toont de platforms en datum zoals vermeld in de App Store. <a href=\"https://apps.apple.com/app/id6777620163\">Apple-versiegeschiedenis</a>.",
     "sections": [
       {
         "id": "v1-4-69",
-        "body": "<ul><li>Je kiest eenvoudiger het analysebereik op de pagina Prestaties.</li><li>Wijzig de volgorde van prestatiemodules onderaan de pagina.</li><li>Duitse, Koreaanse, Noorse, Deense, Zweedse en Nederlandse vertalingen verbeterd.</li><li>Voorbeelden voor CSV-import gebruiken de valuta van je regio.</li><li>Het importvoorbeeld gebruikt lokale getal- en valutaopmaak.</li><li>Percentages en procentpunten volgen de lokale opmaak.</li><li>Dubbele valutacodes bij schuldgegevens verholpen.</li><li>Eenheidslabel bij periodieke beleggingen gecorrigeerd.</li></ul>"
+        "body": "<ul><li>De selectie op de pagina Prestaties is vereenvoudigd.</li><li>Je kunt modules op de pagina Prestaties nu onderaan opnieuw rangschikken.</li><li>Vertalingen in het Duits, Koreaans, Noors, Deens, Zweeds en Nederlands zijn verder verfijnd.</li><li>Voorbeelden voor CSV-import gebruiken nu de valuta van je regio.</li><li>Importvoorvertoningen volgen lokale getal- en valutanotaties.</li><li>Percentages en procentpunten volgen lokale notaties.</li><li>Dubbele valutacodes in schulddetails opgelost.</li><li>Het label voor aantallen in periodieke beleggingsdetails gecorrigeerd.</li></ul>"
       },
       {
         "id": "v1-4-68",
-        "body": "<ul><li>Bekijk de vermogensverdeling en het verloop ervan per valuta.</li><li>Filter bezittingen, rendement en transacties op valuta.</li><li>Vertalingen en financiële termen in meerdere talen verbeterd.</li><li>Kort herladen bij het opstarten van de historie van beleggingen met handmatige koersen opgelost.</li></ul><p><a href=\"/nl/guides/investment-performance/\">Lees de prestatiegids</a>.</p>"
+        "body": "<ul><li>Bekijk vermogensverdeling en bijbehorende historie per valuta.</li><li>Filter op valuta in Bezittingen, Prestaties en transactiegeschiedenis.</li><li>Verbeterde vertalingen en financiële terminologie in meerdere talen.</li><li>Kort opnieuw laden van de historie van handmatig gewaardeerde bezittingen bij het opstarten verholpen.</li></ul><p><a href=\"/nl/guides/investment-performance/\">Lees de prestatiegids</a>.</p>"
       },
       {
         "id": "v1-4-67",
-        "body": "<ul><li>Leg rendement vast dat je in extra eenheden ontvangt.</li><li>Registreer kosten bij het sluiten van posities, ook bij meerdere tegelijk of bij optie-expiratie.</li><li>AI-agents kunnen sluitingen bewerken en kosten bij optie-expiratie registreren.</li><li>De vensters voor versleutelde back-ups werken weer en tonen de voortgang van export en herstel.</li><li>De historie wordt bij het opstarten niet meer onnodig opnieuw opgebouwd.</li></ul>"
+        "body": "<ul><li>Leg beloningen die als extra eenheden worden uitgekeerd rechtstreeks vast in je posities.</li><li>Leg kosten vast bij het sluiten van posities, inclusief batchsluitingen en aflopende opties.</li><li>AI-agenten kunnen sluitingsboekingen bewerken en kosten bij optie-expiratie vastleggen.</li><li>Dialoogvensters voor versleutelde back-ups werken weer en tonen de voortgang van exporteren en herstellen.</li><li>Onnodig opnieuw opbouwen van de historie bij het opstarten opgelost.</li></ul>"
       },
       {
         "id": "v1-4-66",
-        "body": "<ul><li>De app start sneller op.</li><li>Vloeiendere animaties bij het openen van het overzicht.</li><li>De app blijft beter reageren tijdens het laden en opslaan van gegevens.</li></ul>"
+        "body": "<ul><li>Sneller opstarten bij het openen van de app.</li><li>Vloeiendere animaties op het Dashboard.</li><li>De app blijft merkbaar responsiever bij het laden en opslaan van gegevens.</li></ul>"
       },
       {
         "id": "v1-4-65",
-        "body": "<p>Voorgrond lokaal netwerk Agenttoegang arriveerde op iPhone en iPad. Batchimport heeft een toegangspunt voor een AI-agent verkregen. Mac behoudt zijn loopback-verbinding. <a href=\"/nl/mcp/\">Vergelijk apparaatinstellingen en rechten</a>.</p>"
+        "body": "<p>Agenttoegang via het lokale netwerk op de voorgrond is toegevoegd voor iPhone en iPad. Batchimport kreeg een directe ingang voor AI-agenten; de Mac behoudt zijn loopback-verbinding. <a href=\"/nl/mcp/\">Vergelijk apparaatinstellingen en rechten</a>.</p>"
       },
       {
         "id": "v1-4-64",
-        "body": "<p>De vrijgegeven toolset bevat native gemengde transactiebatches met één voorbeeld en bevestiging. Handels- en FX-kosten en levenscyclusrecords van opties worden ondersteund. <a href=\"/nl/mcp/tools/transactions/#record_batch_transactions\">Zie het batchtransactieschema</a>.</p>"
+        "body": "<p>De uitgebrachte toolset bevat native gemengde transactiebatches met één voorvertoning en bevestiging. Transactie- en wisselkoerskosten en optie-levenscyclusboekingen worden ondersteund. <a href=\"/nl/mcp/tools/transactions/#record_batch_transactions\">Bekijk het schema voor transactiebatches</a>.</p>"
       },
       {
         "id": "v1-4-57",
-        "body": "<p>Schermherkenning op het apparaat en in kolommen in kaart gebrachte CSV import van toegevoegde openingsbezit in bulk. <a href=\"/nl/guides/bulk-investment-transactions/\">Kies de workflow voor uw bestand</a>.</p>"
+        "body": "<p>Lokale schermafbeeldingherkenning op het apparaat en CSV-import met kolomkoppeling maakten het mogelijk om beginposities in bulk toe te voegen. <a href=\"/nl/guides/bulk-investment-transactions/\">Kies de juiste werkwijze voor je bestand</a>.</p>"
       },
       {
         "id": "v1-4-46",
-        "body": "<p>Er is een cumulatieve winstcurve toegevoegd. Lokale agenten kregen toegang tot de dagelijkse geschiedenis, holdings en transactiegegevens.</p>"
+        "body": "<p>Cumulatieve rendementsgrafiek toegevoegd. Lokale agenten kregen toegang tot dagelijkse historie, posities en transactiegegevens.</p>"
       },
       {
         "id": "v1-4-31",
-        "body": "<p>De eerste Mac-release bracht lokale portfolioquery's en geautoriseerde grootboekschrijven samen. Voor opnemen was een aparte schakelaar, preview en bevestigingscode nodig. Op het hedendaagse iPhone-scherm werd de Mac-installatie uitgelegd. De mobiele server volgde in 1.4.65. <a href=\"/nl/mcp/#security\">Lees over toegang en bevestiging</a>.</p><p>In de releaseopmerkingen van 6, 2026 iPhone van oktober werd de Mac-functie geïntroduceerd bij iPhone-gebruikers. Die datum identificeert de iPhone-release.</p><p><a href=\"https://apps.apple.com/de/app/worthtrail-verm%C3%B6gen-schulden/id6777620163?platform=mac\">Versiegeschiedenis van de Duitse Mac App Store</a></p>"
+        "body": "<p>De eerste Mac-release leverde lokale portefeuille-opvragingen en geautoriseerde logboekboekingen samen op. Vastleggen vereiste een aparte schakelaar, voorvertoning en bevestigingscode. Het toenmalige iPhone-scherm legde de Mac-configuratie uit; de mobiele server volgde in 1.4.65. <a href=\"/nl/mcp/#security\">Lees meer over toegang en bevestiging</a>.</p><p>De iPhone-releaseopmerkingen van 6 oktober 2026 introduceerden de Mac-functie bij iPhone-gebruikers. Die datum verwijst naar de iPhone-uitgave.</p><p><a href=\"https://apps.apple.com/de/app/worthtrail-verm%C3%B6gen-schulden/id6777620163?platform=mac\">Duitse Mac App Store-versiegeschiedenis</a></p>"
       }
     ],
     "faq": [],

@@ -1,8 +1,8 @@
 [HTML](https://worthtrail.app/nl/mcp/tools/income/)
 
-# Dividend en controle van rekeningoverzichten
+# Dividenden en afschriftafstemming
 
-Dividend en controle van rekeningoverzichten. Machtigingen, invoerparameters, resultaten en voorbeeldaanroepen. Gecontroleerd voor v1.4.69. Lees de [regels voor machtigingen, antwoorden, fouten en herhaalde verzoeken](https://worthtrail.app/nl/mcp/tools/#protocol).
+Dividenden en afschriftafstemming – rechten, parameters, resultaten en voorbeeldaanroepen. Gecontroleerd voor v1.4.69. Lees de [gedeelde regels voor rechten, antwoorden, fouten en opnieuw proberen](https://worthtrail.app/nl/mcp/tools/#protocol).
 
 ## Tools op deze pagina
 
@@ -21,13 +21,13 @@ Dividend en controle van rekeningoverzichten. Machtigingen, invoerparameters, re
 
 ## `get_dividend_forecast`
 
-Lezen · agenttoegang inschakelen en de app ontgrendelen
+Lezen · Agenttoegang inschakelen en app ontgrendelen
 
-Het antwoord bevat aangekondigde en geschatte dividenden voor de komende twaalf maanden per maand, betaling en holding.
+Geeft aangekondigde en geschatte dividenden voor de komende twaalf maanden per maand, uitkering en positie terug.
 
 Resultaatvelden (indien van toepassing) · `currency` · `next_twelve_months` · `months` · `payments` · `holdings`
 
-Deze tool gebruikt geen invoerparameters.
+Geen invoerparameters.
 
 ### Voorbeeldaanroep · tools/call
 
@@ -40,13 +40,13 @@ Deze tool gebruikt geen invoerparameters.
 
 ## `get_dividend_settings`
 
-Lezen · agenttoegang inschakelen en de app ontgrendelen
+Lezen · Agenttoegang inschakelen en app ontgrendelen
 
-Het antwoord bevat instellingen voor dividendboeking op holdingniveau en standaard op tagniveau.
+Geeft dividendinstellingen op positieniveau en tag-standaardniveau terug.
 
 Resultaatvelden (indien van toepassing) · `basis_tag_group` · `defaults` · `holdings`
 
-Deze tool gebruikt geen invoerparameters.
+Geen invoerparameters.
 
 ### Voorbeeldaanroep · tools/call
 
@@ -59,15 +59,15 @@ Deze tool gebruikt geen invoerparameters.
 
 ## `get_reconciliation`
 
-Lezen · agenttoegang inschakelen en de app ontgrendelen
+Lezen · Agenttoegang inschakelen en app ontgrendelen
 
-Het antwoord bevat hoeveelheden en contant geld bij het afsluiten van het afschrift en verschillen ten opzichte van de opgegeven verwachtingen.
+Geeft aantallen en kassaldo op de afschriftdatum en verschillen ten opzichte van je verwachte eindwaarden terug.
 
 Resultaatvelden (indien van toepassing) · `time_zone` · `cutoff_exclusive` · `positions` · `cash_accounts`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
 | --- | --- | --- |
-| `date` | string Vereist | Afrekening sluitingsdag, inclusief. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `date` | string Verplicht | Afrekening sluitingsdag, inclusief. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `cash_account_id` | string Optioneel | Beperk contant geld op deze rekening; zonder tag, inclusief effecten die via deze tag zijn afgewikkeld. |
 | `expected_cash` | object Optioneel | Account-ID van het verwachte eindsaldo. additionalProperties = {"type": "number"} |
 | `expected_quantities` | object Optioneel | Item-ID voor verwachte eindeenheden. Weggelaten posities blijven onvergelijkbaar. additionalProperties = {"type": "number"} |
@@ -94,9 +94,9 @@ Resultaatvelden (indien van toepassing) · `time_zone` · `cutoff_exclusive` · 
 
 ## `list_dividend_events`
 
-Lezen · agenttoegang inschakelen en de app ontgrendelen
+Lezen · Agenttoegang inschakelen en app ontgrendelen
 
-Het antwoord bevat dividendgebeurtenissen van de aanbieder en bedragen per eenheid voor holdings.
+Geeft dividendgebeurtenissen van dataproviders en bedragen per eenheid terug.
 
 Resultaatvelden (indien van toepassing) · `holdings`
 
@@ -117,9 +117,9 @@ Resultaatvelden (indien van toepassing) · `holdings`
 
 ## `list_dividends`
 
-Lezen · agenttoegang inschakelen en de app ontgrendelen
+Lezen · Agenttoegang inschakelen en app ontgrendelen
 
-Het antwoord bevat gepagineerde dividendrecords op ex-datum, inclusief bedragen en boekingsstatus.
+Geeft gepagineerde dividendrecords op ex-datum terug, inclusief bedragen en boekingsstatus.
 
 Resultaatvelden (indien van toepassing) · `records` · `next_offset`
 
@@ -146,18 +146,18 @@ Resultaatvelden (indien van toepassing) · `records` · `next_offset`
 
 ## `record_reconciliation`
 
-Schrijven · registratie toestaan en voorbeeld bevestigen
+Schrijven · vastleggen toestaan en voorvertoning bevestigen
 
-Deze tool toont een voorbeeld voordat hij de volgende wijziging registreert: afschriftcorrecties samen. Een stabiele batch_id maakt een passende nieuwe poging mogelijk. Hergebruik ervan met andere argumenten mislukt.
+Toont één gezamenlijke voorvertoning voor afschriftcorrecties. Een vaste batch_id staat identieke herhalingen toe; hergebruik met afwijkende parameters mislukt.
 
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
 | --- | --- | --- |
-| `batch_id` | string Vereist | Uniek, stabiel afschrift- of correctie-ID. |
+| `batch_id` | string Verplicht | Uniek, stabiel afschrift- of correctie-ID. |
 | `cash_entries` | array[object] Optioneel | — |
-| `cash_entries[].amount` | number Vereist | — |
-| `cash_entries[].date` | string Vereist | Wanneer het gebeurde: ISO 8601 (lokale tijd als er geen tijdsverschil is), of YYYY-MM-DD voor de middag van die dag. Standaard ingesteld op nu. Kan niet in de toekomst. |
+| `cash_entries[].amount` | number Verplicht | — |
+| `cash_entries[].date` | string Verplicht | Tijdstip: ISO 8601 (lokale tijd zonder tijdzoneverschil) of YYYY-MM-DD voor 12:00 uur die dag. Standaard nu. Mag niet in de toekomst liggen. |
 | `cash_entries[].cash_account_id` | string Optioneel | Geldrekening voor een nieuwe aanpassing. |
 | `cash_entries[].cash_entry_id` | string Optioneel | Bestaande handmatige contante aanpassing om te bewerken. |
 | `cash_entries[].note` | string Optioneel | Optionele opmerking weergegeven in WorthTrail. maxLength = 500 |
@@ -165,16 +165,16 @@ Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` 
 | `date` | string Optioneel | Afsluitdatum voor het overzicht van de contanten. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `dividend_edits` | array[object] Optioneel |  Cash-dividendargumenten vanaf update_dividend_record, zonder bevestiging of accept_provider_revision. |
 | `dividends` | array[object] Optioneel | — |
-| `dividends[].asset_id` | string Vereist | Open of gesloten holding. |
-| `dividends[].ex_dividend_date` | string Vereist | Ex-dividenddatum zoals weergegeven op het overzicht. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
-| `dividends[].gross_amount` | number Vereist |  exclusiveMinimum = 0 |
-| `dividends[].payment_date` | string Vereist | Betaaldatum zoals vermeld op het afschrift. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
-| `dividends[].reference` | string Vereist | Unieke, stabiele dividend-ID. |
-| `dividends[].withholding_amount` | number Vereist |  minimum = 0 |
+| `dividends[].asset_id` | string Verplicht | Open of gesloten holding. |
+| `dividends[].ex_dividend_date` | string Verplicht | Ex-dividenddatum zoals weergegeven op het overzicht. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `dividends[].gross_amount` | number Verplicht |  exclusiveMinimum = 0 |
+| `dividends[].payment_date` | string Verplicht | Betaaldatum zoals vermeld op het afschrift. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `dividends[].reference` | string Verplicht | Unieke, stabiele dividend-ID. |
+| `dividends[].withholding_amount` | number Verplicht |  minimum = 0 |
 | `dividends[].cash_account_id` | string Optioneel | Geldontvangstrekening. Alleen weglaten voor inkomen. |
-| `dividends[].currency` | string Optioneel | Valuta van het dividend. Standaard wordt de valuta van de positie gebruikt. |
+| `dividends[].currency` | string Optioneel | Valuta van het dividend. Standaard de valuta van de positie. |
 | `dividends[].eligible_quantity` | number Optioneel |  exclusiveMinimum = 0 |
-| `dividends[].existing_cash_entry_ids` | array[string] Optioneel | Bestaande handmatige aanpassingen voor bruto, inhoudingen en kosten, in die volgorde. Laat nul poten weg. |
+| `dividends[].existing_cash_entry_ids` | array[string] Optioneel | Bestaande handmatige correcties voor brutobedrag, bronbelasting en kosten, in die volgorde. Laat posten met waarde nul weg. |
 | `dividends[].fees` | number Optioneel |  minimum = 0 |
 | `dividends[].kind` | string Optioneel |  regular · special |
 | `dividends[].record_id` | string Optioneel | Bestaand providerrecord om indien nodig te vervangen. |
@@ -182,7 +182,7 @@ Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` 
 | `repair_closed_dividends` | boolean Optioneel | Negeer onbewerkte providerrecords waarvan de ex-dag na de sluiting ligt. Geldt voor alle bedrijven, tenzij tag_id wordt opgegeven. |
 | `tag_id` | string Optioneel | Beperk de getroffen activa en accounts tot deze tag vanaf list_tags. |
 | `time_zone` | string Optioneel | Verklaring IANA tijdzone, zoals America/New_York. |
-| `confirmation` | string Optioneel | De code uit de preview van deze tool. Laat het weg om het voorbeeld te krijgen. |
+| `confirmation` | string Optioneel | De bevestigingscode uit de voorvertoning van deze tool. Laat weg om eerst de voorvertoning op te vragen. |
 
 ### Voorbeeldaanroep · tools/call
 
@@ -205,28 +205,28 @@ Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` 
 
 ## `record_statement_dividend`
 
-Schrijven · registratie toestaan en voorbeeld bevestigen
+Schrijven · vastleggen toestaan en voorvertoning bevestigen
 
-Deze tool toont een voorbeeld voordat de volgende wijziging wordt vastgelegd: een exact overzicht van het dividend met brutobedrag, inhoudingen en kosten, eventueel ter vervanging van een gekoppeld leveranciersrecord.
+Toont een voorvertoning van een exact afschriftdividend met brutobedrag, bronbelasting en kosten, optioneel ter vervanging van een providerrecord.
 
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
 | --- | --- | --- |
-| `asset_id` | string Vereist | Open of gesloten holding. |
-| `ex_dividend_date` | string Vereist | Ex-dividenddatum zoals weergegeven op het overzicht. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
-| `gross_amount` | number Vereist |  exclusiveMinimum = 0 |
-| `payment_date` | string Vereist | Betaaldatum zoals vermeld op het afschrift. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
-| `reference` | string Vereist | Unieke, stabiele dividend-ID. |
-| `withholding_amount` | number Vereist |  minimum = 0 |
+| `asset_id` | string Verplicht | Open of gesloten holding. |
+| `ex_dividend_date` | string Verplicht | Ex-dividenddatum zoals weergegeven op het overzicht. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `gross_amount` | number Verplicht |  exclusiveMinimum = 0 |
+| `payment_date` | string Verplicht | Betaaldatum zoals vermeld op het afschrift. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `reference` | string Verplicht | Unieke, stabiele dividend-ID. |
+| `withholding_amount` | number Verplicht |  minimum = 0 |
 | `cash_account_id` | string Optioneel | Geldontvangstrekening. Alleen weglaten voor inkomen. |
-| `currency` | string Optioneel | Valuta van het dividend. Standaard wordt de valuta van de positie gebruikt. |
+| `currency` | string Optioneel | Valuta van het dividend. Standaard de valuta van de positie. |
 | `eligible_quantity` | number Optioneel |  exclusiveMinimum = 0 |
-| `existing_cash_entry_ids` | array[string] Optioneel | Bestaande handmatige aanpassingen voor bruto, inhoudingen en kosten, in die volgorde. Laat nul poten weg. |
+| `existing_cash_entry_ids` | array[string] Optioneel | Bestaande handmatige correcties voor brutobedrag, bronbelasting en kosten, in die volgorde. Laat posten met waarde nul weg. |
 | `fees` | number Optioneel |  minimum = 0 |
 | `kind` | string Optioneel |  regular · special |
 | `record_id` | string Optioneel | Bestaand providerrecord om indien nodig te vervangen. |
-| `confirmation` | string Optioneel | De code uit de preview van deze tool. Laat het weg om het voorbeeld te krijgen. |
+| `confirmation` | string Optioneel | De bevestigingscode uit de voorvertoning van deze tool. Laat weg om eerst de voorvertoning op te vragen. |
 
 ### Voorbeeldaanroep · tools/call
 
@@ -247,16 +247,16 @@ Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` 
 
 ## `set_dividend_basis_tag_group`
 
-Schrijven · registratie toestaan en voorbeeld bevestigen
+Schrijven · vastleggen toestaan en voorvertoning bevestigen
 
-Deze tool toont een voorbeeld voordat de volgende wijziging wordt vastgelegd: het selecteren van de taggroep die de standaarddividendwaarden bepaalt.
+Toont een voorvertoning voor het kiezen van de taggroep die standaard dividendinstellingen bepaalt.
 
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
 | --- | --- | --- |
-| `tag_group_id` | string | null Vereist | Vanaf list_tags; null voor geen. |
-| `confirmation` | string Optioneel | De code uit de preview van deze tool. Laat het weg om het voorbeeld te krijgen. |
+| `tag_group_id` | string | null Verplicht | Vanaf list_tags; null voor geen. |
+| `confirmation` | string Optioneel | De bevestigingscode uit de voorvertoning van deze tool. Laat weg om eerst de voorvertoning op te vragen. |
 
 ### Voorbeeldaanroep · tools/call
 
@@ -271,17 +271,17 @@ Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` 
 
 ## `set_dividend_ignored`
 
-Schrijven · registratie toestaan en voorbeeld bevestigen
+Schrijven · vastleggen toestaan en voorvertoning bevestigen
 
-Deze tool toont een voorbeeld voordat het de volgende wijziging vastlegt: het negeren of herstellen van een dividendrecord.
+Toont een voorvertoning voor het negeren of herstellen van een dividendrecord.
 
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
 | --- | --- | --- |
-| `ignored` | boolean Vereist | — |
-| `record_id` | string Vereist | Vanaf list_dividends. |
-| `confirmation` | string Optioneel | De code uit de preview van deze tool. Laat het weg om het voorbeeld te krijgen. |
+| `ignored` | boolean Verplicht | — |
+| `record_id` | string Verplicht | Vanaf list_dividends. |
+| `confirmation` | string Optioneel | De bevestigingscode uit de voorvertoning van deze tool. Laat weg om eerst de voorvertoning op te vragen. |
 
 ### Voorbeeldaanroep · tools/call
 
@@ -297,20 +297,20 @@ Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` 
 
 ## `update_dividend_default`
 
-Schrijven · registratie toestaan en voorbeeld bevestigen
+Schrijven · vastleggen toestaan en voorvertoning bevestigen
 
-Deze tool toont een voorbeeld voordat de volgende wijziging wordt vastgelegd: het wijzigen van de standaarddividendinstellingen voor een tag of niet-getagde holdings.
+Toont een voorvertoning voor het wijzigen van standaard dividendinstellingen voor een tag of ongetagde posities.
 
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
 | --- | --- | --- |
-| `default_id` | string Vereist | Gebruik een tag-ID uit de groep die de dividendinstellingen bepaalt, of de letterlijke untagged. Zie get_dividend_settings. |
-| `cash_accounts` | object Optioneel | Valutacode → contantrekening-ID in die valuta, of null om deze te wissen. Valuta's die zijn weggelaten, behouden die van hen. additionalProperties = {"type": ["string", "null"]} |
+| `default_id` | string Verplicht | Gebruik een tag-ID uit de groep die de dividendinstellingen bepaalt, of de letterlijke untagged. Zie get_dividend_settings. |
+| `cash_accounts` | object Optioneel | Valutacode → geldrekening-ID in die valuta, of null om deze te wissen. Valuta's die zijn weggelaten, behouden die van hen. additionalProperties = {"type": ["string", "null"]} |
 | `receipt_method` | string Optioneel |  cash · reinvested |
 | `update_existing_records` | boolean Optioneel | Herbereken ook bestaande records tegen het vorige tarief. Standaard ingesteld op false. |
 | `withholding_rate` | number | null Optioneel | Bronbelastingtarief als decimaal. Gebruik null voor geen bronbelasting. maximum = 1 / minimum = 0 |
-| `confirmation` | string Optioneel | De code uit de preview van deze tool. Laat het weg om het voorbeeld te krijgen. |
+| `confirmation` | string Optioneel | De bevestigingscode uit de voorvertoning van deze tool. Laat weg om eerst de voorvertoning op te vragen. |
 
 ### Voorbeeldaanroep · tools/call
 
@@ -326,15 +326,15 @@ Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` 
 
 ## `update_dividend_record`
 
-Schrijven · registratie toestaan en voorbeeld bevestigen
+Schrijven · vastleggen toestaan en voorvertoning bevestigen
 
-Deze tool toont een voorbeeld voordat de volgende wijziging wordt doorgevoerd: het bewerken van de datums, boekingen of bedragen van een dividend. Verklaringsrecords accepteren ook exacte bruto-inhoud, inhoudingen en kosten.
+Toont een voorvertoning voor het bewerken van datums, boeking of bedragen van een dividend. Afschriftrecords accepteren ook exacte bruto-, belasting- en kostenbedragen.
 
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
 | --- | --- | --- |
-| `record_id` | string Vereist | Vanaf list_dividends. |
+| `record_id` | string Verplicht | Vanaf list_dividends. |
 | `accept_provider_revision` | boolean Optioneel | Neem in plaats daarvan de nieuwere waarden van de gegevensbron; niets anders voorbij. |
 | `amount_per_unit` | number Optioneel | Dividend per eenheid vóór belastingen, in de valuta van het record. minimum = 0 |
 | `cash_account_id` | string | null Optioneel | Met contant geld: de geldrekening waarop het wordt gestort, in de valuta van het record; null registreert het alleen als inkomen. Een ontvangstbewijs dat afwijkt van de instelling van de investeringspositie geldt alleen voor dit record. |
@@ -346,7 +346,7 @@ Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` 
 | `reinvested_quantity` | number | null Optioneel | Geef voor reinvested op hoeveel eenheden er met het dividend zijn gekocht. Gebruik null om het aantal te berekenen op basis van de slotkoers op de betaaldatum. exclusiveMinimum = 0 |
 | `withholding_amount` | number Optioneel | Het exacte bedrag aan ingehouden belasting op het dividend, zoals weergegeven op de makelaarsverklaring. minimum = 0 |
 | `withholding_rate` | number Optioneel | Bronbelastingtarief als decimaal, b.v. 0.1 voor 10%. maximum = 1 / minimum = 0 |
-| `confirmation` | string Optioneel | De code uit de preview van deze tool. Laat het weg om het voorbeeld te krijgen. |
+| `confirmation` | string Optioneel | De bevestigingscode uit de voorvertoning van deze tool. Laat weg om eerst de voorvertoning op te vragen. |
 
 ### Voorbeeldaanroep · tools/call
 
@@ -362,20 +362,20 @@ Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` 
 
 ## `update_dividend_setting`
 
-Schrijven · registratie toestaan en voorbeeld bevestigen
+Schrijven · vastleggen toestaan en voorvertoning bevestigen
 
-Deze tool toont een voorbeeld voordat de volgende wijziging wordt vastgelegd: het wijzigen van de dividendbehandeling of het inhouden van een beleggingspositie.
+Toont een voorvertoning voor het wijzigen van de dividendverwerking of bronbelasting van een positie.
 
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
 | --- | --- | --- |
-| `asset_id` | string Vereist | Een holding met dividenden, vanaf get_dividend_settings. |
+| `asset_id` | string Verplicht | Een holding met dividenden, vanaf get_dividend_settings. |
 | `cash_account_id` | string | null Optioneel | Met contant geld: de rekening in de valuta van de beleggingspositie; null registreert dividenden alleen als inkomen. |
 | `receipt_method` | string Optioneel |  cash · reinvested |
 | `update_existing_records` | boolean Optioneel | Herbereken ook bestaande records tegen het vorige tarief. Standaard ingesteld op false (alleen toekomstige dividenden). |
 | `withholding_rate` | number | null Optioneel | Bronbelastingtarief als decimaal. Gebruik null voor geen bronbelasting. maximum = 1 / minimum = 0 |
-| `confirmation` | string Optioneel | De code uit de preview van deze tool. Laat het weg om het voorbeeld te krijgen. |
+| `confirmation` | string Optioneel | De bevestigingscode uit de voorvertoning van deze tool. Laat weg om eerst de voorvertoning op te vragen. |
 
 ### Voorbeeldaanroep · tools/call
 
@@ -389,9 +389,9 @@ Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` 
 }
 ````
 
-## Gerelateerde handleidingen
+## Gerelateerde gidsen
 
-- [Overzicht van MCP-tools](https://worthtrail.app/nl/mcp/tools/)
+- [WorthTrail MCP-toolreferentie](https://worthtrail.app/nl/mcp/tools/)
 - [Vermogen opvragen en beleggingstransacties vastleggen](https://worthtrail.app/nl/mcp/)
 - [Versiegeschiedenis](https://worthtrail.app/nl/changelog/)
 

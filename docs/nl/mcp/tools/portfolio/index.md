@@ -1,8 +1,8 @@
 [HTML](https://worthtrail.app/nl/mcp/tools/portfolio/)
 
-# Portefeuille, rendement en snapshots
+# Portefeuille, prestaties en snapshots
 
-Portefeuille, rendement en snapshots. Machtigingen, invoerparameters, resultaten en voorbeeldaanroepen. Gecontroleerd voor v1.4.69. Lees de [regels voor machtigingen, antwoorden, fouten en herhaalde verzoeken](https://worthtrail.app/nl/mcp/tools/#protocol).
+Portefeuille, prestaties en snapshots – rechten, parameters, resultaten en voorbeeldaanroepen. Gecontroleerd voor v1.4.69. Lees de [gedeelde regels voor rechten, antwoorden, fouten en opnieuw proberen](https://worthtrail.app/nl/mcp/tools/#protocol).
 
 ## Tools op deze pagina
 
@@ -28,15 +28,15 @@ Portefeuille, rendement en snapshots. Machtigingen, invoerparameters, resultaten
 
 ## `create_snapshot`
 
-Schrijven · registratie toestaan en voorbeeld bevestigen
+Schrijven · vastleggen toestaan en voorvertoning bevestigen
 
-Dit hulpmiddel toont een voorbeeld voordat het de volgende wijziging vastlegt: het opslaan van de handmatige momentopname van vandaag, het vervangen van een eerder handmatig record voor vandaag.
+Toont een voorvertoning voor het opslaan van een handmatige snapshot voor vandaag; een eerdere handmatige snapshot van vandaag wordt vervangen.
 
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
 | --- | --- | --- |
-| `confirmation` | string Optioneel | De code uit de preview van deze tool. Laat het weg om het voorbeeld te krijgen. |
+| `confirmation` | string Optioneel | De bevestigingscode uit de voorvertoning van deze tool. Laat weg om eerst de voorvertoning op te vragen. |
 
 ### Voorbeeldaanroep · tools/call
 
@@ -49,16 +49,16 @@ Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` 
 
 ## `delete_snapshots`
 
-Schrijven · registratie toestaan en voorbeeld bevestigen
+Schrijven · vastleggen toestaan en voorvertoning bevestigen
 
-Deze tool toont een voorbeeld voordat de volgende wijziging wordt vastgelegd: verwijdering op basis van momentopname-ID's. Het kan niet ongedaan worden gemaakt. Automatische geschiedenis kan worden bijgevuld.
+Toont een voorvertoning voor het verwijderen van snapshots op basis van ID's. Dit kan niet ongedaan worden gemaakt; automatische historie kan opnieuw worden opgebouwd.
 
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
 | --- | --- | --- |
-| `snapshot_ids` | array[string] Vereist | ID's van list_snapshot_records. maxItems = 500 / minItems = 1 |
-| `confirmation` | string Optioneel | De code uit de preview van deze tool. Laat het weg om het voorbeeld te krijgen. |
+| `snapshot_ids` | array[string] Verplicht | ID's van list_snapshot_records. maxItems = 500 / minItems = 1 |
+| `confirmation` | string Optioneel | De bevestigingscode uit de voorvertoning van deze tool. Laat weg om eerst de voorvertoning op te vragen. |
 
 ### Voorbeeldaanroep · tools/call
 
@@ -75,15 +75,15 @@ Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` 
 
 ## `get_allocation`
 
-Lezen · agenttoegang inschakelen en de app ontgrendelen
+Lezen · Agenttoegang inschakelen en app ontgrendelen
 
-Het antwoord bevat de activa en passiva van de leden, de nettowaarde en de gewichten voor elke tag in een groep, inclusief niet-getagde items.
+Geeft bezittingen, schulden, nettowaarde en gewichten voor elke tag in een groep terug, inclusief items zonder tag.
 
 Resultaatvelden (indien van toepassing) · `tag_group` · `total_assets` · `groups`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
 | --- | --- | --- |
-| `tag_group_id` | string Vereist | Vanaf list_tags. |
+| `tag_group_id` | string Verplicht | Vanaf list_tags. |
 | `currency` | string Optioneel | ISO-valutacode om bedragen in te rapporteren. Standaard ingesteld op de basisvaluta van de gebruiker. |
 
 ### Voorbeeldaanroep · tools/call
@@ -99,15 +99,15 @@ Resultaatvelden (indien van toepassing) · `tag_group` · `total_assets` · `gro
 
 ## `get_asset_history`
 
-Lezen · agenttoegang inschakelen en de app ontgrendelen
+Lezen · Agenttoegang inschakelen en app ontgrendelen
 
-Het antwoord bevat gedateerde hoeveelheden, prijzen, kosten, waarde en openstaande dividenden voor een open, gesloten of verwijderd item.
+Geeft gedateerde aantallen, koersen, aankoopkosten, waarden en openstaande dividenden voor een open, gesloten of verwijderde positie terug.
 
 Resultaatvelden (indien van toepassing) · `asset_id` · `days` · `next_offset`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
 | --- | --- | --- |
-| `asset_id` | string Vereist | Van list_positions, list_closed_positions of een momentopname. |
+| `asset_id` | string Verplicht | Van list_positions, list_closed_positions of een snapshot. |
 | `currency` | string Optioneel | ISO-valutacode om bedragen in te rapporteren. Standaard ingesteld op de basisvaluta van de gebruiker. |
 | `end_date` | string Optioneel | Laatste dag, inclusief. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `limit` | integer Optioneel | Standaard ingesteld op 500. maximum = 5000 / minimum = 1 |
@@ -128,9 +128,9 @@ Resultaatvelden (indien van toepassing) · `asset_id` · `days` · `next_offset`
 
 ## `get_cost_basis`
 
-Lezen · agenttoegang inschakelen en de app ontgrendelen
+Lezen · Agenttoegang inschakelen en app ontgrendelen
 
-Geeft de kosten en marktwaarde weer van posities met geregistreerde aankoopkosten, hun gerealiseerde en ongerealiseerde winsten of verliezen, en winsten of verliezen uit gesloten posities.
+Geeft posities met aankoopwaarde, hun kosten, marktwaarde en gerealiseerde en ongerealiseerde resultaten terug, plus resultaten van gesloten posities.
 
 Resultaatvelden (indien van toepassing) · `holdings` · `cost_basis` · `unrealized_gain` · `closed_positions_realized_gain`
 
@@ -149,9 +149,9 @@ Resultaatvelden (indien van toepassing) · `holdings` · `cost_basis` · `unreal
 
 ## `get_daily_earnings`
 
-Lezen · agenttoegang inschakelen en de app ontgrendelen
+Lezen · Agenttoegang inschakelen en app ontgrendelen
 
-Het antwoord bevat kalenderperioden met verdiensten, rendement en eindwaarde, eventueel inclusief bijdragen.
+Geeft kalenderperioden met resultaat, rendement en eindwaarde terug, optioneel uitgesplitst naar de bijdrage van elke positie en schuld.
 
 Resultaatvelden (indien van toepassing) · `period` · `scope` · `periods` · `next_offset`
 
@@ -164,10 +164,10 @@ Resultaatvelden (indien van toepassing) · `period` · `scope` · `periods` · `
 | `limit` | integer Optioneel | Standaard ingesteld op 400. maximum = 5000 / minimum = 1 |
 | `offset` | integer Optioneel | Rijen om over te slaan, voor de volgende pagina. Standaard ingesteld op 0. minimum = 0 |
 | `period` | string Optioneel | Standaardwaarde: day. day · week · month · year |
-| `scope` | string Optioneel | De standaardwaarde is net_worth. Geef voor asset asset_id op voor een open of gesloten positie. Voor tag geeft u tag_group_id op. Om een enkele tag in die groep te selecteren, geeft u ook tag_id op. net_worth · total_assets · asset · tag |
+| `scope` | string Optioneel | De standaardwaarde is net_worth. Geef voor asset asset_id op voor een open of gesloten positie. Voor tag geeft je tag_group_id op. Om een enkele tag in die groep te selecteren, geeft je ook tag_id op. net_worth · total_assets · asset · tag |
 | `start_date` | string Optioneel | Alleen menstruaties die op of na deze dag beginnen. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `tag_group_id` | string Optioneel | Gebruikt wanneer scope = tag. Haal de ID op met list_tags. |
-| `tag_id` | string Optioneel | Bij scope = tag specificeert u de ID van één tag in de groep of laat u dit veld weg om de hele groep te selecteren. |
+| `tag_id` | string Optioneel | Bij scope = tag specificeert je de ID van één tag in de groep of laat je dit veld weg om de hele groep te selecteren. |
 
 ### Voorbeeldaanroep · tools/call
 
@@ -184,13 +184,13 @@ Resultaatvelden (indien van toepassing) · `period` · `scope` · `periods` · `
 
 ## `get_data_status`
 
-Lezen · agenttoegang inschakelen en de app ontgrendelen
+Lezen · Agenttoegang inschakelen en app ontgrendelen
 
-Toont de status van marktprijzen, de ingeschakelde marktgegevensbronnen, hiaten in historische gegevens en de voortgang bij het opvullen van deze hiaten.
+Geeft koersstatus, ingeschakelde bronnen, historische gaten en voortgang van herberekeningen terug.
 
 Resultaatvelden (indien van toepassing) · `quotes` · `incomplete_history_days` · `price_history_gaps`
 
-Deze tool gebruikt geen invoerparameters.
+Geen invoerparameters.
 
 ### Voorbeeldaanroep · tools/call
 
@@ -203,23 +203,23 @@ Deze tool gebruikt geen invoerparameters.
 
 ## `get_drawdown`
 
-Lezen · agenttoegang inschakelen en de app ontgrendelen
+Lezen · Agenttoegang inschakelen en app ontgrendelen
 
-Toont de huidige en maximale daling en de data van de piek, het dal en het herstel voor elke daling.
+Geeft de huidige en maximale drawdown terug, inclusief dalingperioden met piek-, dal- en hersteldatum.
 
 Resultaatvelden (indien van toepassing) · `current_drawdown` · `maximum_drawdown` · `declines`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
 | --- | --- | --- |
-| `range` | string Vereist | 1W, 1M, 3M, 6M en 1Y eindigen nu; MTD en YTD beginnen bij de maand of het jaar; ALL bestrijkt de hele geschiedenis; CUSTOM heeft start_date en end_date nodig. 1W · 1M · MTD · 3M · YTD · 6M · 1Y · ALL · CUSTOM |
+| `range` | string Verplicht | 1W, 1M, 3M, 6M en 1Y eindigen nu; MTD en YTD beginnen bij de maand of het jaar; ALL bestrijkt de hele geschiedenis; CUSTOM heeft start_date en end_date nodig. 1W · 1M · MTD · 3M · YTD · 6M · 1Y · ALL · CUSTOM |
 | `asset_id` | string Optioneel | Gebruikt wanneer scope = asset. |
 | `currency` | string Optioneel | ISO-valutacode om bedragen in te rapporteren. Standaard ingesteld op de basisvaluta van de gebruiker. |
 | `end_date` | string Optioneel | Laatste dag van een bereik van CUSTOM. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
-| `include_points` | boolean Optioneel | Geef ook de opname van elke dag terug. Standaard ingesteld op false. |
-| `scope` | string Optioneel | De standaardwaarde is net_worth. Geef voor asset asset_id op voor een open of gesloten positie. Voor tag geeft u tag_group_id op. Om een enkele tag in die groep te selecteren, geeft u ook tag_id op. net_worth · total_assets · asset · tag |
+| `include_points` | boolean Optioneel | Geef ook de drawdown van elke dag terug. Standaard false. |
+| `scope` | string Optioneel | De standaardwaarde is net_worth. Geef voor asset asset_id op voor een open of gesloten positie. Voor tag geeft je tag_group_id op. Om een enkele tag in die groep te selecteren, geeft je ook tag_id op. net_worth · total_assets · asset · tag |
 | `start_date` | string Optioneel | Eerste dag van een bereik van CUSTOM. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `tag_group_id` | string Optioneel | Gebruikt wanneer scope = tag. Haal de ID op met list_tags. |
-| `tag_id` | string Optioneel | Bij scope = tag specificeert u de ID van één tag in de groep of laat u dit veld weg om de hele groep te selecteren. |
+| `tag_id` | string Optioneel | Bij scope = tag specificeert je de ID van één tag in de groep of laat je dit veld weg om de hele groep te selecteren. |
 
 ### Voorbeeldaanroep · tools/call
 
@@ -234,15 +234,15 @@ Resultaatvelden (indien van toepassing) · `current_drawdown` · `maximum_drawdo
 
 ## `get_exchange_rates`
 
-Lezen · agenttoegang inschakelen en de app ontgrendelen
+Lezen · Agenttoegang inschakelen en app ontgrendelen
 
-Toont wisselkoersen ten opzichte van de Amerikaanse dollar en de basisvaluta en identificeert hun bron. Geef een datum op om opgeslagen historische wisselkoersen op te halen.
+Geeft wisselkoersen per USD en in de basisvaluta terug met bronvermelding. Met een datum haal je opgeslagen koersen van die dag op.
 
 Resultaatvelden (indien van toepassing) · `units_per_usd` · `value_in_base_currency` · `base_currency`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
 | --- | --- | --- |
-| `date` | string Optioneel | Een afgelopen dag; de koersen van zijn dagelijkse record. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `date` | string Optioneel | Een datum in het verleden; gebruikt de wisselkoersen uit het dagoverzicht van die dag. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 
 ### Voorbeeldaanroep · tools/call
 
@@ -255,13 +255,13 @@ Resultaatvelden (indien van toepassing) · `units_per_usd` · `value_in_base_cur
 
 ## `get_fire`
 
-Lezen · agenttoegang inschakelen en de app ontgrendelen
+Lezen · Agenttoegang inschakelen en app ontgrendelen
 
-Het antwoord bevat FIRE aannames, reikwijdte, doelstelling, passief inkomen en voortgangsschattingen.
+Geeft FIRE-aannames, selectie, doelvermogen, passief inkomen en voortgangsschattingen terug.
 
 Resultaatvelden (indien van toepassing) · `settings` · `counted_scope` · `counted` · `passive_income`
 
-Deze tool gebruikt geen invoerparameters.
+Geen invoerparameters.
 
 ### Voorbeeldaanroep · tools/call
 
@@ -274,9 +274,9 @@ Deze tool gebruikt geen invoerparameters.
 
 ## `get_net_worth`
 
-Lezen · agenttoegang inschakelen en de app ontgrendelen
+Lezen · Agenttoegang inschakelen en app ontgrendelen
 
-Toont het nettovermogen, de bezittingen, de schulden, het aantal posities en het resultaat op posities met een vastgelegde aankoopwaarde.
+Geeft het nettovermogen, bezittingen, schulden, aantallen en het resultaat op posities met een vastgelegde aankoopwaarde terug.
 
 Resultaatvelden (indien van toepassing) · `net_worth` · `total_assets` · `total_liabilities` · `positions_with_cost` · `unrealized_gain` · `today_change`
 
@@ -297,24 +297,24 @@ Resultaatvelden (indien van toepassing) · `net_worth` · `total_assets` · `tot
 
 ## `get_performance`
 
-Lezen · agenttoegang inschakelen en de app ontgrendelen
+Lezen · Agenttoegang inschakelen en app ontgrendelen
 
-Toont de begin- en eindwaarderingen, de waardeverandering en het beleggingsrendement. Als historische gegevens onvoldoende zijn, kunnen sommige velden null zijn. Geef voor CUSTOM beide datums op.
+Geeft begin- en eindwaarden, waardeverandering en beleggingsrendement terug. Bij onvoldoende historie kunnen velden null zijn. Voor CUSTOM zijn beide datums verplicht.
 
 Resultaatvelden (indien van toepassing) · `scope` · `range` · `current_value` · `start_value` · `end_value` · `change`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
 | --- | --- | --- |
-| `range` | string Vereist | 1W, 1M, 3M, 6M en 1Y eindigen nu; MTD en YTD beginnen bij de maand of het jaar; ALL bestrijkt de hele geschiedenis; CUSTOM heeft start_date en end_date nodig. 1W · 1M · MTD · 3M · YTD · 6M · 1Y · ALL · CUSTOM |
+| `range` | string Verplicht | 1W, 1M, 3M, 6M en 1Y eindigen nu; MTD en YTD beginnen bij de maand of het jaar; ALL bestrijkt de hele geschiedenis; CUSTOM heeft start_date en end_date nodig. 1W · 1M · MTD · 3M · YTD · 6M · 1Y · ALL · CUSTOM |
 | `asset_id` | string Optioneel | Gebruikt wanneer scope = asset. |
 | `currency` | string Optioneel | ISO-valutacode om bedragen in te rapporteren. Standaard ingesteld op de basisvaluta van de gebruiker. |
-| `curve` | string Optioneel | Gebruik value (standaard) om de totale waarde van de geselecteerde posities te plotten. Gebruik earnings om de cumulatieve winst of verlies sinds de eerste dag weer te geven. value · earnings |
+| `curve` | string Optioneel | value (standaard) toont de waarde van de selectie; earnings toont de cumulatieve winst en het verlies vanaf de eerste dag, net als de P&L-grafiek. value · earnings |
 | `end_date` | string Optioneel | Laatste dag van een bereik van CUSTOM. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `include_points` | boolean Optioneel | Geef ook elk kaartpunt terug. Standaard ingesteld op false. |
-| `scope` | string Optioneel | De standaardwaarde is net_worth. Geef voor asset asset_id op voor een open of gesloten positie. Voor tag geeft u tag_group_id op. Om een enkele tag in die groep te selecteren, geeft u ook tag_id op. net_worth · total_assets · asset · tag |
+| `scope` | string Optioneel | De standaardwaarde is net_worth. Geef voor asset asset_id op voor een open of gesloten positie. Voor tag geeft je tag_group_id op. Om een enkele tag in die groep te selecteren, geeft je ook tag_id op. net_worth · total_assets · asset · tag |
 | `start_date` | string Optioneel | Eerste dag van een bereik van CUSTOM. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `tag_group_id` | string Optioneel | Gebruikt wanneer scope = tag. Haal de ID op met list_tags. |
-| `tag_id` | string Optioneel | Bij scope = tag specificeert u de ID van één tag in de groep of laat u dit veld weg om de hele groep te selecteren. |
+| `tag_id` | string Optioneel | Bij scope = tag specificeert je de ID van één tag in de groep of laat je dit veld weg om de hele groep te selecteren. |
 
 ### Voorbeeldaanroep · tools/call
 
@@ -330,16 +330,16 @@ Resultaatvelden (indien van toepassing) · `scope` · `range` · `current_value`
 
 ## `get_snapshot_detail`
 
-Lezen · agenttoegang inschakelen en de app ontgrendelen
+Lezen · Agenttoegang inschakelen en app ontgrendelen
 
-Toont de posities, uitstaande schulden en wisselkoersen in de geselecteerde momentopname, de bronnen van de prijzen en of de gegevens compleet zijn.
+Geeft posities, schulden, wisselkoersen, koersbronnen en volledigheid van één snapshot terug.
 
 Resultaatvelden (indien van toepassing) · `date` · `assets` · `liabilities` · `exchange_rates_to_usd` · `completeness`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
 | --- | --- | --- |
 | `currency` | string Optioneel | ISO-valutacode om bedragen in te rapporteren. Standaard ingesteld op de basisvaluta van de gebruiker. |
-| `date` | string Optioneel | Een dag; het dagelijkse record wordt gebruikt. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `date` | string Optioneel | Een datum; het dagoverzicht van die dag wordt gebruikt. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `snapshot_id` | string Optioneel | Een record van list_snapshot_records. |
 
 ### Voorbeeldaanroep · tools/call
@@ -355,9 +355,9 @@ Resultaatvelden (indien van toepassing) · `date` · `assets` · `liabilities` �
 
 ## `get_snapshots`
 
-Lezen · agenttoegang inschakelen en de app ontgrendelen
+Lezen · Agenttoegang inschakelen en app ontgrendelen
 
-Het antwoord bevat gedateerde vermogenswaarden, activa- en passivawaarden en het aantal brondagen. max_points controleert de bemonstering.
+Geeft gedateerde nettovermogens-, bezittingen- en schuldwaarden en het aantal brondagen terug. max_points beperkt het aantal teruggegeven datapunten.
 
 Resultaatvelden (indien van toepassing) · `currency` · `day_count` · `points`
 
@@ -381,9 +381,9 @@ Resultaatvelden (indien van toepassing) · `currency` · `day_count` · `points`
 
 ## `list_liabilities`
 
-Lezen · agenttoegang inschakelen en de app ontgrendelen
+Lezen · Agenttoegang inschakelen en app ontgrendelen
 
-Het antwoord bevat het totale aansprakelijkheidssaldo in de rapportagevaluta en individuele aansprakelijkheidsrecords.
+Geeft het totale schuldsaldo in de rapportagevaluta en de afzonderlijke schuldposten terug.
 
 Resultaatvelden (indien van toepassing) · `currency` · `total` · `liabilities`
 
@@ -402,9 +402,9 @@ Resultaatvelden (indien van toepassing) · `currency` · `total` · `liabilities
 
 ## `list_positions`
 
-Lezen · agenttoegang inschakelen en de app ontgrendelen
+Lezen · Agenttoegang inschakelen en app ontgrendelen
 
-Geeft een overzicht van open beleggingsposities en geldrekeningen met hun ID's, oorspronkelijke valuta, hoeveelheden, waarderingen, kosten, portefeuillegewichten en tags. Gebruik currency om de valuta voor rapportagebedragen te selecteren.
+Geeft openstaande posities en geldrekeningen terug met ID's, eigen valuta, aantallen, waarden, aankoopkosten, gewichten en tags. Met currency kies je de rapportagevaluta.
 
 Resultaatvelden (indien van toepassing) · `currency` · `as_of` · `positions`
 
@@ -426,9 +426,9 @@ Resultaatvelden (indien van toepassing) · `currency` · `as_of` · `positions`
 
 ## `list_snapshot_records`
 
-Lezen · agenttoegang inschakelen en de app ontgrendelen
+Lezen · Agenttoegang inschakelen en app ontgrendelen
 
-Het antwoord bevat gedateerde record-ID's en bronnen voor momentopnamedetails of verwijdering.
+Geeft gedateerde snapshot-ID's en bronnen terug voor detailweergave of verwijdering.
 
 Resultaatvelden (indien van toepassing) · `currency` · `records`
 
@@ -451,16 +451,16 @@ Resultaatvelden (indien van toepassing) · `currency` · `records`
 
 ## `set_base_currency`
 
-Schrijven · registratie toestaan en voorbeeld bevestigen
+Schrijven · vastleggen toestaan en voorvertoning bevestigen
 
-Deze tool toont een voorbeeld voordat de volgende wijziging wordt vastgelegd: het wijzigen van de rapportagevaluta van de portefeuille.
+Toont een voorvertoning voor het wijzigen van de rapportagevaluta van de portefeuille.
 
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
 | --- | --- | --- |
-| `currency` | string Vereist | ISO 4217 valutacode, zoals USD of CNY. |
-| `confirmation` | string Optioneel | De code uit de preview van deze tool. Laat het weg om het voorbeeld te krijgen. |
+| `currency` | string Verplicht | ISO 4217 valutacode, zoals USD of CNY. |
+| `confirmation` | string Optioneel | De bevestigingscode uit de voorvertoning van deze tool. Laat weg om eerst de voorvertoning op te vragen. |
 
 ### Voorbeeldaanroep · tools/call
 
@@ -475,9 +475,9 @@ Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` 
 
 ## `update_fire_settings`
 
-Schrijven · registratie toestaan en voorbeeld bevestigen
+Schrijven · vastleggen toestaan en voorvertoning bevestigen
 
-Deze tool toont een voorbeeld voordat de volgende wijziging wordt vastgelegd: een wijziging in FIRE aannames. Gebruik de jaarlijkse uitgaven in de basisvaluta en tarieven als breuken.
+Toont een voorvertoning van wijzigingen in de FIRE-aannames. Geef jaarlijkse uitgaven op in de basisvaluta en percentages als decimaal getal.
 
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
@@ -491,7 +491,7 @@ Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` 
 | `include_interest` | boolean Optioneel | Tel de rente op het termijndeposito van de volgende twaalf maanden als passief inkomen. |
 | `plan_to_age` | integer | null Optioneel | Streefleeftijd voor de financiële projectie. Het moet de huidige leeftijd overschrijden. |
 | `withdrawal_rate` | number Optioneel | Opnamepercentage als decimaal getal. De 4%-regel komt overeen met 0.04. Kies 0.03, 0.035, 0.04 of een eigen waarde. exclusiveMaximum = 1 / exclusiveMinimum = 0 |
-| `confirmation` | string Optioneel | De code uit de preview van deze tool. Laat het weg om het voorbeeld te krijgen. |
+| `confirmation` | string Optioneel | De bevestigingscode uit de voorvertoning van deze tool. Laat weg om eerst de voorvertoning op te vragen. |
 
 ### Voorbeeldaanroep · tools/call
 
@@ -505,9 +505,9 @@ Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` 
 }
 ````
 
-## Gerelateerde handleidingen
+## Gerelateerde gidsen
 
-- [Overzicht van MCP-tools](https://worthtrail.app/nl/mcp/tools/)
+- [WorthTrail MCP-toolreferentie](https://worthtrail.app/nl/mcp/tools/)
 - [Vermogen opvragen en beleggingstransacties vastleggen](https://worthtrail.app/nl/mcp/)
 - [Versiegeschiedenis](https://worthtrail.app/nl/changelog/)
 

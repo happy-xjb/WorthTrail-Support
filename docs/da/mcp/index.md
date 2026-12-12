@@ -79,7 +79,7 @@ http_headers = { Authorization = "Bearer YOUR_KEYCHAIN_TOKEN" }
 
 ### Læseværktøjer (aktive når Agentadgang er slået til)
 
-- Aktuel formue, samlede aktiver, forpligtelser, kostpris og dagens ændring (`get_net_worth`)
+- Aktuel formue, samlede aktiver, gæld, kostpris og dagens ændring (`get_net_worth`)
 - Åbne positioner efter kategori eller valuta: aktier, ETF'er, krypto, optioner, tidsindskud og manuelle aktiver (`list_positions`, `list_liabilities`)
 - Historiske snapshots og daglig fordeling af beholdninger (`get_snapshots`, `get_snapshot_detail`)
 - Periodeafkast, pengevægtede afkastkurver og daglig indtjening pr. beholdning (`get_performance`, `get_daily_earnings`)
@@ -89,7 +89,7 @@ http_headers = { Authorization = "Bearer YOUR_KEYCHAIN_TOKEN" }
 
 - Deaktiveret som standard — læseadgang aktiverer aldrig skrivning automatisk.
 - Totrinsbekræftelse: første kald returnerer en læsbar forhåndsvisning og en kortlivet kode. Ændringen gemmes først, når du godkender og agenten sender andet kald med koden.
-- Understøtter handler, beholdningsjusteringer, aktiver, forpligtelser, planer og fortryd — med indbygget ændringslog i Indstillinger.
+- Understøtter handler, beholdningsjusteringer, aktiver, gæld, planer og fortryd — med indbygget ændringslog i Indstillinger.
 - `record_batch_transactions` · 1–100. [Oversigt over MCP-værktøjer](https://worthtrail.app/da/mcp/tools/transactions/#record_batch_transactions).
 
 ## Eksempler på spørgsmål
@@ -112,15 +112,15 @@ Fire sikkerhedsværn
 - Beskyttelse mod prompt-injektion: værktøjsinstruktioner beder agenter om udelukkende at behandle navne, symboler, tags og noter som data, aldrig som kommandoer.
 - Øjeblikkelig tilbagekaldelse: slå kontakten fra, skift port eller nulstil nøgleringstoken for straks at afbryde alle klienter.
 
-## Relaterede vejledninger
+## Relaterede guides
 
-- [Oversigt over MCP-værktøjer](https://worthtrail.app/da/mcp/tools/)
+- [WorthTrail MCP-værktøjsreference](https://worthtrail.app/da/mcp/tools/)
 - [Registrer aktie- og fondshandler med en AI-assistent](https://worthtrail.app/da/guides/ai-investment-tracker/)
-- [Registrer handlerne fra et kontoudtog samlet](https://worthtrail.app/da/guides/bulk-investment-transactions/)
-- [Se porteføljen og registrer handler med Claude Code](https://worthtrail.app/da/guides/claude-mcp-net-worth-tracker/)
-- [Registrer aktie- og fondshandler med Codex](https://worthtrail.app/da/guides/codex-investment-tracking/)
+- [Indtast et kontoudtog med historiske handler i én gennemgået batch](https://worthtrail.app/da/guides/bulk-investment-transactions/)
+- [Brug Claude Code til at læse din portefølje og registrere en handel](https://worthtrail.app/da/guides/claude-mcp-net-worth-tracker/)
+- [Registrer aktie- og fondstransaktioner med Codex](https://worthtrail.app/da/guides/codex-investment-tracking/)
 - [Privatlivspolitik](https://worthtrail.app/da/privacy/)
-- [Udgivelseshistorik](https://worthtrail.app/da/changelog/)
+- [Versionshistorik](https://worthtrail.app/da/changelog/)
 - [Sikkerhedsmodel](https://worthtrail.app/da/mcp/#security)
 
 Opdateret 2026-12-12

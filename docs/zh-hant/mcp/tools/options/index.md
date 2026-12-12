@@ -36,7 +36,7 @@
 | `side` | string 可選 | 選擇權型別 call 或 put。未使用 result_id 時必填。 call · put |
 | `strike` | number 可選 | 每股行權價。未使用 result_id 時必填。 exclusiveMinimum = 0 |
 | `tags` | object 可選 | 標籤用「標籤組名稱或 ID → 標籤名稱或 ID」物件傳入。用 list_tags 查詢，用 save_tag_group 建立缺少的組或標籤。null 清除此組，省略的組保留原標籤。 additionalProperties = {"type": ["string", "null"]} |
-| `underlying` | string 可選 | 標的證券程式碼，例如 AMD。未使用 result_id 時必填。 maxLength = 30 / minLength = 1 |
+| `underlying` | string 可選 | 標的證券代碼，例如 AMD。未使用 result_id 時必填。 maxLength = 30 / minLength = 1 |
 | `confirmation` | string 可選 | 本工具預覽傳回的確認碼。首次請求預覽時省略。 |
 
 ### 呼叫範例 · tools/call
@@ -129,7 +129,7 @@
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
 | --- | --- | --- |
-| `underlying` | string 必填 | 標的證券程式碼，例如 AMD、KO 或 AAPL。 maxLength = 30 / minLength = 1 |
+| `underlying` | string 必填 | 標的證券代碼，例如 AMD、KO 或 AAPL。 maxLength = 30 / minLength = 1 |
 | `expiration` | string 可選 | 可選到期日 YYYY-MM-DD；省略時列出可用到期日及最近的選擇權鏈。 pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `max_strike` | number 可選 | 行權價上限。 minimum = 0 |
 | `min_strike` | number 可選 | 行權價下限。 minimum = 0 |

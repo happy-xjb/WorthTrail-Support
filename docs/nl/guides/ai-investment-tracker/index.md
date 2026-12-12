@@ -2,40 +2,40 @@
 
 # Aandelen- en fondstransacties vastleggen met een AI-assistent
 
-Vertel een verbonden assistent wat u heeft gekocht of verkocht. WorthTrail zoekt het effect op uw beleggingsdagboek en retourneert een voorbeeld. Jij beslist of je het opneemt. De resulterende holding bevindt zich naast uw contant geld, deposito's en schulden in nettowaarde.
+Vertel een gekoppelde assistent wat je hebt gekocht of verkocht. WorthTrail berekent het effect op je beleggingslogboek en toont een voorvertoning. Jij beslist of de transactie wordt vastgelegd. De bijgewerkte positie verschijnt naast je geldrekeningen, spaardeposito's en schulden in je nettovermogen.
 
-## Begin met de handelsbevestiging
+## Begin bij het transactieoverzicht
 
-Voor een aandelenaankoop heeft u de investeringspositie, de handelsdatum en het aantal aandelen nodig. Voeg de vulprijs en commissie toe om de kosten bij te houden. Voor een beleggingsfonds gebruikt u de bevestigde eenheden en handelt u NAV op de bevestiging. Een bedrag dat alleen van uw bank wordt afgeschreven, kan kosten inhouden of een bestelling dekken die nog in afwachting is van toewijzing.
+Voor een aandelenaankoop heb je de positie, transactiedatum en het aantal stukken nodig. Neem ook de uitvoeringskoers en transactiekosten mee om je aankoopwaarde bij te houden. Gebruik voor een beleggingsfonds de bevestigde participaties en de uitvoerings-NAV op de bevestiging. Alleen een afgeschreven bankbedrag kan al kosten bevatten of horen bij een order die nog wordt toegewezen.
 
-## Van een zin tot een opgenomen transactie
+## Van één zin naar een vastgelegde transactie
 
-- Schakel Agenttoegang in WorthTrail in en verbind uw client. Vraag het om posities te vermelden. Zorg dat het symbool, de valuta en de accounttag overeenkomen. Als dit een nieuwe holding is, bepaal dan eerst de openingspositie.
-- Voor een bestaande USD positie kunt u "Registreer mijn aankoop van 10 aandelen in juni 2 voor $125, met een commissie van $1. Laat me eerst het voorbeeld zien." De agent gebruikt `record_buy` met uw holding-ID, hoeveelheid, prijs, vergoeding en datum. Een gekoppelde geldrekening moet in USD staan.
-- Controleer de 10-aandeelverhoging en de vergoeding. Bij gewone aandelen en gekoppelde afwikkeling bedraagt de kasuitstroom $1,251. Goedkeuren in het gesprek. De clienttoepassing herhaalt de oproep met de bevestigingscode. Controleer de invoer met `list_transactions`.
+- Schakel Agenttoegang in WorthTrail in en verbind je client. Laat de assistent je posities opvragen en controleer symbool, valuta en rekeningtag. Gaat het om een nieuwe belegging, leg dan eerst de beginpositie aan.
+- Voor een bestaande USD-positie kun je vragen: „Leg mijn aankoop van 2 juni vast: 10 aandelen tegen $125, met $1 transactiekosten. Laat eerst de voorvertoning zien.” De agent roept `record_buy` aan met je positie-ID, aantal, koers, kosten en datum. Een gekoppelde geldrekening moet in USD luiden.
+- Controleer de toename van 10 aandelen en de kosten. Bij gewone aandelen met gekoppelde afwikkeling bedraagt de uitgaande geldstroom $1.251. Keur de boeking goed in het gesprek, waarna de client de aanroep herhaalt met de bevestigingscode. Controleer de boeking met `list_transactions`.
 
-## Een aankoop van fondseenheden en aflossing
+## Aankoop en verkoop van een beleggingsfonds
 
-Voor een bestaand CNY fonds wordt 'Abonneer je op 800 bevestigde eenheden op NAV 1.25, met een vergoeding van ¥2' toegewezen aan `record_buy`. “Wissel 300 eenheden in op NAV 1.30, vergoeding ¥1” wordt toegewezen aan `record_sell`. Geef de daadwerkelijke uitvoeringsdata op. Bekijk deze afzonderlijk of vraag om één batchvoorbeeld. Voor verkoop zijn voldoende eenheden vereist op de handelsdatum.
+Voor een bestaand CNY-fonds wordt „Koop 800 bevestigde participaties tegen een NAV van 1,25 met ¥2 kosten” omgezet naar `record_buy`. „Verkoop 300 participaties tegen een NAV van 1,30, kosten ¥1” wordt `record_sell`. Geef steeds de werkelijke uitvoeringsdatum op. Je kunt beide los controleren of één gezamenlijke batchvoorvertoning opvragen. Voor een verkoop moet je op de transactiedatum voldoende participaties in bezit hebben.
 
 ## Veelgestelde vragen
 
-### Kan mijn assistent een screenshot lezen?
+### Kan mijn assistent een schermafbeelding uitlezen?
 
-Dat is afhankelijk van de clienttoepassing en het bestandsformaat. Vraag het om een concepttabel uit te pakken en onleesbare velden te markeren. WorthTrail MCP ontvangt gestructureerde argumenten. De afzonderlijke screenshot-importeur op het apparaat van de app maakt holdings aan.
+Dat hangt af van de client en het bestandsformaat. Laat de assistent een concepttabel maken en onleesbare velden markeren. WorthTrail MCP ontvangt gestructureerde parameters. Voor het rechtstreeks aanmaken van posities heeft de app een eigen lokale schermafbeelding-import op het apparaat.
 
-### Plaatst het een live bestelling?
+### Wordt er een echte beursorder geplaatst?
 
-Nee. Door de wijziging wordt uw persoonlijk grootboek bijgewerkt. Citaten kunnen onafhankelijk worden vernieuwd. Een makelaarsaanmelding en een orderrouteringsverbinding vallen buiten deze workflow.
+Nee. De wijziging werkt uitsluitend je persoonlijke logboek bij. Koersen worden onafhankelijk ververst. Brokerinloggegevens en orderroutering vallen buiten deze werkwijze.
 
-Native transactiebatches zijn in 1.4.64 op de Mac aangekomen. iPhone en iPad LAN-sessies zijn aangekomen in 1.4.65. Regels gecontroleerd aan de hand van 1.4.69.
+Native transactiebatches verschenen op de Mac in 1.4.64; LAN-sessies op iPhone en iPad volgden in 1.4.65. Regels gecontroleerd voor 1.4.69.
 
-## Gerelateerde handleidingen
+## Gerelateerde gidsen
 
 - [Vermogen opvragen en beleggingstransacties vastleggen](https://worthtrail.app/nl/mcp/)
-- [Transacties uit een rekeningoverzicht in één keer invoeren](https://worthtrail.app/nl/guides/bulk-investment-transactions/)
-- [Veranderingen in posities en rendement verklaren](https://worthtrail.app/nl/guides/investment-performance/)
-- [Beleggingstransacties en geldmutaties](https://worthtrail.app/nl/mcp/tools/transactions/)
+- [Een afschrift met historische transacties in één gecontroleerde batch vastleggen](https://worthtrail.app/nl/guides/bulk-investment-transactions/)
+- [Begrijp wat je posities en rendement heeft veranderd](https://worthtrail.app/nl/guides/investment-performance/)
+- [Beleggingstransacties en geldrekeningen](https://worthtrail.app/nl/mcp/tools/transactions/)
 - [Versiegeschiedenis](https://worthtrail.app/nl/changelog/)
 
 [Download in de App Store](https://apps.apple.com/app/id6777620163)

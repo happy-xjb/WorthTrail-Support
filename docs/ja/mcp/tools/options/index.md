@@ -60,14 +60,14 @@
 
 書き込み · 記録権限とプレビュー確認が必要
 
-権利割当・権利行使、原資産の受渡、任意の現金決済をプレビューします。原資産と契約方向を一致させてください。
+権利割当・権利行使、原資産の受渡、任意の現金口座と連携した決済をプレビューします。原資産と契約方向を一致させてください。
 
 戻り値フィールド（該当分） · `status` · `preview` · `change_id` · `can_undo`
 
 | 引数 | 型と必須区分 | 意味・既定値・制約 |
 | --- | --- | --- |
 | `asset_id` | string 必須 | list_positions から取得した未決済オプション建玉。 |
-| `adjust_stock_cost_by_premium` | boolean 任意 | 株式取得時にオプションの純プレミアムを株式取得原価へ組み入れ（IBKR 方式）、オプション実現損益を 0 にします。既定は true。 |
+| `adjust_stock_cost_by_premium` | boolean 任意 | 株式取得時にオプションの純プレミアムを株式取得金額へ組み入れ（IBKR 方式）、オプション実現損益を 0 にします。既定は true。 |
 | `cash_account_id` | string 任意 | 株式取得代金の支払いまたは売却代金の受取に使う同通貨の任意現金口座。 |
 | `create_manual_underlying` | boolean 任意 | underlying_asset_id や underlying_result_id なしで株式を取得する際、true で手動評価株ポジションを作成します。既定は false。 |
 | `date` | string 任意 | 発生日時。ISO 8601（オフセットなしは端末ローカル時刻）または YYYY-MM-DD（当日正午）。既定は現在時刻、未来日時は不可。 |
@@ -121,7 +121,7 @@
 
 ## `search_option_chain`
 
-読み取り · Agent Access 有効・アプリロック解除時
+読み取り · エージェントアクセス 有効・アプリロック解除時
 
 原資産のオプション満期日と一致する契約を検索結果 ID 付きで返します。
 

@@ -2,9 +2,9 @@
 
 # Salkku, tuotto ja tilannekuvat
 
-Salkku, tuotto ja tilannekuvat. Käyttöoikeudet, parametrit, tulokset ja esimerkkikutsut. Tarkistettu versiolle v1.4.69. Lue [käyttöoikeuksia, vastauksia, virheitä ja uudelleenyrityksiä koskevat ohjeet](https://worthtrail.app/fi/mcp/tools/#protocol).
+Salkku, tuotto ja tilannekuvat: käyttöoikeudet, parametrit, tulokset ja esimerkkikutsut. Tarkistettu versiolle v1.4.69. Lue [yhteiset säännöt käyttöoikeuksille, vastauksille, virheille ja uudelleenyrityksille](https://worthtrail.app/fi/mcp/tools/#protocol).
 
-## Tämän sivun työkalut
+## Työkalut tällä sivulla
 
 - [`create_snapshot`](https://worthtrail.app/fi/mcp/tools/portfolio/#create_snapshot)
 - [`delete_snapshots`](https://worthtrail.app/fi/mcp/tools/portfolio/#delete_snapshots)
@@ -30,11 +30,11 @@ Salkku, tuotto ja tilannekuvat. Käyttöoikeudet, parametrit, tulokset ja esimer
 
 Kirjoitus · salli kirjaaminen ja vahvista esikatselu
 
-Tämä työkalu näyttää esikatselun, ennen kuin se tallentaa seuraavan muutoksen: tallennetaan tämän päivän manuaalinen tilannekuva, korvataan aikaisempi manuaalinen tietue tälle päivälle.
+Esikatselee tämän päivän manuaalisen tilannekuvan tallentamisen ja korvaa mahdollisen aiemman saman päivän manuaalisen tilannekuvan.
 
 Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
+| Parametri | Tyyppi ja pakollisuus | Merkitys, oletusarvot ja rajoitukset |
 | --- | --- | --- |
 | `confirmation` | string Valinnainen | Koodi tämän työkalun esikatselusta. Jätä se pois saadaksesi esikatselun. |
 
@@ -51,11 +51,11 @@ Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_u
 
 Kirjoitus · salli kirjaaminen ja vahvista esikatselu
 
-Tämä työkalu näyttää esikatselun, ennen kuin se tallentaa seuraavan muutoksen: poistaminen tilannekuvatunnuksilla. Sitä ei voi kumota. Automaattinen historia voidaan täyttää.
+Esikatselee tilannekuvien poistamisen tunnisteiden perusteella. Toimintoa ei voi kumota; automaattinen historia voi täyttyä uudelleen.
 
 Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
+| Parametri | Tyyppi ja pakollisuus | Merkitys, oletusarvot ja rajoitukset |
 | --- | --- | --- |
 | `snapshot_ids` | array[string] Pakollinen | Tunnukset alkaen list_snapshot_records. maxItems = 500 / minItems = 1 |
 | `confirmation` | string Valinnainen | Koodi tämän työkalun esikatselusta. Jätä se pois saadaksesi esikatselun. |
@@ -75,13 +75,13 @@ Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_u
 
 ## `get_allocation`
 
-Luku · ota agenttien käyttöoikeus käyttöön ja avaa sovelluksen lukitus
+Luku · Agenttien käyttöoikeus päällä ja sovellus avattu
 
-Vastaus sisältää jäsenvarat ja velat, nettoarvon ja painot jokaiselle ryhmän tunnisteelle, mukaan lukien merkitsemättömät kohteet.
+Palauttaa varat, velat, nettoarvon ja painot jokaiselle ryhmän tunnisteelle, mukaan lukien tunnisteettomat kohteet.
 
 Tuloskentät (soveltuvin osin) · `tag_group` · `total_assets` · `groups`
 
-| Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
+| Parametri | Tyyppi ja pakollisuus | Merkitys, oletusarvot ja rajoitukset |
 | --- | --- | --- |
 | `tag_group_id` | string Pakollinen | Alkaen list_tags. |
 | `currency` | string Valinnainen | ISO-valuuttakoodi summien raportointiin. Oletusarvo on käyttäjän perusvaluutta. |
@@ -99,13 +99,13 @@ Tuloskentät (soveltuvin osin) · `tag_group` · `total_assets` · `groups`
 
 ## `get_asset_history`
 
-Luku · ota agenttien käyttöoikeus käyttöön ja avaa sovelluksen lukitus
+Luku · Agenttien käyttöoikeus päällä ja sovellus avattu
 
-Vastaus sisältää päivätyt määrät, hinnat, kustannukset, arvon ja odottavat osingot avoimesta, suljetusta tai poistetusta omaisuudesta.
+Palauttaa päivätyt määrät, hinnat, hankintamenot, arvot ja odottavat osingot avoimelle, suljetulle tai poistetulle omaisuuserälle.
 
 Tuloskentät (soveltuvin osin) · `asset_id` · `days` · `next_offset`
 
-| Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
+| Parametri | Tyyppi ja pakollisuus | Merkitys, oletusarvot ja rajoitukset |
 | --- | --- | --- |
 | `asset_id` | string Pakollinen | list_positions, list_closed_positions tai tilannekuva. |
 | `currency` | string Valinnainen | ISO-valuuttakoodi summien raportointiin. Oletusarvo on käyttäjän perusvaluutta. |
@@ -128,13 +128,13 @@ Tuloskentät (soveltuvin osin) · `asset_id` · `days` · `next_offset`
 
 ## `get_cost_basis`
 
-Luku · ota agenttien käyttöoikeus käyttöön ja avaa sovelluksen lukitus
+Luku · Agenttien käyttöoikeus päällä ja sovellus avattu
 
-Luetteloi positioiden kustannukset ja markkina-arvot kirjatuilla ostokustannuksilla, niiden realisoituneet ja realisoitumattomat voitot tai tappiot sekä suljetuista positioista saadut voitot tai tappiot.
+Listaa hankintamenolliset omistukset, niiden hankintamenon, markkina-arvon, toteutuneet ja realisoitumattomat tulokset sekä suljettujen omistusten tulokset.
 
 Tuloskentät (soveltuvin osin) · `holdings` · `cost_basis` · `unrealized_gain` · `closed_positions_realized_gain`
 
-| Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
+| Parametri | Tyyppi ja pakollisuus | Merkitys, oletusarvot ja rajoitukset |
 | --- | --- | --- |
 | `currency` | string Valinnainen | ISO-valuuttakoodi summien raportointiin. Oletusarvo on käyttäjän perusvaluutta. |
 
@@ -149,13 +149,13 @@ Tuloskentät (soveltuvin osin) · `holdings` · `cost_basis` · `unrealized_gain
 
 ## `get_daily_earnings`
 
-Luku · ota agenttien käyttöoikeus käyttöön ja avaa sovelluksen lukitus
+Luku · Agenttien käyttöoikeus päällä ja sovellus avattu
 
-Vastaus sisältää kalenterijaksot tuloineen, tuoton ja loppuarvon, mukaan lukien valinnaisesti maksut.
+Palauttaa kalenterijaksot tuottoineen ja loppuarvoineen, valinnaisesti eriteltynä kunkin omaisuuserän ja velan vaikutuksen mukaan.
 
 Tuloskentät (soveltuvin osin) · `period` · `scope` · `periods` · `next_offset`
 
-| Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
+| Parametri | Tyyppi ja pakollisuus | Merkitys, oletusarvot ja rajoitukset |
 | --- | --- | --- |
 | `asset_id` | string Valinnainen | Käytetään, kun scope = asset. |
 | `currency` | string Valinnainen | ISO-valuuttakoodi summien raportointiin. Oletusarvo on käyttäjän perusvaluutta. |
@@ -184,13 +184,13 @@ Tuloskentät (soveltuvin osin) · `period` · `scope` · `periods` · `next_offs
 
 ## `get_data_status`
 
-Luku · ota agenttien käyttöoikeus käyttöön ja avaa sovelluksen lukitus
+Luku · Agenttien käyttöoikeus päällä ja sovellus avattu
 
-Näyttää markkinahintojen tilan, käytössä olevat markkinatietolähteet, aukot historiallisissa tiedoissa ja edistymisen näiden aukkojen täyttämisessä.
+Palauttaa kurssitilan, käytössä olevat lähteet, historiapuutteet ja täydennyksen etenemisen.
 
 Tuloskentät (soveltuvin osin) · `quotes` · `incomplete_history_days` · `price_history_gaps`
 
-Tämä työkalu ei ota syöttöparametreja.
+Ei syöteparametreja.
 
 ### Esimerkkikutsu · tools/call
 
@@ -203,19 +203,19 @@ Tämä työkalu ei ota syöttöparametreja.
 
 ## `get_drawdown`
 
-Luku · ota agenttien käyttöoikeus käyttöön ja avaa sovelluksen lukitus
+Luku · Agenttien käyttöoikeus päällä ja sovellus avattu
 
-Näyttää kunkin laskun nykyisen ja suurimman noston sekä huippu-, pohja- ja palautumispäivämäärät.
+Palauttaa nykyisen ja suurimman laskun (drawdown) sekä laskujaksot huippu-, pohja- ja palautumispäivineen.
 
 Tuloskentät (soveltuvin osin) · `current_drawdown` · `maximum_drawdown` · `declines`
 
-| Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
+| Parametri | Tyyppi ja pakollisuus | Merkitys, oletusarvot ja rajoitukset |
 | --- | --- | --- |
 | `range` | string Pakollinen | 1W, 1M, 3M, 6M ja 1Y päättyvät nyt; MTD ja YTD alkavat kuukaudesta tai vuodesta; ALL kattaa koko historian; CUSTOM tarvitsee start_date ja end_date. 1W · 1M · MTD · 3M · YTD · 6M · 1Y · ALL · CUSTOM |
 | `asset_id` | string Valinnainen | Käytetään, kun scope = asset. |
 | `currency` | string Valinnainen | ISO-valuuttakoodi summien raportointiin. Oletusarvo on käyttäjän perusvaluutta. |
 | `end_date` | string Valinnainen | Viimeinen päivä CUSTOM-alueella. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
-| `include_points` | boolean Valinnainen | Palauta myös jokaisen päivän nosto. Oletusarvo on false. |
+| `include_points` | boolean Valinnainen | Palauta myös päivittäinen lasku (drawdown). Oletuksena false. |
 | `scope` | string Valinnainen | Oletusarvo on net_worth. Jos asset, anna asset_id avoimelle tai kiinni-asennosta. Kohdalle tag anna tag_group_id. Jos haluat valita yksittäisen tunnisteen kyseisestä ryhmästä, anna myös tag_id. net_worth · total_assets · asset · tag |
 | `start_date` | string Valinnainen | Ensimmäinen päivä CUSTOM-alueella. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `tag_group_id` | string Valinnainen | Käytetään, kun scope = tag. Hae tunnus painamalla list_tags. |
@@ -234,15 +234,15 @@ Tuloskentät (soveltuvin osin) · `current_drawdown` · `maximum_drawdown` · `d
 
 ## `get_exchange_rates`
 
-Luku · ota agenttien käyttöoikeus käyttöön ja avaa sovelluksen lukitus
+Luku · Agenttien käyttöoikeus päällä ja sovellus avattu
 
-Näyttää vaihtokurssit suhteessa Yhdysvaltain dollariin ja perusvaluuttaan ja tunnistaa niiden lähteen. Määritä päivämäärä, jolloin tallennetut historialliset valuuttakurssit haetaan.
+Palauttaa valuuttakurssit USD:ta kohden ja perusvaluutassa lähdetietoineen. Päivämäärällä haet tallennetut historialliset kurssit.
 
 Tuloskentät (soveltuvin osin) · `units_per_usd` · `value_in_base_currency` · `base_currency`
 
-| Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
+| Parametri | Tyyppi ja pakollisuus | Merkitys, oletusarvot ja rajoitukset |
 | --- | --- | --- |
-| `date` | string Valinnainen | Mennyt päivä; sen päivittäisen ennätyksen hinnat. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `date` | string Valinnainen | Mennyt päivä; käyttää kyseisen päivän päiväkohtaisen kirjauksen valuuttakursseja. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 
 ### Esimerkkikutsu · tools/call
 
@@ -255,13 +255,13 @@ Tuloskentät (soveltuvin osin) · `units_per_usd` · `value_in_base_currency` ·
 
 ## `get_fire`
 
-Luku · ota agenttien käyttöoikeus käyttöön ja avaa sovelluksen lukitus
+Luku · Agenttien käyttöoikeus päällä ja sovellus avattu
 
-Vastaus sisältää FIRE olettamusta, laajuuden, tavoitteen, passiivisen tulon ja edistymisarviot.
+Palauttaa FIRE-oletukset, rajauksen, tavoitteen, passiivisen tulon ja edistymisarviot.
 
 Tuloskentät (soveltuvin osin) · `settings` · `counted_scope` · `counted` · `passive_income`
 
-Tämä työkalu ei ota syöttöparametreja.
+Ei syöteparametreja.
 
 ### Esimerkkikutsu · tools/call
 
@@ -274,13 +274,13 @@ Tämä työkalu ei ota syöttöparametreja.
 
 ## `get_net_worth`
 
-Luku · ota agenttien käyttöoikeus käyttöön ja avaa sovelluksen lukitus
+Luku · Agenttien käyttöoikeus päällä ja sovellus avattu
 
-Näyttää nettovarallisuuden, varat, velat, omistusten lukumäärän sekä voiton tai tappion niistä omistuksista, joiden hankintameno on kirjattu.
+Palauttaa nettovarallisuuden, varat, velat, omistusten määrän sekä voitot ja tappiot omistuksista, joilla on kirjattu hankintameno.
 
 Tuloskentät (soveltuvin osin) · `net_worth` · `total_assets` · `total_liabilities` · `positions_with_cost` · `unrealized_gain` · `today_change`
 
-| Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
+| Parametri | Tyyppi ja pakollisuus | Merkitys, oletusarvot ja rajoitukset |
 | --- | --- | --- |
 | `currency` | string Valinnainen | ISO-valuuttakoodi summien raportointiin. Oletusarvo on käyttäjän perusvaluutta. |
 
@@ -297,18 +297,18 @@ Tuloskentät (soveltuvin osin) · `net_worth` · `total_assets` · `total_liabil
 
 ## `get_performance`
 
-Luku · ota agenttien käyttöoikeus käyttöön ja avaa sovelluksen lukitus
+Luku · Agenttien käyttöoikeus päällä ja sovellus avattu
 
-Näyttää aloitus- ja loppuarvon, arvonmuutoksen ja sijoitetun pääoman tuoton. Jos historiatiedot eivät riitä, jotkin kentät voivat olla null. Kohdalle CUSTOM määritä molemmat päivämäärät.
+Palauttaa alku- ja loppuarvot, arvonmuutoksen ja sijoitustuoton. Jos historiaa ei ole riittävästi, osa kentistä voi olla null. CUSTOM edellyttää molempia päivämääriä.
 
 Tuloskentät (soveltuvin osin) · `scope` · `range` · `current_value` · `start_value` · `end_value` · `change`
 
-| Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
+| Parametri | Tyyppi ja pakollisuus | Merkitys, oletusarvot ja rajoitukset |
 | --- | --- | --- |
 | `range` | string Pakollinen | 1W, 1M, 3M, 6M ja 1Y päättyvät nyt; MTD ja YTD alkavat kuukaudesta tai vuodesta; ALL kattaa koko historian; CUSTOM tarvitsee start_date ja end_date. 1W · 1M · MTD · 3M · YTD · 6M · 1Y · ALL · CUSTOM |
 | `asset_id` | string Valinnainen | Käytetään, kun scope = asset. |
 | `currency` | string Valinnainen | ISO-valuuttakoodi summien raportointiin. Oletusarvo on käyttäjän perusvaluutta. |
-| `curve` | string Valinnainen | Käytä value (oletus) piirtääksesi valittujen paikkojen kokonaisarvon. Käytä earnings kuvaamaan kumulatiivista voittoa tai tappiota ensimmäisestä päivästä lähtien. value · earnings |
+| `curve` | string Valinnainen | value (oletus) piirtää rajauksen arvon; earnings piirtää kumulatiivisen voiton ja tappion ensimmäisestä päivästä alkaen kuten P&L-kaavio. value · earnings |
 | `end_date` | string Valinnainen | Viimeinen päivä CUSTOM-alueella. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `include_points` | boolean Valinnainen | Palauta myös jokainen karttapiste. Oletusarvo on false. |
 | `scope` | string Valinnainen | Oletusarvo on net_worth. Jos asset, anna asset_id avoimelle tai kiinni-asennosta. Kohdalle tag anna tag_group_id. Jos haluat valita yksittäisen tunnisteen kyseisestä ryhmästä, anna myös tag_id. net_worth · total_assets · asset · tag |
@@ -330,16 +330,16 @@ Tuloskentät (soveltuvin osin) · `scope` · `range` · `current_value` · `star
 
 ## `get_snapshot_detail`
 
-Luku · ota agenttien käyttöoikeus käyttöön ja avaa sovelluksen lukitus
+Luku · Agenttien käyttöoikeus päällä ja sovellus avattu
 
-Näyttää positiot, velat ja valuuttakurssit valitussa tilannekuvassa, sen hintojen lähteet ja ovatko tiedot täydellisiä.
+Palauttaa yksittäisen tilannekuvan omistukset, velat, valuuttakurssit, hintalähteet ja tietojen kattavuuden.
 
 Tuloskentät (soveltuvin osin) · `date` · `assets` · `liabilities` · `exchange_rates_to_usd` · `completeness`
 
-| Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
+| Parametri | Tyyppi ja pakollisuus | Merkitys, oletusarvot ja rajoitukset |
 | --- | --- | --- |
 | `currency` | string Valinnainen | ISO-valuuttakoodi summien raportointiin. Oletusarvo on käyttäjän perusvaluutta. |
-| `date` | string Valinnainen | päivä; sen päivittäistä ennätystä käytetään. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `date` | string Valinnainen | Päivämäärä; käytetään kyseisen päivän päiväkohtaista kirjausta. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `snapshot_id` | string Valinnainen | Tietue kohteesta list_snapshot_records. |
 
 ### Esimerkkikutsu · tools/call
@@ -355,13 +355,13 @@ Tuloskentät (soveltuvin osin) · `date` · `assets` · `liabilities` · `exchan
 
 ## `get_snapshots`
 
-Luku · ota agenttien käyttöoikeus käyttöön ja avaa sovelluksen lukitus
+Luku · Agenttien käyttöoikeus päällä ja sovellus avattu
 
-Vastaus sisältää päivätyn nettovarallisuuden, varojen ja velkojen arvot sekä lähdepäivämäärän. max_points ohjaa näytteenottoa.
+Palauttaa päivätyt nettovarallisuus-, vara- ja velka-arvot sekä lähdepäivien määrän. max_points rajoittaa palautettujen datapisteiden määrää.
 
 Tuloskentät (soveltuvin osin) · `currency` · `day_count` · `points`
 
-| Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
+| Parametri | Tyyppi ja pakollisuus | Merkitys, oletusarvot ja rajoitukset |
 | --- | --- | --- |
 | `currency` | string Valinnainen | ISO-valuuttakoodi summien raportointiin. Oletusarvo on käyttäjän perusvaluutta. |
 | `end_date` | string Valinnainen | Viimeinen päivä, mukaan lukien. Oletusarvo tähän päivään. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -381,13 +381,13 @@ Tuloskentät (soveltuvin osin) · `currency` · `day_count` · `points`
 
 ## `list_liabilities`
 
-Luku · ota agenttien käyttöoikeus käyttöön ja avaa sovelluksen lukitus
+Luku · Agenttien käyttöoikeus päällä ja sovellus avattu
 
-Vastaus sisältää kokonaisvastuun raportointivaluutassa ja yksittäiset vastuutietueet.
+Palauttaa velkojen kokonaissaldon raportointivaluutassa sekä yksittäiset velkatiedot.
 
 Tuloskentät (soveltuvin osin) · `currency` · `total` · `liabilities`
 
-| Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
+| Parametri | Tyyppi ja pakollisuus | Merkitys, oletusarvot ja rajoitukset |
 | --- | --- | --- |
 | `currency` | string Valinnainen | ISO-valuuttakoodi summien raportointiin. Oletusarvo on käyttäjän perusvaluutta. |
 
@@ -402,13 +402,13 @@ Tuloskentät (soveltuvin osin) · `currency` · `total` · `liabilities`
 
 ## `list_positions`
 
-Luku · ota agenttien käyttöoikeus käyttöön ja avaa sovelluksen lukitus
+Luku · Agenttien käyttöoikeus päällä ja sovellus avattu
 
-Luetteloi avoimet sijoituspositiot ja kassatilit niiden tunnuksilla, alkuperäisillä valuutoilla, määrillä, arvostuksella, kustannuksilla, salkun painoilla ja tunnisteilla. Käytä currency valitaksesi valuuttojen raportointiin.
+Listaa avoimet omistukset ja kassatilit tunnisteineen, alkuperäisvaluuttoineen, määrineen, arvoineen, hankintamenoineen, painoineen ja tunnisteineen. Parametri currency määrittää raportointivaluutan.
 
 Tuloskentät (soveltuvin osin) · `currency` · `as_of` · `positions`
 
-| Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
+| Parametri | Tyyppi ja pakollisuus | Merkitys, oletusarvot ja rajoitukset |
 | --- | --- | --- |
 | `category` | string Valinnainen | Vain tämän kategorian paikat. `custom` kattaa käteisen, talletukset ja käsin arvostetut varat. stock · bond · option · future · fund · crypto · custom |
 | `currency` | string Valinnainen | ISO-valuuttakoodi summien raportointiin. Oletusarvo on käyttäjän perusvaluutta. |
@@ -426,13 +426,13 @@ Tuloskentät (soveltuvin osin) · `currency` · `as_of` · `positions`
 
 ## `list_snapshot_records`
 
-Luku · ota agenttien käyttöoikeus käyttöön ja avaa sovelluksen lukitus
+Luku · Agenttien käyttöoikeus päällä ja sovellus avattu
 
-Vastaus sisältää päivättyjä tietuetunnisteita ja lähteitä tilannekuvan yksityiskohtia tai poistamista varten.
+Listaa päivättyjen tilannekuvien tunnisteet ja lähteet tarkastelua tai poistoa varten.
 
 Tuloskentät (soveltuvin osin) · `currency` · `records`
 
-| Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
+| Parametri | Tyyppi ja pakollisuus | Merkitys, oletusarvot ja rajoitukset |
 | --- | --- | --- |
 | `end_date` | string Valinnainen | Viimeinen päivä, YYYY-MM-DD. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `limit` | integer Valinnainen | Oletusarvo on 100. maximum = 500 / minimum = 1 |
@@ -453,11 +453,11 @@ Tuloskentät (soveltuvin osin) · `currency` · `records`
 
 Kirjoitus · salli kirjaaminen ja vahvista esikatselu
 
-Tämä työkalu näyttää esikatselun, ennen kuin se tallentaa seuraavan muutoksen: salkun raportointivaluutan vaihtaminen.
+Esikatselee salkun raportointivaluutan vaihtamisen.
 
 Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
+| Parametri | Tyyppi ja pakollisuus | Merkitys, oletusarvot ja rajoitukset |
 | --- | --- | --- |
 | `currency` | string Pakollinen | ISO 4217 valuuttakoodi, kuten USD tai CNY. |
 | `confirmation` | string Valinnainen | Koodi tämän työkalun esikatselusta. Jätä se pois saadaksesi esikatselun. |
@@ -477,15 +477,15 @@ Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_u
 
 Kirjoitus · salli kirjaaminen ja vahvista esikatselu
 
-Tämä työkalu näyttää esikatselun, ennen kuin se tallentaa seuraavan muutoksen: muutos FIRE-oletuksiin. Käytä vuosikuluja perusvaluutassa ja kursseja murto-osina.
+Esikatselee FIRE-oletusten muutoksen. Anna vuosimenot perusvaluutassa ja prosenttiosuudet desimaalilukuina.
 
 Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
+| Parametri | Tyyppi ja pakollisuus | Merkitys, oletusarvot ja rajoitukset |
 | --- | --- | --- |
 | `annual_contribution` | number | null Valinnainen | Lisätään vuosittain perusvaluutassa; null on automaattinen (mitä on tullut ulkopuolelta viimeisen 12 kuukauden aikana). minimum = 0 |
 | `annual_spending` | number Valinnainen | Vuosikulutus perusvaluutassa. exclusiveMinimum = 0 |
-| `birth_year` | integer | null Valinnainen | Suunnittele numerolla plan_to_age kyseiseen ikään; molemmat null suunnitella pelkän nostosuhteen perusteella. |
+| `birth_year` | integer | null Valinnainen | Yhdessä parametrin plan_to_age kanssa suunnittelee kyseiseen ikään asti; jos molemmat ovat null, suunnittelu perustuu pelkästään nostoasteeseen. |
 | `expected_return` | number Valinnainen | Vuosituotto murto-osana, vain ennusteelle. exclusiveMinimum = -1 / maximum = 1 |
 | `include_dividends` | boolean Valinnainen | Laske seuraavan kahdentoista kuukauden osingot passiivisiksi tuloiksi. |
 | `include_interest` | boolean Valinnainen | Laske seuraavat 12 kuukauden määräaikaistalletuskorot passiivisiksi tuloiksi. |
@@ -505,9 +505,9 @@ Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_u
 }
 ````
 
-## Aiheeseen liittyvät oppaat
+## Liittyvät oppaat
 
-- [MCP-työkalujen viiteopas](https://worthtrail.app/fi/mcp/tools/)
+- [WorthTrail MCP -työkalureferenssi](https://worthtrail.app/fi/mcp/tools/)
 - [Tarkista varallisuus ja kirjaa sijoitustapahtumat](https://worthtrail.app/fi/mcp/)
 - [Versiohistoria](https://worthtrail.app/fi/changelog/)
 

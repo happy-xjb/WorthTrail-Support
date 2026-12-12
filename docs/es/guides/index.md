@@ -6,13 +6,13 @@ Aprende a registrar inversiones, revisar la rentabilidad y conectar un cliente d
 
 ## Guías por tema
 
-- [Registrar operaciones con acciones y fondos con un asistente de IA](https://worthtrail.app/es/guides/ai-investment-tracker/)
-- [Registrar por lotes las operaciones de un extracto del bróker](https://worthtrail.app/es/guides/bulk-investment-transactions/)
-- [Consultar posiciones, efectivo y deudas de varias cuentas](https://worthtrail.app/es/guides/multi-account-portfolio/)
-- [Entender la evolución de las posiciones y su rentabilidad](https://worthtrail.app/es/guides/investment-performance/)
-- [Consultar la cartera y registrar operaciones con Claude Code](https://worthtrail.app/es/guides/claude-mcp-net-worth-tracker/)
-- [Registrar operaciones con acciones y fondos con Codex](https://worthtrail.app/es/guides/codex-investment-tracking/)
-- [Llevar un registro de inversiones sin conectar el banco](https://worthtrail.app/es/guides/no-bank-login-net-worth-tracker/)
+- [Registra operaciones de acciones y fondos con un asistente de IA](https://worthtrail.app/es/guides/ai-investment-tracker/)
+- [Registra un extracto de operaciones históricas en un solo lote revisado](https://worthtrail.app/es/guides/bulk-investment-transactions/)
+- [Consulta tus posiciones en distintos brókeres junto al efectivo y las deudas](https://worthtrail.app/es/guides/multi-account-portfolio/)
+- [Entiende qué ha cambiado en tus posiciones y en tu rentabilidad](https://worthtrail.app/es/guides/investment-performance/)
+- [Usa Claude Code para consultar tu cartera y registrar una operación](https://worthtrail.app/es/guides/claude-mcp-net-worth-tracker/)
+- [Registra operaciones de acciones y fondos con Codex](https://worthtrail.app/es/guides/codex-investment-tracking/)
+- [Lleva un diario personal de inversiones sin vincular tu banco](https://worthtrail.app/es/guides/no-bank-login-net-worth-tracker/)
 
 ## Guías relacionadas
 
@@ -24,4 +24,4 @@ Aprende a registrar inversiones, revisar la rentabilidad y conectar un cliente d
 
 [Descargar en el App Store](https://apps.apple.com/app/id6777620163)
 
-Actualizado el 2026-12-11
+Actualizado el 2026-12-12

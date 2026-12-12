@@ -1,41 +1,41 @@
 [HTML](https://worthtrail.app/da/guides/claude-mcp-net-worth-tracker/)
 
-# Se porteføljen og registrer handler med Claude Code
+# Brug Claude Code til at læse din portefølje og registrere en handel
 
-Brug Claude Code på den computer, der kan nå WorthTrail. Start med en læsning som "Hvad er mine samlede aktiver og passiver?" Aktiver registrering, når du vil have Claude til at udarbejde og anvende finansposteringer.
+Kør Claude Code på den Mac, der kører WorthTrail, eller på en Windows-pc eller Mac på samme betroede Wi-Fi eller Internetdeling som din iPhone eller iPad. Hold WorthTrail i forgrunden under mobilsessionen. Start med en læseforespørgsel som »Hvad er mine samlede aktiver og min samlede gæld?«, og slå registrering til, når Claude Code må forberede og bogføre posteringer.
 
-## Tilslut fra terminalen
+## Forbind fra terminalen
 
-- På Mac skal du åbne Agentadgang. På iPhone eller iPad, start sessionen, tillad adgang til lokalt netværk og forbliv på skærmen Agentadgang på betroet Wi-Fi eller personligt hotspot.
-- På computeren skal du bruge URL'en og tokenet vist med WorthTrail. For standard Mac-porten registrerer kommandoen nedenfor en brugerdefineret server. Erstat telefonens viste URL med en LAN-session.
-- I Claude Code åbnes `/mcp` for at inspicere forbindelsen. Bed om `get_net_worth` og `list_positions`, før du aktiverer skrivning.
+- Åbn Agentadgang på Mac. På iPhone eller iPad starter du sessionen, tillader adgang til Lokalt netværk og bliver på skærmen Agentadgang på et betroet Wi-Fi eller Internetdeling.
+- Brug den URL og det token, WorthTrail viser, på computeren. Til standardporten på Mac registrerer kommandoen nedenfor en server på brugerniveau. Erstat URL’en med den viste adresse fra telefonen ved en LAN-session.
+- Åbn `/mcp` i Claude Code for at tjekke forbindelsen. Bed først om `get_net_worth` og `list_positions`, før du aktiverer skrivning.
 
 ````
 claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/mcp --header "Authorization: Bearer YOUR_TOKEN"
 ````
 
-## Fra første læsning til en bekræftet indtastning
+## Fra første opslag til bekræftet registrering
 
-Prøv "Hvilke af mine midler har en registreret pris?" Aktiver derefter Lad agenter registrere ændringer og spørg "Se forhåndsvisning af et køb af 12 flere enheder i denne beholdning til 8.50 i sin egen valuta." Tjek investeringsposition, udførelsesdato, pris og kassekonto. Efter godkendelse sender Claude de samme argumenter med koden. Bed om investeringspositionens transaktionsliste for at kontrollere resultatet.
+Prøv først: »Hvilke af mine fonde har en registreret anskaffelsespris?« Slå derefter »Tillad agenter at registrere ændringer« til, og spørg: »Vis en forhåndsvisning af køb af 12 ekstra andele i denne beholdning til 8,50 i dens egen valuta.« Tjek beholdning, handelsdato, kurs og kontantkonto. Efter godkendelse sender Claude de samme parametre med koden. Bed om beholdningens transaktionsliste for at kontrollere resultatet.
 
-## Claude Desktop og fjernbetjeningsstik
+## Claude Desktop og fjerntilslutninger
 
-Terminalkommandoen konfigurerer Claude Code. Anthropics brugerdefinerede fjernforbindelser forbinder fra sin sky, også når de tilføjes i Desktop-chat. Et enhedslokalt HTTP-slutpunkt kræver en klientkørselstid med en lokal rute. Tjek hvilken Claude overflade der kører serverforbindelsen, før du bruger en opsætningsopskrift. [Claude Code MCP dokumentation](https://code.claude.com/docs/en/mcp) · [Antropiske konnektorkrav](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp).
+Terminalkommandoen konfigurerer Claude Code. Anthropics brugerdefinerede fjernforbindelser forbinder fra skyen – også når de tilføjes i Desktop-chatten. Et lokalt HTTP-endepunkt på din enhed kræver en klient-runtime med lokal netværksrute. Tjek derfor, hvilken Claude-flade der opretter serverforbindelsen, før du følger en opsætningsguide. [Claude Code MCP-dokumentation](https://code.claude.com/docs/en/mcp) · [Krav til Anthropic-forbindelser](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp).
 
 ## Ofte stillede spørgsmål
 
-### Min telefon viser en adresse, men Claude kan ikke oprette forbindelse. Hvad skal jeg tjekke?
+### Min telefon viser en adresse, men Claude kan ikke forbinde. Hvad skal jeg tjekke?
 
-Brug den viste LAN-adresse og port, hold skærmen åben og brug den aktuelle token. På en computer peger 127.0.0.1 på selve computeren.
+Brug nøjagtig den viste LAN-adresse og port, hold skærmen åben, og brug det aktuelle token. På en computer peger 127.0.0.1 altid på computeren selv.
 
-Native transaktionspartier ankom til Mac i 1.4.64. iPhone og iPad LAN-sessioner ankom i 1.4.65. Regler kontrolleret mod 1.4.69.
+Indbyggede transaktionsbatches kom på Mac i 1.4.64, og LAN-sessioner på iPhone og iPad kom i 1.4.65. Regler kontrolleret mod 1.4.69.
 
-## Relaterede vejledninger
+## Relaterede guides
 
 - [Se din formue og registrer handler](https://worthtrail.app/da/mcp/)
-- [Registrer handlerne fra et kontoudtog samlet](https://worthtrail.app/da/guides/bulk-investment-transactions/)
-- [Registrer aktie- og fondshandler med Codex](https://worthtrail.app/da/guides/codex-investment-tracking/)
-- [Værdipapirhandler og kontobevægelser](https://worthtrail.app/da/mcp/tools/transactions/)
+- [Indtast et kontoudtog med historiske handler i én gennemgået batch](https://worthtrail.app/da/guides/bulk-investment-transactions/)
+- [Registrer aktie- og fondstransaktioner med Codex](https://worthtrail.app/da/guides/codex-investment-tracking/)
+- [Investeringstransaktioner og kontantkonti](https://worthtrail.app/da/mcp/tools/transactions/)
 
 [Hent i App Store](https://apps.apple.com/app/id6777620163)
 

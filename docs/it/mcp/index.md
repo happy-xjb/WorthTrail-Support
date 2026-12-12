@@ -16,7 +16,7 @@ Il registro viene archiviato sul tuo dispositivo con la sincronizzazione privata
 ## Dalla conferma dell'operazione al record della transazione
 
 - Acquisto di azioni: "Il 2 giugno ho acquistato altre 10 azioni a $125 con una commissione di $1." Utilizzare `list_positions` per abbinare la posizione di investimento e qualsiasi conto di regolamento nella stessa valuta, quindi `record_buy`.
-- Negoziazione dei fondi: “Sottoscrivi 800 quote a NAV 1.25” e “Riscatta 300 quote a NAV 1.30”. Fornisci le unità, le date, le tariffe e la valuta confermate. Per un'azienda esistente, queste mappano su `record_buy` e `record_sell`.
+- Negoziazione dei fondi: “Sottoscrivi 800 quote a NAV 1.25” e “Riscatta 300 quote a NAV 1.30”. Fornisci le unità, le date, le commissioni e la valuta confermate. Per un'azienda esistente, queste mappano su `record_buy` e `record_sell`.
 - Diverse operazioni o un vecchio estratto conto: chiedi a un cliente capace di estrarre una tabella datata dei riempimenti e dei movimenti di cassa. Confronta con le voci esistenti, ordina per orario di scambio e invia le righe supportate a `record_batch_transactions`.
 - Leggi l'anteprima. Dopo la tua approvazione, l'applicazione client ripete la stessa chiamata con il codice monouso. Controlla il registro con `list_history`, costi e guadagni con `get_cost_basis` e totale attività e patrimonio netto con `get_net_worth`.
 
@@ -114,13 +114,13 @@ Quattro misure di sicurezza
 
 ## Guide correlate
 
-- [Guida agli strumenti MCP](https://worthtrail.app/it/mcp/tools/)
-- [Registrare operazioni su azioni e fondi con un assistente IA](https://worthtrail.app/it/guides/ai-investment-tracker/)
-- [Registrare insieme le operazioni di un estratto conto](https://worthtrail.app/it/guides/bulk-investment-transactions/)
-- [Consultare il portafoglio e registrare operazioni con Claude Code](https://worthtrail.app/it/guides/claude-mcp-net-worth-tracker/)
-- [Registrare operazioni su azioni e fondi con Codex](https://worthtrail.app/it/guides/codex-investment-tracking/)
+- [Riferimento strumenti MCP WorthTrail](https://worthtrail.app/it/mcp/tools/)
+- [Registra operazioni su azioni e fondi con un assistente IA](https://worthtrail.app/it/guides/ai-investment-tracker/)
+- [Registra un estratto di operazioni storiche in un unico lotto verificato](https://worthtrail.app/it/guides/bulk-investment-transactions/)
+- [Usa Claude Code per leggere il portafoglio e registrare un’operazione](https://worthtrail.app/it/guides/claude-mcp-net-worth-tracker/)
+- [Registra operazioni su azioni e fondi con Codex](https://worthtrail.app/it/guides/codex-investment-tracking/)
 - [Informativa sulla privacy](https://worthtrail.app/it/privacy/)
-- [Cronologia delle versioni](https://worthtrail.app/it/changelog/)
+- [Cronologia versioni](https://worthtrail.app/it/changelog/)
 - [Modello di sicurezza](https://worthtrail.app/it/mcp/#security)
 
 Aggiornato il 2026-12-12

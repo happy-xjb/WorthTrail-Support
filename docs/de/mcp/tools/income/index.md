@@ -1,10 +1,10 @@
 [HTML](https://worthtrail.app/de/mcp/tools/income/)
 
-# Dividenden und Abgleich mit der Abrechnung
+# Dividenden und Abrechnungsabgleich
 
-Dividenden und Abgleich mit der Abrechnung – Berechtigungen, Parameter, Ergebnisse und Beispielaufrufe. Geprüft für v1.4.69. Beachten Sie die [Regeln zu Berechtigungen, Antworten, Fehlern und erneuten Aufrufen](https://worthtrail.app/de/mcp/tools/#protocol).
+Dividenden und Abrechnungsabgleich – Berechtigungen, Parameter, Rückgabewerte und Beispielaufrufe. Geprüft für v1.4.69. Beachten Sie die [gemeinsamen Regeln zu Berechtigungen, Antworten, Fehlern und Wiederholungen](https://worthtrail.app/de/mcp/tools/#protocol).
 
-## Werkzeuge auf dieser Seite
+## Tools auf dieser Seite
 
 - [`get_dividend_forecast`](https://worthtrail.app/de/mcp/tools/income/#get_dividend_forecast)
 - [`get_dividend_settings`](https://worthtrail.app/de/mcp/tools/income/#get_dividend_settings)
@@ -23,11 +23,11 @@ Dividenden und Abgleich mit der Abrechnung – Berechtigungen, Parameter, Ergebn
 
 Lesen · Agent-Zugriff aktivieren und App entsperren
 
-Die Antwort enthält angekündigte und geschätzte Dividenden für die nächsten zwölf Monate, aufgeschlüsselt nach Monat, Auszahlung und Bestand.
+Liefert angekündigte und geschätzte Dividenden der nächsten zwölf Monate nach Monat, Zahlung und Position.
 
-Ergebnisfelder (sofern zutreffend) · `currency` · `next_twelve_months` · `months` · `payments` · `holdings`
+Rückgabefelder (sofern zutreffend) · `currency` · `next_twelve_months` · `months` · `payments` · `holdings`
 
-Dieses Tool benötigt keine Eingabeparameter.
+Keine Eingabeparameter.
 
 ### Beispielaufruf · tools/call
 
@@ -42,11 +42,11 @@ Dieses Tool benötigt keine Eingabeparameter.
 
 Lesen · Agent-Zugriff aktivieren und App entsperren
 
-Die Antwort enthält Einstellungen für die Dividendenbuchung auf Beteiligungsebene und Tag-Standard.
+Liefert die Dividenden-Buchungseinstellungen auf Positions- und Tag-Standardebene.
 
-Ergebnisfelder (sofern zutreffend) · `basis_tag_group` · `defaults` · `holdings`
+Rückgabefelder (sofern zutreffend) · `basis_tag_group` · `defaults` · `holdings`
 
-Dieses Tool benötigt keine Eingabeparameter.
+Keine Eingabeparameter.
 
 ### Beispielaufruf · tools/call
 
@@ -61,20 +61,20 @@ Dieses Tool benötigt keine Eingabeparameter.
 
 Lesen · Agent-Zugriff aktivieren und App entsperren
 
-Die Antwort enthält Beträge und Bargeld zum Abrechnungsschluss sowie Differenzen zu den gelieferten Erwartungen.
+Liefert Bestände und Kontoguthaben zum Abrechnungsstichtag sowie Abweichungen gegenüber Ihren Sollwerten.
 
-Ergebnisfelder (sofern zutreffend) · `time_zone` · `cutoff_exclusive` · `positions` · `cash_accounts`
+Rückgabefelder (sofern zutreffend) · `time_zone` · `cutoff_exclusive` · `positions` · `cash_accounts`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
 | --- | --- | --- |
 | `date` | string Erforderlich | Abschlusstag der Abrechnung, inklusive. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
-| `cash_account_id` | string Optional | Bargeld auf dieses Konto beschränken; ohne Tag, einschließlich der darüber abgewickelten Wertpapiere. |
+| `cash_account_id` | string Optional | Beschränkt Kontoguthaben auf dieses Verrechnungskonto; ohne Tag werden darüber abgerechnete Wertpapiere mit einbezogen. |
 | `expected_cash` | object Optional | Konto-ID zum erwarteten Endsaldo. additionalProperties = {"type": "number"} |
 | `expected_quantities` | object Optional | Asset-ID für erwartete Endeinheiten. Ausgelassene Positionen werden nicht verglichen. additionalProperties = {"type": "number"} |
 | `limit` | integer Optional | Standardmäßig ist 200. maximum = 2000 / minimum = 1 |
 | `offset` | integer Optional | Zu überspringende Zeilen für die nächste Seite. Standardmäßig ist 0. minimum = 0 |
 | `start_date` | string Optional | Erster Tag der unterstützenden Hauptbucheinträge, inklusive. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
-| `tag_id` | string Optional | Markieren Sie von list_tags. |
+| `tag_id` | string Optional | Tag aus list_tags. |
 | `time_zone` | string Optional | IANA Zeitzone, z. B. America/New_York. Standardmäßig wird die Zeitzone für die Portfolioberichterstattung verwendet. |
 
 ### Beispielaufruf · tools/call
@@ -96,9 +96,9 @@ Ergebnisfelder (sofern zutreffend) · `time_zone` · `cutoff_exclusive` · `posi
 
 Lesen · Agent-Zugriff aktivieren und App entsperren
 
-Die Antwort enthält Anbieterdividendenereignisse und Beträge pro Einheit für Bestände.
+Liefert Dividendenereignisse der Datenanbieter samt Ausschüttung je Anteil.
 
-Ergebnisfelder (sofern zutreffend) · `holdings`
+Rückgabefelder (sofern zutreffend) · `holdings`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
 | --- | --- | --- |
@@ -119,9 +119,9 @@ Ergebnisfelder (sofern zutreffend) · `holdings`
 
 Lesen · Agent-Zugriff aktivieren und App entsperren
 
-Die Antwort enthält ausgelagerte Dividendendatensätze nach Ex-Datum, einschließlich Beträgen und Buchungsstatus.
+Liefert paginierte Dividendeneinträge nach Ex-Datum samt Beträgen und Buchungsstatus.
 
-Ergebnisfelder (sofern zutreffend) · `records` · `next_offset`
+Rückgabefelder (sofern zutreffend) · `records` · `next_offset`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
 | --- | --- | --- |
@@ -146,21 +146,21 @@ Ergebnisfelder (sofern zutreffend) · `records` · `next_offset`
 
 ## `record_reconciliation`
 
-Schreiben · Erfassung erlauben und Vorschau bestätigen
+Schreiben · Schreibfreigabe und bestätigte Vorschau erforderlich
 
-Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung aufzeichnet: Anweisungskorrekturen zusammen. Eine stabile batch_id ermöglicht einen passenden Wiederholungsversuch. Die Wiederverwendung mit anderen Argumenten schlägt fehl.
+Zeigt eine gemeinsame Vorschau für Abrechnungskorrekturen. Eine stabile batch_id erlaubt identische Wiederholungen; die Wiederverwendung mit abweichenden Parametern schlägt fehl.
 
-Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
+Rückgabefelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
 | --- | --- | --- |
 | `batch_id` | string Erforderlich | Eindeutige, stabile Anweisungs- oder Korrektur-ID. |
 | `cash_entries` | array[object] Optional | — |
 | `cash_entries[].amount` | number Erforderlich | — |
-| `cash_entries[].date` | string Erforderlich | Als es passierte: ISO 8601 (Ortszeit, wenn kein Versatz) oder YYYY-MM-DD für Mittag an diesem Tag. Der Standardwert ist „jetzt“. Kann nicht in der Zukunft liegen. |
-| `cash_entries[].cash_account_id` | string Optional | Geldkonto für eine neue Anpassung. |
+| `cash_entries[].date` | string Erforderlich | Zeitpunkt: ISO 8601 (Ortszeit ohne Zeitzonenversatz) oder YYYY-MM-DD für 12:00 Uhr mittags an diesem Tag. Standardmäßig der aktuelle Zeitpunkt. Darf nicht in der Zukunft liegen. |
+| `cash_entries[].cash_account_id` | string Optional | Verrechnungskonto für eine neue Anpassung. |
 | `cash_entries[].cash_entry_id` | string Optional | Vorhandene manuelle Bargeldanpassung zum Bearbeiten. |
-| `cash_entries[].note` | string Optional | Optionaler Hinweis in WorthTrail. maxLength = 500 |
+| `cash_entries[].note` | string Optional | Optionale Notiz, die in WorthTrail angezeigt wird. maxLength = 500 |
 | `cash_entries[].reference` | string Optional | Eindeutige, stabile ID für eine erneute Anpassung. |
 | `date` | string Optional | Stichtag des Kontoauszugs für die Bargeldvorschau. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `dividend_edits` | array[object] Optional |  Bardividendenargumente ab update_dividend_record, ohne Bestätigung oder accept_provider_revision. |
@@ -174,15 +174,15 @@ Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `c
 | `dividends[].cash_account_id` | string Optional | Kassenkonto. Nur für Einkommen weglassen. |
 | `dividends[].currency` | string Optional | Währung der Dividende. Standardmäßig gilt die Währung der Position. |
 | `dividends[].eligible_quantity` | number Optional |  exclusiveMinimum = 0 |
-| `dividends[].existing_cash_entry_ids` | array[string] Optional | Vorhandene manuelle Anpassungen für Brutto, Quellensteuer und Gebühren, in dieser Reihenfolge. Nullbeine weglassen. |
+| `dividends[].existing_cash_entry_ids` | array[string] Optional | Bestehende manuelle Korrekturen für Bruttobetrag, Quellensteuer und Gebühren in dieser Reihenfolge. Beträge mit 0 weglassen. |
 | `dividends[].fees` | number Optional |  minimum = 0 |
 | `dividends[].kind` | string Optional |  regular · special |
 | `dividends[].record_id` | string Optional | Vorhandener Anbieterdatensatz, der bei Bedarf ersetzt werden soll. |
-| `expected_cash` | object Optional | Geldkonto-ID zum erwarteten Endsaldo. additionalProperties = {"type": "number"} |
+| `expected_cash` | object Optional | Verrechnungskonto-ID zum erwarteten Endsaldo. additionalProperties = {"type": "number"} |
 | `repair_closed_dividends` | boolean Optional | Ignorieren Sie unbearbeitete Anbieterdatensätze, deren Ex-Tag nach dem Börsenschluss liegt. Gilt für alle Bestände, sofern nicht tag_id angegeben ist. |
 | `tag_id` | string Optional | Beschränken Sie betroffene Vermögenswerte und Konten auf diesen Tag ab list_tags. |
 | `time_zone` | string Optional | Angabe IANA Zeitzone, z. B. America/New_York. |
-| `confirmation` | string Optional | Der Code aus der Vorschau dieses Tools. Lassen Sie es weg, um die Vorschau zu erhalten. |
+| `confirmation` | string Optional | Bestätigungscode aus der Vorschau dieses Tools. Weglassen, um zuerst die Vorschau anzufordern. |
 
 ### Beispielaufruf · tools/call
 
@@ -205,11 +205,11 @@ Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `c
 
 ## `record_statement_dividend`
 
-Schreiben · Erfassung erlauben und Vorschau bestätigen
+Schreiben · Schreibfreigabe und bestätigte Vorschau erforderlich
 
-Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung aufzeichnet: eine genaue Abrechnung der Dividende mit Bruttobetrag, Quellensteuer und Gebühren, optional anstelle eines übereinstimmenden Anbieterdatensatzes.
+Zeigt eine Vorschau für eine exakte Abrechnungsdividende mit Bruttobetrag, Quellensteuer und Gebühren, optional als Ersatz für einen Datenanbieter-Eintrag.
 
-Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
+Rückgabefelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
 | --- | --- | --- |
@@ -222,11 +222,11 @@ Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `c
 | `cash_account_id` | string Optional | Kassenkonto. Nur für Einkommen weglassen. |
 | `currency` | string Optional | Währung der Dividende. Standardmäßig gilt die Währung der Position. |
 | `eligible_quantity` | number Optional |  exclusiveMinimum = 0 |
-| `existing_cash_entry_ids` | array[string] Optional | Vorhandene manuelle Anpassungen für Brutto, Quellensteuer und Gebühren, in dieser Reihenfolge. Nullbeine weglassen. |
+| `existing_cash_entry_ids` | array[string] Optional | Bestehende manuelle Korrekturen für Bruttobetrag, Quellensteuer und Gebühren in dieser Reihenfolge. Beträge mit 0 weglassen. |
 | `fees` | number Optional |  minimum = 0 |
 | `kind` | string Optional |  regular · special |
 | `record_id` | string Optional | Vorhandener Anbieterdatensatz, der bei Bedarf ersetzt werden soll. |
-| `confirmation` | string Optional | Der Code aus der Vorschau dieses Tools. Lassen Sie es weg, um die Vorschau zu erhalten. |
+| `confirmation` | string Optional | Bestätigungscode aus der Vorschau dieses Tools. Weglassen, um zuerst die Vorschau anzufordern. |
 
 ### Beispielaufruf · tools/call
 
@@ -247,16 +247,16 @@ Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `c
 
 ## `set_dividend_basis_tag_group`
 
-Schreiben · Erfassung erlauben und Vorschau bestätigen
+Schreiben · Schreibfreigabe und bestätigte Vorschau erforderlich
 
-Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung aufzeichnet: Auswahl der Tag-Gruppe, die die Dividendenstandards bestimmt.
+Zeigt eine Vorschau zur Auswahl der Tag-Gruppe, die Standard-Dividendeneinstellungen vorgibt.
 
-Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
+Rückgabefelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
 | --- | --- | --- |
-| `tag_group_id` | string | null Erforderlich | Ab list_tags; null für keine. |
-| `confirmation` | string Optional | Der Code aus der Vorschau dieses Tools. Lassen Sie es weg, um die Vorschau zu erhalten. |
+| `tag_group_id` | string | null Erforderlich | Aus list_tags; null für keine Auswahl. |
+| `confirmation` | string Optional | Bestätigungscode aus der Vorschau dieses Tools. Weglassen, um zuerst die Vorschau anzufordern. |
 
 ### Beispielaufruf · tools/call
 
@@ -271,17 +271,17 @@ Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `c
 
 ## `set_dividend_ignored`
 
-Schreiben · Erfassung erlauben und Vorschau bestätigen
+Schreiben · Schreibfreigabe und bestätigte Vorschau erforderlich
 
-Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung aufzeichnet: Ignorieren oder Wiederherstellen eines Dividendendatensatzes.
+Zeigt eine Vorschau zum Ignorieren oder Wiederherstellen eines Dividendeneintrags.
 
-Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
+Rückgabefelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
 | --- | --- | --- |
 | `ignored` | boolean Erforderlich | — |
-| `record_id` | string Erforderlich | Ab list_dividends. |
-| `confirmation` | string Optional | Der Code aus der Vorschau dieses Tools. Lassen Sie es weg, um die Vorschau zu erhalten. |
+| `record_id` | string Erforderlich | Aus list_dividends. |
+| `confirmation` | string Optional | Bestätigungscode aus der Vorschau dieses Tools. Weglassen, um zuerst die Vorschau anzufordern. |
 
 ### Beispielaufruf · tools/call
 
@@ -297,20 +297,20 @@ Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `c
 
 ## `update_dividend_default`
 
-Schreiben · Erfassung erlauben und Vorschau bestätigen
+Schreiben · Schreibfreigabe und bestätigte Vorschau erforderlich
 
-Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung aufzeichnet: Änderung der Standarddividendeneinstellungen für einen Tag oder nicht markierte Bestände.
+Zeigt eine Vorschau zum Ändern der Standard-Dividendeneinstellungen für ein Tag oder ungetaggte Positionen.
 
-Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
+Rückgabefelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
 | --- | --- | --- |
 | `default_id` | string Erforderlich | Verwenden Sie eine Tag-ID aus der Gruppe, die die Dividendeneinstellungen bestimmt, oder das Literal untagged. Siehe get_dividend_settings. |
-| `cash_accounts` | object Optional | Währungscode → Geldkonto-ID in dieser Währung oder null zum Löschen. Ausgelassene Währungen behalten ihre. additionalProperties = {"type": ["string", "null"]} |
+| `cash_accounts` | object Optional | Währungscode → Verrechnungskonto-ID in dieser Währung oder null zum Löschen. Ausgelassene Währungen behalten ihre. additionalProperties = {"type": ["string", "null"]} |
 | `receipt_method` | string Optional |  cash · reinvested |
 | `update_existing_records` | boolean Optional | Berechnen Sie auch vorhandene Datensätze zum vorherigen Tarif neu. Standardmäßig ist false. |
 | `withholding_rate` | number | null Optional | Quellensteuersatz als Dezimalzahl. Verwenden Sie null für keine Quellensteuer. maximum = 1 / minimum = 0 |
-| `confirmation` | string Optional | Der Code aus der Vorschau dieses Tools. Lassen Sie es weg, um die Vorschau zu erhalten. |
+| `confirmation` | string Optional | Bestätigungscode aus der Vorschau dieses Tools. Weglassen, um zuerst die Vorschau anzufordern. |
 
 ### Beispielaufruf · tools/call
 
@@ -326,18 +326,18 @@ Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `c
 
 ## `update_dividend_record`
 
-Schreiben · Erfassung erlauben und Vorschau bestätigen
+Schreiben · Schreibfreigabe und bestätigte Vorschau erforderlich
 
-Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung aufzeichnet: Bearbeiten der Daten, Buchungen oder Beträge einer Dividende. In den Kontoauszügen werden auch genaue Brutto-, Einbehaltungs- und Gebührenbeträge berücksichtigt.
+Zeigt eine Vorschau zum Bearbeiten von Daten, Verbuchung oder Beträgen einer Dividende. Abrechnungseinträge akzeptieren zudem exakte Brutto-, Steuer- und Gebührenbeträge.
 
-Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
+Rückgabefelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
 | --- | --- | --- |
-| `record_id` | string Erforderlich | Ab list_dividends. |
+| `record_id` | string Erforderlich | Aus list_dividends. |
 | `accept_provider_revision` | boolean Optional | Nehmen Sie stattdessen die neueren Werte der Datenquelle. nichts anderes passieren. |
 | `amount_per_unit` | number Optional | Dividende pro Anteil vor Steuern, in der Währung des Datensatzes. minimum = 0 |
-| `cash_account_id` | string | null Optional | Bei Bargeld: das Geldkonto, auf das es eingezahlt wird, in der Währung des Datensatzes; null erfasst es nur als Einkommen. Ein von der Anlagepositionseinstellung abweichender Beleg gilt nur für diesen Datensatz. |
+| `cash_account_id` | string | null Optional | Bei Bargeld: das Verrechnungskonto, auf das es eingezahlt wird, in der Währung des Datensatzes; null erfasst es nur als Einkommen. Ein von der Anlagepositionseinstellung abweichender Beleg gilt nur für diesen Datensatz. |
 | `eligible_quantity` | number Optional | Anteile, die am Ex-Dividendentag qualifiziert waren. minimum = 0 |
 | `fees` | number Optional | Genaue Gebühren für eine Dividendenabrechnung. minimum = 0 |
 | `gross_amount` | number Optional | Gesamtbruttodividende vor Abzügen, genau wie auf der Maklerabrechnung angegeben. exclusiveMinimum = 0 |
@@ -346,7 +346,7 @@ Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `c
 | `reinvested_quantity` | number | null Optional | Geben Sie für reinvested an, wie viele Anteile mit der Dividende gekauft wurden. Verwenden Sie null, um die Menge aus dem Schlusskurs am Zahlungstag zu berechnen. exclusiveMinimum = 0 |
 | `withholding_amount` | number Optional | Genauer Betrag der auf die Dividende einbehaltenen Steuern, wie auf der Maklerabrechnung angegeben. minimum = 0 |
 | `withholding_rate` | number Optional | Quellensteuersatz als Dezimalzahl, z.B. 0.1 für 10%. maximum = 1 / minimum = 0 |
-| `confirmation` | string Optional | Der Code aus der Vorschau dieses Tools. Lassen Sie es weg, um die Vorschau zu erhalten. |
+| `confirmation` | string Optional | Bestätigungscode aus der Vorschau dieses Tools. Weglassen, um zuerst die Vorschau anzufordern. |
 
 ### Beispielaufruf · tools/call
 
@@ -362,20 +362,20 @@ Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `c
 
 ## `update_dividend_setting`
 
-Schreiben · Erfassung erlauben und Vorschau bestätigen
+Schreiben · Schreibfreigabe und bestätigte Vorschau erforderlich
 
-Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung aufzeichnet: Änderung der Dividendenbehandlung oder Quellensteuer für eine Anlageposition.
+Zeigt eine Vorschau zum Ändern der Dividendenbehandlung oder Quellensteuer einer Position.
 
-Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
+Rückgabefelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
 | --- | --- | --- |
-| `asset_id` | string Erforderlich | Eine Beteiligung mit Dividenden, ab get_dividend_settings. |
+| `asset_id` | string Erforderlich | Eine Beteiligung mit Dividenden, aus get_dividend_settings. |
 | `cash_account_id` | string | null Optional | Bei Bargeld: das Konto in der Währung der Anlageposition; null erfasst Dividenden nur als Einkommen. |
 | `receipt_method` | string Optional |  cash · reinvested |
 | `update_existing_records` | boolean Optional | Berechnen Sie auch vorhandene Datensätze zum vorherigen Tarif neu. Der Standardwert ist false (nur zukünftige Dividenden). |
 | `withholding_rate` | number | null Optional | Quellensteuersatz als Dezimalzahl. Verwenden Sie null für keine Quellensteuer. maximum = 1 / minimum = 0 |
-| `confirmation` | string Optional | Der Code aus der Vorschau dieses Tools. Lassen Sie es weg, um die Vorschau zu erhalten. |
+| `confirmation` | string Optional | Bestätigungscode aus der Vorschau dieses Tools. Weglassen, um zuerst die Vorschau anzufordern. |
 
 ### Beispielaufruf · tools/call
 
@@ -391,7 +391,7 @@ Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `c
 
 ## Weiterführende Anleitungen
 
-- [MCP-Werkzeugreferenz](https://worthtrail.app/de/mcp/tools/)
+- [WorthTrail MCP-Tool-Referenz](https://worthtrail.app/de/mcp/tools/)
 - [Bestände abfragen und Wertpapiergeschäfte erfassen](https://worthtrail.app/de/mcp/)
 - [Versionsverlauf](https://worthtrail.app/de/changelog/)
 

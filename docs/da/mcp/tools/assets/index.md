@@ -1,8 +1,8 @@
 [HTML](https://worthtrail.app/da/mcp/tools/assets/)
 
-# Beholdning, konti og tags
+# Beholdninger, konti og tags
 
-Beholdning, konti og tags. Tilladelser, parametre, resultater og eksempler på kald. Kontrolleret for v1.4.69. Læs [reglerne for tilladelser, svar, fejl og nye forsøg](https://worthtrail.app/da/mcp/tools/#protocol).
+Beholdninger, konti og tags: tilladelser, parametre, resultater og eksempelkald. Verificeret mod v1.4.69. Læs de [fælles regler for tilladelser, svar, fejl og genforsøg](https://worthtrail.app/da/mcp/tools/#protocol).
 
 ## Værktøjer på denne side
 
@@ -28,21 +28,21 @@ Beholdning, konti og tags. Tilladelser, parametre, resultater og eksempler på k
 
 Skrivning · tillad registrering, og bekræft forhåndsvisningen
 
-Dette værktøj viser et eksempel, før det registrerer følgende ændring: en kontantkonto med en startsaldo og valuta. En commit returnerer asset_id.
+Viser en forhåndsvisning af oprettelse af en kontantkonto med startsaldo og valuta. Returnerer asset_id ved lagring.
 
 Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_undo` · `asset_id`
 
-| Parameter | Type og krav | Betydning, standarder og begrænsninger |
+| Parameter | Type og krav | Betydning, standardværdier og begrænsninger |
 | --- | --- | --- |
 | `balance` | number Påkrævet | Balance i den valuta. |
 | `currency` | string Påkrævet | ISO-valutakode, såsom CNY eller USD. |
 | `name` | string Påkrævet | Kontonavn. maxLength = 100 / minLength = 1 |
-| `date` | string Valgfrit | Hvornår det skete: ISO 8601 (lokal tid, hvis ingen forskydning) eller YYYY-MM-DD for middag den dag. Standard til nu. Kan ikke være i fremtiden. |
-| `notes` | string Valgfrit | Valgfrie noter vist i WorthTrail. maxLength = 500 |
-| `tags` | object Valgfrit | Valgfri tags som {"tag group": "tag"}, efter navn eller id fra list_tags; null rydder en gruppe, og grupper, der er udeladt, beholder deres tag. En gruppe eller et tag, der ikke eksisterer endnu, oprettes først med save_tag_group. additionalProperties = {"type": ["string", "null"]} |
-| `confirmation` | string Valgfrit | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
+| `date` | string Valgfri | Tidspunkt: ISO 8601 (lokal tid uden tidszoneforskydning) eller YYYY-MM-DD for kl. 12:00 den dag. Standard er nu. Må ikke ligge i fremtiden. |
+| `notes` | string Valgfri | Valgfrie noter vist i WorthTrail. maxLength = 500 |
+| `tags` | object Valgfri | Valgfri tags som {"tag group": "tag"}, efter navn eller id fra list_tags; null rydder en gruppe, og grupper, der er udeladt, beholder deres tag. En gruppe eller et tag, der ikke eksisterer endnu, oprettes først med save_tag_group. additionalProperties = {"type": ["string", "null"]} |
+| `confirmation` | string Valgfri | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
 
-### Eksempel på kald · tools/call
+### Eksempelkald · tools/call
 
 ````
 {
@@ -59,24 +59,24 @@ Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_u
 
 Skrivning · tillad registrering, og bekræft forhåndsvisningen
 
-Dette værktøj viser et eksempel, før det registrerer følgende ændring: oprettelse af et manuelt værdisat aktiv. Svaret indeholder asset_id på commit.
+Viser en forhåndsvisning af oprettelse af et manuelt vurderet aktiv. Returnerer asset_id ved lagring.
 
 Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_undo` · `asset_id`
 
-| Parameter | Type og krav | Betydning, standarder og begrænsninger |
+| Parameter | Type og krav | Betydning, standardværdier og begrænsninger |
 | --- | --- | --- |
 | `currency` | string Påkrævet | ISO valutakode. |
 | `name` | string Påkrævet | Aktivets navn. maxLength = 100 / minLength = 1 |
 | `price` | number Påkrævet | Aktuel værdi pr. enhed. exclusiveMinimum = 0 |
 | `quantity` | number Påkrævet | Enheder holdt; 1 for en enkelt vare. exclusiveMinimum = 0 |
-| `average_cost` | number Valgfrit | Valgfri pris pr. enhed. minimum = 0 |
-| `date` | string Valgfrit | Hvornår det skete: ISO 8601 (lokal tid, hvis ingen forskydning) eller YYYY-MM-DD for middag den dag. Standard til nu. Kan ikke være i fremtiden. |
-| `notes` | string Valgfrit | Valgfrie noter vist i WorthTrail. maxLength = 500 |
-| `symbol` | string Valgfrit | Valgfri kort kode; standard til navnet. maxLength = 20 |
-| `tags` | object Valgfrit | Valgfri tags som {"tag group": "tag"}, efter navn eller id fra list_tags; null rydder en gruppe, og grupper, der er udeladt, beholder deres tag. En gruppe eller et tag, der ikke eksisterer endnu, oprettes først med save_tag_group. additionalProperties = {"type": ["string", "null"]} |
-| `confirmation` | string Valgfrit | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
+| `average_cost` | number Valgfri | Valgfri pris pr. enhed. minimum = 0 |
+| `date` | string Valgfri | Tidspunkt: ISO 8601 (lokal tid uden tidszoneforskydning) eller YYYY-MM-DD for kl. 12:00 den dag. Standard er nu. Må ikke ligge i fremtiden. |
+| `notes` | string Valgfri | Valgfrie noter vist i WorthTrail. maxLength = 500 |
+| `symbol` | string Valgfri | Valgfri kort kode; standard til navnet. maxLength = 20 |
+| `tags` | object Valgfri | Valgfri tags som {"tag group": "tag"}, efter navn eller id fra list_tags; null rydder en gruppe, og grupper, der er udeladt, beholder deres tag. En gruppe eller et tag, der ikke eksisterer endnu, oprettes først med save_tag_group. additionalProperties = {"type": ["string", "null"]} |
+| `confirmation` | string Valgfri | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
 
-### Eksempel på kald · tools/call
+### Eksempelkald · tools/call
 
 ````
 {
@@ -94,25 +94,25 @@ Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_u
 
 Skrivning · tillad registrering, og bekræft forhåndsvisningen
 
-Dette værktøj viser et eksempel, før det registrerer følgende ændring: åbning af en citeret position fra et søgeresultat, inklusive eksisterende symbolmatches. Svaret indeholder asset_id på commit.
+Viser en forhåndsvisning af åbning af en børsnoteret position ud fra et søgeresultat, inkl. advarsel om eksisterende symboler. Returnerer asset_id ved lagring.
 
 Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_undo` · `asset_id`
 
-| Parameter | Type og krav | Betydning, standarder og begrænsninger |
+| Parameter | Type og krav | Betydning, standardværdier og begrænsninger |
 | --- | --- | --- |
 | `quantity` | number Påkrævet | Afholdte enheder. exclusiveMinimum = 0 |
 | `result_id` | string Påkrævet | Fra search_assets, såsom yahooFinance-ETN. |
-| `allow_duplicate` | boolean Valgfrit | Standard er false, hvilket afviser en notering, der allerede er afholdt. true tilføjer en separat position for den samme liste, såsom en på en anden konto. |
-| `average_cost` | number Valgfrit | Valgfri gennemsnitspris pr. enhed i aktivets valuta. Uden det spores ingen omkostninger eller gevinst. Påkrævet med cash_account_id, hvor det er købsprisen. minimum = 0 |
-| `cash_account_id` | string Valgfrit | Valgfri kontantkonto i samme valuta, som betalte for den. |
-| `date` | string Valgfrit | Da du begyndte at holde aktivet: ISO 8601 eller YYYY-MM-DD for middag lokal tid. Standard til nu. |
-| `fee` | number Valgfrit | Valgfrit åbningstransaktionsgebyr i aktivets valuta. Tilføjer til det oprindelige omkostningsgrundlag og likviditetsstrøm. Kræver average_cost. minimum = 0 |
-| `name` | string Valgfrit | Valgfrit navn, der skal vises i stedet for markedsnavnet. maxLength = 100 |
-| `notes` | string Valgfrit | Valgfrie noter vist i WorthTrail. maxLength = 500 |
-| `tags` | object Valgfrit | Valgfri tags som {"tag group": "tag"}, efter navn eller id fra list_tags; null rydder en gruppe, og grupper, der er udeladt, beholder deres tag. En gruppe eller et tag, der ikke eksisterer endnu, oprettes først med save_tag_group. additionalProperties = {"type": ["string", "null"]} |
-| `confirmation` | string Valgfrit | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
+| `allow_duplicate` | boolean Valgfri | Standard er false, hvilket afviser en notering, der allerede er afholdt. true tilføjer en separat position for den samme liste, såsom en på en anden konto. |
+| `average_cost` | number Valgfri | Valgfri gennemsnitspris pr. enhed i aktivets valuta. Uden det spores ingen omkostninger eller gevinst. Påkrævet med cash_account_id, hvor det er købsprisen. minimum = 0 |
+| `cash_account_id` | string Valgfri | Valgfri kontantkonto i samme valuta, som betalte for den. |
+| `date` | string Valgfri | Da du begyndte at holde aktivet: ISO 8601 eller YYYY-MM-DD for middag lokal tid. Standard til nu. |
+| `fee` | number Valgfri | Valgfrit åbningstransaktionsgebyr i aktivets valuta. Tilføjer til det oprindelige omkostningsgrundlag og likviditetsstrøm. Kræver average_cost. minimum = 0 |
+| `name` | string Valgfri | Valgfrit navn, der skal vises i stedet for markedsnavnet. maxLength = 100 |
+| `notes` | string Valgfri | Valgfrie noter vist i WorthTrail. maxLength = 500 |
+| `tags` | object Valgfri | Valgfri tags som {"tag group": "tag"}, efter navn eller id fra list_tags; null rydder en gruppe, og grupper, der er udeladt, beholder deres tag. En gruppe eller et tag, der ikke eksisterer endnu, oprettes først med save_tag_group. additionalProperties = {"type": ["string", "null"]} |
+| `confirmation` | string Valgfri | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
 
-### Eksempel på kald · tools/call
+### Eksempelkald · tools/call
 
 ````
 {
@@ -129,26 +129,26 @@ Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_u
 
 Skrivning · tillad registrering, og bekræft forhåndsvisningen
 
-Kontroller før registrering af op til 50 citerede åbningspositioner. En vellykket commit returnerer asset_ids. En afvist forhåndsvisning returnerer status afvist med varedetaljer og ingen kode.
+Validerer op til 50 børsnoterede åbningspositioner. Ved lagring returneres asset_ids; en afvist forhåndsvisning returnerer status rejected med detaljer uden kode.
 
 Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_undo` · `asset_ids`
 
-| Parameter | Type og krav | Betydning, standarder og begrænsninger |
+| Parameter | Type og krav | Betydning, standardværdier og begrænsninger |
 | --- | --- | --- |
 | `items` | array[object] Påkrævet |  maxItems = 50 / minItems = 1 |
 | `items[].quantity` | number Påkrævet | Afholdte enheder. exclusiveMinimum = 0 |
 | `items[].result_id` | string Påkrævet | Fra search_assets, såsom yahooFinance-ETN. |
-| `items[].allow_duplicate` | boolean Valgfrit | Standard er false, hvilket afviser en notering, der allerede er afholdt. true tilføjer en separat position for den samme liste, såsom en på en anden konto. |
-| `items[].average_cost` | number Valgfrit | Valgfri gennemsnitspris pr. enhed i aktivets valuta. Uden det spores ingen omkostninger eller gevinst. Påkrævet med cash_account_id, hvor det er købsprisen. minimum = 0 |
-| `items[].cash_account_id` | string Valgfrit | Valgfri kontantkonto i samme valuta, som betalte for den. |
-| `items[].date` | string Valgfrit | Da du begyndte at holde aktivet: ISO 8601 eller YYYY-MM-DD for middag lokal tid. Standard til nu. |
-| `items[].fee` | number Valgfrit | Valgfrit åbningstransaktionsgebyr i aktivets valuta. Tilføjer til det oprindelige omkostningsgrundlag og likviditetsstrøm. Kræver average_cost. minimum = 0 |
-| `items[].name` | string Valgfrit | Valgfrit navn, der skal vises i stedet for markedsnavnet. maxLength = 100 |
-| `items[].notes` | string Valgfrit | Valgfrie noter vist i WorthTrail. maxLength = 500 |
-| `items[].tags` | object Valgfrit | Valgfri tags som {"tag group": "tag"}, efter navn eller id fra list_tags; null rydder en gruppe, og grupper, der er udeladt, beholder deres tag. En gruppe eller et tag, der ikke eksisterer endnu, oprettes først med save_tag_group. additionalProperties = {"type": ["string", "null"]} |
-| `confirmation` | string Valgfrit | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
+| `items[].allow_duplicate` | boolean Valgfri | Standard er false, hvilket afviser en notering, der allerede er afholdt. true tilføjer en separat position for den samme liste, såsom en på en anden konto. |
+| `items[].average_cost` | number Valgfri | Valgfri gennemsnitspris pr. enhed i aktivets valuta. Uden det spores ingen omkostninger eller gevinst. Påkrævet med cash_account_id, hvor det er købsprisen. minimum = 0 |
+| `items[].cash_account_id` | string Valgfri | Valgfri kontantkonto i samme valuta, som betalte for den. |
+| `items[].date` | string Valgfri | Da du begyndte at holde aktivet: ISO 8601 eller YYYY-MM-DD for middag lokal tid. Standard til nu. |
+| `items[].fee` | number Valgfri | Valgfrit åbningstransaktionsgebyr i aktivets valuta. Tilføjer til det oprindelige omkostningsgrundlag og likviditetsstrøm. Kræver average_cost. minimum = 0 |
+| `items[].name` | string Valgfri | Valgfrit navn, der skal vises i stedet for markedsnavnet. maxLength = 100 |
+| `items[].notes` | string Valgfri | Valgfrie noter vist i WorthTrail. maxLength = 500 |
+| `items[].tags` | object Valgfri | Valgfri tags som {"tag group": "tag"}, efter navn eller id fra list_tags; null rydder en gruppe, og grupper, der er udeladt, beholder deres tag. En gruppe eller et tag, der ikke eksisterer endnu, oprettes først med save_tag_group. additionalProperties = {"type": ["string", "null"]} |
+| `confirmation` | string Valgfri | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
 
-### Eksempel på kald · tools/call
+### Eksempelkald · tools/call
 
 ````
 {
@@ -169,21 +169,21 @@ Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_u
 
 Skrivning · tillad registrering, og bekræft forhåndsvisningen
 
-Dette værktøj viser et eksempel, før det registrerer følgende ændring: lukning af hele positionen, eventuelt afregning af kontanter. Dens lukkedato skal rumme tidligere handler.
+Viser en forhåndsvisning af fuld lukning af en position, valgfrit med kontantafregning. Lukkedatoen skal passe med tidligere handler.
 
 Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Type og krav | Betydning, standarder og begrænsninger |
+| Parameter | Type og krav | Betydning, standardværdier og begrænsninger |
 | --- | --- | --- |
 | `asset_id` | string Påkrævet | En åben position (ikke kontanter eller et tidsindskud) fra list_positions. |
-| `cash_account_id` | string Valgfrit | Valgfri kontantkonto i samme valuta, der modtager provenuet. |
-| `date` | string Valgfrit | Hvornår det skete: ISO 8601 (lokal tid, hvis ingen forskydning) eller YYYY-MM-DD for middag den dag. Standard til nu. Kan ikke være i fremtiden. |
-| `fee` | number Valgfrit | Valgfrit transaktionsgebyr for lukning af positionen i den pågældende positions valuta. minimum = 0 |
-| `note` | string Valgfrit | Valgfri note vist i WorthTrail. maxLength = 500 |
-| `price` | number Valgfrit | Pris pr. enhed; standard til den aktuelle pris. minimum = 0 |
-| `confirmation` | string Valgfrit | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
+| `cash_account_id` | string Valgfri | Valgfri kontantkonto i samme valuta, der modtager provenuet. |
+| `date` | string Valgfri | Tidspunkt: ISO 8601 (lokal tid uden tidszoneforskydning) eller YYYY-MM-DD for kl. 12:00 den dag. Standard er nu. Må ikke ligge i fremtiden. |
+| `fee` | number Valgfri | Valgfrit transaktionsgebyr for lukning af positionen i den pågældende positions valuta. minimum = 0 |
+| `note` | string Valgfri | Valgfri note vist i WorthTrail. maxLength = 500 |
+| `price` | number Valgfri | Pris pr. enhed; standard til den aktuelle pris. minimum = 0 |
+| `confirmation` | string Valgfri | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
 
-### Eksempel på kald · tools/call
+### Eksempelkald · tools/call
 
 ````
 {
@@ -199,16 +199,16 @@ Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_u
 
 Skrivning · tillad registrering, og bekræft forhåndsvisningen
 
-Dette værktøj viser et eksempel, før det registrerer følgende ændring: permanent sletning af en investeringsposition, kontantkonto eller indskud og dens historie.
+Viser en forhåndsvisning af permanent sletning af en beholdning, kontantkonto eller et tidsindskud samt al tilhørende historik.
 
 Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Type og krav | Betydning, standarder og begrænsninger |
+| Parameter | Type og krav | Betydning, standardværdier og begrænsninger |
 | --- | --- | --- |
 | `asset_id` | string Påkrævet | Fra list_positions. |
-| `confirmation` | string Valgfrit | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
+| `confirmation` | string Valgfri | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
 
-### Eksempel på kald · tools/call
+### Eksempelkald · tools/call
 
 ````
 {
@@ -223,17 +223,17 @@ Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_u
 
 Skrivning · tillad registrering, og bekræft forhåndsvisningen
 
-Dette værktøj viser en forhåndsvisning, før det registrerer følgende ændring: sletning af én manuel pris identificeret ved dets aktiv og registrerings-id.
+Viser en forhåndsvisning af sletning af én manuel pris identificeret ved aktiv- og post-ID.
 
 Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Type og krav | Betydning, standarder og begrænsninger |
+| Parameter | Type og krav | Betydning, standardværdier og begrænsninger |
 | --- | --- | --- |
 | `asset_id` | string Påkrævet | Det manuelt værdisatte aktiv. |
 | `record_id` | string Påkrævet | Fra list_asset_prices. |
-| `confirmation` | string Valgfrit | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
+| `confirmation` | string Valgfri | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
 
-### Eksempel på kald · tools/call
+### Eksempelkald · tools/call
 
 ````
 {
@@ -249,16 +249,16 @@ Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_u
 
 Skrivning · tillad registrering, og bekræft forhåndsvisningen
 
-Dette værktøj viser et eksempel, før det registrerer følgende ændring: sletning af en gruppe og fjernelse af dens tags fra beholdninger og passiver. Dette kan ikke fortrydes.
+Viser en forhåndsvisning af sletning af en taggruppe og fjernelse af dens tags fra beholdninger og gæld. Kan ikke fortrydes.
 
 Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Type og krav | Betydning, standarder og begrænsninger |
+| Parameter | Type og krav | Betydning, standardværdier og begrænsninger |
 | --- | --- | --- |
 | `group_id` | string Påkrævet | Fra list_tags. |
-| `confirmation` | string Valgfrit | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
+| `confirmation` | string Valgfri | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
 
-### Eksempel på kald · tools/call
+### Eksempelkald · tools/call
 
 ````
 {
@@ -271,17 +271,17 @@ Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_u
 
 ## `list_asset_prices`
 
-Læsning · aktivér agentadgang, og lås appen op
+Læsning · Agentadgang aktiveret, og appen låst op
 
-Svaret indeholder prishistorik og registrerings-id'er for et manuelt værdisat aktiv.
+Returnerer kurshistorik og post-ID’er for et manuelt vurderet aktiv.
 
 Resultatfelter (hvis relevant) · `asset` · `currency` · `current_price` · `prices`
 
-| Parameter | Type og krav | Betydning, standarder og begrænsninger |
+| Parameter | Type og krav | Betydning, standardværdier og begrænsninger |
 | --- | --- | --- |
 | `asset_id` | string Påkrævet | Et manuelt værdisat aktiv fra list_positions. |
 
-### Eksempel på kald · tools/call
+### Eksempelkald · tools/call
 
 ````
 {
@@ -294,20 +294,20 @@ Resultatfelter (hvis relevant) · `asset` · `currency` · `current_price` · `p
 
 ## `list_closed_positions`
 
-Læsning · aktivér agentadgang, og lås appen op
+Læsning · Agentadgang aktiveret, og appen låst op
 
-Besvarelsen indeholder lukkede positioner og afviklede indlån med lukkedatoer og tilgængelige realiserede resultater.
+Lister lukkede positioner og afviklede tidsindskud med lukkedato og tilgængeligt realiseret resultat.
 
 Resultatfelter (hvis relevant) · `positions` · `next_offset`
 
-| Parameter | Type og krav | Betydning, standarder og begrænsninger |
+| Parameter | Type og krav | Betydning, standardværdier og begrænsninger |
 | --- | --- | --- |
-| `end_date` | string Valgfrit | Lukket på eller før denne dag. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
-| `limit` | integer Valgfrit | Standard er 200. maximum = 2000 / minimum = 1 |
-| `offset` | integer Valgfrit | Rækker at springe over til næste side. Standard er 0. minimum = 0 |
-| `start_date` | string Valgfrit | Lukket på eller efter denne dag. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `end_date` | string Valgfri | Lukket på eller før denne dag. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `limit` | integer Valgfri | Standard er 200. maximum = 2000 / minimum = 1 |
+| `offset` | integer Valgfri | Rækker at springe over til næste side. Standard er 0. minimum = 0 |
+| `start_date` | string Valgfri | Lukket på eller efter denne dag. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 
-### Eksempel på kald · tools/call
+### Eksempelkald · tools/call
 
 ````
 {
@@ -320,18 +320,18 @@ Resultatfelter (hvis relevant) · `positions` · `next_offset`
 
 ## `list_deleted_records`
 
-Læsning · aktivér agentadgang, og lås appen op
+Læsning · Agentadgang aktiveret, og appen låst op
 
-Svaret indeholder en sideoversigt over slettede aktiver og passiver og tilhørende poster.
+Returnerer en sideopdelt historik over slettede aktiver, gældsposter og tilknyttede posteringer.
 
 Resultatfelter (hvis relevant) · `records` · `next_offset`
 
-| Parameter | Type og krav | Betydning, standarder og begrænsninger |
+| Parameter | Type og krav | Betydning, standardværdier og begrænsninger |
 | --- | --- | --- |
-| `limit` | integer Valgfrit | Standard er 200. maximum = 2000 / minimum = 1 |
-| `offset` | integer Valgfrit | Rækker at springe over til næste side. Standard er 0. minimum = 0 |
+| `limit` | integer Valgfri | Standard er 200. maximum = 2000 / minimum = 1 |
+| `offset` | integer Valgfri | Rækker at springe over til næste side. Standard er 0. minimum = 0 |
 
-### Eksempel på kald · tools/call
+### Eksempelkald · tools/call
 
 ````
 {
@@ -344,15 +344,15 @@ Resultatfelter (hvis relevant) · `records` · `next_offset`
 
 ## `list_tags`
 
-Læsning · aktivér agentadgang, og lås appen op
+Læsning · Agentadgang aktiveret, og appen låst op
 
-Svaret indeholder taggrupper, tagnavne og ID'er for konto eller anden gruppering.
+Returnerer taggrupper, tagnavne og ID’er til gruppering efter konto eller andet kriterium.
 
 Resultatfelter (hvis relevant) · `groups`
 
-Dette værktøj tager ingen inputparametre.
+Ingen inputparametre.
 
-### Eksempel på kald · tools/call
+### Eksempelkald · tools/call
 
 ````
 {
@@ -365,18 +365,18 @@ Dette værktøj tager ingen inputparametre.
 
 Skrivning · tillad registrering, og bekræft forhåndsvisningen
 
-Dette værktøj viser et eksempel, før det registrerer følgende ændring: en manuel enhedspris på en dato. Den seneste værdiansættelse kan sætte den aktuelle pris.
+Viser en forhåndsvisning af en manuel enhedspris på en dato. Den seneste vurdering kan sætte den aktuelle pris.
 
 Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Type og krav | Betydning, standarder og begrænsninger |
+| Parameter | Type og krav | Betydning, standardværdier og begrænsninger |
 | --- | --- | --- |
 | `asset_id` | string Påkrævet | Et manuelt værdisat aktiv fra list_positions. |
 | `price` | number Påkrævet | Værdi pr. enhed i aktivets valuta. exclusiveMinimum = 0 |
-| `date` | string Valgfrit | Dagen, YYYY-MM-DD. Standard til i dag; kan ikke være i fremtiden eller før aktivet blev tilføjet. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
-| `confirmation` | string Valgfrit | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
+| `date` | string Valgfri | Dagen, YYYY-MM-DD. Standard til i dag; kan ikke være i fremtiden eller før aktivet blev tilføjet. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `confirmation` | string Valgfri | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
 
-### Eksempel på kald · tools/call
+### Eksempelkald · tools/call
 
 ````
 {
@@ -392,18 +392,18 @@ Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_u
 
 Skrivning · tillad registrering, og bekræft forhåndsvisningen
 
-Dette værktøj viser et eksempel, før det registrerer følgende ændring: oprettelse eller ændring af en taggruppe og dens ordnede tags.
+Viser en forhåndsvisning af oprettelse eller ændring af en taggruppe og rækkefølgen af dens tags.
 
 Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Type og krav | Betydning, standarder og begrænsninger |
+| Parameter | Type og krav | Betydning, standardværdier og begrænsninger |
 | --- | --- | --- |
 | `name` | string Påkrævet | Gruppenavn, såsom konto eller risiko. maxLength = 50 / minLength = 1 |
 | `tags` | array[string] Påkrævet | Gruppens tags, i rækkefølge. maxItems = 50 / minItems = 1 |
-| `group_id` | string Valgfrit | Valgfri gruppe at redigere, fra list_tags. |
-| `confirmation` | string Valgfrit | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
+| `group_id` | string Valgfri | Valgfri gruppe at redigere, fra list_tags. |
+| `confirmation` | string Valgfri | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
 
-### Eksempel på kald · tools/call
+### Eksempelkald · tools/call
 
 ````
 {
@@ -420,19 +420,19 @@ Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_u
 
 ## `search_assets`
 
-Læsning · aktivér agentadgang, og lås appen op
+Læsning · Agentadgang aktiveret, og appen låst op
 
-Svaret indeholder matchede markedsinstrumenter og resultat-id'er. Kilde og valuta indsnævrer søgningen.
+Returnerer matchende markedsinstrumenter og resultat-ID’er. Kilde og valuta indsnævrer søgningen.
 
 Resultatfelter (hvis relevant) · `results`
 
-| Parameter | Type og krav | Betydning, standarder og begrænsninger |
+| Parameter | Type og krav | Betydning, standardværdier og begrænsninger |
 | --- | --- | --- |
 | `query` | string Påkrævet | Et symbol eller navn, såsom AAPL, D eller 贵州茅台. maxLength = 100 / minLength = 1 |
-| `currency` | string Valgfrit | Valgfrit valutafilter på søgeresultater. |
-| `source` | string Valgfrit | Valgfrit datakildefilter for kun at søge efter den kilde. yahooFinance · webull · binance · okx · twse · sinaFinance · bankWealth |
+| `currency` | string Valgfri | Valgfrit valutafilter for søgeresultater. |
+| `source` | string Valgfri | Valgfrit datakildefilter for kun at søge efter den kilde. yahooFinance · webull · binance · okx · twse · sinaFinance · bankWealth |
 
-### Eksempel på kald · tools/call
+### Eksempelkald · tools/call
 
 ````
 {
@@ -448,20 +448,20 @@ Resultatfelter (hvis relevant) · `results`
 
 Skrivning · tillad registrering, og bekræft forhåndsvisningen
 
-Dette værktøj viser et eksempel, før det registrerer følgende ændring: ændring af en investeringspositions navn, tags, note eller tilføjelsesdato.
+Viser en forhåndsvisning af ændring af navn, tags, note eller tilføjelsesdato på en beholdning.
 
 Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Type og krav | Betydning, standarder og begrænsninger |
+| Parameter | Type og krav | Betydning, standardværdier og begrænsninger |
 | --- | --- | --- |
 | `asset_id` | string Påkrævet | Fra list_positions. |
-| `added_date` | string Valgfrit | Da du begyndte at holde aktivet (en kontantkontos saldo starter), ISO 8601 eller YYYY-MM-DD (middag lokal tid). Det kan flytte tidligere eller senere kun op til dets første handel eller kontantindgang. At flytte den flytter ikke den handel, der åbnede positionen; ændre det med update_transaction. |
-| `name` | string Valgfrit | Nyt navn. For et markedsaktiv går en tom streng tilbage til markedsnavnet. maxLength = 100 |
-| `notes` | string Valgfrit | Valgfrie noter vist i WorthTrail. maxLength = 500 |
-| `tags` | object Valgfrit | Valgfri tags som {"tag group": "tag"}, efter navn eller id fra list_tags; null rydder en gruppe, og grupper, der er udeladt, beholder deres tag. En gruppe eller et tag, der ikke eksisterer endnu, oprettes først med save_tag_group. additionalProperties = {"type": ["string", "null"]} |
-| `confirmation` | string Valgfrit | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
+| `added_date` | string Valgfri | Da du begyndte at holde aktivet (en kontantkontos saldo starter), ISO 8601 eller YYYY-MM-DD (middag lokal tid). Det kan flytte tidligere eller senere kun op til dets første handel eller kontantindgang. At flytte den flytter ikke den handel, der åbnede positionen; ændre det med update_transaction. |
+| `name` | string Valgfri | Nyt navn. For et markedsaktiv går en tom streng tilbage til markedsnavnet. maxLength = 100 |
+| `notes` | string Valgfri | Valgfrie noter vist i WorthTrail. maxLength = 500 |
+| `tags` | object Valgfri | Valgfri tags som {"tag group": "tag"}, efter navn eller id fra list_tags; null rydder en gruppe, og grupper, der er udeladt, beholder deres tag. En gruppe eller et tag, der ikke eksisterer endnu, oprettes først med save_tag_group. additionalProperties = {"type": ["string", "null"]} |
+| `confirmation` | string Valgfri | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
 
-### Eksempel på kald · tools/call
+### Eksempelkald · tools/call
 
 ````
 {
@@ -477,20 +477,20 @@ Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_u
 
 Skrivning · tillad registrering, og bekræft forhåndsvisningen
 
-Dette værktøj viser et eksempel, før det registrerer følgende ændring: redigering af en lukket position og genberegning af realiseret gevinst og tilknyttede kontanter.
+Viser en forhåndsvisning af redigering af en lukket position med genberegning af realiseret gevinst og tilknyttet kontantpostering.
 
 Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Type og krav | Betydning, standarder og begrænsninger |
+| Parameter | Type og krav | Betydning, standardværdier og begrænsninger |
 | --- | --- | --- |
 | `asset_id` | string Påkrævet | En lukket position fra list_closed_positions. |
-| `date` | string Valgfrit | Hvornår det skete: ISO 8601 (lokal tid, hvis ingen forskydning) eller YYYY-MM-DD for middag den dag. Standard til nu. Kan ikke være i fremtiden. |
-| `fee` | number | null Valgfrit | Opdateret afsluttende transaktionsgebyr i positionens valuta; videregive null for at rydde. Gælder kun, når der eksisterer en lukkehandel. minimum = 0 |
-| `note` | string Valgfrit | Valgfri note vist i WorthTrail. maxLength = 500 |
-| `price` | number Valgfrit | Opdateret lukkekurs pr. enhed i positionens valuta. minimum = 0 |
-| `confirmation` | string Valgfrit | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
+| `date` | string Valgfri | Tidspunkt: ISO 8601 (lokal tid uden tidszoneforskydning) eller YYYY-MM-DD for kl. 12:00 den dag. Standard er nu. Må ikke ligge i fremtiden. |
+| `fee` | number | null Valgfri | Opdateret afsluttende transaktionsgebyr i positionens valuta; videregive null for at rydde. Gælder kun, når der eksisterer en lukkehandel. minimum = 0 |
+| `note` | string Valgfri | Valgfri note vist i WorthTrail. maxLength = 500 |
+| `price` | number Valgfri | Opdateret lukkekurs pr. enhed i positionens valuta. minimum = 0 |
+| `confirmation` | string Valgfri | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
 
-### Eksempel på kald · tools/call
+### Eksempelkald · tools/call
 
 ````
 {
@@ -502,11 +502,11 @@ Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_u
 }
 ````
 
-## Relaterede vejledninger
+## Relaterede guides
 
-- [Oversigt over MCP-værktøjer](https://worthtrail.app/da/mcp/tools/)
+- [WorthTrail MCP-værktøjsreference](https://worthtrail.app/da/mcp/tools/)
 - [Se din formue og registrer handler](https://worthtrail.app/da/mcp/)
-- [Udgivelseshistorik](https://worthtrail.app/da/changelog/)
+- [Versionshistorik](https://worthtrail.app/da/changelog/)
 
 [Hent i App Store](https://apps.apple.com/app/id6777620163)
 

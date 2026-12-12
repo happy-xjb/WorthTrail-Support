@@ -229,7 +229,7 @@
             <tr><th>데이터 범주</th><th>저장 위치</th><th>개발자에게 전송?</th><th>제3자에게 전송?</th></tr>
           </thead>
           <tbody>
-            <tr><td><strong>포트폴리오 및 장부</strong><br>자산, 수량, 취득 원가, 부채, 거래, 태그, 메모, 스냅샷</td><td>사용자 기기(SwiftData) 및 선택형 개인 iCloud(CloudKit 비공개 DB)</td><td><strong>전송 안 함</strong></td><td>동기화를 켠 경우에만 Apple iCloud</td></tr>
+            <tr><td><strong>포트폴리오 및 장부</strong><br>자산, 수량, 매입금액, 부채, 거래, 태그, 메모, 스냅샷</td><td>사용자 기기(SwiftData) 및 선택형 개인 iCloud(CloudKit 비공개 DB)</td><td><strong>전송 안 함</strong></td><td>동기화를 켠 경우에만 Apple iCloud</td></tr>
             <tr><td><strong>시장 시세 및 환율</strong><br>검색어, 종목 코드, 제공자 ID, 통화 코드</td><td>일시적 네트워크 요청</td><td><strong>전송 안 함</strong></td><td>사용자가 활성화한 시세 제공업체에만 전송</td></tr>
             <tr><td><strong>스크린샷 가져오기(OCR)</strong><br>스캔용으로 선택한 이미지</td><td>Apple Vision으로 기기 내에서 로컬 처리</td><td><strong>전송 안 함</strong></td><td><strong>전송 안 함</strong></td></tr>
             <tr><td><strong>위젯 및 앱 잠금</strong><br>표시 요약, Face ID, 암호 잠금</td><td>전용 App Group 및 키체인(솔트 해시만 저장)</td><td><strong>전송 안 함</strong></td><td><strong>전송 안 함</strong></td></tr>
@@ -243,7 +243,7 @@
     <section class="policy-section">
       <div class="policy-num">01</div>
       <h2>기기에 저장되는 데이터</h2>
-      <p>WorthTrail은 자산, 수량, 취득 원가, 부채, 거래·조정 기록, 배당, 정기 투자 계획, 태그, 메모, 설정 및 과거 스냅샷을 Apple SwiftData로 기기에 로컬 저장합니다.</p>
+      <p>WorthTrail은 자산, 수량, 매입금액, 부채, 거래·조정 기록, 배당, 적립식 투자 계획, 태그, 메모, 설정 및 과거 스냅샷을 Apple SwiftData로 기기에 로컬 저장합니다.</p>
       <p>개발자는 포트폴리오 데이터를 수집·저장·열람하는 백엔드 서버를 운영하지 않으며, 사용자 계정 생성도 요구하지 않습니다.</p>
     </section>
     <section class="policy-section">
@@ -256,7 +256,7 @@
       <div class="policy-num">03</div>
       <h2>시장 데이터 및 환율 제공업체</h2>
       <p>종목을 검색하거나 시세·환율을 새로고침할 때 WorthTrail은 <strong>설정 &gt; 데이터 소스 및 상태</strong>에서 사용자가 활성화한 제공업체에 필요한 검색어, 심볼, 제공자 ID, 통화 코드만 전송합니다.</p>
-      <p>Yahoo Finance, Webull, Sina Finance, Binance, OKX, CoinGecko, CoinMarketCap, TWSE, ExchangeRate-API 등은 각사의 개인정보 처리방침에 따라 IP 주소와 일반 네트워크 메타데이터를 수신할 수 있습니다. 보유 수량, 취득 원가, 계좌 잔액은 절대 시세 제공업체에 전송되지 않습니다.</p>
+      <p>Yahoo Finance, Webull, Sina Finance, Binance, OKX, CoinGecko, CoinMarketCap, TWSE, ExchangeRate-API 등은 각사의 개인정보 처리방침에 따라 IP 주소와 일반 네트워크 메타데이터를 수신할 수 있습니다. 보유 수량, 매입금액, 계좌 잔액은 절대 시세 제공업체에 전송되지 않습니다.</p>
     </section>
     <section class="policy-section">
       <div class="policy-num">04</div>

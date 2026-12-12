@@ -1,10 +1,10 @@
 [HTML](https://worthtrail.app/fr/mcp/tools/income/)
 
-# Dividendes et rapprochement des relevés
+# Dividendes et rapprochement de relevés
 
-Dividendes et rapprochement des relevés – autorisations, paramètres, résultats et exemples d’appel. Vérifié pour la version v1.4.69. Consultez les [règles relatives aux autorisations, aux réponses, aux erreurs et aux nouvelles tentatives](https://worthtrail.app/fr/mcp/tools/#protocol).
+Dividendes et rapprochement de relevés : autorisations, paramètres, résultats et exemples d’appels. Vérifié pour v1.4.69. Consultez les [règles communes d’autorisation, de réponse, d’erreur et de réessai](https://worthtrail.app/fr/mcp/tools/#protocol).
 
-## Outils de cette page
+## Outils sur cette page
 
 - [`get_dividend_forecast`](https://worthtrail.app/fr/mcp/tools/income/#get_dividend_forecast)
 - [`get_dividend_settings`](https://worthtrail.app/fr/mcp/tools/income/#get_dividend_settings)
@@ -21,13 +21,13 @@ Dividendes et rapprochement des relevés – autorisations, paramètres, résult
 
 ## `get_dividend_forecast`
 
-Lecture · activer l’accès des agents et déverrouiller l’app
+Lecture · activer Accès des agents et déverrouiller l’app
 
-La réponse contient les dividendes annoncés et estimés pour les douze prochains mois par mois, paiement et détention.
+Renvoie les dividendes annoncés et estimés sur les douze prochains mois par mois, versement et position.
 
-Champs de résultat (le cas échéant) · `currency` · `next_twelve_months` · `months` · `payments` · `holdings`
+Champs renvoyés (le cas échéant) · `currency` · `next_twelve_months` · `months` · `payments` · `holdings`
 
-Cet outil ne prend aucun paramètre d'entrée.
+Aucun paramètre d’entrée.
 
 ### Exemple d’appel · tools/call
 
@@ -40,13 +40,13 @@ Cet outil ne prend aucun paramètre d'entrée.
 
 ## `get_dividend_settings`
 
-Lecture · activer l’accès des agents et déverrouiller l’app
+Lecture · activer Accès des agents et déverrouiller l’app
 
-La réponse contient les paramètres de comptabilisation des dividendes au niveau de la détention et par défaut.
+Renvoie les paramètres de comptabilisation des dividendes par position et par défaut d’étiquette.
 
-Champs de résultat (le cas échéant) · `basis_tag_group` · `defaults` · `holdings`
+Champs renvoyés (le cas échéant) · `basis_tag_group` · `defaults` · `holdings`
 
-Cet outil ne prend aucun paramètre d'entrée.
+Aucun paramètre d’entrée.
 
 ### Exemple d’appel · tools/call
 
@@ -59,13 +59,13 @@ Cet outil ne prend aucun paramètre d'entrée.
 
 ## `get_reconciliation`
 
-Lecture · activer l’accès des agents et déverrouiller l’app
+Lecture · activer Accès des agents et déverrouiller l’app
 
-La réponse contient les quantités et les liquidités à la date limite du relevé ainsi que les différences par rapport aux attentes fournies.
+Renvoie les quantités et soldes espèces à la date d’arrêté du relevé ainsi que les écarts par rapport aux valeurs attendues.
 
-Champs de résultat (le cas échéant) · `time_zone` · `cutoff_exclusive` · `positions` · `cash_accounts`
+Champs renvoyés (le cas échéant) · `time_zone` · `cutoff_exclusive` · `positions` · `cash_accounts`
 
-| Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
+| Paramètre | Type et caractère obligatoire | Signification, valeurs par défaut et contraintes |
 | --- | --- | --- |
 | `date` | string Obligatoire | Jour de clôture du relevé inclus. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `cash_account_id` | string Facultatif | Limitez les liquidités sur ce compte ; sans étiquette, inclure les titres réglés par son intermédiaire. |
@@ -94,13 +94,13 @@ Champs de résultat (le cas échéant) · `time_zone` · `cutoff_exclusive` · `
 
 ## `list_dividend_events`
 
-Lecture · activer l’accès des agents et déverrouiller l’app
+Lecture · activer Accès des agents et déverrouiller l’app
 
-La réponse contient les événements de dividendes du fournisseur et les montants par unité pour les avoirs.
+Renvoie les événements de dividendes des fournisseurs et les montants par part.
 
-Champs de résultat (le cas échéant) · `holdings`
+Champs renvoyés (le cas échéant) · `holdings`
 
-| Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
+| Paramètre | Type et caractère obligatoire | Signification, valeurs par défaut et contraintes |
 | --- | --- | --- |
 | `asset_id` | string Facultatif | Uniquement les événements de cet actif. |
 
@@ -117,13 +117,13 @@ Champs de résultat (le cas échéant) · `holdings`
 
 ## `list_dividends`
 
-Lecture · activer l’accès des agents et déverrouiller l’app
+Lecture · activer Accès des agents et déverrouiller l’app
 
-La réponse contient des enregistrements de dividendes paginés par date ex-date, y compris les montants et l'état de comptabilisation.
+Renvoie la liste paginée des dividendes par date ex, incluant montants et statut de comptabilisation.
 
-Champs de résultat (le cas échéant) · `records` · `next_offset`
+Champs renvoyés (le cas échéant) · `records` · `next_offset`
 
-| Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
+| Paramètre | Type et caractère obligatoire | Signification, valeurs par défaut et contraintes |
 | --- | --- | --- |
 | `asset_id` | string Facultatif | Uniquement les dividendes de cet actif. |
 | `end_date` | string Facultatif | Ex-dividende au plus tard ce jour. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -146,18 +146,18 @@ Champs de résultat (le cas échéant) · `records` · `next_offset`
 
 ## `record_reconciliation`
 
-Écriture · autoriser la saisie et confirmer l’aperçu
+Écriture · autoriser l’enregistrement et confirmer l’aperçu
 
-Cet outil affiche un aperçu avant d'enregistrer la modification suivante : les corrections d'instructions ensemble. Un batch_id stable permet une nouvelle tentative de correspondance. Le réutiliser avec différents arguments échoue.
+Prévisualise ensemble les corrections issues d’un relevé. Un batch_id stable autorise un réessai identique ; sa réutilisation avec d’autres paramètres échoue.
 
-Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
+Champs renvoyés (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
-| Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
+| Paramètre | Type et caractère obligatoire | Signification, valeurs par défaut et contraintes |
 | --- | --- | --- |
 | `batch_id` | string Obligatoire | ID de déclaration ou de correction unique et stable. |
 | `cash_entries` | array[object] Facultatif | — |
 | `cash_entries[].amount` | number Obligatoire | — |
-| `cash_entries[].date` | string Obligatoire | Quand cela s'est produit : ISO 8601 (heure locale s'il n'y a pas de décalage), ou YYYY-MM-DD pour midi ce jour-là. La valeur par défaut est maintenant. Cela ne peut pas être dans le futur. |
+| `cash_entries[].date` | string Obligatoire | Date et heure de l’opération : ISO 8601 (heure locale sans décalage) ou YYYY-MM-DD pour midi ce jour-là. Par défaut maintenant. Ne peut pas être dans le futur. |
 | `cash_entries[].cash_account_id` | string Facultatif | Compte caisse pour un nouvel ajustement. |
 | `cash_entries[].cash_entry_id` | string Facultatif | Ajustement de trésorerie manuel existant à modifier. |
 | `cash_entries[].note` | string Facultatif | Note facultative affichée en WorthTrail. maxLength = 500 |
@@ -172,15 +172,15 @@ Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` �
 | `dividends[].reference` | string Obligatoire | ID de dividende unique et stable. |
 | `dividends[].withholding_amount` | number Obligatoire |  minimum = 0 |
 | `dividends[].cash_account_id` | string Facultatif | Compte d'encaissement. Omettre pour le revenu seulement. |
-| `dividends[].currency` | string Facultatif | Devise du dividende. Par défaut, la devise de la position est utilisée. |
+| `dividends[].currency` | string Facultatif | Devise du dividende. Par défaut, la devise de la position. |
 | `dividends[].eligible_quantity` | number Facultatif |  exclusiveMinimum = 0 |
-| `dividends[].existing_cash_entry_ids` | array[string] Facultatif | Ajustements manuels existants pour le brut, les retenues et les frais, dans cet ordre. Omettez zéro jambe. |
+| `dividends[].existing_cash_entry_ids` | array[string] Facultatif | Ajustements manuels existants pour le brut, la retenue à la source et les frais, dans cet ordre. Omettre les postes à zéro. |
 | `dividends[].fees` | number Facultatif |  minimum = 0 |
 | `dividends[].kind` | string Facultatif |  regular · special |
 | `dividends[].record_id` | string Facultatif | Dossier de fournisseur existant à remplacer si nécessaire. |
-| `expected_cash` | object Facultatif | ID du compte de trésorerie au solde final prévu. additionalProperties = {"type": "number"} |
+| `expected_cash` | object Facultatif | ID du compte espèces au solde final prévu. additionalProperties = {"type": "number"} |
 | `repair_closed_dividends` | boolean Facultatif | Ignorez les enregistrements de fournisseur non modifiés dont le jour ex est postérieur à la clôture. S'applique à tous les fonds, sauf si tag_id est indiqué. |
-| `tag_id` | string Facultatif | Limitez les actifs et les comptes concernés à cette balise à partir de list_tags. |
+| `tag_id` | string Facultatif | Limitez les actifs et les comptes concernés à cette étiquette à partir de list_tags. |
 | `time_zone` | string Facultatif | Instruction IANA fuseau horaire, tel que America/New_York. |
 | `confirmation` | string Facultatif | Le code de l'aperçu de cet outil. Omettez-le pour obtenir l’aperçu. |
 
@@ -205,13 +205,13 @@ Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` �
 
 ## `record_statement_dividend`
 
-Écriture · autoriser la saisie et confirmer l’aperçu
+Écriture · autoriser l’enregistrement et confirmer l’aperçu
 
-Cet outil affiche un aperçu avant d'enregistrer le changement suivant : un relevé de dividende exact avec le montant brut, les retenues et les frais, remplaçant éventuellement un enregistrement de fournisseur correspondant.
+Prévisualise un dividende exact issu d’un relevé avec montant brut, retenue à la source et frais, en remplaçant au besoin l’enregistrement fournisseur.
 
-Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
+Champs renvoyés (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
-| Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
+| Paramètre | Type et caractère obligatoire | Signification, valeurs par défaut et contraintes |
 | --- | --- | --- |
 | `asset_id` | string Obligatoire | Holding ouvert ou fermé. |
 | `ex_dividend_date` | string Obligatoire | Date ex-dividende indiquée sur le relevé. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -220,9 +220,9 @@ Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` �
 | `reference` | string Obligatoire | ID de dividende unique et stable. |
 | `withholding_amount` | number Obligatoire |  minimum = 0 |
 | `cash_account_id` | string Facultatif | Compte d'encaissement. Omettre pour le revenu seulement. |
-| `currency` | string Facultatif | Devise du dividende. Par défaut, la devise de la position est utilisée. |
+| `currency` | string Facultatif | Devise du dividende. Par défaut, la devise de la position. |
 | `eligible_quantity` | number Facultatif |  exclusiveMinimum = 0 |
-| `existing_cash_entry_ids` | array[string] Facultatif | Ajustements manuels existants pour le brut, les retenues et les frais, dans cet ordre. Omettez zéro jambe. |
+| `existing_cash_entry_ids` | array[string] Facultatif | Ajustements manuels existants pour le brut, la retenue à la source et les frais, dans cet ordre. Omettre les postes à zéro. |
 | `fees` | number Facultatif |  minimum = 0 |
 | `kind` | string Facultatif |  regular · special |
 | `record_id` | string Facultatif | Dossier de fournisseur existant à remplacer si nécessaire. |
@@ -247,13 +247,13 @@ Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` �
 
 ## `set_dividend_basis_tag_group`
 
-Écriture · autoriser la saisie et confirmer l’aperçu
+Écriture · autoriser l’enregistrement et confirmer l’aperçu
 
-Cet outil affiche un aperçu avant d'enregistrer la modification suivante : sélectionner le groupe de balises qui détermine les valeurs par défaut des dividendes.
+Prévisualise le choix du groupe d’étiquettes déterminant les paramètres de dividendes par défaut.
 
-Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
+Champs renvoyés (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
-| Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
+| Paramètre | Type et caractère obligatoire | Signification, valeurs par défaut et contraintes |
 | --- | --- | --- |
 | `tag_group_id` | string | null Obligatoire | De list_tags ; null pour aucun. |
 | `confirmation` | string Facultatif | Le code de l'aperçu de cet outil. Omettez-le pour obtenir l’aperçu. |
@@ -271,13 +271,13 @@ Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` �
 
 ## `set_dividend_ignored`
 
-Écriture · autoriser la saisie et confirmer l’aperçu
+Écriture · autoriser l’enregistrement et confirmer l’aperçu
 
-Cet outil affiche un aperçu avant d'enregistrer la modification suivante : ignorer ou restaurer un enregistrement de dividende.
+Prévisualise le fait d’ignorer ou de restaurer un enregistrement de dividende.
 
-Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
+Champs renvoyés (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
-| Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
+| Paramètre | Type et caractère obligatoire | Signification, valeurs par défaut et contraintes |
 | --- | --- | --- |
 | `ignored` | boolean Obligatoire | — |
 | `record_id` | string Obligatoire | À partir du list_dividends. |
@@ -297,16 +297,16 @@ Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` �
 
 ## `update_dividend_default`
 
-Écriture · autoriser la saisie et confirmer l’aperçu
+Écriture · autoriser l’enregistrement et confirmer l’aperçu
 
-Cet outil affiche un aperçu avant d'enregistrer la modification suivante : modification des paramètres de dividendes par défaut pour une balise ou des avoirs non balisés.
+Prévisualise la modification des paramètres de dividendes par défaut pour une étiquette ou les positions non étiquetées.
 
-Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
+Champs renvoyés (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
-| Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
+| Paramètre | Type et caractère obligatoire | Signification, valeurs par défaut et contraintes |
 | --- | --- | --- |
-| `default_id` | string Obligatoire | Utilisez un identifiant de balise du groupe qui détermine les paramètres de dividende, ou le littéral untagged. Voir get_dividend_settings. |
-| `cash_accounts` | object Facultatif | Code devise → identifiant du compte de trésorerie dans cette devise, ou null pour l'effacer. Les devises laissées de côté conservent les leurs. additionalProperties = {"type": ["string", "null"]} |
+| `default_id` | string Obligatoire | Utilisez un identifiant de étiquette du groupe qui détermine les paramètres de dividende, ou le littéral untagged. Voir get_dividend_settings. |
+| `cash_accounts` | object Facultatif | Code devise → identifiant du compte espèces dans cette devise, ou null pour l'effacer. Les devises laissées de côté conservent les leurs. additionalProperties = {"type": ["string", "null"]} |
 | `receipt_method` | string Facultatif |  cash · reinvested |
 | `update_existing_records` | boolean Facultatif | Recalculez également les enregistrements existants au taux précédent. La valeur par défaut est false. |
 | `withholding_rate` | number | null Facultatif | Taux de retenue à la source sous forme décimale. Utilisez null pour aucune retenue à la source. maximum = 1 / minimum = 0 |
@@ -326,13 +326,13 @@ Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` �
 
 ## `update_dividend_record`
 
-Écriture · autoriser la saisie et confirmer l’aperçu
+Écriture · autoriser l’enregistrement et confirmer l’aperçu
 
-Cet outil affiche un aperçu avant d'enregistrer le changement suivant : modification des dates, de la comptabilisation ou des montants d'un dividende. Les relevés de compte acceptent également le montant brut exact, les retenues et les frais.
+Prévisualise la modification des dates, de la comptabilisation ou des montants d’un dividende. Les relevés acceptent aussi brut, retenue et frais exacts.
 
-Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
+Champs renvoyés (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
-| Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
+| Paramètre | Type et caractère obligatoire | Signification, valeurs par défaut et contraintes |
 | --- | --- | --- |
 | `record_id` | string Obligatoire | À partir du list_dividends. |
 | `accept_provider_revision` | boolean Facultatif | Prenez plutôt les valeurs les plus récentes de la source de données ; ne passez rien d'autre. |
@@ -362,13 +362,13 @@ Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` �
 
 ## `update_dividend_setting`
 
-Écriture · autoriser la saisie et confirmer l’aperçu
+Écriture · autoriser l’enregistrement et confirmer l’aperçu
 
-Cet outil affiche un aperçu avant d'enregistrer le changement suivant : modification du traitement des dividendes ou retenue pour une position d'investissement.
+Prévisualise la modification du traitement des dividendes ou de la retenue à la source d’une position.
 
-Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
+Champs renvoyés (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
-| Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
+| Paramètre | Type et caractère obligatoire | Signification, valeurs par défaut et contraintes |
 | --- | --- | --- |
 | `asset_id` | string Obligatoire | Une holding avec dividendes, à partir de get_dividend_settings. |
 | `cash_account_id` | string | null Facultatif | En espèces : le compte dans la devise de la position d'investissement ; null enregistre les dividendes uniquement comme revenu. |
@@ -391,7 +391,7 @@ Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` �
 
 ## Guides associés
 
-- [Référence des outils MCP](https://worthtrail.app/fr/mcp/tools/)
+- [Référence des outils MCP WorthTrail](https://worthtrail.app/fr/mcp/tools/)
 - [Consulter son patrimoine et enregistrer ses opérations](https://worthtrail.app/fr/mcp/)
 - [Historique des versions](https://worthtrail.app/fr/changelog/)
 

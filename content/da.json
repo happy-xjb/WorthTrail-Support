@@ -45,7 +45,7 @@
       "Alle funktioner gratis (op til __FACT_FREE_LIMIT__ poster)",
       "Engangskøb muligt (__FACT_PRICE_LIFETIME__)"
     ],
-    "hero_img_alt": "WorthTrail iOS-overblik med samlet formue, aktiver, forpligtelser og dagens ændring",
+    "hero_img_alt": "WorthTrail iOS-overblik med samlet formue, aktiver, gæld og dagens ændring",
     "kpis": [
       {
         "val": "Intet Plaid",
@@ -73,8 +73,8 @@
     "screens_lead": "Ægte iOS-skærmbilleder fra WorthTrail — rolig typografi, klare tal og nul reklamer.",
     "screens": [
       {
-        "alt": "WorthTrail P&L-kalender med daglige, månedlige og årlige afkast",
-        "title": "Ydeevne & P&L-kalender",
+        "alt": "WorthTrail Afkastkalender med daglige, månedlige og årlige afkast",
+        "title": "Ydeevne & Afkastkalender",
         "desc": "Daglige, ugentlige, månedlige og årlige resultater, kostpris og fald på én tidslinje."
       },
       {
@@ -126,12 +126,12 @@
       {
         "tag": "Gratis",
         "unit": "",
-        "desc": "Op til __FACT_FREE_LIMIT__ poster (aktiver, kontantkonti og forpligtelser samlet). Alle funktioner uden prøvefælder."
+        "desc": "Op til __FACT_FREE_LIMIT__ poster (aktiver, kontantkonti og gæld samlet). Alle funktioner uden prøvefælder."
       },
       {
         "tag": "Pro-abonnement",
         "unit": "/ år",
-        "desc": "Ubegrænsede aktiver og forpligtelser. Også månedligt til __FACT_PRICE_MONTHLY__/md."
+        "desc": "Ubegrænsede aktiver og gæld. Også månedligt til __FACT_PRICE_MONTHLY__/md."
       },
       {
         "tag": "Pro Livstid",
@@ -210,7 +210,7 @@
       },
       {
         "q": "Kræver WorthTrail tilslutning af en bank- eller mæglerkonto?",
-        "a_html": "<strong>Nej.</strong> WorthTrail er bevidst bygget uden banklogin og uden Plaid. Du registrerer beholdninger, kontanter, tidsindskud og forpligtelser direkte, mens offentlige markeds- og valutakurser opdateres automatisk."
+        "a_html": "<strong>Nej.</strong> WorthTrail er bevidst bygget uden banklogin og uden Plaid. Du registrerer beholdninger, kontanter, tidsindskud og gæld direkte, mens offentlige markeds- og valutakurser opdateres automatisk."
       },
       {
         "q": "Hvor gemmes mine porteføljedata?",
@@ -218,11 +218,11 @@
       },
       {
         "q": "Hvordan fungerer priserne? Findes der et engangskøb?",
-        "a_html": "<strong>Ja.</strong> Gratisversionen indeholder <strong>alle funktioner</strong> op til <strong>__FACT_FREE_LIMIT__ poster</strong> (aktiver, kontanter og forpligtelser samlet). WorthTrail Pro fjerner kun __FACT_FREE_LIMIT__-postersgrænsen: __FACT_PRICE_MONTHLY__/md., __FACT_PRICE_YEARLY__/år eller <strong>__FACT_PRICE_LIFETIME__ engangskøb</strong>. __FACT_PRICING_NOTE__"
+        "a_html": "<strong>Ja.</strong> Gratisversionen indeholder <strong>alle funktioner</strong> op til <strong>__FACT_FREE_LIMIT__ poster</strong> (aktiver, kontanter og gæld samlet). WorthTrail Pro fjerner kun __FACT_FREE_LIMIT__-postersgrænsen: __FACT_PRICE_MONTHLY__/md., __FACT_PRICE_YEARLY__/år eller <strong>__FACT_PRICE_LIFETIME__ engangskøb</strong>. __FACT_PRICING_NOTE__"
       },
       {
         "q": "Hvilke aktivtyper og markeder understøttes?",
-        "a_html": "WorthTrail dækker globale aktier (USA, Norden, Europa, HK, CN, TW m.fl.), ETF'er, fonde, kryptovaluta, optioner, tidsindskud, kontanter, manuelt værdisatte aktiver (ejendom, guld, obligationer) og forpligtelser (realkredit, lån). Alle valutaer omregnes automatisk til din basisvaluta."
+        "a_html": "WorthTrail dækker globale aktier (USA, Norden, Europa, HK, CN, TW m.fl.), ETF'er, fonde, kryptovaluta, optioner, tidsindskud, kontanter, manuelt værdisatte aktiver (ejendom, guld, obligationer) og gæld (realkredit, lån). Alle valutaer omregnes automatisk til din basisvaluta."
       },
       {
         "q": "Hvilke markedsdatakilder bruger WorthTrail?",
@@ -359,7 +359,7 @@
         "h2": "WorthTrail vs Portfolio Performance",
         "bullets_html": [
           "<strong>Vælg Portfolio Performance</strong> hvis du vil have et gratis open-source desktopprogram (Windows/macOS/Linux) med avanceret PDF-import til europæiske mæglere.",
-          "<strong>Vælg WorthTrail</strong> hvis du foretrækker en hurtig, native <strong>iPhone-, iPad- og Mac-app</strong> med privat iCloud-synk, lokal skærmbillede-/CSV-import, tidsindskud, forpligtelser, FIRE og lokal MCP uden XML-filer."
+          "<strong>Vælg WorthTrail</strong> hvis du foretrækker en hurtig, native <strong>iPhone-, iPad- og Mac-app</strong> med privat iCloud-synk, lokal skærmbillede-/CSV-import, tidsindskud, gæld, FIRE og lokal MCP uden XML-filer."
         ]
       },
       {
@@ -383,7 +383,7 @@
         "h2": "WorthTrail vs Sharesight & Snowball Analytics",
         "bullets_html": [
           "<strong>Vælg Sharesight eller Snowball Analytics</strong> hvis du har brug for landespecifikke skatterapporter i browseren eller dyb webbaseret udbytteanalyse.",
-          "<strong>Vælg WorthTrail</strong> hvis du vil have én privat Apple-app, der samler <strong>investeringer, udbyttekalender, tidsindskud, kontanter, ejendom og forpligtelser</strong> med FIRE og rebalancering til en brøkdel af prisen."
+          "<strong>Vælg WorthTrail</strong> hvis du vil have én privat Apple-app, der samler <strong>investeringer, udbyttekalender, tidsindskud, kontanter, ejendom og gæld</strong> med FIRE og rebalancering til en brøkdel af prisen."
         ]
       }
     ],
@@ -420,7 +420,7 @@
       ],
       [
         "Formueomfang",
-        "<strong>Fuld formue: aktier, ETF'er, krypto, tidsindskud, kontanter, ejendom &amp; forpligtelser</strong>",
+        "<strong>Fuld formue: aktier, ETF'er, krypto, tidsindskud, kontanter, ejendom &amp; gæld</strong>",
         "Dybgående investeringsbogføring",
         "Primært aktieporteføljer &amp; udbytte",
         "Fuld formue + gebyrscanner",
@@ -494,7 +494,7 @@
     "tools_h2": "Hvad AI-agenter kan forespørge og udføre",
     "read_h3": "Læseværktøjer (aktive når Agentadgang er slået til)",
     "read_items_html": [
-      "Aktuel formue, samlede aktiver, forpligtelser, kostpris og dagens ændring (<code>get_net_worth</code>)",
+      "Aktuel formue, samlede aktiver, gæld, kostpris og dagens ændring (<code>get_net_worth</code>)",
       "Åbne positioner efter kategori eller valuta: aktier, ETF'er, krypto, optioner, tidsindskud og manuelle aktiver (<code>list_positions</code>, <code>list_liabilities</code>)",
       "Historiske snapshots og daglig fordeling af beholdninger (<code>get_snapshots</code>, <code>get_snapshot_detail</code>)",
       "Periodeafkast, pengevægtede afkastkurver og daglig indtjening pr. beholdning (<code>get_performance</code>, <code>get_daily_earnings</code>)",
@@ -504,7 +504,7 @@
     "write_items_html": [
       "Deaktiveret som standard — læseadgang aktiverer aldrig skrivning automatisk.",
       "<strong>Totrinsbekræftelse:</strong> første kald returnerer en læsbar forhåndsvisning og en kortlivet kode. Ændringen gemmes først, når du godkender og agenten sender andet kald med koden.",
-      "Understøtter handler, beholdningsjusteringer, aktiver, forpligtelser, planer og fortryd — med indbygget ændringslog i Indstillinger.",
+      "Understøtter handler, beholdningsjusteringer, aktiver, gæld, planer og fortryd — med indbygget ændringslog i Indstillinger.",
       "<code>record_batch_transactions</code> · 1–100. <a href=\"/da/mcp/tools/transactions/#record_batch_transactions\">Oversigt over MCP-værktøjer</a>."
     ],
     "examples_h2": "Eksempler på spørgsmål",
@@ -680,7 +680,7 @@
     ],
     "flow_rows": [
       [
-        "<strong>Portefølje &amp; bogføring</strong><br>Aktiver, antal, kostpris, forpligtelser, handler, tags, noter, snapshots",
+        "<strong>Portefølje &amp; bogføring</strong><br>Aktiver, antal, kostpris, gæld, handler, tags, noter, snapshots",
         "Din enhed (SwiftData) &amp; valgfri privat iCloud (CloudKit)",
         "<strong>Aldrig</strong>",
         "Kun Apple iCloud hvis du slår synk til"
@@ -720,7 +720,7 @@
       {
         "title": "Data gemt på din enhed",
         "paragraphs_html": [
-          "WorthTrail gemmer aktiver, antal, kostpris, forpligtelser, beholdningsjusteringer, udbytte, gentagne planer, tags, noter, indstillinger og historiske snapshots lokalt på din enhed via Apple SwiftData.",
+          "WorthTrail gemmer aktiver, antal, kostpris, gæld, beholdningsjusteringer, udbytte, gentagne planer, tags, noter, indstillinger og historiske snapshots lokalt på din enhed via Apple SwiftData.",
           "Udvikleren driver ingen backend-server, der modtager, lagrer eller tilgår din portefølje, og WorthTrail kræver ingen brugerkonto."
         ]
       },

@@ -1,10 +1,10 @@
 [HTML](https://worthtrail.app/es/mcp/tools/plans/)
 
-# Deudas, depósitos a plazo y planes periódicos
+# Pasivos, depósitos a plazo fijo y planes periódicos
 
-Deudas, depósitos a plazo y planes periódicos. Permisos, parámetros, resultados y ejemplos de llamadas. Verificado para v1.4.69. Consulta las [reglas de permisos, respuestas, errores y reintentos](https://worthtrail.app/es/mcp/tools/#protocol).
+Pasivos, depósitos a plazo fijo y planes periódicos: permisos, parámetros, resultados y ejemplos de llamada. Verificado para v1.4.69. Consulta las [reglas compartidas sobre permisos, respuestas, errores y reintentos](https://worthtrail.app/es/mcp/tools/#protocol).
 
-## Herramientas de esta página
+## Herramientas en esta página
 
 - [`add_liability`](https://worthtrail.app/es/mcp/tools/plans/#add_liability)
 - [`delete_liability`](https://worthtrail.app/es/mcp/tools/plans/#delete_liability)
@@ -25,21 +25,21 @@ Deudas, depósitos a plazo y planes periódicos. Permisos, parámetros, resultad
 
 ## `add_liability`
 
-Escritura · requiere permiso de registro y confirmación de la vista previa
+Escritura · activar registro y confirmar la vista previa
 
-Esta herramienta muestra una vista previa antes de registrar el siguiente cambio: crear un pasivo en su saldo inicial y moneda.
+Previsualiza la creación de un pasivo con su saldo inicial y divisa.
 
-Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
+Campos devueltos (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
 | --- | --- | --- |
-| `balance` | number Requerido | Monto adeudado (se permite 0 para una tarjeta de crédito o línea de crédito cancelada). minimum = 0 |
-| `currency` | string Requerido | Código de moneda ISO. |
-| `name` | string Requerido | Nombre del pasivo. maxLength = 100 / minLength = 1 |
-| `date` | string Opcional | Cuándo sucedió: ISO 8601 (hora local si no hay compensación), o YYYY-MM-DD para el mediodía de ese día. El valor predeterminado es ahora. No puede ser en el futuro. |
+| `balance` | number Obligatorio | Monto adeudado (se permite 0 para una tarjeta de crédito o línea de crédito cancelada). minimum = 0 |
+| `currency` | string Obligatorio | Código de moneda ISO. |
+| `name` | string Obligatorio | Nombre del pasivo. maxLength = 100 / minLength = 1 |
+| `date` | string Opcional | Fecha y hora: ISO 8601 (hora local sin desplazamiento horario) o YYYY-MM-DD para las 12:00 de ese día. Por defecto ahora. No puede ser futura. |
 | `notes` | string Opcional | Notas opcionales que se muestran en WorthTrail. maxLength = 500 |
 | `tags` | object Opcional | Etiquetas opcionales como {"tag group": "tag"}, por nombre o identificación de list_tags; null borra un grupo y los grupos que quedan fuera conservan su etiqueta. Un grupo o etiqueta que aún no existe se crea primero con save_tag_group. additionalProperties = {"type": ["string", "null"]} |
-| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener la vista previa. |
+| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener primero la vista previa. |
 
 ### Ejemplo de llamada · tools/call
 
@@ -56,16 +56,16 @@ Campos de resultados (según corresponda) · `status` · `preview` · `change_id
 
 ## `delete_liability`
 
-Escritura · requiere permiso de registro y confirmación de la vista previa
+Escritura · activar registro y confirmar la vista previa
 
-Esta herramienta muestra una vista previa antes de registrar el siguiente cambio: eliminación permanente de un pasivo, su historial de transacciones y plan de pago automático.
+Previsualiza la eliminación permanente de un pasivo, su historial y su plan de amortización automática.
 
-Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
+Campos devueltos (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
 | --- | --- | --- |
-| `liability_id` | string Requerido | Desde list_liabilities. |
-| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener la vista previa. |
+| `liability_id` | string Obligatorio | Desde list_liabilities. |
+| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener primero la vista previa. |
 
 ### Ejemplo de llamada · tools/call
 
@@ -80,15 +80,15 @@ Campos de resultados (según corresponda) · `status` · `preview` · `change_id
 
 ## `list_liability_transactions`
 
-Lectura · requiere acceso de agentes y la app desbloqueada
+Lectura · activar Acceso de agentes y desbloquear la app
 
-La respuesta contiene el saldo del pasivo y los registros de amortizaciones, aumentos y correcciones.
+Devuelve el saldo del pasivo junto con amortizaciones, incrementos y correcciones.
 
-Campos de resultados (según corresponda) · `liability` · `balance` · `state` · `transactions`
+Campos devueltos (según corresponda) · `liability` · `balance` · `state` · `transactions`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
 | --- | --- | --- |
-| `liability_id` | string Requerido | Desde list_liabilities. |
+| `liability_id` | string Obligatorio | Desde list_liabilities. |
 | `limit` | integer Opcional | El valor predeterminado es 50. maximum = 500 / minimum = 1 |
 
 ### Ejemplo de llamada · tools/call
@@ -104,11 +104,11 @@ Campos de resultados (según corresponda) · `liability` · `balance` · `state`
 
 ## `list_plan_occurrences`
 
-Lectura · requiere acceso de agentes y la app desbloqueada
+Lectura · activar Acceso de agentes y desbloquear la app
 
-La respuesta contiene apariciones paginadas de planes de inversión y pago.
+Devuelve ejecuciones paginadas de planes de inversión y amortización.
 
-Campos de resultados (según corresponda) · `runs` · `next_offset`
+Campos devueltos (según corresponda) · `runs` · `next_offset`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
 | --- | --- | --- |
@@ -132,11 +132,11 @@ Campos de resultados (según corresponda) · `runs` · `next_offset`
 
 ## `list_recurring_plans`
 
-Lectura · requiere acceso de agentes y la app desbloqueada
+Lectura · activar Acceso de agentes y desbloquear la app
 
-La respuesta contiene planes de inversión y pago, incluyendo opcionalmente planes finalizados.
+Lista planes periódicos de inversión y amortización, incluyendo opcionalmente los finalizados.
 
-Campos de resultados (según corresponda) · `plans`
+Campos devueltos (según corresponda) · `plans`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
 | --- | --- | --- |
@@ -155,11 +155,11 @@ Campos de resultados (según corresponda) · `plans`
 
 ## `list_term_deposit_events`
 
-Lectura · requiere acceso de agentes y la app desbloqueada
+Lectura · activar Acceso de agentes y desbloquear la app
 
-La respuesta contiene eventos del ciclo de vida de los depósitos paginados, incluidos intereses y liquidaciones.
+Devuelve eventos paginados del ciclo de vida de un depósito a plazo, incluidos intereses y liquidación.
 
-Campos de resultados (según corresponda) · `events` · `next_offset`
+Campos devueltos (según corresponda) · `events` · `next_offset`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
 | --- | --- | --- |
@@ -180,11 +180,11 @@ Campos de resultados (según corresponda) · `events` · `next_offset`
 
 ## `list_term_deposits`
 
-Lectura · requiere acceso de agentes y la app desbloqueada
+Lectura · activar Acceso de agentes y desbloquear la app
 
-La respuesta contiene depósitos a plazo, principal, tasas, vencimiento y detalles de liquidación.
+Lista depósitos a plazo fijo con capital, tipo de interés, vencimiento y detalles de liquidación.
 
-Campos de resultados (según corresponda) · `term_deposits`
+Campos devueltos (según corresponda) · `term_deposits`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
 | --- | --- | --- |
@@ -201,18 +201,18 @@ Campos de resultados (según corresponda) · `term_deposits`
 
 ## `open_term_deposit`
 
-Escritura · requiere permiso de registro y confirmación de la vista previa
+Escritura · activar registro y confirmar la vista previa
 
-Esta herramienta muestra una vista previa antes de registrar el siguiente cambio: apertura de un depósito a plazo. Proporcione un plazo o fecha de vencimiento y una tasa anual fraccionaria.
+Previsualiza la apertura de un depósito a plazo fijo. Indica plazo o fecha de vencimiento y el tipo anual como decimal.
 
-Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
+Campos devueltos (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
 | --- | --- | --- |
-| `annual_rate` | number Requerido | Tasa nominal anual como fracción: 0.0215 es 2.15%. maximum = 1 / minimum = 0 |
-| `currency` | string Requerido | Código de moneda ISO. |
-| `name` | string Requerido | Nombre del producto. maxLength = 100 / minLength = 1 |
-| `principal` | number Requerido |  exclusiveMinimum = 0 |
+| `annual_rate` | number Obligatorio | Tasa nominal anual como fracción: 0.0215 es 2.15%. maximum = 1 / minimum = 0 |
+| `currency` | string Obligatorio | Código de moneda ISO. |
+| `name` | string Obligatorio | Nombre del producto. maxLength = 100 / minLength = 1 |
+| `principal` | number Obligatorio |  exclusiveMinimum = 0 |
 | `at_maturity` | string Opcional | El valor predeterminado es confirm_manually: WorthTrail le pide al usuario que confirme el monto. confirm_manually · pay_out_automatically · renew_automatically |
 | `cash_account_id` | string Opcional | Cuenta de efectivo opcional de la que proviene el capital. |
 | `institution` | string Opcional | Banco o proveedor opcional. maxLength = 100 |
@@ -225,7 +225,7 @@ Campos de resultados (según corresponda) · `status` · `preview` · `change_id
 | `tags` | object Opcional | Etiquetas opcionales como {"tag group": "tag"}, por nombre o identificación de list_tags; null borra un grupo y los grupos que quedan fuera conservan su etiqueta. Un grupo o etiqueta que aún no existe se crea primero con save_tag_group. additionalProperties = {"type": ["string", "null"]} |
 | `term_days` | integer Opcional |  maximum = 18250 / minimum = 1 |
 | `term_months` | integer Opcional |  maximum = 600 / minimum = 1 |
-| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener la vista previa. |
+| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener primero la vista previa. |
 
 ### Ejemplo de llamada · tools/call
 
@@ -244,19 +244,19 @@ Campos de resultados (según corresponda) · `status` · `preview` · `change_id
 
 ## `record_liability_increase`
 
-Escritura · requiere permiso de registro y confirmación de la vista previa
+Escritura · activar registro y confirmar la vista previa
 
-Esta herramienta muestra una vista previa antes de registrar el siguiente cambio: aumentar un pasivo existente en un monto positivo.
+Previsualiza el incremento de un pasivo existente en un importe positivo.
 
-Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
+Campos devueltos (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
 | --- | --- | --- |
-| `amount` | number Requerido | Importe añadido a la deuda. exclusiveMinimum = 0 |
-| `liability_id` | string Requerido | Un pasivo activo, desde list_liabilities. |
-| `date` | string Opcional | Cuándo sucedió: ISO 8601 (hora local si no hay compensación), o YYYY-MM-DD para el mediodía de ese día. El valor predeterminado es ahora. No puede ser en el futuro. |
+| `amount` | number Obligatorio | Importe añadido a la deuda. exclusiveMinimum = 0 |
+| `liability_id` | string Obligatorio | Un pasivo activo, desde list_liabilities. |
+| `date` | string Opcional | Fecha y hora: ISO 8601 (hora local sin desplazamiento horario) o YYYY-MM-DD para las 12:00 de ese día. Por defecto ahora. No puede ser futura. |
 | `note` | string Opcional | Nota opcional que se muestra en WorthTrail. maxLength = 500 |
-| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener la vista previa. |
+| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener primero la vista previa. |
 
 ### Ejemplo de llamada · tools/call
 
@@ -272,20 +272,20 @@ Campos de resultados (según corresponda) · `status` · `preview` · `change_id
 
 ## `record_liability_repayment`
 
-Escritura · requiere permiso de registro y confirmación de la vista previa
+Escritura · activar registro y confirmar la vista previa
 
-Esta herramienta muestra una vista previa antes de registrar el siguiente cambio: un reembolso y financiación opcional desde una cuenta de efectivo.
+Previsualiza una amortización, opcionalmente pagada desde una cuenta de efectivo.
 
-Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
+Campos devueltos (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
 | --- | --- | --- |
-| `amount` | number Requerido | Monto reembolsado; no más de lo que se debe. exclusiveMinimum = 0 |
-| `liability_id` | string Requerido | Un pasivo activo, desde list_liabilities. |
+| `amount` | number Obligatorio | Monto reembolsado; no más de lo que se debe. exclusiveMinimum = 0 |
+| `liability_id` | string Obligatorio | Un pasivo activo, desde list_liabilities. |
 | `cash_account_id` | string Opcional | Cuenta de efectivo opcional de donde sale el reembolso. |
-| `date` | string Opcional | Cuándo sucedió: ISO 8601 (hora local si no hay compensación), o YYYY-MM-DD para el mediodía de ese día. El valor predeterminado es ahora. No puede ser en el futuro. |
+| `date` | string Opcional | Fecha y hora: ISO 8601 (hora local sin desplazamiento horario) o YYYY-MM-DD para las 12:00 de ese día. Por defecto ahora. No puede ser futura. |
 | `note` | string Opcional | Nota opcional que se muestra en WorthTrail. maxLength = 500 |
-| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener la vista previa. |
+| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener primero la vista previa. |
 
 ### Ejemplo de llamada · tools/call
 
@@ -301,11 +301,11 @@ Campos de resultados (según corresponda) · `status` · `preview` · `change_id
 
 ## `save_investment_plan`
 
-Escritura · requiere permiso de registro y confirmación de la vista previa
+Escritura · activar registro y confirmar la vista previa
 
-Esta herramienta muestra una vista previa antes de registrar el siguiente cambio: un plan de inversión nuevo o actualizado. Los nuevos planes requieren la posición de inversión y un monto o cantidad.
+Previsualiza un plan de inversión nuevo o modificado. Un plan nuevo requiere posición e importe o cantidad.
 
-Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
+Campos devueltos (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
 | --- | --- | --- |
@@ -321,7 +321,7 @@ Campos de resultados (según corresponda) · `status` · `preview` · `change_id
 | `start_date` | string Opcional | Primer día, YYYY-MM-DD; hoy o más tarde. El valor predeterminado es hoy para un nuevo plan. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `time` | string Opcional | Hora local HH:mm. El valor predeterminado es 09:00. pattern = "^\\d{2}:\\d{2}$" |
 | `weekday` | integer Opcional | 1 es domingo… 7 es sábado, para semanal y quincenal. El valor predeterminado es el día laborable de la fecha de inicio. maximum = 7 / minimum = 1 |
-| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener la vista previa. |
+| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener primero la vista previa. |
 
 ### Ejemplo de llamada · tools/call
 
@@ -338,11 +338,11 @@ Campos de resultados (según corresponda) · `status` · `preview` · `change_id
 
 ## `save_repayment_plan`
 
-Escritura · requiere permiso de registro y confirmación de la vista previa
+Escritura · activar registro y confirmar la vista previa
 
-Esta herramienta muestra una vista previa antes de registrar el siguiente cambio: un plan de pago nuevo o actualizado. Los nuevos planes requieren una responsabilidad y un monto.
+Previsualiza un plan de amortización nuevo o modificado. Un plan nuevo requiere pasivo e importe.
 
-Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
+Campos devueltos (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
 | --- | --- | --- |
@@ -357,7 +357,7 @@ Campos de resultados (según corresponda) · `status` · `preview` · `change_id
 | `start_date` | string Opcional | Primer día, YYYY-MM-DD; hoy o más tarde. El valor predeterminado es hoy para un nuevo plan. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `time` | string Opcional | Hora local HH:mm. El valor predeterminado es 09:00. pattern = "^\\d{2}:\\d{2}$" |
 | `weekday` | integer Opcional | 1 es domingo… 7 es sábado, para semanal y quincenal. El valor predeterminado es el día laborable de la fecha de inicio. maximum = 7 / minimum = 1 |
-| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener la vista previa. |
+| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener primero la vista previa. |
 
 ### Ejemplo de llamada · tools/call
 
@@ -374,19 +374,19 @@ Campos de resultados (según corresponda) · `status` · `preview` · `change_id
 
 ## `set_liability_balance`
 
-Escritura · requiere permiso de registro y confirmación de la vista previa
+Escritura · activar registro y confirmar la vista previa
 
-Esta herramienta muestra una vista previa antes de registrar el siguiente cambio: una corrección al saldo realmente adeudado.
+Previsualiza una corrección del saldo realmente adeudado.
 
-Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
+Campos devueltos (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
 | --- | --- | --- |
-| `balance` | number Requerido | El monto adeudado en esa fecha. minimum = 0 |
-| `liability_id` | string Requerido | Desde list_liabilities. |
-| `date` | string Opcional | Cuándo sucedió: ISO 8601 (hora local si no hay compensación), o YYYY-MM-DD para el mediodía de ese día. El valor predeterminado es ahora. No puede ser en el futuro. |
+| `balance` | number Obligatorio | El monto adeudado en esa fecha. minimum = 0 |
+| `liability_id` | string Obligatorio | Desde list_liabilities. |
+| `date` | string Opcional | Fecha y hora: ISO 8601 (hora local sin desplazamiento horario) o YYYY-MM-DD para las 12:00 de ese día. Por defecto ahora. No puede ser futura. |
 | `note` | string Opcional | Nota opcional que se muestra en WorthTrail. maxLength = 500 |
-| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener la vista previa. |
+| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener primero la vista previa. |
 
 ### Ejemplo de llamada · tools/call
 
@@ -402,17 +402,17 @@ Campos de resultados (según corresponda) · `status` · `preview` · `change_id
 
 ## `set_plan_state`
 
-Escritura · requiere permiso de registro y confirmación de la vista previa
+Escritura · activar registro y confirmar la vista previa
 
-Esta herramienta muestra una vista previa antes de registrar el siguiente cambio: pausar, reanudar o finalizar un plan recurrente.
+Previsualiza pausar, reanudar o finalizar un plan periódico.
 
-Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
+Campos devueltos (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
 | --- | --- | --- |
-| `plan_id` | string Requerido | Desde list_recurring_plans. |
-| `state` | string Requerido |  paused · active · ended |
-| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener la vista previa. |
+| `plan_id` | string Obligatorio | Desde list_recurring_plans. |
+| `state` | string Obligatorio |  paused · active · ended |
+| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener primero la vista previa. |
 
 ### Ejemplo de llamada · tools/call
 
@@ -428,24 +428,24 @@ Campos de resultados (según corresponda) · `status` · `preview` · `change_id
 
 ## `settle_term_deposit`
 
-Escritura · requiere permiso de registro y confirmación de la vista previa
+Escritura · activar registro y confirmar la vista previa
 
-Esta herramienta muestra una vista previa antes de registrar el siguiente cambio: vencimiento o retiro anticipado. Para un retiro parcial, especifique cuánto capital desea retirar.
+Previsualiza el vencimiento o la cancelación anticipada de un depósito a plazo. Una retirada parcial requiere indicar el capital.
 
-Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
+Campos devueltos (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
 | --- | --- | --- |
-| `asset_id` | string Requerido | El depósito es de asset_id, a partir de list_term_deposits. |
-| `kind` | string Requerido |  maturity · full_withdrawal · partial_withdrawal |
+| `asset_id` | string Obligatorio | El depósito es de asset_id, a partir de list_term_deposits. |
+| `kind` | string Obligatorio |  maturity · full_withdrawal · partial_withdrawal |
 | `cash_account_id` | string Opcional | Opcional cuenta de efectivo en la misma moneda que recibe el dinero. |
-| `date` | string Opcional | Cuándo sucedió: ISO 8601 (hora local si no hay compensación), o YYYY-MM-DD para el mediodía de ese día. El valor predeterminado es ahora. No puede ser en el futuro. |
+| `date` | string Opcional | Fecha y hora: ISO 8601 (hora local sin desplazamiento horario) o YYYY-MM-DD para las 12:00 de ese día. Por defecto ahora. No puede ser futura. |
 | `fee` | number Opcional |  minimum = 0 |
 | `interest` | number Opcional | Monto de intereses pagados cuando se liquida el depósito a plazo. minimum = 0 |
 | `note` | string Opcional | Nota opcional que se muestra en WorthTrail. maxLength = 500 |
 | `penalty` | number Opcional | Penalización por retiro anticipado, en su caso. minimum = 0 |
 | `principal` | number Opcional | Director eliminado; por defecto es todo. Requerido para partial_withdrawal. exclusiveMinimum = 0 |
-| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener la vista previa. |
+| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener primero la vista previa. |
 
 ### Ejemplo de llamada · tools/call
 
@@ -462,20 +462,20 @@ Campos de resultados (según corresponda) · `status` · `preview` · `change_id
 
 ## `update_liability`
 
-Escritura · requiere permiso de registro y confirmación de la vista previa
+Escritura · activar registro y confirmar la vista previa
 
-Esta herramienta muestra una vista previa antes de registrar el siguiente cambio: editar el nombre de un pasivo, la fecha de inicio, las notas o las etiquetas.
+Previsualiza la edición del nombre, fecha de inicio, notas o etiquetas de un pasivo.
 
-Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
+Campos devueltos (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
 | --- | --- | --- |
-| `liability_id` | string Requerido | Desde list_liabilities. |
+| `liability_id` | string Obligatorio | Desde list_liabilities. |
 | `name` | string Opcional | Nuevo nombre. maxLength = 100 / minLength = 1 |
 | `notes` | string Opcional | Notas opcionales que se muestran en WorthTrail. maxLength = 500 |
-| `start_date` | string Opcional | Hora de inicio del saldo de apertura: ISO 8601 (hora local sin compensación), o YYYY-MM-DD para el mediodía. Omitir para mantener el inicio actual. No puede ser más tarde que ahora, el primer ingreso posterior ni el inicio de cualquier plan de amortización automática. |
+| `start_date` | string Opcional | Hora de inicio del saldo de apertura: ISO 8601 (hora local sin desplazamiento horario), o YYYY-MM-DD para el mediodía. Omitir para mantener el inicio actual. No puede ser más tarde que ahora, el primer ingreso posterior ni el inicio de cualquier plan de amortización automática. |
 | `tags` | object Opcional | Etiquetas opcionales como {"tag group": "tag"}, por nombre o identificación de list_tags; null borra un grupo y los grupos que quedan fuera conservan su etiqueta. Un grupo o etiqueta que aún no existe se crea primero con save_tag_group. additionalProperties = {"type": ["string", "null"]} |
-| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener la vista previa. |
+| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener primero la vista previa. |
 
 ### Ejemplo de llamada · tools/call
 
@@ -491,7 +491,7 @@ Campos de resultados (según corresponda) · `status` · `preview` · `change_id
 
 ## Guías relacionadas
 
-- [Referencia de herramientas MCP](https://worthtrail.app/es/mcp/tools/)
+- [Referencia de herramientas MCP de WorthTrail](https://worthtrail.app/es/mcp/tools/)
 - [Consultar el patrimonio y registrar operaciones de inversión](https://worthtrail.app/es/mcp/)
 - [Historial de versiones](https://worthtrail.app/es/changelog/)
 

@@ -1,37 +1,37 @@
 [HTML](https://worthtrail.app/no/guides/multi-account-portfolio/)
 
-# Se beholdninger, kontosaldoer og gjeld på tvers av kontoer
+# Se beholdninger hos flere meglere samlet med kontanter og gjeld
 
-Du kan spore flere meglere, en fondsplattform, innskudd og et boliglån sammen uten å koble til noen av disse kontoene. Kontokoder bevarer hvor hver posisjon hører hjemme. Markedskurser og FX-kurser verdsetter investeringsposisjonene du registrerer.
+Du kan følge flere meglere, en fondsplattform, tidsinnskudd og boliglån samlet uten å koble til noen kontoer. Kontotagger tar vare på hvor hver posisjon hører hjemme, mens markedskurser og valutakurser verdsetter beholdningene dine.
 
 ## Sett opp en kontovisning
 
-- Lag en tagggruppe for kontoer og en tag for hver megler-, bank- eller fondsplattform. Registrer hver beholdning og oppgjørssaldo én gang. Legg til gjeld separat.
-- Merk posisjoner og kontanter med tilsvarende konto. Hvis samme ETF holdes hos to meglere med forskjellige kostnader, behold to merkede posisjoner. I MCP, sjekk eksisterende treff før du velger å tillate et duplikatsymbol.
-- Velg rapporteringsvaluta. Gjennomgå eiendeler og gjeld i oversikten, og sammenlign deretter kontogrupper. Overføringer mellom dine sporede kontantkontoer kan registreres som én koblet overføring.
+- Opprett en tagg-gruppe for kontoer og én tagg for hver megler, bank eller fondsplattform. Registrer hver beholdning og kontantkonto én gang, og legg inn gjeld separat.
+- Tagg posisjoner og kontantkontoer med riktig konto. Har du den samme ETF-en hos to meglere med ulik kostpris, beholder du to separat taggede posisjoner. I MCP bør du sjekke eksisterende treff før du tillater et duplisert symbol.
+- Velg rapporteringsvaluta. Gå gjennom eiendeler og gjeld i oversikten, og sammenlign deretter kontogruppene. Overføringer mellom kontantkontoene dine kan føres som én samlet overføring.
 
 ## Eksempel med to meglere
 
-Plasser en USD ETF og dens USD-saldo under megler A. Merk et CNY-fond og dets kontanter under megler B. Porteføljen verdsetter begge i din basisvaluta. Legg til innskudd og utestående lån for å se husholdningens nettoverdi. Bruk `list_tags` og `get_allocation` med kontoetikettgruppen for å lese hver gruppes eiendeler, gjeld og nettoverdi.
+Legg en USD-ETF og tilhørende USD-kontantkonto under Megler A, og tagg et CNY-fond med kontantsaldo under Megler B. Porteføljen verdsetter begge i basisvalutaen din. Legg til tidsinnskuddet og restgjelden din for å se husholdningens samlede nettoformue. Bruk `list_tags` og `get_allocation` med kontotagg-gruppen for å lese av eiendeler, gjeld og nettoverdi per gruppe.
 
 ## Ofte stilte spørsmål
 
-### Vil meglerens nye handler vises automatisk?
+### Kommer nye handler fra megleren min inn automatisk?
 
-Du registrerer eller importerer handlene. Automatiske prisoppdateringer endrer verdivurderinger. Valgfri privat iCloud-synkronisering bærer WorthTrail-dataene dine på tvers av enhetene dine.
+Du registrerer eller importerer handlene selv, mens automatiske kursoppdateringer oppdaterer verdsettelsen. Valgfri privat iCloud-synkronisering holder WorthTrail-dataene dine synkronisert mellom egne enheter.
 
-### Er det et eget verktøy for tilkobling av meglerkonto?
+### Finnes det et eget verktøy for å koble til en meglerkonto?
 
-Bruk kontokoder og ID-er for beholdninger og kontantkontoer. MCP kan liste disse og deres tildeling. Den logger ikke på meglere.
+Bruk kontotagger og ID-ene til beholdningene og kontantkontoene dine. MCP kan liste opp disse og fordelingen deres, men logger aldri inn hos meglere.
 
 Verifisert med WorthTrail 1.4.69 for iOS/iPadOS 17+ og macOS 14+.
 
-## Relaterte veiledninger
+## Relaterte guider
 
-- [Forstå endringer i beholdning og avkastning](https://worthtrail.app/no/guides/investment-performance/)
-- [Før oversikt over investeringer uten banktilkobling](https://worthtrail.app/no/guides/no-bank-login-net-worth-tracker/)
-- [Registrer aksje- og fondshandler med en KI-assistent](https://worthtrail.app/no/guides/ai-investment-tracker/)
-- [Portefølje, avkastning og øyeblikksbilder](https://worthtrail.app/no/mcp/tools/portfolio/)
+- [Forstå hva som endret beholdningene og avkastningen din](https://worthtrail.app/no/guides/investment-performance/)
+- [Før en personlig investeringsjournal uten å koble til banken](https://worthtrail.app/no/guides/no-bank-login-net-worth-tracker/)
+- [Registrer aksje- og fondshandler med en AI-assistent](https://worthtrail.app/no/guides/ai-investment-tracker/)
+- [Portefølje, avkastning og snapshots](https://worthtrail.app/no/mcp/tools/portfolio/)
 
 [Last ned i App Store](https://apps.apple.com/app/id6777620163)
 

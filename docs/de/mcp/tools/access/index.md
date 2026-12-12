@@ -2,9 +2,9 @@
 
 # Änderungsprotokoll und Backups
 
-Änderungsprotokoll und Backups – Berechtigungen, Parameter, Ergebnisse und Beispielaufrufe. Geprüft für v1.4.69. Beachten Sie die [Regeln zu Berechtigungen, Antworten, Fehlern und erneuten Aufrufen](https://worthtrail.app/de/mcp/tools/#protocol).
+Änderungsprotokoll und Backups – Berechtigungen, Parameter, Rückgabewerte und Beispielaufrufe. Geprüft für v1.4.69. Beachten Sie die [gemeinsamen Regeln zu Berechtigungen, Antworten, Fehlern und Wiederholungen](https://worthtrail.app/de/mcp/tools/#protocol).
 
-## Werkzeuge auf dieser Seite
+## Tools auf dieser Seite
 
 - [`get_backup_status`](https://worthtrail.app/de/mcp/tools/access/#get_backup_status)
 - [`list_agent_changes`](https://worthtrail.app/de/mcp/tools/access/#list_agent_changes)
@@ -15,11 +15,11 @@
 
 Lesen · Agent-Zugriff aktivieren und App entsperren
 
-Die Antwort enthält iCloud Verfügbarkeit, Backup-Zeitstempel und lokalen Änderungsstatus für die explizite Backup-Aktion.
+Liefert iCloud-Verfügbarkeit, Zeitstempel vorhandener Backups und den lokalen Änderungsstatus für ein manuelles Backup.
 
-Ergebnisfelder (sofern zutreffend) · `icloud_account` · `icloud_available` · `changed_since_last_upload`
+Rückgabefelder (sofern zutreffend) · `icloud_account` · `icloud_available` · `changed_since_last_upload`
 
-Dieses Tool benötigt keine Eingabeparameter.
+Keine Eingabeparameter.
 
 ### Beispielaufruf · tools/call
 
@@ -34,9 +34,9 @@ Dieses Tool benötigt keine Eingabeparameter.
 
 Lesen · Agent-Zugriff aktivieren und App entsperren
 
-Die Antwort enthält aktuelle lokale Agentenänderungen und deren Rückgängigmachungsberechtigung.
+Listet aktuelle lokale Agentenänderungen und deren Möglichkeit zum Rückgängigmachen auf.
 
-Ergebnisfelder (sofern zutreffend) · `changes`
+Rückgabefelder (sofern zutreffend) · `changes`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
 | --- | --- | --- |
@@ -55,16 +55,16 @@ Ergebnisfelder (sofern zutreffend) · `changes`
 
 ## `undo_agent_change`
 
-Schreiben · Erfassung erlauben und Vorschau bestätigen
+Schreiben · Schreibfreigabe und bestätigte Vorschau erforderlich
 
-Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung aufzeichnet: Rückgängigmachen einer berechtigten Änderung. Durch das Rückgängigmachen selbst wird kein neuer umkehrbarer Protokolleintrag erstellt.
+Zeigt eine Vorschau zum Rückgängigmachen einer berechtigten Änderung. Das Rückgängigmachen erzeugt keinen neuen Protokolleintrag.
 
-Ergebnisfelder (sofern zutreffend) · `status` · `preview`
+Rückgabefelder (sofern zutreffend) · `status` · `preview`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
 | --- | --- | --- |
-| `change_id` | string Erforderlich | Ab list_agent_changes. |
-| `confirmation` | string Optional | Der Code aus der Vorschau dieses Tools. Lassen Sie es weg, um die Vorschau zu erhalten. |
+| `change_id` | string Erforderlich | Aus list_agent_changes. |
+| `confirmation` | string Optional | Bestätigungscode aus der Vorschau dieses Tools. Weglassen, um zuerst die Vorschau anzufordern. |
 
 ### Beispielaufruf · tools/call
 
@@ -79,15 +79,15 @@ Ergebnisfelder (sofern zutreffend) · `status` · `preview`
 
 ## `upload_backup`
 
-Schreiben · Erfassung erlauben und Vorschau bestätigen
+Schreiben · Schreibfreigabe und bestätigte Vorschau erforderlich
 
-Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung aufzeichnet: Senden eines Backups an die private iCloud-Datenbank. Ein neueres Cloud-Backup kann den Upload verhindern.
+Zeigt eine Vorschau zum Hochladen eines Backups in die private iCloud-Datenbank. Ein neueres Cloud-Backup kann das Hochladen verhindern.
 
-Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
+Rückgabefelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
 | --- | --- | --- |
-| `confirmation` | string Optional | Der Code aus der Vorschau dieses Tools. Lassen Sie es weg, um die Vorschau zu erhalten. |
+| `confirmation` | string Optional | Bestätigungscode aus der Vorschau dieses Tools. Weglassen, um zuerst die Vorschau anzufordern. |
 
 ### Beispielaufruf · tools/call
 
@@ -100,7 +100,7 @@ Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `c
 
 ## Weiterführende Anleitungen
 
-- [MCP-Werkzeugreferenz](https://worthtrail.app/de/mcp/tools/)
+- [WorthTrail MCP-Tool-Referenz](https://worthtrail.app/de/mcp/tools/)
 - [Bestände abfragen und Wertpapiergeschäfte erfassen](https://worthtrail.app/de/mcp/)
 - [Versionsverlauf](https://worthtrail.app/de/changelog/)
 

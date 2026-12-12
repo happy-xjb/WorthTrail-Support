@@ -2,9 +2,9 @@
 
 # Posiciones, cuentas y etiquetas
 
-Posiciones, cuentas y etiquetas. Permisos, parámetros, resultados y ejemplos de llamadas. Verificado para v1.4.69. Consulta las [reglas de permisos, respuestas, errores y reintentos](https://worthtrail.app/es/mcp/tools/#protocol).
+Posiciones, cuentas y etiquetas: permisos, parámetros, resultados y ejemplos de llamada. Verificado para v1.4.69. Consulta las [reglas compartidas sobre permisos, respuestas, errores y reintentos](https://worthtrail.app/es/mcp/tools/#protocol).
 
-## Herramientas de esta página
+## Herramientas en esta página
 
 - [`add_cash_account`](https://worthtrail.app/es/mcp/tools/assets/#add_cash_account)
 - [`add_manual_asset`](https://worthtrail.app/es/mcp/tools/assets/#add_manual_asset)
@@ -26,21 +26,21 @@ Posiciones, cuentas y etiquetas. Permisos, parámetros, resultados y ejemplos de
 
 ## `add_cash_account`
 
-Escritura · requiere permiso de registro y confirmación de la vista previa
+Escritura · activar registro y confirmar la vista previa
 
-Esta herramienta muestra una vista previa antes de registrar el siguiente cambio: una cuenta de efectivo con un saldo inicial y una moneda. Una confirmación devuelve asset_id.
+Previsualiza la creación de una cuenta de efectivo con saldo inicial y divisa. Devuelve asset_id al confirmar.
 
-Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo` · `asset_id`
+Campos devueltos (según corresponda) · `status` · `preview` · `change_id` · `can_undo` · `asset_id`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
 | --- | --- | --- |
-| `balance` | number Requerido | Saldo en esa moneda. |
-| `currency` | string Requerido | Código de moneda ISO, como CNY o USD. |
-| `name` | string Requerido | Nombre de la cuenta. maxLength = 100 / minLength = 1 |
-| `date` | string Opcional | Cuándo sucedió: ISO 8601 (hora local si no hay compensación), o YYYY-MM-DD para el mediodía de ese día. El valor predeterminado es ahora. No puede ser en el futuro. |
+| `balance` | number Obligatorio | Saldo en esa moneda. |
+| `currency` | string Obligatorio | Código de moneda ISO, como CNY o USD. |
+| `name` | string Obligatorio | Nombre de la cuenta. maxLength = 100 / minLength = 1 |
+| `date` | string Opcional | Fecha y hora: ISO 8601 (hora local sin desplazamiento horario) o YYYY-MM-DD para las 12:00 de ese día. Por defecto ahora. No puede ser futura. |
 | `notes` | string Opcional | Notas opcionales que se muestran en WorthTrail. maxLength = 500 |
 | `tags` | object Opcional | Etiquetas opcionales como {"tag group": "tag"}, por nombre o identificación de list_tags; null borra un grupo y los grupos que quedan fuera conservan su etiqueta. Un grupo o etiqueta que aún no existe se crea primero con save_tag_group. additionalProperties = {"type": ["string", "null"]} |
-| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener la vista previa. |
+| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener primero la vista previa. |
 
 ### Ejemplo de llamada · tools/call
 
@@ -57,24 +57,24 @@ Campos de resultados (según corresponda) · `status` · `preview` · `change_id
 
 ## `add_manual_asset`
 
-Escritura · requiere permiso de registro y confirmación de la vista previa
+Escritura · activar registro y confirmar la vista previa
 
-Esta herramienta muestra una vista previa antes de registrar el siguiente cambio: crear un activo valorado manualmente. La respuesta contiene asset_id al confirmar.
+Previsualiza la creación de un activo valorado manualmente. Devuelve asset_id al confirmar.
 
-Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo` · `asset_id`
+Campos devueltos (según corresponda) · `status` · `preview` · `change_id` · `can_undo` · `asset_id`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
 | --- | --- | --- |
-| `currency` | string Requerido | Código de moneda ISO. |
-| `name` | string Requerido | Nombre del activo. maxLength = 100 / minLength = 1 |
-| `price` | number Requerido | Valor actual por unidad. exclusiveMinimum = 0 |
-| `quantity` | number Requerido | Unidades retenidas; 1 para un solo artículo. exclusiveMinimum = 0 |
-| `average_cost` | number Opcional | Costo opcional por unidad. minimum = 0 |
-| `date` | string Opcional | Cuándo sucedió: ISO 8601 (hora local si no hay compensación), o YYYY-MM-DD para el mediodía de ese día. El valor predeterminado es ahora. No puede ser en el futuro. |
+| `currency` | string Obligatorio | Código de moneda ISO. |
+| `name` | string Obligatorio | Nombre del activo. maxLength = 100 / minLength = 1 |
+| `price` | number Obligatorio | Valor actual por unidad. exclusiveMinimum = 0 |
+| `quantity` | number Obligatorio | Unidades retenidas; 1 para un solo artículo. exclusiveMinimum = 0 |
+| `average_cost` | number Opcional | Coste opcional por unidad. minimum = 0 |
+| `date` | string Opcional | Fecha y hora: ISO 8601 (hora local sin desplazamiento horario) o YYYY-MM-DD para las 12:00 de ese día. Por defecto ahora. No puede ser futura. |
 | `notes` | string Opcional | Notas opcionales que se muestran en WorthTrail. maxLength = 500 |
 | `symbol` | string Opcional | Código corto opcional; El valor predeterminado es el nombre. maxLength = 20 |
 | `tags` | object Opcional | Etiquetas opcionales como {"tag group": "tag"}, por nombre o identificación de list_tags; null borra un grupo y los grupos que quedan fuera conservan su etiqueta. Un grupo o etiqueta que aún no existe se crea primero con save_tag_group. additionalProperties = {"type": ["string", "null"]} |
-| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener la vista previa. |
+| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener primero la vista previa. |
 
 ### Ejemplo de llamada · tools/call
 
@@ -92,25 +92,25 @@ Campos de resultados (según corresponda) · `status` · `preview` · `change_id
 
 ## `add_market_asset`
 
-Escritura · requiere permiso de registro y confirmación de la vista previa
+Escritura · activar registro y confirmar la vista previa
 
-Esta herramienta muestra una vista previa antes de registrar el siguiente cambio: abrir una posición cotizada desde un resultado de búsqueda, incluidas las coincidencias de símbolos existentes. La respuesta contiene asset_id al confirmar.
+Previsualiza la apertura de una posición cotizada desde un resultado de búsqueda, señalando coincidencias existentes. Devuelve asset_id al confirmar.
 
-Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo` · `asset_id`
+Campos devueltos (según corresponda) · `status` · `preview` · `change_id` · `can_undo` · `asset_id`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
 | --- | --- | --- |
-| `quantity` | number Requerido | Unidades retenidas. exclusiveMinimum = 0 |
-| `result_id` | string Requerido | Desde search_assets, como yahooFinance-ETN. |
+| `quantity` | number Obligatorio | Unidades retenidas. exclusiveMinimum = 0 |
+| `result_id` | string Obligatorio | Desde search_assets, como yahooFinance-ETN. |
 | `allow_duplicate` | boolean Opcional | El valor predeterminado es false, que rechaza una lista que ya se tiene. true agrega una posición separada del mismo listado, como una en otra cuenta. |
-| `average_cost` | number Opcional | Costo promedio opcional por unidad en la moneda del activo. Sin él, no se rastrea ningún costo ni ganancia. Requerido con cash_account_id, donde es el precio de compra. minimum = 0 |
+| `average_cost` | number Opcional | Coste promedio opcional por unidad en la moneda del activo. Sin él, no se rastrea ningún coste ni ganancia. Requerido con cash_account_id, donde es el precio de compra. minimum = 0 |
 | `cash_account_id` | string Opcional | Opcional cuenta de efectivo en la misma moneda con la que se pagó. |
-| `date` | string Opcional | Cuándo empezó a mantener el activo: ISO 8601 o YYYY-MM-DD para el mediodía, hora local. El valor predeterminado es ahora. |
-| `fee` | number Opcional | Tarifa de transacción de apertura opcional en la moneda del activo. Se suma a la base de costos iniciales y a la salida de efectivo. Requiere average_cost. minimum = 0 |
+| `date` | string Opcional | Cuándo empezaste a tener el activo: ISO 8601 o YYYY-MM-DD para las 12:00 hora local. Por defecto ahora. |
+| `fee` | number Opcional | Comisión de transacción de apertura opcional en la moneda del activo. Se suma a la base de costes iniciales y a la salida de efectivo. Requiere average_cost. minimum = 0 |
 | `name` | string Opcional | Nombre opcional para mostrar en lugar del nombre del mercado. maxLength = 100 |
 | `notes` | string Opcional | Notas opcionales que se muestran en WorthTrail. maxLength = 500 |
 | `tags` | object Opcional | Etiquetas opcionales como {"tag group": "tag"}, por nombre o identificación de list_tags; null borra un grupo y los grupos que quedan fuera conservan su etiqueta. Un grupo o etiqueta que aún no existe se crea primero con save_tag_group. additionalProperties = {"type": ["string", "null"]} |
-| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener la vista previa. |
+| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener primero la vista previa. |
 
 ### Ejemplo de llamada · tools/call
 
@@ -127,26 +127,26 @@ Campos de resultados (según corresponda) · `status` · `preview` · `change_id
 
 ## `add_market_assets`
 
-Escritura · requiere permiso de registro y confirmación de la vista previa
+Escritura · activar registro y confirmar la vista previa
 
-Verificaciones antes de registrar hasta 50 posiciones de apertura cotizadas. Una confirmación exitosa devuelve asset_ids. Una vista previa rechazada devuelve el estado rechazado con detalles del artículo y sin código.
+Valida hasta 50 posiciones cotizadas de apertura. Al confirmar devuelve asset_ids; una vista previa rechazada devuelve status rejected con detalles y sin código.
 
-Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo` · `asset_ids`
+Campos devueltos (según corresponda) · `status` · `preview` · `change_id` · `can_undo` · `asset_ids`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
 | --- | --- | --- |
-| `items` | array[object] Requerido |  maxItems = 50 / minItems = 1 |
-| `items[].quantity` | number Requerido | Unidades retenidas. exclusiveMinimum = 0 |
-| `items[].result_id` | string Requerido | Desde search_assets, como yahooFinance-ETN. |
+| `items` | array[object] Obligatorio |  maxItems = 50 / minItems = 1 |
+| `items[].quantity` | number Obligatorio | Unidades retenidas. exclusiveMinimum = 0 |
+| `items[].result_id` | string Obligatorio | Desde search_assets, como yahooFinance-ETN. |
 | `items[].allow_duplicate` | boolean Opcional | El valor predeterminado es false, que rechaza una lista que ya se tiene. true agrega una posición separada del mismo listado, como una en otra cuenta. |
-| `items[].average_cost` | number Opcional | Costo promedio opcional por unidad en la moneda del activo. Sin él, no se rastrea ningún costo ni ganancia. Requerido con cash_account_id, donde es el precio de compra. minimum = 0 |
+| `items[].average_cost` | number Opcional | Coste promedio opcional por unidad en la moneda del activo. Sin él, no se rastrea ningún coste ni ganancia. Requerido con cash_account_id, donde es el precio de compra. minimum = 0 |
 | `items[].cash_account_id` | string Opcional | Opcional cuenta de efectivo en la misma moneda con la que se pagó. |
-| `items[].date` | string Opcional | Cuándo empezó a mantener el activo: ISO 8601 o YYYY-MM-DD para el mediodía, hora local. El valor predeterminado es ahora. |
-| `items[].fee` | number Opcional | Tarifa de transacción de apertura opcional en la moneda del activo. Se suma a la base de costos iniciales y a la salida de efectivo. Requiere average_cost. minimum = 0 |
+| `items[].date` | string Opcional | Cuándo empezaste a tener el activo: ISO 8601 o YYYY-MM-DD para las 12:00 hora local. Por defecto ahora. |
+| `items[].fee` | number Opcional | Comisión de transacción de apertura opcional en la moneda del activo. Se suma a la base de costes iniciales y a la salida de efectivo. Requiere average_cost. minimum = 0 |
 | `items[].name` | string Opcional | Nombre opcional para mostrar en lugar del nombre del mercado. maxLength = 100 |
 | `items[].notes` | string Opcional | Notas opcionales que se muestran en WorthTrail. maxLength = 500 |
 | `items[].tags` | object Opcional | Etiquetas opcionales como {"tag group": "tag"}, por nombre o identificación de list_tags; null borra un grupo y los grupos que quedan fuera conservan su etiqueta. Un grupo o etiqueta que aún no existe se crea primero con save_tag_group. additionalProperties = {"type": ["string", "null"]} |
-| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener la vista previa. |
+| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener primero la vista previa. |
 
 ### Ejemplo de llamada · tools/call
 
@@ -167,21 +167,21 @@ Campos de resultados (según corresponda) · `status` · `preview` · `change_id
 
 ## `close_position`
 
-Escritura · requiere permiso de registro y confirmación de la vista previa
+Escritura · activar registro y confirmar la vista previa
 
-Esta herramienta muestra una vista previa antes de registrar el siguiente cambio: cerrar toda la posición y, opcionalmente, liquidar efectivo. Su fecha de cierre debe adaptarse a las operaciones anteriores.
+Previsualiza el cierre total de una posición, con liquidación opcional en efectivo. La fecha de cierre debe ser posterior a las operaciones previas.
 
-Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
+Campos devueltos (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
 | --- | --- | --- |
-| `asset_id` | string Requerido | Una posición abierta (ni efectivo ni depósito a plazo), desde list_positions. |
+| `asset_id` | string Obligatorio | Una posición abierta (ni efectivo ni depósito a plazo), desde list_positions. |
 | `cash_account_id` | string Opcional | Cuenta de efectivo opcional en la misma moneda que recibe los ingresos. |
-| `date` | string Opcional | Cuándo sucedió: ISO 8601 (hora local si no hay compensación), o YYYY-MM-DD para el mediodía de ese día. El valor predeterminado es ahora. No puede ser en el futuro. |
-| `fee` | number Opcional | Tarifa de transacción opcional para cerrar la posición, en la moneda de esa posición. minimum = 0 |
+| `date` | string Opcional | Fecha y hora: ISO 8601 (hora local sin desplazamiento horario) o YYYY-MM-DD para las 12:00 de ese día. Por defecto ahora. No puede ser futura. |
+| `fee` | number Opcional | Comisión de transacción opcional para cerrar la posición, en la moneda de esa posición. minimum = 0 |
 | `note` | string Opcional | Nota opcional que se muestra en WorthTrail. maxLength = 500 |
 | `price` | number Opcional | Precio por unidad; por defecto es el precio actual. minimum = 0 |
-| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener la vista previa. |
+| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener primero la vista previa. |
 
 ### Ejemplo de llamada · tools/call
 
@@ -197,16 +197,16 @@ Campos de resultados (según corresponda) · `status` · `preview` · `change_id
 
 ## `delete_asset`
 
-Escritura · requiere permiso de registro y confirmación de la vista previa
+Escritura · activar registro y confirmar la vista previa
 
-Esta herramienta muestra una vista previa antes de registrar el siguiente cambio: eliminación permanente de una posición de inversión, cuenta de efectivo o depósito y su historial.
+Previsualiza la eliminación permanente de una posición, cuenta de efectivo o depósito a plazo junto con todo su historial.
 
-Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
+Campos devueltos (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
 | --- | --- | --- |
-| `asset_id` | string Requerido | Desde list_positions. |
-| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener la vista previa. |
+| `asset_id` | string Obligatorio | Desde list_positions. |
+| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener primero la vista previa. |
 
 ### Ejemplo de llamada · tools/call
 
@@ -221,17 +221,17 @@ Campos de resultados (según corresponda) · `status` · `preview` · `change_id
 
 ## `delete_asset_price`
 
-Escritura · requiere permiso de registro y confirmación de la vista previa
+Escritura · activar registro y confirmar la vista previa
 
-Esta herramienta muestra una vista previa antes de registrar el siguiente cambio: eliminar un precio manual identificado por su activo y su ID de registro.
+Previsualiza la eliminación de un precio manual identificado por su activo y su ID de registro.
 
-Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
+Campos devueltos (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
 | --- | --- | --- |
-| `asset_id` | string Requerido | El activo valorado manualmente. |
-| `record_id` | string Requerido | Desde list_asset_prices. |
-| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener la vista previa. |
+| `asset_id` | string Obligatorio | El activo valorado manualmente. |
+| `record_id` | string Obligatorio | Desde list_asset_prices. |
+| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener primero la vista previa. |
 
 ### Ejemplo de llamada · tools/call
 
@@ -247,16 +247,16 @@ Campos de resultados (según corresponda) · `status` · `preview` · `change_id
 
 ## `delete_tag_group`
 
-Escritura · requiere permiso de registro y confirmación de la vista previa
+Escritura · activar registro y confirmar la vista previa
 
-Esta herramienta muestra una vista previa antes de registrar el siguiente cambio: eliminar un grupo y eliminar sus etiquetas de tenencias y pasivos. Esto no se puede deshacer.
+Previsualiza la eliminación de un grupo y la retirada de sus etiquetas en posiciones y pasivos. No se puede deshacer.
 
-Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
+Campos devueltos (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
 | --- | --- | --- |
-| `group_id` | string Requerido | Desde list_tags. |
-| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener la vista previa. |
+| `group_id` | string Obligatorio | Desde list_tags. |
+| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener primero la vista previa. |
 
 ### Ejemplo de llamada · tools/call
 
@@ -271,15 +271,15 @@ Campos de resultados (según corresponda) · `status` · `preview` · `change_id
 
 ## `list_asset_prices`
 
-Lectura · requiere acceso de agentes y la app desbloqueada
+Lectura · activar Acceso de agentes y desbloquear la app
 
-La respuesta contiene el historial de precios y los ID de registro de un activo valorado manualmente.
+Devuelve el historial de precios y los ID de registro de un activo valorado manualmente.
 
-Campos de resultados (según corresponda) · `asset` · `currency` · `current_price` · `prices`
+Campos devueltos (según corresponda) · `asset` · `currency` · `current_price` · `prices`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
 | --- | --- | --- |
-| `asset_id` | string Requerido | Un activo valorado manualmente, desde list_positions. |
+| `asset_id` | string Obligatorio | Un activo valorado manualmente, desde list_positions. |
 
 ### Ejemplo de llamada · tools/call
 
@@ -294,11 +294,11 @@ Campos de resultados (según corresponda) · `asset` · `currency` · `current_p
 
 ## `list_closed_positions`
 
-Lectura · requiere acceso de agentes y la app desbloqueada
+Lectura · activar Acceso de agentes y desbloquear la app
 
-La respuesta contiene posiciones cerradas y depósitos liquidados con fechas de cierre y resultados realizados disponibles.
+Lista posiciones cerradas y depósitos a plazo liquidados con fecha de cierre y resultado realizado disponible.
 
-Campos de resultados (según corresponda) · `positions` · `next_offset`
+Campos devueltos (según corresponda) · `positions` · `next_offset`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
 | --- | --- | --- |
@@ -320,11 +320,11 @@ Campos de resultados (según corresponda) · `positions` · `next_offset`
 
 ## `list_deleted_records`
 
-Lectura · requiere acceso de agentes y la app desbloqueada
+Lectura · activar Acceso de agentes y desbloquear la app
 
-La respuesta contiene un historial paginado de activos y pasivos eliminados y registros asociados.
+Devuelve el historial paginado de activos y pasivos eliminados y registros asociados.
 
-Campos de resultados (según corresponda) · `records` · `next_offset`
+Campos devueltos (según corresponda) · `records` · `next_offset`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
 | --- | --- | --- |
@@ -344,13 +344,13 @@ Campos de resultados (según corresponda) · `records` · `next_offset`
 
 ## `list_tags`
 
-Lectura · requiere acceso de agentes y la app desbloqueada
+Lectura · activar Acceso de agentes y desbloquear la app
 
-La respuesta contiene grupos de etiquetas, nombres de etiquetas e ID de cuenta u otra agrupación.
+Devuelve grupos de etiquetas, nombres e ID para agrupar por cuenta u otros criterios.
 
-Campos de resultados (según corresponda) · `groups`
+Campos devueltos (según corresponda) · `groups`
 
-Esta herramienta no acepta parámetros de entrada.
+Sin parámetros de entrada.
 
 ### Ejemplo de llamada · tools/call
 
@@ -363,18 +363,18 @@ Esta herramienta no acepta parámetros de entrada.
 
 ## `record_asset_price`
 
-Escritura · requiere permiso de registro y confirmación de la vista previa
+Escritura · activar registro y confirmar la vista previa
 
-Esta herramienta muestra una vista previa antes de registrar el siguiente cambio: un precio unitario manual en una fecha. La última valoración puede fijar el precio actual.
+Previsualiza el registro de un precio unitario manual en una fecha. La valoración más reciente puede fijar el precio actual.
 
-Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
+Campos devueltos (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
 | --- | --- | --- |
-| `asset_id` | string Requerido | Un activo valorado manualmente, desde list_positions. |
-| `price` | number Requerido | Valor por unidad en la moneda del activo. exclusiveMinimum = 0 |
-| `date` | string Opcional | El día, YYYY-MM-DD. Los valores predeterminados son hoy; no puede ser en el futuro o antes de que se agregara el activo. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
-| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener la vista previa. |
+| `asset_id` | string Obligatorio | Un activo valorado manualmente, desde list_positions. |
+| `price` | number Obligatorio | Valor por unidad en la moneda del activo. exclusiveMinimum = 0 |
+| `date` | string Opcional | El día, YYYY-MM-DD. Los valores predeterminados son hoy; no puede ser en el futuro o antes de que se añadira el activo. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener primero la vista previa. |
 
 ### Ejemplo de llamada · tools/call
 
@@ -390,18 +390,18 @@ Campos de resultados (según corresponda) · `status` · `preview` · `change_id
 
 ## `save_tag_group`
 
-Escritura · requiere permiso de registro y confirmación de la vista previa
+Escritura · activar registro y confirmar la vista previa
 
-Esta herramienta muestra una vista previa antes de registrar el siguiente cambio: crear o cambiar un grupo de etiquetas y sus etiquetas ordenadas.
+Previsualiza la creación o modificación de un grupo de etiquetas y el orden de sus etiquetas.
 
-Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
+Campos devueltos (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
 | --- | --- | --- |
-| `name` | string Requerido | Nombre del grupo, como Cuenta o Riesgo. maxLength = 50 / minLength = 1 |
-| `tags` | array[string] Requerido | Las etiquetas del grupo, en orden. maxItems = 50 / minItems = 1 |
+| `name` | string Obligatorio | Nombre del grupo, como Cuenta o Riesgo. maxLength = 50 / minLength = 1 |
+| `tags` | array[string] Obligatorio | Las etiquetas del grupo, en orden. maxItems = 50 / minItems = 1 |
 | `group_id` | string Opcional | Grupo opcional para editar, desde list_tags. |
-| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener la vista previa. |
+| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener primero la vista previa. |
 
 ### Ejemplo de llamada · tools/call
 
@@ -420,16 +420,16 @@ Campos de resultados (según corresponda) · `status` · `preview` · `change_id
 
 ## `search_assets`
 
-Lectura · requiere acceso de agentes y la app desbloqueada
+Lectura · activar Acceso de agentes y desbloquear la app
 
-La respuesta contiene instrumentos de mercado coincidentes e ID de resultados. La fuente y la moneda limitan la búsqueda.
+Devuelve instrumentos de mercado coincidentes e ID de resultado. Fuente y divisa acotan la búsqueda.
 
-Campos de resultados (según corresponda) · `results`
+Campos devueltos (según corresponda) · `results`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
 | --- | --- | --- |
-| `query` | string Requerido | Un símbolo o nombre, como AAPL, D o 贵州茅台. maxLength = 100 / minLength = 1 |
-| `currency` | string Opcional | Filtro de moneda opcional en los resultados de búsqueda. |
+| `query` | string Obligatorio | Un símbolo o nombre, como AAPL, D o 贵州茅台. maxLength = 100 / minLength = 1 |
+| `currency` | string Opcional | Filtro de divisa opcional para los resultados de búsqueda. |
 | `source` | string Opcional | Filtro de fuente de datos opcional para buscar solo esa fuente. yahooFinance · webull · binance · okx · twse · sinaFinance · bankWealth |
 
 ### Ejemplo de llamada · tools/call
@@ -446,20 +446,20 @@ Campos de resultados (según corresponda) · `results`
 
 ## `update_asset`
 
-Escritura · requiere permiso de registro y confirmación de la vista previa
+Escritura · activar registro y confirmar la vista previa
 
-Esta herramienta muestra una vista previa antes de registrar el siguiente cambio: cambiar el nombre, las etiquetas, la nota o la fecha de adición de una posición de inversión.
+Previsualiza cambios en el nombre, etiquetas, nota o fecha de alta de una posición.
 
-Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
+Campos devueltos (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
 | --- | --- | --- |
-| `asset_id` | string Requerido | Desde list_positions. |
+| `asset_id` | string Obligatorio | Desde list_positions. |
 | `added_date` | string Opcional | Cuándo comenzó a mantener el activo (inicio del saldo de una cuenta de efectivo), ISO 8601 o YYYY-MM-DD (mediodía, hora local). Puede moverse antes o después sólo hasta su primera operación o entrada de efectivo. Moverlo no mueve la operación que abrió la posición; cambia eso con update_transaction. |
 | `name` | string Opcional | Nuevo nombre. Para un activo de mercado, una cadena vacía vuelve al nombre del mercado. maxLength = 100 |
 | `notes` | string Opcional | Notas opcionales que se muestran en WorthTrail. maxLength = 500 |
 | `tags` | object Opcional | Etiquetas opcionales como {"tag group": "tag"}, por nombre o identificación de list_tags; null borra un grupo y los grupos que quedan fuera conservan su etiqueta. Un grupo o etiqueta que aún no existe se crea primero con save_tag_group. additionalProperties = {"type": ["string", "null"]} |
-| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener la vista previa. |
+| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener primero la vista previa. |
 
 ### Ejemplo de llamada · tools/call
 
@@ -475,20 +475,20 @@ Campos de resultados (según corresponda) · `status` · `preview` · `change_id
 
 ## `update_closing_record`
 
-Escritura · requiere permiso de registro y confirmación de la vista previa
+Escritura · activar registro y confirmar la vista previa
 
-Esta herramienta muestra una vista previa antes de registrar el siguiente cambio: editar una posición cerrada y volver a calcular la ganancia realizada y el efectivo vinculado.
+Previsualiza la edición de una posición cerrada recalculando la plusvalía realizada y el movimiento de efectivo vinculado.
 
-Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
+Campos devueltos (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
 | --- | --- | --- |
-| `asset_id` | string Requerido | Una posición cerrada, desde list_closed_positions. |
-| `date` | string Opcional | Cuándo sucedió: ISO 8601 (hora local si no hay compensación), o YYYY-MM-DD para el mediodía de ese día. El valor predeterminado es ahora. No puede ser en el futuro. |
-| `fee` | number | null Opcional | Tarifa de transacción de cierre actualizada en la moneda de la posición; pase null para borrar. Sólo se aplica cuando existe una operación de cierre. minimum = 0 |
+| `asset_id` | string Obligatorio | Una posición cerrada, desde list_closed_positions. |
+| `date` | string Opcional | Fecha y hora: ISO 8601 (hora local sin desplazamiento horario) o YYYY-MM-DD para las 12:00 de ese día. Por defecto ahora. No puede ser futura. |
+| `fee` | number | null Opcional | Comisión de transacción de cierre actualizada en la moneda de la posición; pase null para borrar. Sólo se aplica cuando existe una operación de cierre. minimum = 0 |
 | `note` | string Opcional | Nota opcional que se muestra en WorthTrail. maxLength = 500 |
 | `price` | number Opcional | Precio de cierre actualizado por unidad en la moneda de la posición. minimum = 0 |
-| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener la vista previa. |
+| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener primero la vista previa. |
 
 ### Ejemplo de llamada · tools/call
 
@@ -504,7 +504,7 @@ Campos de resultados (según corresponda) · `status` · `preview` · `change_id
 
 ## Guías relacionadas
 
-- [Referencia de herramientas MCP](https://worthtrail.app/es/mcp/tools/)
+- [Referencia de herramientas MCP de WorthTrail](https://worthtrail.app/es/mcp/tools/)
 - [Consultar el patrimonio y registrar operaciones de inversión](https://worthtrail.app/es/mcp/)
 - [Historial de versiones](https://worthtrail.app/es/changelog/)
 

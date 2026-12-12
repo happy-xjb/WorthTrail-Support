@@ -1,48 +1,48 @@
 [HTML](https://worthtrail.app/da/guides/bulk-investment-transactions/)
 
-# Registrer handlerne fra et kontoudtog samlet
+# Indtast et kontoudtog med historiske handler i én gennemgået batch
 
-En assistent kan læse en erklæring, du deler, forberede rækker og ringe til WorthTrails oprindelige batchværktøj. Én godkendelse dækker 1–100 rækker. Brug CSV og skærmbilleder på enheden, når du har en liste over aktuelle beholdninger.
+En assistent kan læse en opgørelse, du deler, klargøre rækkerne og kalde WorthTrails indbyggede batchværktøj. Én godkendelse dækker 1–100 rækker. Brug CSV- eller lokal skærmbillede-import, når du blot har en liste over dine nuværende beholdninger.
 
 ## Vælg det rigtige udgangspunkt
 
-Et holding CSV eller skærmbillede giver dig positioner, mængder og omkostninger på et tidspunkt. Brug Masseimport til at kortlægge kolonner eller gennemgå de lokalt anerkendte bedrifter. En handelsbekræftelse eller mæglererklæring har udført handler med datoer og kontantbevægelser. Giv filen til et klientprogram, der kan læse den, og bed om en dateret tabel. WorthTrail MCP accepterer transaktionsobjekter. Den har ikke noget argument for upload af erklæringsfil.
+En beholdnings-CSV eller et skærmbillede viser positioner, antal og anskaffelsespris på ét bestemt tidspunkt. Brug Masseimport til at tilknytte kolonner eller gennemgå de lokalt genkendte positioner. En handelsnota eller mægleropgørelse indeholder derimod daterede handler og kontobevægelser. Giv filen til en klient, der kan læse den, og bed om en dateret tabel. WorthTrail MCP modtager transaktionsobjekter og har ingen direkte filupload til opgørelser.
 
-## Genopbyg hovedbogen i datorækkefølge
+## Genopbyg journalen i kronologisk rækkefølge
 
-- Start med de åbningsbeholdninger og kontanter, der faktisk ligger før den første række. Match valutaer og konto-tags. Tjek eksisterende historik for allerede indtastede rækker. Et øjebliksbillede af aktuelle beholdninger plus de samme historiske køb ville dobbelttælle enheder.
-- Få klientapplikationen til at sortere efter handelstid og vise enheder, udførelsespris, gebyrer, valuta og afviklingskonto. Hold ugenkendte linjer til side. Udelad en separat kommissionsrække, hvis det samme gebyr allerede er på en handel.
-- Send op til 100 rækker til `record_batch_transactions`. Den forstår `buy`, `sell`, `cash_change`, `cash_fee`, `cash_interest` og `cash_transfer`. Udbytte bruger separate udbytte- eller afstemningsværktøjer.
-- Sammenlign forhåndsvisningen med opgørelsen, godkend hele partiet og check beholdninger og luk kontanter. Mere end 100 rækker kræver flere godkendelser. Brug mindre successive batches, hvis en række afhænger af en tidligere ændring, der endnu ikke er registreret.
+- Start med de faktiske åbningsbeholdninger og kontantsaldi før første række. Afstem valutaer og kontotags, og tjek eksisterende historik for allerede indtastede rækker. Et aktuelt beholdningssnapshot kombineret med de samme historiske køb vil tælle andele dobbelt.
+- Lad klienten sortere efter handelstidspunkt og vise antal, handelskurs, gebyrer, valuta og afregningskonto. Sæt ugenkendte linjer til side, og udelad en separat kurtagerække, hvis gebyret allerede indgår i selve handlen.
+- Send op til 100 rækker til `record_batch_transactions`, som håndterer `buy`, `sell`, `cash_change`, `cash_fee`, `cash_interest` og `cash_transfer`. Udbytter registreres via de særlige udbytte- eller afstemningsværktøjer.
+- Sammenlign forhåndsvisningen med opgørelsen, godkend hele batchen, og tjek beholdninger samt slutsaldo. Mere end 100 rækker kræver flere godkendelser. Brug mindre på hinanden følgende batches, hvis en række afhænger af en tidligere ændring, der endnu ikke er gemt.
 
-## Bearbejdet eksempel
+## Konkret eksempel
 
-En erklæring viser et køb af fem ETF enheder til $80, et separat $2 depotgebyr og $4 kontante renter. På en eksisterende holding og matchende kontantkonto bliver disse et køb afregnet for $400, et kontantgebyr og kontante renter. Den forventede kontantændring er -$398. Klientapplikationen indsender rækkerne i den rækkefølge, du har markeret.
+En opgørelse viser køb af fem ETF-andele til 80 $, et separat depotgebyr på 2 $ og 4 $ i kontantrente. På en eksisterende beholdning og matchende kontantkonto bliver det til et køb afregnet for 400 $, et kontantgebyr og renteindtægt. Den forventede ændring i kontantsaldoen er −398 $. Klienten indsender rækkerne i den rækkefølge, du har kontrolleret.
 
 ## Fejl og sikre genforsøg
 
-En afvist forhåndsvisning identificerer rækkeindekser og returnerer ingen kode. Ret rækkerne og se forhåndsvisningen igen. Ved en commit-fejl gendanner batchhandleren den tidligere porteføljetilstand. En accepteret batch har ét ændrings-id, der skal fortrydes. En timeout kan skjule en vellykket commit. Tjek agentændringer og transaktionshistorik, før du indsender igen. Dette værktøj har ingen generel duplikatnøgle eller garanti for holdbarhed ved nedbrud på tværs af separate batches.
+En afvist forhåndsvisning angiver rækkeindeksene og returnerer ingen kode. Ret rækkerne og bed om en ny forhåndsvisning. Ved fejl under lagring gendanner batchhåndteringen porteføljens tidligere tilstand. En godkendt batch får ét ændrings-ID, så hele batchen kan fortrydes samlet. Da en timeout kan skjule en gennemført lagring, bør du altid tjekke agentændringer og transaktionshistorik, før du sender igen. Værktøjet har ingen generel dubletnøgle eller crash-garanti på tværs af adskilte batches.
 
 ## Ofte stillede spørgsmål
 
-### Kan jeg indgå handler fra flere år siden?
+### Kan jeg indtaste handler flere år tilbage i tiden?
 
-Ja, inden for hovedbogens datoregler. En handel kan ikke gå forud for investeringspositionens åbningsdato. Rekonstruer åbningspositionen, tjek datoer og afstem hver erklæringsperiode, før du fortsætter.
+Ja, inden for journalens datoregler. En handel kan ikke ligge før beholdningens åbningsdato. Rekonstruer åbningspositionen, tjek datoer og afstem hver opgørelsesperiode, før du går videre.
 
 ### Dækker én bekræftelse hele filen?
 
-Det dækker præcis én indsendt batch med de samme argumenter. En fil kan kræve flere batches eller andre værktøjer, hver med sit eget preview.
+Den dækker præcis én indsendt batch med uændrede parametre. En stor fil kan kræve flere batches eller andre værktøjer, hver med sin egen forhåndsvisning.
 
-Native transaktionspartier ankom til Mac i 1.4.64. iPhone og iPad LAN-sessioner ankom i 1.4.65. Regler kontrolleret mod 1.4.69.
+Indbyggede transaktionsbatches kom på Mac i 1.4.64, og LAN-sessioner på iPhone og iPad kom i 1.4.65. Regler kontrolleret mod 1.4.69.
 
-## Relaterede vejledninger
+## Relaterede guides
 
 - [Registrer aktie- og fondshandler med en AI-assistent](https://worthtrail.app/da/guides/ai-investment-tracker/)
-- [Værdipapirhandler og kontobevægelser](https://worthtrail.app/da/mcp/tools/transactions/)
-- [Udbytte og afstemning af kontoudtog](https://worthtrail.app/da/mcp/tools/income/)
-- [Se porteføljen og registrer handler med Claude Code](https://worthtrail.app/da/guides/claude-mcp-net-worth-tracker/)
-- [Registrer aktie- og fondshandler med Codex](https://worthtrail.app/da/guides/codex-investment-tracking/)
-- [Udgivelseshistorik](https://worthtrail.app/da/changelog/)
+- [Investeringstransaktioner og kontantkonti](https://worthtrail.app/da/mcp/tools/transactions/)
+- [Udbytter og afstemning af opgørelser](https://worthtrail.app/da/mcp/tools/income/)
+- [Brug Claude Code til at læse din portefølje og registrere en handel](https://worthtrail.app/da/guides/claude-mcp-net-worth-tracker/)
+- [Registrer aktie- og fondstransaktioner med Codex](https://worthtrail.app/da/guides/codex-investment-tracking/)
+- [Versionshistorik](https://worthtrail.app/da/changelog/)
 
 [Hent i App Store](https://apps.apple.com/app/id6777620163)
 

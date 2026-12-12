@@ -23,7 +23,7 @@ WorthTrail 的設計宗旨是讓你的完整淨資產始終留存在你的裝置
 
 ## 儲存在你裝置上的資料
 
-WorthTrail 使用 Apple SwiftData 於你的裝置本機儲存資產、數量、持倉成本、負債、部位調整紀錄、股利、定投計劃、標籤、備註、設定與歷史快照。
+WorthTrail 使用 Apple SwiftData 於你的裝置本機儲存資產、數量、持倉成本、負債、部位調整紀錄、股息、定期投資計畫、標籤、備註、設定與歷史快照。
 
 開發者不營運任何接收、儲存或檢視你投資組合的後端伺服器，使用 WorthTrail 亦無需建立使用者帳號。
 02
@@ -37,7 +37,7 @@ WorthTrail 使用 Apple SwiftData 於你的裝置本機儲存資產、數量、�
 
 ## 市場資料與匯率服務商
 
-當你搜尋標的或刷新報價與匯率時，WorthTrail 僅會傳送必要的搜尋詞、代碼、來源識別碼與目標幣別給你於 設定 > 資料來源與狀態 中啟用的來源。
+當你搜尋標的或更新報價與匯率時，WorthTrail 僅會傳送必要的搜尋詞、代碼、來源識別碼與目標幣別給你於 設定 > 資料來源與狀態 中啟用的來源。
 
 這些服務商（可能包括 Yahoo Finance、Webull、新浪財經、Binance、OKX、CoinGecko、CoinMarketCap、TWSE 與 ExchangeRate-API）可能接收你的 IP 位址與一般網路中繼資料，並依各自隱私權政策處理。WorthTrail 絕不傳送你的持股數量、持倉成本或帳戶餘額。
 04

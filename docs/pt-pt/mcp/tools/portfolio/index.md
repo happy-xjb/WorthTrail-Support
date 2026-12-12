@@ -2,9 +2,9 @@
 
 # Carteira, desempenho e instantâneos
 
-Carteira, desempenho e instantâneos. Permissões, parâmetros, resultados e exemplos de chamadas. Verificado para v1.4.69. Consulte as [regras sobre permissões, respostas, erros e novas tentativas](https://worthtrail.app/pt-pt/mcp/tools/#protocol).
+Carteira, desempenho e instantâneos: permissões, parâmetros, resultados e exemplos de chamada. Verificado para v1.4.69. Consulte as [regras comuns de permissões, respostas, erros e novas tentativas](https://worthtrail.app/pt-pt/mcp/tools/#protocol).
 
-## Ferramentas desta página
+## Ferramentas nesta página
 
 - [`create_snapshot`](https://worthtrail.app/pt-pt/mcp/tools/portfolio/#create_snapshot)
 - [`delete_snapshots`](https://worthtrail.app/pt-pt/mcp/tools/portfolio/#delete_snapshots)
@@ -28,13 +28,13 @@ Carteira, desempenho e instantâneos. Permissões, parâmetros, resultados e exe
 
 ## `create_snapshot`
 
-Escrita · requer autorização para registar alterações e confirmação da pré-visualização
+Escrita · permissão de registo e pré-visualização confirmada
 
-Esta ferramenta mostra uma pré-visualização antes de registar a seguinte alteração: guardar o instantâneo manual de hoje, substituindo um registo manual anterior de hoje.
+Pré-visualiza a gravação de um instantâneo manual para hoje, substituindo qualquer instantâneo manual anterior do mesmo dia.
 
-Campos de resultado (conforme aplicável) · `status` · `preview` · `change_id` · `can_undo`
+Campos devolvidos (quando aplicável) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parâmetro | Tipo e obrigatoriedade | Significado, padrões e restrições |
+| Parâmetro | Tipo e obrigatoriedade | Significado, predefinições e restrições |
 | --- | --- | --- |
 | `confirmation` | string Opcional | O código da visualização desta ferramenta. Omita-o para obter a visualização. |
 
@@ -49,13 +49,13 @@ Campos de resultado (conforme aplicável) · `status` · `preview` · `change_id
 
 ## `delete_snapshots`
 
-Escrita · requer autorização para registar alterações e confirmação da pré-visualização
+Escrita · permissão de registo e pré-visualização confirmada
 
-Esta ferramenta mostra uma pré-visualização antes de registar a seguinte alteração: eliminação por IDs de instantâneo. Não pode ser anulado. O histórico automático pode ser recarregado.
+Pré-visualiza a eliminação de instantâneos por ID. Operação irreversível; o histórico automático pode voltar a ser preenchido.
 
-Campos de resultado (conforme aplicável) · `status` · `preview` · `change_id` · `can_undo`
+Campos devolvidos (quando aplicável) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parâmetro | Tipo e obrigatoriedade | Significado, padrões e restrições |
+| Parâmetro | Tipo e obrigatoriedade | Significado, predefinições e restrições |
 | --- | --- | --- |
 | `snapshot_ids` | array[string] Obrigatório | IDs de list_snapshot_records. maxItems = 500 / minItems = 1 |
 | `confirmation` | string Opcional | O código da visualização desta ferramenta. Omita-o para obter a visualização. |
@@ -75,13 +75,13 @@ Campos de resultado (conforme aplicável) · `status` · `preview` · `change_id
 
 ## `get_allocation`
 
-Leitura · requer acesso de agentes e a aplicação desbloqueada
+Leitura · Acesso de agentes ativado e aplicação desbloqueada
 
-A resposta contém os ativos e passivos dos membros, o valor líquido e os pesos para cada etiqueta num grupo, incluindo os itens não marcados.
+Devolve ativos, passivos, valor líquido e pesos de cada etiqueta num grupo, incluindo elementos sem etiqueta.
 
-Campos de resultado (conforme aplicável) · `tag_group` · `total_assets` · `groups`
+Campos devolvidos (quando aplicável) · `tag_group` · `total_assets` · `groups`
 
-| Parâmetro | Tipo e obrigatoriedade | Significado, padrões e restrições |
+| Parâmetro | Tipo e obrigatoriedade | Significado, predefinições e restrições |
 | --- | --- | --- |
 | `tag_group_id` | string Obrigatório | De list_tags. |
 | `currency` | string Opcional | Código de moeda ISO para reportar valores. O predefinido é a moeda base do utilizador. |
@@ -99,13 +99,13 @@ Campos de resultado (conforme aplicável) · `tag_group` · `total_assets` · `g
 
 ## `get_asset_history`
 
-Leitura · requer acesso de agentes e a aplicação desbloqueada
+Leitura · Acesso de agentes ativado e aplicação desbloqueada
 
-A resposta contém quantidades datadas, preços, custo, valor e dividendos pendentes para um ativo aberto, fechado ou excluído.
+Devolve quantidades, preços, custo, valor e dividendos pendentes por data de um ativo aberto, encerrado ou eliminado.
 
-Campos de resultado (conforme aplicável) · `asset_id` · `days` · `next_offset`
+Campos devolvidos (quando aplicável) · `asset_id` · `days` · `next_offset`
 
-| Parâmetro | Tipo e obrigatoriedade | Significado, padrões e restrições |
+| Parâmetro | Tipo e obrigatoriedade | Significado, predefinições e restrições |
 | --- | --- | --- |
 | `asset_id` | string Obrigatório | De list_positions, list_closed_positions ou um instantâneo. |
 | `currency` | string Opcional | Código de moeda ISO para reportar valores. O predefinido é a moeda base do utilizador. |
@@ -128,13 +128,13 @@ Campos de resultado (conforme aplicável) · `asset_id` · `days` · `next_offse
 
 ## `get_cost_basis`
 
-Leitura · requer acesso de agentes e a aplicação desbloqueada
+Leitura · Acesso de agentes ativado e aplicação desbloqueada
 
-Lista o custo e o valor de mercado das posições com custo de compra registado, os seus ganhos ou perdas realizados e não realizados e os ganhos ou perdas de posições fechadas.
+Lista posições com custo registado, respetivo custo, valor de mercado, resultados realizados e não realizados, além de ganhos de posições encerradas.
 
-Campos de resultado (conforme aplicável) · `holdings` · `cost_basis` · `unrealized_gain` · `closed_positions_realized_gain`
+Campos devolvidos (quando aplicável) · `holdings` · `cost_basis` · `unrealized_gain` · `closed_positions_realized_gain`
 
-| Parâmetro | Tipo e obrigatoriedade | Significado, padrões e restrições |
+| Parâmetro | Tipo e obrigatoriedade | Significado, predefinições e restrições |
 | --- | --- | --- |
 | `currency` | string Opcional | Código de moeda ISO para reportar valores. O predefinido é a moeda base do utilizador. |
 
@@ -149,13 +149,13 @@ Campos de resultado (conforme aplicável) · `holdings` · `cost_basis` · `unre
 
 ## `get_daily_earnings`
 
-Leitura · requer acesso de agentes e a aplicação desbloqueada
+Leitura · Acesso de agentes ativado e aplicação desbloqueada
 
-A resposta contém períodos de calendário com o rendimento, o retorno e o valor final, incluindo opcionalmente as contribuições.
+Devolve períodos de calendário com ganhos, rentabilidade e valor final, incluindo opcionalmente a contribuição de cada ativo e passivo.
 
-Campos de resultado (conforme aplicável) · `period` · `scope` · `periods` · `next_offset`
+Campos devolvidos (quando aplicável) · `period` · `scope` · `periods` · `next_offset`
 
-| Parâmetro | Tipo e obrigatoriedade | Significado, padrões e restrições |
+| Parâmetro | Tipo e obrigatoriedade | Significado, predefinições e restrições |
 | --- | --- | --- |
 | `asset_id` | string Opcional | Utilizado quando scope = asset. |
 | `currency` | string Opcional | Código de moeda ISO para reportar valores. O predefinido é a moeda base do utilizador. |
@@ -184,13 +184,13 @@ Campos de resultado (conforme aplicável) · `period` · `scope` · `periods` ·
 
 ## `get_data_status`
 
-Leitura · requer acesso de agentes e a aplicação desbloqueada
+Leitura · Acesso de agentes ativado e aplicação desbloqueada
 
-Mostra a situação dos preços de mercado, as fontes de dados de mercado ativadas, as lacunas nos dados históricos e o progresso no preenchimento dessas lacunas.
+Devolve o estado das cotações, fontes ativas, lacunas históricas e progresso de preenchimento.
 
-Campos de resultado (conforme aplicável) · `quotes` · `incomplete_history_days` · `price_history_gaps`
+Campos devolvidos (quando aplicável) · `quotes` · `incomplete_history_days` · `price_history_gaps`
 
-Esta ferramenta não aceita parâmetros de entrada.
+Sem parâmetros de entrada.
 
 ### Exemplo de chamada · tools/call
 
@@ -203,19 +203,19 @@ Esta ferramenta não aceita parâmetros de entrada.
 
 ## `get_drawdown`
 
-Leitura · requer acesso de agentes e a aplicação desbloqueada
+Leitura · Acesso de agentes ativado e aplicação desbloqueada
 
-Mostra o rebaixamento atual e máximo e as datas de pico, vale e recuperação para cada declínio.
+Devolve o drawdown atual e máximo e cada período de queda com datas de pico, mínimo e recuperação.
 
-Campos de resultado (conforme aplicável) · `current_drawdown` · `maximum_drawdown` · `declines`
+Campos devolvidos (quando aplicável) · `current_drawdown` · `maximum_drawdown` · `declines`
 
-| Parâmetro | Tipo e obrigatoriedade | Significado, padrões e restrições |
+| Parâmetro | Tipo e obrigatoriedade | Significado, predefinições e restrições |
 | --- | --- | --- |
 | `range` | string Obrigatório | 1W, 1M, 3M, 6M e 1Y terminam agora; MTD e YTD iniciam-se no mês ou no ano; ALL cobre toda a história; CUSTOM necessita de start_date e end_date. 1W · 1M · MTD · 3M · YTD · 6M · 1Y · ALL · CUSTOM |
 | `asset_id` | string Opcional | Utilizado quando scope = asset. |
 | `currency` | string Opcional | Código de moeda ISO para reportar valores. O predefinido é a moeda base do utilizador. |
 | `end_date` | string Opcional | Último dia de um intervalo de CUSTOM. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
-| `include_points` | boolean Opcional | Devolver também o levantamento de cada dia. O predefinido é false. |
+| `include_points` | boolean Opcional | Devolve também o drawdown de cada dia. Predefinido: false. |
 | `scope` | string Opcional | O predefinido é net_worth. Para asset, forneça asset_id para uma posição aberta ou fechada. Para tag, forneça tag_group_id. Para selecionar uma única etiqueta neste grupo, forneça também tag_id. net_worth · total_assets · asset · tag |
 | `start_date` | string Opcional | Primeiro dia de um intervalo CUSTOM. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `tag_group_id` | string Opcional | Utilizado quando scope = tag. Recupere o ID com list_tags. |
@@ -234,15 +234,15 @@ Campos de resultado (conforme aplicável) · `current_drawdown` · `maximum_draw
 
 ## `get_exchange_rates`
 
-Leitura · requer acesso de agentes e a aplicação desbloqueada
+Leitura · Acesso de agentes ativado e aplicação desbloqueada
 
-Mostra as taxas de câmbio em relação ao dólar norte-americano e à moeda base e identifica a sua origem. Especifique uma data para recuperar as taxas de câmbio históricas armazenadas.
+Devolve taxas de câmbio por USD e na moeda base com indicação da fonte. Indique uma data para consultar taxas arquivadas.
 
-Campos de resultado (conforme aplicável) · `units_per_usd` · `value_in_base_currency` · `base_currency`
+Campos devolvidos (quando aplicável) · `units_per_usd` · `value_in_base_currency` · `base_currency`
 
-| Parâmetro | Tipo e obrigatoriedade | Significado, padrões e restrições |
+| Parâmetro | Tipo e obrigatoriedade | Significado, predefinições e restrições |
 | --- | --- | --- |
-| `date` | string Opcional | Um dia passado; as suas taxas de registo diário. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `date` | string Opcional | Uma data passada; utiliza as taxas de câmbio do registo diário desse dia. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 
 ### Exemplo de chamada · tools/call
 
@@ -255,13 +255,13 @@ Campos de resultado (conforme aplicável) · `units_per_usd` · `value_in_base_c
 
 ## `get_fire`
 
-Leitura · requer acesso de agentes e a aplicação desbloqueada
+Leitura · Acesso de agentes ativado e aplicação desbloqueada
 
-A resposta contém FIRE pressupostos, âmbito, meta, rendimento passivo e estimativas de progresso.
+Devolve pressupostos FIRE, âmbito, objetivo, rendimento passivo e estimativas de progresso.
 
-Campos de resultado (conforme aplicável) · `settings` · `counted_scope` · `counted` · `passive_income`
+Campos devolvidos (quando aplicável) · `settings` · `counted_scope` · `counted` · `passive_income`
 
-Esta ferramenta não aceita parâmetros de entrada.
+Sem parâmetros de entrada.
 
 ### Exemplo de chamada · tools/call
 
@@ -274,13 +274,13 @@ Esta ferramenta não aceita parâmetros de entrada.
 
 ## `get_net_worth`
 
-Leitura · requer acesso de agentes e a aplicação desbloqueada
+Leitura · Acesso de agentes ativado e aplicação desbloqueada
 
-Apresenta o património líquido, os ativos, as dívidas, o número de posições e o resultado das posições com custo de aquisição registado.
+Devolve património líquido, ativos, passivos, contagens e resultados das posições com preço de custo registado.
 
-Campos de resultado (conforme aplicável) · `net_worth` · `total_assets` · `total_liabilities` · `positions_with_cost` · `unrealized_gain` · `today_change`
+Campos devolvidos (quando aplicável) · `net_worth` · `total_assets` · `total_liabilities` · `positions_with_cost` · `unrealized_gain` · `today_change`
 
-| Parâmetro | Tipo e obrigatoriedade | Significado, padrões e restrições |
+| Parâmetro | Tipo e obrigatoriedade | Significado, predefinições e restrições |
 | --- | --- | --- |
 | `currency` | string Opcional | Código de moeda ISO para reportar valores. O predefinido é a moeda base do utilizador. |
 
@@ -297,18 +297,18 @@ Campos de resultado (conforme aplicável) · `net_worth` · `total_assets` · `t
 
 ## `get_performance`
 
-Leitura · requer acesso de agentes e a aplicação desbloqueada
+Leitura · Acesso de agentes ativado e aplicação desbloqueada
 
-Mostra as avaliações inicial e final, a variação do valor e o retorno do investimento. Se os dados históricos forem insuficientes, alguns campos poderão ser null. Para CUSTOM, especifique ambas as datas.
+Devolve valores inicial e final, variação e rentabilidade do investimento. Com histórico insuficiente, alguns campos podem ser null. CUSTOM requer ambas as datas.
 
-Campos de resultado (conforme aplicável) · `scope` · `range` · `current_value` · `start_value` · `end_value` · `change`
+Campos devolvidos (quando aplicável) · `scope` · `range` · `current_value` · `start_value` · `end_value` · `change`
 
-| Parâmetro | Tipo e obrigatoriedade | Significado, padrões e restrições |
+| Parâmetro | Tipo e obrigatoriedade | Significado, predefinições e restrições |
 | --- | --- | --- |
 | `range` | string Obrigatório | 1W, 1M, 3M, 6M e 1Y terminam agora; MTD e YTD iniciam-se no mês ou no ano; ALL cobre toda a história; CUSTOM necessita de start_date e end_date. 1W · 1M · MTD · 3M · YTD · 6M · 1Y · ALL · CUSTOM |
 | `asset_id` | string Opcional | Utilizado quando scope = asset. |
 | `currency` | string Opcional | Código de moeda ISO para reportar valores. O predefinido é a moeda base do utilizador. |
-| `curve` | string Opcional | Utilize value (padrão) para traçar o valor total das posições selecionadas. Utilize earnings para traçar o lucro ou prejuízo acumulado desde o primeiro dia. value · earnings |
+| `curve` | string Opcional | value (predefinido) apresenta o valor do âmbito; earnings apresenta ganhos e perdas acumulados desde o primeiro dia, como no gráfico de lucros e perdas. value · earnings |
 | `end_date` | string Opcional | Último dia de um intervalo de CUSTOM. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `include_points` | boolean Opcional | Devolver também todos os pontos do gráfico. O predefinido é false. |
 | `scope` | string Opcional | O predefinido é net_worth. Para asset, forneça asset_id para uma posição aberta ou fechada. Para tag, forneça tag_group_id. Para selecionar uma única etiqueta neste grupo, forneça também tag_id. net_worth · total_assets · asset · tag |
@@ -330,16 +330,16 @@ Campos de resultado (conforme aplicável) · `scope` · `range` · `current_valu
 
 ## `get_snapshot_detail`
 
-Leitura · requer acesso de agentes e a aplicação desbloqueada
+Leitura · Acesso de agentes ativado e aplicação desbloqueada
 
-Mostra as posições, dívidas pendentes e taxas de câmbio no instantâneo selecionado, as fontes dos seus preços e se os seus dados estão completos.
+Devolve posições, dívidas, taxas de câmbio, origem das cotações e integridade de um instantâneo específico.
 
-Campos de resultado (conforme aplicável) · `date` · `assets` · `liabilities` · `exchange_rates_to_usd` · `completeness`
+Campos devolvidos (quando aplicável) · `date` · `assets` · `liabilities` · `exchange_rates_to_usd` · `completeness`
 
-| Parâmetro | Tipo e obrigatoriedade | Significado, padrões e restrições |
+| Parâmetro | Tipo e obrigatoriedade | Significado, predefinições e restrições |
 | --- | --- | --- |
 | `currency` | string Opcional | Código de moeda ISO para reportar valores. O predefinido é a moeda base do utilizador. |
-| `date` | string Opcional | Um dia; o seu registo diário é usado. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `date` | string Opcional | Uma data; é utilizado o registo diário desse dia. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `snapshot_id` | string Opcional | Um registo de list_snapshot_records. |
 
 ### Exemplo de chamada · tools/call
@@ -355,18 +355,18 @@ Campos de resultado (conforme aplicável) · `date` · `assets` · `liabilities`
 
 ## `get_snapshots`
 
-Leitura · requer acesso de agentes e a aplicação desbloqueada
+Leitura · Acesso de agentes ativado e aplicação desbloqueada
 
-A resposta contém o capital próprio datado, os valores dos ativos e passivos e a contagem de dias de origem. max_points controla a amostragem.
+Devolve valores datados de património líquido, ativos e passivos e o número de dias de origem. max_points limita o número de pontos devolvidos.
 
-Campos de resultado (conforme aplicável) · `currency` · `day_count` · `points`
+Campos devolvidos (quando aplicável) · `currency` · `day_count` · `points`
 
-| Parâmetro | Tipo e obrigatoriedade | Significado, padrões e restrições |
+| Parâmetro | Tipo e obrigatoriedade | Significado, predefinições e restrições |
 | --- | --- | --- |
 | `currency` | string Opcional | Código de moeda ISO para reportar valores. O predefinido é a moeda base do utilizador. |
-| `end_date` | string Opcional | Último dia, inclusive. O padrão é hoje. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `end_date` | string Opcional | Último dia, inclusive. Por predefinição, é hoje. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `max_points` | integer Opcional | O predefinido é 120. maximum = 20000 / minimum = 2 |
-| `start_date` | string Opcional | Primeiro dia, inclusive. O padrão é o registo mais antigo. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `start_date` | string Opcional | Primeiro dia, inclusive. Por predefinição, é o registo mais antigo. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 
 ### Exemplo de chamada · tools/call
 
@@ -381,13 +381,13 @@ Campos de resultado (conforme aplicável) · `currency` · `day_count` · `point
 
 ## `list_liabilities`
 
-Leitura · requer acesso de agentes e a aplicação desbloqueada
+Leitura · Acesso de agentes ativado e aplicação desbloqueada
 
-A resposta contém o saldo total do passivo na moeda de relato e registos de passivos individuais.
+Devolve o saldo total de passivos na moeda de relatório e cada registo individual de passivo.
 
-Campos de resultado (conforme aplicável) · `currency` · `total` · `liabilities`
+Campos devolvidos (quando aplicável) · `currency` · `total` · `liabilities`
 
-| Parâmetro | Tipo e obrigatoriedade | Significado, padrões e restrições |
+| Parâmetro | Tipo e obrigatoriedade | Significado, predefinições e restrições |
 | --- | --- | --- |
 | `currency` | string Opcional | Código de moeda ISO para reportar valores. O predefinido é a moeda base do utilizador. |
 
@@ -402,13 +402,13 @@ Campos de resultado (conforme aplicável) · `currency` · `total` · `liabiliti
 
 ## `list_positions`
 
-Leitura · requer acesso de agentes e a aplicação desbloqueada
+Leitura · Acesso de agentes ativado e aplicação desbloqueada
 
-Lista as posições de investimento abertas e as contas à vista com os seus IDs, moedas originais, quantidades, avaliações, custos, pesos de carteira e etiquetas. Utilize currency para selecionar a moeda para reportar valores.
+Lista posições abertas e contas de numerário com IDs, moeda original, unidades, valores, custos, pesos e etiquetas. O parâmetro currency define a moeda de relatório.
 
-Campos de resultado (conforme aplicável) · `currency` · `as_of` · `positions`
+Campos devolvidos (quando aplicável) · `currency` · `as_of` · `positions`
 
-| Parâmetro | Tipo e obrigatoriedade | Significado, padrões e restrições |
+| Parâmetro | Tipo e obrigatoriedade | Significado, predefinições e restrições |
 | --- | --- | --- |
 | `category` | string Opcional | Apenas cargos desta categoria. `custom` cobre o dinheiro, os depósitos e os ativos avaliados manualmente. stock · bond · option · future · fund · crypto · custom |
 | `currency` | string Opcional | Código de moeda ISO para reportar valores. O predefinido é a moeda base do utilizador. |
@@ -426,13 +426,13 @@ Campos de resultado (conforme aplicável) · `currency` · `as_of` · `positions
 
 ## `list_snapshot_records`
 
-Leitura · requer acesso de agentes e a aplicação desbloqueada
+Leitura · Acesso de agentes ativado e aplicação desbloqueada
 
-A resposta contém identificadores de registos datados e fontes para detalhes ou eliminação de instantâneos.
+Lista identificadores e fontes dos instantâneos datados para consulta detalhada ou eliminação.
 
-Campos de resultado (conforme aplicável) · `currency` · `records`
+Campos devolvidos (quando aplicável) · `currency` · `records`
 
-| Parâmetro | Tipo e obrigatoriedade | Significado, padrões e restrições |
+| Parâmetro | Tipo e obrigatoriedade | Significado, predefinições e restrições |
 | --- | --- | --- |
 | `end_date` | string Opcional | Último dia, YYYY-MM-DD. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `limit` | integer Opcional | O predefinido é 100. maximum = 500 / minimum = 1 |
@@ -451,13 +451,13 @@ Campos de resultado (conforme aplicável) · `currency` · `records`
 
 ## `set_base_currency`
 
-Escrita · requer autorização para registar alterações e confirmação da pré-visualização
+Escrita · permissão de registo e pré-visualização confirmada
 
-Esta ferramenta mostra uma pré-visualização antes de registar a seguinte alteração: troca da moeda de relatório da carteira.
+Pré-visualiza a alteração da moeda de relatório da carteira.
 
-Campos de resultado (conforme aplicável) · `status` · `preview` · `change_id` · `can_undo`
+Campos devolvidos (quando aplicável) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parâmetro | Tipo e obrigatoriedade | Significado, padrões e restrições |
+| Parâmetro | Tipo e obrigatoriedade | Significado, predefinições e restrições |
 | --- | --- | --- |
 | `currency` | string Obrigatório | Código de moeda ISO 4217, como USD ou CNY. |
 | `confirmation` | string Opcional | O código da visualização desta ferramenta. Omita-o para obter a visualização. |
@@ -475,13 +475,13 @@ Campos de resultado (conforme aplicável) · `status` · `preview` · `change_id
 
 ## `update_fire_settings`
 
-Escrita · requer autorização para registar alterações e confirmação da pré-visualização
+Escrita · permissão de registo e pré-visualização confirmada
 
-Esta ferramenta mostra uma pré-visualização antes de registar a seguinte alteração: uma alteração nas premissas FIRE. Utilize os gastos anuais na moeda base e nas taxas como frações.
+Pré-visualiza uma alteração aos pressupostos FIRE. Indique as despesas anuais na moeda base e as taxas como frações decimais.
 
-Campos de resultado (conforme aplicável) · `status` · `preview` · `change_id` · `can_undo`
+Campos devolvidos (quando aplicável) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parâmetro | Tipo e obrigatoriedade | Significado, padrões e restrições |
+| Parâmetro | Tipo e obrigatoriedade | Significado, predefinições e restrições |
 | --- | --- | --- |
 | `annual_contribution` | number | null Opcional | Adicionado a cada ano, na moeda base; null é automático (o que veio de fora nos últimos doze meses). minimum = 0 |
 | `annual_spending` | number Opcional | Gastos anuais na moeda base. exclusiveMinimum = 0 |
@@ -507,7 +507,7 @@ Campos de resultado (conforme aplicável) · `status` · `preview` · `change_id
 
 ## Guias relacionados
 
-- [Referência das ferramentas MCP](https://worthtrail.app/pt-pt/mcp/tools/)
+- [Referência de ferramentas MCP WorthTrail](https://worthtrail.app/pt-pt/mcp/tools/)
 - [Consultar o património e registar operações de investimento](https://worthtrail.app/pt-pt/mcp/)
 - [Histórico de versões](https://worthtrail.app/pt-pt/changelog/)
 

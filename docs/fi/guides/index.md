@@ -6,15 +6,15 @@ Katso, miten kirjaat sijoitukset, tarkistat tuotot ja yhdistät tekoälysovelluk
 
 ## Oppaat aiheittain
 
-- [Kirjaa osake- ja rahastokaupat tekoälyavustajalla](https://worthtrail.app/fi/guides/ai-investment-tracker/)
-- [Kirjaa tiliotteen kaupat yhtenä eränä](https://worthtrail.app/fi/guides/bulk-investment-transactions/)
-- [Tarkastele eri tilien omistuksia, käteisvaroja ja velkoja](https://worthtrail.app/fi/guides/multi-account-portfolio/)
-- [Selvitä, miten omistukset ja tuotto ovat muuttuneet](https://worthtrail.app/fi/guides/investment-performance/)
-- [Tarkastele salkkua ja kirjaa kauppa Claude Codella](https://worthtrail.app/fi/guides/claude-mcp-net-worth-tracker/)
-- [Kirjaa osake- ja rahastokaupat Codexilla](https://worthtrail.app/fi/guides/codex-investment-tracking/)
-- [Seuraa sijoituksia ilman pankkiyhteyttä](https://worthtrail.app/fi/guides/no-bank-login-net-worth-tracker/)
+- [Kirjaa osake- ja rahastokaupat tekoälyavustajan avulla](https://worthtrail.app/fi/guides/ai-investment-tracker/)
+- [Kirjaa historiallisten kauppojen tiliote yhdessä tarkistetussa erässä](https://worthtrail.app/fi/guides/bulk-investment-transactions/)
+- [Näe eri välittäjien omistukset yhdessä käteisen ja velkojen kanssa](https://worthtrail.app/fi/guides/multi-account-portfolio/)
+- [Ymmärrä, mikä muutti omistuksiasi ja tuottoasi](https://worthtrail.app/fi/guides/investment-performance/)
+- [Käytä Claude Codea salkkusi lukemiseen ja kaupan kirjaamiseen](https://worthtrail.app/fi/guides/claude-mcp-net-worth-tracker/)
+- [Kirjaa osake- ja rahastotapahtumat Codexilla](https://worthtrail.app/fi/guides/codex-investment-tracking/)
+- [Pidä henkilökohtaista sijoituspäiväkirjaa yhdistämättä pankkiasi](https://worthtrail.app/fi/guides/no-bank-login-net-worth-tracker/)
 
-## Aiheeseen liittyvät oppaat
+## Liittyvät oppaat
 
 - [Tarkista varallisuus ja kirjaa sijoitustapahtumat](https://worthtrail.app/fi/mcp/)
 - [Usein kysytyt kysymykset](https://worthtrail.app/fi/faq/)
@@ -24,4 +24,4 @@ Katso, miten kirjaat sijoitukset, tarkistat tuotot ja yhdistät tekoälysovelluk
 
 [Lataa App Storesta](https://apps.apple.com/app/id6777620163)
 
-Päivitetty 2026-12-11
+Päivitetty 2026-12-12

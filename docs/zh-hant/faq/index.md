@@ -40,7 +40,7 @@
 
 ## WorthTrail 需要連結銀行或券商帳號嗎？
 
-不需要。WorthTrail 專為不願交出銀行或券商憑證的使用者設計。你直接記錄持倉、現金、定存與負債，公開市場報價與匯率會自動刷新。
+不需要。WorthTrail 專為不願交出銀行或券商憑證的使用者設計。你直接記錄持倉、現金、定存與負債，公開市場報價與匯率會自動更新。
 
 ## 我的投資組合資料儲存在哪裡？
 
@@ -58,13 +58,13 @@
 
 你可在 設定 > 資料來源與狀態 中自由啟用、停用與排序資料來源，包括 Yahoo Finance、Webull、Binance、OKX、新浪財經、TWSE（台灣證交所）與 ExchangeRate-API。查詢報價時僅會向已啟用的來源傳送必要代碼與幣別。
 
-## 支援股利、FIRE 規劃與再平衡試算嗎？
+## 支援股息、FIRE 規劃與再平衡試算嗎？
 
-全部支援。包含股利日曆（除息入帳與稅後被動收入）、成長與集中度分析、可自訂的 FIRE 儀表板（目標、覆蓋率、預計達成日與規劃年齡續航）、定投計劃、股票分割調整與目標配置再平衡試算。
+全部支援。包含股息日曆（除息入帳與稅後被動收入）、成長與集中度分析、可自訂的 FIRE 儀表板（目標、覆蓋率、預計達成日與規劃年齡續航）、定期投資計畫、股票分割調整與目標配置再平衡試算。
 
 ## 本機 MCP 服務在 Mac、iPhone 與 iPad 上如何運作？
 
-WorthTrail 在 Mac、iPhone 與 iPad 皆內建本機 Streamable HTTP MCP 服務，使用 Apple 鑰匙圈儲存的 Bearer Token 驗證，可連線 Claude Code 或 Codex 查詢淨資產、持倉、報酬、股利與 FIRE 指標。Mac 端監聽本機回環（`http://127.0.0.1:47821/mcp`）；iPhone / iPad 端以區域網路前景工作階段運行（`http://<區網IP>:47821/mcp`），讓同一私人 Wi-Fi 或個人熱點下的 Windows / Mac 電腦免安裝直連，切背景或鎖定自動中斷。寫入預設停用並強制兩步驟預覽與確認碼。詳情見 [本機 MCP 指南](https://worthtrail.app/zh-hant/mcp/)。
+WorthTrail 在 Mac、iPhone 與 iPad 皆內建本機 Streamable HTTP MCP 服務，使用 Apple 鑰匙圈儲存的 Bearer Token 驗證，可連線 Claude Code 或 Codex 查詢淨資產、持倉、報酬、股息與 FIRE 指標。Mac 端監聽本機回環（`http://127.0.0.1:47821/mcp`）；iPhone / iPad 端以區域網路前景工作階段運行（`http://<區網IP>:47821/mcp`），讓同一私人 Wi-Fi 或個人熱點下的 Windows / Mac 電腦免安裝直連，切背景或鎖定自動中斷。寫入預設停用並強制兩步驟預覽與確認碼。詳情見 [本機 MCP 指南](https://worthtrail.app/zh-hant/mcp/)。
 
 ## 可以匯出資料或進行本機備份嗎？
 
@@ -74,4 +74,4 @@ WorthTrail 在 Mac、iPhone 與 iPad 皆內建本機 Streamable HTTP MCP 服務�
 
 WorthTrail 支援 iPhone、iPad 與 Mac，可於 [Apple App Store](https://apps.apple.com/app/id6777620163) 下載，內建 44 種語言。目前暫不提供 Android 或網頁版。
 
-最後更新 2026-12-11
+最後更新 2026-12-12

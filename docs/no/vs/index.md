@@ -60,7 +60,7 @@ Slik sammenlignes WorthTrail med populære europeiske og internasjonale invester
 ## WorthTrail vs Portfolio Performance
 
 - Velg Portfolio Performance hvis du vil ha et gratis open-source skrivebordsprogram (Windows/macOS/Linux) med grundig PDF-import for europeiske meglere.
-- Velg WorthTrail hvis du foretrekker en rask, native iPhone-, iPad- og Mac-app med privat iCloud-synk, lokal skjermbilde-/CSV-import, tidsinnskudd, forpliktelser, FIRE og lokal MCP uten XML-filer.
+- Velg WorthTrail hvis du foretrekker en rask, native iPhone-, iPad- og Mac-app med privat iCloud-synk, lokal skjermbilde-/CSV-import, tidsinnskudd, gjeld, FIRE og lokal MCP uten XML-filer.
 
 ## WorthTrail vs Parqet & getquin
 
@@ -82,4 +82,4 @@ Slik sammenlignes WorthTrail med populære europeiske og internasjonale invester
 Start gratis med alle funksjoner opptil 10 poster — uten kontoopprettelse og uten bankinnlogging.
 [Last ned i App Store](https://apps.apple.com/app/id6777620163) [Les FAQ](https://worthtrail.app/no/faq/)
 
-Oppdatert 2026-12-11
+Oppdatert 2026-12-12

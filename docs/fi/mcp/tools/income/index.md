@@ -1,10 +1,10 @@
 [HTML](https://worthtrail.app/fi/mcp/tools/income/)
 
-# Osingot ja tiliotteiden täsmäytys
+# Osingot ja tiliotteen täsmäytys
 
-Osingot ja tiliotteiden täsmäytys. Käyttöoikeudet, parametrit, tulokset ja esimerkkikutsut. Tarkistettu versiolle v1.4.69. Lue [käyttöoikeuksia, vastauksia, virheitä ja uudelleenyrityksiä koskevat ohjeet](https://worthtrail.app/fi/mcp/tools/#protocol).
+Osingot ja tiliotteen täsmäytys: käyttöoikeudet, parametrit, tulokset ja esimerkkikutsut. Tarkistettu versiolle v1.4.69. Lue [yhteiset säännöt käyttöoikeuksille, vastauksille, virheille ja uudelleenyrityksille](https://worthtrail.app/fi/mcp/tools/#protocol).
 
-## Tämän sivun työkalut
+## Työkalut tällä sivulla
 
 - [`get_dividend_forecast`](https://worthtrail.app/fi/mcp/tools/income/#get_dividend_forecast)
 - [`get_dividend_settings`](https://worthtrail.app/fi/mcp/tools/income/#get_dividend_settings)
@@ -21,13 +21,13 @@ Osingot ja tiliotteiden täsmäytys. Käyttöoikeudet, parametrit, tulokset ja e
 
 ## `get_dividend_forecast`
 
-Luku · ota agenttien käyttöoikeus käyttöön ja avaa sovelluksen lukitus
+Luku · Agenttien käyttöoikeus päällä ja sovellus avattu
 
-Vastaus sisältää ilmoitetut ja arvioidut osingot seuraavan 12 kuukauden ajalta kuukausittain, maksun ja omistuksen mukaan.
+Palauttaa julkistetut ja arvioidut osingot seuraavalta kahdeltatoista kuukaudelta kuukausittain, maksuittain ja omistuksittain.
 
 Tuloskentät (soveltuvin osin) · `currency` · `next_twelve_months` · `months` · `payments` · `holdings`
 
-Tämä työkalu ei ota syöttöparametreja.
+Ei syöteparametreja.
 
 ### Esimerkkikutsu · tools/call
 
@@ -40,13 +40,13 @@ Tämä työkalu ei ota syöttöparametreja.
 
 ## `get_dividend_settings`
 
-Luku · ota agenttien käyttöoikeus käyttöön ja avaa sovelluksen lukitus
+Luku · Agenttien käyttöoikeus päällä ja sovellus avattu
 
-Vastaus sisältää pitotason ja tunnisteen oletusosingon varausasetukset.
+Palauttaa osinkojen kirjausasetukset omistuskohtaisesti ja tunnisteiden oletuksina.
 
 Tuloskentät (soveltuvin osin) · `basis_tag_group` · `defaults` · `holdings`
 
-Tämä työkalu ei ota syöttöparametreja.
+Ei syöteparametreja.
 
 ### Esimerkkikutsu · tools/call
 
@@ -59,13 +59,13 @@ Tämä työkalu ei ota syöttöparametreja.
 
 ## `get_reconciliation`
 
-Luku · ota agenttien käyttöoikeus käyttöön ja avaa sovelluksen lukitus
+Luku · Agenttien käyttöoikeus päällä ja sovellus avattu
 
-Vastaus sisältää määrät ja käteisvarat tiliotteen katkaisuhetkellä sekä erot toimitettuihin odotuksiin nähden.
+Palauttaa määrät ja kassasaldon tiliotteen katkaisupäivänä sekä erot odotettuihin arvoihin nähden.
 
 Tuloskentät (soveltuvin osin) · `time_zone` · `cutoff_exclusive` · `positions` · `cash_accounts`
 
-| Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
+| Parametri | Tyyppi ja pakollisuus | Merkitys, oletusarvot ja rajoitukset |
 | --- | --- | --- |
 | `date` | string Pakollinen | Selvityksen päätöspäivä, mukaan lukien. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `cash_account_id` | string Valinnainen | Rajoita käteistä tälle tilille; ilman tunnistetta, sisältää sen kautta selvitetyt arvopaperit. |
@@ -94,13 +94,13 @@ Tuloskentät (soveltuvin osin) · `time_zone` · `cutoff_exclusive` · `position
 
 ## `list_dividend_events`
 
-Luku · ota agenttien käyttöoikeus käyttöön ja avaa sovelluksen lukitus
+Luku · Agenttien käyttöoikeus päällä ja sovellus avattu
 
-Vastaus sisältää palveluntarjoajan osinkotapahtumat ja omistusten yksikkökohtaiset määrät.
+Palauttaa tietolähteiden osinkotapahtumat ja yksikkökohtaiset summat.
 
 Tuloskentät (soveltuvin osin) · `holdings`
 
-| Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
+| Parametri | Tyyppi ja pakollisuus | Merkitys, oletusarvot ja rajoitukset |
 | --- | --- | --- |
 | `asset_id` | string Valinnainen | Vain tämän omaisuuden tapahtumat. |
 
@@ -117,13 +117,13 @@ Tuloskentät (soveltuvin osin) · `holdings`
 
 ## `list_dividends`
 
-Luku · ota agenttien käyttöoikeus käyttöön ja avaa sovelluksen lukitus
+Luku · Agenttien käyttöoikeus päällä ja sovellus avattu
 
-Vastaus sisältää sivutut osinkotietueet ex-päivämäärän mukaan, mukaan lukien summat ja varaustilan.
+Palauttaa sivutetut osinkotietueet irtoamispäivän mukaan summin ja kirjaustiloin.
 
 Tuloskentät (soveltuvin osin) · `records` · `next_offset`
 
-| Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
+| Parametri | Tyyppi ja pakollisuus | Merkitys, oletusarvot ja rajoitukset |
 | --- | --- | --- |
 | `asset_id` | string Valinnainen | Vain tämän omaisuuden osingot. |
 | `end_date` | string Valinnainen | Entinen osinko tänä päivänä tai sitä ennen. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -148,16 +148,16 @@ Tuloskentät (soveltuvin osin) · `records` · `next_offset`
 
 Kirjoitus · salli kirjaaminen ja vahvista esikatselu
 
-Tämä työkalu näyttää esikatselun, ennen kuin se tallentaa seuraavan muutoksen: lausekkeen korjaukset yhdessä. Vakaa batch_id mahdollistaa täsmäytyksen uudelleenyrityksen. Sen uudelleenkäyttö eri argumenteilla epäonnistuu.
+Esikatselee tiliotekorjaukset yhdessä. Vakaa batch_id sallii identtisen uudelleenyrityksen; uudelleenkäyttö eri parametreilla epäonnistuu.
 
 Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
+| Parametri | Tyyppi ja pakollisuus | Merkitys, oletusarvot ja rajoitukset |
 | --- | --- | --- |
 | `batch_id` | string Pakollinen | Ainutlaatuinen, vakaa lausunto tai korjaustunnus. |
 | `cash_entries` | array[object] Valinnainen | — |
 | `cash_entries[].amount` | number Pakollinen | — |
-| `cash_entries[].date` | string Pakollinen | Milloin se tapahtui: ISO 8601 (paikallista aikaa, jos ei poikkeamaa) tai YYYY-MM-DD samana päivänä. Oletusarvo tähän hetkeen. Ei voi olla tulevaisuudessa. |
+| `cash_entries[].date` | string Pakollinen | Ajankohta: ISO 8601 (paikallinen aika ilman aikavyöhykepoikkeamaa) tai YYYY-MM-DD klo 12.00 kyseisenä päivänä. Oletuksena nyt. Ei voi olla tulevaisuudessa. |
 | `cash_entries[].cash_account_id` | string Valinnainen | Kassatili uutta oikaisua varten. |
 | `cash_entries[].cash_entry_id` | string Valinnainen | Olemassa oleva manuaalinen kassasäätö muokattavaksi. |
 | `cash_entries[].note` | string Valinnainen | Valinnainen huomautus näkyy kohdassa WorthTrail. maxLength = 500 |
@@ -172,9 +172,9 @@ Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_u
 | `dividends[].reference` | string Pakollinen | Ainutlaatuinen, vakaa osinkotunnus. |
 | `dividends[].withholding_amount` | number Pakollinen |  minimum = 0 |
 | `dividends[].cash_account_id` | string Valinnainen | Kassakuittitili. Jätä pois vain tuloista. |
-| `dividends[].currency` | string Valinnainen | Osingon valuutta. Oletuksena käytetään omistuksen valuuttaa. |
+| `dividends[].currency` | string Valinnainen | Osingon valuutta. Oletuksena omistuksen valuutta. |
 | `dividends[].eligible_quantity` | number Valinnainen |  exclusiveMinimum = 0 |
-| `dividends[].existing_cash_entry_ids` | array[string] Valinnainen | Nykyiset manuaaliset brutto-, ennakonpidätys- ja maksujen säädöt tässä järjestyksessä. Jätä nolla jalkaa pois. |
+| `dividends[].existing_cash_entry_ids` | array[string] Valinnainen | Olemassa olevat manuaaliset oikaisut bruttosummalle, lähdeverolle ja kuluille tässä järjestyksessä. Jätä nollaerät pois. |
 | `dividends[].fees` | number Valinnainen |  minimum = 0 |
 | `dividends[].kind` | string Valinnainen |  regular · special |
 | `dividends[].record_id` | string Valinnainen | Olemassa oleva toimittajatietue, joka vaihdetaan tarvittaessa. |
@@ -207,11 +207,11 @@ Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_u
 
 Kirjoitus · salli kirjaaminen ja vahvista esikatselu
 
-Tämä työkalu näyttää esikatselun, ennen kuin se tallentaa seuraavan muutoksen: tarkka tiliotteen osinko bruttosummalla, ennakonpidätyksellä ja maksuilla, vaihtoehtoisesti korvaamalla vastaavan toimittajatietueen.
+Esikatselee tarkan tilioteosingon bruttosummineen, lähdeveroineen ja kuluineen, korvaten valinnaisesti palveluntarjoajan tietueen.
 
 Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
+| Parametri | Tyyppi ja pakollisuus | Merkitys, oletusarvot ja rajoitukset |
 | --- | --- | --- |
 | `asset_id` | string Pakollinen | Avoin tai suljettu tila. |
 | `ex_dividend_date` | string Pakollinen | Osinkopäivämäärä tiliotteen mukaisesti. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -220,9 +220,9 @@ Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_u
 | `reference` | string Pakollinen | Ainutlaatuinen, vakaa osinkotunnus. |
 | `withholding_amount` | number Pakollinen |  minimum = 0 |
 | `cash_account_id` | string Valinnainen | Kassakuittitili. Jätä pois vain tuloista. |
-| `currency` | string Valinnainen | Osingon valuutta. Oletuksena käytetään omistuksen valuuttaa. |
+| `currency` | string Valinnainen | Osingon valuutta. Oletuksena omistuksen valuutta. |
 | `eligible_quantity` | number Valinnainen |  exclusiveMinimum = 0 |
-| `existing_cash_entry_ids` | array[string] Valinnainen | Nykyiset manuaaliset brutto-, ennakonpidätys- ja maksujen säädöt tässä järjestyksessä. Jätä nolla jalkaa pois. |
+| `existing_cash_entry_ids` | array[string] Valinnainen | Olemassa olevat manuaaliset oikaisut bruttosummalle, lähdeverolle ja kuluille tässä järjestyksessä. Jätä nollaerät pois. |
 | `fees` | number Valinnainen |  minimum = 0 |
 | `kind` | string Valinnainen |  regular · special |
 | `record_id` | string Valinnainen | Olemassa oleva toimittajatietue, joka vaihdetaan tarvittaessa. |
@@ -249,11 +249,11 @@ Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_u
 
 Kirjoitus · salli kirjaaminen ja vahvista esikatselu
 
-Tämä työkalu näyttää esikatselun, ennen kuin se tallentaa seuraavan muutoksen: valitaan tunnisteryhmä, joka määrittää osingon oletusarvot.
+Esikatselee tunnisteryhmän valinnan, joka määrittää osinkojen oletusasetukset.
 
 Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
+| Parametri | Tyyppi ja pakollisuus | Merkitys, oletusarvot ja rajoitukset |
 | --- | --- | --- |
 | `tag_group_id` | string | null Pakollinen | Alkaen list_tags; null ei yhtään. |
 | `confirmation` | string Valinnainen | Koodi tämän työkalun esikatselusta. Jätä se pois saadaksesi esikatselun. |
@@ -273,11 +273,11 @@ Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_u
 
 Kirjoitus · salli kirjaaminen ja vahvista esikatselu
 
-Tämä työkalu näyttää esikatselun, ennen kuin se tallentaa seuraavan muutoksen: osinkotietueen ohittaminen tai palauttaminen.
+Esikatselee osinkotietueen ohittamisen tai palauttamisen.
 
 Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
+| Parametri | Tyyppi ja pakollisuus | Merkitys, oletusarvot ja rajoitukset |
 | --- | --- | --- |
 | `ignored` | boolean Pakollinen | — |
 | `record_id` | string Pakollinen | Alkaen list_dividends. |
@@ -299,14 +299,14 @@ Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_u
 
 Kirjoitus · salli kirjaaminen ja vahvista esikatselu
 
-Tämä työkalu näyttää esikatselun, ennen kuin se tallentaa seuraavan muutoksen: oletusosinkoasetusten muuttaminen tunnisteelle tai merkitsemättömille osakkeille.
+Esikatselee oletusosinkoasetusten muuttamisen tunnisteelle tai tunnisteettomille omistuksille.
 
 Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
+| Parametri | Tyyppi ja pakollisuus | Merkitys, oletusarvot ja rajoitukset |
 | --- | --- | --- |
 | `default_id` | string Pakollinen | Käytä tunnistetunnusta ryhmästä, joka määrittää osinkoasetukset, tai kirjaimellista untagged. Katso get_dividend_settings. |
-| `cash_accounts` | object Valinnainen | Valuuttakoodi → käteistilin tunnus kyseisessä valuutassa tai null tyhjentääksesi sen. Pois jätetyt valuutat säilyttävät omansa. additionalProperties = {"type": ["string", "null"]} |
+| `cash_accounts` | object Valinnainen | Valuuttakoodi → kassatilin tunnus kyseisessä valuutassa tai null tyhjentääksesi sen. Pois jätetyt valuutat säilyttävät omansa. additionalProperties = {"type": ["string", "null"]} |
 | `receipt_method` | string Valinnainen |  cash · reinvested |
 | `update_existing_records` | boolean Valinnainen | Laske myös olemassa olevat tietueet uudelleen aiemmalla kurssilla. Oletusarvo on false. |
 | `withholding_rate` | number | null Valinnainen | Lähdeveroprosentti desimaalina. Käytä numeroa null ilman lähdeveroa. maximum = 1 / minimum = 0 |
@@ -328,16 +328,16 @@ Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_u
 
 Kirjoitus · salli kirjaaminen ja vahvista esikatselu
 
-Tämä työkalu näyttää esikatselun, ennen kuin se tallentaa seuraavan muutoksen: osingon päivämäärien, varauksen tai summien muokkaaminen. Tiliotteet hyväksyvät myös tarkan bruttosumman, ennakonpidätyksen ja maksut.
+Esikatselee osingon päivämäärien, kirjauksen tai summien muokkauksen. Tiliotetietueet hyväksyvät myös tarkan bruton, veron ja kulut.
 
 Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
+| Parametri | Tyyppi ja pakollisuus | Merkitys, oletusarvot ja rajoitukset |
 | --- | --- | --- |
 | `record_id` | string Pakollinen | Alkaen list_dividends. |
 | `accept_provider_revision` | boolean Valinnainen | Ota sen sijaan tietolähteen uudemmat arvot; jätä mitään muuta. |
 | `amount_per_unit` | number Valinnainen | Osinko yksikköä kohden ennen veroja tietueen valuutassa. minimum = 0 |
-| `cash_account_id` | string | null Valinnainen | Käteisellä: käteistili, jolle se maksetaan tietueen valuutassa; null kirjaa ne vain tuloiksi. Kuitti, joka poikkeaa sijoitusaseman asetuksesta, koskee pelkästään tätä tietuetta. |
+| `cash_account_id` | string | null Valinnainen | Käteisellä: kassatili, jolle se maksetaan tietueen valuutassa; null kirjaa ne vain tuloiksi. Kuitti, joka poikkeaa sijoitusomistuksen asetuksesta, koskee pelkästään tätä tietuetta. |
 | `eligible_quantity` | number Valinnainen | Osingonmaksupäivänä kelpuutetut osuudet. minimum = 0 |
 | `fees` | number Valinnainen | Tarkat maksut osinkolausunnosta. minimum = 0 |
 | `gross_amount` | number Valinnainen | Bruttoosinko yhteensä ennen vähennyksiä, täsmälleen kuten välityslausunnossa näkyy. exclusiveMinimum = 0 |
@@ -364,14 +364,14 @@ Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_u
 
 Kirjoitus · salli kirjaaminen ja vahvista esikatselu
 
-Tämä työkalu näyttää esikatselun, ennen kuin se tallentaa seuraavan muutoksen: osinkokäsittelyn muuttaminen tai sijoitusaseman ennakonpidätys.
+Esikatselee omistuksen osinkokäsittelyn tai lähdeveron muuttamisen.
 
 Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
+| Parametri | Tyyppi ja pakollisuus | Merkitys, oletusarvot ja rajoitukset |
 | --- | --- | --- |
 | `asset_id` | string Pakollinen | Osingot, alkaen get_dividend_settings. |
-| `cash_account_id` | string | null Valinnainen | Käteisellä: tili sijoitusaseman valuutassa; null kirjaa osingot vain tuloiksi. |
+| `cash_account_id` | string | null Valinnainen | Käteisellä: tili sijoitusomistuksen valuutassa; null kirjaa osingot vain tuloiksi. |
 | `receipt_method` | string Valinnainen |  cash · reinvested |
 | `update_existing_records` | boolean Valinnainen | Laske myös olemassa olevat tietueet uudelleen aiemmalla kurssilla. Oletusarvo on false (vain tulevat osingot). |
 | `withholding_rate` | number | null Valinnainen | Lähdeveroprosentti desimaalina. Käytä numeroa null ilman lähdeveroa. maximum = 1 / minimum = 0 |
@@ -389,9 +389,9 @@ Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_u
 }
 ````
 
-## Aiheeseen liittyvät oppaat
+## Liittyvät oppaat
 
-- [MCP-työkalujen viiteopas](https://worthtrail.app/fi/mcp/tools/)
+- [WorthTrail MCP -työkalureferenssi](https://worthtrail.app/fi/mcp/tools/)
 - [Tarkista varallisuus ja kirjaa sijoitustapahtumat](https://worthtrail.app/fi/mcp/)
 - [Versiohistoria](https://worthtrail.app/fi/changelog/)
 

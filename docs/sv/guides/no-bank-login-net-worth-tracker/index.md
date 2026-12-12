@@ -1,37 +1,37 @@
 [HTML](https://worthtrail.app/sv/guides/no-bank-login-net-worth-tracker/)
 
-# Följ investeringar utan att koppla ett bankkonto
+# För en personlig investeringsjournal utan att koppla in din bank
 
-Du kan använda WorthTrail utan bank- eller mäklaruppgifter. Din portfölj lagras lokalt med SwiftData. Du väljer om du vill synkronisera genom din privata iCloud-databas eller ge en AI-klient åtkomst.
+Du kan använda WorthTrail helt utan bank- eller mäklarinloggning. Din portfölj lagras lokalt med SwiftData. Du väljer själv om du vill synkronisera via din privata iCloud-databas eller ge en AI-klient åtkomst.
 
-## Bygg upp en lokal balansräkning
+## Bygg en lokal förmögenhetsbalans
 
-- Lägg till ett kassasaldo, en aktie eller fond och en skuld. Använd en investeringsposition CSV eller importören av skärmdumpar på enheten för en större startportfölj.
-- Ställ in rapporteringsvalutan och granska översikten. Symboler och valutor som stöds kan uppdateras från marknadsdataleverantörer. För egendom eller andra manuellt värderade tillgångar, skriv in en värdering själv.
-- Använd en lösenordskrypterad lokal säkerhetskopia för en bärbar kopia. Aktivera privat iCloud-synkronisering när du vill att dina egna Apple-enheter ska dela redovisningen.
+- Lägg till ett likvidkonto, en aktie eller fond och en skuld. Använd en innehavs-CSV eller den lokala skärmbildsimporten på enheten för en större startportfölj.
+- Ange rapporteringsvaluta och granska översikten. Stödda symboler och valutor uppdateras automatiskt via marknadsdataleverantörer. För bostad eller andra manuellt värderade tillgångar anger du värderingen själv.
+- Skapa en lösenordskrypterad lokal säkerhetskopia för en flyttbar kopia. Slå på privat iCloud-synkronisering när du vill att dina egna Apple-enheter ska dela journalen.
 
-## Välj vad din AI-klient får
+## Välj vad din AI-klient får ta del av
 
-Agentåtkomst är valfritt. En lokal anslutning levererar efterfrågade verktygsresultat till klientapplikationen du godkänner. En värdmodell kan ta emot dessa resultat eller vilken fil som helst som du ger klientapplikationen under sina egna villkor. För utdrag av uttalande, ta bort irrelevanta personuppgifter innan du delar. Använd läsbehörighet för en saldokontroll och aktivera inspelning endast för ändringar som du tänker granska.
+Agentåtkomst är valfritt. En lokal anslutning levererar enbart begärda verktygsresultat till den klient du auktoriserar. En molnbaserad modell kan ta emot dessa resultat eller filer du ger klienten enligt sina egna villkor. Ta bort onödiga personuppgifter från utdrag innan du delar dem. Använd läsåtkomst för saldokontroller och aktivera skrivning enbart för ändringar du tänker granska.
 
 ## Vanliga frågor
 
-### Kan jag spåra priser utan bankinloggning?
+### Kan jag följa kurser utan bankinloggning?
 
-Ja. Offentliga offerter och FX uppdateringar värdesätter investeringspositionerna du tillhandahåller. Ett prisflöde importerar inte saldon, affärer eller kontantrörelser från en bank.
+Ja. Offentliga kurs- och växelkursuppdateringar värderar de innehav du lägger in. Ett kursflöde importerar aldrig saldon, affärer eller kontorörelser från en bank.
 
 ### Vilka enheter och gränser gäller?
 
-Använd iOS eller iPadOS 17 eller senare, eller macOS 14 eller senare. Alla funktioner är tillgängliga för upp till tio kombinerade tillgångar, kassakonton och skulder. Pro lyfter artikelgränsen.
+Kräver iOS eller iPadOS 17 eller senare, eller macOS 14 eller senare. Alla funktioner ingår för upp till tio sammanlagda tillgångar, likvidkonton och skulder. Pro tar bort gränsen.
 
 Verifierad med WorthTrail 1.4.69 för iOS/iPadOS 17+ och macOS 14+.
 
 ## Relaterade guider
 
 - [Integritetspolicy](https://worthtrail.app/sv/privacy/)
-- [Se innehav, likvida medel och skulder på flera konton](https://worthtrail.app/sv/guides/multi-account-portfolio/)
+- [Se innehav hos flera mäklare tillsammans med likvider och skulder](https://worthtrail.app/sv/guides/multi-account-portfolio/)
 - [Se ditt innehav och registrera affärer](https://worthtrail.app/sv/mcp/)
-- [Granska portföljen och registrera affärer med Claude Code](https://worthtrail.app/sv/guides/claude-mcp-net-worth-tracker/)
+- [Använd Claude Code för att läsa din portfölj och registrera en affär](https://worthtrail.app/sv/guides/claude-mcp-net-worth-tracker/)
 
 [Ladda ner på App Store](https://apps.apple.com/app/id6777620163)
 

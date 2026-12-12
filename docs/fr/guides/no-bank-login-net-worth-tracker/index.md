@@ -1,37 +1,37 @@
 [HTML](https://worthtrail.app/fr/guides/no-bank-login-net-worth-tracker/)
 
-# Tenir un registre de placements sans connecter sa banque
+# Tenir un journal d’investissement personnel sans relier sa banque
 
-Vous pouvez utiliser WorthTrail sans informations d'identification bancaire ou de courtage. Votre portefeuille est stocké localement avec SwiftData. Vous choisissez de synchroniser via votre base de données privée iCloud ou d'accorder l'accès à un client IA.
+Vous pouvez utiliser WorthTrail sans aucun identifiant bancaire ou de courtier. Votre portefeuille est stocké localement grâce à SwiftData. Vous choisissez librement d’activer la synchronisation via votre base iCloud privée ou d’autoriser l’accès à un client IA.
 
-## Construire un bilan local
+## Construire un bilan patrimonial local
 
-- Ajoutez un solde de trésorerie, une action ou un fonds et un passif. Utilisez une position d'investissement CSV ou l'importateur de captures d'écran sur l'appareil pour un portefeuille de départ plus large.
-- Définissez la devise de reporting et consultez l’aperçu. Les symboles et les devises pris en charge peuvent être actualisés auprès des fournisseurs de données de marché. Pour les biens immobiliers ou autres actifs évalués manuellement, saisissez vous-même une évaluation.
-- Utilisez une sauvegarde locale cryptée par mot de passe pour une copie portable. Activez la synchronisation privée iCloud lorsque vous souhaitez que vos propres appareils Apple partagent le grand livre.
+- Ajoutez un compte espèces, une action ou un fonds, ainsi qu’un passif. Utilisez un fichier CSV de positions ou l’importateur local par capture d’écran pour démarrer avec un portefeuille plus fourni.
+- Définissez votre devise de référence et consultez la vue d’ensemble. Les titres et devises pris en charge actualisent leurs cours via des fournisseurs de données de marché. Pour l’immobilier ou d’autres actifs valorisés manuellement, saisissez vous-même l’estimation.
+- Créez une sauvegarde locale chiffrée par mot de passe pour disposer d’une copie portable. Activez la synchronisation iCloud privée si vous souhaitez partager le journal entre vos propres appareils Apple.
 
-## Choisissez ce que votre client IA reçoit
+## Choisir ce que reçoit votre client IA
 
-Accès des agents est facultatif. Une connexion locale fournit les résultats d'outil demandés à l'application client que vous autorisez. Un modèle hébergé peut recevoir ces résultats ou tout fichier que vous fournissez à l'application client selon ses propres conditions. Pour l'extraction des relevés, supprimez les informations personnelles non pertinentes avant de les partager. Utilisez l'accès en lecture pour vérifier le solde et activez l'enregistrement uniquement pour les modifications que vous avez l'intention de consulter.
+Accès des agents est entièrement facultatif. Une connexion locale transmet les résultats demandés uniquement au client que vous autorisez. Un modèle hébergé peut recevoir ces résultats ou tout fichier que vous fournissez au client selon ses propres conditions. Avant d’extraire un relevé, retirez les données personnelles superflues. Limitez-vous à l’accès en lecture pour consulter vos soldes et n’activez l’écriture que pour les modifications que vous comptez vérifier.
 
-## Questions fréquemment posées
+## Questions fréquentes
 
-### Puis-je suivre les prix sans connexion bancaire ?
+### Puis-je suivre les cours sans connexion bancaire ?
 
-Oui. Les cotations publiques et les mises à jour FX valorisent les positions d'investissement que vous fournissez. Un flux de prix n'importe pas de soldes, de transactions ou de mouvements de trésorerie d'une banque.
+Oui. Les flux publics de cours et de change valorisent les positions que vous avez enregistrées. Un flux de marché n’importe jamais de soldes, d’opérations ni de mouvements bancaires.
 
-### Quels appareils et limites s'appliquent ?
+### Quels appareils et quelles limites s’appliquent ?
 
-Utilisez iOS ou iPadOS 17 ou version ultérieure, ou macOS 14 ou version ultérieure. Toutes les fonctionnalités sont disponibles pour un maximum de dix actifs, comptes de trésorerie et passifs combinés. Pro lève la limite d'articles.
+WorthTrail fonctionne sous iOS ou iPadOS 17 et ultérieur, ainsi que macOS 14 et ultérieur. Toutes les fonctionnalités sont accessibles gratuitement jusqu’à dix éléments cumulés (actifs, comptes espèces et passifs) ; la version Pro lève cette limite.
 
 Vérifié avec WorthTrail 1.4.69 pour iOS/iPadOS 17+ et macOS 14+.
 
 ## Guides associés
 
 - [Politique de confidentialité](https://worthtrail.app/fr/privacy/)
-- [Suivre ses positions, ses liquidités et ses dettes sur plusieurs comptes](https://worthtrail.app/fr/guides/multi-account-portfolio/)
+- [Regrouper vos positions chez plusieurs courtiers avec vos liquidités et dettes](https://worthtrail.app/fr/guides/multi-account-portfolio/)
 - [Consulter son patrimoine et enregistrer ses opérations](https://worthtrail.app/fr/mcp/)
-- [Consulter son portefeuille et saisir une opération avec Claude Code](https://worthtrail.app/fr/guides/claude-mcp-net-worth-tracker/)
+- [Utiliser Claude Code pour consulter votre portefeuille et enregistrer une opération](https://worthtrail.app/fr/guides/claude-mcp-net-worth-tracker/)
 
 [Télécharger sur l’App Store](https://apps.apple.com/app/id6777620163)
 

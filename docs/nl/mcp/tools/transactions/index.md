@@ -1,8 +1,8 @@
 [HTML](https://worthtrail.app/nl/mcp/tools/transactions/)
 
-# Beleggingstransacties en geldmutaties
+# Beleggingstransacties en geldrekeningen
 
-Beleggingstransacties en geldmutaties. Machtigingen, invoerparameters, resultaten en voorbeeldaanroepen. Gecontroleerd voor v1.4.69. Lees de [regels voor machtigingen, antwoorden, fouten en herhaalde verzoeken](https://worthtrail.app/nl/mcp/tools/#protocol).
+Beleggingstransacties en geldrekeningen – rechten, parameters, resultaten en voorbeeldaanroepen. Gecontroleerd voor v1.4.69. Lees de [gedeelde regels voor rechten, antwoorden, fouten en opnieuw proberen](https://worthtrail.app/nl/mcp/tools/#protocol).
 
 ## Tools op deze pagina
 
@@ -24,21 +24,21 @@ Beleggingstransacties en geldmutaties. Machtigingen, invoerparameters, resultate
 
 ## `correct_holding`
 
-Schrijven · registratie toestaan en voorbeeld bevestigen
+Schrijven · vastleggen toestaan en voorvertoning bevestigen
 
-Deze tool toont een voorbeeld voordat de volgende wijziging wordt vastgelegd: een gedateerde correctie op de werkelijke hoeveelheid bezit of de door de makelaar gerapporteerde kosten.
+Toont een voorvertoning van een gedateerde correctie op het werkelijke aantal stukken of de door de broker gerapporteerde aankoopwaarde.
 
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
 | --- | --- | --- |
-| `asset_id` | string Vereist | Een holding, vanaf list_positions. |
+| `asset_id` | string Verplicht | Een holding, vanaf list_positions. |
 | `average_cost` | number Optioneel | Gemiddelde kosten per eenheid in de valuta van het activum. minimum = 0 |
-| `date` | string Optioneel | Wanneer het gebeurde: ISO 8601 (lokale tijd als er geen tijdsverschil is), of YYYY-MM-DD voor de middag van die dag. Standaard ingesteld op nu. Kan niet in de toekomst. |
+| `date` | string Optioneel | Tijdstip: ISO 8601 (lokale tijd zonder tijdzoneverschil) of YYYY-MM-DD voor 12:00 uur die dag. Standaard nu. Mag niet in de toekomst liggen. |
 | `diluted_cost` | number Optioneel | Verwaterde kosten per eenheid in de valuta van het activum, in plaats van average_cost. minimum = 0 |
 | `note` | string Optioneel | Optionele opmerking weergegeven in WorthTrail. maxLength = 500 |
-| `quantity` | number Optioneel | Totaal aantal eenheden dat daadwerkelijk in bezit was op de opgegeven datum. Als u dit weglaat, blijft de hoeveelheid ongewijzigd en worden alleen de kosten gecorrigeerd. |
-| `confirmation` | string Optioneel | De code uit de preview van deze tool. Laat het weg om het voorbeeld te krijgen. |
+| `quantity` | number Optioneel | Totaal aantal eenheden dat daadwerkelijk in bezit was op de opgegeven datum. Als je dit weglaat, blijft de hoeveelheid ongewijzigd en worden alleen de kosten gecorrigeerd. |
+| `confirmation` | string Optioneel | De bevestigingscode uit de voorvertoning van deze tool. Laat weg om eerst de voorvertoning op te vragen. |
 
 ### Voorbeeldaanroep · tools/call
 
@@ -55,16 +55,16 @@ Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` 
 
 ## `delete_transaction`
 
-Schrijven · registratie toestaan en voorbeeld bevestigen
+Schrijven · vastleggen toestaan en voorvertoning bevestigen
 
-Dit hulpmiddel toont een voorbeeld voordat het de volgende wijziging registreert: verwijdering van een in aanmerking komende holding-, kas- of passivarecord en herberekening van het saldo ervan. Deze verwijdering kan niet ongedaan worden gemaakt.
+Toont een voorvertoning voor het verwijderen van een positie-, kas- of schuldboeking en herberekening van het saldo. Dit kan niet ongedaan worden gemaakt.
 
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
 | --- | --- | --- |
-| `transaction_id` | string Vereist | Van list_transactions of list_liability_transactions. |
-| `confirmation` | string Optioneel | De code uit de preview van deze tool. Laat het weg om het voorbeeld te krijgen. |
+| `transaction_id` | string Verplicht | Van list_transactions of list_liability_transactions. |
+| `confirmation` | string Optioneel | De bevestigingscode uit de voorvertoning van deze tool. Laat weg om eerst de voorvertoning op te vragen. |
 
 ### Voorbeeldaanroep · tools/call
 
@@ -79,9 +79,9 @@ Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` 
 
 ## `list_history`
 
-Lezen · agenttoegang inschakelen en de app ontgrendelen
+Lezen · Agenttoegang inschakelen en app ontgrendelen
 
-Het antwoord bevat een tijdlijn voor de hele portefeuille, gefilterd op datum, holding, verplichting, categorie of soort.
+Geeft een gepagineerde portefeuillebrede tijdlijn terug, filterbaar op datum, positie, schuld, categorie of type.
 
 Resultaatvelden (indien van toepassing) · `records` · `next_offset`
 
@@ -91,7 +91,7 @@ Resultaatvelden (indien van toepassing) · `records` · `next_offset`
 | `category` | string Optioneel |  trades · corporateActions · cash · income · liabilities · termDeposits |
 | `end_date` | string Optioneel | Op of vóór deze dag. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `kind` | string Optioneel |  buy · sell · closePosition · setQuantity · cashIn · cashOut · transfer · openingBalance · dividend · interest · unitYield · liabilityRepayment · liabilityIncrease · liabilityAdjustment · liabilityOpening · depositOpening · depositTopUp · depositInterest · depositWithdrawal · depositMaturity · depositSale · depositRenewal · split · reverseSplit · bonusIssue |
-| `liability_id` | string Optioneel | Alleen documenten waarbij deze aansprakelijkheid betrokken is. |
+| `liability_id` | string Optioneel | Alleen records die betrekking hebben op deze schuld. |
 | `limit` | integer Optioneel | Standaard ingesteld op 200. maximum = 5000 / minimum = 1 |
 | `offset` | integer Optioneel | Rijen om over te slaan, voor de volgende pagina. Standaard ingesteld op 0. minimum = 0 |
 | `start_date` | string Optioneel | Op of na deze dag. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -110,15 +110,15 @@ Resultaatvelden (indien van toepassing) · `records` · `next_offset`
 
 ## `list_transactions`
 
-Lezen · agenttoegang inschakelen en de app ontgrendelen
+Lezen · Agenttoegang inschakelen en app ontgrendelen
 
-Het antwoord bevat transacties en correcties voor één holding of boekingen voor één geldrekening, inclusief record-ID's.
+Geeft transacties en correcties van één positie of mutaties van één geldrekening terug, inclusief record-ID's.
 
 Resultaatvelden (indien van toepassing) · `asset` · `cash_account` · `currency` · `trades` · `entries`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
 | --- | --- | --- |
-| `asset_id` | string Vereist | Een open of gesloten tegoed- of geldrekening, vanaf list_positions of list_closed_positions. |
+| `asset_id` | string Verplicht | Een open of gesloten tegoed- of geldrekening, vanaf list_positions of list_closed_positions. |
 | `limit` | integer Optioneel | Standaard ingesteld op 50. maximum = 500 / minimum = 1 |
 
 ### Voorbeeldaanroep · tools/call
@@ -134,16 +134,16 @@ Resultaatvelden (indien van toepassing) · `asset` · `cash_account` · `currenc
 
 ## `record_batch_transactions`
 
-Schrijven · registratie toestaan en voorbeeld bevestigen
+Schrijven · vastleggen toestaan en voorvertoning bevestigen
 
-Cheques 1–100 transacties in de opgegeven volgorde. Het resultaat bevat een voorbeeld voor elke rij, of validation_failed. De hele batch gebruikt één bevestiging en produceert één vermelding in het agentwijzigingslogboek.
+Controleert 1–100 regels in de opgegeven volgorde en geeft voorvertoningen per regel of validation_failed terug. Eén bevestiging en één logboekvermelding dekken de hele batch.
 
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
 | --- | --- | --- |
-| `items` | array[object] Vereist | Lijst met transacties in uitvoeringsvolgorde. Elke rij vereist type (cash_change, cash_interest, cash_fee, cash_transfer, buy of sell) en de parameters van het overeenkomstige individuele gereedschap. Laat confirmation binnen elke rij weg. maxItems = 100 / minItems = 1 |
-| `confirmation` | string Optioneel | De code uit de preview van deze tool. Laat het weg om het voorbeeld te krijgen. |
+| `items` | array[object] Verplicht | Lijst met transacties in uitvoeringsvolgorde. Elke rij vereist type (cash_change, cash_interest, cash_fee, cash_transfer, buy of sell) en de parameters van het overeenkomstige individuele gereedschap. Laat confirmation binnen elke rij weg. maxItems = 100 / minItems = 1 |
+| `confirmation` | string Optioneel | De bevestigingscode uit de voorvertoning van deze tool. Laat weg om eerst de voorvertoning op te vragen. |
 
 ### Voorbeeldaanroep · tools/call
 
@@ -179,22 +179,22 @@ Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` 
 
 ## `record_buy`
 
-Schrijven · registratie toestaan en voorbeeld bevestigen
+Schrijven · vastleggen toestaan en voorvertoning bevestigen
 
-Toont een voorbeeld van een aandelenaankoop of een bevestigde inschrijving voor fondseenheden in een bestaande positie. Geef de uitvoeringsprijs op bij het boeken van kosten of bij het afrekenen via een geldrekening in dezelfde valuta.
+Toont een voorvertoning van een aankoop of bevestigde fondsinschrijving op een bestaande positie. Een koers is verplicht bij kosten of afwikkeling via een geldrekening in dezelfde valuta.
 
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
 | --- | --- | --- |
-| `asset_id` | string Vereist | Het bedrijf, vanaf list_positions. |
-| `quantity` | number Vereist | Verhandelde eenheden. exclusiveMinimum = 0 |
+| `asset_id` | string Verplicht | Het bedrijf, vanaf list_positions. |
+| `quantity` | number Verplicht | Verhandelde eenheden. exclusiveMinimum = 0 |
 | `cash_account_id` | string Optioneel | Optionele geldrekening in dezelfde valuta die voor een aankoop betaalt of een verkoop ontvangt. |
-| `date` | string Optioneel | Wanneer het gebeurde: ISO 8601 (lokale tijd als er geen tijdsverschil is), of YYYY-MM-DD voor de middag van die dag. Standaard ingesteld op nu. Kan niet in de toekomst. |
+| `date` | string Optioneel | Tijdstip: ISO 8601 (lokale tijd zonder tijdzoneverschil) of YYYY-MM-DD voor 12:00 uur die dag. Standaard nu. Mag niet in de toekomst liggen. |
 | `fee` | number Optioneel | Optionele transactiekosten (commissie/belasting) in de valuta van de beleggingspositie. Voegt toe aan de aankoopkostenbasis en de kasuitstroom; wordt afgetrokken van de gerealiseerde verkoopwinst en de contante opbrengsten. Vereist prijs. minimum = 0 |
 | `note` | string Optioneel | Optionele opmerking weergegeven in WorthTrail. maxLength = 500 |
 | `price` | number Optioneel | Optionele prijs per eenheid in de valuta van de investeringspositie. Zonder dit verandert de investeringspositie, maar de gemiddelde kosten niet, en een verkoop boekt geen gerealiseerde winst. Vereist met cash_account_id. minimum = 0 |
-| `confirmation` | string Optioneel | De code uit de preview van deze tool. Laat het weg om het voorbeeld te krijgen. |
+| `confirmation` | string Optioneel | De bevestigingscode uit de voorvertoning van deze tool. Laat weg om eerst de voorvertoning op te vragen. |
 
 ### Voorbeeldaanroep · tools/call
 
@@ -214,19 +214,19 @@ Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` 
 
 ## `record_cash_change`
 
-Schrijven · registratie toestaan en voorbeeld bevestigen
+Schrijven · vastleggen toestaan en voorvertoning bevestigen
 
-Deze tool toont een voorbeeld voordat de volgende wijziging wordt vastgelegd: een contante storting of opname in de valuta van de rekening. Gebruik een ondertekend bedrag.
+Toont een voorvertoning van een storting of opname in de valuta van de geldrekening. Gebruik een bedrag met plus- of minteken.
 
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
 | --- | --- | --- |
-| `amount` | number Vereist | Ondertekend bedrag in de valuta van de rekening. |
-| `cash_account_id` | string Vereist | ID van de geldrekening. Gebruik list_positions en selecteer een record met kind = cash. |
-| `date` | string Optioneel | Wanneer het gebeurde: ISO 8601 (lokale tijd als er geen tijdsverschil is), of YYYY-MM-DD voor de middag van die dag. Standaard ingesteld op nu. Kan niet in de toekomst. |
+| `amount` | number Verplicht | Ondertekend bedrag in de valuta van de rekening. |
+| `cash_account_id` | string Verplicht | ID van de geldrekening. Gebruik list_positions en selecteer een record met kind = cash. |
+| `date` | string Optioneel | Tijdstip: ISO 8601 (lokale tijd zonder tijdzoneverschil) of YYYY-MM-DD voor 12:00 uur die dag. Standaard nu. Mag niet in de toekomst liggen. |
 | `note` | string Optioneel | Optionele opmerking weergegeven in WorthTrail. maxLength = 500 |
-| `confirmation` | string Optioneel | De code uit de preview van deze tool. Laat het weg om het voorbeeld te krijgen. |
+| `confirmation` | string Optioneel | De bevestigingscode uit de voorvertoning van deze tool. Laat weg om eerst de voorvertoning op te vragen. |
 
 ### Voorbeeldaanroep · tools/call
 
@@ -242,20 +242,20 @@ Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` 
 
 ## `record_cash_fee`
 
-Schrijven · registratie toestaan en voorbeeld bevestigen
+Schrijven · vastleggen toestaan en voorvertoning bevestigen
 
-Deze tool toont een voorbeeld voordat de volgende wijziging wordt vastgelegd: een op zichzelf staande investeringskost die van contant geld wordt afgetrokken. Geef een positief vergoedingsbedrag op.
+Toont een voorvertoning van een losse beleggingskost die van een geldrekening wordt afgeschreven. Geef een positief bedrag op.
 
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
 | --- | --- | --- |
-| `amount` | number Vereist | Positief kostenbedrag in de valuta van de rekening. exclusiveMinimum = 0 |
-| `cash_account_id` | string Vereist | ID van de rekening waarvan de kosten worden afgetrokken. Gebruik list_positions en selecteer een record met kind = cash. |
+| `amount` | number Verplicht | Positief kostenbedrag in de valuta van de rekening. exclusiveMinimum = 0 |
+| `cash_account_id` | string Verplicht | ID van de rekening waarvan de kosten worden afgetrokken. Gebruik list_positions en selecteer een record met kind = cash. |
 | `asset_id` | string Optioneel | Het optioneel bewaren van deze vergoeding heeft betrekking op (bijvoorbeeld een ADR-bewaarrecht). |
-| `date` | string Optioneel | Wanneer het gebeurde: ISO 8601 (lokale tijd als er geen tijdsverschil is), of YYYY-MM-DD voor de middag van die dag. Standaard ingesteld op nu. Kan niet in de toekomst. |
+| `date` | string Optioneel | Tijdstip: ISO 8601 (lokale tijd zonder tijdzoneverschil) of YYYY-MM-DD voor 12:00 uur die dag. Standaard nu. Mag niet in de toekomst liggen. |
 | `note` | string Optioneel | Optionele opmerking weergegeven in WorthTrail. maxLength = 500 |
-| `confirmation` | string Optioneel | De code uit de preview van deze tool. Laat het weg om het voorbeeld te krijgen. |
+| `confirmation` | string Optioneel | De bevestigingscode uit de voorvertoning van deze tool. Laat weg om eerst de voorvertoning op te vragen. |
 
 ### Voorbeeldaanroep · tools/call
 
@@ -271,19 +271,19 @@ Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` 
 
 ## `record_cash_interest`
 
-Schrijven · registratie toestaan en voorbeeld bevestigen
+Schrijven · vastleggen toestaan en voorvertoning bevestigen
 
-Dit hulpmiddel toont een voorbeeld voordat het de volgende verandering vastlegt: positieve rente bijgeschreven op contant geld en opgenomen in beleggingsinkomsten.
+Toont een voorvertoning van positieve rente op een geldrekening die meetelt als beleggingsinkomen.
 
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
 | --- | --- | --- |
-| `amount` | number Vereist | Positief rentebedrag in de valuta van de rekening. exclusiveMinimum = 0 |
-| `cash_account_id` | string Vereist | ID van de rekening waarop rente is gecrediteerd. Gebruik list_positions en selecteer een record met kind = cash. |
-| `date` | string Optioneel | Wanneer het gebeurde: ISO 8601 (lokale tijd als er geen tijdsverschil is), of YYYY-MM-DD voor de middag van die dag. Standaard ingesteld op nu. Kan niet in de toekomst. |
+| `amount` | number Verplicht | Positief rentebedrag in de valuta van de rekening. exclusiveMinimum = 0 |
+| `cash_account_id` | string Verplicht | ID van de rekening waarop rente is gecrediteerd. Gebruik list_positions en selecteer een record met kind = cash. |
+| `date` | string Optioneel | Tijdstip: ISO 8601 (lokale tijd zonder tijdzoneverschil) of YYYY-MM-DD voor 12:00 uur die dag. Standaard nu. Mag niet in de toekomst liggen. |
 | `note` | string Optioneel | Optionele opmerking weergegeven in WorthTrail. maxLength = 500 |
-| `confirmation` | string Optioneel | De code uit de preview van deze tool. Laat het weg om het voorbeeld te krijgen. |
+| `confirmation` | string Optioneel | De bevestigingscode uit de voorvertoning van deze tool. Laat weg om eerst de voorvertoning op te vragen. |
 
 ### Voorbeeldaanroep · tools/call
 
@@ -299,24 +299,24 @@ Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` 
 
 ## `record_cash_transfer`
 
-Schrijven · registratie toestaan en voorbeeld bevestigen
+Schrijven · vastleggen toestaan en voorvertoning bevestigen
 
-Deze tool toont een voorbeeld voordat de volgende wijziging wordt vastgelegd: gekoppelde geldoverdracht of FX benen en commissie. Bevoorradingsbestemming gaat door voor FX.
+Toont een voorvertoning van een gekoppelde overboeking of valutawissel inclusief provisie. Geef bij een valutawissel het ontvangen doelbedrag op.
 
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
 | --- | --- | --- |
-| `amount` | number Vereist | Bedrag dat de bronrekening verlaat in de bronvaluta. exclusiveMinimum = 0 |
-| `from_cash_account_id` | string Vereist | De rekening waar het geld vandaan komt. |
-| `to_cash_account_id` | string Vereist | De rekening waarop het geld binnenkomt. |
-| `date` | string Optioneel | Wanneer het gebeurde: ISO 8601 (lokale tijd als er geen tijdsverschil is), of YYYY-MM-DD voor de middag van die dag. Standaard ingesteld op nu. Kan niet in de toekomst. |
+| `amount` | number Verplicht | Bedrag dat de bronrekening verlaat in de bronvaluta. exclusiveMinimum = 0 |
+| `from_cash_account_id` | string Verplicht | De rekening waar het geld vandaan komt. |
+| `to_cash_account_id` | string Verplicht | De rekening waarop het geld binnenkomt. |
+| `date` | string Optioneel | Tijdstip: ISO 8601 (lokale tijd zonder tijdzoneverschil) of YYYY-MM-DD voor 12:00 uur die dag. Standaard nu. Mag niet in de toekomst liggen. |
 | `fee` | number Optioneel | Optionele overdracht of FX commissie betaald in de valuta van de kostenrekening. Telt als investeringskosten en wordt atomair ongedaan gemaakt bij de overdracht. minimum = 0 |
 | `fee_account` | string Optioneel | De rekening bracht de kosten in rekening. Voor valutaconversie is de standaardwaarde destination. Voor overboekingen in dezelfde valuta is de standaardwaarde source. source · destination |
-| `fee_cash_account_id` | string Optioneel | Optionele geldrekening van een derde partij die de kosten betaalt (bijvoorbeeld USD commissie op een HKD→CNY-uitwisseling). Overschrijft fee_account. |
+| `fee_cash_account_id` | string Optioneel | Optionele geldrekening in een derde valuta die de kosten betaalt (bijv. USD-kosten bij een HKD→CNY-valutawissel). Heeft voorrang op fee_account. |
 | `note` | string Optioneel | Optionele opmerking weergegeven in WorthTrail. maxLength = 500 |
 | `received_amount` | number Optioneel | Bedrag dat in de valuta van de bestemmingsrekening arriveert. Vereist voor uitwisselingen tussen valuta; laat het bedrag weg (of match het bedrag) voor overboekingen in dezelfde valuta. exclusiveMinimum = 0 |
-| `confirmation` | string Optioneel | De code uit de preview van deze tool. Laat het weg om het voorbeeld te krijgen. |
+| `confirmation` | string Optioneel | De bevestigingscode uit de voorvertoning van deze tool. Laat weg om eerst de voorvertoning op te vragen. |
 
 ### Voorbeeldaanroep · tools/call
 
@@ -334,21 +334,21 @@ Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` 
 
 ## `record_corporate_action`
 
-Schrijven · registratie toestaan en voorbeeld bevestigen
+Schrijven · vastleggen toestaan en voorvertoning bevestigen
 
-Deze tool toont een voorbeeld voordat de volgende wijziging wordt vastgelegd: een splitsing, omgekeerde splitsing of bonusuitgifte op een in aanmerking komende holding, waarbij gebruik wordt gemaakt van de ex-datum en ratio.
+Toont een voorvertoning van een aandelensplitsing, omgekeerde splitsing of bonusuitgifte op een geschikte positie op basis van ex-datum en verhouding.
 
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
 | --- | --- | --- |
-| `asset_id` | string Vereist | Een beursgenoteerd bedrijf, vanaf list_positions. |
-| `denominator` | integer Vereist | Aantal aandelen vóór de corporate action: 1 voor een 3-voor-1 splitsing, 5 voor een 1-voor-5 omgekeerde splitsing, of 10 voor 2 bonusaandelen per gehouden 10. Moet afwijken van numerator. minimum = 1 |
-| `ex_date` | string Vereist | De ex-datum (YYYY-MM-DD) waarop de splitsing of bonusuitgifte van kracht wordt. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
-| `numerator` | integer Vereist | Aandelen na de actie (bijvoorbeeld 3 voor een 3-voor-1 splitsing, 1 voor een 1-voor-5 omgekeerde splitsing, 12 voor 10-voor-2 bonus). minimum = 1 |
+| `asset_id` | string Verplicht | Een beursgenoteerd bedrijf, vanaf list_positions. |
+| `denominator` | integer Verplicht | Aantal aandelen vóór de corporate action: 1 voor een 3-voor-1 splitsing, 5 voor een 1-voor-5 omgekeerde splitsing, of 10 voor 2 bonusaandelen per gehouden 10. Moet afwijken van numerator. minimum = 1 |
+| `ex_date` | string Verplicht | De ex-datum (YYYY-MM-DD) waarop de splitsing of bonusuitgifte van kracht wordt. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `numerator` | integer Verplicht | Aandelen na de actie (bijvoorbeeld 3 voor een 3-voor-1 splitsing, 1 voor een 1-voor-5 omgekeerde splitsing, 12 voor 10-voor-2 bonus). minimum = 1 |
 | `kind` | string Optioneel | Optioneel type bedrijfsactie. De standaardwaarde is split als numerator > denominator, anders reverse_split. split · reverse_split · bonus_issue |
 | `note` | string Optioneel | Optionele opmerking weergegeven in WorthTrail. maxLength = 500 |
-| `confirmation` | string Optioneel | De code uit de preview van deze tool. Laat het weg om het voorbeeld te krijgen. |
+| `confirmation` | string Optioneel | De bevestigingscode uit de voorvertoning van deze tool. Laat weg om eerst de voorvertoning op te vragen. |
 
 ### Voorbeeldaanroep · tools/call
 
@@ -366,22 +366,22 @@ Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` 
 
 ## `record_sell`
 
-Schrijven · registratie toestaan en voorbeeld bevestigen
+Schrijven · vastleggen toestaan en voorvertoning bevestigen
 
-Toont een voorbeeld van een verkoop van aandelen of een aflossing van fondseenheden. De hoeveelheid kan de aangehouden eenheden niet overschrijden. Als u de uitvoeringsprijs opgeeft en de kosten bekend zijn, berekent de tool de gerealiseerde winst of verlies.
+Toont een voorvertoning van een verkoop of fondsverkoop binnen de beschikbare aantallen. Met een verkoopkoers en bekende aankoopwaarde wordt de gerealiseerde winst berekend.
 
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
 | --- | --- | --- |
-| `asset_id` | string Vereist | Het bedrijf, vanaf list_positions. |
-| `quantity` | number Vereist | Verhandelde eenheden. exclusiveMinimum = 0 |
+| `asset_id` | string Verplicht | Het bedrijf, vanaf list_positions. |
+| `quantity` | number Verplicht | Verhandelde eenheden. exclusiveMinimum = 0 |
 | `cash_account_id` | string Optioneel | Optionele geldrekening in dezelfde valuta die voor een aankoop betaalt of een verkoop ontvangt. |
-| `date` | string Optioneel | Wanneer het gebeurde: ISO 8601 (lokale tijd als er geen tijdsverschil is), of YYYY-MM-DD voor de middag van die dag. Standaard ingesteld op nu. Kan niet in de toekomst. |
+| `date` | string Optioneel | Tijdstip: ISO 8601 (lokale tijd zonder tijdzoneverschil) of YYYY-MM-DD voor 12:00 uur die dag. Standaard nu. Mag niet in de toekomst liggen. |
 | `fee` | number Optioneel | Optionele transactiekosten (commissie/belasting) in de valuta van de beleggingspositie. Voegt toe aan de aankoopkostenbasis en de kasuitstroom; wordt afgetrokken van de gerealiseerde verkoopwinst en de contante opbrengsten. Vereist prijs. minimum = 0 |
 | `note` | string Optioneel | Optionele opmerking weergegeven in WorthTrail. maxLength = 500 |
 | `price` | number Optioneel | Optionele prijs per eenheid in de valuta van de investeringspositie. Zonder dit verandert de investeringspositie, maar de gemiddelde kosten niet, en een verkoop boekt geen gerealiseerde winst. Vereist met cash_account_id. minimum = 0 |
-| `confirmation` | string Optioneel | De code uit de preview van deze tool. Laat het weg om het voorbeeld te krijgen. |
+| `confirmation` | string Optioneel | De bevestigingscode uit de voorvertoning van deze tool. Laat weg om eerst de voorvertoning op te vragen. |
 
 ### Voorbeeldaanroep · tools/call
 
@@ -399,19 +399,19 @@ Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` 
 
 ## `record_unit_yield`
 
-Schrijven · registratie toestaan en voorbeeld bevestigen
+Schrijven · vastleggen toestaan en voorvertoning bevestigen
 
-Deze tool toont een voorbeeld voordat de volgende wijziging wordt vastgelegd: ontvangen inkomsten als extra holdingeenheden.
+Toont een voorvertoning van opbrengsten die als extra eenheden aan een positie worden toegevoegd.
 
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
 | --- | --- | --- |
-| `asset_id` | string Vereist | Een holding, vanaf list_positions. |
-| `quantity` | number Vereist | Eenheden ontvangen. exclusiveMinimum = 0 |
-| `date` | string Optioneel | Wanneer het gebeurde: ISO 8601 (lokale tijd als er geen tijdsverschil is), of YYYY-MM-DD voor de middag van die dag. Standaard ingesteld op nu. Kan niet in de toekomst. |
+| `asset_id` | string Verplicht | Een holding, vanaf list_positions. |
+| `quantity` | number Verplicht | Eenheden ontvangen. exclusiveMinimum = 0 |
+| `date` | string Optioneel | Tijdstip: ISO 8601 (lokale tijd zonder tijdzoneverschil) of YYYY-MM-DD voor 12:00 uur die dag. Standaard nu. Mag niet in de toekomst liggen. |
 | `note` | string Optioneel | Optionele opmerking weergegeven in WorthTrail. maxLength = 500 |
-| `confirmation` | string Optioneel | De code uit de preview van deze tool. Laat het weg om het voorbeeld te krijgen. |
+| `confirmation` | string Optioneel | De bevestigingscode uit de voorvertoning van deze tool. Laat weg om eerst de voorvertoning op te vragen. |
 
 ### Voorbeeldaanroep · tools/call
 
@@ -427,22 +427,22 @@ Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` 
 
 ## `update_cash_transaction`
 
-Schrijven · registratie toestaan en voorbeeld bevestigen
+Schrijven · vastleggen toestaan en voorvertoning bevestigen
 
-Deze tool toont een voorbeeld voordat de volgende wijziging wordt vastgelegd: het bewerken van een ondersteunde contante boeking of gekoppelde FX overboeking. Geldige velden zijn afhankelijk van het type.
+Toont een voorvertoning voor het bewerken van een ondersteunde kasboeking of gekoppelde valutawissel. Geldige velden hangen af van het type.
 
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
 | --- | --- | --- |
-| `transaction_id` | string Vereist | Een contante invoer-ID van list_transactions. |
+| `transaction_id` | string Verplicht | Een contante invoer-ID van list_transactions. |
 | `amount` | number Optioneel | Nieuw bedrag in de valuta van de boeking. Gebruik voor manualAdjustment een ondertekend bedrag. Gebruik voor openingBalance nul of een positief bedrag. Voor overboekingen en valutawissels is een positief bedrag vereist. |
-| `date` | string Optioneel | Wanneer het gebeurde: ISO 8601 (lokale tijd als er geen tijdsverschil is), of YYYY-MM-DD voor de middag van die dag. Standaard ingesteld op nu. Kan niet in de toekomst. |
+| `date` | string Optioneel | Tijdstip: ISO 8601 (lokale tijd zonder tijdzoneverschil) of YYYY-MM-DD voor 12:00 uur die dag. Standaard nu. Mag niet in de toekomst liggen. |
 | `fee` | number | null Optioneel | Alleen voor overschrijvingen of FX-uitwisselingen: nieuw tariefbedrag in de valuta van de kostenrekening; null of 0 verwijdert de bijgevoegde vergoeding. minimum = 0 |
 | `note` | string Optioneel | Optionele opmerking weergegeven in WorthTrail. maxLength = 500 |
 | `received_amount` | number Optioneel | Alleen voor uitwisselingen tussen valuta FX: nieuw bedrag ontvangen in de bestemmingsvaluta. exclusiveMinimum = 0 |
 | `sent_amount` | number Optioneel | Alleen voor uitwisselingen tussen valuta FX: nieuw bedrag verzonden in de bronvaluta. exclusiveMinimum = 0 |
-| `confirmation` | string Optioneel | De code uit de preview van deze tool. Laat het weg om het voorbeeld te krijgen. |
+| `confirmation` | string Optioneel | De bevestigingscode uit de voorvertoning van deze tool. Laat weg om eerst de voorvertoning op te vragen. |
 
 ### Voorbeeldaanroep · tools/call
 
@@ -458,23 +458,23 @@ Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` 
 
 ## `update_transaction`
 
-Schrijven · registratie toestaan en voorbeeld bevestigen
+Schrijven · vastleggen toestaan en voorvertoning bevestigen
 
-Deze tool toont een voorbeeld voordat de volgende wijziging wordt vastgelegd: het bewerken van een transactie, het vasthouden van correcties of het rendement per eenheid. Bewerkbare velden zijn afhankelijk van het recordtype.
+Toont een voorvertoning voor het bewerken van een transactie, positiecorrectie of eenheidsopbrengst. Welke velden bewerkbaar zijn, hangt af van het recordtype.
 
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
 | --- | --- | --- |
-| `transaction_id` | string Vereist | Een koop-, verkoop- of houdcorrectie, vanaf list_transactions. |
+| `transaction_id` | string Verplicht | Een koop-, verkoop- of houdcorrectie, vanaf list_transactions. |
 | `action` | string Optioneel | Indien dit wordt weggelaten, blijft de bestaande handelsrichting behouden. Laat dit veld weg voor een positiecorrectie. buy · sell |
 | `average_cost` | number | null Optioneel | De gemiddelde kosten per eenheid van een holdingcorrectie; null laat het uitwerken tegen de marktprijs. Alleen voor een correctie van de investeringspositie. minimum = 0 |
-| `date` | string Optioneel | Wanneer het gebeurde: ISO 8601 (lokale tijd als er geen tijdsverschil is), of YYYY-MM-DD voor de middag van die dag. Standaard ingesteld op nu. Kan niet in de toekomst. |
+| `date` | string Optioneel | Tijdstip: ISO 8601 (lokale tijd zonder tijdzoneverschil) of YYYY-MM-DD voor 12:00 uur die dag. Standaard nu. Mag niet in de toekomst liggen. |
 | `fee` | number | null Optioneel | Transactiekosten in de valuta van het actief; null of 0 wist het. Standaard ingesteld op het huidige tarief. Niet voor een correctie van de beleggingspositie. minimum = 0 |
 | `note` | string Optioneel | Optionele opmerking weergegeven in WorthTrail. maxLength = 500 |
 | `price` | number | null Optioneel | Prijs per eenheid in de valuta van het actief; null wist het. Standaard ingesteld op de huidige prijs. Niet voor een correctie van de beleggingspositie. minimum = 0 |
 | `quantity` | number Optioneel | De eenheden van een transactie (boven nul), of de investeringspositie die door een correctie wordt ingesteld. Standaard ingesteld op de huidige. |
-| `confirmation` | string Optioneel | De code uit de preview van deze tool. Laat het weg om het voorbeeld te krijgen. |
+| `confirmation` | string Optioneel | De bevestigingscode uit de voorvertoning van deze tool. Laat weg om eerst de voorvertoning op te vragen. |
 
 ### Voorbeeldaanroep · tools/call
 
@@ -489,9 +489,9 @@ Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` 
 }
 ````
 
-## Gerelateerde handleidingen
+## Gerelateerde gidsen
 
-- [Overzicht van MCP-tools](https://worthtrail.app/nl/mcp/tools/)
+- [WorthTrail MCP-toolreferentie](https://worthtrail.app/nl/mcp/tools/)
 - [Vermogen opvragen en beleggingstransacties vastleggen](https://worthtrail.app/nl/mcp/)
 - [Versiegeschiedenis](https://worthtrail.app/nl/changelog/)
 

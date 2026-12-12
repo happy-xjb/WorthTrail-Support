@@ -1,8 +1,8 @@
 [HTML](https://worthtrail.app/no/mcp/tools/access/)
 
-# Agentens endringer og sikkerhetskopier
+# Agentendringer og sikkerhetskopier
 
-Agentens endringer og sikkerhetskopier. Tillatelser, parametere, resultater og eksempler på kall. Kontrollert for v1.4.69. Les [reglene for tillatelser, svar, feil og nye forsøk](https://worthtrail.app/no/mcp/tools/#protocol).
+Agentendringer og sikkerhetskopier: tillatelser, parametere, resultater og eksempelkall. Verifisert mot v1.4.69. Les de [felles reglene for tillatelser, svar, feil og nye forsøk](https://worthtrail.app/no/mcp/tools/#protocol).
 
 ## Verktøy på denne siden
 
@@ -13,15 +13,15 @@ Agentens endringer og sikkerhetskopier. Tillatelser, parametere, resultater og e
 
 ## `get_backup_status`
 
-Lesing · aktiver agenttilgang og lås opp appen
+Lesing · Agenttilgang aktivert og appen låst opp
 
-Svaret inneholder iCloud tilgjengelighet, sikkerhetskopieringstidsstempler og lokal endringsstatus for den eksplisitte sikkerhetskopieringshandlingen.
+Returnerer iCloud-tilgjengelighet, sikkerhetskopitidspunkter og lokal endringsstatus for manuell sikkerhetskopiering.
 
-Resultatfelt (som aktuelt) · `icloud_account` · `icloud_available` · `changed_since_last_upload`
+Resultatfelt (der det er aktuelt) · `icloud_account` · `icloud_available` · `changed_since_last_upload`
 
-Dette verktøyet tar ingen inndataparametere.
+Ingen inndataparametere.
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -32,17 +32,17 @@ Dette verktøyet tar ingen inndataparametere.
 
 ## `list_agent_changes`
 
-Lesing · aktiver agenttilgang og lås opp appen
+Lesing · Agenttilgang aktivert og appen låst opp
 
-Svaret inneholder nylige endringer i lokale agenter og deres berettigelse til å angre.
+Lister nylige lokale agentendringer og om de kan angres.
 
-Resultatfelt (som aktuelt) · `changes`
+Resultatfelt (der det er aktuelt) · `changes`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
 | `limit` | integer Valgfritt | Standard er 20. maximum = 200 / minimum = 1 |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -57,16 +57,16 @@ Resultatfelt (som aktuelt) · `changes`
 
 Skriving · tillat registrering og bekreft forhåndsvisningen
 
-Dette verktøyet viser en forhåndsvisning før det registrerer følgende endring: angre en kvalifisert endring. Selve angringen oppretter ikke en ny reversibel loggoppføring.
+Viser en forhåndsvisning av å angre en kvalifisert endring. Angring oppretter ikke en ny angrbar loggoppføring.
 
-Resultatfelt (som aktuelt) · `status` · `preview`
+Resultatfelt (der det er aktuelt) · `status` · `preview`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
-| `change_id` | string Obligatorisk | Fra list_agent_changes. |
+| `change_id` | string Påkrevd | Fra list_agent_changes. |
 | `confirmation` | string Valgfritt | Koden fra dette verktøyets forhåndsvisning. Utelat det for å få forhåndsvisningen. |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -81,15 +81,15 @@ Resultatfelt (som aktuelt) · `status` · `preview`
 
 Skriving · tillat registrering og bekreft forhåndsvisningen
 
-Dette verktøyet viser en forhåndsvisning før det registrerer følgende endring: sende inn en sikkerhetskopi til den private iCloud-databasen. En nyere skysikkerhetskopiering kan forhindre opplasting.
+Viser en forhåndsvisning av opplasting av en sikkerhetskopi til den private iCloud-databasen. En nyere skysikkerhetskopi kan hindre opplasting.
 
-Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfelt (der det er aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
 | `confirmation` | string Valgfritt | Koden fra dette verktøyets forhåndsvisning. Utelat det for å få forhåndsvisningen. |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -98,9 +98,9 @@ Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 }
 ````
 
-## Relaterte veiledninger
+## Relaterte guider
 
-- [Oversikt over MCP-verktøy](https://worthtrail.app/no/mcp/tools/)
+- [WorthTrail MCP-verktøyreferanse](https://worthtrail.app/no/mcp/tools/)
 - [Se formuen og registrer handler](https://worthtrail.app/no/mcp/)
 - [Versjonshistorikk](https://worthtrail.app/no/changelog/)
 

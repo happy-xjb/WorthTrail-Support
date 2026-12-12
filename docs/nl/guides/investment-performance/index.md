@@ -1,36 +1,36 @@
 [HTML](https://worthtrail.app/nl/guides/investment-performance/)
 
-# Veranderingen in posities en rendement verklaren
+# Begrijp wat je posities en rendement heeft veranderd
 
-WorthTrail laat zien wat u vandaag bezit en hoe het in de loop van de tijd heeft gepresteerd. Openingskosten en geprijsde transacties ondersteunen rapportage op basis van kosten. Dagelijkse gegevens en kasstromen ondersteunen de winstkalender en prestatiecurve.
+WorthTrail laat zien wat je vandaag bezit en hoe je portefeuille zich door de tijd heen ontwikkelde. Begin-aankoopwaarden en geprijsde transacties voeden de kostenbasisrapportage; dagelijkse cijfers en kasstromen ondersteunen de resultatenkalender en rendementsgrafiek.
 
-## Lees een verkoop tegen het resterende belang
+## Een verkoop afzetten tegen het resterende bezit
 
-Begin met 10 aandelen tegen een geregistreerde kostprijs van $100 elk. Verkoop er vier voor $110 elk met een verkoopvergoeding van $2. Zonder andere aanpassingen bedraagt de gerealiseerde winst $38. Er blijven zes aandelen over. Bij een koers van $110 bedraagt hun ongerealiseerde winst $60. Latere koerswijzigingen zijn van invloed op de open zes aandelen.
+Stel: je begint met 10 aandelen met een vastgelegde aankoopkoers van $100 per stuk. Je verkoopt er vier tegen $110 per stuk met $2 verkoopkosten. Zonder verdere correcties is de gerealiseerde winst $38. Er blijven zes aandelen over; tegen een koers van $110 is hun ongerealiseerde winst $60. Latere koersschommelingen werken alleen door op de zes openstaande aandelen.
 
-## Zoek de cijfers
+## De cijfers terugvinden
 
-- Voer de openingseenheden en kosten in en registreer vervolgens de aankopen en verkopen met de werkelijke prijzen en vergoedingen. Een verkoop op basis van alleen kwantiteit kan geen gerealiseerde winst opleveren.
-- Open Prestaties om de kostenspecificatie, kalender- of periodecurve te bekijken. Controleer of het datumbereik en het bereik overeenkomen met de vraag.
-- Vraag via MCP naar `get_cost_basis` voor begroot holdings en gesloten resultaten, of `get_daily_earnings` voor kalender P&L. Gebruik `get_performance` met `range: 1M` voor een maandoverzicht.
+- Voer de beginhoeveelheid en aankoopwaarde in en leg aankopen en verkopen vast met de werkelijke koersen en kosten. Een verkoop met alleen een aantal levert geen gerealiseerde winst op.
+- Open Prestaties om de kostenverdeling, resultatenkalender of rendementsgrafiek te bekijken. Controleer of periode en selectie aansluiten op je vraag.
+- Vraag via MCP `get_cost_basis` op voor posities met aankoopwaarde en afgesloten resultaten, of `get_daily_earnings` voor de kalender-P&L. Gebruik `get_performance` met `range: 1M` voor een maandoverzicht.
 
-## Afzonderlijk beleggingsrendement van toegevoegd geld
+## Beleggingsrendement scheiden van eigen inleg
 
-Een storting verhoogt het rekeningsaldo. Bij de winstberekening wordt rekening gehouden met kapitaalstromen. Een verandering in het vermogen kan ook verplichtingen en wisselkoersschommelingen omvatten. Controleer de basisvaluta, prijsgeschiedenis en rapportageperiode bij het afstemmen van cijfers.
+Een storting verhoogt het rekeningsaldo, maar de rendementsberekening corrigeert voor kapitaalstromen. Een verandering in je nettovermogen kan daarnaast schulden en wisselkoerseffecten bevatten. Controleer bij het aansluiten van cijfers altijd de basisvaluta, koershistorie en rapportageperiode.
 
 ## Veelgestelde vragen
 
-### Waarom ontbreekt er een winst?
+### Waarom ontbreekt een winstcijfer?
 
-Bezittingen zonder geregistreerde kosten kunnen nog steeds een marktwaarde hebben. Het kostenrapport identificeert posities met kosten. Een periodewijziging kan niet beschikbaar zijn als er onvoldoende historie is.
+Posities zonder vastgelegde aankoopwaarde hebben wel een marktwaarde, maar alleen posities met kostenbasis verschijnen in het kostenrapport. Een periodeverandering kan ontbreken als er nog onvoldoende historie is.
 
-Geverifieerd met WorthTrail 1.4.69 voor iOS/iPadOS 17+ en macOS 14+.
+Gecontroleerd met WorthTrail 1.4.69 voor iOS/iPadOS 17+ en macOS 14+.
 
-## Gerelateerde handleidingen
+## Gerelateerde gidsen
 
-- [Posities, geldsaldi en schulden over meerdere rekeningen bekijken](https://worthtrail.app/nl/guides/multi-account-portfolio/)
+- [Bekijk beleggingen bij verschillende brokers naast spaargeld en schulden](https://worthtrail.app/nl/guides/multi-account-portfolio/)
 - [Aandelen- en fondstransacties vastleggen met een AI-assistent](https://worthtrail.app/nl/guides/ai-investment-tracker/)
-- [Portefeuille, rendement en snapshots](https://worthtrail.app/nl/mcp/tools/portfolio/)
+- [Portefeuille, prestaties en snapshots](https://worthtrail.app/nl/mcp/tools/portfolio/)
 - [Versiegeschiedenis](https://worthtrail.app/nl/changelog/)
 
 [Download in de App Store](https://apps.apple.com/app/id6777620163)

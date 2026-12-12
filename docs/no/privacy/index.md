@@ -13,7 +13,7 @@ Hvor hver datakategori ligger og om den noen gang forlater enheten din.
 
 | Datakategori | Hvor den lagres | Sendes til utvikler? | Sendes til tredjepart? |
 | --- | --- | --- | --- |
-| Portefølje & oversikt Eiendeler, antall, kostpris, forpliktelser, handler, tagger, notater, snapshots | Enheten din (SwiftData) & valgfri privat iCloud (CloudKit) | Aldri | Kun Apple iCloud hvis du slår på synk |
+| Portefølje & oversikt Eiendeler, antall, kostpris, gjeld, handler, tagger, notater, snapshots | Enheten din (SwiftData) & valgfri privat iCloud (CloudKit) | Aldri | Kun Apple iCloud hvis du slår på synk |
 | Kurser & valutakurser Søkeord, symboler, kilde-ID, valutakoder | Midlertidig nettverksforespørsel | Aldri | Kun til markedsdatakildene du aktiverer |
 | Skjermbildeimport (OCR) Meglerskjermbilder du velger å skanne | Behandles lokalt via Apple Vision | Aldri | Aldri |
 | Widgeter & applås Visningssammendrag, Face ID, passord | Privat App Group & Nøkkelring (kun saltet hash) | Aldri | Aldri |
@@ -23,7 +23,7 @@ Hvor hver datakategori ligger og om den noen gang forlater enheten din.
 
 ## Data lagret på enheten din
 
-WorthTrail lagrer eiendeler, antall, kostpris, forpliktelser, beholdningsjusteringer, utbytte, gjentakende planer, tagger, notater, innstillinger og historiske øyeblikksbilder lokalt på enheten din med Apple SwiftData.
+WorthTrail lagrer eiendeler, antall, kostpris, gjeld, beholdningsjusteringer, utbytte, gjentakende planer, tagger, notater, innstillinger og historiske øyeblikksbilder lokalt på enheten din med Apple SwiftData.
 
 Utvikleren driver ingen server som mottar, lagrer eller ser porteføljen din, og WorthTrail krever ingen brukerkonto.
 02

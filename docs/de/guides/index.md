@@ -6,13 +6,13 @@ Anleitungen zu WorthTrail: Anlagen erfassen, Ergebnisse prüfen und einen KI-Cli
 
 ## Alle Themen
 
-- [Aktien- und Fondsgeschäfte mit einem KI-Assistenten erfassen](https://worthtrail.app/de/guides/ai-investment-tracker/)
-- [Historische Wertpapiergeschäfte aus einer Abrechnung gesammelt erfassen](https://worthtrail.app/de/guides/bulk-investment-transactions/)
-- [Positionen, Guthaben und Schulden über mehrere Konten hinweg verfolgen](https://worthtrail.app/de/guides/multi-account-portfolio/)
-- [Wertentwicklung und Ergebnis einer Position nachvollziehen](https://worthtrail.app/de/guides/investment-performance/)
-- [Portfolio mit Claude Code abfragen und Geschäfte erfassen](https://worthtrail.app/de/guides/claude-mcp-net-worth-tracker/)
-- [Aktien- und Fondsgeschäfte mit Codex erfassen](https://worthtrail.app/de/guides/codex-investment-tracking/)
-- [Ein Anlagebuch ohne Bankzugang führen](https://worthtrail.app/de/guides/no-bank-login-net-worth-tracker/)
+- [Aktien- und Fondskäufe mit einem KI-Assistenten erfassen](https://worthtrail.app/de/guides/ai-investment-tracker/)
+- [Historische Abrechnungen in einem geprüften Stapel erfassen](https://worthtrail.app/de/guides/bulk-investment-transactions/)
+- [Depots, Verrechnungskonten und Verbindlichkeiten gebündelt überblicken](https://worthtrail.app/de/guides/multi-account-portfolio/)
+- [Verstehen, wie sich Ihre Bestände und Renditen entwickelt haben](https://worthtrail.app/de/guides/investment-performance/)
+- [Mit Claude Code das Portfolio abfragen und Transaktionen erfassen](https://worthtrail.app/de/guides/claude-mcp-net-worth-tracker/)
+- [Aktien- und Fondstransaktionen mit Codex erfassen](https://worthtrail.app/de/guides/codex-investment-tracking/)
+- [Persönliches Anlagejournal führen – ganz ohne Bankverknüpfung](https://worthtrail.app/de/guides/no-bank-login-net-worth-tracker/)
 
 ## Weiterführende Anleitungen
 
@@ -24,4 +24,4 @@ Anleitungen zu WorthTrail: Anlagen erfassen, Ergebnisse prüfen und einen KI-Cli
 
 [Im App Store laden](https://apps.apple.com/app/id6777620163)
 
-Aktualisiert am 2026-12-11
+Aktualisiert am 2026-12-12

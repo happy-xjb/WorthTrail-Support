@@ -67,7 +67,7 @@
 | 인수 | 유형 및 필수 여부 | 의미, 기본값 및 제약 |
 | --- | --- | --- |
 | `asset_id` | string 필수 | list_positions의 미결제 옵션 포지션. |
-| `adjust_stock_cost_by_premium` | boolean 선택 | 주식 매수 시 옵션 순프리미엄을 주식 취득원가에 합산(IBKR 방식)하고 옵션 실현손익을 0으로 설정합니다. 기본값은 true. |
+| `adjust_stock_cost_by_premium` | boolean 선택 | 주식 매수 시 옵션 순프리미엄을 주식 매입금액에 합산(IBKR 방식)하고 옵션 실현손익을 0으로 설정합니다. 기본값은 true. |
 | `cash_account_id` | string 선택 | 취득 주식 대금을 지급하거나 매도 대금을 수취하는 동일 통화의 선택적 현금 계좌. |
 | `create_manual_underlying` | boolean 선택 | underlying_asset_id 또는 underlying_result_id 없이 주식을 매수할 때 true로 설정하면 수동 평가 주식 포지션을 생성합니다. 기본값은 false. |
 | `date` | string 선택 | 발생 시각. ISO 8601(오프셋 없으면 기기 로컬 시각) 또는 YYYY-MM-DD(당일 정오). 기본값은 현재 시각이며 미래는 불가합니다. |
@@ -121,7 +121,7 @@
 
 ## `search_option_chain`
 
-읽기 · Agent Access 활성화 및 앱 잠금 해제 시
+읽기 · 에이전트 접근 활성화 및 앱 잠금 해제 시
 
 기초자산의 옵션 만기일과 일치하는 계약을 검색 결과 ID와 함께 반환합니다.
 

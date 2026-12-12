@@ -52,10 +52,10 @@ Gjennomsiktige vilkår
 iCloud-synk, utbytte, FIRE, rebalansering, rapporter, widgeter og lokal MCP er inkludert gratis. WorthTrail Pro fjerner bare grensen på 10 poster.
 Gratis US$0
 
-Opptil 10 poster (eiendeler, kontantkontoer og forpliktelser samlet). Alle funksjoner uten prøvefeller.
+Opptil 10 poster (eiendeler, kontantkontoer og gjeld samlet). Alle funksjoner uten prøvefeller.
 Pro-abonnement US$19.99 / år
 
-Ubegrensede eiendeler og forpliktelser. Også månedlig til US$2.99/mnd.
+Ubegrensede eiendeler og gjeld. Også månedlig til US$2.99/mnd.
 Pro Livstid US$49.99 engangskjøp
 
 Betal én gang for ubegrensede eiendeler for alltid.
@@ -72,4 +72,4 @@ Amerikanske referansepriser. App Store-prisene kan variere mellom regioner på g
 - [Støtte & feilsøking](https://worthtrail.app/no/support/) — kontaktvalg, kryptert diagnostikkfil og raske guider.
 - [llms.txt](https://worthtrail.app/no/llms.txt) — strukturert sammendrag for AI-verktøy og søkemotorer.
 
-Oppdatert 2026-12-11
+Oppdatert 2026-12-12

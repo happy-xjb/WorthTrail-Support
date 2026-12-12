@@ -1,31 +1,31 @@
 {
   "guides/ai-investment-tracker": {
-    "title": "Registar investimentos com IA | WorthTrail",
-    "h1": "Registar operações sobre ações e fundos com um assistente de IA",
-    "description": "Transforme uma negociação com as suas próprias palavras numa entrada de portfólio.",
-    "lead": "Diga a um assistente ligado o que comprou ou vendeu. WorthTrail encontra o efeito no seu diário de investimento e devolve uma visualização. Você decide se quer gravá-lo. A participação resultante fica ao lado do seu dinheiro, depósitos e dívidas no capital próprio.",
+    "title": "Diário de investimento com IA para ações, ETF e fundos | WorthTrail",
+    "h1": "Registar operações de ações e fundos com um assistente de IA",
+    "description": "Transforme uma operação descrita por palavras suas num registo de carteira. Associe a posição, verifique unidades, comissões e numerário no MCP.",
+    "lead": "Indique a um assistente ligado o que comprou ou vendeu. O WorthTrail calcula o impacto no seu diário de investimento e devolve uma pré-visualização. Cabe-lhe decidir se pretende registar a operação. A posição atualizada surge junto das suas contas de numerário, depósitos a prazo e dívidas no património líquido.",
     "sections": [
       {
-        "heading": "Comece pela confirmação da negociação",
-        "body": "<p>Para uma compra de ações necessita da posição de investimento, data da negociação e quantidade de ações. Inclua o preço de enchimento e a comissão para acompanhar o custo. Para um fundo de investimento, utilize as unidades confirmadas e NAV na confirmação. Um valor debitado apenas ao seu banco pode incluir uma taxa ou cobrir uma encomenda ainda a aguardar alocação.</p>"
+        "heading": "Começar pela nota de execução",
+        "body": "<p>Para uma compra de ações, precisa da posição, da data da operação e do número de títulos. Inclua o preço de execução e a comissão para acompanhar o preço de custo. Num fundo de investimento, utilize as unidades confirmadas e o valor patrimonial líquido (NAV) de execução constantes da confirmação. Um simples débito bancário pode incluir comissões ou corresponder a uma ordem ainda por liquidar.</p>"
       },
       {
-        "heading": "De uma sentença a uma negociação registada",
-        "body": "<ol><li>Active Acesso de agentes em WorthTrail e ligue o seu cliente. Peça para listar as posições. Combine o símbolo, a moeda e a etiqueta da conta. Se se tratar de uma nova participação, estabeleça primeiro a sua posição de abertura.</li><li>Para uma posição USD existente, tente \"Registar a minha compra de 2 de junho de 10 ações a $125, com uma comissão de $1. Mostre-me primeiro a antevisão.\" O agente utiliza o <code>record_buy</code> com o seu ID de participação, quantidade, preço, taxa e data. Uma conta em dinheiro vinculada deve estar em USD.</li><li>Verifique o aumento de 10 ações e a taxa. Com ações ordinárias e liquidação vinculada, a saída de caixa é de $1,251. Aprove na conversa. A aplicação cliente repete a chamada com o código de confirmação. Verifique a entrada com <code>list_transactions</code>.</li></ol>"
+        "heading": "De uma frase a uma operação registada",
+        "body": "<ol><li>Ative o Acesso de agentes no WorthTrail e ligue o seu cliente. Peça-lhe para listar as posições e confirme o símbolo, a moeda e a etiqueta de conta. Se for uma posição nova, crie primeiro a posição inicial.</li><li>Para uma posição existente em USD, experimente: «Registe a minha compra de 2 de junho de 10 ações a 125 $, com 1 $ de comissão. Mostre primeiro a pré-visualização.» O agente utiliza <code>record_buy</code> com o ID da posição, quantidade, preço, comissão e data. Uma conta de numerário associada tem de estar em USD.</li><li>Verifique o acréscimo de 10 ações e a comissão. Em ações ordinárias com liquidação associada, a saída de numerário é de 1 251 $. Aprove na conversa e o cliente repete a chamada com o código de confirmação. Confira o registo com <code>list_transactions</code>.</li></ol>"
       },
       {
-        "heading": "Uma compra de unidades de participação de fundo e resgate",
-        "body": "<p>Para um fundo CNY existente, “Subscrever 800 unidades confirmadas em NAV 1.25, com uma taxa de ¥2” mapeia para <code>record_buy</code>. “Resgatar 300 unidades em NAV 1.30, taxa ¥1” mapeia para <code>record_sell</code>. Forneça as datas reais de execução. Reveja-os separadamente ou solicite uma visualização em lote. A venda requer unidades suficientes à data da negociação.</p>"
+        "heading": "Subscrição e resgate de um fundo",
+        "body": "<p>Num fundo existente em CNY, «Subscreva 800 unidades confirmadas a um NAV de 1,25, com 2 ¥ de comissão» corresponde a <code>record_buy</code>. «Resgate 300 unidades a um NAV de 1,30, comissão de 1 ¥» corresponde a <code>record_sell</code>. Indique as datas reais de execução. Pode revê-las separadamente ou pedir uma única pré-visualização em lote. Para vender, é necessário dispor de unidades suficientes na data da operação.</p>"
       }
     ],
     "faq": [
       [
-        "O meu assistente pode ler uma captura de ecrã?",
-        "Isto depende da aplicação cliente e do formato do ficheiro. Peça para extrair uma tabela de rascunho e sinalizar campos ilegíveis. WorthTrail MCP recebe argumentos estruturados. O importador separado de capturas de ecrã no dispositivo da aplicação cria acervos."
+        "O meu assistente consegue ler uma captura de ecrã?",
+        "Depende do cliente e do formato do ficheiro. Peça-lhe para extrair uma tabela de rascunho e assinalar os campos pouco legíveis. O WorthTrail MCP recebe parâmetros estruturados; para criar posições diretamente a partir de imagens, a aplicação dispõe de um importador local de capturas de ecrã no próprio dispositivo."
       ],
       [
-        "Ele faz um pedido ao vivo?",
-        "Não. A alteração atualiza o seu livro de registo pessoal. As cotações podem ser atualizadas de forma independente. O login do corretor e a ligação de encaminhamento de encomendas estão fora deste fluxo de trabalho."
+        "Isto envia uma ordem real para o mercado?",
+        "Não. A alteração atualiza apenas o seu registo pessoal. As cotações atualizam-se de forma independente. Inícios de sessão em corretoras e envio de ordens não fazem parte deste fluxo."
       ]
     ],
     "related": [
@@ -35,39 +35,39 @@
       "mcp/tools/transactions",
       "changelog"
     ],
-    "availability": "Os lotes de transações nativas chegaram ao Mac em 1.4.64. As sessões LAN iPhone e iPad chegaram às 1.4.65. Regras verificadas em {version}."
+    "availability": "Os lotes nativos de transações chegaram ao Mac na versão 1.4.64 e as sessões em rede local no iPhone e iPad na 1.4.65. Regras verificadas para {version}."
   },
   "guides/bulk-investment-transactions": {
-    "title": "Registar operações em lote | WorthTrail",
-    "h1": "Registar em lote as operações de um extrato da corretora",
-    "description": "Importe o histórico de transações de ações e fundos através de um cliente de IA.",
-    "lead": "Um assistente pode ler uma instrução que partilha, preparar linhas e chamar a ferramenta de lote nativa do WorthTrail. Uma aprovação abrange 1–100 linhas. Utilize os importadores de captura de ecrã CSV e no dispositivo quando tiver uma lista dos acervos atuais.",
+    "title": "Registo em lote de transações históricas de investimento | WorthTrail",
+    "h1": "Introduzir um extrato de operações históricas num único lote revisto",
+    "description": "Importe o histórico de ações e fundos através de um cliente de IA: seis tipos de linha, limite de 100 linhas, tratamento de erros e duplicados.",
+    "lead": "Um assistente pode ler um extrato que partilhe, preparar as linhas e chamar a ferramenta nativa de lote do WorthTrail. Uma única aprovação abrange de 1 a 100 linhas. Utilize a importação CSV ou de capturas de ecrã no dispositivo quando tiver apenas uma lista das posições atuais.",
     "sections": [
       {
-        "heading": "Escolha o ponto de partida certo",
-        "body": "<p>Um acervo CSV ou captura de ecrã fornece posições, quantidades e custos num determinado momento. Utilize Importação em lote para mapear colunas ou rever os acervos reconhecidos localmente. Uma confirmação de negociação ou extrato do corretor executou negociações com datas e movimentos de dinheiro. Forneça esse ficheiro a uma aplicação cliente que o possa ler e solicite uma tabela datada. WorthTrail MCP aceita objetos de transação. Não tem argumento de upload de ficheiro de instruções.</p>"
+        "heading": "Escolher o ponto de partida certo",
+        "body": "<p>Um ficheiro CSV ou uma captura de ecrã da carteira mostra posições, quantidades e custos numa data específica. Utilize a Importação em lote para mapear colunas ou rever as posições reconhecidas localmente. Já uma nota de execução ou extrato da corretora contém execuções datadas e movimentos de numerário. Entregue esse ficheiro a um cliente capaz de o ler e peça uma tabela ordenada por data. O WorthTrail MCP aceita objetos de transação e não dispõe de envio direto de ficheiros de extrato.</p>"
       },
       {
-        "heading": "Reconstrua o livro-caixa por ordem de data",
-        "body": "<ol><li>Comece com as participações iniciais e o dinheiro realmente mantido antes da primeira linha. Combine moedas e etiquetas de conta. Verifique o histórico existente para as linhas já inseridas. Um instantâneo das participações atuais mais as mesmas compras históricas duplicariam as unidades.</li><li>Faça com que a aplicação do cliente classifique por horário de negociação e mostre as unidades, o preço de execução, as taxas, a moeda e a conta de liquidação. Mantenha as linhas não reconhecidas de lado. Omita uma linha de comissão separada se a mesma taxa já estiver numa negociação.</li><li>Envie até 100 linhas para <code>record_batch_transactions</code>. Compreende <code>buy</code>, <code>sell</code>, <code>cash_change</code>, <code>cash_fee</code>, <code>cash_interest</code> e <code>cash_transfer</code>. Os dividendos utilizam ferramentas separadas de dividendos ou de reconciliação.</li><li>Compare a pré-visualização com o extrato, aprove todo o lote e verifique o acervo e o fecho da caixa. Mais de 100 linhas necessitam de múltiplas aprovações. Utilize lotes sucessivos mais pequenos se uma linha depender de uma alteração anterior que ainda não foi registada.</li></ol>"
+        "heading": "Reconstruir o registo por ordem cronológica",
+        "body": "<ol><li>Comece pelas posições iniciais e pelo numerário efetivamente detido antes da primeira linha. Confirme moedas e etiquetas de conta e verifique no histórico existente se alguma linha já foi registada. Combinar um retrato atual das posições com as mesmas compras históricas duplicaria as unidades.</li><li>Peça ao cliente para ordenar por data e hora da operação e mostrar unidades, preço de execução, comissões, moeda e conta de numerário de liquidação. Separe as linhas não reconhecidas e omita uma linha de comissão independente se esse custo já estiver incluído na operação.</li><li>Envie até 100 linhas para <code>record_batch_transactions</code>, que suporta <code>buy</code>, <code>sell</code>, <code>cash_change</code>, <code>cash_fee</code>, <code>cash_interest</code> e <code>cash_transfer</code>. Os dividendos utilizam as ferramentas próprias de dividendos ou reconciliação.</li><li>Compare a pré-visualização com o extrato, aprove todo o lote e confirme as posições e o saldo final de numerário. Mais de 100 linhas requerem várias aprovações. Divida em lotes sucessivos mais pequenos se uma linha depender de uma alteração anterior ainda por gravar.</li></ol>"
       },
       {
-        "heading": "Exemplo trabalhado",
-        "body": "<p>Um extrato lista a compra de cinco unidades ETF por 80 USD, uma taxa de custódia separada de 2 USD e 4 USD de juros em dinheiro. Numa conta existente e correspondente em dinheiro, esta torna-se uma compra liquidada por $400, uma taxa em dinheiro e juros em dinheiro. O troco de caixa esperado é de −$398. A aplicação cliente envia as linhas na ordem que verificou.</p>"
+        "heading": "Exemplo prático",
+        "body": "<p>Um extrato apresenta a compra de cinco unidades de um ETF a 80 $, uma comissão de custódia separada de 2 $ e 4 $ de juros em conta de numerário. Numa posição existente e respetiva conta de numerário, estas linhas tornam-se uma compra liquidada por 400 $, uma comissão em numerário e juros recebidos. A variação esperada do numerário é de −398 $. O cliente submete as linhas pela ordem que confirmou.</p>"
       },
       {
-        "heading": "Erros e tentativas seguras",
-        "body": "<p>Uma vista rejeitada identifica índices de linha e não devolve qualquer código. Corrija as linhas e volte a visualizar. Num erro de confirmação, o manipulador de lotes restaura o estado anterior do portefólio. Um lote aceite possui um ID de alteração para anular. Um tempo limite pode ocultar um commit bem-sucedido. Verifique as alterações do agente e o histórico de transações antes de enviar novamente. Esta ferramenta não possui uma chave duplicada geral nem uma garantia de durabilidade contra falhas em lotes separados.</p>"
+        "heading": "Erros e novas tentativas em segurança",
+        "body": "<p>Uma pré-visualização rejeitada indica os índices das linhas com erro e não devolve código de confirmação. Corrija as linhas e peça nova pré-visualização. Em caso de erro ao gravar, o gestor de lote repõe o estado anterior da carteira. Um lote aceite recebe um único ID de alteração para ser anulado em conjunto. Como um tempo limite excedido pode ocultar uma gravação bem-sucedida, verifique sempre as alterações do agente e o histórico de transações antes de voltar a submeter. Esta ferramenta não oferece chave geral anti-duplicado nem garantia de durabilidade em caso de falha entre lotes distintos.</p>"
       }
     ],
     "faq": [
       [
-        "Posso entrar em negociações de há vários anos?",
-        "Sim, dentro das regras de data do razão. Uma negociação não pode preceder a data de abertura da posição de investimento. Reconstrua a posição inicial, verifique as datas e reconcilie cada período de extrato antes de prosseguir."
+        "Posso registar operações de há vários anos?",
+        "Sim, dentro das regras de datas do registo. Uma operação não pode ser anterior à data de abertura da posição. Reconstrua a posição inicial, confirme as datas e reconcilie cada período do extrato antes de prosseguir."
       ],
       [
-        "Uma confirmação cobre todo o ficheiro?",
-        "Abrange exatamente um lote enviado com os mesmos argumentos. Um ficheiro pode exigir vários lotes ou outras ferramentas, cada uma com a sua própria vista."
+        "Uma única confirmação abrange todo o ficheiro?",
+        "Abrange exatamente um lote submetido com parâmetros idênticos. Um ficheiro extenso pode exigir vários lotes ou outras ferramentas, cada um com a sua própria pré-visualização."
       ]
     ],
     "related": [
@@ -78,31 +78,31 @@
       "guides/codex-investment-tracking",
       "changelog"
     ],
-    "availability": "Os lotes de transações nativas chegaram ao Mac em 1.4.64. As sessões LAN iPhone e iPad chegaram às 1.4.65. Regras verificadas em {version}."
+    "availability": "Os lotes nativos de transações chegaram ao Mac na versão 1.4.64 e as sessões em rede local no iPhone e iPad na 1.4.65. Regras verificadas para {version}."
   },
   "guides/multi-account-portfolio": {
-    "title": "Consultar posições, saldos e dívidas em várias contas | WorthTrail",
-    "h1": "Consultar posições, saldos e dívidas em várias contas",
-    "description": "Agrupe ações, fundos e dinheiro por conta, compare posições entre plataformas e converta-as numa moeda base para obter um património líquido consolidado.",
-    "lead": "Pode acompanhar vários mediadores, uma plataforma de fundos, depósitos e uma hipoteca juntos, sem ligar nenhuma destas contas. As etiquetas da conta preservam a localização de cada posição. As cotações de mercado e as taxas FX valorizam as posições de investimento que regista.",
+    "title": "Gestão de carteira multiconta e património líquido | WorthTrail",
+    "h1": "Ver posições em várias corretoras junto do numerário e das dívidas",
+    "description": "Agrupe ações, fundos e contas de numerário por conta, compare plataformas e converta tudo para uma moeda base para o património líquido total.",
+    "lead": "Pode acompanhar várias corretoras, uma plataforma de fundos, depósitos a prazo e um crédito à habitação em conjunto sem ligar nenhuma conta bancária. As etiquetas de conta preservam a origem de cada posição, enquanto cotações e taxas de câmbio valorizam os ativos registados.",
     "sections": [
       {
-        "heading": "Configurar uma vista de conta",
-        "body": "<ol><li>Crie um grupo de etiquetas para as contas e uma etiqueta para cada corretora, banco ou plataforma de fundos. Registe cada saldo mantido e de liquidação uma vez. Adicione os passivos separadamente.</li><li>Identifique as posições e o dinheiro com a conta correspondente. Se o mesmo ETF for mantido em duas corretoras com custos diferentes, mantenha duas posições etiquetadas. Em MCP, verifique as correspondências existentes antes de optar por permitir um símbolo duplicado.</li><li>Escolha a moeda do seu relatório. Reveja os ativos e passivos na visão geral e compare os grupos de contas. As transferências entre as suas contas de dinheiro monitorizadas podem ser registadas como uma transferência vinculada.</li></ol>"
+        "heading": "Configurar uma vista por conta",
+        "body": "<ol><li>Crie um grupo de etiquetas para contas e uma etiqueta por cada corretora, banco ou plataforma de fundos. Registe cada posição e saldo de conta de numerário uma única vez, e adicione os passivos separadamente.</li><li>Etiquete posições e numerário com a conta correspondente. Se detiver o mesmo ETF em duas corretoras com preços de custo diferentes, mantenha duas posições etiquetadas em separado. No MCP, verifique primeiro correspondências existentes antes de permitir um símbolo duplicado.</li><li>Escolha a sua moeda de relatório. Reveja ativos e passivos na visão geral e compare depois os grupos de contas. Transferências entre as suas contas de numerário acompanhadas podem ser registadas como uma única transferência associada.</li></ol>"
       },
       {
-        "heading": "Exemplo com dois corretores",
-        "body": "<p>Coloque um USD ETF e o seu saldo USD no Corretor A. Identifique um fundo CNY e o seu dinheiro no Corretor B. O portefólio avalia ambos na sua moeda base. Adicione o seu depósito e empréstimo pendente para ver o património líquido da família. Utilize <code>list_tags</code> e <code>get_allocation</code> com o grupo de etiquetas de conta para ler os ativos, passivos e valor líquido de cada grupo.</p>"
+        "heading": "Exemplo com duas corretoras",
+        "body": "<p>Associe um ETF em USD e a respetiva conta de numerário USD à Corretora A, e etiquete um fundo em CNY com o seu saldo sob a Corretora B. A carteira valoriza ambos na sua moeda base. Acrescente o seu depósito a prazo e o capital em dívida de um empréstimo para ver o património líquido familiar. Utilize <code>list_tags</code> e <code>get_allocation</code> com o grupo de etiquetas de conta para consultar ativos, passivos e valor líquido de cada grupo.</p>"
       }
     ],
     "faq": [
       [
-        "As novas negociações da minha corretora aparecerão automaticamente?",
-        "Regista ou importa as negociações. As atualizações automáticas de preços alteram as avaliações. A sincronização iCloud privada opcional transporta os seus dados WorthTrail entre os seus dispositivos."
+        "As novas operações da minha corretora aparecem automaticamente?",
+        "As operações são registadas ou importadas por si; as atualizações automáticas de preços atualizam as valorizações. A sincronização privada opcional via iCloud mantém os seus dados do WorthTrail sincronizados em todos os seus dispositivos."
       ],
       [
-        "Existe uma ferramenta separada para a ligação de conta de corretora?",
-        "Utilize as etiquetas de conta e os IDs de contas de participações e dinheiro. MCP pode listá-los e a sua alocação. Não faz login nos corretores."
+        "Existe uma ferramenta separada para ligar contas de corretoras?",
+        "Utilize etiquetas de conta e os IDs das posições e contas de numerário. O MCP consegue listar estes elementos e a respetiva distribuição, mas nunca inicia sessão em corretoras."
       ]
     ],
     "related": [
@@ -111,31 +111,31 @@
       "guides/ai-investment-tracker",
       "mcp/tools/portfolio"
     ],
-    "availability": "Verificado com WorthTrail {version} para iOS/iPadOS 17+ e macOS 14+."
+    "availability": "Verificado com o WorthTrail {version} para iOS/iPadOS 17+ e macOS 14+."
   },
   "guides/investment-performance": {
-    "title": "Compreender a evolução das posições e da rendibilidade | WorthTrail",
-    "h1": "Compreender a evolução das posições e da rendibilidade",
-    "description": "Acompanhe a base de custos, os ganhos em vendas e os ganhos não realizados em ações abertas e posições de fundos.",
-    "lead": "WorthTrail mostra o que possui hoje e como foi o desempenho ao longo do tempo. O custo de abertura e as negociações com preços suportam os relatórios baseados nos custos. Os registos diários e os fluxos de caixa suportam o calendário de lucros e a curva de desempenho.",
+    "title": "Preço de custo, mais-valias e ganhos latentes | WorthTrail",
+    "h1": "Compreender o que alterou as suas posições e a sua rentabilidade",
+    "description": "Acompanhe preço de custo, mais-valias em vendas e ganhos não realizados em ações e fundos. Compare o período com o património líquido e fluxos.",
+    "lead": "O WorthTrail mostra o que detém hoje e como a sua carteira evoluiu ao longo do tempo. O custo inicial e as operações com preço suportam o relatório de custo base; registos diários e fluxos de capital alimentam o calendário de ganhos e a curva de rentabilidade.",
     "sections": [
       {
-        "heading": "Leia uma venda contra a participação restante",
-        "body": "<p>Comece com 10 ações a um custo registado de $100 cada. Venda quatro por $110 cada um com uma taxa de venda de $2. Sem outros ajustes, o ganho realizado é de $38. Restam seis ações. A uma cotação de $110, o seu ganho não realizado é de $60. Alterações posteriores nas cotações afetam as seis ações abertas.</p>"
+        "heading": "Interpretar uma venda face à posição restante",
+        "body": "<p>Considere 10 ações com um custo registado de 100 $ cada. Vende quatro a 110 $ cada, com 2 $ de comissão de venda. Sem outros ajustes, a mais-valia realizada é de 38 $. Restam seis ações: a uma cotação de 110 $, o seu ganho não realizado é de 60 $. As variações posteriores da cotação afetam apenas as seis ações ainda em aberto.</p>"
       },
       {
-        "heading": "Encontre os números",
-        "body": "<ol><li>Introduza as unidades iniciais e o custo e, em seguida, registe as compras e vendas com os preços e taxas reais. Uma venda apenas em quantidade não pode estabelecer um ganho realizado.</li><li>Abra o Desempenho para rever o detalhe de custos, o calendário ou a curva de período. Verifique se o período e o âmbito correspondem à questão.</li><li>Através de MCP solicite <code>get_cost_basis</code> para participações custeadas e resultados fechados, ou <code>get_daily_earnings</code> para calendário P&amp;L. Utilize <code>get_performance</code> com <code>range: 1M</code> para uma visualização mensal.</li></ol>"
+        "heading": "Onde encontrar os números",
+        "body": "<ol><li>Introduza as unidades e o custo iniciais e registe compras e vendas com os preços e comissões reais. Uma venda apenas em quantidade não permite apurar mais-valias realizadas.</li><li>Abra Desempenho para consultar a repartição de custos, o calendário ou a curva do período. Confirme que o intervalo de datas e o âmbito correspondem à sua análise.</li><li>Através do MCP, consulte <code>get_cost_basis</code> para posições com custo e resultados encerrados, ou <code>get_daily_earnings</code> para ganhos e perdas diários. Utilize <code>get_performance</code> com <code>range: 1M</code> para a vista mensal.</li></ol>"
       },
       {
-        "heading": "Separe o retorno do investimento do dinheiro adicionado",
-        "body": "<p>Um depósito aumenta o saldo da conta. O cálculo dos lucros ajusta-se aos fluxos de capitais. Uma alteração no património líquido pode também incluir passivos e movimentos cambiais. Verifique a moeda base, o histórico de preços e o período do relatório ao reconciliar os valores.</p>"
+        "heading": "Separar a rentabilidade dos reforços de capital",
+        "body": "<p>Um depósito aumenta o saldo da conta, mas o cálculo de rentabilidade ajusta os fluxos de capital. Uma variação do património líquido pode também refletir passivos e oscilações cambiais. Confirme sempre a moeda base, o histórico de preços e o período de análise ao reconciliar valores.</p>"
       }
     ],
     "faq": [
       [
-        "Porque falta um ganho?",
-        "As participações sem custo registado podem ainda ter valor de mercado. O relatório de custos identifica as posições com custo. Uma alteração de período pode ficar indisponível quando não existe histórico suficiente."
+        "Porque falta um valor de ganho?",
+        "Posições sem custo registado continuam a ter valor de mercado, mas o relatório de custos abrange apenas posições com custo. Uma variação de período também pode não aparecer quando ainda não há histórico suficiente."
       ]
     ],
     "related": [
@@ -144,31 +144,31 @@
       "mcp/tools/portfolio",
       "changelog"
     ],
-    "availability": "Verificado com WorthTrail {version} para iOS/iPadOS 17+ e macOS 14+."
+    "availability": "Verificado com o WorthTrail {version} para iOS/iPadOS 17+ e macOS 14+."
   },
   "guides/claude-mcp-net-worth-tracker": {
-    "title": "Ligar o Claude Code via MCP | WorthTrail",
-    "h1": "Consultar a carteira e registar operações com o Claude Code",
-    "description": "Ligue Claude Code a WorthTrail no Mac ou a um iPhone ou iPad em primeiro plano.",
-    "lead": "Utilize Claude Code no computador que consegue alcançar WorthTrail. Comece com uma leitura como “Quais são os meus ativos e passivos totais?” Active a gravação quando pretender que Claude rascunhe e aplique entradas contabilísticas.",
+    "title": "Acompanhar investimentos com Claude Code e MCP local | WorthTrail",
+    "h1": "Utilizar o Claude Code para consultar a carteira e registar uma operação",
+    "description": "Ligue o Claude Code ao WorthTrail no Mac ou num iPhone/iPad em primeiro plano. Consulte o património líquido e pré-visualize uma operação.",
+    "lead": "Execute o Claude Code no Mac onde corre o WorthTrail, ou num PC Windows ou Mac ligado à mesma rede Wi-Fi de confiança ou Acesso Pessoal que o seu iPhone ou iPad. Mantenha o WorthTrail em primeiro plano durante a sessão móvel. Comece com uma consulta de leitura como «Qual é o total dos meus ativos e dívidas?» e ative a gravação apenas quando quiser que o Claude Code prepare e aplique registos.",
     "sections": [
       {
-        "heading": "Ligue-se a partir do terminal",
-        "body": "<ol><li>No Mac, abra o Acesso de agentes. Em iPhone ou iPad, inicie a sessão, permita o acesso à rede local e permaneça no ecrã Acesso de agentes em Wi-Fi fiável ou hotspot pessoal.</li><li>No computador, utilize o URL e o token apresentados por WorthTrail. Para a porta Mac predefinida, o comando abaixo regista um servidor com âmbito de utilizador. Substitua o URL apresentado do telefone por uma sessão LAN.</li><li>Em Claude Code abra <code>/mcp</code> para inspecionar a ligação. Peça <code>get_net_worth</code> e <code>list_positions</code> antes de ativar as gravações.</li></ol><pre><code>claude mcp add --transport http --scope user worthtrail __FACT_MAC_ENDPOINT__ --header \"Authorization: Bearer YOUR_TOKEN\"</code></pre>"
+        "heading": "Ligar a partir do terminal",
+        "body": "<ol><li>No Mac, abra Acesso de agentes. No iPhone ou iPad, inicie a sessão, permita o acesso à Rede local e permaneça no ecrã Acesso de agentes numa rede Wi-Fi de confiança ou Acesso Pessoal.</li><li>No computador, utilize o URL e o token apresentados pelo WorthTrail. Para a porta predefinida do Mac, o comando abaixo regista um servidor ao nível do utilizador. Substitua o URL pelo endereço mostrado no telemóvel numa sessão de rede local.</li><li>No Claude Code, abra <code>/mcp</code> para verificar a ligação. Solicite primeiro <code>get_net_worth</code> e <code>list_positions</code> antes de ativar a escrita.</li></ol><pre><code>claude mcp add --transport http --scope user worthtrail __FACT_MAC_ENDPOINT__ --header \"Authorization: Bearer YOUR_TOKEN\"</code></pre>"
       },
       {
-        "heading": "Desde a primeira leitura até uma entrada confirmada",
-        "body": "<p>Experimente “Qual dos meus fundos tem um custo registado?” De seguida, ative Permitir que os agentes registem alterações e pergunte “Pré-visualizar uma compra de 12 unidades a mais nesta holding a 8.50 na sua própria moeda”. Verifique a posição de investimento, data de execução, preço e conta à ordem. Após aprovação, o Claude envia os mesmos argumentos com o código. Solicite a lista de transações da posição de investimento para verificar o resultado.</p>"
+        "heading": "Da primeira leitura a um registo confirmado",
+        "body": "<p>Experimente: «Quais dos meus fundos têm custo registado?» Ative depois «Permitir que os agentes registem alterações» e peça: «Pré-visualize a compra de mais 12 unidades nesta posição a 8,50 na respetiva moeda.» Verifique a posição, a data de execução, o preço e a conta de numerário. Após aprovação, o Claude envia os mesmos parâmetros com o código. Peça a lista de transações da posição para confirmar o resultado.</p>"
       },
       {
-        "heading": "Claude Conectores de secretária e remotos",
-        "body": "<p>O comando do terminal configura Claude Code. Os conectores remotos personalizados da Anthropic ligam-se a partir da sua cloud, incluindo quando adicionados ao chat do Ambiente de Trabalho. Um endpoint HTTP local do dispositivo requer um tempo de execução do cliente com uma rota local. Verifique qual a superfície Claude que está a executar a ligação do servidor antes de utilizar uma receita de configuração. <a href=\"https://code.claude.com/docs/en/mcp\">Claude Code MCP documentação</a> · <a href=\"https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp\">Requisitos do conector antrópico</a>.</p>"
+        "heading": "Claude Desktop e conectores remotos",
+        "body": "<p>O comando de terminal configura o Claude Code. Os conectores personalizados remotos da Anthropic ligam-se a partir da respetiva nuvem, mesmo quando adicionados no chat do Desktop. Um ponto de acesso HTTP local no dispositivo exige um ambiente cliente com rota local. Verifique qual a superfície do Claude que estabelece a ligação ao servidor antes de seguir um guia de configuração. <a href=\"https://code.claude.com/docs/en/mcp\">Documentação MCP do Claude Code</a> · <a href=\"https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp\">Requisitos dos conectores Anthropic</a>.</p>"
       }
     ],
     "faq": [
       [
-        "O meu telefone mostra um endereço, mas Claude não consegue ligar. O que devo verificar?",
-        "Utilize o endereço LAN e a porta apresentados, mantenha o ecrã aberto e utilize o token atual. Num computador, __FACT_MAC_HOST__ aponta para o próprio computador."
+        "O meu telemóvel mostra um endereço, mas o Claude não consegue ligar-se. O que devo verificar?",
+        "Utilize exatamente o endereço LAN e a porta apresentados, mantenha o ecrã aberto e use o token atual. Num computador, __FACT_MAC_HOST__ aponta sempre para o próprio computador."
       ]
     ],
     "related": [
@@ -177,31 +177,31 @@
       "guides/codex-investment-tracking",
       "mcp/tools/transactions"
     ],
-    "availability": "Os lotes de transações nativas chegaram ao Mac em 1.4.64. As sessões LAN iPhone e iPad chegaram às 1.4.65. Regras verificadas em {version}."
+    "availability": "Os lotes nativos de transações chegaram ao Mac na versão 1.4.64 e as sessões em rede local no iPhone e iPad na 1.4.65. Regras verificadas para {version}."
   },
   "guides/codex-investment-tracking": {
-    "title": "Registar operações sobre ações e fundos com o Codex | WorthTrail",
-    "h1": "Registar operações sobre ações e fundos com o Codex",
-    "description": "Configure uma ligação Codex MCP local, verifique a sua carteira e reveja o histórico de uma transação de fundo antes de esta ser registada.",
-    "lead": "Um cliente Codex local pode ler WorthTrail sobre __FACT_MCP_TRANSPORT__ e preparar entradas de transações. Utilize um computador com acesso ao endpoint de loopback do Mac ou à sessão de rede privada ativa do iPhone ou iPad.",
+    "title": "Ligar o Codex ao diário de investimento via MCP | WorthTrail",
+    "h1": "Registar operações de ações e fundos com o Codex",
+    "description": "Configure uma ligação MCP local para o Codex, consulte a sua carteira e reveja um resgate histórico de fundo antes de o gravar.",
+    "lead": "Um cliente local do Codex pode ler o WorthTrail através de __FACT_MCP_TRANSPORT__ e preparar registos de transações. Utilize um computador com acesso ao ponto de acesso loopback do Mac ou à sessão ativa de rede privada do seu iPhone ou iPad.",
     "sections": [
       {
-        "heading": "Configure Codex no seu computador",
-        "body": "<ol><li>Abra Acesso de agentes em WorthTrail. Copie o endpoint e coloque o seu token na variável de ambiente <code>WORTHTRAIL_MCP_TOKEN</code> disponível para o seu processo Codex.</li><li>Adicione o seguinte à configuração do utilizador Codex (<code>~/.codex/config.toml</code>). Para um iPhone ou iPad, utilize o endereço apresentado em vez de localhost. Mantenha as credenciais no seu computador.</li><li>Abra uma sessão Codex local e marque <code>codex mcp list</code>. Peça para listar as posições e as suas moedas antes de registar o que quer que seja.</li></ol><pre><code>[mcp_servers.worthtrail]\nurl = \"__FACT_MAC_ENDPOINT__\"\nbearer_token_env_var = \"WORTHTRAIL_MCP_TOKEN\"</code></pre>"
+        "heading": "Configurar o Codex no computador",
+        "body": "<ol><li>Abra Acesso de agentes no WorthTrail. Copie o ponto de acesso e guarde o token na variável de ambiente <code>WORTHTRAIL_MCP_TOKEN</code> acessível ao processo do Codex.</li><li>Adicione o bloco seguinte à sua configuração de utilizador do Codex (<code>~/.codex/config.toml</code>). Para iPhone ou iPad, utilize o endereço apresentado no dispositivo em vez de localhost. Mantenha as credenciais no seu computador.</li><li>Abra uma sessão local do Codex e confirme <code>codex mcp list</code>. Peça-lhe para listar posições e moedas antes de registar qualquer alteração.</li></ol><pre><code>[mcp_servers.worthtrail]\nurl = \"__FACT_MAC_ENDPOINT__\"\nbearer_token_env_var = \"WORTHTRAIL_MCP_TOKEN\"</code></pre>"
       },
       {
-        "heading": "Visualizar um resgate de fundos",
-        "body": "<p>Pergunte “Combine este extrato com o meu fundo sob o Corretor B. Pré-visualize o resgate de 50 unidades a 1.20, taxa 0.50, na moeda do fundo.” Codex fornece o ID correspondente para <code>record_sell</code>. Verifique a data de execução e as restantes unidades. Com a gravação ativada, aprove a visualização e peça ao Codex para verificar a linha armazenada.</p><p>Para um ficheiro de instruções local, conceda à aplicação cliente acesso apenas ao ficheiro relevante. Peça um rascunho de linhas ambíguas antes de enviar qualquer chamada de gravação. <a href=\"https://developers.openai.com/codex/mcp/\">Codex MCP configuração</a>.</p>"
+        "heading": "Pré-visualizar o resgate de um fundo",
+        "body": "<p>Peça: «Associe este extrato ao meu fundo na Corretora B. Pré-visualize o resgate de 50 unidades a 1,20, comissão de 0,50, na moeda do fundo.» O Codex fornece o ID correspondente a <code>record_sell</code>. Confirme a data de execução e as unidades restantes. Com o registo ativado, aprove a pré-visualização e peça ao Codex para confirmar a linha guardada.</p><p>Para um ficheiro de extrato local, conceda acesso ao cliente apenas a esse ficheiro e peça um rascunho das linhas ambíguas antes de enviar chamadas de escrita. <a href=\"https://developers.openai.com/codex/mcp/\">Configuração MCP do Codex</a>.</p>"
       }
     ],
     "faq": [
       [
-        "Ligar Codex dá autoridade comercial?",
-        "Pode consultar e, com a gravação ativada, atualizar o seu livro-razão WorthTrail. O serviço não possui credenciais de negociação de corretagem."
+        "Ligar o Codex concede-lhe autorização para negociar?",
+        "Pode consultar e, com o registo ativado, atualizar o seu diário WorthTrail. O serviço não guarda credenciais de negociação de corretoras."
       ],
       [
-        "Porque é que uma chamada confirmada expirou?",
-        "Verifique a sessão e o token atuais. Solicite uma nova vista, reveja novamente as linhas e envie o novo código com argumentos inalterados."
+        "Porque expirou uma chamada de confirmação?",
+        "Confirme a sessão ativa e o token atual. Peça uma nova pré-visualização, reveja novamente as linhas e envie o novo código com os parâmetros inalterados."
       ]
     ],
     "related": [
@@ -210,31 +210,31 @@
       "guides/bulk-investment-transactions",
       "mcp/tools/transactions"
     ],
-    "availability": "Os lotes de transações nativas chegaram ao Mac em 1.4.64. As sessões LAN iPhone e iPad chegaram às 1.4.65. Regras verificadas em {version}."
+    "availability": "Os lotes nativos de transações chegaram ao Mac na versão 1.4.64 e as sessões em rede local no iPhone e iPad na 1.4.65. Regras verificadas para {version}."
   },
   "guides/no-bank-login-net-worth-tracker": {
-    "title": "Acompanhar o património sem ligação bancária | WorthTrail",
-    "h1": "Manter um registo de investimentos sem ligar a conta bancária",
-    "description": "Registe investimentos sem iniciar sessão no banco. Veja o que fica no dispositivo e como funcionam a sincronização iCloud e o acesso por IA.",
-    "lead": "Pode utilizar WorthTrail sem credenciais de banco ou corretora. O seu portfólio é armazenado localmente com SwiftData. Você escolhe se pretende sincronizar através da sua base de dados iCloud privada ou conceder acesso a um cliente de IA.",
+    "title": "Património líquido local sem ligação bancária | WorthTrail",
+    "h1": "Manter um diário pessoal de investimentos sem ligar o banco",
+    "description": "Acompanhe investimentos, depósitos a prazo e dívidas no dispositivo: o que fica local, o que o iCloud sincroniza e o que um cliente de IA vê.",
+    "lead": "Pode utilizar o WorthTrail sem credenciais bancárias ou de corretoras. A sua carteira fica guardada localmente com SwiftData. Decide livremente se sincroniza através da sua base de dados privada do iCloud ou se concede acesso a um cliente de IA.",
     "sections": [
       {
-        "heading": "Construa um baloiço local",
-        "body": "<ol><li>Adicione um saldo de caixa, uma ação ou fundo e um passivo. Utilize posições de investimento CSV ou o importador de captura de ecrã no dispositivo para um portefólio inicial maior.</li><li>Defina a moeda do relatório e reveja a visão geral. Os símbolos e moedas suportados podem ser atualizados a partir de fornecedores de dados de mercado. Para propriedades ou outros ativos avaliados manualmente, introduza você mesmo uma avaliação.</li><li>Utilize um backup local encriptado por palavra-passe para uma cópia portátil. Ative a sincronização iCloud privada quando pretende que os seus próprios dispositivos Apple partilhem o registo.</li></ol>"
+        "heading": "Construir um balanço patrimonial local",
+        "body": "<ol><li>Adicione uma conta de numerário, uma ação ou fundo e um passivo. Utilize um ficheiro CSV de posições ou o importador local de capturas de ecrã no dispositivo para uma carteira inicial maior.</li><li>Defina a moeda de relatório e reveja a visão geral. Símbolos e moedas suportados atualizam-se a partir de fornecedores de dados de mercado. Para imóveis ou outros ativos avaliados manualmente, introduza a avaliação diretamente.</li><li>Crie uma cópia de segurança local encriptada com palavra-passe para portabilidade. Ative a sincronização privada do iCloud quando pretender partilhar o registo entre os seus dispositivos Apple.</li></ol>"
       },
       {
-        "heading": "Escolha o que o seu cliente de IA recebe",
-        "body": "<p>Acesso de agentes é opcional. Uma ligação local entrega os resultados da ferramenta solicitados à aplicação cliente autorizada. Um modelo alojado pode receber estes resultados ou qualquer ficheiro que forneça à aplicação cliente sob os seus próprios termos. Para extração de extratos, remova os dados pessoais irrelevantes antes de partilhar. Utilize o acesso de leitura para uma verificação de saldo e ative a gravação apenas para as alterações que pretende rever.</p>"
+        "heading": "Escolher o que o seu cliente de IA recebe",
+        "body": "<p>O Acesso de agentes é opcional. Uma ligação local entrega os resultados pedidos apenas ao cliente que autorizar. Um modelo alojado na nuvem pode receber esses resultados ou qualquer ficheiro fornecido ao cliente segundo os seus próprios termos. Antes de extrair um extrato, remova dados pessoais desnecessários. Utilize o acesso de leitura para consultar saldos e ative a gravação apenas para alterações que pretenda rever.</p>"
       }
     ],
     "faq": [
       [
-        "Posso acompanhar os preços sem login do banco?",
-        "Sim. As cotações públicas e as atualizações FX valorizam as posições de investimento que fornece. Um feed de preços não importa saldos, negociações ou movimentos de caixa de um banco."
+        "Posso acompanhar preços sem iniciar sessão no banco?",
+        "Sim. As atualizações públicas de cotações e câmbios valorizam as posições que introduz. Um fluxo de preços não importa saldos, operações nem movimentos bancários."
       ],
       [
         "Que dispositivos e limites se aplicam?",
-        "Utilize iOS ou iPadOS 17 ou posterior, ou macOS 14 ou posterior. Todos os recursos estão disponíveis para até dez ativos, contas de caixa e passivos combinados. Pro aumenta o limite de itens."
+        "Requer iOS ou iPadOS 17 ou posterior, ou macOS 14 ou posterior. Todas as funcionalidades estão disponíveis gratuitamente até dez elementos combinados entre ativos, contas de numerário e passivos; o Pro remove esse limite."
       ]
     ],
     "related": [
@@ -243,31 +243,31 @@
       "mcp",
       "guides/claude-mcp-net-worth-tracker"
     ],
-    "availability": "Verificado com WorthTrail {version} para iOS/iPadOS 17+ e macOS 14+."
+    "availability": "Verificado com o WorthTrail {version} para iOS/iPadOS 17+ e macOS 14+."
   },
   "mcp/tools": {
-    "title": "Referência das ferramentas MCP | WorthTrail",
-    "h1": "Referência das ferramentas MCP",
-    "description": "Procure os esquemas, permissões, resultados e exemplos de ferramentas publicadas.",
-    "lead": "Este guia utiliza o catálogo <code>tools/list</code> do WorthTrail {version}. Escolha a ferramenta adequada à tarefa e prepare a chamada com os identificadores da sua carteira.",
+    "title": "Ferramentas MCP WorthTrail | Esquemas, permissões e resultados",
+    "h1": "Referência de ferramentas MCP WorthTrail",
+    "description": "Consulte esquemas, permissões, resultados e exemplos das ferramentas MCP: limites de lote, validade da confirmação, reversão e novas tentativas.",
+    "lead": "Esta referência baseia-se no catálogo <code>tools/list</code> do WorthTrail {version}. Escolha uma ferramenta por tarefa e utilize os IDs da sua própria carteira para compor a chamada.",
     "sections": [
       {
         "heading": "Ligação, permissões e respostas",
-        "body": "<p>Active Acesso de agentes, desbloqueie WorthTrail e aguarde que o livro carregue. Envie pedidos autenticados para o endpoint de loopback do Mac ou para o endpoint de LAN iPhone ou iPad ativo. Cada POST para <code>/mcp</code> requer o token Bearer atual. As gravações também requerem Permitir que os agentes registem alterações. O Discovery lista todas as definições das ferramentas mesmo com a gravação desligada. O subsídio gratuito cobre dez ativos, contas de caixa e passivos combinados. As transações em posições existentes não consomem um artigo.</p><p>Os exemplos mostram o <code>params</code> de um JSON-RPC <code>tools/call</code>. Substitua os UUIDs, datas e valores ilustrativos por IDs pesquisados e detalhes reais do extrato. As leituras bem-sucedidas devolvem JSON em <code>result.structuredContent</code> e uma renderização de texto em <code>content</code>. Cada entrada de ferramenta descreve o seu resultado. Para leituras paginadas, passe <code>next_offset</code> como o próximo deslocamento até null.</p><p>Uma visualização de gravação devolve <code>status: needs_confirmation</code>, <code>preview</code>, <code>confirmation</code> e <code>expires_in_seconds</code>. A aplicação cliente mostra a visualização, obtém a sua aprovação e envia a mesma ferramenta e argumentos mais o código de utilização única. Os códigos padrão são de dez minutos, com 2, 5, 10, 30 e 60 minutos disponíveis. O servidor verifica o token, as configurações, os argumentos e o código. A aprovação humana ocorre na aplicação do cliente. Uma alteração bem-sucedida devolve normalmente <code>status: recorded</code>, a sua visualização, <code>change_id</code> e <code>can_undo</code>. Desfazer em si não cria um novo ID de alteração.</p><p>Um token inválido devolve HTTP 401. Uma origem ou host rejeitado retorna 403. O argumento da ferramenta e as falhas de bloqueio devolvem <code>result.isError</code> e uma mensagem. Um nome de ferramenta desconhecido é JSON-RPC −32602. Inspecione também o estado estruturado em busca de erros de validação de lotes. Corrija a entrada e volte a visualizar após um código expirado ou utilizado.</p><p>O corpo do pedido HTTP está limitado a 1 MiB. Os pedidos maiores retornam 413. O limite de linhas da transação é verificado separadamente.</p>",
+        "body": "<p>Ative o Acesso de agentes, desbloqueie o WorthTrail e aguarde o carregamento do registo. Envie pedidos autenticados para o ponto de acesso loopback do Mac ou para o ponto de acesso LAN ativo do iPhone ou iPad. Cada pedido POST para <code>/mcp</code> requer o token Bearer atual. As escritas exigem também «Permitir que os agentes registem alterações». A descoberta lista todas as definições de ferramentas mesmo com a gravação desativada. O plano gratuito abrange dez elementos combinados entre ativos, contas de numerário e passivos; transações em posições existentes não consomem limite.</p><p>Os exemplos mostram o objeto <code>params</code> de uma chamada JSON-RPC <code>tools/call</code>. Substitua UUIDs, datas e montantes ilustrativos por IDs consultados e dados reais do extrato. As leituras bem-sucedidas devolvem JSON em <code>result.structuredContent</code> e texto em <code>content</code>. Cada ficha descreve o respetivo resultado. Em leituras paginadas, envie <code>next_offset</code> como deslocamento seguinte até ser null.</p><p>Uma pré-visualização de escrita devolve <code>status: needs_confirmation</code>, <code>preview</code>, <code>confirmation</code> e <code>expires_in_seconds</code>. O cliente apresenta a pré-visualização, obtém a sua aprovação e reenvia a mesma ferramenta com parâmetros idênticos mais o código de utilização única. Os códigos expiram por predefinição em dez minutos (opções disponíveis: 2, 5, 10, 30 e 60 minutos). O servidor valida token, definições, parâmetros e código; a aprovação humana decorre no cliente. Uma alteração concluída devolve normalmente <code>status: recorded</code>, a respetiva pré-visualização, <code>change_id</code> e <code>can_undo</code>. Anular não cria um novo ID de alteração.</p><p>Um token inválido devolve HTTP 401; uma origem ou anfitrião rejeitado devolve HTTP 403. Erros de parâmetros ou bloqueio devolvem <code>result.isError</code> com uma mensagem. Um nome de ferramenta desconhecido devolve JSON-RPC −32602. Verifique também o estado estruturado em erros de validação de lotes. Corrija os dados e solicite nova pré-visualização após um código expirado ou já utilizado.</p><p>O corpo do pedido HTTP está limitado a 1 MiB; pedidos maiores devolvem HTTP 413. O limite de linhas de transação é validado separadamente.</p>",
         "id": "protocol"
       },
       {
-        "heading": "Convenções de data, moeda e argumentos",
-        "body": "<p>Utilize os números JSON para valores, preços, quantidades e taxas. Utilize códigos de moeda ISO suportados. O padrão do relatório é a moeda base. As negociações utilizam a moeda da posição de investimento e a liquidação em dinheiro opcional requer uma moeda de conta correspondente. Utilize ISO 8601 com um deslocamento para um carimbo de data/hora de negociação. Sem deslocação, aplica-se a hora local do dispositivo. Um YYYY-MM-DD simples numa negociação significa meio-dia local. Os filtros de intervalo de datas aceitam YYYY-MM-DD. A reconciliação do extrato também aceita um fuso horário IANA. As percentagens são frações, pelo que 0.05 significa 5%.</p><p>As tabelas incluem campos obrigatórios e opcionais, tipos aninhados e restrições anunciadas. Os valores omitidos seguem os padrões declarados ou as regras condicionais do manipulador. Os novos planos precisam de uma frequência, os intervalos CUSTOM precisam de duas datas e um depósito precisa de exatamente um prazo ou especificação de vencimento. Verifique a finalidade da ferramenta para o ativo ou tipo de registo relevante. No seu dispositivo, <code>initialize</code> retorna <code>serverInfo.version</code>. <a href=\"/mcp/tools/schema.json\">Descarregue os esquemas de entrada e anotações</a>.</p><p>Dois manipuladores especializam a descrição do campo de moeda partilhada no esquema bruto. Em search_assets filtra os resultados, sem restrição de moeda quando omitido. Um dividendo demonstrativo utiliza a moeda da posição de investimento por defeito, incluindo dentro de um lote de reconciliação. As tabelas documentam estas regras do manipulador. Os esquemas para download preservam as definições anunciadas.</p>"
+        "heading": "Convenções de datas, moedas e parâmetros",
+        "body": "<p>Utilize números JSON para montantes, preços, quantidades e comissões e códigos de moeda ISO suportados. Os relatórios usam por predefinição a moeda base. As operações usam a moeda da posição e a liquidação opcional em numerário requer uma conta na mesma moeda. Utilize ISO 8601 com desvio horário para a marca temporal de uma operação; sem desvio aplica-se a hora local do dispositivo. Uma data YYYY-MM-DD isolada corresponde ao meio-dia local. Filtros de intervalo aceitam YYYY-MM-DD e a reconciliação de extratos aceita também um fuso horário IANA. As percentagens são frações decimais: 0,05 equivale a 5 %.</p><p>As tabelas incluem campos obrigatórios e opcionais, tipos aninhados e restrições anunciadas. Valores omitidos seguem as predefinições indicadas ou regras condicionais do gestor: novos planos exigem frequência, intervalos CUSTOM exigem duas datas e um depósito a prazo exige exatamente um prazo ou uma data de vencimento. Confirme a finalidade da ferramenta para o tipo de ativo ou registo em causa. No seu dispositivo, <code>initialize</code> devolve <code>serverInfo.version</code>. <a href=\"/mcp/tools/schema.json\">Descarregar os esquemas de entrada e anotações</a>.</p><p>Dois gestores especializam a descrição genérica do campo de moeda no esquema bruto: em search_assets filtra resultados (sem restrição quando omitido). Um dividendo de extrato usa por predefinição a moeda da posição, incluindo num lote de reconciliação. As tabelas documentam estas regras; os esquemas descarregáveis mantêm as definições publicadas.</p>"
       },
       {
-        "heading": "Lotes de transações, falhas e novas tentativas",
-        "body": "<p><code>record_batch_transactions</code> aceita objetos 1–100. Cada um tem um <code>type</code> e os argumentos de ferramenta única correspondentes. Os tipos suportados são <code>buy</code>, <code>sell</code>, <code>cash_change</code>, <code>cash_interest</code>, <code>cash_fee</code> e <code>cash_transfer</code>. O chamador fornece o pedido. Qualquer linha inválida devolve <code>validation_failed</code>, índices de linha baseados em zero e erros sem código. A confirmação confirma as linhas por ordem. Um erro de confirmação lançado restaura o estado anterior do portefólio. Um lote bem-sucedido é registado e pode ser desfeito como uma unidade. A atomicidade entre lotes e a recuperação do fecho do processo estão fora desta garantia.</p><p>As negociações comuns e os lotes de transações não possuem um ID de negociação externa geral, um filtro duplicado ou uma chave de idempotência. O código de confirmação impede a reprodução desse código. Uma nova vista pode registar as mesmas negociações duas vezes. Verifique o registo e o razão após uma resposta perdida. Os dividendos da declaração e a reconciliação têm uma semântica de repetição específica para <code>reference</code> e <code>batch_id</code>. Uma nova tentativa correspondente pode retornar <code>already_recorded</code> com <code>operation_id</code>. Argumentos conflituantes são rejeitados. Cada matriz de linhas de reconciliação aceita no máximo 1,000 entradas. <code>add_market_assets</code> abre até 50 participações cotadas com as suas próprias verificações de símbolos duplicados.</p>"
+        "heading": "Lotes de transações, erros e novas tentativas",
+        "body": "<p><code>record_batch_transactions</code> aceita 1 a 100 objetos, cada um com um <code>type</code> e os parâmetros correspondentes da ferramenta individual. Os tipos suportados são <code>buy</code>, <code>sell</code>, <code>cash_change</code>, <code>cash_interest</code>, <code>cash_fee</code> e <code>cash_transfer</code>. A ordem é definida por quem chama. Qualquer linha inválida devolve <code>validation_failed</code>, índices de linha com base zero e erros sem código. A confirmação grava as linhas por ordem; um erro na gravação repõe o estado anterior da carteira. Um lote bem-sucedido fica registado e pode ser anulado como uma unidade. A atomicidade entre lotes distintos e a recuperação após interrupção do processo ficam fora desta garantia.</p><p>Operações comuns e lotes de transações não possuem ID externo geral, filtro de duplicados nem chave de idempotência. O código de confirmação evita a repetição desse código, mas uma nova pré-visualização pode gravar as mesmas operações duas vezes. Consulte o registo e o histórico após uma resposta perdida. Os dividendos de extrato e a reconciliação oferecem semântica específica de nova tentativa para <code>reference</code> e <code>batch_id</code>: uma nova tentativa correspondente pode devolver <code>already_recorded</code> com <code>operation_id</code>, enquanto parâmetros conflituosos são rejeitados. Cada matriz de linhas de reconciliação aceita no máximo 1 000 entradas. <code>add_market_assets</code> abre até 50 posições cotadas com verificação própria de símbolos duplicados.</p>"
       },
       {
-        "heading": "Uma compra, desde a visualização até à confirmação",
+        "heading": "Uma compra, da pré-visualização à confirmação",
         "id": "confirm-a-trade",
-        "body": "<p>Substitua o UUID de exemplo por um acervo real aberto antes da data de negociação. Envie primeiro a solicitação de visualização.</p><pre><code>{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"record_buy\",\n    \"arguments\": {\n      \"asset_id\": \"00000000-0000-4000-8000-000000000001\",\n      \"quantity\": 10,\n      \"price\": 125,\n      \"fee\": 1,\n      \"date\": \"2026-06-02T10:30:00-04:00\"\n    }\n  }\n}</code></pre><p>Verifique as unidades, o preço, as taxas, o prazo e a alteração da posição de investimento em structuredContent.preview. Após a aprovação, substitua CODE_FROM_PREVIEW pela confirmação não expirada dessa resposta. Mantenha o ID da posição de investimento e todos os argumentos comerciais idênticos.</p><pre><code>{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 2,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"record_buy\",\n    \"arguments\": {\n      \"asset_id\": \"00000000-0000-4000-8000-000000000001\",\n      \"quantity\": 10,\n      \"price\": 125,\n      \"fee\": 1,\n      \"date\": \"2026-06-02T10:30:00-04:00\",\n      \"confirmation\": \"CODE_FROM_PREVIEW\"\n    }\n  }\n}</code></pre><p>Em caso de sucesso, verifique o estado e change_id, depois chame list_transactions com o mesmo asset_id. Para a entrada em lote, os mesmos dois passos aplicam-se a todo o array de itens, incluindo a sua ordem.</p>"
+        "body": "<p>Substitua o UUID de exemplo por uma posição real aberta antes da data da operação e envie primeiro o pedido de pré-visualização.</p><pre><code>{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"record_buy\",\n    \"arguments\": {\n      \"asset_id\": \"00000000-0000-4000-8000-000000000001\",\n      \"quantity\": 10,\n      \"price\": 125,\n      \"fee\": 1,\n      \"date\": \"2026-06-02T10:30:00-04:00\"\n    }\n  }\n}</code></pre><p>Verifique unidades, preço, comissões, hora e variação da posição em structuredContent.preview. Após aprovação, substitua CODE_FROM_PREVIEW pelo código de confirmação válido dessa resposta, mantendo inalterados o ID da posição e todos os parâmetros da operação.</p><pre><code>{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 2,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"record_buy\",\n    \"arguments\": {\n      \"asset_id\": \"00000000-0000-4000-8000-000000000001\",\n      \"quantity\": 10,\n      \"price\": 125,\n      \"fee\": 1,\n      \"date\": \"2026-06-02T10:30:00-04:00\",\n      \"confirmation\": \"CODE_FROM_PREVIEW\"\n    }\n  }\n}</code></pre><p>Em caso de sucesso, verifique status e change_id e chame depois list_transactions com o mesmo asset_id. No registo em lote aplicam-se os mesmos dois passos a toda a matriz items, incluindo a sua ordem.</p>"
       }
     ],
     "faq": [],
@@ -280,44 +280,44 @@
   "changelog": {
     "title": "Histórico de versões | WorthTrail",
     "h1": "Histórico de versões",
-    "description": "Consulte as alterações nas versões publicadas do WorthTrail para iPhone, iPad e Mac.",
-    "lead": "Consulte as versões recentes e os principais marcos das anteriores. Cada entrada apresenta a data e as plataformas indicadas na App Store. <a href=\"https://apps.apple.com/app/id6777620163\">Histórico de versões da Apple</a>.",
+    "description": "Veja o que mudou nas versões lançadas do WorthTrail para iPhone, iPad e Mac.",
+    "lead": "Explore as atualizações recentes e marcos anteriores. Cada entrada apresenta as plataformas e a data indicadas na App Store. <a href=\"https://apps.apple.com/app/id6777620163\">Histórico de versões Apple</a>.",
     "sections": [
       {
         "id": "v1-4-69",
-        "body": "<ul><li>A seleção do âmbito de análise do desempenho foi simplificada.</li><li>Reordene os módulos de desempenho no fim da página.</li><li>Foram revistas as traduções em alemão, coreano, norueguês, dinamarquês, sueco e neerlandês.</li><li>Os exemplos de importação CSV usam a moeda da sua região.</li><li>A pré-visualização da importação segue os formatos locais de números e moedas.</li><li>As percentagens e os pontos percentuais seguem o formato local.</li><li>Corrigido o código de moeda duplicado no detalhe das dívidas.</li><li>Corrigida a etiqueta de unidades nos detalhes dos investimentos periódicos.</li></ul>"
+        "body": "<ul><li>Simplificação do seletor de âmbito na página Desempenho.</li><li>Reordene os módulos de Desempenho a partir da parte inferior da página.</li><li>Traduções aperfeiçoadas em alemão, coreano, norueguês, dinamarquês, sueco e neerlandês.</li><li>Os exemplos de importação CSV utilizam agora a moeda da sua região.</li><li>As pré-visualizações de importação seguem os formatos locais de números e moedas.</li><li>As percentagens e pontos percentuais seguem os formatos locais.</li><li>Correção de códigos de moeda duplicados nos detalhes de passivos.</li><li>Correção da etiqueta de unidades nos detalhes de investimento recorrente.</li></ul>"
       },
       {
         "id": "v1-4-68",
-        "body": "<ul><li>Consulte a distribuição dos ativos e a sua evolução por moeda.</li><li>Filtre ativos, desempenho e histórico de transações por moeda.</li><li>Melhorias nas traduções e na terminologia financeira em vários idiomas.</li><li>Corrigido o breve recarregamento ao iniciar do histórico de ativos com preços manuais.</li></ul><p><a href=\"/pt-pt/guides/investment-performance/\">Leia o guia de desempenho</a>.</p>"
+        "body": "<ul><li>Consulte a alocação de ativos e o respetivo histórico por moeda.</li><li>Filtre por moeda em Ativos, Desempenho e histórico de transações.</li><li>Traduções e terminologia financeira melhoradas em vários idiomas.</li><li>Correção de um breve recarregamento ao iniciar o histórico de ativos avaliados manualmente.</li></ul><p><a href=\"/pt-pt/guides/investment-performance/\">Ler o guia de rentabilidade</a>.</p>"
       },
       {
         "id": "v1-4-67",
-        "body": "<ul><li>Registe rendimentos recebidos sob a forma de unidades adicionais.</li><li>Registe comissões ao fechar posições, incluindo fechos em lote e vencimentos de opções.</li><li>Os agentes de IA podem editar registos de fecho e registar comissões por vencimento de opções.</li><li>Foram corrigidas as caixas de diálogo de cópia encriptada e é apresentado o progresso da exportação e do restauro.</li><li>Foi corrigida a reconstrução desnecessária do histórico ao abrir a app.</li></ul>"
+        "body": "<ul><li>Registe recompensas recebidas como unidades adicionais nas suas posições.</li><li>Registe comissões ao encerrar posições, incluindo encerramentos em lote e vencimentos de opções.</li><li>Os agentes de IA podem editar registos de encerramento e registar comissões de vencimento de opções.</li><li>As janelas de cópia de segurança encriptada voltaram a funcionar e mostram o progresso de exportação e restauro.</li><li>Eliminação de reconstruções desnecessárias do histórico no arranque.</li></ul>"
       },
       {
         "id": "v1-4-66",
-        "body": "<ul><li>A app abre mais depressa.</li><li>Animações mais fluidas ao abrir o resumo.</li><li>A app responde melhor ao carregar e guardar dados.</li></ul>"
+        "body": "<ul><li>Arranque mais rápido ao abrir a aplicação.</li><li>Animações de entrada mais fluidas no Painel.</li><li>A aplicação mantém-se mais reativa ao carregar e guardar dados.</li></ul>"
       },
       {
         "id": "v1-4-65",
-        "body": "<p>A rede local em primeiro plano Acesso de agentes chegou às iPhone e iPad. Importação em lote ganhou um ponto de entrada de Agente AI. O Mac mantém a sua ligação de loopback. <a href=\"/pt-pt/mcp/\">Compare a configuração e as permissões do dispositivo</a>.</p>"
+        "body": "<p>Chegou o Acesso de agentes em rede local em primeiro plano ao iPhone e iPad. A Importação em lote ganhou um ponto de entrada para Agente IA, enquanto o Mac mantém a ligação loopback. <a href=\"/pt-pt/mcp/\">Comparar configuração e permissões por dispositivo</a>.</p>"
       },
       {
         "id": "v1-4-64",
-        "body": "<p>O conjunto de ferramentas lançado inclui lotes de transações mistas nativas com uma visualização e confirmação. As taxas de negociação e FX e os registos do ciclo de vida das opções são suportados. <a href=\"/pt-pt/mcp/tools/transactions/#record_batch_transactions\">Ver esquema de transação em lote</a>.</p>"
+        "body": "<p>O conjunto de ferramentas publicado inclui lotes nativos de transações mistas com uma única pré-visualização e confirmação. Suporta comissões de negociação e câmbio e registos do ciclo de vida de opções. <a href=\"/pt-pt/mcp/tools/transactions/#record_batch_transactions\">Ver o esquema de transações em lote</a>.</p>"
       },
       {
         "id": "v1-4-57",
-        "body": "<p>Reconhecimento de captura de ecrã no dispositivo e CSV mapeado em colunas importam coleções de abertura adicionadas em massa. <a href=\"/pt-pt/guides/bulk-investment-transactions/\">Escolha o fluxo de trabalho para o seu ficheiro</a>.</p>"
+        "body": "<p>O reconhecimento local de capturas de ecrã no dispositivo e a importação CSV com mapeamento de colunas permitiram adicionar posições iniciais em lote. <a href=\"/pt-pt/guides/bulk-investment-transactions/\">Escolher o fluxo certo para o seu ficheiro</a>.</p>"
       },
       {
         "id": "v1-4-46",
-        "body": "<p>Foi adicionada uma curva de ganhos cumulativos. Os agentes locais obtiveram acesso ao histórico diário, às participações e aos registos de transações.</p>"
+        "body": "<p>Adição da curva de ganhos acumulados. Os agentes locais passaram a aceder ao histórico diário, às posições e aos registos de transações.</p>"
       },
       {
         "id": "v1-4-31",
-        "body": "<p>A primeira versão do Mac enviou consultas de portfólio local e gravações autorizadas de livros de registo em conjunto. A gravação exigia uma chave separada, uma pré-visualização e um código de confirmação. O ecrã iPhone contemporâneo explicava a configuração do Mac. O servidor móvel seguiu em 1.4.65. <a href=\"/pt-pt/mcp/#security\">Leia sobre o acesso e a confirmação</a>.</p><p>As notas de versão de outubro 6, 2026 iPhone introduziram a funcionalidade Mac para os utilizadores iPhone. Esta data identifica o lançamento iPhone.</p><p><a href=\"https://apps.apple.com/de/app/worthtrail-verm%C3%B6gen-schulden/id6777620163?platform=mac\">Histórico de versões da Mac App Store alemã</a></p>"
+        "body": "<p>A primeira versão para Mac lançou em conjunto consultas locais de carteira e escritas autorizadas no registo. O registo exigia um interruptor separado, pré-visualização e código de confirmação. O ecrã do iPhone da altura explicava a configuração no Mac; o servidor móvel chegou na 1.4.65. <a href=\"/pt-pt/mcp/#security\">Ler sobre acesso e confirmação</a>.</p><p>As notas de lançamento do iPhone de 6 de outubro de 2026 apresentaram a funcionalidade do Mac aos utilizadores de iPhone; essa data identifica o lançamento do iPhone.</p><p><a href=\"https://apps.apple.com/de/app/worthtrail-verm%C3%B6gen-schulden/id6777620163?platform=mac\">Histórico de versões na Mac App Store alemã</a></p>"
       }
     ],
     "faq": [],

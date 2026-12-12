@@ -73,8 +73,8 @@
     "screens_lead": "Riktiga iOS-skärmar från WorthTrail — ren typografi, tydliga siffror och noll reklam.",
     "screens": [
       {
-        "alt": "WorthTrail P&L-kalender med daglig, månatlig och årlig avkastning",
-        "title": "Prestanda & P&L-kalender",
+        "alt": "WorthTrail Resultatkalender med daglig, månatlig och årlig avkastning",
+        "title": "Prestanda & Resultatkalender",
         "desc": "Daglig, veckovis, månatlig och årlig vinst/förlust, anskaffningsvärde och nedgångar på en tidslinje."
       },
       {
@@ -126,7 +126,7 @@
       {
         "tag": "Gratis",
         "unit": "",
-        "desc": "Upp till __FACT_FREE_LIMIT__ poster (tillgångar, kontantkonton och skulder totalt). Alla funktioner upplåsta utan provperiodsfällor."
+        "desc": "Upp till __FACT_FREE_LIMIT__ poster (tillgångar, likvidkonton och skulder totalt). Alla funktioner upplåsta utan provperiodsfällor."
       },
       {
         "tag": "Pro-prenumeration",
@@ -496,7 +496,7 @@
     "read_items_html": [
       "Aktuell nettoförmögenhet, totala tillgångar, skulder, anskaffningsvärde och dagens förändring (<code>get_net_worth</code>)",
       "Öppna positioner per kategori eller valuta: aktier, ETF:er, krypto, optioner, bundet sparande och manuella tillgångar (<code>list_positions</code>, <code>list_liabilities</code>)",
-      "Historiska ögonblicksbilder och daglig uppdelning per innehav (<code>get_snapshots</code>, <code>get_snapshot_detail</code>)",
+      "Historiska snapshots och daglig uppdelning per innehav (<code>get_snapshots</code>, <code>get_snapshot_detail</code>)",
       "Periodprestanda, pengar-viktade avkastningskurvor och daglig vinst per innehav (<code>get_performance</code>, <code>get_daily_earnings</code>)",
       "Utdelningar, sparplaner, transaktionshistorik och FIRE-prognoser"
     ],
@@ -618,7 +618,7 @@
           "Registrera köp, sälj eller justeringar med kurs och datum så förblir historiska antal och anskaffningsvärde korrekta.",
           "Använd <strong>massimport</strong> från CSV-filer eller skärmbilder från din mäklare (OCR körs helt lokalt på enheten).",
           "Använd <strong>Split</strong> på en tillgång för att justera historiska antal och anskaffningsvärde efter aktiesplit.",
-          "Historiska ögonblicksbilder bygger din nettoförmögenhetskurva och P&amp;L-kalender och ingår i iCloud och lokala säkerhetskopior."
+          "Historiska snapshots bygger din nettoförmögenhetskurva och P&amp;L-kalender och ingår i iCloud och lokala säkerhetskopior."
         ]
       },
       {
@@ -720,7 +720,7 @@
       {
         "title": "Data som lagras på din enhet",
         "paragraphs_html": [
-          "WorthTrail lagrar tillgångar, antal, anskaffningsvärde, skulder, positionsjusteringar, utdelningar, sparplaner, taggar, anteckningar, inställningar och historiska ögonblicksbilder lokalt på din enhet med Apple SwiftData.",
+          "WorthTrail lagrar tillgångar, antal, anskaffningsvärde, skulder, positionsjusteringar, utdelningar, sparplaner, taggar, anteckningar, inställningar och historiska snapshots lokalt på din enhet med Apple SwiftData.",
           "Utvecklaren driver ingen server som tar emot, lagrar eller ser din portfölj, och WorthTrail kräver inget användarkonto."
         ]
       },

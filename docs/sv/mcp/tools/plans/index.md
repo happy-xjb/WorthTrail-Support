@@ -1,8 +1,8 @@
 [HTML](https://worthtrail.app/sv/mcp/tools/plans/)
 
-# Skulder, fasträntekonton och återkommande planer
+# Skulder, fasträntekonton och regelbundna planer
 
-Skulder, fasträntekonton och återkommande planer. Behörigheter, parametrar, resultat och exempel på anrop. Kontrollerat för v1.4.69. Läs om [behörigheter, svar, fel och nya försök](https://worthtrail.app/sv/mcp/tools/#protocol).
+Skulder, fasträntekonton och regelbundna planer: behörigheter, parametrar, resultat och exempelanrop. Verifierad mot v1.4.69. Läs de [gemensamma reglerna för behörigheter, svar, fel och omförsök](https://worthtrail.app/sv/mcp/tools/#protocol).
 
 ## Verktyg på den här sidan
 
@@ -25,23 +25,23 @@ Skulder, fasträntekonton och återkommande planer. Behörigheter, parametrar, r
 
 ## `add_liability`
 
-Skrivning · tillåt registrering och bekräfta förhandsvisningen
+Skrivning · tillåt registrering och bekräfta förhandsgranskningen
 
-Det här verktyget visar en förhandsgranskning innan det registrerar följande förändring: skapa en skuld vid ingående balans och valuta.
+Förhandsgranskar skapande av en skuld med ingående saldo och valuta.
 
-Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfält (i förekommande fall) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `balance` | number Obligatoriskt | Skuldbelopp (0 är tillåtet för ett betalt kreditkort eller kredit). minimum = 0 |
-| `currency` | string Obligatoriskt | ISO valutakod. |
-| `name` | string Obligatoriskt | Ansvarsnamn. maxLength = 100 / minLength = 1 |
-| `date` | string Valfritt | När det hände: ISO 8601 (lokal tid om ingen offset), eller YYYY-MM-DD för middag den dagen. Standard till nu. Kan inte vara i framtiden. |
-| `notes` | string Valfritt | Valfria anteckningar visas i WorthTrail. maxLength = 500 |
-| `tags` | object Valfritt | Valfria taggar som {"tag group": "tag"}, efter namn eller id från list_tags; null rensar en grupp och utelämnade grupper behåller sin tagg. En grupp eller tagg som inte finns ännu skapas först med save_tag_group. additionalProperties = {"type": ["string", "null"]} |
-| `confirmation` | string Valfritt | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
+| `balance` | number Obligatorisk | Skuldbelopp (0 är tillåtet för ett betalt kreditkort eller kredit). minimum = 0 |
+| `currency` | string Obligatorisk | ISO valutakod. |
+| `name` | string Obligatorisk | Namn på skuld. maxLength = 100 / minLength = 1 |
+| `date` | string Valfri | Tidpunkt: ISO 8601 (lokal tid utan tidszonsförskjutning) eller YYYY-MM-DD för kl. 12:00 den dagen. Standard är nu. Får inte ligga i framtiden. |
+| `notes` | string Valfri | Valfria anteckningar visas i WorthTrail. maxLength = 500 |
+| `tags` | object Valfri | Valfria taggar som {"tag group": "tag"}, efter namn eller id från list_tags; null rensar en grupp och utelämnade grupper behåller sin tagg. En grupp eller tagg som inte finns ännu skapas först med save_tag_group. additionalProperties = {"type": ["string", "null"]} |
+| `confirmation` | string Valfri | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -56,18 +56,18 @@ Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `
 
 ## `delete_liability`
 
-Skrivning · tillåt registrering och bekräfta förhandsvisningen
+Skrivning · tillåt registrering och bekräfta förhandsgranskningen
 
-Det här verktyget visar en förhandsgranskning innan det registrerar följande förändring: permanent radering av en skuld, dess transaktionshistorik och automatisk återbetalningsplan.
+Förhandsgranskar permanent radering av en skuld, dess historik och automatiska amorteringsplan.
 
-Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfält (i förekommande fall) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `liability_id` | string Obligatoriskt | Från list_liabilities. |
-| `confirmation` | string Valfritt | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
+| `liability_id` | string Obligatorisk | Från list_liabilities. |
+| `confirmation` | string Valfri | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -80,18 +80,18 @@ Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `
 
 ## `list_liability_transactions`
 
-Läsning · aktivera agentåtkomst och lås upp appen
+Läsning · Agentåtkomst aktiverad och appen upplåst
 
-Svaret innehåller skuldsaldo och register för återbetalningar, höjningar och korrigeringar.
+Returnerar skuldsaldot samt poster för amorteringar, ökningar och korrigeringar.
 
-Resultatfält (i tillämpliga fall) · `liability` · `balance` · `state` · `transactions`
+Resultatfält (i förekommande fall) · `liability` · `balance` · `state` · `transactions`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `liability_id` | string Obligatoriskt | Från list_liabilities. |
-| `limit` | integer Valfritt | Standard är 50. maximum = 500 / minimum = 1 |
+| `liability_id` | string Obligatorisk | Från list_liabilities. |
+| `limit` | integer Valfri | Standard är 50. maximum = 500 / minimum = 1 |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -104,22 +104,22 @@ Resultatfält (i tillämpliga fall) · `liability` · `balance` · `state` · `t
 
 ## `list_plan_occurrences`
 
-Läsning · aktivera agentåtkomst och lås upp appen
+Läsning · Agentåtkomst aktiverad och appen upplåst
 
-Svaret innehåller sökta förekomster av investerings- och återbetalningsplaner.
+Returnerar sidindelade körningar av investerings- och amorteringsplaner.
 
-Resultatfält (i tillämpliga fall) · `runs` · `next_offset`
+Resultatfält (i förekommande fall) · `runs` · `next_offset`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `end_date` | string Valfritt | Förfaller denna dag eller före. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
-| `limit` | integer Valfritt | Standard är 200. maximum = 5000 / minimum = 1 |
-| `offset` | integer Valfritt | Rader att hoppa över, för nästa sida. Standard är 0. minimum = 0 |
-| `plan_id` | string Valfritt | Endast den här planen gäller från list_recurring_plans. |
-| `plan_kind` | string Valfritt |  investment · repayment |
-| `start_date` | string Valfritt | Förfaller denna dag eller senare. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `end_date` | string Valfri | Förfaller denna dag eller före. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `limit` | integer Valfri | Standard är 200. maximum = 5000 / minimum = 1 |
+| `offset` | integer Valfri | Rader att hoppa över, för nästa sida. Standard är 0. minimum = 0 |
+| `plan_id` | string Valfri | Endast den här planen gäller från list_recurring_plans. |
+| `plan_kind` | string Valfri |  investment · repayment |
+| `start_date` | string Valfri | Förfaller denna dag eller senare. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -132,17 +132,17 @@ Resultatfält (i tillämpliga fall) · `runs` · `next_offset`
 
 ## `list_recurring_plans`
 
-Läsning · aktivera agentåtkomst och lås upp appen
+Läsning · Agentåtkomst aktiverad och appen upplåst
 
-Svaret innehåller investerings- och återbetalningsplaner, eventuellt inklusive avslutade planer.
+Listar investerings- och amorteringsplaner, valfritt inklusive avslutade planer.
 
-Resultatfält (i tillämpliga fall) · `plans`
+Resultatfält (i förekommande fall) · `plans`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `include_ended` | boolean Valfritt | Lista också avslutade planer. Standard är false. |
+| `include_ended` | boolean Valfri | Lista också avslutade planer. Standard är false. |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -155,19 +155,19 @@ Resultatfält (i tillämpliga fall) · `plans`
 
 ## `list_term_deposit_events`
 
-Läsning · aktivera agentåtkomst och lås upp appen
+Läsning · Agentåtkomst aktiverad och appen upplåst
 
-Svaret innehåller sökta insättningslivscykelhändelser inklusive ränta och avveckling.
+Returnerar sidindelade livscykelhändelser för ett fasträntekonto inklusive ränta och avveckling.
 
-Resultatfält (i tillämpliga fall) · `events` · `next_offset`
+Resultatfält (i förekommande fall) · `events` · `next_offset`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `asset_id` | string Valfritt | Endast denna insättnings händelser. |
-| `limit` | integer Valfritt | Standard är 200. maximum = 5000 / minimum = 1 |
-| `offset` | integer Valfritt | Rader att hoppa över, för nästa sida. Standard är 0. minimum = 0 |
+| `asset_id` | string Valfri | Endast denna insättnings händelser. |
+| `limit` | integer Valfri | Standard är 200. maximum = 5000 / minimum = 1 |
+| `offset` | integer Valfri | Rader att hoppa över, för nästa sida. Standard är 0. minimum = 0 |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -180,17 +180,17 @@ Resultatfält (i tillämpliga fall) · `events` · `next_offset`
 
 ## `list_term_deposits`
 
-Läsning · aktivera agentåtkomst och lås upp appen
+Läsning · Agentåtkomst aktiverad och appen upplåst
 
-Svaret innehåller tidsbundna insättningar, kapitalbelopp, räntor, löptid och avvecklingsdetaljer.
+Listar fasträntekonton med kapitalbelopp, ränta, förfallodag och avvecklingsuppgifter.
 
-Resultatfält (i tillämpliga fall) · `term_deposits`
+Resultatfält (i förekommande fall) · `term_deposits`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `include_closed` | boolean Valfritt | Lista även förfallna, uttagna och förnyade insättningar. Standard är false. |
+| `include_closed` | boolean Valfri | Lista även förfallna, uttagna och förnyade insättningar. Standard är false. |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -201,33 +201,33 @@ Resultatfält (i tillämpliga fall) · `term_deposits`
 
 ## `open_term_deposit`
 
-Skrivning · tillåt registrering och bekräfta förhandsvisningen
+Skrivning · tillåt registrering och bekräfta förhandsgranskningen
 
-Det här verktyget visar en förhandsgranskning innan det registrerar följande förändring: öppnar en tidsinsättning. Ange en löptid eller ett förfallodatum och en bråkdel av årstakten.
+Förhandsgranskar öppning av ett fasträntekonto. Ange löptid eller förfallodag och årsränta som decimaltal.
 
-Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfält (i förekommande fall) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `annual_rate` | number Obligatoriskt | Nominell årlig ränta som en bråkdel: 0.0215 är 2.15%. maximum = 1 / minimum = 0 |
-| `currency` | string Obligatoriskt | ISO valutakod. |
-| `name` | string Obligatoriskt | Produktnamn. maxLength = 100 / minLength = 1 |
-| `principal` | number Obligatoriskt |  exclusiveMinimum = 0 |
-| `at_maturity` | string Valfritt | Standardinställningen är confirm_manually: WorthTrail ber användaren att bekräfta beloppet. confirm_manually · pay_out_automatically · renew_automatically |
-| `cash_account_id` | string Valfritt | Valfritt kassakonto huvudmannen kommer från. |
-| `institution` | string Valfritt | Valfri bank eller leverantör. maxLength = 100 |
-| `interest_destination` | string Valfritt | Välj var räntebetalningen krediteras. För cash_account, ange payout_cash_account_id. Standard är add_to_deposit. add_to_deposit · cash_account · external |
-| `interest_frequency` | string Valfritt | Standard är at_maturity. at_maturity · monthly · quarterly · semiannual · annual |
-| `maturity_date` | string Valfritt |  pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
-| `notes` | string Valfritt | Valfria anteckningar visas i WorthTrail. maxLength = 500 |
-| `payout_cash_account_id` | string Valfritt | Kontantkonto som får ränta och utbetalningen vid förfall. |
-| `start_date` | string Valfritt | YYYY-MM-DD; standard till idag. Kan inte vara i framtiden. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
-| `tags` | object Valfritt | Valfria taggar som {"tag group": "tag"}, efter namn eller id från list_tags; null rensar en grupp och utelämnade grupper behåller sin tagg. En grupp eller tagg som inte finns ännu skapas först med save_tag_group. additionalProperties = {"type": ["string", "null"]} |
-| `term_days` | integer Valfritt |  maximum = 18250 / minimum = 1 |
-| `term_months` | integer Valfritt |  maximum = 600 / minimum = 1 |
-| `confirmation` | string Valfritt | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
+| `annual_rate` | number Obligatorisk | Nominell årlig ränta som en bråkdel: 0.0215 är 2.15%. maximum = 1 / minimum = 0 |
+| `currency` | string Obligatorisk | ISO valutakod. |
+| `name` | string Obligatorisk | Produktnamn. maxLength = 100 / minLength = 1 |
+| `principal` | number Obligatorisk |  exclusiveMinimum = 0 |
+| `at_maturity` | string Valfri | Standardinställningen är confirm_manually: WorthTrail ber användaren att bekräfta beloppet. confirm_manually · pay_out_automatically · renew_automatically |
+| `cash_account_id` | string Valfri | Valfritt kassakonto huvudmannen kommer från. |
+| `institution` | string Valfri | Valfri bank eller leverantör. maxLength = 100 |
+| `interest_destination` | string Valfri | Välj var räntebetalningen krediteras. För cash_account, ange payout_cash_account_id. Standard är add_to_deposit. add_to_deposit · cash_account · external |
+| `interest_frequency` | string Valfri | Standard är at_maturity. at_maturity · monthly · quarterly · semiannual · annual |
+| `maturity_date` | string Valfri |  pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `notes` | string Valfri | Valfria anteckningar visas i WorthTrail. maxLength = 500 |
+| `payout_cash_account_id` | string Valfri | Likvidkonto som får ränta och utbetalningen vid förfall. |
+| `start_date` | string Valfri | YYYY-MM-DD; standard till idag. Kan inte vara i framtiden. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `tags` | object Valfri | Valfria taggar som {"tag group": "tag"}, efter namn eller id från list_tags; null rensar en grupp och utelämnade grupper behåller sin tagg. En grupp eller tagg som inte finns ännu skapas först med save_tag_group. additionalProperties = {"type": ["string", "null"]} |
+| `term_days` | integer Valfri |  maximum = 18250 / minimum = 1 |
+| `term_months` | integer Valfri |  maximum = 600 / minimum = 1 |
+| `confirmation` | string Valfri | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -244,21 +244,21 @@ Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `
 
 ## `record_liability_increase`
 
-Skrivning · tillåt registrering och bekräfta förhandsvisningen
+Skrivning · tillåt registrering och bekräfta förhandsgranskningen
 
-Det här verktyget visar en förhandsgranskning innan det registrerar följande förändring: att öka en befintlig skuld med ett positivt belopp.
+Förhandsgranskar ökning av en befintlig skuld med ett positivt belopp.
 
-Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfält (i förekommande fall) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `amount` | number Obligatoriskt | Belopp som lagts till skulden. exclusiveMinimum = 0 |
-| `liability_id` | string Obligatoriskt | En aktiv skuld, från list_liabilities. |
-| `date` | string Valfritt | När det hände: ISO 8601 (lokal tid om ingen offset), eller YYYY-MM-DD för middag den dagen. Standard till nu. Kan inte vara i framtiden. |
-| `note` | string Valfritt | Valfri anteckning visas i WorthTrail. maxLength = 500 |
-| `confirmation` | string Valfritt | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
+| `amount` | number Obligatorisk | Belopp som lagts till skulden. exclusiveMinimum = 0 |
+| `liability_id` | string Obligatorisk | En aktiv skuld från list_liabilities. |
+| `date` | string Valfri | Tidpunkt: ISO 8601 (lokal tid utan tidszonsförskjutning) eller YYYY-MM-DD för kl. 12:00 den dagen. Standard är nu. Får inte ligga i framtiden. |
+| `note` | string Valfri | Valfri anteckning visas i WorthTrail. maxLength = 500 |
+| `confirmation` | string Valfri | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -272,22 +272,22 @@ Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `
 
 ## `record_liability_repayment`
 
-Skrivning · tillåt registrering och bekräfta förhandsvisningen
+Skrivning · tillåt registrering och bekräfta förhandsgranskningen
 
-Det här verktyget visar en förhandsgranskning innan det registrerar följande förändring: en återbetalning och valfri finansiering från ett kontantkonto.
+Förhandsgranskar en amortering, valfritt finansierad från ett likvidkonto.
 
-Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfält (i förekommande fall) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `amount` | number Obligatoriskt | Återbetalat belopp; inte mer än vad som är skyldigt. exclusiveMinimum = 0 |
-| `liability_id` | string Obligatoriskt | En aktiv skuld, från list_liabilities. |
-| `cash_account_id` | string Valfritt | Valfritt kassakonto återbetalningen kommer från. |
-| `date` | string Valfritt | När det hände: ISO 8601 (lokal tid om ingen offset), eller YYYY-MM-DD för middag den dagen. Standard till nu. Kan inte vara i framtiden. |
-| `note` | string Valfritt | Valfri anteckning visas i WorthTrail. maxLength = 500 |
-| `confirmation` | string Valfritt | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
+| `amount` | number Obligatorisk | Återbetalat belopp; inte mer än vad som är skyldigt. exclusiveMinimum = 0 |
+| `liability_id` | string Obligatorisk | En aktiv skuld från list_liabilities. |
+| `cash_account_id` | string Valfri | Valfritt kassakonto återbetalningen kommer från. |
+| `date` | string Valfri | Tidpunkt: ISO 8601 (lokal tid utan tidszonsförskjutning) eller YYYY-MM-DD för kl. 12:00 den dagen. Standard är nu. Får inte ligga i framtiden. |
+| `note` | string Valfri | Valfri anteckning visas i WorthTrail. maxLength = 500 |
+| `confirmation` | string Valfri | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -301,29 +301,29 @@ Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `
 
 ## `save_investment_plan`
 
-Skrivning · tillåt registrering och bekräfta förhandsvisningen
+Skrivning · tillåt registrering och bekräfta förhandsgranskningen
 
-Det här verktyget visar en förhandsgranskning innan det registrerar följande förändring: en ny eller uppdaterad investeringsplan. Nya planer kräver investeringspositionen och ett belopp eller kvantitet.
+Förhandsgranskar en ny eller uppdaterad investeringsplan. Nya planer kräver innehav samt belopp eller antal.
 
-Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfält (i förekommande fall) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `amount` | number Valfritt | Pengar per köp, eller enheter med fixed_quantity. Krävs för en ny plan. exclusiveMinimum = 0 |
-| `amount_mode` | string Valfritt | Investera en fast summa pengar (standard) eller köp ett fast antal enheter. fixed_amount · fixed_quantity |
-| `asset_id` | string Valfritt | Positionen att köpa, från list_positions. Krävs för en ny plan. |
-| `cash_account_id` | string Valfritt | Valfritt kontantkonto i samma valuta som betalar; null tar bort det vid redigering. |
-| `day_of_month` | integer Valfritt | För månatlig; en kortare månad använder sin sista dag. Förinställer startdatumets dag. maximum = 31 / minimum = 1 |
-| `end_date` | string | null Valfritt | Valfri sista dag, YYYY-MM-DD; null tar bort det vid redigering. |
-| `fixed_price` | number Valfritt | Köp till detta pris varje gång istället för marknadspriset. Krävs för manuellt värderade tillgångar. exclusiveMinimum = 0 |
-| `frequency` | string Valfritt | Krävs för en ny plan. daily · weekly · biweekly · monthly |
-| `plan_id` | string Valfritt | Valfri plan för redigering, från list_recurring_plans. |
-| `start_date` | string Valfritt | Första dagen, YYYY-MM-DD; idag eller senare. Standard till idag för en ny plan. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
-| `time` | string Valfritt | Lokal tid HH:mm. Standard är 09:00. pattern = "^\\d{2}:\\d{2}$" |
-| `weekday` | integer Valfritt | 1 är söndag … 7 är lördag, för varje vecka och varannan vecka. Förinställer startdatumets veckodag. maximum = 7 / minimum = 1 |
-| `confirmation` | string Valfritt | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
+| `amount` | number Valfri | Pengar per köp, eller enheter med fixed_quantity. Krävs för en ny plan. exclusiveMinimum = 0 |
+| `amount_mode` | string Valfri | Investera en fast summa pengar (standard) eller köp ett fast antal enheter. fixed_amount · fixed_quantity |
+| `asset_id` | string Valfri | Positionen att köpa, från list_positions. Krävs för en ny plan. |
+| `cash_account_id` | string Valfri | Valfritt likvidkonto i samma valuta som betalar; null tar bort det vid redigering. |
+| `day_of_month` | integer Valfri | För månatlig; en kortare månad använder sin sista dag. Förinställer startdatumets dag. maximum = 31 / minimum = 1 |
+| `end_date` | string | null Valfri | Valfri sista dag, YYYY-MM-DD; null tar bort det vid redigering. |
+| `fixed_price` | number Valfri | Köp till detta pris varje gång istället för marknadspriset. Krävs för manuellt värderade tillgångar. exclusiveMinimum = 0 |
+| `frequency` | string Valfri | Krävs för en ny plan. daily · weekly · biweekly · monthly |
+| `plan_id` | string Valfri | Valfri plan för redigering, från list_recurring_plans. |
+| `start_date` | string Valfri | Första dagen, YYYY-MM-DD; idag eller senare. Standard till idag för en ny plan. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `time` | string Valfri | Lokal tid HH:mm. Standard är 09:00. pattern = "^\\d{2}:\\d{2}$" |
+| `weekday` | integer Valfri | 1 är söndag … 7 är lördag, för varje vecka och varannan vecka. Förinställer startdatumets veckodag. maximum = 7 / minimum = 1 |
+| `confirmation` | string Valfri | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -338,28 +338,28 @@ Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `
 
 ## `save_repayment_plan`
 
-Skrivning · tillåt registrering och bekräfta förhandsvisningen
+Skrivning · tillåt registrering och bekräfta förhandsgranskningen
 
-Det här verktyget visar en förhandsgranskning innan det registrerar följande förändring: en ny eller uppdaterad återbetalningsplan. Nya planer kräver en skuld och ett belopp.
+Förhandsgranskar en ny eller uppdaterad amorteringsplan. Nya planer kräver skuld och belopp.
 
-Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfält (i förekommande fall) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `allows_negative_cash` | boolean Valfritt | Fortsätt betala när kontantkontot skulle gå under noll. Standard är false. |
-| `amount` | number Valfritt | Belopp som återbetalas varje gång. Krävs för en ny plan. exclusiveMinimum = 0 |
-| `cash_account_id` | string Valfritt | Valfritt kontantkonto i samma valuta som betalar; null tar bort det vid redigering. |
-| `day_of_month` | integer Valfritt | För månatlig; en kortare månad använder sin sista dag. Förinställer startdatumets dag. maximum = 31 / minimum = 1 |
-| `end_date` | string | null Valfritt | Valfri sista dag, YYYY-MM-DD; null tar bort det vid redigering. |
-| `frequency` | string Valfritt | Krävs för en ny plan. daily · weekly · biweekly · monthly |
-| `liability_id` | string Valfritt | Från list_liabilities. Krävs för en ny plan. |
-| `plan_id` | string Valfritt | Valfri plan för redigering, från list_recurring_plans. |
-| `start_date` | string Valfritt | Första dagen, YYYY-MM-DD; idag eller senare. Standard till idag för en ny plan. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
-| `time` | string Valfritt | Lokal tid HH:mm. Standard är 09:00. pattern = "^\\d{2}:\\d{2}$" |
-| `weekday` | integer Valfritt | 1 är söndag … 7 är lördag, för varje vecka och varannan vecka. Förinställer startdatumets veckodag. maximum = 7 / minimum = 1 |
-| `confirmation` | string Valfritt | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
+| `allows_negative_cash` | boolean Valfri | Fortsätt betala när likvidkontot skulle gå under noll. Standard är false. |
+| `amount` | number Valfri | Belopp som återbetalas varje gång. Krävs för en ny plan. exclusiveMinimum = 0 |
+| `cash_account_id` | string Valfri | Valfritt likvidkonto i samma valuta som betalar; null tar bort det vid redigering. |
+| `day_of_month` | integer Valfri | För månatlig; en kortare månad använder sin sista dag. Förinställer startdatumets dag. maximum = 31 / minimum = 1 |
+| `end_date` | string | null Valfri | Valfri sista dag, YYYY-MM-DD; null tar bort det vid redigering. |
+| `frequency` | string Valfri | Krävs för en ny plan. daily · weekly · biweekly · monthly |
+| `liability_id` | string Valfri | Från list_liabilities. Krävs för en ny plan. |
+| `plan_id` | string Valfri | Valfri plan för redigering, från list_recurring_plans. |
+| `start_date` | string Valfri | Första dagen, YYYY-MM-DD; idag eller senare. Standard till idag för en ny plan. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `time` | string Valfri | Lokal tid HH:mm. Standard är 09:00. pattern = "^\\d{2}:\\d{2}$" |
+| `weekday` | integer Valfri | 1 är söndag … 7 är lördag, för varje vecka och varannan vecka. Förinställer startdatumets veckodag. maximum = 7 / minimum = 1 |
+| `confirmation` | string Valfri | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -374,21 +374,21 @@ Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `
 
 ## `set_liability_balance`
 
-Skrivning · tillåt registrering och bekräfta förhandsvisningen
+Skrivning · tillåt registrering och bekräfta förhandsgranskningen
 
-Det här verktyget visar en förhandsgranskning innan det registrerar följande förändring: en korrigering av det faktiska skulden.
+Förhandsgranskar en korrigering av det faktiskt skyldiga saldot.
 
-Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfält (i förekommande fall) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `balance` | number Obligatoriskt | Beloppet som var skyldigt det datumet. minimum = 0 |
-| `liability_id` | string Obligatoriskt | Från list_liabilities. |
-| `date` | string Valfritt | När det hände: ISO 8601 (lokal tid om ingen offset), eller YYYY-MM-DD för middag den dagen. Standard till nu. Kan inte vara i framtiden. |
-| `note` | string Valfritt | Valfri anteckning visas i WorthTrail. maxLength = 500 |
-| `confirmation` | string Valfritt | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
+| `balance` | number Obligatorisk | Beloppet som var skyldigt det datumet. minimum = 0 |
+| `liability_id` | string Obligatorisk | Från list_liabilities. |
+| `date` | string Valfri | Tidpunkt: ISO 8601 (lokal tid utan tidszonsförskjutning) eller YYYY-MM-DD för kl. 12:00 den dagen. Standard är nu. Får inte ligga i framtiden. |
+| `note` | string Valfri | Valfri anteckning visas i WorthTrail. maxLength = 500 |
+| `confirmation` | string Valfri | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -402,19 +402,19 @@ Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `
 
 ## `set_plan_state`
 
-Skrivning · tillåt registrering och bekräfta förhandsvisningen
+Skrivning · tillåt registrering och bekräfta förhandsgranskningen
 
-Det här verktyget visar en förhandsgranskning innan det registrerar följande förändring: pausa, återuppta eller avsluta en återkommande plan.
+Förhandsgranskar att pausa, återuppta eller avsluta en regelbunden plan.
 
-Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfält (i förekommande fall) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `plan_id` | string Obligatoriskt | Från list_recurring_plans. |
-| `state` | string Obligatoriskt |  paused · active · ended |
-| `confirmation` | string Valfritt | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
+| `plan_id` | string Obligatorisk | Från list_recurring_plans. |
+| `state` | string Obligatorisk |  paused · active · ended |
+| `confirmation` | string Valfri | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -428,26 +428,26 @@ Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `
 
 ## `settle_term_deposit`
 
-Skrivning · tillåt registrering och bekräfta förhandsvisningen
+Skrivning · tillåt registrering och bekräfta förhandsgranskningen
 
-Det här verktyget visar en förhandsgranskning innan det registrerar följande förändring: löptid eller tidigt uttag. För ett partiellt uttag, ange hur mycket kapital som ska tas ut.
+Förhandsgranskar förfall eller förtida uttag. Ett deluttag kräver kapitalbelopp.
 
-Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfält (i förekommande fall) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `asset_id` | string Obligatoriskt | Insättningen är asset_id, från list_term_deposits. |
-| `kind` | string Obligatoriskt |  maturity · full_withdrawal · partial_withdrawal |
-| `cash_account_id` | string Valfritt | Valfritt kontantkonto i samma valuta som tar emot pengarna. |
-| `date` | string Valfritt | När det hände: ISO 8601 (lokal tid om ingen offset), eller YYYY-MM-DD för middag den dagen. Standard till nu. Kan inte vara i framtiden. |
-| `fee` | number Valfritt |  minimum = 0 |
-| `interest` | number Valfritt | Räntebelopp som betalas när terminsdepositionen regleras. minimum = 0 |
-| `note` | string Valfritt | Valfri anteckning visas i WorthTrail. maxLength = 500 |
-| `penalty` | number Valfritt | Straff för förtida uttag, om någon. minimum = 0 |
-| `principal` | number Valfritt | Rektor uttagen; förinställer allt. Krävs för partial_withdrawal. exclusiveMinimum = 0 |
-| `confirmation` | string Valfritt | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
+| `asset_id` | string Obligatorisk | Insättningen är asset_id, från list_term_deposits. |
+| `kind` | string Obligatorisk |  maturity · full_withdrawal · partial_withdrawal |
+| `cash_account_id` | string Valfri | Valfritt likvidkonto i samma valuta som tar emot pengarna. |
+| `date` | string Valfri | Tidpunkt: ISO 8601 (lokal tid utan tidszonsförskjutning) eller YYYY-MM-DD för kl. 12:00 den dagen. Standard är nu. Får inte ligga i framtiden. |
+| `fee` | number Valfri |  minimum = 0 |
+| `interest` | number Valfri | Räntebelopp som betalas när terminsdepositionen regleras. minimum = 0 |
+| `note` | string Valfri | Valfri anteckning visas i WorthTrail. maxLength = 500 |
+| `penalty` | number Valfri | Straff för förtida uttag, om någon. minimum = 0 |
+| `principal` | number Valfri | Rektor uttagen; förinställer allt. Krävs för partial_withdrawal. exclusiveMinimum = 0 |
+| `confirmation` | string Valfri | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -462,22 +462,22 @@ Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `
 
 ## `update_liability`
 
-Skrivning · tillåt registrering och bekräfta förhandsvisningen
+Skrivning · tillåt registrering och bekräfta förhandsgranskningen
 
-Det här verktyget visar en förhandsgranskning innan det registrerar följande ändring: redigera en skulds namn, startdatum, anteckningar eller taggar.
+Förhandsgranskar redigering av namn, startdatum, anteckningar eller taggar för en skuld.
 
-Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfält (i förekommande fall) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `liability_id` | string Obligatoriskt | Från list_liabilities. |
-| `name` | string Valfritt | Nytt namn. maxLength = 100 / minLength = 1 |
-| `notes` | string Valfritt | Valfria anteckningar visas i WorthTrail. maxLength = 500 |
-| `start_date` | string Valfritt | Starttid för ingående balans: ISO 8601 (lokal tid utan förskjutning), eller YYYY-MM-DD för kl. Uteslut för att behålla nuvarande start. Kan inte vara senare än nu, första efterföljande inträde eller någon automatisk återbetalningsplan startar. |
-| `tags` | object Valfritt | Valfria taggar som {"tag group": "tag"}, efter namn eller id från list_tags; null rensar en grupp och utelämnade grupper behåller sin tagg. En grupp eller tagg som inte finns ännu skapas först med save_tag_group. additionalProperties = {"type": ["string", "null"]} |
-| `confirmation` | string Valfritt | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
+| `liability_id` | string Obligatorisk | Från list_liabilities. |
+| `name` | string Valfri | Nytt namn. maxLength = 100 / minLength = 1 |
+| `notes` | string Valfri | Valfria anteckningar visas i WorthTrail. maxLength = 500 |
+| `start_date` | string Valfri | Starttid för ingående balans: ISO 8601 (lokal tid utan förskjutning), eller YYYY-MM-DD för kl. Uteslut för att behålla nuvarande start. Kan inte vara senare än nu, första efterföljande inträde eller någon automatisk återbetalningsplan startar. |
+| `tags` | object Valfri | Valfria taggar som {"tag group": "tag"}, efter namn eller id från list_tags; null rensar en grupp och utelämnade grupper behåller sin tagg. En grupp eller tagg som inte finns ännu skapas först med save_tag_group. additionalProperties = {"type": ["string", "null"]} |
+| `confirmation` | string Valfri | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -491,7 +491,7 @@ Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `
 
 ## Relaterade guider
 
-- [Referens för MCP-verktyg](https://worthtrail.app/sv/mcp/tools/)
+- [WorthTrail MCP-verktygsreferens](https://worthtrail.app/sv/mcp/tools/)
 - [Se ditt innehav och registrera affärer](https://worthtrail.app/sv/mcp/)
 - [Versionshistorik](https://worthtrail.app/sv/changelog/)
 

@@ -51,7 +51,7 @@ Innehav, anskaffningsvärde, split & massimport
 - Registrera köp, sälj eller justeringar med kurs och datum så förblir historiska antal och anskaffningsvärde korrekta.
 - Använd massimport från CSV-filer eller skärmbilder från din mäklare (OCR körs helt lokalt på enheten).
 - Använd Split på en tillgång för att justera historiska antal och anskaffningsvärde efter aktiesplit.
-- Historiska ögonblicksbilder bygger din nettoförmögenhetskurva och P&L-kalender och ingår i iCloud och lokala säkerhetskopior.
+- Historiska snapshots bygger din nettoförmögenhetskurva och P&L-kalender och ingår i iCloud och lokala säkerhetskopior.
 iCloud-synk, krypterade säkerhetskopior & återställ Pro
 
 - Valfri synk använder din privata Apple CloudKit-databas — se till att samma Apple-konto är inloggat på alla enheter.
@@ -70,4 +70,4 @@ Sekretesslås, widgetar & Lokal MCP
 - [Guide för lokal MCP-server](https://worthtrail.app/sv/mcp/)
 - [Integritetspolicy](https://worthtrail.app/sv/privacy/)
 
-Uppdaterad 2026-12-09
+Uppdaterad 2026-12-12

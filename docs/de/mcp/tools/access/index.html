@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Änderungsprotokoll und Backups | WorthTrail MCP</title>
-  <meta name="description" content="Änderungsprotokoll und Backups – Berechtigungen, Parameter, Ergebnisse und Beispielaufrufe.">
+  <meta name="description" content="Änderungsprotokoll und Backups – Berechtigungen, Parameter, Rückgabewerte und Beispielaufrufe.">
   <link rel="canonical" href="https://worthtrail.app/de/mcp/tools/access/">
   <link rel="alternate" hreflang="en" href="https://worthtrail.app/mcp/tools/access/">
   <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/mcp/tools/access/">
@@ -33,7 +33,7 @@
   <meta property="og:site_name" content="WorthTrail">
   <meta property="og:locale" content="de_DE">
   <meta property="og:title" content="Änderungsprotokoll und Backups | WorthTrail MCP">
-  <meta property="og:description" content="Änderungsprotokoll und Backups – Berechtigungen, Parameter, Ergebnisse und Beispielaufrufe.">
+  <meta property="og:description" content="Änderungsprotokoll und Backups – Berechtigungen, Parameter, Rückgabewerte und Beispielaufrufe.">
   <meta property="og:url" content="https://worthtrail.app/de/mcp/tools/access/">
   <meta property="og:image" content="https://worthtrail.app/assets/share.png">
   <meta property="og:image:type" content="image/png">
@@ -42,7 +42,7 @@
   <meta property="og:image:alt" content="WorthTrail">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Änderungsprotokoll und Backups | WorthTrail MCP">
-  <meta name="twitter:description" content="Änderungsprotokoll und Backups – Berechtigungen, Parameter, Ergebnisse und Beispielaufrufe.">
+  <meta name="twitter:description" content="Änderungsprotokoll und Backups – Berechtigungen, Parameter, Rückgabewerte und Beispielaufrufe.">
   <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
   <meta name="twitter:image:alt" content="WorthTrail">
   <link rel="stylesheet" href="/assets/style.css">
@@ -52,7 +52,7 @@
     {
       "@type": "TechArticle",
       "headline": "Änderungsprotokoll und Backups",
-      "description": "Änderungsprotokoll und Backups – Berechtigungen, Parameter, Ergebnisse und Beispielaufrufe.",
+      "description": "Änderungsprotokoll und Backups – Berechtigungen, Parameter, Rückgabewerte und Beispielaufrufe.",
       "inLanguage": "de",
       "@id": "https://worthtrail.app/de/mcp/tools/access/#article",
       "mainEntityOfPage": {
@@ -85,7 +85,7 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "MCP-Werkzeugreferenz",
+          "name": "MCP-Tool-Referenz",
           "item": "https://worthtrail.app/de/mcp/tools/"
         },
         {
@@ -102,7 +102,7 @@
       "@id": "https://worthtrail.app/de/mcp/tools/access/#page",
       "url": "https://worthtrail.app/de/mcp/tools/access/",
       "name": "Änderungsprotokoll und Backups | WorthTrail MCP",
-      "description": "Änderungsprotokoll und Backups – Berechtigungen, Parameter, Ergebnisse und Beispielaufrufe.",
+      "description": "Änderungsprotokoll und Backups – Berechtigungen, Parameter, Rückgabewerte und Beispielaufrufe.",
       "inLanguage": "de",
       "isPartOf": {
         "@id": "https://worthtrail.app/#website"
@@ -195,32 +195,32 @@
       </details>
     </div>
   </header>
-<div class="container-narrow crumbs"><a href="/de/">Übersicht</a> / <a href="/de/mcp/">Lokaler MCP</a> / <a href="/de/mcp/tools/">MCP-Werkzeugreferenz</a> / <span aria-current="page">Änderungsprotokoll und Backups</span></div>
+<div class="container-narrow crumbs"><a href="/de/">Übersicht</a> / <a href="/de/mcp/">Lokaler MCP</a> / <a href="/de/mcp/tools/">MCP-Tool-Referenz</a> / <span aria-current="page">Änderungsprotokoll und Backups</span></div>
 <main>
   <header class="hero"><div class="hero-compact">
     <h1>Änderungsprotokoll und Backups</h1>
-    <p class="lead">Änderungsprotokoll und Backups – Berechtigungen, Parameter, Ergebnisse und Beispielaufrufe. Geprüft für v1.4.69. Beachten Sie die <a href="/de/mcp/tools/#protocol">Regeln zu Berechtigungen, Antworten, Fehlern und erneuten Aufrufen</a>.</p>
+    <p class="lead">Änderungsprotokoll und Backups – Berechtigungen, Parameter, Rückgabewerte und Beispielaufrufe. Geprüft für v1.4.69. Beachten Sie die <a href="/de/mcp/tools/#protocol">gemeinsamen Regeln zu Berechtigungen, Antworten, Fehlern und Wiederholungen</a>.</p>
   </div></header>
-  <div class="page-sections container-narrow"><section><h2>Werkzeuge auf dieser Seite</h2><ul class="tool-index"><li><a href="#get_backup_status"><code>get_backup_status</code></a></li><li><a href="#list_agent_changes"><code>list_agent_changes</code></a></li><li><a href="#undo_agent_change"><code>undo_agent_change</code></a></li><li><a href="#upload_backup"><code>upload_backup</code></a></li></ul></section><section id="get_backup_status" class="tool"><h2><code>get_backup_status</code></h2><p>Lesen · Agent-Zugriff aktivieren und App entsperren</p><p>Die Antwort enthält iCloud Verfügbarkeit, Backup-Zeitstempel und lokalen Änderungsstatus für die explizite Backup-Aktion.</p><p>Ergebnisfelder (sofern zutreffend) · <code>icloud_account</code> · <code>icloud_available</code> · <code>changed_since_last_upload</code></p><p>Dieses Tool benötigt keine Eingabeparameter.</p><h3>Beispielaufruf · tools/call</h3><pre><code>{
+  <div class="page-sections container-narrow"><section><h2>Tools auf dieser Seite</h2><ul class="tool-index"><li><a href="#get_backup_status"><code>get_backup_status</code></a></li><li><a href="#list_agent_changes"><code>list_agent_changes</code></a></li><li><a href="#undo_agent_change"><code>undo_agent_change</code></a></li><li><a href="#upload_backup"><code>upload_backup</code></a></li></ul></section><section id="get_backup_status" class="tool"><h2><code>get_backup_status</code></h2><p>Lesen · Agent-Zugriff aktivieren und App entsperren</p><p>Liefert iCloud-Verfügbarkeit, Zeitstempel vorhandener Backups und den lokalen Änderungsstatus für ein manuelles Backup.</p><p>Rückgabefelder (sofern zutreffend) · <code>icloud_account</code> · <code>icloud_available</code> · <code>changed_since_last_upload</code></p><p>Keine Eingabeparameter.</p><h3>Beispielaufruf · tools/call</h3><pre><code>{
   &quot;name&quot;: &quot;get_backup_status&quot;,
   &quot;arguments&quot;: {}
 }</code></pre></section>
-<section id="list_agent_changes" class="tool"><h2><code>list_agent_changes</code></h2><p>Lesen · Agent-Zugriff aktivieren und App entsperren</p><p>Die Antwort enthält aktuelle lokale Agentenänderungen und deren Rückgängigmachungsberechtigung.</p><p>Ergebnisfelder (sofern zutreffend) · <code>changes</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parameter</th><th scope="col">Typ und Pflichtangabe</th><th scope="col">Bedeutung, Vorgaben und Einschränkungen</th></tr></thead><tbody><tr><th scope="row"><code>limit</code></th><td>integer<br>Optional</td><td>Standardmäßig ist 20.<div class="parameter-rule">maximum = 200 / minimum = 1</div></td></tr></tbody></table></div><h3>Beispielaufruf · tools/call</h3><pre><code>{
+<section id="list_agent_changes" class="tool"><h2><code>list_agent_changes</code></h2><p>Lesen · Agent-Zugriff aktivieren und App entsperren</p><p>Listet aktuelle lokale Agentenänderungen und deren Möglichkeit zum Rückgängigmachen auf.</p><p>Rückgabefelder (sofern zutreffend) · <code>changes</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parameter</th><th scope="col">Typ und Pflichtangabe</th><th scope="col">Bedeutung, Vorgaben und Einschränkungen</th></tr></thead><tbody><tr><th scope="row"><code>limit</code></th><td>integer<br>Optional</td><td>Standardmäßig ist 20.<div class="parameter-rule">maximum = 200 / minimum = 1</div></td></tr></tbody></table></div><h3>Beispielaufruf · tools/call</h3><pre><code>{
   &quot;name&quot;: &quot;list_agent_changes&quot;,
   &quot;arguments&quot;: {
     &quot;limit&quot;: 10
   }
 }</code></pre></section>
-<section id="undo_agent_change" class="tool"><h2><code>undo_agent_change</code></h2><p>Schreiben · Erfassung erlauben und Vorschau bestätigen</p><p>Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung aufzeichnet: Rückgängigmachen einer berechtigten Änderung. Durch das Rückgängigmachen selbst wird kein neuer umkehrbarer Protokolleintrag erstellt.</p><p>Ergebnisfelder (sofern zutreffend) · <code>status</code> · <code>preview</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parameter</th><th scope="col">Typ und Pflichtangabe</th><th scope="col">Bedeutung, Vorgaben und Einschränkungen</th></tr></thead><tbody><tr><th scope="row"><code>change_id</code></th><td>string<br>Erforderlich</td><td>Ab list_agent_changes.</td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Optional</td><td>Der Code aus der Vorschau dieses Tools. Lassen Sie es weg, um die Vorschau zu erhalten.</td></tr></tbody></table></div><h3>Beispielaufruf · tools/call</h3><pre><code>{
+<section id="undo_agent_change" class="tool"><h2><code>undo_agent_change</code></h2><p>Schreiben · Schreibfreigabe und bestätigte Vorschau erforderlich</p><p>Zeigt eine Vorschau zum Rückgängigmachen einer berechtigten Änderung. Das Rückgängigmachen erzeugt keinen neuen Protokolleintrag.</p><p>Rückgabefelder (sofern zutreffend) · <code>status</code> · <code>preview</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parameter</th><th scope="col">Typ und Pflichtangabe</th><th scope="col">Bedeutung, Vorgaben und Einschränkungen</th></tr></thead><tbody><tr><th scope="row"><code>change_id</code></th><td>string<br>Erforderlich</td><td>Aus list_agent_changes.</td></tr><tr><th scope="row"><code>confirmation</code></th><td>string<br>Optional</td><td>Bestätigungscode aus der Vorschau dieses Tools. Weglassen, um zuerst die Vorschau anzufordern.</td></tr></tbody></table></div><h3>Beispielaufruf · tools/call</h3><pre><code>{
   &quot;name&quot;: &quot;undo_agent_change&quot;,
   &quot;arguments&quot;: {
     &quot;change_id&quot;: &quot;00000000-0000-4000-8000-000000000004&quot;
   }
 }</code></pre></section>
-<section id="upload_backup" class="tool"><h2><code>upload_backup</code></h2><p>Schreiben · Erfassung erlauben und Vorschau bestätigen</p><p>Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung aufzeichnet: Senden eines Backups an die private iCloud-Datenbank. Ein neueres Cloud-Backup kann den Upload verhindern.</p><p>Ergebnisfelder (sofern zutreffend) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parameter</th><th scope="col">Typ und Pflichtangabe</th><th scope="col">Bedeutung, Vorgaben und Einschränkungen</th></tr></thead><tbody><tr><th scope="row"><code>confirmation</code></th><td>string<br>Optional</td><td>Der Code aus der Vorschau dieses Tools. Lassen Sie es weg, um die Vorschau zu erhalten.</td></tr></tbody></table></div><h3>Beispielaufruf · tools/call</h3><pre><code>{
+<section id="upload_backup" class="tool"><h2><code>upload_backup</code></h2><p>Schreiben · Schreibfreigabe und bestätigte Vorschau erforderlich</p><p>Zeigt eine Vorschau zum Hochladen eines Backups in die private iCloud-Datenbank. Ein neueres Cloud-Backup kann das Hochladen verhindern.</p><p>Rückgabefelder (sofern zutreffend) · <code>status</code> · <code>preview</code> · <code>change_id</code> · <code>can_undo</code></p><div class="table-wrap"><table class="parameters"><thead><tr><th scope="col">Parameter</th><th scope="col">Typ und Pflichtangabe</th><th scope="col">Bedeutung, Vorgaben und Einschränkungen</th></tr></thead><tbody><tr><th scope="row"><code>confirmation</code></th><td>string<br>Optional</td><td>Bestätigungscode aus der Vorschau dieses Tools. Weglassen, um zuerst die Vorschau anzufordern.</td></tr></tbody></table></div><h3>Beispielaufruf · tools/call</h3><pre><code>{
   &quot;name&quot;: &quot;upload_backup&quot;,
   &quot;arguments&quot;: {}
-}</code></pre></section><section><h2>Weiterführende Anleitungen</h2><ul><li><a href="/de/mcp/tools/">MCP-Werkzeugreferenz</a></li><li><a href="/de/mcp/">Bestände abfragen und Wertpapiergeschäfte erfassen</a></li><li><a href="/de/changelog/">Versionsverlauf</a></li></ul></section>
+}</code></pre></section><section><h2>Weiterführende Anleitungen</h2><ul><li><a href="/de/mcp/tools/">WorthTrail MCP-Tool-Referenz</a></li><li><a href="/de/mcp/">Bestände abfragen und Wertpapiergeschäfte erfassen</a></li><li><a href="/de/changelog/">Versionsverlauf</a></li></ul></section>
     <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163">Im App Store laden</a></p>
   </div>
 <p class="page-updated container-narrow">Aktualisiert am <time datetime="2026-12-11">2026-12-11</time></p>
@@ -236,7 +236,7 @@
         <a href="/de/privacy/">Datenschutzrichtlinie</a>
         <a href="/de/support/">Support</a>
         <a href="/de/guides/">Anleitungen</a>
-        <a href="/de/mcp/tools/">MCP-Werkzeugreferenz</a>
+        <a href="/de/mcp/tools/">MCP-Tool-Referenz</a>
         <a href="/de/changelog/">Versionsverlauf</a>
         <a href="mailto:support@worthtrail.app">support@worthtrail.app</a>
       </div>

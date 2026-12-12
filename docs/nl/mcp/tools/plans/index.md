@@ -1,8 +1,8 @@
 [HTML](https://worthtrail.app/nl/mcp/tools/plans/)
 
-# Schulden, termijndeposito’s en periodieke plannen
+# Schulden, spaardeposito's en periodieke plannen
 
-Schulden, termijndeposito’s en periodieke plannen. Machtigingen, invoerparameters, resultaten en voorbeeldaanroepen. Gecontroleerd voor v1.4.69. Lees de [regels voor machtigingen, antwoorden, fouten en herhaalde verzoeken](https://worthtrail.app/nl/mcp/tools/#protocol).
+Schulden, spaardeposito's en periodieke plannen – rechten, parameters, resultaten en voorbeeldaanroepen. Gecontroleerd voor v1.4.69. Lees de [gedeelde regels voor rechten, antwoorden, fouten en opnieuw proberen](https://worthtrail.app/nl/mcp/tools/#protocol).
 
 ## Tools op deze pagina
 
@@ -25,21 +25,21 @@ Schulden, termijndeposito’s en periodieke plannen. Machtigingen, invoerparamet
 
 ## `add_liability`
 
-Schrijven · registratie toestaan en voorbeeld bevestigen
+Schrijven · vastleggen toestaan en voorvertoning bevestigen
 
-Deze tool toont een voorbeeld voordat de volgende wijziging wordt vastgelegd: het creëren van een verplichting op basis van het openingssaldo en de valuta ervan.
+Toont een voorvertoning voor het aanmaken van een schuld met beginsaldo en valuta.
 
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
 | --- | --- | --- |
-| `balance` | number Vereist | Verschuldigd bedrag (0 is toegestaan voor een afbetaalde creditcard of kredietlijn). minimum = 0 |
-| `currency` | string Vereist | ISO-valutacode. |
-| `name` | string Vereist | Naam van aansprakelijkheid. maxLength = 100 / minLength = 1 |
-| `date` | string Optioneel | Wanneer het gebeurde: ISO 8601 (lokale tijd als er geen tijdsverschil is), of YYYY-MM-DD voor de middag van die dag. Standaard ingesteld op nu. Kan niet in de toekomst. |
+| `balance` | number Verplicht | Verschuldigd bedrag (0 is toegestaan voor een afbetaalde creditcard of kredietlijn). minimum = 0 |
+| `currency` | string Verplicht | ISO-valutacode. |
+| `name` | string Verplicht | Naam van de schuld. maxLength = 100 / minLength = 1 |
+| `date` | string Optioneel | Tijdstip: ISO 8601 (lokale tijd zonder tijdzoneverschil) of YYYY-MM-DD voor 12:00 uur die dag. Standaard nu. Mag niet in de toekomst liggen. |
 | `notes` | string Optioneel | Optionele opmerkingen getoond in WorthTrail. maxLength = 500 |
 | `tags` | object Optioneel | Optionele tags als {"tag group": "tag"}, op naam of id van list_tags; null wist een groep en de weggelaten groepen behouden hun tag. Een groep of tag die nog niet bestaat, wordt eerst aangemaakt met save_tag_group. additionalProperties = {"type": ["string", "null"]} |
-| `confirmation` | string Optioneel | De code uit de preview van deze tool. Laat het weg om het voorbeeld te krijgen. |
+| `confirmation` | string Optioneel | De bevestigingscode uit de voorvertoning van deze tool. Laat weg om eerst de voorvertoning op te vragen. |
 
 ### Voorbeeldaanroep · tools/call
 
@@ -56,16 +56,16 @@ Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` 
 
 ## `delete_liability`
 
-Schrijven · registratie toestaan en voorbeeld bevestigen
+Schrijven · vastleggen toestaan en voorvertoning bevestigen
 
-Deze tool toont een voorbeeld voordat het de volgende wijziging registreert: permanente verwijdering van een verplichting, de transactiegeschiedenis ervan en een automatisch terugbetalingsplan.
+Toont een voorvertoning voor het definitief verwijderen van een schuld, het bijbehorende logboek en het automatische aflossingsplan.
 
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
 | --- | --- | --- |
-| `liability_id` | string Vereist | Vanaf list_liabilities. |
-| `confirmation` | string Optioneel | De code uit de preview van deze tool. Laat het weg om het voorbeeld te krijgen. |
+| `liability_id` | string Verplicht | Vanaf list_liabilities. |
+| `confirmation` | string Optioneel | De bevestigingscode uit de voorvertoning van deze tool. Laat weg om eerst de voorvertoning op te vragen. |
 
 ### Voorbeeldaanroep · tools/call
 
@@ -80,15 +80,15 @@ Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` 
 
 ## `list_liability_transactions`
 
-Lezen · agenttoegang inschakelen en de app ontgrendelen
+Lezen · Agenttoegang inschakelen en app ontgrendelen
 
-Het antwoord bevat het passiefsaldo en gegevens over aflossingen, verhogingen en correcties.
+Geeft het schuldsaldo en alle aflossingen, verhogingen en correcties terug.
 
 Resultaatvelden (indien van toepassing) · `liability` · `balance` · `state` · `transactions`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
 | --- | --- | --- |
-| `liability_id` | string Vereist | Vanaf list_liabilities. |
+| `liability_id` | string Verplicht | Vanaf list_liabilities. |
 | `limit` | integer Optioneel | Standaard ingesteld op 50. maximum = 500 / minimum = 1 |
 
 ### Voorbeeldaanroep · tools/call
@@ -104,9 +104,9 @@ Resultaatvelden (indien van toepassing) · `liability` · `balance` · `state` �
 
 ## `list_plan_occurrences`
 
-Lezen · agenttoegang inschakelen en de app ontgrendelen
+Lezen · Agenttoegang inschakelen en app ontgrendelen
 
-Het antwoord bevat pagina's met investerings- en aflossingsplannen.
+Geeft gepagineerde uitvoeringen van beleggings- en aflossingsplannen terug.
 
 Resultaatvelden (indien van toepassing) · `runs` · `next_offset`
 
@@ -132,9 +132,9 @@ Resultaatvelden (indien van toepassing) · `runs` · `next_offset`
 
 ## `list_recurring_plans`
 
-Lezen · agenttoegang inschakelen en de app ontgrendelen
+Lezen · Agenttoegang inschakelen en app ontgrendelen
 
-Het antwoord bevat investerings- en aflossingsplannen, eventueel inclusief beëindigde plannen.
+Geeft beleggings- en aflossingsplannen terug, optioneel inclusief beëindigde plannen.
 
 Resultaatvelden (indien van toepassing) · `plans`
 
@@ -155,9 +155,9 @@ Resultaatvelden (indien van toepassing) · `plans`
 
 ## `list_term_deposit_events`
 
-Lezen · agenttoegang inschakelen en de app ontgrendelen
+Lezen · Agenttoegang inschakelen en app ontgrendelen
 
-Het antwoord bevat op pagina's weergegeven levenscyclusgebeurtenissen van deposito's, waaronder rente en afwikkeling.
+Geeft gepagineerde levenscyclusgebeurtenissen van een spaardeposito terug, inclusief rente en afwikkeling.
 
 Resultaatvelden (indien van toepassing) · `events` · `next_offset`
 
@@ -180,9 +180,9 @@ Resultaatvelden (indien van toepassing) · `events` · `next_offset`
 
 ## `list_term_deposits`
 
-Lezen · agenttoegang inschakelen en de app ontgrendelen
+Lezen · Agenttoegang inschakelen en app ontgrendelen
 
-Het antwoord bevat details over termijndeposito's, hoofdsom, tarieven, looptijd en afwikkeling.
+Geeft spaardeposito's terug met hoofdsom, rente, vervaldatum en afwikkelingsgegevens.
 
 Resultaatvelden (indien van toepassing) · `term_deposits`
 
@@ -201,22 +201,22 @@ Resultaatvelden (indien van toepassing) · `term_deposits`
 
 ## `open_term_deposit`
 
-Schrijven · registratie toestaan en voorbeeld bevestigen
+Schrijven · vastleggen toestaan en voorvertoning bevestigen
 
-Deze tool toont een voorbeeld voordat hij de volgende wijziging registreert: het openen van een termijndeposito. Geef een looptijd of vervaldatum en een fractioneel jaarlijks tarief op.
+Toont een voorvertoning voor het openen van een spaardeposito. Geef een looptijd of vervaldatum en de jaarrente als decimaal getal op.
 
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
 | --- | --- | --- |
-| `annual_rate` | number Vereist | Nominaal jaartarief als breuk: 0.0215 is 2.15%. maximum = 1 / minimum = 0 |
-| `currency` | string Vereist | ISO-valutacode. |
-| `name` | string Vereist | Productnaam. maxLength = 100 / minLength = 1 |
-| `principal` | number Vereist |  exclusiveMinimum = 0 |
+| `annual_rate` | number Verplicht | Nominaal jaartarief als breuk: 0.0215 is 2.15%. maximum = 1 / minimum = 0 |
+| `currency` | string Verplicht | ISO-valutacode. |
+| `name` | string Verplicht | Productnaam. maxLength = 100 / minLength = 1 |
+| `principal` | number Verplicht |  exclusiveMinimum = 0 |
 | `at_maturity` | string Optioneel | Standaard ingesteld op confirm_manually: WorthTrail vraagt de gebruiker om het bedrag te bevestigen. confirm_manually · pay_out_automatically · renew_automatically |
 | `cash_account_id` | string Optioneel | Optionele geldrekening waar de hoofdsom vandaan komt. |
 | `institution` | string Optioneel | Optionele bank of aanbieder. maxLength = 100 |
-| `interest_destination` | string Optioneel | Kies waar de rentebetaling wordt bijgeschreven. Voor cash_account specificeert u payout_cash_account_id. De standaardwaarde is add_to_deposit. add_to_deposit · cash_account · external |
+| `interest_destination` | string Optioneel | Kies waar de rentebetaling wordt bijgeschreven. Voor cash_account specificeert je payout_cash_account_id. De standaardwaarde is add_to_deposit. add_to_deposit · cash_account · external |
 | `interest_frequency` | string Optioneel | Standaard ingesteld op at_maturity. at_maturity · monthly · quarterly · semiannual · annual |
 | `maturity_date` | string Optioneel |  pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `notes` | string Optioneel | Optionele opmerkingen getoond in WorthTrail. maxLength = 500 |
@@ -225,7 +225,7 @@ Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` 
 | `tags` | object Optioneel | Optionele tags als {"tag group": "tag"}, op naam of id van list_tags; null wist een groep en de weggelaten groepen behouden hun tag. Een groep of tag die nog niet bestaat, wordt eerst aangemaakt met save_tag_group. additionalProperties = {"type": ["string", "null"]} |
 | `term_days` | integer Optioneel |  maximum = 18250 / minimum = 1 |
 | `term_months` | integer Optioneel |  maximum = 600 / minimum = 1 |
-| `confirmation` | string Optioneel | De code uit de preview van deze tool. Laat het weg om het voorbeeld te krijgen. |
+| `confirmation` | string Optioneel | De bevestigingscode uit de voorvertoning van deze tool. Laat weg om eerst de voorvertoning op te vragen. |
 
 ### Voorbeeldaanroep · tools/call
 
@@ -244,19 +244,19 @@ Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` 
 
 ## `record_liability_increase`
 
-Schrijven · registratie toestaan en voorbeeld bevestigen
+Schrijven · vastleggen toestaan en voorvertoning bevestigen
 
-Deze tool toont een voorbeeld voordat de volgende wijziging wordt vastgelegd: een bestaande verplichting met een positief bedrag verhogen.
+Toont een voorvertoning voor het verhogen van een bestaande schuld met een positief bedrag.
 
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
 | --- | --- | --- |
-| `amount` | number Vereist | Bedrag toegevoegd aan de schuld. exclusiveMinimum = 0 |
-| `liability_id` | string Vereist | Een actieve verplichting, vanaf list_liabilities. |
-| `date` | string Optioneel | Wanneer het gebeurde: ISO 8601 (lokale tijd als er geen tijdsverschil is), of YYYY-MM-DD voor de middag van die dag. Standaard ingesteld op nu. Kan niet in de toekomst. |
+| `amount` | number Verplicht | Bedrag toegevoegd aan de schuld. exclusiveMinimum = 0 |
+| `liability_id` | string Verplicht | Een actieve schuld, uit list_liabilities. |
+| `date` | string Optioneel | Tijdstip: ISO 8601 (lokale tijd zonder tijdzoneverschil) of YYYY-MM-DD voor 12:00 uur die dag. Standaard nu. Mag niet in de toekomst liggen. |
 | `note` | string Optioneel | Optionele opmerking weergegeven in WorthTrail. maxLength = 500 |
-| `confirmation` | string Optioneel | De code uit de preview van deze tool. Laat het weg om het voorbeeld te krijgen. |
+| `confirmation` | string Optioneel | De bevestigingscode uit de voorvertoning van deze tool. Laat weg om eerst de voorvertoning op te vragen. |
 
 ### Voorbeeldaanroep · tools/call
 
@@ -272,20 +272,20 @@ Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` 
 
 ## `record_liability_repayment`
 
-Schrijven · registratie toestaan en voorbeeld bevestigen
+Schrijven · vastleggen toestaan en voorvertoning bevestigen
 
-Deze tool toont een voorbeeld voordat hij de volgende wijziging registreert: een terugbetaling en optionele financiering vanaf een geldrekening.
+Toont een voorvertoning van een aflossing, optioneel met afschrijving van een geldrekening.
 
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
 | --- | --- | --- |
-| `amount` | number Vereist | Bedrag terugbetaald; niet meer dan verschuldigd is. exclusiveMinimum = 0 |
-| `liability_id` | string Vereist | Een actieve verplichting, vanaf list_liabilities. |
+| `amount` | number Verplicht | Bedrag terugbetaald; niet meer dan verschuldigd is. exclusiveMinimum = 0 |
+| `liability_id` | string Verplicht | Een actieve schuld, uit list_liabilities. |
 | `cash_account_id` | string Optioneel | Optionele geldrekening waar de terugbetaling vandaan komt. |
-| `date` | string Optioneel | Wanneer het gebeurde: ISO 8601 (lokale tijd als er geen tijdsverschil is), of YYYY-MM-DD voor de middag van die dag. Standaard ingesteld op nu. Kan niet in de toekomst. |
+| `date` | string Optioneel | Tijdstip: ISO 8601 (lokale tijd zonder tijdzoneverschil) of YYYY-MM-DD voor 12:00 uur die dag. Standaard nu. Mag niet in de toekomst liggen. |
 | `note` | string Optioneel | Optionele opmerking weergegeven in WorthTrail. maxLength = 500 |
-| `confirmation` | string Optioneel | De code uit de preview van deze tool. Laat het weg om het voorbeeld te krijgen. |
+| `confirmation` | string Optioneel | De bevestigingscode uit de voorvertoning van deze tool. Laat weg om eerst de voorvertoning op te vragen. |
 
 ### Voorbeeldaanroep · tools/call
 
@@ -301,9 +301,9 @@ Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` 
 
 ## `save_investment_plan`
 
-Schrijven · registratie toestaan en voorbeeld bevestigen
+Schrijven · vastleggen toestaan en voorvertoning bevestigen
 
-Deze tool toont een preview voordat hij de volgende wijziging vastlegt: een nieuw of aangepast investeringsplan. Nieuwe plannen vereisen de investeringspositie en een bedrag of hoeveelheid.
+Toont een voorvertoning voor een nieuw of bijgewerkt beleggingsplan. Nieuwe plannen vereisen een positie en een bedrag of aantal.
 
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
@@ -321,7 +321,7 @@ Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` 
 | `start_date` | string Optioneel | Eerste dag, YYYY-MM-DD; vandaag of later. Standaard ingesteld op vandaag voor een nieuw abonnement. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `time` | string Optioneel | Lokale tijd HH:mm. Standaard ingesteld op 09:00. pattern = "^\\d{2}:\\d{2}$" |
 | `weekday` | integer Optioneel | 1 is zondag … 7 is zaterdag, voor wekelijks en tweewekelijks. Standaard ingesteld op de weekdag van de startdatum. maximum = 7 / minimum = 1 |
-| `confirmation` | string Optioneel | De code uit de preview van deze tool. Laat het weg om het voorbeeld te krijgen. |
+| `confirmation` | string Optioneel | De bevestigingscode uit de voorvertoning van deze tool. Laat weg om eerst de voorvertoning op te vragen. |
 
 ### Voorbeeldaanroep · tools/call
 
@@ -338,9 +338,9 @@ Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` 
 
 ## `save_repayment_plan`
 
-Schrijven · registratie toestaan en voorbeeld bevestigen
+Schrijven · vastleggen toestaan en voorvertoning bevestigen
 
-Deze tool toont een preview voordat hij de volgende wijziging vastlegt: een nieuw of aangepast aflossingsplan. Nieuwe plannen vereisen een verplichting en een bedrag.
+Toont een voorvertoning voor een nieuw of bijgewerkt aflossingsplan. Nieuwe plannen vereisen een schuld en een bedrag.
 
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
@@ -357,7 +357,7 @@ Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` 
 | `start_date` | string Optioneel | Eerste dag, YYYY-MM-DD; vandaag of later. Standaard ingesteld op vandaag voor een nieuw abonnement. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `time` | string Optioneel | Lokale tijd HH:mm. Standaard ingesteld op 09:00. pattern = "^\\d{2}:\\d{2}$" |
 | `weekday` | integer Optioneel | 1 is zondag … 7 is zaterdag, voor wekelijks en tweewekelijks. Standaard ingesteld op de weekdag van de startdatum. maximum = 7 / minimum = 1 |
-| `confirmation` | string Optioneel | De code uit de preview van deze tool. Laat het weg om het voorbeeld te krijgen. |
+| `confirmation` | string Optioneel | De bevestigingscode uit de voorvertoning van deze tool. Laat weg om eerst de voorvertoning op te vragen. |
 
 ### Voorbeeldaanroep · tools/call
 
@@ -374,19 +374,19 @@ Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` 
 
 ## `set_liability_balance`
 
-Schrijven · registratie toestaan en voorbeeld bevestigen
+Schrijven · vastleggen toestaan en voorvertoning bevestigen
 
-Deze tool toont een voorbeeld voordat hij de volgende wijziging registreert: een correctie op het daadwerkelijk verschuldigde saldo.
+Toont een voorvertoning van een correctie op het werkelijk verschuldigde saldo.
 
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
 | --- | --- | --- |
-| `balance` | number Vereist | Het op die datum verschuldigde bedrag. minimum = 0 |
-| `liability_id` | string Vereist | Vanaf list_liabilities. |
-| `date` | string Optioneel | Wanneer het gebeurde: ISO 8601 (lokale tijd als er geen tijdsverschil is), of YYYY-MM-DD voor de middag van die dag. Standaard ingesteld op nu. Kan niet in de toekomst. |
+| `balance` | number Verplicht | Het op die datum verschuldigde bedrag. minimum = 0 |
+| `liability_id` | string Verplicht | Vanaf list_liabilities. |
+| `date` | string Optioneel | Tijdstip: ISO 8601 (lokale tijd zonder tijdzoneverschil) of YYYY-MM-DD voor 12:00 uur die dag. Standaard nu. Mag niet in de toekomst liggen. |
 | `note` | string Optioneel | Optionele opmerking weergegeven in WorthTrail. maxLength = 500 |
-| `confirmation` | string Optioneel | De code uit de preview van deze tool. Laat het weg om het voorbeeld te krijgen. |
+| `confirmation` | string Optioneel | De bevestigingscode uit de voorvertoning van deze tool. Laat weg om eerst de voorvertoning op te vragen. |
 
 ### Voorbeeldaanroep · tools/call
 
@@ -402,17 +402,17 @@ Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` 
 
 ## `set_plan_state`
 
-Schrijven · registratie toestaan en voorbeeld bevestigen
+Schrijven · vastleggen toestaan en voorvertoning bevestigen
 
-Deze tool toont een voorbeeld voordat de volgende wijziging wordt vastgelegd: het pauzeren, hervatten of beëindigen van een terugkerend abonnement.
+Toont een voorvertoning voor het pauzeren, hervatten of beëindigen van een periodiek plan.
 
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
 | --- | --- | --- |
-| `plan_id` | string Vereist | Vanaf list_recurring_plans. |
-| `state` | string Vereist |  paused · active · ended |
-| `confirmation` | string Optioneel | De code uit de preview van deze tool. Laat het weg om het voorbeeld te krijgen. |
+| `plan_id` | string Verplicht | Vanaf list_recurring_plans. |
+| `state` | string Verplicht |  paused · active · ended |
+| `confirmation` | string Optioneel | De bevestigingscode uit de voorvertoning van deze tool. Laat weg om eerst de voorvertoning op te vragen. |
 
 ### Voorbeeldaanroep · tools/call
 
@@ -428,24 +428,24 @@ Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` 
 
 ## `settle_term_deposit`
 
-Schrijven · registratie toestaan en voorbeeld bevestigen
+Schrijven · vastleggen toestaan en voorvertoning bevestigen
 
-Deze tool toont een voorbeeld voordat de volgende wijziging wordt vastgelegd: looptijd of vervroegde opname. Voor een gedeeltelijke opname specificeert u hoeveel hoofdsom u wilt opnemen.
+Toont een voorvertoning voor afloop of vervroegde opname van een spaardeposito. Voor een gedeeltelijke opname is de hoofdsom verplicht.
 
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
 | --- | --- | --- |
-| `asset_id` | string Vereist | De aanbetaling is asset_id, vanaf list_term_deposits. |
-| `kind` | string Vereist |  maturity · full_withdrawal · partial_withdrawal |
+| `asset_id` | string Verplicht | De aanbetaling is asset_id, vanaf list_term_deposits. |
+| `kind` | string Verplicht |  maturity · full_withdrawal · partial_withdrawal |
 | `cash_account_id` | string Optioneel | Optionele geldrekening in dezelfde valuta waarin het geld wordt ontvangen. |
-| `date` | string Optioneel | Wanneer het gebeurde: ISO 8601 (lokale tijd als er geen tijdsverschil is), of YYYY-MM-DD voor de middag van die dag. Standaard ingesteld op nu. Kan niet in de toekomst. |
+| `date` | string Optioneel | Tijdstip: ISO 8601 (lokale tijd zonder tijdzoneverschil) of YYYY-MM-DD voor 12:00 uur die dag. Standaard nu. Mag niet in de toekomst liggen. |
 | `fee` | number Optioneel |  minimum = 0 |
 | `interest` | number Optioneel | Bedrag van de rente die wordt betaald bij vereffening van het termijndeposito. minimum = 0 |
 | `note` | string Optioneel | Optionele opmerking weergegeven in WorthTrail. maxLength = 500 |
 | `penalty` | number Optioneel | Eventuele boete voor vroegtijdige uittreding. minimum = 0 |
 | `principal` | number Optioneel | Directeur eruit gehaald; staat standaard op alles. Vereist voor partial_withdrawal. exclusiveMinimum = 0 |
-| `confirmation` | string Optioneel | De code uit de preview van deze tool. Laat het weg om het voorbeeld te krijgen. |
+| `confirmation` | string Optioneel | De bevestigingscode uit de voorvertoning van deze tool. Laat weg om eerst de voorvertoning op te vragen. |
 
 ### Voorbeeldaanroep · tools/call
 
@@ -462,20 +462,20 @@ Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` 
 
 ## `update_liability`
 
-Schrijven · registratie toestaan en voorbeeld bevestigen
+Schrijven · vastleggen toestaan en voorvertoning bevestigen
 
-Deze tool toont een voorbeeld voordat de volgende wijziging wordt vastgelegd: het bewerken van de naam, startdatum, notities of tags van een verplichting.
+Toont een voorvertoning voor het bewerken van naam, startdatum, notities of tags van een schuld.
 
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
 | --- | --- | --- |
-| `liability_id` | string Vereist | Vanaf list_liabilities. |
+| `liability_id` | string Verplicht | Vanaf list_liabilities. |
 | `name` | string Optioneel | Nieuwe naam. maxLength = 100 / minLength = 1 |
 | `notes` | string Optioneel | Optionele opmerkingen getoond in WorthTrail. maxLength = 500 |
 | `start_date` | string Optioneel | Begintijd van het openingssaldo: ISO 8601 (lokale tijd zonder offset), of YYYY-MM-DD voor de middag. Laat dit achterwege om de huidige start te behouden. Kan niet later zijn dan nu, de eerste volgende inschrijving of een eventueel automatisch aflossingsplan gaat in. |
 | `tags` | object Optioneel | Optionele tags als {"tag group": "tag"}, op naam of id van list_tags; null wist een groep en de weggelaten groepen behouden hun tag. Een groep of tag die nog niet bestaat, wordt eerst aangemaakt met save_tag_group. additionalProperties = {"type": ["string", "null"]} |
-| `confirmation` | string Optioneel | De code uit de preview van deze tool. Laat het weg om het voorbeeld te krijgen. |
+| `confirmation` | string Optioneel | De bevestigingscode uit de voorvertoning van deze tool. Laat weg om eerst de voorvertoning op te vragen. |
 
 ### Voorbeeldaanroep · tools/call
 
@@ -489,9 +489,9 @@ Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` 
 }
 ````
 
-## Gerelateerde handleidingen
+## Gerelateerde gidsen
 
-- [Overzicht van MCP-tools](https://worthtrail.app/nl/mcp/tools/)
+- [WorthTrail MCP-toolreferentie](https://worthtrail.app/nl/mcp/tools/)
 - [Vermogen opvragen en beleggingstransacties vastleggen](https://worthtrail.app/nl/mcp/)
 - [Versiegeschiedenis](https://worthtrail.app/nl/changelog/)
 

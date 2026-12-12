@@ -35,7 +35,7 @@
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
 | --- | --- | --- |
 | `balance` | number 必填 | 該幣別的餘額。 |
-| `currency` | string 必填 | ISO 幣別程式碼，例如 CNY 或 USD。 |
+| `currency` | string 必填 | ISO 幣別代碼，例如 CNY 或 USD。 |
 | `name` | string 必填 | 帳戶名稱。 maxLength = 100 / minLength = 1 |
 | `date` | string 可選 | 發生時間。ISO 8601 未帶偏移時按裝置本機時間，YYYY-MM-DD 表示當地當天中午。預設當前時間，不可填未來日期。 |
 | `notes` | string 可選 | 在 WorthTrail 顯示的備註。 maxLength = 500 |
@@ -65,7 +65,7 @@
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
 | --- | --- | --- |
-| `currency` | string 必填 | ISO 幣別程式碼。 |
+| `currency` | string 必填 | ISO 幣別代碼。 |
 | `name` | string 必填 | 資產名稱。 maxLength = 100 / minLength = 1 |
 | `price` | number 必填 | 當前單位估值。 exclusiveMinimum = 0 |
 | `quantity` | number 必填 | 持有數量。單項資產可填 1。 exclusiveMinimum = 0 |
@@ -94,7 +94,7 @@
 
 寫入 · 需開啟記錄權限並確認預覽
 
-使用 search_assets 的結果建倉，可預覽同程式碼已有持倉和含費成本；提交成功傳回 asset_id。
+使用 search_assets 的結果建倉，可預覽同代碼已有持倉和含費成本；提交成功傳回 asset_id。
 
 傳回欄位（依紀錄類型） · `status` · `preview` · `change_id` · `can_undo` · `asset_id`
 
@@ -422,13 +422,13 @@
 
 讀取 · 需開啟 Agent 存取並解鎖 App
 
-傳回行情源中的候選標的及 result_id，按程式碼精確匹配排序，可篩選來源、幣別。
+傳回行情源中的候選標的及 result_id，按代碼精確匹配排序，可篩選來源、幣別。
 
 傳回欄位（依紀錄類型） · `results`
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
 | --- | --- | --- |
-| `query` | string 必填 | 證券程式碼或名稱，例如 AAPL 或貴州茅臺。 maxLength = 100 / minLength = 1 |
+| `query` | string 必填 | 證券代碼或名稱，例如 AAPL 或貴州茅臺。 maxLength = 100 / minLength = 1 |
 | `currency` | string 可選 | 可選，篩選搜尋結果的幣別。 |
 | `source` | string 可選 | 限定查詢的行情源。 yahooFinance · webull · binance · okx · twse · sinaFinance · bankWealth |
 

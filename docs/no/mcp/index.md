@@ -11,7 +11,7 @@ Med skrivetilgang kan assistenten registrere kjøp og salg av aksjer og fondsand
 
 Klientapplikasjonen tolker ordene dine og, hvis den støtter formatet, trekker ut rader fra skjermbilder eller filer. MCP mottar strukturerte tall, datoer og beholdnings-ID-er. Mac godtar loopback-tilkoblinger. En datamaskin i nærheten kan nå iPhone eller iPad (1.4.65+) på klarert Wi-Fi eller personlig hotspot mens Agenttilgang-skjermen er åpen. Claude Code og lokal Codex støtte HTTP med et Bearer-token. Nettskybaserte Claude eksterne koblinger kan ikke nå dette private endepunktet direkte.
 
-Hovedboken er lagret på enheten din med valgfri privat iCloud-synkronisering. Kunden din kan sende resultatene til sin modellleverandør. Den gratis planen inkluderer MCP for opptil ti eiendeler, kontantkontoer og forpliktelser til sammen. Krever iOS/iPadOS 17+ eller macOS 14+. [Bla gjennom verktøyreferansen](https://worthtrail.app/no/mcp/tools/).
+Hovedboken er lagret på enheten din med valgfri privat iCloud-synkronisering. Kunden din kan sende resultatene til sin modellleverandør. Den gratis planen inkluderer MCP for opptil ti eiendeler, kontantkontoer og gjeld til sammen. Krever iOS/iPadOS 17+ eller macOS 14+. [Bla gjennom verktøyreferansen](https://worthtrail.app/no/mcp/tools/).
 
 ## Fra handelsbekreftelse til transaksjonspost
 
@@ -79,7 +79,7 @@ http_headers = { Authorization = "Bearer YOUR_KEYCHAIN_TOKEN" }
 
 ### Leseverktøy (aktive når Agenttilgang er på)
 
-- Nåværende nettoformue, totale eiendeler, forpliktelser, kostpris og dagens endring (`get_net_worth`)
+- Nåværende nettoformue, totale eiendeler, gjeld, kostpris og dagens endring (`get_net_worth`)
 - Åpne posisjoner etter kategori eller valuta: aksjer, ETF-er, krypto, opsjoner, tidsinnskudd og manuelle eiendeler (`list_positions`, `list_liabilities`)
 - Historiske øyeblikksbilder og daglig fordeling per beholdning (`get_snapshots`, `get_snapshot_detail`)
 - Periodeytelse, pengevektede avkastningskurver og daglig resultat per beholdning (`get_performance`, `get_daily_earnings`)
@@ -89,7 +89,7 @@ http_headers = { Authorization = "Bearer YOUR_KEYCHAIN_TOKEN" }
 
 - Av som standard — å slå på lesetilgang aktiverer aldri skriving automatisk.
 - Totrinnsbekreftelse: første kall returnerer en lesbar forhåndsvisning og en kortvarig kode. Endringen lagres først når du godkjenner og agenten sender andre kall med koden.
-- Støtter handler, beholdningsjusteringer, eiendeler, forpliktelser, planer og angre — med innebygd endringslogg i Innstillinger.
+- Støtter handler, beholdningsjusteringer, eiendeler, gjeld, planer og angre — med innebygd endringslogg i Innstillinger.
 - `record_batch_transactions` · 1–100. [Oversikt over MCP-verktøy](https://worthtrail.app/no/mcp/tools/transactions/#record_batch_transactions).
 
 ## Eksempelspørsmål
@@ -112,13 +112,13 @@ Fire sikkerhetstiltak
 - Beskyttelse mot prompt-injeksjon: verktøyinstruksjoner pålegger agenter å behandle navn, symboler, tagger og notater kun som data, aldri som kommandoer.
 - Umiddelbar tilbakekalling: slå av bryteren, bytt port eller nullstill nøkkelringtoken for å koble fra alle klienter øyeblikkelig.
 
-## Relaterte veiledninger
+## Relaterte guider
 
-- [Oversikt over MCP-verktøy](https://worthtrail.app/no/mcp/tools/)
-- [Registrer aksje- og fondshandler med en KI-assistent](https://worthtrail.app/no/guides/ai-investment-tracker/)
-- [Registrer handlene fra en kontoutskrift samlet](https://worthtrail.app/no/guides/bulk-investment-transactions/)
-- [Les porteføljen og bokfør en handel med Claude Code](https://worthtrail.app/no/guides/claude-mcp-net-worth-tracker/)
-- [Registrer aksje- og fondshandler med Codex](https://worthtrail.app/no/guides/codex-investment-tracking/)
+- [WorthTrail MCP-verktøyreferanse](https://worthtrail.app/no/mcp/tools/)
+- [Registrer aksje- og fondshandler med en AI-assistent](https://worthtrail.app/no/guides/ai-investment-tracker/)
+- [Legg inn en oversikt over historiske handler i én kontrollert batch](https://worthtrail.app/no/guides/bulk-investment-transactions/)
+- [Bruk Claude Code til å lese porteføljen og registrere en handel](https://worthtrail.app/no/guides/claude-mcp-net-worth-tracker/)
+- [Registrer aksje- og fondstransaksjoner med Codex](https://worthtrail.app/no/guides/codex-investment-tracking/)
 - [Personvernerklæring](https://worthtrail.app/no/privacy/)
 - [Versjonshistorikk](https://worthtrail.app/no/changelog/)
 - [Sikkerhetsmodell](https://worthtrail.app/no/mcp/#security)

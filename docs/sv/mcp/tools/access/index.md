@@ -1,8 +1,8 @@
 [HTML](https://worthtrail.app/sv/mcp/tools/access/)
 
-# Agentens ändringar och säkerhetskopior
+# Agentändringar och säkerhetskopior
 
-Agentens ändringar och säkerhetskopior. Behörigheter, parametrar, resultat och exempel på anrop. Kontrollerat för v1.4.69. Läs om [behörigheter, svar, fel och nya försök](https://worthtrail.app/sv/mcp/tools/#protocol).
+Agentändringar och säkerhetskopior: behörigheter, parametrar, resultat och exempelanrop. Verifierad mot v1.4.69. Läs de [gemensamma reglerna för behörigheter, svar, fel och omförsök](https://worthtrail.app/sv/mcp/tools/#protocol).
 
 ## Verktyg på den här sidan
 
@@ -13,15 +13,15 @@ Agentens ändringar och säkerhetskopior. Behörigheter, parametrar, resultat oc
 
 ## `get_backup_status`
 
-Läsning · aktivera agentåtkomst och lås upp appen
+Läsning · Agentåtkomst aktiverad och appen upplåst
 
-Svaret innehåller iCloud tillgänglighet, säkerhetskopieringstidsstämplar och lokal ändringsstatus för den explicita säkerhetskopieringsåtgärden.
+Returnerar iCloud-tillgänglighet, säkerhetskopietidpunkter och lokal ändringsstatus för manuell säkerhetskopiering.
 
-Resultatfält (i tillämpliga fall) · `icloud_account` · `icloud_available` · `changed_since_last_upload`
+Resultatfält (i förekommande fall) · `icloud_account` · `icloud_available` · `changed_since_last_upload`
 
-Detta verktyg tar inga indataparametrar.
+Inga indataparametrar.
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -32,17 +32,17 @@ Detta verktyg tar inga indataparametrar.
 
 ## `list_agent_changes`
 
-Läsning · aktivera agentåtkomst och lås upp appen
+Läsning · Agentåtkomst aktiverad och appen upplåst
 
-Svaret innehåller de senaste ändringarna av lokala agenter och deras rätt att ångra dem.
+Listar senaste lokala agentändringar och om de kan ångras.
 
-Resultatfält (i tillämpliga fall) · `changes`
+Resultatfält (i förekommande fall) · `changes`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `limit` | integer Valfritt | Standard är 20. maximum = 200 / minimum = 1 |
+| `limit` | integer Valfri | Standard är 20. maximum = 200 / minimum = 1 |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -55,18 +55,18 @@ Resultatfält (i tillämpliga fall) · `changes`
 
 ## `undo_agent_change`
 
-Skrivning · tillåt registrering och bekräfta förhandsvisningen
+Skrivning · tillåt registrering och bekräfta förhandsgranskningen
 
-Det här verktyget visar en förhandsgranskning innan det registrerar följande ändring: ångra en kvalificerad ändring. Ångra i sig skapar inte en ny reversibel loggpost.
+Förhandsgranskar att ångra en behörig ändring. Ångra skapar ingen ny ångringsbar loggpost.
 
-Resultatfält (i tillämpliga fall) · `status` · `preview`
+Resultatfält (i förekommande fall) · `status` · `preview`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `change_id` | string Obligatoriskt | Från list_agent_changes. |
-| `confirmation` | string Valfritt | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
+| `change_id` | string Obligatorisk | Från list_agent_changes. |
+| `confirmation` | string Valfri | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -79,17 +79,17 @@ Resultatfält (i tillämpliga fall) · `status` · `preview`
 
 ## `upload_backup`
 
-Skrivning · tillåt registrering och bekräfta förhandsvisningen
+Skrivning · tillåt registrering och bekräfta förhandsgranskningen
 
-Det här verktyget visar en förhandsgranskning innan det registrerar följande ändring: att skicka en säkerhetskopia till den privata iCloud-databasen. En nyare molnsäkerhetskopiering kan förhindra uppladdning.
+Förhandsgranskar uppladdning av en säkerhetskopia till den privata iCloud-databasen. En nyare molnkopia kan hindra uppladdningen.
 
-Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfält (i förekommande fall) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `confirmation` | string Valfritt | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
+| `confirmation` | string Valfri | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -100,7 +100,7 @@ Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `
 
 ## Relaterade guider
 
-- [Referens för MCP-verktyg](https://worthtrail.app/sv/mcp/tools/)
+- [WorthTrail MCP-verktygsreferens](https://worthtrail.app/sv/mcp/tools/)
 - [Se ditt innehav och registrera affärer](https://worthtrail.app/sv/mcp/)
 - [Versionshistorik](https://worthtrail.app/sv/changelog/)
 

@@ -1,8 +1,8 @@
 [HTML](https://worthtrail.app/no/mcp/tools/assets/)
 
-# Beholdning, kontoer og tagger
+# Beholdninger, kontoer og tagger
 
-Beholdning, kontoer og tagger. Tillatelser, parametere, resultater og eksempler på kall. Kontrollert for v1.4.69. Les [reglene for tillatelser, svar, feil og nye forsøk](https://worthtrail.app/no/mcp/tools/#protocol).
+Beholdninger, kontoer og tagger: tillatelser, parametere, resultater og eksempelkall. Verifisert mot v1.4.69. Les de [felles reglene for tillatelser, svar, feil og nye forsøk](https://worthtrail.app/no/mcp/tools/#protocol).
 
 ## Verktøy på denne siden
 
@@ -28,21 +28,21 @@ Beholdning, kontoer og tagger. Tillatelser, parametere, resultater og eksempler 
 
 Skriving · tillat registrering og bekreft forhåndsvisningen
 
-Dette verktøyet viser en forhåndsvisning før det registrerer følgende endring: en kontantkonto med startsaldo og valuta. En commit returnerer asset_id.
+Viser en forhåndsvisning av opprettelse av en kontantkonto med startsaldo og valuta. Returnerer asset_id ved lagring.
 
-Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo` · `asset_id`
+Resultatfelt (der det er aktuelt) · `status` · `preview` · `change_id` · `can_undo` · `asset_id`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
-| `balance` | number Obligatorisk | Saldo i den valutaen. |
-| `currency` | string Obligatorisk | ISO-valutakode, for eksempel CNY eller USD. |
-| `name` | string Obligatorisk | Kontonavn. maxLength = 100 / minLength = 1 |
-| `date` | string Valgfritt | Når det skjedde: ISO 8601 (lokal tid hvis ingen forskyvning), eller YYYY-MM-DD for middag den dagen. Standard til nå. Kan ikke være i fremtiden. |
+| `balance` | number Påkrevd | Saldo i den valutaen. |
+| `currency` | string Påkrevd | ISO-valutakode, for eksempel CNY eller USD. |
+| `name` | string Påkrevd | Kontonavn. maxLength = 100 / minLength = 1 |
+| `date` | string Valgfritt | Tidspunkt: ISO 8601 (lokal tid uten tidssoneforskyvning) eller YYYY-MM-DD for kl. 12:00 den dagen. Standard er nå. Kan ikke være i fremtiden. |
 | `notes` | string Valgfritt | Valgfrie merknader vist i WorthTrail. maxLength = 500 |
 | `tags` | object Valgfritt | Valgfrie tagger som {"tag group": "tag"}, etter navn eller id fra list_tags; null sletter en gruppe og grupper som er utelatt, beholder taggen sin. En gruppe eller tag som ikke eksisterer ennå, opprettes først med save_tag_group. additionalProperties = {"type": ["string", "null"]} |
 | `confirmation` | string Valgfritt | Koden fra dette verktøyets forhåndsvisning. Utelat det for å få forhåndsvisningen. |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -59,24 +59,24 @@ Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
 Skriving · tillat registrering og bekreft forhåndsvisningen
 
-Dette verktøyet viser en forhåndsvisning før det registrerer følgende endring: opprette en manuelt verdsatt eiendel. Svaret inneholder asset_id på commit.
+Viser en forhåndsvisning av opprettelse av en manuelt verdsatt eiendel. Returnerer asset_id ved lagring.
 
-Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo` · `asset_id`
+Resultatfelt (der det er aktuelt) · `status` · `preview` · `change_id` · `can_undo` · `asset_id`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
-| `currency` | string Obligatorisk | ISO valutakode. |
-| `name` | string Obligatorisk | Eiendelsnavn. maxLength = 100 / minLength = 1 |
-| `price` | number Obligatorisk | Gjeldende verdi per enhet. exclusiveMinimum = 0 |
-| `quantity` | number Obligatorisk | Enheter holdt; 1 for en enkelt vare. exclusiveMinimum = 0 |
+| `currency` | string Påkrevd | ISO valutakode. |
+| `name` | string Påkrevd | Eiendelsnavn. maxLength = 100 / minLength = 1 |
+| `price` | number Påkrevd | Gjeldende verdi per enhet. exclusiveMinimum = 0 |
+| `quantity` | number Påkrevd | Enheter holdt; 1 for en enkelt vare. exclusiveMinimum = 0 |
 | `average_cost` | number Valgfritt | Valgfri kostnad per enhet. minimum = 0 |
-| `date` | string Valgfritt | Når det skjedde: ISO 8601 (lokal tid hvis ingen forskyvning), eller YYYY-MM-DD for middag den dagen. Standard til nå. Kan ikke være i fremtiden. |
+| `date` | string Valgfritt | Tidspunkt: ISO 8601 (lokal tid uten tidssoneforskyvning) eller YYYY-MM-DD for kl. 12:00 den dagen. Standard er nå. Kan ikke være i fremtiden. |
 | `notes` | string Valgfritt | Valgfrie merknader vist i WorthTrail. maxLength = 500 |
 | `symbol` | string Valgfritt | Valgfri kortkode; standard til navnet. maxLength = 20 |
 | `tags` | object Valgfritt | Valgfrie tagger som {"tag group": "tag"}, etter navn eller id fra list_tags; null sletter en gruppe og grupper som er utelatt, beholder taggen sin. En gruppe eller tag som ikke eksisterer ennå, opprettes først med save_tag_group. additionalProperties = {"type": ["string", "null"]} |
 | `confirmation` | string Valgfritt | Koden fra dette verktøyets forhåndsvisning. Utelat det for å få forhåndsvisningen. |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -94,14 +94,14 @@ Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
 Skriving · tillat registrering og bekreft forhåndsvisningen
 
-Dette verktøyet viser en forhåndsvisning før det registrerer følgende endring: åpne en sitert posisjon fra et søkeresultat, inkludert eksisterende symboltreff. Svaret inneholder asset_id på commit.
+Viser en forhåndsvisning av åpning av en børsnotert posisjon fra et søkeresultat, inkl. eksisterende symboltreff. Returnerer asset_id ved lagring.
 
-Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo` · `asset_id`
+Resultatfelt (der det er aktuelt) · `status` · `preview` · `change_id` · `can_undo` · `asset_id`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
-| `quantity` | number Obligatorisk | Enheter holdt. exclusiveMinimum = 0 |
-| `result_id` | string Obligatorisk | Fra search_assets, for eksempel yahooFinance-ETN. |
+| `quantity` | number Påkrevd | Enheter holdt. exclusiveMinimum = 0 |
+| `result_id` | string Påkrevd | Fra search_assets, for eksempel yahooFinance-ETN. |
 | `allow_duplicate` | boolean Valgfritt | Standard er false, som avviser en oppføring som allerede er holdt. true legger til en separat posisjon for samme oppføring, for eksempel en i en annen konto. |
 | `average_cost` | number Valgfritt | Valgfri gjennomsnittlig kostnad per enhet i eiendelens valuta. Uten det spores ingen kostnad eller gevinst. Obligatorisk med cash_account_id, der det er kjøpesummen. minimum = 0 |
 | `cash_account_id` | string Valgfritt | Valgfri kontantkonto i samme valuta som betalte for den. |
@@ -112,7 +112,7 @@ Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 | `tags` | object Valgfritt | Valgfrie tagger som {"tag group": "tag"}, etter navn eller id fra list_tags; null sletter en gruppe og grupper som er utelatt, beholder taggen sin. En gruppe eller tag som ikke eksisterer ennå, opprettes først med save_tag_group. additionalProperties = {"type": ["string", "null"]} |
 | `confirmation` | string Valgfritt | Koden fra dette verktøyets forhåndsvisning. Utelat det for å få forhåndsvisningen. |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -129,15 +129,15 @@ Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
 Skriving · tillat registrering og bekreft forhåndsvisningen
 
-Kontroller før registrering av opptil 50 siterte åpningsposisjoner. En vellykket forpliktelse returnerer asset_ids. En avvist forhåndsvisning returnerer status avvist med varedetaljer og ingen kode.
+Validerer opptil 50 børsnoterte åpningsposisjoner. Ved lagring returneres asset_ids; en avvist forhåndsvisning returnerer status rejected med detaljer uten kode.
 
-Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo` · `asset_ids`
+Resultatfelt (der det er aktuelt) · `status` · `preview` · `change_id` · `can_undo` · `asset_ids`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
-| `items` | array[object] Obligatorisk |  maxItems = 50 / minItems = 1 |
-| `items[].quantity` | number Obligatorisk | Enheter holdt. exclusiveMinimum = 0 |
-| `items[].result_id` | string Obligatorisk | Fra search_assets, for eksempel yahooFinance-ETN. |
+| `items` | array[object] Påkrevd |  maxItems = 50 / minItems = 1 |
+| `items[].quantity` | number Påkrevd | Enheter holdt. exclusiveMinimum = 0 |
+| `items[].result_id` | string Påkrevd | Fra search_assets, for eksempel yahooFinance-ETN. |
 | `items[].allow_duplicate` | boolean Valgfritt | Standard er false, som avviser en oppføring som allerede er holdt. true legger til en separat posisjon for samme oppføring, for eksempel en i en annen konto. |
 | `items[].average_cost` | number Valgfritt | Valgfri gjennomsnittlig kostnad per enhet i eiendelens valuta. Uten det spores ingen kostnad eller gevinst. Obligatorisk med cash_account_id, der det er kjøpesummen. minimum = 0 |
 | `items[].cash_account_id` | string Valgfritt | Valgfri kontantkonto i samme valuta som betalte for den. |
@@ -148,7 +148,7 @@ Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 | `items[].tags` | object Valgfritt | Valgfrie tagger som {"tag group": "tag"}, etter navn eller id fra list_tags; null sletter en gruppe og grupper som er utelatt, beholder taggen sin. En gruppe eller tag som ikke eksisterer ennå, opprettes først med save_tag_group. additionalProperties = {"type": ["string", "null"]} |
 | `confirmation` | string Valgfritt | Koden fra dette verktøyets forhåndsvisning. Utelat det for å få forhåndsvisningen. |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -169,21 +169,21 @@ Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
 Skriving · tillat registrering og bekreft forhåndsvisningen
 
-Dette verktøyet viser en forhåndsvisning før det registrerer følgende endring: lukker hele posisjonen, eventuelt oppgjør kontanter. Sluttdatoen må tilpasses tidligere handler.
+Viser en forhåndsvisning av full lukking av en posisjon, valgfritt med kontantoppgjør. Lukkedatoen må stemme med tidligere handler.
 
-Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfelt (der det er aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
-| `asset_id` | string Obligatorisk | En åpen posisjon (ikke kontanter eller et termininnskudd), fra list_positions. |
+| `asset_id` | string Påkrevd | En åpen posisjon (ikke kontanter eller et termininnskudd), fra list_positions. |
 | `cash_account_id` | string Valgfritt | Valgfri kontantkonto i samme valuta som mottar inntektene. |
-| `date` | string Valgfritt | Når det skjedde: ISO 8601 (lokal tid hvis ingen forskyvning), eller YYYY-MM-DD for middag den dagen. Standard til nå. Kan ikke være i fremtiden. |
+| `date` | string Valgfritt | Tidspunkt: ISO 8601 (lokal tid uten tidssoneforskyvning) eller YYYY-MM-DD for kl. 12:00 den dagen. Standard er nå. Kan ikke være i fremtiden. |
 | `fee` | number Valgfritt | Valgfritt transaksjonsgebyr for å stenge posisjonen, i valutaen til den posisjonen. minimum = 0 |
 | `note` | string Valgfritt | Valgfri merknad vist i WorthTrail. maxLength = 500 |
 | `price` | number Valgfritt | Pris per enhet; standard til gjeldende pris. minimum = 0 |
 | `confirmation` | string Valgfritt | Koden fra dette verktøyets forhåndsvisning. Utelat det for å få forhåndsvisningen. |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -199,16 +199,16 @@ Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
 Skriving · tillat registrering og bekreft forhåndsvisningen
 
-Dette verktøyet viser en forhåndsvisning før det registrerer følgende endring: permanent sletting av en investeringsposisjon, kontantkonto eller innskudd og dens historie.
+Viser en forhåndsvisning av permanent sletting av en beholdning, kontantkonto eller et tidsinnskudd med tilhørende historikk.
 
-Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfelt (der det er aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
-| `asset_id` | string Obligatorisk | Fra list_positions. |
+| `asset_id` | string Påkrevd | Fra list_positions. |
 | `confirmation` | string Valgfritt | Koden fra dette verktøyets forhåndsvisning. Utelat det for å få forhåndsvisningen. |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -223,17 +223,17 @@ Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
 Skriving · tillat registrering og bekreft forhåndsvisningen
 
-Dette verktøyet viser en forhåndsvisning før det registrerer følgende endring: sletting av én manuell pris identifisert av aktiva og post-ID.
+Viser en forhåndsvisning av sletting av én manuell pris identifisert med eiendels- og post-ID.
 
-Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfelt (der det er aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
-| `asset_id` | string Obligatorisk | Den manuelt verdsatte eiendelen. |
-| `record_id` | string Obligatorisk | Fra list_asset_prices. |
+| `asset_id` | string Påkrevd | Den manuelt verdsatte eiendelen. |
+| `record_id` | string Påkrevd | Fra list_asset_prices. |
 | `confirmation` | string Valgfritt | Koden fra dette verktøyets forhåndsvisning. Utelat det for å få forhåndsvisningen. |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -249,16 +249,16 @@ Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
 Skriving · tillat registrering og bekreft forhåndsvisningen
 
-Dette verktøyet viser en forhåndsvisning før det registrerer følgende endring: sletting av en gruppe og fjerning av tagger fra beholdninger og forpliktelser. Dette kan ikke angres.
+Viser en forhåndsvisning av sletting av en tagg-gruppe og fjerning av taggene fra beholdninger og gjeld. Kan ikke angres.
 
-Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfelt (der det er aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
-| `group_id` | string Obligatorisk | Fra list_tags. |
+| `group_id` | string Påkrevd | Fra list_tags. |
 | `confirmation` | string Valgfritt | Koden fra dette verktøyets forhåndsvisning. Utelat det for å få forhåndsvisningen. |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -271,17 +271,17 @@ Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
 ## `list_asset_prices`
 
-Lesing · aktiver agenttilgang og lås opp appen
+Lesing · Agenttilgang aktivert og appen låst opp
 
-Svaret inneholder prishistorikk og post-ID-er for en manuelt verdsatt eiendel.
+Returnerer prishistorikk og post-ID-er for en manuelt verdsatt eiendel.
 
-Resultatfelt (som aktuelt) · `asset` · `currency` · `current_price` · `prices`
+Resultatfelt (der det er aktuelt) · `asset` · `currency` · `current_price` · `prices`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
-| `asset_id` | string Obligatorisk | En manuelt verdsatt eiendel, fra list_positions. |
+| `asset_id` | string Påkrevd | En manuelt verdsatt eiendel, fra list_positions. |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -294,20 +294,20 @@ Resultatfelt (som aktuelt) · `asset` · `currency` · `current_price` · `price
 
 ## `list_closed_positions`
 
-Lesing · aktiver agenttilgang og lås opp appen
+Lesing · Agenttilgang aktivert og appen låst opp
 
-Svaret inneholder lukkede posisjoner og oppgjorte innskudd med sluttdatoer og tilgjengelige realiserte resultater.
+Lister lukkede posisjoner og oppgjorte tidsinnskudd med lukkedato og tilgjengelig realisert resultat.
 
-Resultatfelt (som aktuelt) · `positions` · `next_offset`
+Resultatfelt (der det er aktuelt) · `positions` · `next_offset`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
 | `end_date` | string Valgfritt | Stengt på eller før denne dagen. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `limit` | integer Valgfritt | Standard er 200. maximum = 2000 / minimum = 1 |
 | `offset` | integer Valgfritt | Rader å hoppe over, for neste side. Standard er 0. minimum = 0 |
 | `start_date` | string Valgfritt | Stengt på eller etter denne dagen. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -320,18 +320,18 @@ Resultatfelt (som aktuelt) · `positions` · `next_offset`
 
 ## `list_deleted_records`
 
-Lesing · aktiver agenttilgang og lås opp appen
+Lesing · Agenttilgang aktivert og appen låst opp
 
-Svaret inneholder en sideført historikk over slettede eiendeler og forpliktelser og tilhørende poster.
+Returnerer en sideinndelt historikk over slettede eiendeler, gjeldsposter og tilhørende oppføringer.
 
-Resultatfelt (som aktuelt) · `records` · `next_offset`
+Resultatfelt (der det er aktuelt) · `records` · `next_offset`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
 | `limit` | integer Valgfritt | Standard er 200. maximum = 2000 / minimum = 1 |
 | `offset` | integer Valgfritt | Rader å hoppe over, for neste side. Standard er 0. minimum = 0 |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -344,15 +344,15 @@ Resultatfelt (som aktuelt) · `records` · `next_offset`
 
 ## `list_tags`
 
-Lesing · aktiver agenttilgang og lås opp appen
+Lesing · Agenttilgang aktivert og appen låst opp
 
-Svaret inneholder taggrupper, tagnavn og IDer for konto eller annen gruppering.
+Returnerer tagg-grupper, taggnavn og ID-er for gruppering etter konto eller annet kriterium.
 
-Resultatfelt (som aktuelt) · `groups`
+Resultatfelt (der det er aktuelt) · `groups`
 
-Dette verktøyet tar ingen inndataparametere.
+Ingen inndataparametere.
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -365,18 +365,18 @@ Dette verktøyet tar ingen inndataparametere.
 
 Skriving · tillat registrering og bekreft forhåndsvisningen
 
-Dette verktøyet viser en forhåndsvisning før det registrerer følgende endring: en manuell enhetspris på en dato. Den siste verdivurderingen kan sette gjeldende pris.
+Viser en forhåndsvisning av en manuell enhetspris på en dato. Siste verdsettelse kan sette gjeldende pris.
 
-Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfelt (der det er aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
-| `asset_id` | string Obligatorisk | En manuelt verdsatt eiendel, fra list_positions. |
-| `price` | number Obligatorisk | Verdi per enhet i eiendelens valuta. exclusiveMinimum = 0 |
+| `asset_id` | string Påkrevd | En manuelt verdsatt eiendel, fra list_positions. |
+| `price` | number Påkrevd | Verdi per enhet i eiendelens valuta. exclusiveMinimum = 0 |
 | `date` | string Valgfritt | Dagen, YYYY-MM-DD. Standard til i dag; kan ikke være i fremtiden eller før eiendelen ble lagt til. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `confirmation` | string Valgfritt | Koden fra dette verktøyets forhåndsvisning. Utelat det for å få forhåndsvisningen. |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -392,18 +392,18 @@ Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
 Skriving · tillat registrering og bekreft forhåndsvisningen
 
-Dette verktøyet viser en forhåndsvisning før det registrerer følgende endring: opprette eller endre en merkegruppe og dens ordnede tagger.
+Viser en forhåndsvisning av opprettelse eller endring av en tagg-gruppe og rekkefølgen på taggene.
 
-Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfelt (der det er aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
-| `name` | string Obligatorisk | Gruppenavn, for eksempel konto eller risiko. maxLength = 50 / minLength = 1 |
-| `tags` | array[string] Obligatorisk | Gruppens tagger, i rekkefølge. maxItems = 50 / minItems = 1 |
+| `name` | string Påkrevd | Gruppenavn, for eksempel konto eller risiko. maxLength = 50 / minLength = 1 |
+| `tags` | array[string] Påkrevd | Gruppens tagger, i rekkefølge. maxItems = 50 / minItems = 1 |
 | `group_id` | string Valgfritt | Valgfri gruppe å redigere, fra list_tags. |
 | `confirmation` | string Valgfritt | Koden fra dette verktøyets forhåndsvisning. Utelat det for å få forhåndsvisningen. |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -420,19 +420,19 @@ Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
 ## `search_assets`
 
-Lesing · aktiver agenttilgang og lås opp appen
+Lesing · Agenttilgang aktivert og appen låst opp
 
-Svaret inneholder matchede markedsinstrumenter og resultat-IDer. Kilde og valuta begrenser søket.
+Returnerer matchende markedsinstrumenter og resultat-ID-er. Kilde og valuta avgrenser søket.
 
-Resultatfelt (som aktuelt) · `results`
+Resultatfelt (der det er aktuelt) · `results`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
-| `query` | string Obligatorisk | Et symbol eller navn, for eksempel AAPL, D eller 贵州茅台. maxLength = 100 / minLength = 1 |
-| `currency` | string Valgfritt | Valgfritt valutafilter på søkeresultater. |
+| `query` | string Påkrevd | Et symbol eller navn, for eksempel AAPL, D eller 贵州茅台. maxLength = 100 / minLength = 1 |
+| `currency` | string Valgfritt | Valgfritt valutafilter for søkeresultater. |
 | `source` | string Valgfritt | Valgfritt datakildefilter for å søke kun i den kilden. yahooFinance · webull · binance · okx · twse · sinaFinance · bankWealth |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -448,20 +448,20 @@ Resultatfelt (som aktuelt) · `results`
 
 Skriving · tillat registrering og bekreft forhåndsvisningen
 
-Dette verktøyet viser en forhåndsvisning før det registrerer følgende endring: endring av en investeringsposisjons navn, tagger, notat eller lagt til.
+Viser en forhåndsvisning av endring av navn, tagger, notat eller tilleggsdato for en beholdning.
 
-Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfelt (der det er aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
-| `asset_id` | string Obligatorisk | Fra list_positions. |
+| `asset_id` | string Påkrevd | Fra list_positions. |
 | `added_date` | string Valgfritt | Når du begynte å holde eiendelen (en kontantkontos saldo starter), ISO 8601 eller YYYY-MM-DD (middag lokal tid). Den kan flytte tidligere, eller senere bare frem til dens første handel eller kontantinngang. Å flytte den flytter ikke handelen som åpnet posisjonen; endre det med update_transaction. |
 | `name` | string Valgfritt | Nytt navn. For en markedsaktiva går en tom streng tilbake til markedsnavnet. maxLength = 100 |
 | `notes` | string Valgfritt | Valgfrie merknader vist i WorthTrail. maxLength = 500 |
 | `tags` | object Valgfritt | Valgfrie tagger som {"tag group": "tag"}, etter navn eller id fra list_tags; null sletter en gruppe og grupper som er utelatt, beholder taggen sin. En gruppe eller tag som ikke eksisterer ennå, opprettes først med save_tag_group. additionalProperties = {"type": ["string", "null"]} |
 | `confirmation` | string Valgfritt | Koden fra dette verktøyets forhåndsvisning. Utelat det for å få forhåndsvisningen. |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -477,20 +477,20 @@ Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
 Skriving · tillat registrering og bekreft forhåndsvisningen
 
-Dette verktøyet viser en forhåndsvisning før det registrerer følgende endring: redigering av en lukket posisjon og omberegning av realisert gevinst og tilknyttede kontanter.
+Viser en forhåndsvisning av redigering av en lukket posisjon med ny beregning av realisert gevinst og tilknyttet kontantpostering.
 
-Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfelt (der det er aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
-| `asset_id` | string Obligatorisk | En lukket posisjon, fra list_closed_positions. |
-| `date` | string Valgfritt | Når det skjedde: ISO 8601 (lokal tid hvis ingen forskyvning), eller YYYY-MM-DD for middag den dagen. Standard til nå. Kan ikke være i fremtiden. |
+| `asset_id` | string Påkrevd | En lukket posisjon, fra list_closed_positions. |
+| `date` | string Valgfritt | Tidspunkt: ISO 8601 (lokal tid uten tidssoneforskyvning) eller YYYY-MM-DD for kl. 12:00 den dagen. Standard er nå. Kan ikke være i fremtiden. |
 | `fee` | number | null Valgfritt | Oppdatert slutttransaksjonsgebyr i posisjonens valuta; pass null for å fjerne. Gjelder kun når en avsluttende handel eksisterer. minimum = 0 |
 | `note` | string Valgfritt | Valgfri merknad vist i WorthTrail. maxLength = 500 |
 | `price` | number Valgfritt | Oppdatert sluttkurs per enhet i posisjonens valuta. minimum = 0 |
 | `confirmation` | string Valgfritt | Koden fra dette verktøyets forhåndsvisning. Utelat det for å få forhåndsvisningen. |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -502,9 +502,9 @@ Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 }
 ````
 
-## Relaterte veiledninger
+## Relaterte guider
 
-- [Oversikt over MCP-verktøy](https://worthtrail.app/no/mcp/tools/)
+- [WorthTrail MCP-verktøyreferanse](https://worthtrail.app/no/mcp/tools/)
 - [Se formuen og registrer handler](https://worthtrail.app/no/mcp/)
 - [Versjonshistorikk](https://worthtrail.app/no/changelog/)
 

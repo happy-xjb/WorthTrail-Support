@@ -34,7 +34,7 @@
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
 | --- | --- | --- |
 | `balance` | number 必填 | 欠款金額。已還清的信用卡或授信帳戶可填 0。 minimum = 0 |
-| `currency` | string 必填 | ISO 幣別程式碼。 |
+| `currency` | string 必填 | ISO 幣別代碼。 |
 | `name` | string 必填 | 負債名稱。 maxLength = 100 / minLength = 1 |
 | `date` | string 可選 | 發生時間。ISO 8601 未帶偏移時按裝置本機時間，YYYY-MM-DD 表示當地當天中午。預設當前時間，不可填未來日期。 |
 | `notes` | string 可選 | 在 WorthTrail 顯示的備註。 maxLength = 500 |
@@ -106,7 +106,7 @@
 
 讀取 · 需開啟 Agent 存取並解鎖 App
 
-分頁傳回定投或還款計劃的執行記錄。
+分頁傳回定期投資或還款計劃的執行記錄。
 
 傳回欄位（依紀錄類型） · `runs` · `next_offset`
 
@@ -134,7 +134,7 @@
 
 讀取 · 需開啟 Agent 存取並解鎖 App
 
-傳回定投和還款計劃，可包含已結束計劃。
+傳回定期投資和還款計劃，可包含已結束計劃。
 
 傳回欄位（依紀錄類型） · `plans`
 
@@ -210,7 +210,7 @@
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
 | --- | --- | --- |
 | `annual_rate` | number 必填 | 名義年利率按小數填寫，0.0215 表示 2.15%。 maximum = 1 / minimum = 0 |
-| `currency` | string 必填 | ISO 幣別程式碼。 |
+| `currency` | string 必填 | ISO 幣別代碼。 |
 | `name` | string 必填 | 產品名稱。 maxLength = 100 / minLength = 1 |
 | `principal` | number 必填 |  exclusiveMinimum = 0 |
 | `at_maturity` | string 可選 | 預設 confirm_manually，屆時由使用者確認金額。 confirm_manually · pay_out_automatically · renew_automatically |
@@ -303,7 +303,7 @@
 
 寫入 · 需開啟記錄權限並確認預覽
 
-預覽建立或編輯定投計劃。新建時提供目標持倉及每期金額或數量。
+預覽建立或編輯定期投資計畫。新建時提供目標持倉及每期金額或數量。
 
 傳回欄位（依紀錄類型） · `status` · `preview` · `change_id` · `can_undo`
 
@@ -311,7 +311,7 @@
 | --- | --- | --- |
 | `amount` | number 可選 | 每次投入金額，fixed_quantity 模式為每次份額。新建計劃必填。 exclusiveMinimum = 0 |
 | `amount_mode` | string 可選 | 定額投資（預設），或每次買入固定份額。 fixed_amount · fixed_quantity |
-| `asset_id` | string 可選 | 定投標的，從 list_positions 獲取。新建計劃必填。 |
+| `asset_id` | string 可選 | 定期投資標的，從 list_positions 獲取。新建計劃必填。 |
 | `cash_account_id` | string 可選 | 付款的同幣別現金帳戶。編輯時填 null 可取消關聯。 |
 | `day_of_month` | integer 可選 | 每月執行日。月份較短時取月末，預設開始日期在月中的日數。 maximum = 31 / minimum = 1 |
 | `end_date` | string | null 可選 | 可選結束日期 YYYY-MM-DD；編輯時傳 null 取消結束日期。 |

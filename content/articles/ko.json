@@ -7,11 +7,11 @@
     "sections": [
       {
         "heading": "체결 내역서로 시작하기",
-        "body": "<p>주식 매수 기록에는 보유 종목, 거래일, 수량이 필요하며 취득 원가 추적을 위해 체결가와 수수료를 함께 입력하세요. 펀드는 확정 좌수와 기준가를 사용합니다. 계좌 출금액만으로는 수수료 포함 여부나 미체결 주문 여부를 구분하기 어렵습니다.</p>"
+        "body": "<p>주식 매수 기록에는 보유 종목, 거래일, 수량이 필요하며 매입금액 추적을 위해 체결가와 수수료를 함께 입력하세요. 펀드는 확정 좌수와 기준가를 사용합니다. 계좌 출금액만으로는 수수료 포함 여부나 미체결 주문 여부를 구분하기 어렵습니다.</p>"
       },
       {
         "heading": "한 문장에서 장부 기록까지",
-        "body": "<ol><li>WorthTrail에서 에이전트 액세스를 켜고 클라이언트를 연결한 뒤 보유 종목 목록을 조회해 티커·통화·계좌 태그를 일치시킵니다. 신규 종목이라면 먼저 기초 보유 항목을 추가하세요.</li><li>기존 USD 종목이라면 “6월 2일에 $125로 10주 매수, 수수료 $1. 먼저 미리보기 보여 줘”라고 요청합니다. 에이전트는 보유 ID, 수량, 단가, 수수료, 날짜로 <code>record_buy</code>를 호출하며 연결 현금 계좌도 USD여야 합니다.</li><li>10주 증가, 수수료, 현금 유출 $1,251을 확인하고 대화에서 승인하면 클라이언트가 확인 코드와 함께 다시 호출합니다. 기록 후 <code>list_transactions</code>로 확인하세요.</li></ol>"
+        "body": "<ol><li>WorthTrail에서 에이전트 접근를 켜고 클라이언트를 연결한 뒤 보유 종목 목록을 조회해 티커·통화·계좌 태그를 일치시킵니다. 신규 종목이라면 먼저 기초 보유 항목을 추가하세요.</li><li>기존 USD 종목이라면 “6월 2일에 $125로 10주 매수, 수수료 $1. 먼저 미리보기 보여 줘”라고 요청합니다. 에이전트는 보유 ID, 수량, 단가, 수수료, 날짜로 <code>record_buy</code>를 호출하며 연결 현금 계좌도 USD여야 합니다.</li><li>10주 증가, 수수료, 현금 유출 $1,251을 확인하고 대화에서 승인하면 클라이언트가 확인 코드와 함께 다시 호출합니다. 기록 후 <code>list_transactions</code>로 확인하세요.</li></ol>"
       },
       {
         "heading": "펀드 매수 및 환매",
@@ -45,7 +45,7 @@
     "sections": [
       {
         "heading": "알맞은 시작 방식 고르기",
-        "body": "<p>보유 종목 CSV나 스크린샷은 특정 시점의 종목·수량·취득 원가를 등록하는 데 적합합니다. 반면 체결 내역서나 거래 명세서에는 날짜별 매매와 현금 이동이 담겨 있으므로, 이를 읽을 수 있는 클라이언트에게 날짜순 표를 만들게 하세요. WorthTrail MCP는 구조화된 거래 객체 배열만 받으며 파일 업로드 인자는 없습니다.</p>"
+        "body": "<p>보유 종목 CSV나 스크린샷은 특정 시점의 종목·수량·매입금액를 등록하는 데 적합합니다. 반면 체결 내역서나 거래 명세서에는 날짜별 매매와 현금 이동이 담겨 있으므로, 이를 읽을 수 있는 클라이언트에게 날짜순 표를 만들게 하세요. WorthTrail MCP는 구조화된 거래 객체 배열만 받으며 파일 업로드 인자는 없습니다.</p>"
       },
       {
         "heading": "날짜순으로 장부 재구성하기",
@@ -114,9 +114,9 @@
     "availability": "WorthTrail {version}(iOS/iPadOS 17+, macOS 14+) 기준 검증 완료."
   },
   "guides/investment-performance": {
-    "title": "취득 원가·실현 손익·평가 손익 추적 가이드 | WorthTrail",
+    "title": "매입금액·실현 손익·평가 손익 추적 가이드 | WorthTrail",
     "h1": "보유 자산 변화와 투자 수익률 정확히 파악하기",
-    "description": "주식과 펀드의 취득 원가, 매도 실현 손익 및 보유 평가 손익을 추적하고 기간 수익을 순자산·현금 흐름과 비교하는 방법.",
+    "description": "주식과 펀드의 매입금액, 매도 실현 손익 및 보유 평가 손익을 추적하고 기간 수익을 순자산·현금 흐름과 비교하는 방법.",
     "lead": "WorthTrail은 현재 보유 자산과 시간 경과에 따른 성과를 함께 보여 줍니다. 기초 원가와 체결가가 포함된 거래가 원가 리포트를 구성하며, 일별 기록과 현금 흐름이 손익 캘린더와 수익률 곡선을 만듭니다.",
     "sections": [
       {
@@ -135,7 +135,7 @@
     "faq": [
       [
         "일부 종목의 손익이 표시되지 않는 이유는 무엇인가요?",
-        "취득 원가가 없는 종목도 시가 평가는 표시되지만 원가 리포트는 원가가 기록된 보유 종목만 손익을 계산합니다. 이력이 부족한 기간에는 변동률이 표시되지 않을 수 있습니다."
+        "매입금액가 없는 종목도 시가 평가는 표시되지만 원가 리포트는 원가가 기록된 보유 종목만 손익을 계산합니다. 이력이 부족한 기간에는 변동률이 표시되지 않을 수 있습니다."
       ]
     ],
     "related": [
@@ -154,11 +154,11 @@
     "sections": [
       {
         "heading": "터미널에서 연결하기",
-        "body": "<ol><li>Mac에서는 에이전트 액세스를 엽니다. iPhone/iPad에서는 세션을 시작하고 로컬 네트워크 권한을 허용한 뒤 신뢰할 수 있는 Wi-Fi에서 에이전트 액세스 화면을 열어 두세요.</li><li>WorthTrail에 표시된 URL과 토큰으로 아래 명령을 실행해 사용자 범위 MCP 서버를 등록합니다(LAN 세션은 표시된 URL로 교체).</li><li>Claude Code에서 <code>/mcp</code>를 열어 연결을 확인하고 쓰기 활성화 전에 <code>get_net_worth</code>와 <code>list_positions</code>를 먼저 호출합니다.</li></ol><pre><code>claude mcp add --transport http --scope user worthtrail __FACT_MAC_ENDPOINT__ --header \"Authorization: Bearer YOUR_TOKEN\"</code></pre>"
+        "body": "<ol><li>Mac에서는 에이전트 접근를 엽니다. iPhone/iPad에서는 세션을 시작하고 로컬 네트워크 권한을 허용한 뒤 신뢰할 수 있는 Wi-Fi에서 에이전트 접근 화면을 열어 두세요.</li><li>WorthTrail에 표시된 URL과 토큰으로 아래 명령을 실행해 사용자 범위 MCP 서버를 등록합니다(LAN 세션은 표시된 URL로 교체).</li><li>Claude Code에서 <code>/mcp</code>를 열어 연결을 확인하고 쓰기 활성화 전에 <code>get_net_worth</code>와 <code>list_positions</code>를 먼저 호출합니다.</li></ol><pre><code>claude mcp add --transport http --scope user worthtrail __FACT_MAC_ENDPOINT__ --header \"Authorization: Bearer YOUR_TOKEN\"</code></pre>"
       },
       {
         "heading": "첫 조회에서 승인된 거래 기록까지",
-        "body": "<p>“취득 원가가 기록된 펀드는 어떤 것인가요?”를 확인한 뒤 ‘에이전트 변경 기록 허용’을 켜고 “이 펀드를 기준가 8.50으로 12좌 추가 매수하는 미리보기를 보여 줘”라고 요청합니다. 종목, 거래일, 가격, 현금 계좌를 확인하고 승인하면 Claude가 확인 코드와 함께 확정합니다.</p>"
+        "body": "<p>“매입금액가 기록된 펀드는 어떤 것인가요?”를 확인한 뒤 ‘에이전트 변경 기록 허용’을 켜고 “이 펀드를 기준가 8.50으로 12좌 추가 매수하는 미리보기를 보여 줘”라고 요청합니다. 종목, 거래일, 가격, 현금 계좌를 확인하고 승인하면 Claude가 확인 코드와 함께 확정합니다.</p>"
       },
       {
         "heading": "Claude Desktop과 원격 커넥터",
@@ -168,7 +168,7 @@
     "faq": [
       [
         "휴대폰에 주소가 뜨는데 Claude가 연결되지 않을 때는?",
-        "표시된 LAN 주소와 포트를 사용하고 에이전트 액세스 화면을 열어 둔 채 최신 토큰을 넣었는지 확인하세요. 컴퓨터에서 __FACT_MAC_HOST__는 해당 컴퓨터 자신을 가리킵니다."
+        "표시된 LAN 주소와 포트를 사용하고 에이전트 접근 화면을 열어 둔 채 최신 토큰을 넣었는지 확인하세요. 컴퓨터에서 __FACT_MAC_HOST__는 해당 컴퓨터 자신을 가리킵니다."
       ]
     ],
     "related": [
@@ -187,7 +187,7 @@
     "sections": [
       {
         "heading": "컴퓨터에서 Codex 설정하기",
-        "body": "<ol><li>WorthTrail에서 에이전트 액세스를 열고 엔드포인트와 토큰을 복사해 Codex 프로세스가 읽을 수 있는 환경 변수 <code>WORTHTRAIL_MCP_TOKEN</code>에 저장합니다.</li><li>Codex 사용자 설정(<code>~/.codex/config.toml</code>)에 아래 내용을 추가하세요. iPhone/iPad 연결 시에는 localhost 대신 기기에 표시된 주소를 입력합니다.</li><li>로컬 Codex 세션을 열고 <code>codex mcp list</code>를 확인한 뒤 기록 전 보유 종목과 통화를 먼저 조회하세요.</li></ol><pre><code>[mcp_servers.worthtrail]\nurl = \"__FACT_MAC_ENDPOINT__\"\nbearer_token_env_var = \"WORTHTRAIL_MCP_TOKEN\"</code></pre>"
+        "body": "<ol><li>WorthTrail에서 에이전트 접근를 열고 엔드포인트와 토큰을 복사해 Codex 프로세스가 읽을 수 있는 환경 변수 <code>WORTHTRAIL_MCP_TOKEN</code>에 저장합니다.</li><li>Codex 사용자 설정(<code>~/.codex/config.toml</code>)에 아래 내용을 추가하세요. iPhone/iPad 연결 시에는 localhost 대신 기기에 표시된 주소를 입력합니다.</li><li>로컬 Codex 세션을 열고 <code>codex mcp list</code>를 확인한 뒤 기록 전 보유 종목과 통화를 먼저 조회하세요.</li></ol><pre><code>[mcp_servers.worthtrail]\nurl = \"__FACT_MAC_ENDPOINT__\"\nbearer_token_env_var = \"WORTHTRAIL_MCP_TOKEN\"</code></pre>"
       },
       {
         "heading": "펀드 환매 미리보기",
@@ -224,7 +224,7 @@
       },
       {
         "heading": "AI 클라이언트가 받는 정보 통제하기",
-        "body": "<p>에이전트 액세스는 선택 기능입니다. 로컬 연결은 허가한 클라이언트에만 요청된 도구 결과를 전달합니다. 호스팅 모델을 쓰는 클라이언트는 자체 약관에 따라 결과를 모델 제공사로 보낼 수 있으므로 명세서 추출 시 불필요한 개인정보를 제거하세요. 잔액 확인은 읽기 전용으로 하고, 검토할 변경이 있을 때만 기록 권한을 켜세요.</p>"
+        "body": "<p>에이전트 접근는 선택 기능입니다. 로컬 연결은 허가한 클라이언트에만 요청된 도구 결과를 전달합니다. 호스팅 모델을 쓰는 클라이언트는 자체 약관에 따라 결과를 모델 제공사로 보낼 수 있으므로 명세서 추출 시 불필요한 개인정보를 제거하세요. 잔액 확인은 읽기 전용으로 하고, 검토할 변경이 있을 때만 기록 권한을 켜세요.</p>"
       }
     ],
     "faq": [
@@ -253,7 +253,7 @@
     "sections": [
       {
         "heading": "연결, 권한 및 응답 형식",
-        "body": "<p>에이전트 액세스를 켜고 WorthTrail 잠금을 해제한 뒤 장부 로드가 완료되면 Mac 루프백 또는 활성 iPhone/iPad LAN 엔드포인트로 인증 요청을 보냅니다. <code>/mcp</code>에 대한 모든 POST에는 최신 Bearer 토큰이 필요하며 쓰기에는 ‘에이전트 변경 기록 허용’이 필요합니다. 무료 한도는 자산·현금·부채 합산 10개 항목이며 기존 보유 종목에 대한 거래 기록은 항목 수를 소비하지 않습니다.</p><p>예시는 JSON-RPC <code>tools/call</code>의 <code>params</code>를 보여 줍니다. 성공한 읽기는 <code>result.structuredContent</code>에 JSON, <code>content</code>에 텍스트를 반환합니다. 페이징 도구는 <code>next_offset</code>이 null이 될 때까지 다음 오프셋을 전달합니다.</p><p>쓰기 미리보기는 <code>status: needs_confirmation</code>, <code>preview</code>, <code>confirmation</code>, <code>expires_in_seconds</code>를 반환합니다. 확인 코드 기본 유효 시간은 10분(2·5·10·30·60분 설정 가능)이며, 승인 후 동일 인자와 코드로 재전송하면 <code>status: recorded</code>, <code>change_id</code>, <code>can_undo</code>를 반환합니다.</p><p>잘못된 토큰은 HTTP 401, 거부된 Origin/Host는 403, 인자 오류·잠금 상태는 <code>result.isError</code>, 알 수 없는 도구는 JSON-RPC −32602를 반환합니다. HTTP 본문 제한은 1 MiB(초과 시 413)입니다.</p>",
+        "body": "<p>에이전트 접근를 켜고 WorthTrail 잠금을 해제한 뒤 장부 로드가 완료되면 Mac 루프백 또는 활성 iPhone/iPad LAN 엔드포인트로 인증 요청을 보냅니다. <code>/mcp</code>에 대한 모든 POST에는 최신 Bearer 토큰이 필요하며 쓰기에는 ‘에이전트 변경 기록 허용’이 필요합니다. 무료 한도는 자산·현금·부채 합산 10개 항목이며 기존 보유 종목에 대한 거래 기록은 항목 수를 소비하지 않습니다.</p><p>예시는 JSON-RPC <code>tools/call</code>의 <code>params</code>를 보여 줍니다. 성공한 읽기는 <code>result.structuredContent</code>에 JSON, <code>content</code>에 텍스트를 반환합니다. 페이징 도구는 <code>next_offset</code>이 null이 될 때까지 다음 오프셋을 전달합니다.</p><p>쓰기 미리보기는 <code>status: needs_confirmation</code>, <code>preview</code>, <code>confirmation</code>, <code>expires_in_seconds</code>를 반환합니다. 확인 코드 기본 유효 시간은 10분(2·5·10·30·60분 설정 가능)이며, 승인 후 동일 인자와 코드로 재전송하면 <code>status: recorded</code>, <code>change_id</code>, <code>can_undo</code>를 반환합니다.</p><p>잘못된 토큰은 HTTP 401, 거부된 Origin/Host는 403, 인자 오류·잠금 상태는 <code>result.isError</code>, 알 수 없는 도구는 JSON-RPC −32602를 반환합니다. HTTP 본문 제한은 1 MiB(초과 시 413)입니다.</p>",
         "id": "protocol"
       },
       {
@@ -285,7 +285,7 @@
     "sections": [
       {
         "id": "v1-4-69",
-        "body": "<ul><li>성과(Performance) 페이지의 범위 선택기를 단순화했습니다.</li><li>성과 페이지 하단에서 모듈 순서를 재정렬할 수 있습니다.</li><li>독일어, 한국어, 노르웨이어, 덴마크어, 스웨덴어, 네덜란드어 번역을 다듬었습니다.</li><li>CSV 가져오기 예시가 지역 통화를 사용하도록 개선했습니다.</li><li>가져오기 미리보기가 지역 숫자 및 통화 형식을 따릅니다.</li><li>백분율 및 퍼센트포인트 표시를 지역 형식에 맞췄습니다.</li><li>부채 상세 화면의 통화 코드 중복 표시를 수정했습니다.</li><li>정기 투자 상세 화면의 수량 라벨을 수정했습니다.</li></ul>"
+        "body": "<ul><li>성과(Performance) 페이지의 범위 선택기를 단순화했습니다.</li><li>성과 페이지 하단에서 모듈 순서를 재정렬할 수 있습니다.</li><li>독일어, 한국어, 노르웨이어, 덴마크어, 스웨덴어, 네덜란드어 번역을 다듬었습니다.</li><li>CSV 가져오기 예시가 지역 통화를 사용하도록 개선했습니다.</li><li>가져오기 미리보기가 지역 숫자 및 통화 형식을 따릅니다.</li><li>백분율 및 퍼센트포인트 표시를 지역 형식에 맞췄습니다.</li><li>부채 상세 화면의 통화 코드 중복 표시를 수정했습니다.</li><li>적립식 투자 상세 화면의 수량 라벨을 수정했습니다.</li></ul>"
       },
       {
         "id": "v1-4-68",
@@ -301,7 +301,7 @@
       },
       {
         "id": "v1-4-65",
-        "body": "<p>iPhone과 iPad에서 포그라운드 로컬 네트워크 에이전트 액세스를 지원하며 일괄 가져오기에 AI 에이전트 진입점을 추가했습니다. Mac은 기존 루프백 연결을 유지합니다. <a href=\"/ko/mcp/\">기기별 설정 및 권한 비교</a>.</p>"
+        "body": "<p>iPhone과 iPad에서 포그라운드 로컬 네트워크 에이전트 접근를 지원하며 일괄 가져오기에 AI 에이전트 진입점을 추가했습니다. Mac은 기존 루프백 연결을 유지합니다. <a href=\"/ko/mcp/\">기기별 설정 및 권한 비교</a>.</p>"
       },
       {
         "id": "v1-4-64",

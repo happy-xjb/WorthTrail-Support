@@ -40,7 +40,7 @@ Den lokale tjenesten er innebygd på Mac. På iPhone og iPad kan du åpne en øk
 
 ## Krever WorthTrail tilkobling til bank- eller meglerkonto?
 
-Nei. WorthTrail er bevisst laget uten bankinnlogging og uten Plaid. Du registrerer beholdninger, kontanter, tidsinnskudd og forpliktelser direkte, mens offentlige kurser og valutakurser oppdateres automatisk.
+Nei. WorthTrail er bevisst laget uten bankinnlogging og uten Plaid. Du registrerer beholdninger, kontanter, tidsinnskudd og gjeld direkte, mens offentlige kurser og valutakurser oppdateres automatisk.
 
 ## Hvor lagres porteføljedataene mine?
 
@@ -48,11 +48,11 @@ Dataene lagres lokalt på enheten via Apple SwiftData. Valgfri synkronisering me
 
 ## Hvordan fungerer prisene? Finnes det et engangskjøp?
 
-Ja. Gratisversjonen omfatter alle funksjoner opptil 10 poster (eiendeler, kontanter og forpliktelser samlet). WorthTrail Pro fjerner kun 10-postersgrensen: US$2.99/mnd, US$19.99/år eller US$49.99 engangskjøp. Amerikanske referansepriser. App Store-prisene kan variere mellom regioner på grunn av valutakurser og avgifter. Prisen som vises i App Store, gjelder.
+Ja. Gratisversjonen omfatter alle funksjoner opptil 10 poster (eiendeler, kontanter og gjeld samlet). WorthTrail Pro fjerner kun 10-postersgrensen: US$2.99/mnd, US$19.99/år eller US$49.99 engangskjøp. Amerikanske referansepriser. App Store-prisene kan variere mellom regioner på grunn av valutakurser og avgifter. Prisen som vises i App Store, gjelder.
 
 ## Hvilke eiendelstyper og markeder støttes?
 
-WorthTrail dekker globale aksjer (USA, Norden, Europa, HK, CN, TW m.fl.), ETF-er, fond, kryptovaluta, opsjoner, tidsinnskudd, kontanter, manuelt verdsatte eiendeler (eiendom, gull, obligasjoner) og forpliktelser (boliglån, lån). Alle valutaer regnes automatisk om til din hovedvaluta.
+WorthTrail dekker globale aksjer (USA, Norden, Europa, HK, CN, TW m.fl.), ETF-er, fond, kryptovaluta, opsjoner, tidsinnskudd, kontanter, manuelt verdsatte eiendeler (eiendom, gull, obligasjoner) og gjeld (boliglån, lån). Alle valutaer regnes automatisk om til din hovedvaluta.
 
 ## Hvilke markedsdatakilder bruker WorthTrail?
 

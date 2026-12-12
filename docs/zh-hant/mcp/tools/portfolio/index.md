@@ -84,7 +84,7 @@
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
 | --- | --- | --- |
 | `tag_group_id` | string 必填 | 從 list_tags 獲取。 |
-| `currency` | string 可選 | 展示金額使用的 ISO 幣別程式碼，預設組合主幣別。 |
+| `currency` | string 可選 | 展示金額使用的 ISO 幣別代碼，預設組合主幣別。 |
 
 ### 呼叫範例 · tools/call
 
@@ -108,7 +108,7 @@
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
 | --- | --- | --- |
 | `asset_id` | string 必填 | 從 list_positions、list_closed_positions 或歷史快照獲取。 |
-| `currency` | string 可選 | 展示金額使用的 ISO 幣別程式碼，預設組合主幣別。 |
+| `currency` | string 可選 | 展示金額使用的 ISO 幣別代碼，預設組合主幣別。 |
 | `end_date` | string 可選 | 截止日，包含當日。 pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `limit` | integer 可選 | 預設 500。 maximum = 5000 / minimum = 1 |
 | `offset` | integer 可選 | 翻頁時要跳過的行數，預設 0。 minimum = 0 |
@@ -136,7 +136,7 @@
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
 | --- | --- | --- |
-| `currency` | string 可選 | 展示金額使用的 ISO 幣別程式碼，預設組合主幣別。 |
+| `currency` | string 可選 | 展示金額使用的 ISO 幣別代碼，預設組合主幣別。 |
 
 ### 呼叫範例 · tools/call
 
@@ -151,14 +151,14 @@
 
 讀取 · 需開啟 Agent 存取並解鎖 App
 
-傳回各期損益、收益率和期末價值；可按持倉拆分收益貢獻。
+傳回各期損益、報酬率和期末價值；可按持倉拆分收益貢獻。
 
 傳回欄位（依紀錄類型） · `period` · `scope` · `periods` · `next_offset`
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
 | --- | --- | --- |
 | `asset_id` | string 可選 | 統計範圍為 asset 時使用。 |
-| `currency` | string 可選 | 展示金額使用的 ISO 幣別程式碼，預設組合主幣別。 |
+| `currency` | string 可選 | 展示金額使用的 ISO 幣別代碼，預設組合主幣別。 |
 | `end_date` | string 可選 | 僅傳回開始日期不晚於此日的期間。 pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `include_contributions` | boolean 可選 | 分列各資產和負債的收益貢獻，每次最多 400 個期間。 |
 | `limit` | integer 可選 | 預設 400。 maximum = 5000 / minimum = 1 |
@@ -213,7 +213,7 @@
 | --- | --- | --- |
 | `range` | string 必填 | 1W、1M、3M、6M、1Y 為截至目前的區間；MTD 和 YTD 為本月和本年至今；ALL 為全部歷史；CUSTOM 需起止日期。 1W · 1M · MTD · 3M · YTD · 6M · 1Y · ALL · CUSTOM |
 | `asset_id` | string 可選 | 統計範圍為 asset 時使用。 |
-| `currency` | string 可選 | 展示金額使用的 ISO 幣別程式碼，預設組合主幣別。 |
+| `currency` | string 可選 | 展示金額使用的 ISO 幣別代碼，預設組合主幣別。 |
 | `end_date` | string 可選 | CUSTOM 區間的結束日期。 pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `include_points` | boolean 可選 | 同時傳回逐日回撤，預設 false。 |
 | `scope` | string 可選 | 預設 net_worth。按資產需 asset_id，可為未平倉或已平倉持倉；按標籤需 tag_group_id，限定其中一個標籤時再給 tag_id。 net_worth · total_assets · asset · tag |
@@ -282,7 +282,7 @@
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
 | --- | --- | --- |
-| `currency` | string 可選 | 展示金額使用的 ISO 幣別程式碼，預設組合主幣別。 |
+| `currency` | string 可選 | 展示金額使用的 ISO 幣別代碼，預設組合主幣別。 |
 
 ### 呼叫範例 · tools/call
 
@@ -299,7 +299,7 @@
 
 讀取 · 需開啟 Agent 存取並解鎖 App
 
-傳回所選範圍的起止價值、變化及收益率；歷史不足時相關欄位可為空。CUSTOM 需起止日期。
+傳回所選範圍的起止價值、變化及報酬率；歷史不足時相關欄位可為空。CUSTOM 需起止日期。
 
 傳回欄位（依紀錄類型） · `scope` · `range` · `current_value` · `start_value` · `end_value` · `change`
 
@@ -307,7 +307,7 @@
 | --- | --- | --- |
 | `range` | string 必填 | 1W、1M、3M、6M、1Y 為截至目前的區間；MTD 和 YTD 為本月和本年至今；ALL 為全部歷史；CUSTOM 需起止日期。 1W · 1M · MTD · 3M · YTD · 6M · 1Y · ALL · CUSTOM |
 | `asset_id` | string 可選 | 統計範圍為 asset 時使用。 |
-| `currency` | string 可選 | 展示金額使用的 ISO 幣別程式碼，預設組合主幣別。 |
+| `currency` | string 可選 | 展示金額使用的 ISO 幣別代碼，預設組合主幣別。 |
 | `curve` | string 可選 | value 為價值曲線（預設），earnings 為從區間起點累計的損益曲線。 value · earnings |
 | `end_date` | string 可選 | CUSTOM 區間的結束日期。 pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `include_points` | boolean 可選 | 同時傳回圖上各資料點，預設 false。 |
@@ -338,7 +338,7 @@
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
 | --- | --- | --- |
-| `currency` | string 可選 | 展示金額使用的 ISO 幣別程式碼，預設組合主幣別。 |
+| `currency` | string 可選 | 展示金額使用的 ISO 幣別代碼，預設組合主幣別。 |
 | `date` | string 可選 | 選擇對應日期的每日記錄。 pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `snapshot_id` | string 可選 | 來自 list_snapshot_records 的記錄。 |
 
@@ -363,7 +363,7 @@
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
 | --- | --- | --- |
-| `currency` | string 可選 | 展示金額使用的 ISO 幣別程式碼，預設組合主幣別。 |
+| `currency` | string 可選 | 展示金額使用的 ISO 幣別代碼，預設組合主幣別。 |
 | `end_date` | string 可選 | 截止日，含當日，預設為今天。 pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `max_points` | integer 可選 | 預設 120。 maximum = 20000 / minimum = 2 |
 | `start_date` | string 可選 | 起始日，含當日，預設最早記錄日。 pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -389,7 +389,7 @@
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
 | --- | --- | --- |
-| `currency` | string 可選 | 展示金額使用的 ISO 幣別程式碼，預設組合主幣別。 |
+| `currency` | string 可選 | 展示金額使用的 ISO 幣別代碼，預設組合主幣別。 |
 
 ### 呼叫範例 · tools/call
 
@@ -411,7 +411,7 @@
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
 | --- | --- | --- |
 | `category` | string 可選 | 按品類篩選。custom 包含現金、定存和手動估值資產。 stock · bond · option · future · fund · crypto · custom |
-| `currency` | string 可選 | 展示金額使用的 ISO 幣別程式碼，預設組合主幣別。 |
+| `currency` | string 可選 | 展示金額使用的 ISO 幣別代碼，預設組合主幣別。 |
 
 ### 呼叫範例 · tools/call
 
@@ -459,7 +459,7 @@
 
 | 參數 | 類型與必填狀態 | 含義、預設值與限制 |
 | --- | --- | --- |
-| `currency` | string 必填 | ISO 4217 幣別程式碼，例如 USD 或 CNY。 |
+| `currency` | string 必填 | ISO 4217 幣別代碼，例如 USD 或 CNY。 |
 | `confirmation` | string 可選 | 本工具預覽傳回的確認碼。首次請求預覽時省略。 |
 
 ### 呼叫範例 · tools/call
@@ -477,7 +477,7 @@
 
 寫入 · 需開啟記錄權限並確認預覽
 
-調整 FIRE 支出和收益率等假設，預覽修改後的設定。
+調整 FIRE 支出和報酬率等假設，預覽修改後的設定。
 
 傳回欄位（依紀錄類型） · `status` · `preview` · `change_id` · `can_undo`
 
@@ -486,7 +486,7 @@
 | `annual_contribution` | number | null 可選 | 每年追加投入的主幣別金額；null 時按過去十二個月外部淨流入自動估算。 minimum = 0 |
 | `annual_spending` | number 可選 | 以主幣別計的一年支出。 exclusiveMinimum = 0 |
 | `birth_year` | integer | null 可選 | 與 plan_to_age 同用；兩者均為 null 時只按提取率規劃。 |
-| `expected_return` | number 可選 | 僅用於預測的年收益率，以小數填寫。 exclusiveMinimum = -1 / maximum = 1 |
+| `expected_return` | number 可選 | 僅用於預測的年報酬率，以小數填寫。 exclusiveMinimum = -1 / maximum = 1 |
 | `include_dividends` | boolean 可選 | 將未來十二個月的股息計入被動收入。 |
 | `include_interest` | boolean 可選 | 將未來十二個月的定存利息計入被動收入。 |
 | `plan_to_age` | integer | null 可選 | 規劃的目標年齡，須晚於當前年齡。 |

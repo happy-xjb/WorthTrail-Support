@@ -1,37 +1,37 @@
 [HTML](https://worthtrail.app/nl/guides/no-bank-login-net-worth-tracker/)
 
-# Beleggingen bijhouden zonder bankkoppeling
+# Een persoonlijk beleggingslogboek bijhouden zonder je bank te koppelen
 
-U kunt WorthTrail gebruiken zonder bank- of makelaarsgegevens. Uw portfolio wordt lokaal opgeslagen bij SwiftData. U kiest of u wilt synchroniseren via uw privé iCloud database of een AI-client toegang wilt verlenen.
+Je gebruikt WorthTrail zonder inloggegevens van banken of brokers. Je portefeuille staat lokaal opgeslagen met SwiftData. Jij kiest of je synchroniseert via je privé-iCloud-database of een AI-client toegang geeft.
 
-## Bouw een lokale balans op
+## Een lokale vermogensbalans opbouwen
 
-- Voeg een kassaldo, een aandeel of fonds en een verplichting toe. Gebruik een investeringspositie CSV of de screenshot-importeur op het apparaat voor een grotere startportfolio.
-- Stel de rapportagevaluta in en bekijk het overzicht. Ondersteunde symbolen en valuta's kunnen worden vernieuwd via aanbieders van marktgegevens. Voor onroerend goed of andere handmatig getaxeerde bezittingen voert u zelf een taxatie in.
-- Gebruik een met een wachtwoord gecodeerde lokale back-up voor een draagbare kopie. Schakel privésynchronisatie iCloud in als u wilt dat uw eigen Apple-apparaten het grootboek delen.
+- Voeg een geldrekening, een aandeel of fonds en een schuld toe. Gebruik een portefeuille-CSV of de lokale schermafbeelding-import op het apparaat als je met een grotere portefeuille begint.
+- Stel de rapportagevaluta in en bekijk het overzicht. Ondersteunde symbolen en valuta's verversen automatisch via marktdata-aanbieders. Voor vastgoed of andere handmatig gewaardeerde bezittingen vul je zelf de waarde in.
+- Maak een met een wachtwoord versleutelde lokale back-up als draagbare kopie. Schakel privé-iCloud-synchronisatie in als je het logboek op al je eigen Apple-apparaten wilt gebruiken.
 
-## Kies wat uw AI-client ontvangt
+## Bepaal zelf wat je AI-client ontvangt
 
-Agenttoegang is optioneel. Een lokale verbinding levert de gevraagde toolresultaten aan de clienttoepassing die u autoriseert. Een gehost model kan deze resultaten of elk bestand dat u aan de clienttoepassing geeft, onder zijn eigen voorwaarden ontvangen. Voor het extraheren van verklaringen verwijdert u irrelevante persoonlijke gegevens voordat u ze deelt. Gebruik leestoegang voor een saldocontrole en schakel het opnemen alleen in voor wijzigingen die u wilt bekijken.
+Agenttoegang is optioneel. Een lokale verbinding stuurt opgevraagde toolresultaten alleen naar de client die jij autoriseert. Een gehost model kan die resultaten of bestanden die je aan de client geeft verwerken onder zijn eigen voorwaarden. Verwijder overbodige persoonsgegevens uit afschriften voordat je ze deelt. Gebruik leestoegang voor een saldocontrole en zet vastleggen alleen aan voor wijzigingen die je gericht wilt beoordelen.
 
 ## Veelgestelde vragen
 
-### Kan ik prijzen volgen zonder banklogin?
+### Kan ik koersen bijhouden zonder in te loggen bij mijn bank?
 
-Ja. Openbare koers- en FX-updates waarderen de beleggingsposities die u aanbiedt. Een prijsfeed importeert geen saldi, transacties of geldbewegingen van een bank.
+Ja. Openbare koers- en wisselkoersupdates waarderen de posities die je invoert. Een koersfeed importeert geen saldi, transacties of mutaties van een bank.
 
-### Welke apparaten en limieten zijn van toepassing?
+### Welke apparaten en limieten gelden er?
 
-Gebruik iOS of iPadOS 17 of hoger, of macOS 14 of hoger. Alle functies zijn beschikbaar voor maximaal tien gecombineerde activa, geldrekeningen en passiva. Pro heft de artikellimiet op.
+Je hebt iOS of iPadOS 17 of nieuwer, of macOS 14 of nieuwer nodig. Alle functies zijn beschikbaar voor maximaal tien gecombineerde bezittingen, geldrekeningen en schulden. Pro heft die limiet op.
 
-Geverifieerd met WorthTrail 1.4.69 voor iOS/iPadOS 17+ en macOS 14+.
+Gecontroleerd met WorthTrail 1.4.69 voor iOS/iPadOS 17+ en macOS 14+.
 
-## Gerelateerde handleidingen
+## Gerelateerde gidsen
 
 - [Privacybeleid](https://worthtrail.app/nl/privacy/)
-- [Posities, geldsaldi en schulden over meerdere rekeningen bekijken](https://worthtrail.app/nl/guides/multi-account-portfolio/)
+- [Bekijk beleggingen bij verschillende brokers naast spaargeld en schulden](https://worthtrail.app/nl/guides/multi-account-portfolio/)
 - [Vermogen opvragen en beleggingstransacties vastleggen](https://worthtrail.app/nl/mcp/)
-- [De portefeuille opvragen en een transactie boeken met Claude Code](https://worthtrail.app/nl/guides/claude-mcp-net-worth-tracker/)
+- [Gebruik Claude Code om je portefeuille uit te lezen en transacties vast te leggen](https://worthtrail.app/nl/guides/claude-mcp-net-worth-tracker/)
 
 [Download in de App Store](https://apps.apple.com/app/id6777620163)
 

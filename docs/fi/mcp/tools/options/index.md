@@ -2,9 +2,9 @@
 
 # Optiosopimukset ja selvitys
 
-Optiosopimukset ja selvitys. Käyttöoikeudet, parametrit, tulokset ja esimerkkikutsut. Tarkistettu versiolle v1.4.69. Lue [käyttöoikeuksia, vastauksia, virheitä ja uudelleenyrityksiä koskevat ohjeet](https://worthtrail.app/fi/mcp/tools/#protocol).
+Optiosopimukset ja selvitys: käyttöoikeudet, parametrit, tulokset ja esimerkkikutsut. Tarkistettu versiolle v1.4.69. Lue [yhteiset säännöt käyttöoikeuksille, vastauksille, virheille ja uudelleenyrityksille](https://worthtrail.app/fi/mcp/tools/#protocol).
 
-## Tämän sivun työkalut
+## Työkalut tällä sivulla
 
 - [`add_option_position`](https://worthtrail.app/fi/mcp/tools/options/#add_option_position)
 - [`record_option_assignment`](https://worthtrail.app/fi/mcp/tools/options/#record_option_assignment)
@@ -15,25 +15,25 @@ Optiosopimukset ja selvitys. Käyttöoikeudet, parametrit, tulokset ja esimerkki
 
 Kirjoitus · salli kirjaaminen ja vahvista esikatselu
 
-Tämä työkalu näyttää esikatselun ennen kuin se tallentaa seuraavan muutoksen: pitkä tai lyhyt sijoitus hakutuloksesta tai toimitetut sopimusehdot. Vastaus sisältää asset_id.
+Esikatselee pitkän tai lyhyen optio-omistuksen hakutuloksesta tai käsin annetuista sopimusehdoista. Palauttaa asset_id:n.
 
 Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_undo` · `asset_id`
 
-| Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
+| Parametri | Tyyppi ja pakollisuus | Merkitys, oletusarvot ja rajoitukset |
 | --- | --- | --- |
 | `premium` | number Pakollinen | Toteutuspalkkio osaketta kohden sopimuksen valuutassa. minimum = 0 |
 | `quantity` | integer Pakollinen | Nollasta poikkeava sopimusten kokonaisluku. Positiivinen = pitkä (osta avataksesi), negatiivinen = lyhyt (myydä avataksesi). |
-| `cash_account_id` | string Valinnainen | Valinnainen saman valuutan kassatili. Pitkät palkat (määrä × palkkio × kerroin + maksu); lyhyt saa (|määrä| × palkkio × kerroin − maksu). |
+| `cash_account_id` | string Valinnainen | Valinnainen saman valuutan kassatili. Pitkät palkat (määrä × kulu × kerroin + maksu); lyhyt saa (|määrä| × kulu × kerroin − maksu). |
 | `currency` | string Valinnainen | Sopimusvaluutan ISO-koodi syöttäessäsi manuaalisesti. Oletusarvo on USD. |
 | `current_price` | number Valinnainen | Valinnainen nykyinen osakekohtainen optio-oikeus käsin tai takautuvasti solmituille sopimuksille. Oletusarvoisesti työkalu käyttää arvoa premium. minimum = 0 |
-| `date` | string Valinnainen | Milloin se tapahtui: ISO 8601 (paikallista aikaa, jos ei poikkeamaa) tai YYYY-MM-DD samana päivänä. Oletusarvo tähän hetkeen. Ei voi olla tulevaisuudessa. |
+| `date` | string Valinnainen | Ajankohta: ISO 8601 (paikallinen aika ilman aikavyöhykepoikkeamaa) tai YYYY-MM-DD klo 12.00 kyseisenä päivänä. Oletuksena nyt. Ei voi olla tulevaisuudessa. |
 | `expiration` | string Valinnainen | Viimeinen voimassaolopäivä YYYY-MM-DD (pakollinen, kun result_id jätetään pois). Menneet päivämäärät ovat sallittuja historialliselle täyttölle. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
-| `fee` | number Valinnainen | Valinnainen avauspalkkio/palkkio sopimuksen valuutassa. minimum = 0 |
+| `fee` | number Valinnainen | Valinnainen avauspalkkio/kulu sopimuksen valuutassa. minimum = 0 |
 | `multiplier` | number Valinnainen | Sopimuskerroin (osakkeet per sopimus), kun syötetään manuaalisesti. Oletusarvo on 100. exclusiveMinimum = 0 |
 | `name` | string Valinnainen | Valinnainen näyttönimen ohitus. maxLength = 100 |
 | `notes` | string Valinnainen | Valinnaiset huomautukset näkyvät kohdassa WorthTrail. maxLength = 500 |
 | `result_id` | string Valinnainen | Alkaen search_option_chain reaaliaikaisille markkinaseuraamuksille. Jätä pois syöttäessäsi sopimuskenttiä manuaalisesti. |
-| `side` | string Valinnainen | Käytä call osto-optiolle tai put myyntioptiolle. Pakollinen, jos jätät pois result_id. call · put |
+| `side` | string Valinnainen | Optiotyyppi: call tai put (pakollinen, jos result_id jätetään pois). call · put |
 | `strike` | number Valinnainen | Osakekohtainen toteutushinta (pakollinen, kun result_id on jätetty pois). exclusiveMinimum = 0 |
 | `tags` | object Valinnainen | Valinnaiset tunnisteet muodossa {"tag group": "tag"}, nimen tai tunnuksen mukaan osoitteesta list_tags; null tyhjentää ryhmän ja pois jätetyt ryhmät säilyttävät tunnisteensa. Ryhmä tai tunniste, jota ei vielä ole, luodaan ensin painikkeella save_tag_group. additionalProperties = {"type": ["string", "null"]} |
 | `underlying` | string Valinnainen | Taustalla oleva symboli (pakollinen, kun result_id jätetään pois), esim. AMD. maxLength = 30 / minLength = 1 |
@@ -60,18 +60,18 @@ Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_u
 
 Kirjoitus · salli kirjaaminen ja vahvista esikatselu
 
-Tämä työkalu näyttää esikatselun, ennen kuin se tallentaa seuraavan muutoksen: toimeksianto tai harjoitus, taustalla oleva toimitus ja valinnainen käteissuoritus. Yhdistä tausta- ja sopimussuunta.
+Esikatselee option kohdistuksen tai toteutuksen, kohde-etuuden toimituksen ja valinnaisen kassatiliselvityksen. Varmista kohde-etuuden ja sopimussuunnan vastaavuus.
 
 Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
+| Parametri | Tyyppi ja pakollisuus | Merkitys, oletusarvot ja rajoitukset |
 | --- | --- | --- |
-| `asset_id` | string Pakollinen | Avoimen vaihtoehdon sijainti kohdasta list_positions. |
+| `asset_id` | string Pakollinen | Avoin optio-omistus työkalusta list_positions. |
 | `adjust_stock_cost_by_premium` | boolean Valinnainen | Kun ostat osakkeita, siirrä option nettopreemio osakkeen kustannusperusteeseen (IBKR-sopimus) ja aseta option toteutunut voitto arvoon 0. Oletusarvo on true. |
 | `cash_account_id` | string Valinnainen | Valinnainen saman valuutan kassatili, jolla maksetaan hankitut osakkeet tai vastaanotetaan myyntituloja. |
 | `create_manual_underlying` | boolean Valinnainen | Aseta arvoksi true luodaksesi manuaalisesti arvostetun osakeomistuksen (ei markkinatietolähdettä), kun ostat osakkeita ilman underlying_asset_id tai underlying_result_id. Oletusarvo on false. |
-| `date` | string Valinnainen | Milloin se tapahtui: ISO 8601 (paikallista aikaa, jos ei poikkeamaa) tai YYYY-MM-DD samana päivänä. Oletusarvo tähän hetkeen. Ei voi olla tulevaisuudessa. |
-| `kind` | string Valinnainen | Oletusarvo on assignment lyhyille optiopositioille ja exercise pitkille optiopositioille. assignment · exercise |
+| `date` | string Valinnainen | Ajankohta: ISO 8601 (paikallinen aika ilman aikavyöhykepoikkeamaa) tai YYYY-MM-DD klo 12.00 kyseisenä päivänä. Oletuksena nyt. Ei voi olla tulevaisuudessa. |
+| `kind` | string Valinnainen | Oletuksena assignment lyhyille optioille ja exercise pitkille optioille. assignment · exercise |
 | `note` | string Valinnainen | Valinnainen huomautus näkyy kohdassa WorthTrail. maxLength = 500 |
 | `stock_fee` | number Valinnainen | Valinnainen provisio varaston toimitusosuudella. minimum = 0 |
 | `underlying_asset_id` | string Valinnainen | Kohteena olevan osakkeen olemassa oleva avoin omistus osakkeiden lisäämistä tai osakkeiden myyntiä varten. Vaaditaan osakkeita myytäessä; kun ostat osakkeita, välitä jokin seuraavista: underlying_asset_id, underlying_result_id tai create_manual_underlying: true. |
@@ -95,14 +95,14 @@ Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_u
 
 Kirjoitus · salli kirjaaminen ja vahvista esikatselu
 
-Tämä työkalu näyttää esikatselun ennen kuin se tallentaa seuraavan muutoksen: vanhentuneen vaihtoehdon sulkeminen arvoton, valinnaisesti maksullinen.
+Esikatselee arvottomana erääntyneen option sulkemisen, valinnaisesti kululla.
 
 Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
+| Parametri | Tyyppi ja pakollisuus | Merkitys, oletusarvot ja rajoitukset |
 | --- | --- | --- |
-| `asset_id` | string Pakollinen | Avoimen vaihtoehdon sijainti kohdasta list_positions. |
-| `date` | string Valinnainen | Milloin se tapahtui: ISO 8601 (paikallista aikaa, jos ei poikkeamaa) tai YYYY-MM-DD samana päivänä. Oletusarvo tähän hetkeen. Ei voi olla tulevaisuudessa. |
+| `asset_id` | string Pakollinen | Avoin optio-omistus työkalusta list_positions. |
+| `date` | string Valinnainen | Ajankohta: ISO 8601 (paikallinen aika ilman aikavyöhykepoikkeamaa) tai YYYY-MM-DD klo 12.00 kyseisenä päivänä. Oletuksena nyt. Ei voi olla tulevaisuudessa. |
 | `fee` | number Valinnainen | Valinnainen päättymis-/selvitysmaksu sopimuksen valuutassa. minimum = 0 |
 | `note` | string Valinnainen | Valinnainen huomautus näkyy kohdassa WorthTrail. maxLength = 500 |
 | `confirmation` | string Valinnainen | Koodi tämän työkalun esikatselusta. Jätä se pois saadaksesi esikatselun. |
@@ -121,20 +121,20 @@ Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_u
 
 ## `search_option_chain`
 
-Luku · ota agenttien käyttöoikeus käyttöön ja avaa sovelluksen lukitus
+Luku · Agenttien käyttöoikeus päällä ja sovellus avattu
 
-Vastaus sisältää optioiden voimassaolon ja taustalla olevat vastaavat sopimukset hakutulostunnuksilla.
+Palauttaa kohde-etuuden optioiden erääntymispäivät ja vastaavat sopimukset tulostunnisteineen.
 
 Tuloskentät (soveltuvin osin) · `underlying` · `expirations` · `contracts`
 
-| Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
+| Parametri | Tyyppi ja pakollisuus | Merkitys, oletusarvot ja rajoitukset |
 | --- | --- | --- |
 | `underlying` | string Pakollinen | Taustalla oleva ticker-symboli, kuten AMD, KO, META tai AAPL. maxLength = 30 / minLength = 1 |
 | `expiration` | string Valinnainen | Valinnainen viimeinen voimassaolopäivä (YYYY-MM-DD). Jätä luettelo käytettävissä olevista vanhentumisajoista ja lähimmästä ketjusta. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
-| `max_strike` | number Valinnainen | Valinnainen enimmäisvaroitushinnan suodatin. minimum = 0 |
-| `min_strike` | number Valinnainen | Valinnainen vähimmäisvaroitushintasuodatin. minimum = 0 |
+| `max_strike` | number Valinnainen | Valinnainen enimmäistoteutushinnan suodatin. minimum = 0 |
+| `min_strike` | number Valinnainen | Valinnainen vähimmäistoteutushinnan suodatin. minimum = 0 |
 | `side` | string Valinnainen | Suodattaaksesi optiosopimukset, käytä call tai put. call · put |
-| `source` | string Valinnainen | Vaihtoehtojen tietolähde. Oletusarvo on yahooFinance. yahooFinance · webull |
+| `source` | string Valinnainen | Optiojen tietolähde. Oletusarvo on yahooFinance. yahooFinance · webull |
 
 ### Esimerkkikutsu · tools/call
 
@@ -148,9 +148,9 @@ Tuloskentät (soveltuvin osin) · `underlying` · `expirations` · `contracts`
 }
 ````
 
-## Aiheeseen liittyvät oppaat
+## Liittyvät oppaat
 
-- [MCP-työkalujen viiteopas](https://worthtrail.app/fi/mcp/tools/)
+- [WorthTrail MCP -työkalureferenssi](https://worthtrail.app/fi/mcp/tools/)
 - [Tarkista varallisuus ja kirjaa sijoitustapahtumat](https://worthtrail.app/fi/mcp/)
 - [Versiohistoria](https://worthtrail.app/fi/changelog/)
 

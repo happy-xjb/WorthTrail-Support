@@ -2,7 +2,7 @@
 
 # Portefølje, afkast og snapshots
 
-Portefølje, afkast og snapshots. Tilladelser, parametre, resultater og eksempler på kald. Kontrolleret for v1.4.69. Læs [reglerne for tilladelser, svar, fejl og nye forsøg](https://worthtrail.app/da/mcp/tools/#protocol).
+Portefølje, afkast og snapshots: tilladelser, parametre, resultater og eksempelkald. Verificeret mod v1.4.69. Læs de [fælles regler for tilladelser, svar, fejl og genforsøg](https://worthtrail.app/da/mcp/tools/#protocol).
 
 ## Værktøjer på denne side
 
@@ -30,15 +30,15 @@ Portefølje, afkast og snapshots. Tilladelser, parametre, resultater og eksemple
 
 Skrivning · tillad registrering, og bekræft forhåndsvisningen
 
-Dette værktøj viser et eksempel, før det registrerer følgende ændring: gemmer dagens manuelle snapshot, erstatter en tidligere manuel registrering for i dag.
+Viser en forhåndsvisning af at gemme dagens manuelle snapshot og erstatte et eventuelt tidligere manuelt snapshot fra i dag.
 
 Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Type og krav | Betydning, standarder og begrænsninger |
+| Parameter | Type og krav | Betydning, standardværdier og begrænsninger |
 | --- | --- | --- |
-| `confirmation` | string Valgfrit | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
+| `confirmation` | string Valgfri | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
 
-### Eksempel på kald · tools/call
+### Eksempelkald · tools/call
 
 ````
 {
@@ -51,16 +51,16 @@ Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_u
 
 Skrivning · tillad registrering, og bekræft forhåndsvisningen
 
-Dette værktøj viser et eksempel, før det registrerer følgende ændring: sletning af snapshot-id'er. Det kan ikke fortrydes. Automatisk historie kan genopfyldes.
+Viser en forhåndsvisning af sletning af snapshots efter ID. Kan ikke fortrydes; automatisk historik kan genopbygges.
 
 Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Type og krav | Betydning, standarder og begrænsninger |
+| Parameter | Type og krav | Betydning, standardværdier og begrænsninger |
 | --- | --- | --- |
 | `snapshot_ids` | array[string] Påkrævet | Id'er fra list_snapshot_records. maxItems = 500 / minItems = 1 |
-| `confirmation` | string Valgfrit | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
+| `confirmation` | string Valgfri | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
 
-### Eksempel på kald · tools/call
+### Eksempelkald · tools/call
 
 ````
 {
@@ -75,18 +75,18 @@ Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_u
 
 ## `get_allocation`
 
-Læsning · aktivér agentadgang, og lås appen op
+Læsning · Agentadgang aktiveret, og appen låst op
 
-Svaret indeholder medlemmernes aktiver og passiver, nettoværdi og vægte for hvert tag i en gruppe, inklusive ukodede poster.
+Returnerer aktiver, gæld, nettoværdi og vægte for hvert tag i en gruppe, inklusive poster uden tag.
 
 Resultatfelter (hvis relevant) · `tag_group` · `total_assets` · `groups`
 
-| Parameter | Type og krav | Betydning, standarder og begrænsninger |
+| Parameter | Type og krav | Betydning, standardværdier og begrænsninger |
 | --- | --- | --- |
 | `tag_group_id` | string Påkrævet | Fra list_tags. |
-| `currency` | string Valgfrit | ISO-valutakode til at rapportere beløb i. Standard til brugerens basisvaluta. |
+| `currency` | string Valgfri | ISO-valutakode til at rapportere beløb i. Standard til brugerens basisvaluta. |
 
-### Eksempel på kald · tools/call
+### Eksempelkald · tools/call
 
 ````
 {
@@ -99,22 +99,22 @@ Resultatfelter (hvis relevant) · `tag_group` · `total_assets` · `groups`
 
 ## `get_asset_history`
 
-Læsning · aktivér agentadgang, og lås appen op
+Læsning · Agentadgang aktiveret, og appen låst op
 
-Svaret indeholder daterede mængder, priser, omkostninger, værdi og ventende udbytte for et åbent, lukket eller slettet aktiv.
+Returnerer daterede antal, kurser, kostpris, værdi og afventende udbytter for et åbent, lukket eller slettet aktiv.
 
 Resultatfelter (hvis relevant) · `asset_id` · `days` · `next_offset`
 
-| Parameter | Type og krav | Betydning, standarder og begrænsninger |
+| Parameter | Type og krav | Betydning, standardværdier og begrænsninger |
 | --- | --- | --- |
-| `asset_id` | string Påkrævet | Fra list_positions, list_closed_positions eller et øjebliksbillede. |
-| `currency` | string Valgfrit | ISO-valutakode til at rapportere beløb i. Standard til brugerens basisvaluta. |
-| `end_date` | string Valgfrit | Sidste dag inklusive. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
-| `limit` | integer Valgfrit | Standard er 500. maximum = 5000 / minimum = 1 |
-| `offset` | integer Valgfrit | Rækker at springe over til næste side. Standard er 0. minimum = 0 |
-| `start_date` | string Valgfrit | Første dag inklusive. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `asset_id` | string Påkrævet | Fra list_positions, list_closed_positions eller et snapshot. |
+| `currency` | string Valgfri | ISO-valutakode til at rapportere beløb i. Standard til brugerens basisvaluta. |
+| `end_date` | string Valgfri | Sidste dag inklusive. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `limit` | integer Valgfri | Standard er 500. maximum = 5000 / minimum = 1 |
+| `offset` | integer Valgfri | Rækker at springe over til næste side. Standard er 0. minimum = 0 |
+| `start_date` | string Valgfri | Første dag inklusive. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 
-### Eksempel på kald · tools/call
+### Eksempelkald · tools/call
 
 ````
 {
@@ -128,17 +128,17 @@ Resultatfelter (hvis relevant) · `asset_id` · `days` · `next_offset`
 
 ## `get_cost_basis`
 
-Læsning · aktivér agentadgang, og lås appen op
+Læsning · Agentadgang aktiveret, og appen låst op
 
-Viser omkostningerne og markedsværdien af positioner med en registreret købspris, deres realiserede og urealiserede gevinster eller tab og gevinster eller tab fra lukkede positioner.
+Lister positioner med registreret anskaffelsespris, kostpris, markedsværdi, realiseret og urealiseret resultat samt resultat for lukkede positioner.
 
 Resultatfelter (hvis relevant) · `holdings` · `cost_basis` · `unrealized_gain` · `closed_positions_realized_gain`
 
-| Parameter | Type og krav | Betydning, standarder og begrænsninger |
+| Parameter | Type og krav | Betydning, standardværdier og begrænsninger |
 | --- | --- | --- |
-| `currency` | string Valgfrit | ISO-valutakode til at rapportere beløb i. Standard til brugerens basisvaluta. |
+| `currency` | string Valgfri | ISO-valutakode til at rapportere beløb i. Standard til brugerens basisvaluta. |
 
-### Eksempel på kald · tools/call
+### Eksempelkald · tools/call
 
 ````
 {
@@ -149,27 +149,27 @@ Resultatfelter (hvis relevant) · `holdings` · `cost_basis` · `unrealized_gain
 
 ## `get_daily_earnings`
 
-Læsning · aktivér agentadgang, og lås appen op
+Læsning · Agentadgang aktiveret, og appen låst op
 
-Svaret indeholder kalenderperioder med indtjening, afkast og slutværdi, eventuelt inklusive bidrag.
+Returnerer kalenderperioder med afkast, procentvist afkast og slutværdi, valgfrit opdelt med bidrag fra hver position og gældspost.
 
 Resultatfelter (hvis relevant) · `period` · `scope` · `periods` · `next_offset`
 
-| Parameter | Type og krav | Betydning, standarder og begrænsninger |
+| Parameter | Type og krav | Betydning, standardværdier og begrænsninger |
 | --- | --- | --- |
-| `asset_id` | string Valgfrit | Bruges når scope = asset. |
-| `currency` | string Valgfrit | ISO-valutakode til at rapportere beløb i. Standard til brugerens basisvaluta. |
-| `end_date` | string Valgfrit | Kun perioder, der starter på eller før denne dag. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
-| `include_contributions` | boolean Valgfrit | Angiv også, hvad hvert aktiv og passiv har bidraget med. Op til 400 perioder pr. opkald. |
-| `limit` | integer Valgfrit | Standard er 400. maximum = 5000 / minimum = 1 |
-| `offset` | integer Valgfrit | Rækker at springe over til næste side. Standard er 0. minimum = 0 |
-| `period` | string Valgfrit | Standardværdi: day. day · week · month · year |
-| `scope` | string Valgfrit | Standard er net_worth. For asset skal du angive asset_id for en åben eller lukket position. For tag skal du angive tag_group_id. For at vælge et enkelt tag i den gruppe skal du også angive tag_id. net_worth · total_assets · asset · tag |
-| `start_date` | string Valgfrit | Kun perioder, der starter på eller efter denne dag. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
-| `tag_group_id` | string Valgfrit | Bruges når scope = tag. Hent ID'et med list_tags. |
-| `tag_id` | string Valgfrit | Når scope = tag, angiv ID'et for et tag i gruppen eller udelad dette felt for at vælge hele gruppen. |
+| `asset_id` | string Valgfri | Bruges når scope = asset. |
+| `currency` | string Valgfri | ISO-valutakode til at rapportere beløb i. Standard til brugerens basisvaluta. |
+| `end_date` | string Valgfri | Kun perioder, der starter på eller før denne dag. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `include_contributions` | boolean Valgfri | Angiv også, hvad hvert aktiv og passiv har bidraget med. Op til 400 perioder pr. opkald. |
+| `limit` | integer Valgfri | Standard er 400. maximum = 5000 / minimum = 1 |
+| `offset` | integer Valgfri | Rækker at springe over til næste side. Standard er 0. minimum = 0 |
+| `period` | string Valgfri | Standardværdi: day. day · week · month · year |
+| `scope` | string Valgfri | Standard er net_worth. For asset skal du angive asset_id for en åben eller lukket position. For tag skal du angive tag_group_id. For at vælge et enkelt tag i den gruppe skal du også angive tag_id. net_worth · total_assets · asset · tag |
+| `start_date` | string Valgfri | Kun perioder, der starter på eller efter denne dag. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `tag_group_id` | string Valgfri | Bruges når scope = tag. Hent ID'et med list_tags. |
+| `tag_id` | string Valgfri | Når scope = tag, angiv ID'et for et tag i gruppen eller udelad dette felt for at vælge hele gruppen. |
 
-### Eksempel på kald · tools/call
+### Eksempelkald · tools/call
 
 ````
 {
@@ -184,15 +184,15 @@ Resultatfelter (hvis relevant) · `period` · `scope` · `periods` · `next_offs
 
 ## `get_data_status`
 
-Læsning · aktivér agentadgang, og lås appen op
+Læsning · Agentadgang aktiveret, og appen låst op
 
-Viser status for markedspriser, de aktiverede markedsdatakilder, huller i historiske data og fremskridt med at udfylde disse huller.
+Returnerer kursstatus, aktiverede datakilder, historikhuller og status for genberegning.
 
 Resultatfelter (hvis relevant) · `quotes` · `incomplete_history_days` · `price_history_gaps`
 
-Dette værktøj tager ingen inputparametre.
+Ingen inputparametre.
 
-### Eksempel på kald · tools/call
+### Eksempelkald · tools/call
 
 ````
 {
@@ -203,25 +203,25 @@ Dette værktøj tager ingen inputparametre.
 
 ## `get_drawdown`
 
-Læsning · aktivér agentadgang, og lås appen op
+Læsning · Agentadgang aktiveret, og appen låst op
 
-Viser den aktuelle og maksimale nedgang og datoerne for top, lavpunkt og genopretning for hvert fald.
+Returnerer aktuel og maksimal drawdown samt enkelte faldsperioder med top-, bund- og genopretningsdato.
 
 Resultatfelter (hvis relevant) · `current_drawdown` · `maximum_drawdown` · `declines`
 
-| Parameter | Type og krav | Betydning, standarder og begrænsninger |
+| Parameter | Type og krav | Betydning, standardværdier og begrænsninger |
 | --- | --- | --- |
 | `range` | string Påkrævet | 1W, 1M, 3M, 6M og 1Y slutter nu; MTD og YTD starter ved måneden eller året; ALL dækker hele historien; CUSTOM har brug for start_date og end_date. 1W · 1M · MTD · 3M · YTD · 6M · 1Y · ALL · CUSTOM |
-| `asset_id` | string Valgfrit | Bruges når scope = asset. |
-| `currency` | string Valgfrit | ISO-valutakode til at rapportere beløb i. Standard til brugerens basisvaluta. |
-| `end_date` | string Valgfrit | Sidste dag i et CUSTOM-område. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
-| `include_points` | boolean Valgfrit | Returner også udtrækningen af hver dag. Standard er false. |
-| `scope` | string Valgfrit | Standard er net_worth. For asset skal du angive asset_id for en åben eller lukket position. For tag skal du angive tag_group_id. For at vælge et enkelt tag i den gruppe skal du også angive tag_id. net_worth · total_assets · asset · tag |
-| `start_date` | string Valgfrit | Første dag i et CUSTOM-område. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
-| `tag_group_id` | string Valgfrit | Bruges når scope = tag. Hent ID'et med list_tags. |
-| `tag_id` | string Valgfrit | Når scope = tag, angiv ID'et for et tag i gruppen eller udelad dette felt for at vælge hele gruppen. |
+| `asset_id` | string Valgfri | Bruges når scope = asset. |
+| `currency` | string Valgfri | ISO-valutakode til at rapportere beløb i. Standard til brugerens basisvaluta. |
+| `end_date` | string Valgfri | Sidste dag i et CUSTOM-område. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `include_points` | boolean Valgfri | Returnér også daglig drawdown. Standard er false. |
+| `scope` | string Valgfri | Standard er net_worth. For asset skal du angive asset_id for en åben eller lukket position. For tag skal du angive tag_group_id. For at vælge et enkelt tag i den gruppe skal du også angive tag_id. net_worth · total_assets · asset · tag |
+| `start_date` | string Valgfri | Første dag i et CUSTOM-område. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `tag_group_id` | string Valgfri | Bruges når scope = tag. Hent ID'et med list_tags. |
+| `tag_id` | string Valgfri | Når scope = tag, angiv ID'et for et tag i gruppen eller udelad dette felt for at vælge hele gruppen. |
 
-### Eksempel på kald · tools/call
+### Eksempelkald · tools/call
 
 ````
 {
@@ -234,17 +234,17 @@ Resultatfelter (hvis relevant) · `current_drawdown` · `maximum_drawdown` · `d
 
 ## `get_exchange_rates`
 
-Læsning · aktivér agentadgang, og lås appen op
+Læsning · Agentadgang aktiveret, og appen låst op
 
-Viser valutakurser i forhold til den amerikanske dollar og basisvalutaen og identificerer deres kilde. Angiv en dato for at hente gemte historiske valutakurser.
+Returnerer valutakurser pr. USD og i basisvalutaen med kildeangivelse. Angiv en dato for at hente gemte historiske kurser.
 
 Resultatfelter (hvis relevant) · `units_per_usd` · `value_in_base_currency` · `base_currency`
 
-| Parameter | Type og krav | Betydning, standarder og begrænsninger |
+| Parameter | Type og krav | Betydning, standardværdier og begrænsninger |
 | --- | --- | --- |
-| `date` | string Valgfrit | En sidste dag; dens daglige rekordkurser. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `date` | string Valgfri | En tidligere dato; bruger valutakurserne fra dagens daglige registrering. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 
-### Eksempel på kald · tools/call
+### Eksempelkald · tools/call
 
 ````
 {
@@ -255,15 +255,15 @@ Resultatfelter (hvis relevant) · `units_per_usd` · `value_in_base_currency` ·
 
 ## `get_fire`
 
-Læsning · aktivér agentadgang, og lås appen op
+Læsning · Agentadgang aktiveret, og appen låst op
 
-Svaret indeholder FIRE antagelser, omfang, mål, passiv indkomst og fremskridtsestimater.
+Returnerer FIRE-forudsætninger, afgrænsning, målbeløb, passiv indkomst og fremskridtsestimat.
 
 Resultatfelter (hvis relevant) · `settings` · `counted_scope` · `counted` · `passive_income`
 
-Dette værktøj tager ingen inputparametre.
+Ingen inputparametre.
 
-### Eksempel på kald · tools/call
+### Eksempelkald · tools/call
 
 ````
 {
@@ -274,17 +274,17 @@ Dette værktøj tager ingen inputparametre.
 
 ## `get_net_worth`
 
-Læsning · aktivér agentadgang, og lås appen op
+Læsning · Agentadgang aktiveret, og appen låst op
 
-Viser nettoformue, aktiver, gæld, antal positioner og resultatet for positioner med registreret anskaffelsespris.
+Returnerer nettoformue, aktiver, gæld, antal poster og gevinst eller tab på positioner med registreret anskaffelsespris.
 
 Resultatfelter (hvis relevant) · `net_worth` · `total_assets` · `total_liabilities` · `positions_with_cost` · `unrealized_gain` · `today_change`
 
-| Parameter | Type og krav | Betydning, standarder og begrænsninger |
+| Parameter | Type og krav | Betydning, standardværdier og begrænsninger |
 | --- | --- | --- |
-| `currency` | string Valgfrit | ISO-valutakode til at rapportere beløb i. Standard til brugerens basisvaluta. |
+| `currency` | string Valgfri | ISO-valutakode til at rapportere beløb i. Standard til brugerens basisvaluta. |
 
-### Eksempel på kald · tools/call
+### Eksempelkald · tools/call
 
 ````
 {
@@ -297,26 +297,26 @@ Resultatfelter (hvis relevant) · `net_worth` · `total_assets` · `total_liabil
 
 ## `get_performance`
 
-Læsning · aktivér agentadgang, og lås appen op
+Læsning · Agentadgang aktiveret, og appen låst op
 
-Viser start- og slutvurderingerne, værdiændringen og investeringsafkastet. Hvis historiske data er utilstrækkelige, kan nogle felter være null. For CUSTOM skal du angive begge datoer.
+Returnerer start- og slutværdi, værdiændring og investeringsafkast. Ved manglende historik kan felter være null. CUSTOM kræver begge datoer.
 
 Resultatfelter (hvis relevant) · `scope` · `range` · `current_value` · `start_value` · `end_value` · `change`
 
-| Parameter | Type og krav | Betydning, standarder og begrænsninger |
+| Parameter | Type og krav | Betydning, standardværdier og begrænsninger |
 | --- | --- | --- |
 | `range` | string Påkrævet | 1W, 1M, 3M, 6M og 1Y slutter nu; MTD og YTD starter ved måneden eller året; ALL dækker hele historien; CUSTOM har brug for start_date og end_date. 1W · 1M · MTD · 3M · YTD · 6M · 1Y · ALL · CUSTOM |
-| `asset_id` | string Valgfrit | Bruges når scope = asset. |
-| `currency` | string Valgfrit | ISO-valutakode til at rapportere beløb i. Standard til brugerens basisvaluta. |
-| `curve` | string Valgfrit | Brug value (standard) til at plotte den samlede værdi af de valgte positioner. Brug earnings til at plotte akkumuleret fortjeneste eller tab siden den første dag. value · earnings |
-| `end_date` | string Valgfrit | Sidste dag i et CUSTOM-område. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
-| `include_points` | boolean Valgfrit | Returner også hvert diagrampunkt. Standard er false. |
-| `scope` | string Valgfrit | Standard er net_worth. For asset skal du angive asset_id for en åben eller lukket position. For tag skal du angive tag_group_id. For at vælge et enkelt tag i den gruppe skal du også angive tag_id. net_worth · total_assets · asset · tag |
-| `start_date` | string Valgfrit | Første dag i et CUSTOM-område. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
-| `tag_group_id` | string Valgfrit | Bruges når scope = tag. Hent ID'et med list_tags. |
-| `tag_id` | string Valgfrit | Når scope = tag, angiv ID'et for et tag i gruppen eller udelad dette felt for at vælge hele gruppen. |
+| `asset_id` | string Valgfri | Bruges når scope = asset. |
+| `currency` | string Valgfri | ISO-valutakode til at rapportere beløb i. Standard til brugerens basisvaluta. |
+| `curve` | string Valgfri | value (standard) viser værdien af afgrænsningen; earnings viser akkumuleret gevinst og tab fra første dag, ligesom Afkast-grafen. value · earnings |
+| `end_date` | string Valgfri | Sidste dag i et CUSTOM-område. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `include_points` | boolean Valgfri | Returner også hvert diagrampunkt. Standard er false. |
+| `scope` | string Valgfri | Standard er net_worth. For asset skal du angive asset_id for en åben eller lukket position. For tag skal du angive tag_group_id. For at vælge et enkelt tag i den gruppe skal du også angive tag_id. net_worth · total_assets · asset · tag |
+| `start_date` | string Valgfri | Første dag i et CUSTOM-område. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `tag_group_id` | string Valgfri | Bruges når scope = tag. Hent ID'et med list_tags. |
+| `tag_id` | string Valgfri | Når scope = tag, angiv ID'et for et tag i gruppen eller udelad dette felt for at vælge hele gruppen. |
 
-### Eksempel på kald · tools/call
+### Eksempelkald · tools/call
 
 ````
 {
@@ -330,19 +330,19 @@ Resultatfelter (hvis relevant) · `scope` · `range` · `current_value` · `star
 
 ## `get_snapshot_detail`
 
-Læsning · aktivér agentadgang, og lås appen op
+Læsning · Agentadgang aktiveret, og appen låst op
 
-Viser positionerne, udestående gæld og valutakurser i det valgte øjebliksbillede, kilderne til dets priser og om dets data er fuldstændige.
+Returnerer beholdninger, gæld, valutakurser, kurskilder og fuldstændighed for et enkelt snapshot.
 
 Resultatfelter (hvis relevant) · `date` · `assets` · `liabilities` · `exchange_rates_to_usd` · `completeness`
 
-| Parameter | Type og krav | Betydning, standarder og begrænsninger |
+| Parameter | Type og krav | Betydning, standardværdier og begrænsninger |
 | --- | --- | --- |
-| `currency` | string Valgfrit | ISO-valutakode til at rapportere beløb i. Standard til brugerens basisvaluta. |
-| `date` | string Valgfrit | En dag; dens daglige rekord bruges. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
-| `snapshot_id` | string Valgfrit | En rekord fra list_snapshot_records. |
+| `currency` | string Valgfri | ISO-valutakode til at rapportere beløb i. Standard til brugerens basisvaluta. |
+| `date` | string Valgfri | En dato; den daglige registrering for denne dag bruges. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `snapshot_id` | string Valgfri | En rekord fra list_snapshot_records. |
 
-### Eksempel på kald · tools/call
+### Eksempelkald · tools/call
 
 ````
 {
@@ -355,20 +355,20 @@ Resultatfelter (hvis relevant) · `date` · `assets` · `liabilities` · `exchan
 
 ## `get_snapshots`
 
-Læsning · aktivér agentadgang, og lås appen op
+Læsning · Agentadgang aktiveret, og appen låst op
 
-Svaret indeholder daterede nettoværdier, aktiv- og passivværdier og kildedage. max_points kontrollerer prøvetagning.
+Returnerer daterede værdier for nettoformue, aktiver og gæld samt antallet af kildedage. max_points begrænser antallet af returnerede datapunkter.
 
 Resultatfelter (hvis relevant) · `currency` · `day_count` · `points`
 
-| Parameter | Type og krav | Betydning, standarder og begrænsninger |
+| Parameter | Type og krav | Betydning, standardværdier og begrænsninger |
 | --- | --- | --- |
-| `currency` | string Valgfrit | ISO-valutakode til at rapportere beløb i. Standard til brugerens basisvaluta. |
-| `end_date` | string Valgfrit | Sidste dag inklusive. Standard til i dag. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
-| `max_points` | integer Valgfrit | Standard er 120. maximum = 20000 / minimum = 2 |
-| `start_date` | string Valgfrit | Første dag inklusive. Standard til den tidligste rekord. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `currency` | string Valgfri | ISO-valutakode til at rapportere beløb i. Standard til brugerens basisvaluta. |
+| `end_date` | string Valgfri | Sidste dag inklusive. Standard til i dag. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `max_points` | integer Valgfri | Standard er 120. maximum = 20000 / minimum = 2 |
+| `start_date` | string Valgfri | Første dag inklusive. Standard til den tidligste rekord. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 
-### Eksempel på kald · tools/call
+### Eksempelkald · tools/call
 
 ````
 {
@@ -381,17 +381,17 @@ Resultatfelter (hvis relevant) · `currency` · `day_count` · `points`
 
 ## `list_liabilities`
 
-Læsning · aktivér agentadgang, og lås appen op
+Læsning · Agentadgang aktiveret, og appen låst op
 
-Svaret indeholder den samlede passivsaldo i rapporteringsvalutaen og individuelle passivposter.
+Returnerer den samlede gældssaldo i rapporteringsvalutaen samt hver enkelt gældspost.
 
 Resultatfelter (hvis relevant) · `currency` · `total` · `liabilities`
 
-| Parameter | Type og krav | Betydning, standarder og begrænsninger |
+| Parameter | Type og krav | Betydning, standardværdier og begrænsninger |
 | --- | --- | --- |
-| `currency` | string Valgfrit | ISO-valutakode til at rapportere beløb i. Standard til brugerens basisvaluta. |
+| `currency` | string Valgfri | ISO-valutakode til at rapportere beløb i. Standard til brugerens basisvaluta. |
 
-### Eksempel på kald · tools/call
+### Eksempelkald · tools/call
 
 ````
 {
@@ -402,18 +402,18 @@ Resultatfelter (hvis relevant) · `currency` · `total` · `liabilities`
 
 ## `list_positions`
 
-Læsning · aktivér agentadgang, og lås appen op
+Læsning · Agentadgang aktiveret, og appen låst op
 
-Viser åbne investeringspositioner og kontantkonti med deres id'er, originale valutaer, mængder, værdiansættelser, omkostninger, porteføljevægte og tags. Brug currency til at vælge valutaen for rapportering af beløb.
+Lister åbne positioner og kontantkonti med ID’er, oprindelig valuta, antal, værdier, anskaffelsespris, vægte og tags. Parametret currency styrer rapporteringsvalutaen.
 
 Resultatfelter (hvis relevant) · `currency` · `as_of` · `positions`
 
-| Parameter | Type og krav | Betydning, standarder og begrænsninger |
+| Parameter | Type og krav | Betydning, standardværdier og begrænsninger |
 | --- | --- | --- |
-| `category` | string Valgfrit | Kun stillinger i denne kategori. `custom` dækker kontanter, indskud og manuelt værdiansatte aktiver. stock · bond · option · future · fund · crypto · custom |
-| `currency` | string Valgfrit | ISO-valutakode til at rapportere beløb i. Standard til brugerens basisvaluta. |
+| `category` | string Valgfri | Kun stillinger i denne kategori. `custom` dækker kontanter, indskud og manuelt værdiansatte aktiver. stock · bond · option · future · fund · crypto · custom |
+| `currency` | string Valgfri | ISO-valutakode til at rapportere beløb i. Standard til brugerens basisvaluta. |
 
-### Eksempel på kald · tools/call
+### Eksempelkald · tools/call
 
 ````
 {
@@ -426,19 +426,19 @@ Resultatfelter (hvis relevant) · `currency` · `as_of` · `positions`
 
 ## `list_snapshot_records`
 
-Læsning · aktivér agentadgang, og lås appen op
+Læsning · Agentadgang aktiveret, og appen låst op
 
-Svaret indeholder daterede postidentifikatorer og kilder til snapshotdetaljer eller sletning.
+Lister daterede snapshot-ID’er og kilder til detailopslag eller sletning.
 
 Resultatfelter (hvis relevant) · `currency` · `records`
 
-| Parameter | Type og krav | Betydning, standarder og begrænsninger |
+| Parameter | Type og krav | Betydning, standardværdier og begrænsninger |
 | --- | --- | --- |
-| `end_date` | string Valgfrit | Sidste dag, YYYY-MM-DD. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
-| `limit` | integer Valgfrit | Standard er 100. maximum = 500 / minimum = 1 |
-| `start_date` | string Valgfrit | Første dag, YYYY-MM-DD. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `end_date` | string Valgfri | Sidste dag, YYYY-MM-DD. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `limit` | integer Valgfri | Standard er 100. maximum = 500 / minimum = 1 |
+| `start_date` | string Valgfri | Første dag, YYYY-MM-DD. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 
-### Eksempel på kald · tools/call
+### Eksempelkald · tools/call
 
 ````
 {
@@ -453,16 +453,16 @@ Resultatfelter (hvis relevant) · `currency` · `records`
 
 Skrivning · tillad registrering, og bekræft forhåndsvisningen
 
-Dette værktøj viser et eksempel, før det registrerer følgende ændring: skift af porteføljens rapporteringsvaluta.
+Viser en forhåndsvisning af at skifte porteføljens rapporteringsvaluta.
 
 Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Type og krav | Betydning, standarder og begrænsninger |
+| Parameter | Type og krav | Betydning, standardværdier og begrænsninger |
 | --- | --- | --- |
 | `currency` | string Påkrævet | ISO 4217 valutakode, såsom USD eller CNY. |
-| `confirmation` | string Valgfrit | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
+| `confirmation` | string Valgfri | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
 
-### Eksempel på kald · tools/call
+### Eksempelkald · tools/call
 
 ````
 {
@@ -477,23 +477,23 @@ Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_u
 
 Skrivning · tillad registrering, og bekræft forhåndsvisningen
 
-Dette værktøj viser et eksempel, før det registrerer følgende ændring: en ændring til FIRE-antagelser. Brug årlige udgifter i basisvaluta og satser som brøker.
+Viser en forhåndsvisning af ændringer i FIRE-forudsætningerne. Angiv årligt forbrug i basisvalutaen og satser som decimaltal.
 
 Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Type og krav | Betydning, standarder og begrænsninger |
+| Parameter | Type og krav | Betydning, standardværdier og begrænsninger |
 | --- | --- | --- |
-| `annual_contribution` | number | null Valgfrit | Tilføjes hvert år i basisvalutaen; null er automatisk (det, der kom ind udefra i løbet af de sidste tolv måneder). minimum = 0 |
-| `annual_spending` | number Valgfrit | Årligt forbrug i basisvalutaen. exclusiveMinimum = 0 |
-| `birth_year` | integer | null Valgfrit | Med plan_to_age, planlæg til den alder; både null at planlægge efter tilbagetrækningssatsen alene. |
-| `expected_return` | number Valgfrit | Årligt afkast som en brøkdel, kun for fremskrivningen. exclusiveMinimum = -1 / maximum = 1 |
-| `include_dividends` | boolean Valgfrit | Tæl de næste 12 måneders udbytte som passiv indkomst. |
-| `include_interest` | boolean Valgfrit | Tæl de næste 12 måneders indskudsrente som passiv indkomst. |
-| `plan_to_age` | integer | null Valgfrit | Målalder for den økonomiske fremskrivning. Det skal overstige den nuværende alder. |
-| `withdrawal_rate` | number Valgfrit | Udbetalingsrate som decimaltal. Fireprocentsreglen svarer til 0.04. Vælg 0.03, 0.035, 0.04 eller en anden rate. exclusiveMaximum = 1 / exclusiveMinimum = 0 |
-| `confirmation` | string Valgfrit | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
+| `annual_contribution` | number | null Valgfri | Tilføjes hvert år i basisvalutaen; null er automatisk (det, der kom ind udefra i løbet af de sidste tolv måneder). minimum = 0 |
+| `annual_spending` | number Valgfri | Årligt forbrug i basisvalutaen. exclusiveMinimum = 0 |
+| `birth_year` | integer | null Valgfri | Med plan_to_age, planlæg til den alder; både null at planlægge efter tilbagetrækningssatsen alene. |
+| `expected_return` | number Valgfri | Årligt afkast som en brøkdel, kun for fremskrivningen. exclusiveMinimum = -1 / maximum = 1 |
+| `include_dividends` | boolean Valgfri | Tæl de næste 12 måneders udbytte som passiv indkomst. |
+| `include_interest` | boolean Valgfri | Tæl de næste 12 måneders indskudsrente som passiv indkomst. |
+| `plan_to_age` | integer | null Valgfri | Målalder for den økonomiske fremskrivning. Det skal overstige den nuværende alder. |
+| `withdrawal_rate` | number Valgfri | Udbetalingsrate som decimaltal. Fireprocentsreglen svarer til 0.04. Vælg 0.03, 0.035, 0.04 eller en anden rate. exclusiveMaximum = 1 / exclusiveMinimum = 0 |
+| `confirmation` | string Valgfri | Koden fra dette værktøjs forhåndsvisning. Udelad det for at få forhåndsvisningen. |
 
-### Eksempel på kald · tools/call
+### Eksempelkald · tools/call
 
 ````
 {
@@ -505,11 +505,11 @@ Resultatfelter (hvis relevant) · `status` · `preview` · `change_id` · `can_u
 }
 ````
 
-## Relaterede vejledninger
+## Relaterede guides
 
-- [Oversigt over MCP-værktøjer](https://worthtrail.app/da/mcp/tools/)
+- [WorthTrail MCP-værktøjsreference](https://worthtrail.app/da/mcp/tools/)
 - [Se din formue og registrer handler](https://worthtrail.app/da/mcp/)
-- [Udgivelseshistorik](https://worthtrail.app/da/changelog/)
+- [Versionshistorik](https://worthtrail.app/da/changelog/)
 
 [Hent i App Store](https://apps.apple.com/app/id6777620163)
 

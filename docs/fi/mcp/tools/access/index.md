@@ -1,10 +1,10 @@
 [HTML](https://worthtrail.app/fi/mcp/tools/access/)
 
-# Agentin muutokset ja varmuuskopiot
+# Agenttimuutokset ja varmuuskopiot
 
-Agentin muutokset ja varmuuskopiot. Käyttöoikeudet, parametrit, tulokset ja esimerkkikutsut. Tarkistettu versiolle v1.4.69. Lue [käyttöoikeuksia, vastauksia, virheitä ja uudelleenyrityksiä koskevat ohjeet](https://worthtrail.app/fi/mcp/tools/#protocol).
+Agenttimuutokset ja varmuuskopiot: käyttöoikeudet, parametrit, tulokset ja esimerkkikutsut. Tarkistettu versiolle v1.4.69. Lue [yhteiset säännöt käyttöoikeuksille, vastauksille, virheille ja uudelleenyrityksille](https://worthtrail.app/fi/mcp/tools/#protocol).
 
-## Tämän sivun työkalut
+## Työkalut tällä sivulla
 
 - [`get_backup_status`](https://worthtrail.app/fi/mcp/tools/access/#get_backup_status)
 - [`list_agent_changes`](https://worthtrail.app/fi/mcp/tools/access/#list_agent_changes)
@@ -13,13 +13,13 @@ Agentin muutokset ja varmuuskopiot. Käyttöoikeudet, parametrit, tulokset ja es
 
 ## `get_backup_status`
 
-Luku · ota agenttien käyttöoikeus käyttöön ja avaa sovelluksen lukitus
+Luku · Agenttien käyttöoikeus päällä ja sovellus avattu
 
-Vastaus sisältää iCloud käytettävyyden, varmuuskopioiden aikaleimat ja paikallisen muutoksen tilan nimenomaiselle varmuuskopiointitoiminnolle.
+Palauttaa iCloud-saatavuuden, varmuuskopioiden aikaleimat ja paikallisten muutosten tilan manuaalista varmuuskopiointia varten.
 
 Tuloskentät (soveltuvin osin) · `icloud_account` · `icloud_available` · `changed_since_last_upload`
 
-Tämä työkalu ei ota syöttöparametreja.
+Ei syöteparametreja.
 
 ### Esimerkkikutsu · tools/call
 
@@ -32,13 +32,13 @@ Tämä työkalu ei ota syöttöparametreja.
 
 ## `list_agent_changes`
 
-Luku · ota agenttien käyttöoikeus käyttöön ja avaa sovelluksen lukitus
+Luku · Agenttien käyttöoikeus päällä ja sovellus avattu
 
-Vastaus sisältää viimeaikaiset paikallisen edustajan muutokset ja niiden kumoamiskelpoisuuden.
+Listaa viimeisimmät paikalliset agenttimuutokset ja niiden kumottavuuden.
 
 Tuloskentät (soveltuvin osin) · `changes`
 
-| Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
+| Parametri | Tyyppi ja pakollisuus | Merkitys, oletusarvot ja rajoitukset |
 | --- | --- | --- |
 | `limit` | integer Valinnainen | Oletusarvo on 20. maximum = 200 / minimum = 1 |
 
@@ -57,11 +57,11 @@ Tuloskentät (soveltuvin osin) · `changes`
 
 Kirjoitus · salli kirjaaminen ja vahvista esikatselu
 
-Tämä työkalu näyttää esikatselun, ennen kuin se tallentaa seuraavan muutoksen: kelvollisen muutoksen kumoaminen. Kumoaminen itsessään ei luo uutta peruutettavaa lokimerkintää.
+Esikatselee kelpoisen muutoksen kumoamisen. Kumoaminen ei luo uutta kumottavaa lokimerkintää.
 
 Tuloskentät (soveltuvin osin) · `status` · `preview`
 
-| Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
+| Parametri | Tyyppi ja pakollisuus | Merkitys, oletusarvot ja rajoitukset |
 | --- | --- | --- |
 | `change_id` | string Pakollinen | Alkaen list_agent_changes. |
 | `confirmation` | string Valinnainen | Koodi tämän työkalun esikatselusta. Jätä se pois saadaksesi esikatselun. |
@@ -81,11 +81,11 @@ Tuloskentät (soveltuvin osin) · `status` · `preview`
 
 Kirjoitus · salli kirjaaminen ja vahvista esikatselu
 
-Tämä työkalu näyttää esikatselun, ennen kuin se tallentaa seuraavan muutoksen: varmuuskopion lähettäminen yksityiseen iCloud-tietokantaan. Uudempi pilvivarmuuskopio voi estää lataamisen.
+Esikatselee varmuuskopion lähettämisen yksityiseen iCloud-tietokantaan. Uudempi pilvivarmuuskopio voi estää lähetyksen.
 
 Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parametri | Tyyppi ja pakollisuus | Merkitys, oletukset ja rajoitukset |
+| Parametri | Tyyppi ja pakollisuus | Merkitys, oletusarvot ja rajoitukset |
 | --- | --- | --- |
 | `confirmation` | string Valinnainen | Koodi tämän työkalun esikatselusta. Jätä se pois saadaksesi esikatselun. |
 
@@ -98,9 +98,9 @@ Tuloskentät (soveltuvin osin) · `status` · `preview` · `change_id` · `can_u
 }
 ````
 
-## Aiheeseen liittyvät oppaat
+## Liittyvät oppaat
 
-- [MCP-työkalujen viiteopas](https://worthtrail.app/fi/mcp/tools/)
+- [WorthTrail MCP -työkalureferenssi](https://worthtrail.app/fi/mcp/tools/)
 - [Tarkista varallisuus ja kirjaa sijoitustapahtumat](https://worthtrail.app/fi/mcp/)
 - [Versiohistoria](https://worthtrail.app/fi/changelog/)
 

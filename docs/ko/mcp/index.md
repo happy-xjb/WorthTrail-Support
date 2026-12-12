@@ -9,7 +9,7 @@ WorthTrail에는 Model Context Protocol(MCP) 서버가 내장되어 있습니다
 
 ## 각 작업은 어디서 실행되나요?
 
-자연어 해석과 지원 형식의 스크린샷·명세서 행 추출은 클라이언트가 수행하며, MCP는 구조화된 숫자·날짜·보유 ID만 받습니다. Mac은 루프백 연결을 수락하고, iPhone/iPad(1.4.65+)는 에이전트 액세스 화면이 열려 있는 동안 신뢰할 수 있는 Wi-Fi 또는 개인용 핫스팟의 PC/Mac에서 연결할 수 있습니다. 클라우드 호스팅 원격 커넥터는 이 로컬 주소에 직접 접속할 수 없습니다.
+자연어 해석과 지원 형식의 스크린샷·명세서 행 추출은 클라이언트가 수행하며, MCP는 구조화된 숫자·날짜·보유 ID만 받습니다. Mac은 루프백 연결을 수락하고, iPhone/iPad(1.4.65+)는 에이전트 접근 화면이 열려 있는 동안 신뢰할 수 있는 Wi-Fi 또는 개인용 핫스팟의 PC/Mac에서 연결할 수 있습니다. 클라우드 호스팅 원격 커넥터는 이 로컬 주소에 직접 접속할 수 없습니다.
 
 장부는 기기에 저장되며 선택형 개인 iCloud 동기화를 지원합니다. 무료 플랜에서도 자산·현금·부채 합산 10개 항목까지 MCP를 사용할 수 있습니다(iOS/iPadOS 17+, macOS 14+). [도구 레퍼런스 보기](https://worthtrail.app/ko/mcp/tools/).
 
@@ -27,12 +27,12 @@ WorthTrail에는 Model Context Protocol(MCP) 서버가 내장되어 있습니다
 | 전송 방식 | Streamable HTTP — Mac: `127.0.0.1` 루프백 전용 · iPhone / iPad: 로컬 네트워크 세션(신뢰할 수 있는 Wi-Fi 또는 개인용 핫스팟 전용) |
 | 기본 엔드포인트 | Mac: `http://127.0.0.1:47821/mcp` · iPhone / iPad: `http://<local-ip>:47821/mcp`(설정에서 포트 1024–65535 변경 가능) |
 | 인증 | `Authorization: Bearer <token>`(토큰은 Apple 키체인에 저장되며 언제든 재설정 가능) |
-| 실행 조건 | Mac: WorthTrail 실행 중 및 에이전트 액세스 활성화 시 · iPhone / iPad: 포그라운드 세션 유지 중(백그라운드 전환·잠금 시 자동 종료) |
+| 실행 조건 | Mac: WorthTrail 실행 중 및 에이전트 접근 활성화 시 · iPhone / iPad: 포그라운드 세션 유지 중(백그라운드 전환·잠금 시 자동 종료) |
 | 가격 | 무료 플랜 포함(MCP 별도 유료 제한 없음 · 신규 자산 추가 시 무료 10개 한도 적용) |
 
 ## 연결 방법
 
-WorthTrail에서 설정 → 에이전트 액세스를 열어 연결을 활성화하고 화면에 표시된 주소를 사용하세요. 아래 예시는 Mac 기본값 `http://127.0.0.1:47821/mcp` 기준입니다. iPhone/iPad에서는 에이전트 액세스 화면을 유지한 채 표시된 전체 URL로 교체하세요(동일한 신뢰할 수 있는 Wi-Fi 또는 개인용 핫스팟 필요). `YOUR_KEYCHAIN_TOKEN`은 표시된 Bearer 토큰으로 바꾸세요.
+WorthTrail에서 설정 → 에이전트 접근를 열어 연결을 활성화하고 화면에 표시된 주소를 사용하세요. 아래 예시는 Mac 기본값 `http://127.0.0.1:47821/mcp` 기준입니다. iPhone/iPad에서는 에이전트 접근 화면을 유지한 채 표시된 전체 URL로 교체하세요(동일한 신뢰할 수 있는 Wi-Fi 또는 개인용 핫스팟 필요). `YOUR_KEYCHAIN_TOKEN`은 표시된 Bearer 토큰으로 바꾸세요.
 
 ### Claude Desktop
 
@@ -79,11 +79,11 @@ http_headers = { Authorization = "Bearer YOUR_KEYCHAIN_TOKEN" }
 
 ### 보유 자산 및 수익률 조회
 
-- 현재 순자산, 총자산, 부채, 취득 원가 및 일일 변동(`get_net_worth`)
+- 현재 순자산, 총자산, 부채, 매입금액 및 일일 변동(`get_net_worth`)
 - 주식·ETF·암호화폐·옵션·정기예금·수동 자산 및 부채 목록(`list_positions`, `list_liabilities`)
 - 과거 스냅샷 및 일별 보유 상세 내역(`get_snapshots`, `get_snapshot_detail`)
 - 기간 수익률, 금액가중 수익 곡선 및 종목별 일일 손익(`get_performance`, `get_daily_earnings`)
-- 배당, 정기 투자 계획, 거래 내역 및 FIRE 예측
+- 배당, 적립식 투자 계획, 거래 내역 및 FIRE 예측
 
 ### 승인 기반 거래 기록
 
@@ -101,7 +101,7 @@ http_headers = { Authorization = "Bearer YOUR_KEYCHAIN_TOKEN" }
 ## 보안 보호 장치
 
 4가지 안전장치
-| 기본값 꺼짐 | WorthTrail에서 에이전트 액세스를 켜기 전까지 클라이언트가 연결할 수 없습니다. |
+| 기본값 꺼짐 | WorthTrail에서 에이전트 접근를 켜기 전까지 클라이언트가 연결할 수 없습니다. |
 | 키체인 Bearer 토큰 | 클라이언트는 WorthTrail에 표시된 토큰을 전송해야 하며, 설정에서 언제든 재설정할 수 있습니다. |
 | 기본값 읽기 전용 | 클라이언트가 변경을 제안하려면 기록 권한을 별도로 허용해야 합니다. |
 | 미리보기 및 확인 코드 | 제안된 변경을 검토하고 승인한 후 클라이언트가 일회용 코드와 함께 동일한 요청을 다시 전송합니다. |

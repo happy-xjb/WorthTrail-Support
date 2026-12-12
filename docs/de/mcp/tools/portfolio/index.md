@@ -2,9 +2,9 @@
 
 # Portfolio, Wertentwicklung und Snapshots
 
-Portfolio, Wertentwicklung und Snapshots – Berechtigungen, Parameter, Ergebnisse und Beispielaufrufe. Geprüft für v1.4.69. Beachten Sie die [Regeln zu Berechtigungen, Antworten, Fehlern und erneuten Aufrufen](https://worthtrail.app/de/mcp/tools/#protocol).
+Portfolio, Wertentwicklung und Snapshots – Berechtigungen, Parameter, Rückgabewerte und Beispielaufrufe. Geprüft für v1.4.69. Beachten Sie die [gemeinsamen Regeln zu Berechtigungen, Antworten, Fehlern und Wiederholungen](https://worthtrail.app/de/mcp/tools/#protocol).
 
-## Werkzeuge auf dieser Seite
+## Tools auf dieser Seite
 
 - [`create_snapshot`](https://worthtrail.app/de/mcp/tools/portfolio/#create_snapshot)
 - [`delete_snapshots`](https://worthtrail.app/de/mcp/tools/portfolio/#delete_snapshots)
@@ -28,15 +28,15 @@ Portfolio, Wertentwicklung und Snapshots – Berechtigungen, Parameter, Ergebnis
 
 ## `create_snapshot`
 
-Schreiben · Erfassung erlauben und Vorschau bestätigen
+Schreiben · Schreibfreigabe und bestätigte Vorschau erforderlich
 
-Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung aufzeichnet: Speichern des heutigen manuellen Snapshots, Ersetzen eines früheren manuellen Datensatzes für heute.
+Zeigt eine Vorschau zum Speichern eines manuellen Snapshots für heute; ein früherer manueller Snapshot desselben Tages wird ersetzt.
 
-Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
+Rückgabefelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
 | --- | --- | --- |
-| `confirmation` | string Optional | Der Code aus der Vorschau dieses Tools. Lassen Sie es weg, um die Vorschau zu erhalten. |
+| `confirmation` | string Optional | Bestätigungscode aus der Vorschau dieses Tools. Weglassen, um zuerst die Vorschau anzufordern. |
 
 ### Beispielaufruf · tools/call
 
@@ -49,16 +49,16 @@ Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `c
 
 ## `delete_snapshots`
 
-Schreiben · Erfassung erlauben und Vorschau bestätigen
+Schreiben · Schreibfreigabe und bestätigte Vorschau erforderlich
 
-Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung aufzeichnet: Löschung nach Snapshot-IDs. Es kann nicht rückgängig gemacht werden. Der automatische Verlauf kann aufgefüllt werden.
+Zeigt eine Vorschau zum Löschen von Snapshots anhand ihrer IDs. Dieser Vorgang kann nicht rückgängig gemacht werden; automatische Verläufe können neu befüllt werden.
 
-Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
+Rückgabefelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
 | --- | --- | --- |
-| `snapshot_ids` | array[string] Erforderlich | IDs von list_snapshot_records. maxItems = 500 / minItems = 1 |
-| `confirmation` | string Optional | Der Code aus der Vorschau dieses Tools. Lassen Sie es weg, um die Vorschau zu erhalten. |
+| `snapshot_ids` | array[string] Erforderlich | IDs aus list_snapshot_records. maxItems = 500 / minItems = 1 |
+| `confirmation` | string Optional | Bestätigungscode aus der Vorschau dieses Tools. Weglassen, um zuerst die Vorschau anzufordern. |
 
 ### Beispielaufruf · tools/call
 
@@ -77,13 +77,13 @@ Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `c
 
 Lesen · Agent-Zugriff aktivieren und App entsperren
 
-Die Antwort enthält die Vermögenswerte und Verbindlichkeiten der Mitglieder, den Nettowert und die Gewichte für jedes Tag in einer Gruppe, einschließlich nicht markierter Elemente.
+Liefert Vermögenswerte, Verbindlichkeiten, Nettowert und Gewichtung für jeden Tag einer Tag-Gruppe einschließlich ungetaggter Einträge.
 
-Ergebnisfelder (sofern zutreffend) · `tag_group` · `total_assets` · `groups`
+Rückgabefelder (sofern zutreffend) · `tag_group` · `total_assets` · `groups`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
 | --- | --- | --- |
-| `tag_group_id` | string Erforderlich | Ab list_tags. |
+| `tag_group_id` | string Erforderlich | Aus list_tags. |
 | `currency` | string Optional | ISO-Währungscode zum Melden von Beträgen. Standardmäßig ist die Basiswährung des Benutzers. |
 
 ### Beispielaufruf · tools/call
@@ -101,13 +101,13 @@ Ergebnisfelder (sofern zutreffend) · `tag_group` · `total_assets` · `groups`
 
 Lesen · Agent-Zugriff aktivieren und App entsperren
 
-Die Antwort enthält datierte Mengen, Preise, Kosten, Wert und ausstehende Dividenden für einen offenen, geschlossenen oder gelöschten Vermögenswert.
+Liefert datierte Stückzahlen, Kurse, Einstandskosten, Marktwerte und ausstehende Dividenden für eine offene, geschlossene oder gelöschte Position.
 
-Ergebnisfelder (sofern zutreffend) · `asset_id` · `days` · `next_offset`
+Rückgabefelder (sofern zutreffend) · `asset_id` · `days` · `next_offset`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
 | --- | --- | --- |
-| `asset_id` | string Erforderlich | Von list_positions, list_closed_positions oder einem Schnappschuss. |
+| `asset_id` | string Erforderlich | Aus list_positions, list_closed_positions oder einem Snapshot. |
 | `currency` | string Optional | ISO-Währungscode zum Melden von Beträgen. Standardmäßig ist die Basiswährung des Benutzers. |
 | `end_date` | string Optional | Letzter Tag, inklusive. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `limit` | integer Optional | Standardmäßig ist 500. maximum = 5000 / minimum = 1 |
@@ -130,9 +130,9 @@ Ergebnisfelder (sofern zutreffend) · `asset_id` · `days` · `next_offset`
 
 Lesen · Agent-Zugriff aktivieren und App entsperren
 
-Listet die Kosten und den Marktwert von Positionen mit erfassten Anschaffungskosten, ihre realisierten und nicht realisierten Gewinne oder Verluste sowie Gewinne oder Verluste aus geschlossenen Positionen auf.
+Listet alle Positionen mit erfassten Einstandskosten samt Kostenbasis, Marktwert, realisierten und nicht realisierten Ergebnissen sowie Ergebnissen aus geschlossenen Positionen auf.
 
-Ergebnisfelder (sofern zutreffend) · `holdings` · `cost_basis` · `unrealized_gain` · `closed_positions_realized_gain`
+Rückgabefelder (sofern zutreffend) · `holdings` · `cost_basis` · `unrealized_gain` · `closed_positions_realized_gain`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
 | --- | --- | --- |
@@ -151,22 +151,22 @@ Ergebnisfelder (sofern zutreffend) · `holdings` · `cost_basis` · `unrealized_
 
 Lesen · Agent-Zugriff aktivieren und App entsperren
 
-Die Antwort enthält Kalenderperioden mit Einnahmen, Rendite und Endwert, optional inklusive Beiträgen.
+Liefert Kalenderperioden mit Ergebnis, Rendite und Endwert, optional aufgeschlüsselt nach dem Beitrag einzelner Positionen und Verbindlichkeiten.
 
-Ergebnisfelder (sofern zutreffend) · `period` · `scope` · `periods` · `next_offset`
+Rückgabefelder (sofern zutreffend) · `period` · `scope` · `periods` · `next_offset`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
 | --- | --- | --- |
 | `asset_id` | string Optional | Wird verwendet, wenn scope = asset. |
 | `currency` | string Optional | ISO-Währungscode zum Melden von Beträgen. Standardmäßig ist die Basiswährung des Benutzers. |
 | `end_date` | string Optional | Nur Zeiträume, die an oder vor diesem Tag beginnen. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
-| `include_contributions` | boolean Optional | Listen Sie außerdem auf, welchen Beitrag jeder Vermögenswert und jede Verbindlichkeit geleistet hat. Bis zu 400 Zeiträume pro Anruf. |
+| `include_contributions` | boolean Optional | Listet zusätzlich den Beitrag jeder Position und Verbindlichkeit auf. Bis zu 400 Perioden pro Aufruf. |
 | `limit` | integer Optional | Standardmäßig ist 400. maximum = 5000 / minimum = 1 |
 | `offset` | integer Optional | Zu überspringende Zeilen für die nächste Seite. Standardmäßig ist 0. minimum = 0 |
 | `period` | string Optional | Standardwert: day. day · week · month · year |
 | `scope` | string Optional | Der Standardwert ist net_worth. Geben Sie für asset asset_id für eine offene oder geschlossene Position an. Geben Sie für tag tag_group_id an. Um ein einzelnes Tag in dieser Gruppe auszuwählen, geben Sie auch tag_id ein. net_worth · total_assets · asset · tag |
 | `start_date` | string Optional | Nur Zeiträume, die an oder nach diesem Tag beginnen. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
-| `tag_group_id` | string Optional | Wird verwendet, wenn scope = tag. Rufen Sie die ID mit list_tags ab. |
+| `tag_group_id` | string Optional | Bei scope = tag, aus list_tags. |
 | `tag_id` | string Optional | Geben Sie bei scope = tag die ID eines Tags in der Gruppe an oder lassen Sie dieses Feld weg, um die gesamte Gruppe auszuwählen. |
 
 ### Beispielaufruf · tools/call
@@ -186,11 +186,11 @@ Ergebnisfelder (sofern zutreffend) · `period` · `scope` · `periods` · `next_
 
 Lesen · Agent-Zugriff aktivieren und App entsperren
 
-Zeigt den Status der Marktpreise, die aktivierten Marktdatenquellen, Lücken in historischen Daten und den Fortschritt beim Schließen dieser Lücken an.
+Liefert den Status der Kursaktualisierung, aktivierte Datenquellen, historische Lücken und den Fortschritt der Nachberechnung.
 
-Ergebnisfelder (sofern zutreffend) · `quotes` · `incomplete_history_days` · `price_history_gaps`
+Rückgabefelder (sofern zutreffend) · `quotes` · `incomplete_history_days` · `price_history_gaps`
 
-Dieses Tool benötigt keine Eingabeparameter.
+Keine Eingabeparameter.
 
 ### Beispielaufruf · tools/call
 
@@ -205,9 +205,9 @@ Dieses Tool benötigt keine Eingabeparameter.
 
 Lesen · Agent-Zugriff aktivieren und App entsperren
 
-Zeigt den aktuellen und maximalen Rückgang sowie die Daten des Höchst-, Tiefst- und Erholungszeitraums für jeden Rückgang an.
+Liefert den aktuellen und maximalen Drawdown sowie einzelne Rückgangsphasen mit Höchst-, Tiefst- und Erholungsdatum.
 
-Ergebnisfelder (sofern zutreffend) · `current_drawdown` · `maximum_drawdown` · `declines`
+Rückgabefelder (sofern zutreffend) · `current_drawdown` · `maximum_drawdown` · `declines`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
 | --- | --- | --- |
@@ -215,10 +215,10 @@ Ergebnisfelder (sofern zutreffend) · `current_drawdown` · `maximum_drawdown` �
 | `asset_id` | string Optional | Wird verwendet, wenn scope = asset. |
 | `currency` | string Optional | ISO-Währungscode zum Melden von Beträgen. Standardmäßig ist die Basiswährung des Benutzers. |
 | `end_date` | string Optional | Letzter Tag eines CUSTOM-Bereichs. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
-| `include_points` | boolean Optional | Geben Sie außerdem den Drawdown jedes Tages zurück. Standardmäßig ist false. |
+| `include_points` | boolean Optional | Gibt zusätzlich den täglichen Drawdown zurück. Standardwert: false. |
 | `scope` | string Optional | Der Standardwert ist net_worth. Geben Sie für asset asset_id für eine offene oder geschlossene Position an. Geben Sie für tag tag_group_id an. Um ein einzelnes Tag in dieser Gruppe auszuwählen, geben Sie auch tag_id ein. net_worth · total_assets · asset · tag |
 | `start_date` | string Optional | Erster Tag einer CUSTOM-Reihe. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
-| `tag_group_id` | string Optional | Wird verwendet, wenn scope = tag. Rufen Sie die ID mit list_tags ab. |
+| `tag_group_id` | string Optional | Bei scope = tag, aus list_tags. |
 | `tag_id` | string Optional | Geben Sie bei scope = tag die ID eines Tags in der Gruppe an oder lassen Sie dieses Feld weg, um die gesamte Gruppe auszuwählen. |
 
 ### Beispielaufruf · tools/call
@@ -236,13 +236,13 @@ Ergebnisfelder (sofern zutreffend) · `current_drawdown` · `maximum_drawdown` �
 
 Lesen · Agent-Zugriff aktivieren und App entsperren
 
-Zeigt Wechselkurse gegenüber dem US-Dollar und der Basiswährung und identifiziert deren Quelle. Geben Sie ein Datum an, um gespeicherte historische Wechselkurse abzurufen.
+Liefert Wechselkurse je USD und in der Basiswährung samt Quellenangabe. Mit einem Datum werden historische Kurse dieses Tages abgerufen.
 
-Ergebnisfelder (sofern zutreffend) · `units_per_usd` · `value_in_base_currency` · `base_currency`
+Rückgabefelder (sofern zutreffend) · `units_per_usd` · `value_in_base_currency` · `base_currency`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
 | --- | --- | --- |
-| `date` | string Optional | Ein vergangener Tag; die Kurse seines Tagesrekords. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `date` | string Optional | Ein vergangener Tag; es werden die Wechselkurse aus dem Tageseintrag dieses Datums verwendet. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 
 ### Beispielaufruf · tools/call
 
@@ -257,11 +257,11 @@ Ergebnisfelder (sofern zutreffend) · `units_per_usd` · `value_in_base_currency
 
 Lesen · Agent-Zugriff aktivieren und App entsperren
 
-Die Antwort enthält FIRE Annahmen, Umfang, Ziel, passives Einkommen und Fortschrittsschätzungen.
+Liefert FIRE-Annahmen, Betrachtungsumfang, Zielvermögen, passives Einkommen und Fortschrittsschätzungen.
 
-Ergebnisfelder (sofern zutreffend) · `settings` · `counted_scope` · `counted` · `passive_income`
+Rückgabefelder (sofern zutreffend) · `settings` · `counted_scope` · `counted` · `passive_income`
 
-Dieses Tool benötigt keine Eingabeparameter.
+Keine Eingabeparameter.
 
 ### Beispielaufruf · tools/call
 
@@ -276,9 +276,9 @@ Dieses Tool benötigt keine Eingabeparameter.
 
 Lesen · Agent-Zugriff aktivieren und App entsperren
 
-Zeigt Nettovermögen, Vermögenswerte, Verbindlichkeiten, die Anzahl der Positionen sowie das Ergebnis der Positionen mit erfassten Anschaffungskosten.
+Liefert Nettovermögen, Vermögenswerte, Verbindlichkeiten, Positionsanzahl sowie Gewinne und Verluste der Positionen mit erfassten Einstandskosten.
 
-Ergebnisfelder (sofern zutreffend) · `net_worth` · `total_assets` · `total_liabilities` · `positions_with_cost` · `unrealized_gain` · `today_change`
+Rückgabefelder (sofern zutreffend) · `net_worth` · `total_assets` · `total_liabilities` · `positions_with_cost` · `unrealized_gain` · `today_change`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
 | --- | --- | --- |
@@ -299,9 +299,9 @@ Ergebnisfelder (sofern zutreffend) · `net_worth` · `total_assets` · `total_li
 
 Lesen · Agent-Zugriff aktivieren und App entsperren
 
-Zeigt die Anfangs- und Endbewertungen, die Wertveränderung und die Anlagerendite. Wenn die historischen Daten nicht ausreichen, können einige Felder null sein. Geben Sie für CUSTOM beide Daten an.
+Liefert Anfangs- und Endwert, Wertveränderung und Anlagerendite. Bei unzureichender Historie können einzelne Felder null sein. Für CUSTOM sind beide Daten erforderlich.
 
-Ergebnisfelder (sofern zutreffend) · `scope` · `range` · `current_value` · `start_value` · `end_value` · `change`
+Rückgabefelder (sofern zutreffend) · `scope` · `range` · `current_value` · `start_value` · `end_value` · `change`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
 | --- | --- | --- |
@@ -313,7 +313,7 @@ Ergebnisfelder (sofern zutreffend) · `scope` · `range` · `current_value` · `
 | `include_points` | boolean Optional | Geben Sie außerdem jeden Diagrammpunkt zurück. Standardmäßig ist false. |
 | `scope` | string Optional | Der Standardwert ist net_worth. Geben Sie für asset asset_id für eine offene oder geschlossene Position an. Geben Sie für tag tag_group_id an. Um ein einzelnes Tag in dieser Gruppe auszuwählen, geben Sie auch tag_id ein. net_worth · total_assets · asset · tag |
 | `start_date` | string Optional | Erster Tag einer CUSTOM-Reihe. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
-| `tag_group_id` | string Optional | Wird verwendet, wenn scope = tag. Rufen Sie die ID mit list_tags ab. |
+| `tag_group_id` | string Optional | Bei scope = tag, aus list_tags. |
 | `tag_id` | string Optional | Geben Sie bei scope = tag die ID eines Tags in der Gruppe an oder lassen Sie dieses Feld weg, um die gesamte Gruppe auszuwählen. |
 
 ### Beispielaufruf · tools/call
@@ -332,15 +332,15 @@ Ergebnisfelder (sofern zutreffend) · `scope` · `range` · `current_value` · `
 
 Lesen · Agent-Zugriff aktivieren und App entsperren
 
-Zeigt die Positionen, ausstehenden Schulden und Wechselkurse im ausgewählten Snapshot, die Quellen seiner Preise und ob seine Daten vollständig sind.
+Liefert Positionen, Verbindlichkeiten, Wechselkurse, Kursquellen und Vollständigkeit eines einzelnen Snapshots.
 
-Ergebnisfelder (sofern zutreffend) · `date` · `assets` · `liabilities` · `exchange_rates_to_usd` · `completeness`
+Rückgabefelder (sofern zutreffend) · `date` · `assets` · `liabilities` · `exchange_rates_to_usd` · `completeness`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
 | --- | --- | --- |
 | `currency` | string Optional | ISO-Währungscode zum Melden von Beträgen. Standardmäßig ist die Basiswährung des Benutzers. |
-| `date` | string Optional | Ein Tag; seine Tagesaufzeichnung wird verwendet. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
-| `snapshot_id` | string Optional | Eine Aufnahme von list_snapshot_records. |
+| `date` | string Optional | Ein Datum; es wird der Tageseintrag dieses Datums verwendet. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `snapshot_id` | string Optional | Ein Eintrag aus list_snapshot_records. |
 
 ### Beispielaufruf · tools/call
 
@@ -357,9 +357,9 @@ Ergebnisfelder (sofern zutreffend) · `date` · `assets` · `liabilities` · `ex
 
 Lesen · Agent-Zugriff aktivieren und App entsperren
 
-Die Antwort enthält datierte Nettovermögens-, Vermögens- und Verbindlichkeitswerte sowie die Anzahl der Quelltage. max_points steuert die Probenahme.
+Liefert datierte Nettovermögens-, Vermögens- und Verbindlichkeitswerte sowie die Anzahl der zugrunde liegenden Tage. max_points begrenzt die Anzahl der zurückgegebenen Datenpunkte.
 
-Ergebnisfelder (sofern zutreffend) · `currency` · `day_count` · `points`
+Rückgabefelder (sofern zutreffend) · `currency` · `day_count` · `points`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
 | --- | --- | --- |
@@ -383,9 +383,9 @@ Ergebnisfelder (sofern zutreffend) · `currency` · `day_count` · `points`
 
 Lesen · Agent-Zugriff aktivieren und App entsperren
 
-Die Antwort enthält den gesamten Verbindlichkeitssaldo in der Berichtswährung und einzelne Verbindlichkeitsdatensätze.
+Liefert die gesamten Verbindlichkeiten in der Berichtswährung sowie alle einzelnen Verbindlichkeitseinträge.
 
-Ergebnisfelder (sofern zutreffend) · `currency` · `total` · `liabilities`
+Rückgabefelder (sofern zutreffend) · `currency` · `total` · `liabilities`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
 | --- | --- | --- |
@@ -404,13 +404,13 @@ Ergebnisfelder (sofern zutreffend) · `currency` · `total` · `liabilities`
 
 Lesen · Agent-Zugriff aktivieren und App entsperren
 
-Listet offene Anlagepositionen und Geldkonten mit ihren IDs, Originalwährungen, Mengen, Bewertungen, Kosten, Portfoliogewichten und Tags auf. Verwenden Sie currency, um die Währung für die Berichtsbeträge auszuwählen.
+Listet offene Positionen und Verrechnungskonten mit IDs, Originalwährung, Stückzahl, Marktwert, Einstandskosten, Gewichtung und Tags auf. Mit currency legen Sie die Berichtswährung fest.
 
-Ergebnisfelder (sofern zutreffend) · `currency` · `as_of` · `positions`
+Rückgabefelder (sofern zutreffend) · `currency` · `as_of` · `positions`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
 | --- | --- | --- |
-| `category` | string Optional | Nur Positionen dieser Kategorie. `custom` umfasst Bargeld, Einlagen und manuell bewertete Vermögenswerte. stock · bond · option · future · fund · crypto · custom |
+| `category` | string Optional | Nur Positionen dieser Kategorie. `custom` umfasst Verrechnungskonten, Festgelder und manuell bewertete Vermögenswerte. stock · bond · option · future · fund · crypto · custom |
 | `currency` | string Optional | ISO-Währungscode zum Melden von Beträgen. Standardmäßig ist die Basiswährung des Benutzers. |
 
 ### Beispielaufruf · tools/call
@@ -428,9 +428,9 @@ Ergebnisfelder (sofern zutreffend) · `currency` · `as_of` · `positions`
 
 Lesen · Agent-Zugriff aktivieren und App entsperren
 
-Die Antwort enthält datierte Datensatzkennungen und Quellen für Snapshot-Details oder Löschungen.
+Listet datierte Snapshot-IDs und Quellen für Detailabfragen oder das Löschen von Snapshots auf.
 
-Ergebnisfelder (sofern zutreffend) · `currency` · `records`
+Rückgabefelder (sofern zutreffend) · `currency` · `records`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
 | --- | --- | --- |
@@ -451,16 +451,16 @@ Ergebnisfelder (sofern zutreffend) · `currency` · `records`
 
 ## `set_base_currency`
 
-Schreiben · Erfassung erlauben und Vorschau bestätigen
+Schreiben · Schreibfreigabe und bestätigte Vorschau erforderlich
 
-Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung aufzeichnet: die Umstellung der Berichtswährung des Portfolios.
+Zeigt eine Vorschau zum Ändern der Berichtswährung des Portfolios.
 
-Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
+Rückgabefelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
 | --- | --- | --- |
 | `currency` | string Erforderlich | ISO-Währungscode 4217, z. B. USD oder CNY. |
-| `confirmation` | string Optional | Der Code aus der Vorschau dieses Tools. Lassen Sie es weg, um die Vorschau zu erhalten. |
+| `confirmation` | string Optional | Bestätigungscode aus der Vorschau dieses Tools. Weglassen, um zuerst die Vorschau anzufordern. |
 
 ### Beispielaufruf · tools/call
 
@@ -475,11 +475,11 @@ Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `c
 
 ## `update_fire_settings`
 
-Schreiben · Erfassung erlauben und Vorschau bestätigen
+Schreiben · Schreibfreigabe und bestätigte Vorschau erforderlich
 
-Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung aufzeichnet: eine Änderung an FIRE Annahmen. Verwenden Sie die jährlichen Ausgaben in der Basiswährung und die Zinssätze als Brüche.
+Zeigt eine Vorschau für Änderungen an den FIRE-Annahmen. Geben Sie jährliche Ausgaben in der Basiswährung und Prozentsätze als Dezimalbrüche an.
 
-Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
+Rückgabefelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
 | --- | --- | --- |
@@ -491,7 +491,7 @@ Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `c
 | `include_interest` | boolean Optional | Zählen Sie die Festgeldzinsen der nächsten zwölf Monate als passives Einkommen. |
 | `plan_to_age` | integer | null Optional | Zielalter für die Finanzprognose. Es muss über dem aktuellen Alter liegen. |
 | `withdrawal_rate` | number Optional | Entnahmerate als Dezimalzahl. 0.04 entspricht der 4-Prozent-Regel. Verfügbar sind 0.03, 0.035, 0.04 und frei wählbare Raten. exclusiveMaximum = 1 / exclusiveMinimum = 0 |
-| `confirmation` | string Optional | Der Code aus der Vorschau dieses Tools. Lassen Sie es weg, um die Vorschau zu erhalten. |
+| `confirmation` | string Optional | Bestätigungscode aus der Vorschau dieses Tools. Weglassen, um zuerst die Vorschau anzufordern. |
 
 ### Beispielaufruf · tools/call
 
@@ -507,7 +507,7 @@ Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `c
 
 ## Weiterführende Anleitungen
 
-- [MCP-Werkzeugreferenz](https://worthtrail.app/de/mcp/tools/)
+- [WorthTrail MCP-Tool-Referenz](https://worthtrail.app/de/mcp/tools/)
 - [Bestände abfragen und Wertpapiergeschäfte erfassen](https://worthtrail.app/de/mcp/)
 - [Versionsverlauf](https://worthtrail.app/de/changelog/)
 

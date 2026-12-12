@@ -81,7 +81,7 @@ http_headers = { Authorization = "Bearer YOUR_KEYCHAIN_TOKEN" }
 
 - Aktuell nettoförmögenhet, totala tillgångar, skulder, anskaffningsvärde och dagens förändring (`get_net_worth`)
 - Öppna positioner per kategori eller valuta: aktier, ETF:er, krypto, optioner, bundet sparande och manuella tillgångar (`list_positions`, `list_liabilities`)
-- Historiska ögonblicksbilder och daglig uppdelning per innehav (`get_snapshots`, `get_snapshot_detail`)
+- Historiska snapshots och daglig uppdelning per innehav (`get_snapshots`, `get_snapshot_detail`)
 - Periodprestanda, pengar-viktade avkastningskurvor och daglig vinst per innehav (`get_performance`, `get_daily_earnings`)
 - Utdelningar, sparplaner, transaktionshistorik och FIRE-prognoser
 
@@ -114,11 +114,11 @@ Fyra skyddsnivåer
 
 ## Relaterade guider
 
-- [Referens för MCP-verktyg](https://worthtrail.app/sv/mcp/tools/)
+- [WorthTrail MCP-verktygsreferens](https://worthtrail.app/sv/mcp/tools/)
 - [Registrera aktie- och fondaffärer med en AI-assistent](https://worthtrail.app/sv/guides/ai-investment-tracker/)
-- [Registrera affärerna från ett kontoutdrag i en omgång](https://worthtrail.app/sv/guides/bulk-investment-transactions/)
-- [Granska portföljen och registrera affärer med Claude Code](https://worthtrail.app/sv/guides/claude-mcp-net-worth-tracker/)
-- [Registrera aktie- och fondaffärer med Codex](https://worthtrail.app/sv/guides/codex-investment-tracking/)
+- [Registrera ett kontoutdrag med historiska affärer i en granskad batch](https://worthtrail.app/sv/guides/bulk-investment-transactions/)
+- [Använd Claude Code för att läsa din portfölj och registrera en affär](https://worthtrail.app/sv/guides/claude-mcp-net-worth-tracker/)
+- [Registrera aktie- och fondtransaktioner med Codex](https://worthtrail.app/sv/guides/codex-investment-tracking/)
 - [Integritetspolicy](https://worthtrail.app/sv/privacy/)
 - [Versionshistorik](https://worthtrail.app/sv/changelog/)
 - [Säkerhetsmodell](https://worthtrail.app/sv/mcp/#security)

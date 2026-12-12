@@ -199,14 +199,14 @@
       </div>
       <div class="hero-visual">
         <div class="device-frame" style="max-width: 268px;">
-          <img src="/assets/screens/ko-ai.webp" alt="WorthTrail 에이전트 액세스 MCP 설정 화면" width="900" height="1957" loading="eager">
+          <img src="/assets/screens/ko-ai.webp" alt="WorthTrail 에이전트 접근 MCP 설정 화면" width="900" height="1957" loading="eager">
         </div>
       </div>
     </div>
   </header>
 
   <div class="page-sections container-narrow">
-<section><h2>각 작업은 어디서 실행되나요?</h2><p>자연어 해석과 지원 형식의 스크린샷·명세서 행 추출은 클라이언트가 수행하며, MCP는 구조화된 숫자·날짜·보유 ID만 받습니다. Mac은 루프백 연결을 수락하고, iPhone/iPad(1.4.65+)는 에이전트 액세스 화면이 열려 있는 동안 신뢰할 수 있는 Wi-Fi 또는 개인용 핫스팟의 PC/Mac에서 연결할 수 있습니다. 클라우드 호스팅 원격 커넥터는 이 로컬 주소에 직접 접속할 수 없습니다.</p><p>장부는 기기에 저장되며 선택형 개인 iCloud 동기화를 지원합니다. 무료 플랜에서도 자산·현금·부채 합산 10개 항목까지 MCP를 사용할 수 있습니다(iOS/iPadOS 17+, macOS 14+). <a href="/ko/mcp/tools/">도구 레퍼런스 보기</a>.</p></section>
+<section><h2>각 작업은 어디서 실행되나요?</h2><p>자연어 해석과 지원 형식의 스크린샷·명세서 행 추출은 클라이언트가 수행하며, MCP는 구조화된 숫자·날짜·보유 ID만 받습니다. Mac은 루프백 연결을 수락하고, iPhone/iPad(1.4.65+)는 에이전트 접근 화면이 열려 있는 동안 신뢰할 수 있는 Wi-Fi 또는 개인용 핫스팟의 PC/Mac에서 연결할 수 있습니다. 클라우드 호스팅 원격 커넥터는 이 로컬 주소에 직접 접속할 수 없습니다.</p><p>장부는 기기에 저장되며 선택형 개인 iCloud 동기화를 지원합니다. 무료 플랜에서도 자산·현금·부채 합산 10개 항목까지 MCP를 사용할 수 있습니다(iOS/iPadOS 17+, macOS 14+). <a href="/ko/mcp/tools/">도구 레퍼런스 보기</a>.</p></section>
 <section><h2>체결 내역에서 장부 기록까지</h2><ol><li>주식 매수: “6월 2일에 $125로 10주 추가 매수, 수수료 $1”. <code>list_positions</code>로 보유 종목과 동일 통화 결제 계좌를 확인한 뒤 <code>record_buy</code>를 호출합니다.</li><li>펀드 매수·환매: 확정 좌수, 기준가, 수수료, 거래일, 통화를 전달해 기존 보유 종목에 <code>record_buy</code> / <code>record_sell</code>을 적용합니다.</li><li>여러 거래 또는 과거 명세서: 클라이언트가 날짜순 표를 추출하게 한 뒤 기존 내역과 대조해 <code>record_batch_transactions</code>로 전송합니다.</li><li>미리보기를 확인하고 승인하면 클라이언트가 일회용 확인 코드와 함께 동일 요청을 재전송합니다. 기록 후 <code>list_history</code>, <code>get_cost_basis</code>, <code>get_net_worth</code>로 결과를 검증하세요.</li></ol></section>
     <section class="section-compact">
       <h2>연결 사양</h2>
@@ -233,7 +233,7 @@
             </tr>
             <tr>
               <td><strong>실행 조건</strong></td>
-              <td>Mac: WorthTrail 실행 중 및 에이전트 액세스 활성화 시 · iPhone / iPad: 포그라운드 세션 유지 중(백그라운드 전환·잠금 시 자동 종료)</td>
+              <td>Mac: WorthTrail 실행 중 및 에이전트 접근 활성화 시 · iPhone / iPad: 포그라운드 세션 유지 중(백그라운드 전환·잠금 시 자동 종료)</td>
             </tr>
             <tr>
               <td><strong>가격</strong></td>
@@ -246,7 +246,7 @@
 
     <section>
       <h2>연결 방법</h2>
-      <p>WorthTrail에서 <strong>설정 → 에이전트 액세스</strong>를 열어 연결을 활성화하고 화면에 표시된 주소를 사용하세요. 아래 예시는 Mac 기본값 <code>http://127.0.0.1:47821/mcp</code> 기준입니다. iPhone/iPad에서는 에이전트 액세스 화면을 유지한 채 표시된 전체 URL로 교체하세요(동일한 신뢰할 수 있는 Wi-Fi 또는 개인용 핫스팟 필요). <code>YOUR_KEYCHAIN_TOKEN</code>은 표시된 Bearer 토큰으로 바꾸세요.</p>
+      <p>WorthTrail에서 <strong>설정 → 에이전트 접근</strong>를 열어 연결을 활성화하고 화면에 표시된 주소를 사용하세요. 아래 예시는 Mac 기본값 <code>http://127.0.0.1:47821/mcp</code> 기준입니다. iPhone/iPad에서는 에이전트 접근 화면을 유지한 채 표시된 전체 URL로 교체하세요(동일한 신뢰할 수 있는 Wi-Fi 또는 개인용 핫스팟 필요). <code>YOUR_KEYCHAIN_TOKEN</code>은 표시된 Bearer 토큰으로 바꾸세요.</p>
       <h3>Claude Desktop</h3><p>Claude Desktop이 <code>npx</code>를 실행할 수 있도록 Node.js를 설치하세요. Mac의 <code>~/Library/Application Support/Claude/claude_desktop_config.json</code> 또는 Windows의 <code>%APPDATA%\Claude\claude_desktop_config.json</code> 파일 내 <code>mcpServers</code>에 <code>worthtrail</code> 항목을 병합한 뒤 Claude Desktop을 재시작합니다. 이 예시는 로컬 컴퓨터에서 실행되는 서드파티 <code>mcp-remote</code> 브리지를 사용합니다. 클라우드 커스텀 커넥터는 이 로컬 주소에 접근할 수 없습니다.</p><pre data-copy="설정 복사" data-copied="복사되었습니다." data-copy-failed="선택되었습니다. Ctrl+C 또는 ⌘C로 복사하세요."><code>{
   &quot;mcpServers&quot;: {
     &quot;worthtrail&quot;: {
@@ -277,11 +277,11 @@ http_headers = { Authorization = &quot;Bearer YOUR_KEYCHAIN_TOKEN&quot; }</code>
         <div class="fact-block">
           <h3>보유 자산 및 수익률 조회</h3>
           <ul>
-            <li>현재 순자산, 총자산, 부채, 취득 원가 및 일일 변동(<code>get_net_worth</code>)</li>
+            <li>현재 순자산, 총자산, 부채, 매입금액 및 일일 변동(<code>get_net_worth</code>)</li>
             <li>주식·ETF·암호화폐·옵션·정기예금·수동 자산 및 부채 목록(<code>list_positions</code>, <code>list_liabilities</code>)</li>
             <li>과거 스냅샷 및 일별 보유 상세 내역(<code>get_snapshots</code>, <code>get_snapshot_detail</code>)</li>
             <li>기간 수익률, 금액가중 수익 곡선 및 종목별 일일 손익(<code>get_performance</code>, <code>get_daily_earnings</code>)</li>
-            <li>배당, 정기 투자 계획, 거래 내역 및 FIRE 예측</li>
+            <li>배당, 적립식 투자 계획, 거래 내역 및 FIRE 예측</li>
           </ul>
         </div>
         <div class="fact-block">
@@ -307,7 +307,7 @@ http_headers = { Authorization = &quot;Bearer YOUR_KEYCHAIN_TOKEN&quot; }</code>
 
     <section>
       <h2 id="security">보안 보호 장치</h2>
-      <div class="table-wrap mcp-guardrails"><table><caption>4가지 안전장치</caption><tbody><tr><th scope="row">기본값 꺼짐</th><td>WorthTrail에서 에이전트 액세스를 켜기 전까지 클라이언트가 연결할 수 없습니다.</td></tr><tr><th scope="row">키체인 Bearer 토큰</th><td>클라이언트는 WorthTrail에 표시된 토큰을 전송해야 하며, 설정에서 언제든 재설정할 수 있습니다.</td></tr><tr><th scope="row">기본값 읽기 전용</th><td>클라이언트가 변경을 제안하려면 기록 권한을 별도로 허용해야 합니다.</td></tr><tr><th scope="row">미리보기 및 확인 코드</th><td>제안된 변경을 검토하고 승인한 후 클라이언트가 일회용 코드와 함께 동일한 요청을 다시 전송합니다.</td></tr></tbody></table></div>
+      <div class="table-wrap mcp-guardrails"><table><caption>4가지 안전장치</caption><tbody><tr><th scope="row">기본값 꺼짐</th><td>WorthTrail에서 에이전트 접근를 켜기 전까지 클라이언트가 연결할 수 없습니다.</td></tr><tr><th scope="row">키체인 Bearer 토큰</th><td>클라이언트는 WorthTrail에 표시된 토큰을 전송해야 하며, 설정에서 언제든 재설정할 수 있습니다.</td></tr><tr><th scope="row">기본값 읽기 전용</th><td>클라이언트가 변경을 제안하려면 기록 권한을 별도로 허용해야 합니다.</td></tr><tr><th scope="row">미리보기 및 확인 코드</th><td>제안된 변경을 검토하고 승인한 후 클라이언트가 일회용 코드와 함께 동일한 요청을 다시 전송합니다.</td></tr></tbody></table></div>
       <ul>
         <li><strong>로컬 전용 네트워크 경계:</strong> Mac에서는 <code>127.0.0.1</code>만 수신하며, iPhone/iPad에서는 엄격한 <code>Host</code>·<code>Origin</code> 허용 목록과 함께 개인 LAN 클라이언트만 수락하고 앱 전환·화면 잠금 시 자동 종료됩니다.</li>
         <li>LAN 엔드포인트는 HTTP 위에서 Bearer 토큰으로 인증합니다. 신뢰할 수 있는 개인 Wi-Fi 또는 개인용 핫스팟에서만 사용하세요. 클라이언트가 수신한 결과는 해당 클라이언트 정책에 따라 모델 제공사로 전송될 수 있습니다.</li>

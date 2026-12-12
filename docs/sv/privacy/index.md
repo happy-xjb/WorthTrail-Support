@@ -23,7 +23,7 @@ Var varje datakategori lagras och om den någonsin lämnar din enhet.
 
 ## Data som lagras på din enhet
 
-WorthTrail lagrar tillgångar, antal, anskaffningsvärde, skulder, positionsjusteringar, utdelningar, sparplaner, taggar, anteckningar, inställningar och historiska ögonblicksbilder lokalt på din enhet med Apple SwiftData.
+WorthTrail lagrar tillgångar, antal, anskaffningsvärde, skulder, positionsjusteringar, utdelningar, sparplaner, taggar, anteckningar, inställningar och historiska snapshots lokalt på din enhet med Apple SwiftData.
 
 Utvecklaren driver ingen server som tar emot, lagrar eller ser din portfölj, och WorthTrail kräver inget användarkonto.
 02

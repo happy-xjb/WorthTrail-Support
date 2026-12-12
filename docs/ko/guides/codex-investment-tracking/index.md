@@ -6,7 +6,7 @@
 
 ## 컴퓨터에서 Codex 설정하기
 
-- WorthTrail에서 에이전트 액세스를 열고 엔드포인트와 토큰을 복사해 Codex 프로세스가 읽을 수 있는 환경 변수 `WORTHTRAIL_MCP_TOKEN`에 저장합니다.
+- WorthTrail에서 에이전트 접근를 열고 엔드포인트와 토큰을 복사해 Codex 프로세스가 읽을 수 있는 환경 변수 `WORTHTRAIL_MCP_TOKEN`에 저장합니다.
 - Codex 사용자 설정(`~/.codex/config.toml`)에 아래 내용을 추가하세요. iPhone/iPad 연결 시에는 localhost 대신 기기에 표시된 주소를 입력합니다.
 - 로컬 Codex 세션을 열고 `codex mcp list`를 확인한 뒤 기록 전 보유 종목과 통화를 먼저 조회하세요.
 

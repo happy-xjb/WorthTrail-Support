@@ -11,7 +11,7 @@ Com autorização de escrita, o assistente pode registar operações com ações
 
 A aplicação cliente interpreta as suas palavras e, se suportar o formato, extrai linhas de capturas de ecrã ou ficheiros. MCP recebe números estruturados, datas e IDs de retenção. O Mac aceita ligações de loopback. Um computador próximo pode aceder a iPhone ou iPad (1.4.65+) numa rede Wi-Fi fiável ou ponto de acesso pessoal enquanto o ecrã Acesso de agentes estiver aberto. Claude Code e suporte local Codex HTTP com um token Bearer. Os conectores remotos Claude alojados na nuvem não podem chegar a este terminal privado diretamente.
 
-O livro-razão é armazenado no seu dispositivo com sincronização iCloud privada opcional. O seu cliente pode passar os resultados para o seu fornecedor de modelos. O plano gratuito inclui MCP para até dez ativos, contas em dinheiro e passivos combinados. Requer iOS/iPadOS 17+ ou macOS 14+. [Navegar pela referência da ferramenta](https://worthtrail.app/pt-pt/mcp/tools/).
+O livro-razão é armazenado no seu dispositivo com sincronização iCloud privada opcional. O seu cliente pode passar os resultados para o seu fornecedor de modelos. O plano gratuito inclui MCP para até dez ativos, contas de numerário e passivos combinados. Requer iOS/iPadOS 17+ ou macOS 14+. [Navegar pela referência da ferramenta](https://worthtrail.app/pt-pt/mcp/tools/).
 
 ## Da confirmação da negociação ao registo da transação
 
@@ -114,11 +114,11 @@ Quatro salvaguardas
 
 ## Guias relacionados
 
-- [Referência das ferramentas MCP](https://worthtrail.app/pt-pt/mcp/tools/)
-- [Registar operações sobre ações e fundos com um assistente de IA](https://worthtrail.app/pt-pt/guides/ai-investment-tracker/)
-- [Registar em lote as operações de um extrato da corretora](https://worthtrail.app/pt-pt/guides/bulk-investment-transactions/)
-- [Consultar a carteira e registar operações com o Claude Code](https://worthtrail.app/pt-pt/guides/claude-mcp-net-worth-tracker/)
-- [Registar operações sobre ações e fundos com o Codex](https://worthtrail.app/pt-pt/guides/codex-investment-tracking/)
+- [Referência de ferramentas MCP WorthTrail](https://worthtrail.app/pt-pt/mcp/tools/)
+- [Registar operações de ações e fundos com um assistente de IA](https://worthtrail.app/pt-pt/guides/ai-investment-tracker/)
+- [Introduzir um extrato de operações históricas num único lote revisto](https://worthtrail.app/pt-pt/guides/bulk-investment-transactions/)
+- [Utilizar o Claude Code para consultar a carteira e registar uma operação](https://worthtrail.app/pt-pt/guides/claude-mcp-net-worth-tracker/)
+- [Registar operações de ações e fundos com o Codex](https://worthtrail.app/pt-pt/guides/codex-investment-tracking/)
 - [Política de Privacidade](https://worthtrail.app/pt-pt/privacy/)
 - [Histórico de versões](https://worthtrail.app/pt-pt/changelog/)
 - [Modelo de segurança](https://worthtrail.app/pt-pt/mcp/#security)

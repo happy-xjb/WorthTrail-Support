@@ -1,37 +1,37 @@
 [HTML](https://worthtrail.app/nl/guides/multi-account-portfolio/)
 
-# Posities, geldsaldi en schulden over meerdere rekeningen bekijken
+# Bekijk beleggingen bij verschillende brokers naast spaargeld en schulden
 
-U kunt verschillende makelaars, een fondsplatform, deposito's en een hypotheek samen volgen zonder een van deze accounts te koppelen. Accounttags behouden waar elke positie thuishoort. Marktkoersen en FX koersen waarderen de beleggingsposities die u vastlegt.
+Je kunt meerdere brokers, een fondsplatform, spaardeposito's en een hypotheek samen bijhouden zonder ook maar één rekening te koppelen. Rekeningtags bewaren waar elke positie thuishoort. Marktkoersen en wisselkoersen waarderen je vastgelegde bezittingen automatisch.
 
-## Stel een accountweergave in
+## Een rekeningoverzicht inrichten
 
-- Maak een taggroep voor accounts en een tag voor elk makelaars-, bank- of fondsplatform. Registreer elk bezits- en vereffeningssaldo één keer. Passiva apart toevoegen.
-- Tag posities en contant geld met de bijbehorende rekening. Als dezelfde ETF wordt aangehouden bij twee makelaars met verschillende kosten, behoud dan twee getagde posities. Controleer in MCP bestaande overeenkomsten voordat u ervoor kiest een duplicaatsymbool toe te staan.
-- Kies uw rapportagevaluta. Bekijk activa en passiva in het overzicht en vergelijk vervolgens rekeninggroepen. Overboekingen tussen uw bijgehouden geldrekeningen kunnen worden geregistreerd als één gekoppelde overboeking.
+- Maak een taggroep voor rekeningen aan en geef elke broker, bank of elk fondsplatform een eigen tag. Leg elke positie en geldrekening eenmalig vast en voeg schulden apart toe.
+- Tag posities en geldrekeningen met de bijbehorende rekening. Houd je dezelfde ETF bij twee brokers aan met verschillende aankoopwaarden, bewaar dan twee afzonderlijk getagde posities. Controleer in MCP eerst bestaande matches voordat je een dubbel symbool toestaat.
+- Kies je rapportagevaluta. Bekijk bezittingen en schulden in het overzicht en vergelijk daarna je rekeninggroepen. Overboekingen tussen je bijgehouden geldrekeningen leg je vast als één gekoppelde overboeking.
 
-## Voorbeeld met twee makelaars
+## Voorbeeld met twee brokers
 
-Plaats een USD ETF en zijn USD saldo onder makelaar A. Tag een CNY fonds en zijn contanten onder makelaar B. De portefeuillewaarden zijn beide in uw basisvaluta. Voeg uw storting en uitstaande lening toe om het nettovermogen van uw huishouden te zien. Gebruik `list_tags` en `get_allocation` met de accounttaggroep om de activa, passiva en nettowaarde van elke groep te lezen.
+Zet een USD-ETF en het bijbehorende USD-saldo onder Broker A. Tag een CNY-fonds en de geldrekening onder Broker B. De portefeuille waardeert beide in je basisvaluta. Voeg je spaardeposito en openstaande lening toe voor je totale nettovermogen. Gebruik `list_tags` en `get_allocation` met de rekening-taggroep om bezittingen, schulden en nettowaarde per groep uit te lezen.
 
 ## Veelgestelde vragen
 
-### Zullen de nieuwe transacties van mijn makelaar automatisch verschijnen?
+### Verschijnen nieuwe transacties van mijn broker automatisch?
 
-U registreert of importeert de transacties. Automatische prijsupdates veranderen waarderingen. Optionele privé-iCloud-synchronisatie draagt uw WorthTrail-gegevens over op al uw apparaten.
+Transacties leg je zelf vast of importeer je; automatische koersupdates passen de waardering aan. Optionele privé-iCloud-synchronisatie houdt je WorthTrail-gegevens gelijk op al je eigen apparaten.
 
-### Is er een aparte tool voor het koppelen van makelaarsrekeningen?
+### Is er een aparte tool om een brokerrekening te koppelen?
 
-Gebruik accounttags en de ID's van tegoeden en geldrekeningen. MCP kan deze en hun toewijzing vermelden. Er wordt niet ingelogd bij makelaars.
+Gebruik rekeningtags en de ID's van posities en geldrekeningen. MCP kan deze gegevens en de verdeling opvragen, maar logt nooit in bij brokers.
 
-Geverifieerd met WorthTrail 1.4.69 voor iOS/iPadOS 17+ en macOS 14+.
+Gecontroleerd met WorthTrail 1.4.69 voor iOS/iPadOS 17+ en macOS 14+.
 
-## Gerelateerde handleidingen
+## Gerelateerde gidsen
 
-- [Veranderingen in posities en rendement verklaren](https://worthtrail.app/nl/guides/investment-performance/)
-- [Beleggingen bijhouden zonder bankkoppeling](https://worthtrail.app/nl/guides/no-bank-login-net-worth-tracker/)
+- [Begrijp wat je posities en rendement heeft veranderd](https://worthtrail.app/nl/guides/investment-performance/)
+- [Een persoonlijk beleggingslogboek bijhouden zonder je bank te koppelen](https://worthtrail.app/nl/guides/no-bank-login-net-worth-tracker/)
 - [Aandelen- en fondstransacties vastleggen met een AI-assistent](https://worthtrail.app/nl/guides/ai-investment-tracker/)
-- [Portefeuille, rendement en snapshots](https://worthtrail.app/nl/mcp/tools/portfolio/)
+- [Portefeuille, prestaties en snapshots](https://worthtrail.app/nl/mcp/tools/portfolio/)
 
 [Download in de App Store](https://apps.apple.com/app/id6777620163)
 

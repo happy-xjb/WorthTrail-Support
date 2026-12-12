@@ -2,71 +2,71 @@
 
 # Histórico de versões
 
-Consulte as versões recentes e os principais marcos das anteriores. Cada entrada apresenta a data e as plataformas indicadas na App Store. [Histórico de versões da Apple](https://apps.apple.com/app/id6777620163).
+Explore as atualizações recentes e marcos anteriores. Cada entrada apresenta as plataformas e a data indicadas na App Store. [Histórico de versões Apple](https://apps.apple.com/app/id6777620163).
 
 ## 1.4.69 · 2026-12-10 · iPhone e iPad
 
-- A seleção do âmbito de análise do desempenho foi simplificada.
-- Reordene os módulos de desempenho no fim da página.
-- Foram revistas as traduções em alemão, coreano, norueguês, dinamarquês, sueco e neerlandês.
-- Os exemplos de importação CSV usam a moeda da sua região.
-- A pré-visualização da importação segue os formatos locais de números e moedas.
-- As percentagens e os pontos percentuais seguem o formato local.
-- Corrigido o código de moeda duplicado no detalhe das dívidas.
-- Corrigida a etiqueta de unidades nos detalhes dos investimentos periódicos.
+- Simplificação do seletor de âmbito na página Desempenho.
+- Reordene os módulos de Desempenho a partir da parte inferior da página.
+- Traduções aperfeiçoadas em alemão, coreano, norueguês, dinamarquês, sueco e neerlandês.
+- Os exemplos de importação CSV utilizam agora a moeda da sua região.
+- As pré-visualizações de importação seguem os formatos locais de números e moedas.
+- As percentagens e pontos percentuais seguem os formatos locais.
+- Correção de códigos de moeda duplicados nos detalhes de passivos.
+- Correção da etiqueta de unidades nos detalhes de investimento recorrente.
 
 ## 1.4.68 · 2026-12-09 · iPhone e iPad
 
-- Consulte a distribuição dos ativos e a sua evolução por moeda.
-- Filtre ativos, desempenho e histórico de transações por moeda.
-- Melhorias nas traduções e na terminologia financeira em vários idiomas.
-- Corrigido o breve recarregamento ao iniciar do histórico de ativos com preços manuais.
+- Consulte a alocação de ativos e o respetivo histórico por moeda.
+- Filtre por moeda em Ativos, Desempenho e histórico de transações.
+- Traduções e terminologia financeira melhoradas em vários idiomas.
+- Correção de um breve recarregamento ao iniciar o histórico de ativos avaliados manualmente.
 
-[Leia o guia de desempenho](https://worthtrail.app/pt-pt/guides/investment-performance/).
+[Ler o guia de rentabilidade](https://worthtrail.app/pt-pt/guides/investment-performance/).
 
 ## 1.4.67 · 2026-12-07 · iPhone, iPad e Mac
 
-- Registe rendimentos recebidos sob a forma de unidades adicionais.
-- Registe comissões ao fechar posições, incluindo fechos em lote e vencimentos de opções.
-- Os agentes de IA podem editar registos de fecho e registar comissões por vencimento de opções.
-- Foram corrigidas as caixas de diálogo de cópia encriptada e é apresentado o progresso da exportação e do restauro.
-- Foi corrigida a reconstrução desnecessária do histórico ao abrir a app.
+- Registe recompensas recebidas como unidades adicionais nas suas posições.
+- Registe comissões ao encerrar posições, incluindo encerramentos em lote e vencimentos de opções.
+- Os agentes de IA podem editar registos de encerramento e registar comissões de vencimento de opções.
+- As janelas de cópia de segurança encriptada voltaram a funcionar e mostram o progresso de exportação e restauro.
+- Eliminação de reconstruções desnecessárias do histórico no arranque.
 
 ## 1.4.66 · 2026-12-04 · iPhone, iPad e Mac
 
-- A app abre mais depressa.
-- Animações mais fluidas ao abrir o resumo.
-- A app responde melhor ao carregar e guardar dados.
+- Arranque mais rápido ao abrir a aplicação.
+- Animações de entrada mais fluidas no Painel.
+- A aplicação mantém-se mais reativa ao carregar e guardar dados.
 
 ## 1.4.65 · 2026-12-04 · iPhone, iPad e Mac
 
-A rede local em primeiro plano Acesso de agentes chegou às iPhone e iPad. Importação em lote ganhou um ponto de entrada de Agente AI. O Mac mantém a sua ligação de loopback. [Compare a configuração e as permissões do dispositivo](https://worthtrail.app/pt-pt/mcp/).
+Chegou o Acesso de agentes em rede local em primeiro plano ao iPhone e iPad. A Importação em lote ganhou um ponto de entrada para Agente IA, enquanto o Mac mantém a ligação loopback. [Comparar configuração e permissões por dispositivo](https://worthtrail.app/pt-pt/mcp/).
 
 ## 1.4.64 · 2026-12-03 · Mac
 
-O conjunto de ferramentas lançado inclui lotes de transações mistas nativas com uma visualização e confirmação. As taxas de negociação e FX e os registos do ciclo de vida das opções são suportados. [Ver esquema de transação em lote](https://worthtrail.app/pt-pt/mcp/tools/transactions/#record_batch_transactions).
+O conjunto de ferramentas publicado inclui lotes nativos de transações mistas com uma única pré-visualização e confirmação. Suporta comissões de negociação e câmbio e registos do ciclo de vida de opções. [Ver o esquema de transações em lote](https://worthtrail.app/pt-pt/mcp/tools/transactions/#record_batch_transactions).
 
 ## 1.4.57 · 2026-11-18 · iPhone e iPad
 
-Reconhecimento de captura de ecrã no dispositivo e CSV mapeado em colunas importam coleções de abertura adicionadas em massa. [Escolha o fluxo de trabalho para o seu ficheiro](https://worthtrail.app/pt-pt/guides/bulk-investment-transactions/).
+O reconhecimento local de capturas de ecrã no dispositivo e a importação CSV com mapeamento de colunas permitiram adicionar posições iniciais em lote. [Escolher o fluxo certo para o seu ficheiro](https://worthtrail.app/pt-pt/guides/bulk-investment-transactions/).
 
 ## 1.4.46 · 2026-11-03 · Mac
 
-Foi adicionada uma curva de ganhos cumulativos. Os agentes locais obtiveram acesso ao histórico diário, às participações e aos registos de transações.
+Adição da curva de ganhos acumulados. Os agentes locais passaram a aceder ao histórico diário, às posições e aos registos de transações.
 
 ## 1.4.31 · 2026-10-10 · Mac
 
-A primeira versão do Mac enviou consultas de portfólio local e gravações autorizadas de livros de registo em conjunto. A gravação exigia uma chave separada, uma pré-visualização e um código de confirmação. O ecrã iPhone contemporâneo explicava a configuração do Mac. O servidor móvel seguiu em 1.4.65. [Leia sobre o acesso e a confirmação](https://worthtrail.app/pt-pt/mcp/#security).
+A primeira versão para Mac lançou em conjunto consultas locais de carteira e escritas autorizadas no registo. O registo exigia um interruptor separado, pré-visualização e código de confirmação. O ecrã do iPhone da altura explicava a configuração no Mac; o servidor móvel chegou na 1.4.65. [Ler sobre acesso e confirmação](https://worthtrail.app/pt-pt/mcp/#security).
 
-As notas de versão de outubro 6, 2026 iPhone introduziram a funcionalidade Mac para os utilizadores iPhone. Esta data identifica o lançamento iPhone.
+As notas de lançamento do iPhone de 6 de outubro de 2026 apresentaram a funcionalidade do Mac aos utilizadores de iPhone; essa data identifica o lançamento do iPhone.
 
-[Histórico de versões da Mac App Store alemã](https://apps.apple.com/de/app/worthtrail-verm%C3%B6gen-schulden/id6777620163?platform=mac)
+[Histórico de versões na Mac App Store alemã](https://apps.apple.com/de/app/worthtrail-verm%C3%B6gen-schulden/id6777620163?platform=mac)
 
 ## Guias relacionados
 
 - [Consultar o património e registar operações de investimento](https://worthtrail.app/pt-pt/mcp/)
-- [Referência das ferramentas MCP](https://worthtrail.app/pt-pt/mcp/tools/)
-- [Registar em lote as operações de um extrato da corretora](https://worthtrail.app/pt-pt/guides/bulk-investment-transactions/)
+- [Referência de ferramentas MCP WorthTrail](https://worthtrail.app/pt-pt/mcp/tools/)
+- [Introduzir um extrato de operações históricas num único lote revisto](https://worthtrail.app/pt-pt/guides/bulk-investment-transactions/)
 
 [Descarregar na App Store](https://apps.apple.com/app/id6777620163)
 

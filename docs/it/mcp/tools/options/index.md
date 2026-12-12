@@ -2,7 +2,7 @@
 
 # Contratti di opzione e regolamento
 
-Contratti di opzione e regolamento. Autorizzazioni, parametri, risultati ed esempi di chiamata. Verificato per v1.4.69. Consulta le [regole su autorizzazioni, risposte, errori e nuovi tentativi](https://worthtrail.app/it/mcp/tools/#protocol).
+Contratti di opzione e regolamento: permessi, parametri, risultati ed esempi di chiamata. Verificato per v1.4.69. Consulta le [regole condivise su permessi, risposte, errori e nuovi tentativi](https://worthtrail.app/it/mcp/tools/#protocol).
 
 ## Strumenti in questa pagina
 
@@ -13,20 +13,20 @@ Contratti di opzione e regolamento. Autorizzazioni, parametri, risultati ed esem
 
 ## `add_option_position`
 
-Scrittura · occorre autorizzare la registrazione e confermare l’anteprima
+Scrittura · autorizza la registrazione e conferma l’anteprima
 
-Questo strumento mostra un'anteprima prima di registrare la seguente modifica: una posizione lunga o corta da un risultato di ricerca o termini contrattuali forniti. La risposta contiene asset_id.
+Mostra l’anteprima di una posizione in opzioni long o short da un risultato di ricerca o da termini inseriti manualmente. Restituisce asset_id.
 
-Campi dei risultati (se applicabile) · `status` · `preview` · `change_id` · `can_undo` · `asset_id`
+Campi restituiti (se applicabili) · `status` · `preview` · `change_id` · `can_undo` · `asset_id`
 
-| Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
+| Parametro | Tipo e obbligatorietà | Significato, valori predefiniti e vincoli |
 | --- | --- | --- |
 | `premium` | number Obbligatorio | Premio di esecuzione per azione nella valuta del contratto. minimum = 0 |
 | `quantity` | integer Obbligatorio | Numero intero di contratti diverso da zero. Positivo = lungo (acquista per aprire), negativo = corto (vendi per aprire). |
-| `cash_account_id` | string Facoltativo | Conto contanti opzionale nella stessa valuta. Long pay (qtà × premio × moltiplicatore + commissione); riceve short (|qty| × premio × moltiplicatore − commissione). |
+| `cash_account_id` | string Facoltativo | Conto in contanti opzionale nella stessa valuta. Long pay (qtà × premio × moltiplicatore + commissione); riceve short (|qty| × premio × moltiplicatore − commissione). |
 | `currency` | string Facoltativo | Codice ISO della valuta del contratto durante l'inserimento manuale. Il valore predefinito è USD. |
 | `current_price` | number Facoltativo | Premio di opzione corrente facoltativo per azione per i contratti inseriti manualmente o retrospettivamente. Per impostazione predefinita lo strumento utilizza il valore di premium. minimum = 0 |
-| `date` | string Facoltativo | Quando è successo: ISO 8601 (ora locale se non c'è differenza), o YYYY-MM-DD per mezzogiorno di quel giorno. Impostazioni predefinite ad ora. Non può essere nel futuro. |
+| `date` | string Facoltativo | Data e ora: ISO 8601 (ora locale senza fuso orario) o YYYY-MM-DD per le 12:00 di quel giorno. Predefinito: adesso. Non può essere nel futuro. |
 | `expiration` | string Facoltativo | Data di scadenza YYYY-MM-DD (richiesto quando result_id viene omesso). Per il backfill storico sono consentite date passate. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `fee` | number Facoltativo | Commissione/spesa di apertura opzionale nella valuta del contratto. minimum = 0 |
 | `multiplier` | number Facoltativo | Moltiplicatore del contratto (azioni per contratto) quando si inserisce manualmente. Il valore predefinito è 100. exclusiveMinimum = 0 |
@@ -58,19 +58,19 @@ Campi dei risultati (se applicabile) · `status` · `preview` · `change_id` · 
 
 ## `record_option_assignment`
 
-Scrittura · occorre autorizzare la registrazione e confermare l’anteprima
+Scrittura · autorizza la registrazione e conferma l’anteprima
 
-Questo strumento mostra un'anteprima prima di registrare la seguente variazione: assegnazione o esercizio, consegna del sottostante e regolamento in contanti opzionale. Abbina la direzione del sottostante e del contratto.
+Mostra l’anteprima di assegnazione o esercizio, consegna del sottostante e regolamento opzionale in contanti. Allinea sottostante e direzione del contratto.
 
-Campi dei risultati (se applicabile) · `status` · `preview` · `change_id` · `can_undo`
+Campi restituiti (se applicabili) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
+| Parametro | Tipo e obbligatorietà | Significato, valori predefiniti e vincoli |
 | --- | --- | --- |
 | `asset_id` | string Obbligatorio | La posizione dell'opzione aperta, da list_positions. |
 | `adjust_stock_cost_by_premium` | boolean Facoltativo | Quando si acquistano azioni, inserire il premio netto dell'opzione nella base del costo del titolo (convenzione IBKR) e impostare il P&L realizzato dall'opzione su 0. Il valore predefinito è true. |
-| `cash_account_id` | string Facoltativo | Conto contante opzionale nella stessa valuta che paga le azioni acquisite o riceve i proventi della vendita. |
+| `cash_account_id` | string Facoltativo | Conto in contanti opzionale nella stessa valuta che paga le azioni acquisite o riceve i proventi della vendita. |
 | `create_manual_underlying` | boolean Facoltativo | Impostare su true per creare una partecipazione azionaria valutata manualmente (nessuna fonte di dati di mercato) quando si acquistano azioni senza underlying_asset_id o underlying_result_id. Il valore predefinito è false. |
-| `date` | string Facoltativo | Quando è successo: ISO 8601 (ora locale se non c'è differenza), o YYYY-MM-DD per mezzogiorno di quel giorno. Impostazioni predefinite ad ora. Non può essere nel futuro. |
+| `date` | string Facoltativo | Data e ora: ISO 8601 (ora locale senza fuso orario) o YYYY-MM-DD per le 12:00 di quel giorno. Predefinito: adesso. Non può essere nel futuro. |
 | `kind` | string Facoltativo | Il valore predefinito è assignment per le posizioni su opzioni corte e exercise per le posizioni su opzioni lunghe. assignment · exercise |
 | `note` | string Facoltativo | Nota facoltativa mostrata in WorthTrail. maxLength = 500 |
 | `stock_fee` | number Facoltativo | Commissione facoltativa sulla tratta di consegna delle scorte. minimum = 0 |
@@ -93,16 +93,16 @@ Campi dei risultati (se applicabile) · `status` · `preview` · `change_id` · 
 
 ## `record_option_expiration`
 
-Scrittura · occorre autorizzare la registrazione e confermare l’anteprima
+Scrittura · autorizza la registrazione e conferma l’anteprima
 
-Questo strumento mostra un'anteprima prima di registrare la seguente modifica: chiusura senza valore di un'opzione scaduta, eventualmente a pagamento.
+Mostra l’anteprima della chiusura a zero di un’opzione scaduta, facoltativamente con commissione.
 
-Campi dei risultati (se applicabile) · `status` · `preview` · `change_id` · `can_undo`
+Campi restituiti (se applicabili) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
+| Parametro | Tipo e obbligatorietà | Significato, valori predefiniti e vincoli |
 | --- | --- | --- |
 | `asset_id` | string Obbligatorio | La posizione dell'opzione aperta, da list_positions. |
-| `date` | string Facoltativo | Quando è successo: ISO 8601 (ora locale se non c'è differenza), o YYYY-MM-DD per mezzogiorno di quel giorno. Impostazioni predefinite ad ora. Non può essere nel futuro. |
+| `date` | string Facoltativo | Data e ora: ISO 8601 (ora locale senza fuso orario) o YYYY-MM-DD per le 12:00 di quel giorno. Predefinito: adesso. Non può essere nel futuro. |
 | `fee` | number Facoltativo | Commissione di scadenza/regolamento opzionale nella valuta del contratto. minimum = 0 |
 | `note` | string Facoltativo | Nota facoltativa mostrata in WorthTrail. maxLength = 500 |
 | `confirmation` | string Facoltativo | Il codice dall'anteprima di questo strumento. Omettilo per ottenere l'anteprima. |
@@ -121,18 +121,18 @@ Campi dei risultati (se applicabile) · `status` · `preview` · `change_id` · 
 
 ## `search_option_chain`
 
-Lettura · occorre abilitare l’accesso agenti e sbloccare l’app
+Lettura · attiva Accesso agenti e sblocca l’app
 
-La risposta contiene le scadenze delle opzioni e i contratti corrispondenti per un sottostante, con gli ID dei risultati della ricerca.
+Restituisce scadenze e contratti di opzione corrispondenti per un sottostante, con ID risultato.
 
-Campi dei risultati (se applicabile) · `underlying` · `expirations` · `contracts`
+Campi restituiti (se applicabili) · `underlying` · `expirations` · `contracts`
 
-| Parametro | Tipo e obbligatorietà | Significato, default e vincoli |
+| Parametro | Tipo e obbligatorietà | Significato, valori predefiniti e vincoli |
 | --- | --- | --- |
 | `underlying` | string Obbligatorio | Simbolo del titolo sottostante, come AMD, KO, META o AAPL. maxLength = 30 / minLength = 1 |
 | `expiration` | string Facoltativo | Data di scadenza facoltativa (YYYY-MM-DD). Ometti di elencare le scadenze disponibili e la catena più vicina. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `max_strike` | number Facoltativo | Filtro prezzo strike massimo opzionale. minimum = 0 |
-| `min_strike` | number Facoltativo | Filtro prezzo minimo opzionale opzionale. minimum = 0 |
+| `min_strike` | number Facoltativo | Filtro opzionale per il prezzo strike minimo. minimum = 0 |
 | `side` | string Facoltativo | Per filtrare i contratti di opzione, utilizzare call o put. call · put |
 | `source` | string Facoltativo | Origine dati opzione. Il valore predefinito è yahooFinance. yahooFinance · webull |
 
@@ -150,9 +150,9 @@ Campi dei risultati (se applicabile) · `underlying` · `expirations` · `contra
 
 ## Guide correlate
 
-- [Guida agli strumenti MCP](https://worthtrail.app/it/mcp/tools/)
+- [Riferimento strumenti MCP WorthTrail](https://worthtrail.app/it/mcp/tools/)
 - [Consultare il patrimonio e registrare le operazioni](https://worthtrail.app/it/mcp/)
-- [Cronologia delle versioni](https://worthtrail.app/it/changelog/)
+- [Cronologia versioni](https://worthtrail.app/it/changelog/)
 
 [Scarica su App Store](https://apps.apple.com/app/id6777620163)
 

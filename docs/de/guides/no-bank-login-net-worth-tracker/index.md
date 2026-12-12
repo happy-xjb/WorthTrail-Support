@@ -1,37 +1,37 @@
 [HTML](https://worthtrail.app/de/guides/no-bank-login-net-worth-tracker/)
 
-# Ein Anlagebuch ohne Bankzugang führen
+# Persönliches Anlagejournal führen – ganz ohne Bankverknüpfung
 
-Sie können WorthTrail ohne Bank- oder Broker-Zugangsdaten verwenden. Ihr Portfolio wird lokal bei SwiftData gespeichert. Sie entscheiden, ob Sie die Synchronisierung über Ihre private iCloud-Datenbank durchführen oder einem AI-Client Zugriff gewähren möchten.
+Sie können WorthTrail ganz ohne Bank- oder Broker-Zugangsdaten nutzen. Ihr Portfolio wird lokal mit SwiftData gespeichert. Sie entscheiden selbst, ob Sie Daten über Ihre private iCloud-Datenbank synchronisieren oder einem KI-Client Zugriff gewähren.
 
-## Erstellen Sie eine lokale Bilanz
+## Eine lokale Vermögensbilanz aufbauen
 
-- Fügen Sie einen Barbestand, eine Aktie oder einen Fonds und eine Verbindlichkeit hinzu. Verwenden Sie eine Anlageposition CSV oder den Screenshot-Importer auf dem Gerät für ein größeres Startportfolio.
-- Legen Sie die Berichtswährung fest und überprüfen Sie die Übersicht. Unterstützte Symbole und Währungen können von Marktdatenanbietern aktualisiert werden. Geben Sie für Immobilien oder andere manuell bewertete Vermögenswerte selbst eine Bewertung ein.
-- Verwenden Sie ein passwortverschlüsseltes lokales Backup für eine tragbare Kopie. Aktivieren Sie die private iCloud-Synchronisierung, wenn Sie möchten, dass Ihre eigenen Apple-Geräte das Hauptbuch gemeinsam nutzen.
+- Legen Sie ein Verrechnungskonto, eine Aktie oder einen Fonds sowie eine Verbindlichkeit an. Für ein größeres Startportfolio nutzen Sie eine Bestands-CSV oder den lokalen Screenshot-Import direkt auf dem Gerät.
+- Stellen Sie Ihre Berichtswährung ein und prüfen Sie die Übersicht. Unterstützte Wertpapiere und Währungen aktualisieren ihre Kurse über Marktdatenanbieter. Für Immobilien oder andere manuell bewertete Vermögenswerte tragen Sie die Bewertung selbst ein.
+- Für eine übertragbare Sicherungskopie erstellen Sie ein passwortgeschütztes lokales Backup. Aktivieren Sie die private iCloud-Synchronisierung, wenn Ihre eigenen Apple-Geräte das Journal gemeinsam nutzen sollen.
 
-## Wählen Sie, was Ihr KI-Client erhält
+## Steuern, welche Daten Ihr KI-Client erhält
 
-Agent-Zugriff ist optional. Eine lokale Verbindung liefert angeforderte Tool-Ergebnisse an die von Ihnen autorisierte Client-Anwendung. Ein gehostetes Modell kann diese Ergebnisse oder jede beliebige Datei, die Sie der Clientanwendung übergeben, zu seinen eigenen Bedingungen empfangen. Entfernen Sie zum Extrahieren von Aussagen irrelevante persönliche Daten, bevor Sie sie weitergeben. Verwenden Sie den Lesezugriff für eine Kontostandprüfung und aktivieren Sie die Aufzeichnung nur für Änderungen, die Sie überprüfen möchten.
+Der Agent-Zugriff ist optional. Eine lokale Verbindung liefert angeforderte Tool-Ergebnisse ausschließlich an den von Ihnen autorisierten Client. Ein gehostetes Modell kann diese Ergebnisse oder von Ihnen bereitgestellte Dateien gemäß seinen eigenen Nutzungsbedingungen verarbeiten. Entfernen Sie vor dem Auslesen von Abrechnungen nicht benötigte persönliche Daten. Nutzen Sie den Lesezugriff für reine Bestandsabfragen und aktivieren Sie Schreibrechte nur für Änderungen, die Sie gezielt prüfen möchten.
 
 ## Häufig gestellte Fragen
 
-### Kann ich Preise ohne Bank-Login verfolgen?
+### Kann ich Kurse auch ohne Bank-Login aktualisieren?
 
-Ja. Öffentliche Kurse und FX Aktualisierungen bewerten die von Ihnen bereitgestellten Anlagepositionen. Ein Preis-Feed importiert keine Salden, Geschäfte oder Bargeldbewegungen einer Bank.
+Ja. Öffentliche Kurs- und Wechselkursdaten bewerten die von Ihnen gepflegten Bestände. Ein Kurs-Feed importiert jedoch keine Kontostände, Transaktionen oder Buchungen von Ihrer Bank.
 
-### Welche Geräte und Grenzwerte gelten?
+### Welche Geräte und Nutzungsgrenzen gelten?
 
-Verwenden Sie iOS oder iPadOS 17 oder höher oder macOS 14 oder höher. Alle Funktionen sind für bis zu zehn kombinierte Vermögenswerte, Geldkonten und Verbindlichkeiten verfügbar. Pro hebt das Artikellimit auf.
+Erforderlich sind iOS oder iPadOS 17 oder neuer bzw. macOS 14 oder neuer. Alle Funktionen stehen für bis zu zehn kombinierte Vermögenswerte, Verrechnungskonten und Verbindlichkeiten kostenlos zur Verfügung; Pro hebt dieses Limit auf.
 
-Verifiziert mit WorthTrail 1.4.69 für iOS/iPadOS 17+ und macOS 14+.
+Geprüft mit WorthTrail 1.4.69 für iOS/iPadOS 17+ und macOS 14+.
 
 ## Weiterführende Anleitungen
 
 - [Datenschutzrichtlinie](https://worthtrail.app/de/privacy/)
-- [Positionen, Guthaben und Schulden über mehrere Konten hinweg verfolgen](https://worthtrail.app/de/guides/multi-account-portfolio/)
+- [Depots, Verrechnungskonten und Verbindlichkeiten gebündelt überblicken](https://worthtrail.app/de/guides/multi-account-portfolio/)
 - [Bestände abfragen und Wertpapiergeschäfte erfassen](https://worthtrail.app/de/mcp/)
-- [Portfolio mit Claude Code abfragen und Geschäfte erfassen](https://worthtrail.app/de/guides/claude-mcp-net-worth-tracker/)
+- [Mit Claude Code das Portfolio abfragen und Transaktionen erfassen](https://worthtrail.app/de/guides/claude-mcp-net-worth-tracker/)
 
 [Im App Store laden](https://apps.apple.com/app/id6777620163)
 

@@ -2,41 +2,41 @@
 
 # Registrer aktie- og fondshandler med en AI-assistent
 
-Fortæl en tilsluttet assistent, hvad du har købt eller solgt. WorthTrail finder effekten på din investeringsjournal og returnerer en forhåndsvisning. Du bestemmer selv, om du vil optage det. Den resulterende beholdning sidder sammen med dine kontanter, indskud og gæld i nettoformue.
+Fortæl en forbundet assistent, hvad du har købt eller solgt. WorthTrail beregner effekten på din investeringsjournal og viser en forhåndsvisning. Du bestemmer selv, om den skal gemmes. Den opdaterede beholdning indgår side om side med dine kontantkonti, tidsindskud og din gæld i nettoformuen.
 
-## Start med handelsbekræftelsen
+## Start med handelsnotaen
 
-For et aktiekøb skal du bruge investeringspositionen, handelsdatoen og antallet af aktier. Inkluder påfyldningsprisen og kommission for at spore omkostningerne. For en investeringsforening skal du bruge de bekræftede andele og handel NAV på bekræftelsen. Et beløb, der debiteres fra din bank alene, kan inkludere et gebyr eller dække en ordre, der stadig afventer tildeling.
+Til et aktiekøb skal du bruge beholdningen, handelsdatoen og antallet af aktier. Medtag handelskurs og kurtage for at følge anskaffelsesprisen (GAK). Til en investeringsfond bruger du det bekræftede antal andele og handelskursen (NAV) fra bekræftelsen. Et rent kontotræk fra banken kan allerede indeholde gebyrer eller dække en ordre, der endnu ikke er afviklet.
 
-## Fra en sætning til en registreret handel
+## Fra én sætning til en registreret handel
 
-- Aktiver Agentadgang i WorthTrail og tilslut din klient. Bed den om at liste stillinger. Match symbolet, valutaen og kontomærket. Hvis dette er en ny bedrift, skal du først etablere dens åbningsposition.
-- For en eksisterende USD-position, prøv "Optag mit køb på 2 i juni af 10-aktier til $125, med en $1-kommission. Vis mig forhåndsvisningen først." Agenten bruger `record_buy` med dit beholdnings-id, mængde, pris, gebyr og dato. En tilknyttet kontantkonto skal være i USD.
-- Tjek stigningen på 10-andelen og gebyret. Med ordinære aktier og tilknyttet afvikling er pengeudstrømningen $1,251. Godkend i samtalen. Klientapplikationen gentager opkaldet med bekræftelseskoden. Tjek posten med `list_transactions`.
+- Slå Agentadgang til i WorthTrail, og forbind din klient. Bed den liste dine positioner, og afstem symbol, valuta og kontotag. Er der tale om en ny beholdning, opretter du først åbningspositionen.
+- For en eksisterende USD-position kan du skrive: »Registrer mit køb den 2. juni af 10 aktier til 125 $ med 1 $ i kurtage. Vis mig forhåndsvisningen først.« Agenten kalder `record_buy` med beholdnings-ID, antal, kurs, gebyr og dato. En tilknyttet kontantkonto skal være i USD.
+- Tjek stigningen på 10 aktier og gebyret. Ved almindelige aktier med tilknyttet afregning er trækbeløbet 1.251 $. Godkend i samtalen, hvorefter klienten gentager kaldet med bekræftelseskoden. Kontroller posteringen med `list_transactions`.
 
-## Et køb af fondsandele og indløsning
+## Tegning og indløsning af en fond
 
-For en eksisterende CNY fond, "Abonner på 800 bekræftede enheder på NAV 1.25, med et ¥2 gebyr" kort til `record_buy`. "Indløs 300 enheder på NAV 1.30, gebyr ¥1" kort til `record_sell`. Angiv de faktiske udførelsesdatoer. Gennemgå disse separat, eller bed om en batch-forhåndsvisning. Salg kræver tilstrækkelige enheder på handelsdatoen.
+For en eksisterende CNY-fond svarer »Tegn 800 bekræftede andele til NAV 1,25 med 2 ¥ i gebyr« til `record_buy`. »Indløs 300 andele til NAV 1,30, gebyr 1 ¥« svarer til `record_sell`. Angiv de faktiske handelsdatoer. Du kan gennemgå dem enkeltvis eller bede om én samlet batch-forhåndsvisning. Salg kræver tilstrækkeligt med andele på handelsdatoen.
 
 ## Ofte stillede spørgsmål
 
-### Kan min assistent læse et skærmbillede?
+### Kan min assistent aflæse et skærmbillede?
 
-Det afhænger af klientapplikationen og filformatet. Bed den om at udtrække et udkast til tabel og markere ulæselige felter. WorthTrail MCP modtager strukturerede argumenter. Appens separate skærmbilledeimportør på enheden opretter beholdninger.
+Det afhænger af klienten og filformatet. Bed den udtrække en kladdetabel og markere utydelige felter. WorthTrail MCP modtager strukturerede parametre, mens appens egen lokale skærmbillede-import på enheden opretter beholdninger direkte.
 
-### Afgiver den en live ordre?
+### Lægger den en rigtig ordre på børsen?
 
-Nej. Ændringen opdaterer din personlige hovedbog. Citater kan opdateres uafhængigt. Et mægler-login og ordre-routing-forbindelse er uden for denne arbejdsgang.
+Nej. Ændringen opdaterer udelukkende din personlige journal. Markedskurser opdateres uafhængigt. Mæglerlogin og ordreafgivelse er ikke en del af dette flow.
 
-Native transaktionspartier ankom til Mac i 1.4.64. iPhone og iPad LAN-sessioner ankom i 1.4.65. Regler kontrolleret mod 1.4.69.
+Indbyggede transaktionsbatches kom på Mac i 1.4.64, og LAN-sessioner på iPhone og iPad kom i 1.4.65. Regler kontrolleret mod 1.4.69.
 
-## Relaterede vejledninger
+## Relaterede guides
 
 - [Se din formue og registrer handler](https://worthtrail.app/da/mcp/)
-- [Registrer handlerne fra et kontoudtog samlet](https://worthtrail.app/da/guides/bulk-investment-transactions/)
-- [Forstå ændringer i beholdninger og afkast](https://worthtrail.app/da/guides/investment-performance/)
-- [Værdipapirhandler og kontobevægelser](https://worthtrail.app/da/mcp/tools/transactions/)
-- [Udgivelseshistorik](https://worthtrail.app/da/changelog/)
+- [Indtast et kontoudtog med historiske handler i én gennemgået batch](https://worthtrail.app/da/guides/bulk-investment-transactions/)
+- [Forstå, hvad der ændrede dine beholdninger og dit afkast](https://worthtrail.app/da/guides/investment-performance/)
+- [Investeringstransaktioner og kontantkonti](https://worthtrail.app/da/mcp/tools/transactions/)
+- [Versionshistorik](https://worthtrail.app/da/changelog/)
 
 [Hent i App Store](https://apps.apple.com/app/id6777620163)
 

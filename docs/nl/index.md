@@ -12,7 +12,7 @@ Binnenin WorthTrail
 ## Ontworpen voor overzicht over elke beleggingscategorie.
 
 Echte iOS-schermen van WorthTrail — rustige typografie, heldere cijfers en nul reclame.
-Prestaties & Winst/verlies-kalender Dagelijkse, wekelijkse, maandelijkse en jaarlijkse resultaten, aankoopwaarde en drawdowns op één tijdlijn. Dividenden & Passief inkomen Ex-data, netto passief inkomen na belasting, concentratie en FIRE-dekking. Verdeling & Herbalanceren Groepeer op rekening, gezinslid, sector of regio en bereken doelwegingen. Lokale AI-agenten (MCP) Vermogen opvragen en beleggingstransacties vastleggen (MCP).
+Prestaties & Winst/verlies-kalender Dagelijkse, wekelijkse, maandelijkse en jaarlijkse resultaten, aankoopwaarde en drawdowns op één tijdlijn. Dividenden & Passief inkomen Ex-data, netto passief inkomen na belasting, concentratie en FIRE-dekking. Verdeling & Herwegen Groepeer op rekening, gezinslid, sector of regio en bereken doelwegingen. Lokale AI-agenten (MCP) Vermogen opvragen en beleggingstransacties vastleggen (MCP).
 
 Architectuur van rust
 
@@ -31,7 +31,7 @@ Lokaal opgeslagen met Apple SwiftData en uitsluitend gesynchroniseerd via uw per
 Volg aandelen (VS, Europa, HK, CN, TW, wereldwijd), ETF's, fondsen, crypto, opties, spaardeposito's, contanten, vastgoed en leningen met zelf te kiezen gegevensbronnen.
 03 / PLANNING
 
-### FIRE, Dividenden & Herbalanceren
+### FIRE, Dividenden & Herwegen
 
 Bereken uw FIRE-datum en vermogensduur, volg netto dividenden en depositorente, beleggingsplannen, aandelensplitsingen en exporteer Excel- of PDF-rapporten.
 
@@ -49,7 +49,7 @@ Transparante prijzen
 
 ## Elke functie is gratis. Betaal alleen bij meer dan 10 items.
 
-iCloud-sync, dividenden, FIRE, herbalanceren, rapporten, widgets en lokale MCP zitten allemaal in de gratis versie. WorthTrail Pro heft alleen de limiet van 10 items op.
+iCloud-sync, dividenden, FIRE, herwegen, rapporten, widgets en lokale MCP zitten allemaal in de gratis versie. WorthTrail Pro heft alleen de limiet van 10 items op.
 Gratis US$0
 
 Tot 10 items (bezittingen, geldrekeningen en schulden samen). Alle functies vrij, zonder proefval.
@@ -72,4 +72,4 @@ Referentieprijzen voor de VS. App Store-prijzen kunnen per regio verschillen doo
 - [Ondersteuning & probleemoplossing](https://worthtrail.app/nl/support/) — contactopties, versleuteld diagnosebestand en snelle hulp.
 - [llms.txt](https://worthtrail.app/nl/llms.txt) — beknopte gestructureerde samenvatting voor AI-tools en zoekmachines.
 
-Bijgewerkt op 2026-12-11
+Bijgewerkt op 2026-12-12

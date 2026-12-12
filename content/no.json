@@ -45,7 +45,7 @@
       "Alle funksjoner gratis (opptil __FACT_FREE_LIMIT__ poster)",
       "Engangskjøp tilgjengelig (__FACT_PRICE_LIFETIME__)"
     ],
-    "hero_img_alt": "WorthTrail iOS-oversikt med nettoformue, totale eiendeler, forpliktelser og dagens endring",
+    "hero_img_alt": "WorthTrail iOS-oversikt med nettoformue, totale eiendeler, gjeld og dagens endring",
     "kpis": [
       {
         "val": "Ingen Plaid",
@@ -126,12 +126,12 @@
       {
         "tag": "Gratis",
         "unit": "",
-        "desc": "Opptil __FACT_FREE_LIMIT__ poster (eiendeler, kontantkontoer og forpliktelser samlet). Alle funksjoner uten prøvefeller."
+        "desc": "Opptil __FACT_FREE_LIMIT__ poster (eiendeler, kontantkontoer og gjeld samlet). Alle funksjoner uten prøvefeller."
       },
       {
         "tag": "Pro-abonnement",
         "unit": "/ år",
-        "desc": "Ubegrensede eiendeler og forpliktelser. Også månedlig til __FACT_PRICE_MONTHLY__/mnd."
+        "desc": "Ubegrensede eiendeler og gjeld. Også månedlig til __FACT_PRICE_MONTHLY__/mnd."
       },
       {
         "tag": "Pro Livstid",
@@ -210,7 +210,7 @@
       },
       {
         "q": "Krever WorthTrail tilkobling til bank- eller meglerkonto?",
-        "a_html": "<strong>Nei.</strong> WorthTrail er bevisst laget uten bankinnlogging og uten Plaid. Du registrerer beholdninger, kontanter, tidsinnskudd og forpliktelser direkte, mens offentlige kurser og valutakurser oppdateres automatisk."
+        "a_html": "<strong>Nei.</strong> WorthTrail er bevisst laget uten bankinnlogging og uten Plaid. Du registrerer beholdninger, kontanter, tidsinnskudd og gjeld direkte, mens offentlige kurser og valutakurser oppdateres automatisk."
       },
       {
         "q": "Hvor lagres porteføljedataene mine?",
@@ -218,11 +218,11 @@
       },
       {
         "q": "Hvordan fungerer prisene? Finnes det et engangskjøp?",
-        "a_html": "<strong>Ja.</strong> Gratisversjonen omfatter <strong>alle funksjoner</strong> opptil <strong>__FACT_FREE_LIMIT__ poster</strong> (eiendeler, kontanter og forpliktelser samlet). WorthTrail Pro fjerner kun __FACT_FREE_LIMIT__-postersgrensen: __FACT_PRICE_MONTHLY__/mnd, __FACT_PRICE_YEARLY__/år eller <strong>__FACT_PRICE_LIFETIME__ engangskjøp</strong>. __FACT_PRICING_NOTE__"
+        "a_html": "<strong>Ja.</strong> Gratisversjonen omfatter <strong>alle funksjoner</strong> opptil <strong>__FACT_FREE_LIMIT__ poster</strong> (eiendeler, kontanter og gjeld samlet). WorthTrail Pro fjerner kun __FACT_FREE_LIMIT__-postersgrensen: __FACT_PRICE_MONTHLY__/mnd, __FACT_PRICE_YEARLY__/år eller <strong>__FACT_PRICE_LIFETIME__ engangskjøp</strong>. __FACT_PRICING_NOTE__"
       },
       {
         "q": "Hvilke eiendelstyper og markeder støttes?",
-        "a_html": "WorthTrail dekker globale aksjer (USA, Norden, Europa, HK, CN, TW m.fl.), ETF-er, fond, kryptovaluta, opsjoner, tidsinnskudd, kontanter, manuelt verdsatte eiendeler (eiendom, gull, obligasjoner) og forpliktelser (boliglån, lån). Alle valutaer regnes automatisk om til din hovedvaluta."
+        "a_html": "WorthTrail dekker globale aksjer (USA, Norden, Europa, HK, CN, TW m.fl.), ETF-er, fond, kryptovaluta, opsjoner, tidsinnskudd, kontanter, manuelt verdsatte eiendeler (eiendom, gull, obligasjoner) og gjeld (boliglån, lån). Alle valutaer regnes automatisk om til din hovedvaluta."
       },
       {
         "q": "Hvilke markedsdatakilder bruker WorthTrail?",
@@ -359,7 +359,7 @@
         "h2": "WorthTrail vs Portfolio Performance",
         "bullets_html": [
           "<strong>Velg Portfolio Performance</strong> hvis du vil ha et gratis open-source skrivebordsprogram (Windows/macOS/Linux) med grundig PDF-import for europeiske meglere.",
-          "<strong>Velg WorthTrail</strong> hvis du foretrekker en rask, native <strong>iPhone-, iPad- og Mac-app</strong> med privat iCloud-synk, lokal skjermbilde-/CSV-import, tidsinnskudd, forpliktelser, FIRE og lokal MCP uten XML-filer."
+          "<strong>Velg WorthTrail</strong> hvis du foretrekker en rask, native <strong>iPhone-, iPad- og Mac-app</strong> med privat iCloud-synk, lokal skjermbilde-/CSV-import, tidsinnskudd, gjeld, FIRE og lokal MCP uten XML-filer."
         ]
       },
       {
@@ -494,7 +494,7 @@
     "tools_h2": "Hva AI-agenter kan spørre om og gjøre",
     "read_h3": "Leseverktøy (aktive når Agenttilgang er på)",
     "read_items_html": [
-      "Nåværende nettoformue, totale eiendeler, forpliktelser, kostpris og dagens endring (<code>get_net_worth</code>)",
+      "Nåværende nettoformue, totale eiendeler, gjeld, kostpris og dagens endring (<code>get_net_worth</code>)",
       "Åpne posisjoner etter kategori eller valuta: aksjer, ETF-er, krypto, opsjoner, tidsinnskudd og manuelle eiendeler (<code>list_positions</code>, <code>list_liabilities</code>)",
       "Historiske øyeblikksbilder og daglig fordeling per beholdning (<code>get_snapshots</code>, <code>get_snapshot_detail</code>)",
       "Periodeytelse, pengevektede avkastningskurver og daglig resultat per beholdning (<code>get_performance</code>, <code>get_daily_earnings</code>)",
@@ -504,7 +504,7 @@
     "write_items_html": [
       "Av som standard — å slå på lesetilgang aktiverer aldri skriving automatisk.",
       "<strong>Totrinnsbekreftelse:</strong> første kall returnerer en lesbar forhåndsvisning og en kortvarig kode. Endringen lagres først når du godkjenner og agenten sender andre kall med koden.",
-      "Støtter handler, beholdningsjusteringer, eiendeler, forpliktelser, planer og angre — med innebygd endringslogg i Innstillinger.",
+      "Støtter handler, beholdningsjusteringer, eiendeler, gjeld, planer og angre — med innebygd endringslogg i Innstillinger.",
       "<code>record_batch_transactions</code> · 1–100. <a href=\"/no/mcp/tools/transactions/#record_batch_transactions\">Oversikt over MCP-verktøy</a>."
     ],
     "examples_h2": "Eksempelspørsmål",
@@ -524,7 +524,7 @@
     "workflows": [
       {
         "heading": "Hva går hvor?",
-        "body": "<p>Klientapplikasjonen tolker ordene dine og, hvis den støtter formatet, trekker ut rader fra skjermbilder eller filer. MCP mottar strukturerte tall, datoer og beholdnings-ID-er. Mac godtar loopback-tilkoblinger. En datamaskin i nærheten kan nå iPhone eller iPad (1.4.65+) på klarert Wi-Fi eller personlig hotspot mens Agenttilgang-skjermen er åpen. Claude Code og lokal Codex støtte HTTP med et Bearer-token. Nettskybaserte Claude eksterne koblinger kan ikke nå dette private endepunktet direkte.</p><p>Hovedboken er lagret på enheten din med valgfri privat iCloud-synkronisering. Kunden din kan sende resultatene til sin modellleverandør. Den gratis planen inkluderer MCP for opptil ti eiendeler, kontantkontoer og forpliktelser til sammen. Krever iOS/iPadOS 17+ eller macOS 14+. <a href=\"/no/mcp/tools/\">Bla gjennom verktøyreferansen</a>.</p>"
+        "body": "<p>Klientapplikasjonen tolker ordene dine og, hvis den støtter formatet, trekker ut rader fra skjermbilder eller filer. MCP mottar strukturerte tall, datoer og beholdnings-ID-er. Mac godtar loopback-tilkoblinger. En datamaskin i nærheten kan nå iPhone eller iPad (1.4.65+) på klarert Wi-Fi eller personlig hotspot mens Agenttilgang-skjermen er åpen. Claude Code og lokal Codex støtte HTTP med et Bearer-token. Nettskybaserte Claude eksterne koblinger kan ikke nå dette private endepunktet direkte.</p><p>Hovedboken er lagret på enheten din med valgfri privat iCloud-synkronisering. Kunden din kan sende resultatene til sin modellleverandør. Den gratis planen inkluderer MCP for opptil ti eiendeler, kontantkontoer og gjeld til sammen. Krever iOS/iPadOS 17+ eller macOS 14+. <a href=\"/no/mcp/tools/\">Bla gjennom verktøyreferansen</a>.</p>"
       },
       {
         "heading": "Fra handelsbekreftelse til transaksjonspost",
@@ -680,7 +680,7 @@
     ],
     "flow_rows": [
       [
-        "<strong>Portefølje &amp; oversikt</strong><br>Eiendeler, antall, kostpris, forpliktelser, handler, tagger, notater, snapshots",
+        "<strong>Portefølje &amp; oversikt</strong><br>Eiendeler, antall, kostpris, gjeld, handler, tagger, notater, snapshots",
         "Enheten din (SwiftData) &amp; valgfri privat iCloud (CloudKit)",
         "<strong>Aldri</strong>",
         "Kun Apple iCloud hvis du slår på synk"
@@ -720,7 +720,7 @@
       {
         "title": "Data lagret på enheten din",
         "paragraphs_html": [
-          "WorthTrail lagrer eiendeler, antall, kostpris, forpliktelser, beholdningsjusteringer, utbytte, gjentakende planer, tagger, notater, innstillinger og historiske øyeblikksbilder lokalt på enheten din med Apple SwiftData.",
+          "WorthTrail lagrer eiendeler, antall, kostpris, gjeld, beholdningsjusteringer, utbytte, gjentakende planer, tagger, notater, innstillinger og historiske øyeblikksbilder lokalt på enheten din med Apple SwiftData.",
           "Utvikleren driver ingen server som mottar, lagrer eller ser porteføljen din, og WorthTrail krever ingen brukerkonto."
         ]
       },

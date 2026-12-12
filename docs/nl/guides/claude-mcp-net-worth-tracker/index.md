@@ -1,41 +1,41 @@
 [HTML](https://worthtrail.app/nl/guides/claude-mcp-net-worth-tracker/)
 
-# De portefeuille opvragen en een transactie boeken met Claude Code
+# Gebruik Claude Code om je portefeuille uit te lezen en transacties vast te leggen
 
-Gebruik Claude Code op de computer die WorthTrail kan bereiken. Begin met een vraag als 'Wat zijn mijn totale bezittingen en schulden?' Schakel opnemen in wanneer u Claude grootboekposten wilt opstellen en vereffenen.
+Draai Claude Code op de Mac waarop WorthTrail staat, of op een Windows-pc of Mac in hetzelfde vertrouwde wifi-netwerk of dezelfde Persoonlijke hotspot als je iPhone of iPad. Houd WorthTrail op de voorgrond tijdens de mobiele sessie. Begin met een leesvraag zoals „Wat zijn mijn totale bezittingen en schulden?” en schakel vastleggen pas in als Claude Code boekingen mag voorbereiden en doorvoeren.
 
-## Maak verbinding vanaf de terminal
+## Verbinden vanuit de terminal
 
-- Op Mac open je Agenttoegang. Op iPhone of iPad start u de sessie, staat u toegang tot het lokale netwerk toe en blijft u op het scherm Agenttoegang op vertrouwde Wi-Fi of persoonlijke hotspot.
-- Gebruik op de computer de URL en het token weergegeven door WorthTrail. Voor de standaard Mac-poort registreert de onderstaande opdracht een gebruikersgerichte server. Vervang de weergegeven URL van de telefoon voor een LAN-sessie.
-- Open in Claude Code `/mcp` om de verbinding te inspecteren. Vraag om `get_net_worth` en `list_positions` voordat u schrijven inschakelt.
+- Open Agenttoegang op de Mac. Op iPhone of iPad start je de sessie, geef je toegang tot het lokale netwerk en blijf je op het scherm Agenttoegang op een vertrouwd wifi-netwerk of een Persoonlijke hotspot.
+- Gebruik op de computer de URL en het token die WorthTrail toont. Voor de standaard Mac-poort registreert het onderstaande commando een server op gebruikersniveau. Vervang de URL bij een LAN-sessie door het adres dat op je telefoon staat.
+- Open `/mcp` in Claude Code om de verbinding te controleren. Vraag eerst `get_net_worth` en `list_positions` op voordat je schrijven inschakelt.
 
 ````
 claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/mcp --header "Authorization: Bearer YOUR_TOKEN"
 ````
 
-## Van de eerste lezing tot een bevestigde inzending
+## Van de eerste opvraag naar een bevestigde boeking
 
-Probeer 'Welke van mijn fondsen heeft geregistreerde kosten?' Schakel vervolgens Agents wijzigingen laten vastleggen in en vraag 'Bekijk een voorbeeld van een aankoop van 12 extra eenheden in deze holding tegen 8.50 in zijn eigen valuta.' Controleer de investeringspositie, uitvoeringsdatum, prijs en geldrekening. Na goedkeuring verzendt Claude dezelfde argumenten met de code. Vraag naar de transactielijst van de investeringspositie om het resultaat te controleren.
+Probeer eerst: „Welke van mijn fondsen hebben een vastgelegde aankoopwaarde?” Schakel daarna „Agenten toestaan wijzigingen vast te leggen” in en vraag: „Toon een voorvertoning voor de aankoop van 12 extra participaties in deze positie tegen 8,50 in de eigen valuta.” Controleer positie, uitvoeringsdatum, koers en geldrekening. Na jouw goedkeuring stuurt Claude dezelfde parameters met de bevestigingscode mee. Vraag daarna de transactielijst van de positie op om het resultaat te controleren.
 
-## Claude Desktop- en externe connectoren
+## Claude Desktop en externe connectors
 
-Het terminalcommando configureert Claude Code. De aangepaste externe connectoren van Anthropic maken verbinding vanuit de cloud, ook wanneer ze worden toegevoegd in Desktop-chat. Voor een apparaat-lokaal HTTP eindpunt is een clientruntime met een lokale route vereist. Controleer welk Claude oppervlak de serververbinding uitvoert voordat u een installatierecept gebruikt. [Claude Code MCP documentatie](https://code.claude.com/docs/en/mcp) · [Vereisten voor antropische connectoren](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp).
+Het terminalcommando configureert Claude Code. Externe aangepaste connectors van Anthropic maken verbinding vanuit de cloud, ook wanneer je ze toevoegt in Desktop-chat. Een lokaal HTTP-eindpunt op het apparaat vereist een clientruntime met een lokale netwerkroute. Controleer dus welke Claude-omgeving de serververbinding opzet voordat je een configuratie volgt. [Documentatie Claude Code MCP](https://code.claude.com/docs/en/mcp) · [Vereisten voor Anthropic-connectors](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp).
 
 ## Veelgestelde vragen
 
 ### Mijn telefoon toont een adres, maar Claude kan geen verbinding maken. Wat moet ik controleren?
 
-Gebruik het weergegeven LAN-adres en de weergegeven poort, houd het scherm open en gebruik de huidige token. Op een computer verwijst 127.0.0.1 naar de computer zelf.
+Gebruik exact het getoonde LAN-adres en poortnummer, houd het scherm open en gebruik het actuele token. Op een computer verwijst 127.0.0.1 altijd naar de computer zelf.
 
-Native transactiebatches zijn in 1.4.64 op de Mac aangekomen. iPhone en iPad LAN-sessies zijn aangekomen in 1.4.65. Regels gecontroleerd aan de hand van 1.4.69.
+Native transactiebatches verschenen op de Mac in 1.4.64; LAN-sessies op iPhone en iPad volgden in 1.4.65. Regels gecontroleerd voor 1.4.69.
 
-## Gerelateerde handleidingen
+## Gerelateerde gidsen
 
 - [Vermogen opvragen en beleggingstransacties vastleggen](https://worthtrail.app/nl/mcp/)
-- [Transacties uit een rekeningoverzicht in één keer invoeren](https://worthtrail.app/nl/guides/bulk-investment-transactions/)
-- [Aandelen- en fondstransacties boeken met Codex](https://worthtrail.app/nl/guides/codex-investment-tracking/)
-- [Beleggingstransacties en geldmutaties](https://worthtrail.app/nl/mcp/tools/transactions/)
+- [Een afschrift met historische transacties in één gecontroleerde batch vastleggen](https://worthtrail.app/nl/guides/bulk-investment-transactions/)
+- [Aandelen- en fondstransacties vastleggen met Codex](https://worthtrail.app/nl/guides/codex-investment-tracking/)
+- [Beleggingstransacties en geldrekeningen](https://worthtrail.app/nl/mcp/tools/transactions/)
 
 [Download in de App Store](https://apps.apple.com/app/id6777620163)
 

@@ -1,36 +1,36 @@
 [HTML](https://worthtrail.app/sv/guides/investment-performance/)
 
-# Förstå förändringar i innehav och avkastning
+# Förstå vad som förändrade dina innehav och din avkastning
 
-WorthTrail visar vad du äger idag och hur det fungerade över tid. Öppningskostnad och prissatta affärer stödjer kostnadsbaserad rapportering. Dagliga rekord och kassaflöden stödjer resultatkalendern och resultatkurvan.
+WorthTrail visar vad du äger i dag och hur det har utvecklats över tid. Ingående anskaffningsvärde och prissatta affärer ligger till grund för kostnadsrapporteringen, medan dagliga värden och kapitalflöden driver Resultatkalendern och avkastningskurvan.
 
-## Läs en försäljning mot det återstående innehavet
+## Läsa en försäljning mot återstående innehav
 
-Börja med 10 aktier till en registrerad kostnad av $100 vardera. Sälj fyra för $110 vardera med en $2 försäljningsavgift. Utan andra justeringar är den realiserade vinsten $38. Sex aktier återstår. Vid en kurs på $110 är deras orealiserade vinst $60. Senare kursändringar påverkar de öppna sex aktierna.
+Börja med 10 aktier till ett registrerat anskaffningsvärde på 100 $ styck. Sälj fyra för 110 $ styck med 2 $ i försäljningsavgift. Utan övriga justeringar är den realiserade vinsten 38 $. Sex aktier återstår; vid kursen 110 $ är deras orealiserade vinst 60 $. Senare kursrörelser påverkar endast de sex öppna aktierna.
 
-## Hitta figurerna
+## Hitta siffrorna
 
-- Ange öppningsenheter och kostnad, registrera sedan köp och sälj med de faktiska priserna och avgifterna. En försäljning av enbart kvantitet kan inte fastställa en realiserad vinst.
-- Öppna Prestanda för att granska kostnadsuppdelningen, kalendern eller periodkurvan. Kontrollera att datumintervallet och omfattningen matchar frågan.
-- Begär genom MCP om `get_cost_basis` för kostnadsberäkning av innehav och stängda resultat, eller `get_daily_earnings` för kalender P&L. Använd `get_performance` med `range: 1M` för en månadsvy.
+- Ange ingående antal och anskaffningsvärde och registrera köp och försäljningar med faktiska kurser och avgifter. En försäljning med enbart antal utan kurs kan inte beräkna realiserad vinst.
+- Öppna Utveckling för att granska kostnadsfördelning, Resultatkalender eller periodkurva. Kontrollera att datumintervall och urval stämmer med din fråga.
+- Via MCP begär du `get_cost_basis` för kostnadsförda innehav och stängda resultat, eller `get_daily_earnings` för kalenderresultat. Använd `get_performance` med `range: 1M` för en månadsvy.
 
-## Separat investeringsavkastning från pengar som läggs till
+## Skilj investeringsavkastning från egna insättningar
 
-En insättning höjer kontosaldot. Resultatberäkningen justerar för kapitalflöden. En förändring i nettoförmögenhet kan också innefatta skulder och valutakursförändringar. Kontrollera basvaluta, prishistorik och rapporteringsperiod vid avstämning av siffror.
+En insättning höjer kontosaldot, men resultatberäkningen justerar för kapitalflöden. En förändring i nettoförmögenheten kan även spegla skulder och växelkursrörelser. Kontrollera alltid basvaluta, kurshistorik och rapportperiod vid avstämning.
 
 ## Vanliga frågor
 
-### Varför saknas en vinst?
+### Varför saknas en vinstsiffra?
 
-Innehav utan bokförd kostnad kan fortfarande ha ett marknadsvärde. Kostnadsrapporten identifierar positioner med kostnad. En periodändring kan vara otillgänglig när det inte finns tillräckligt med historik.
+Innehav utan registrerat anskaffningsvärde har ändå ett marknadsvärde, men kostnadsrapporten omfattar bara innehav med anskaffningsvärde. En periodförändring kan också saknas när historiken ännu inte räcker till.
 
 Verifierad med WorthTrail 1.4.69 för iOS/iPadOS 17+ och macOS 14+.
 
 ## Relaterade guider
 
-- [Se innehav, likvida medel och skulder på flera konton](https://worthtrail.app/sv/guides/multi-account-portfolio/)
+- [Se innehav hos flera mäklare tillsammans med likvider och skulder](https://worthtrail.app/sv/guides/multi-account-portfolio/)
 - [Registrera aktie- och fondaffärer med en AI-assistent](https://worthtrail.app/sv/guides/ai-investment-tracker/)
-- [Portfölj, avkastning och snapshots](https://worthtrail.app/sv/mcp/tools/portfolio/)
+- [Portfölj, utveckling och snapshots](https://worthtrail.app/sv/mcp/tools/portfolio/)
 - [Versionshistorik](https://worthtrail.app/sv/changelog/)
 
 [Ladda ner på App Store](https://apps.apple.com/app/id6777620163)

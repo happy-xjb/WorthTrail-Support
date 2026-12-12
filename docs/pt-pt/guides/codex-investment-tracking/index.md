@@ -1,14 +1,14 @@
 [HTML](https://worthtrail.app/pt-pt/guides/codex-investment-tracking/)
 
-# Registar operações sobre ações e fundos com o Codex
+# Registar operações de ações e fundos com o Codex
 
-Um cliente Codex local pode ler WorthTrail sobre Streamable HTTP e preparar entradas de transações. Utilize um computador com acesso ao endpoint de loopback do Mac ou à sessão de rede privada ativa do iPhone ou iPad.
+Um cliente local do Codex pode ler o WorthTrail através de Streamable HTTP e preparar registos de transações. Utilize um computador com acesso ao ponto de acesso loopback do Mac ou à sessão ativa de rede privada do seu iPhone ou iPad.
 
-## Configure Codex no seu computador
+## Configurar o Codex no computador
 
-- Abra Acesso de agentes em WorthTrail. Copie o endpoint e coloque o seu token na variável de ambiente `WORTHTRAIL_MCP_TOKEN` disponível para o seu processo Codex.
-- Adicione o seguinte à configuração do utilizador Codex (`~/.codex/config.toml`). Para um iPhone ou iPad, utilize o endereço apresentado em vez de localhost. Mantenha as credenciais no seu computador.
-- Abra uma sessão Codex local e marque `codex mcp list`. Peça para listar as posições e as suas moedas antes de registar o que quer que seja.
+- Abra Acesso de agentes no WorthTrail. Copie o ponto de acesso e guarde o token na variável de ambiente `WORTHTRAIL_MCP_TOKEN` acessível ao processo do Codex.
+- Adicione o bloco seguinte à sua configuração de utilizador do Codex (`~/.codex/config.toml`). Para iPhone ou iPad, utilize o endereço apresentado no dispositivo em vez de localhost. Mantenha as credenciais no seu computador.
+- Abra uma sessão local do Codex e confirme `codex mcp list`. Peça-lhe para listar posições e moedas antes de registar qualquer alteração.
 
 ````
 [mcp_servers.worthtrail]
@@ -16,30 +16,30 @@ url = "http://127.0.0.1:47821/mcp"
 bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"
 ````
 
-## Visualizar um resgate de fundos
+## Pré-visualizar o resgate de um fundo
 
-Pergunte “Combine este extrato com o meu fundo sob o Corretor B. Pré-visualize o resgate de 50 unidades a 1.20, taxa 0.50, na moeda do fundo.” Codex fornece o ID correspondente para `record_sell`. Verifique a data de execução e as restantes unidades. Com a gravação ativada, aprove a visualização e peça ao Codex para verificar a linha armazenada.
+Peça: «Associe este extrato ao meu fundo na Corretora B. Pré-visualize o resgate de 50 unidades a 1,20, comissão de 0,50, na moeda do fundo.» O Codex fornece o ID correspondente a `record_sell`. Confirme a data de execução e as unidades restantes. Com o registo ativado, aprove a pré-visualização e peça ao Codex para confirmar a linha guardada.
 
-Para um ficheiro de instruções local, conceda à aplicação cliente acesso apenas ao ficheiro relevante. Peça um rascunho de linhas ambíguas antes de enviar qualquer chamada de gravação. [Codex MCP configuração](https://developers.openai.com/codex/mcp/).
+Para um ficheiro de extrato local, conceda acesso ao cliente apenas a esse ficheiro e peça um rascunho das linhas ambíguas antes de enviar chamadas de escrita. [Configuração MCP do Codex](https://developers.openai.com/codex/mcp/).
 
 ## Perguntas frequentes
 
-### Ligar Codex dá autoridade comercial?
+### Ligar o Codex concede-lhe autorização para negociar?
 
-Pode consultar e, com a gravação ativada, atualizar o seu livro-razão WorthTrail. O serviço não possui credenciais de negociação de corretagem.
+Pode consultar e, com o registo ativado, atualizar o seu diário WorthTrail. O serviço não guarda credenciais de negociação de corretoras.
 
-### Porque é que uma chamada confirmada expirou?
+### Porque expirou uma chamada de confirmação?
 
-Verifique a sessão e o token atuais. Solicite uma nova vista, reveja novamente as linhas e envie o novo código com argumentos inalterados.
+Confirme a sessão ativa e o token atual. Peça uma nova pré-visualização, reveja novamente as linhas e envie o novo código com os parâmetros inalterados.
 
-Os lotes de transações nativas chegaram ao Mac em 1.4.64. As sessões LAN iPhone e iPad chegaram às 1.4.65. Regras verificadas em 1.4.69.
+Os lotes nativos de transações chegaram ao Mac na versão 1.4.64 e as sessões em rede local no iPhone e iPad na 1.4.65. Regras verificadas para 1.4.69.
 
 ## Guias relacionados
 
 - [Consultar o património e registar operações de investimento](https://worthtrail.app/pt-pt/mcp/)
-- [Registar operações sobre ações e fundos com um assistente de IA](https://worthtrail.app/pt-pt/guides/ai-investment-tracker/)
-- [Registar em lote as operações de um extrato da corretora](https://worthtrail.app/pt-pt/guides/bulk-investment-transactions/)
-- [Operações de investimento e movimentos de numerário](https://worthtrail.app/pt-pt/mcp/tools/transactions/)
+- [Registar operações de ações e fundos com um assistente de IA](https://worthtrail.app/pt-pt/guides/ai-investment-tracker/)
+- [Introduzir um extrato de operações históricas num único lote revisto](https://worthtrail.app/pt-pt/guides/bulk-investment-transactions/)
+- [Transações de investimento e contas de numerário](https://worthtrail.app/pt-pt/mcp/tools/transactions/)
 
 [Descarregar na App Store](https://apps.apple.com/app/id6777620163)
 

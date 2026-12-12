@@ -104,202 +104,202 @@ WorthTrail finns för iPhone, iPad och Mac i Apple App Store på 44 språk. Andr
 
 ## [Registrera aktie- och fondaffärer med en AI-assistent](https://worthtrail.app/sv/guides/ai-investment-tracker/)
 
-Berätta för en ansluten assistent vad du köpt eller sålt. WorthTrail hittar effekten på din investeringsjournal och ger en förhandsvisning. Du bestämmer om du vill spela in det. Det resulterande innehavet ligger vid sidan av dina kontanter, insättningar och skulder i nettoförmögenhet.
+Berätta för en ansluten assistent vad du har köpt eller sålt. WorthTrail beräknar effekten i din investeringsjournal och visar en förhandsgranskning. Du bestämmer själv om den ska sparas. Det uppdaterade innehavet syns sida vid sida med dina likvidkonton, fasträntekonton och skulder i nettoförmögenheten.
 
-### Börja med handelsbekräftelsen
+### Börja med avräkningsnotan
 
-För ett aktieköp behöver du investeringsposition, handelsdatum och antal aktier. Inkludera fyllnadspriset och provision för att spåra kostnaden. För en värdepappersfond, använd de bekräftade andelarna och handeln NAV på bekräftelsen. Ett belopp som debiteras enbart från din bank kan inkludera en avgift eller täcka en order som fortfarande väntar på tilldelning.
+För ett aktieköp behöver du innehavet, affärsdatumet och antalet aktier. Ta med avslutskurs och courtage för att följa anskaffningsvärdet (GAV). För en fond använder du bekräftat antal andelar och handelskurs (NAV) från bekräftelsen. Ett rent bankuttag kan redan innehålla avgifter eller avse en order som ännu inte tilldelats.
 
-### Från en mening till en registrerad handel
+### Från en mening till en registrerad affär
 
-Aktivera Agentåtkomst i WorthTrail och anslut din klient. Be den att lista positioner. Matcha symbolen, valutan och kontotaggen. Om detta är ett nytt innehav, fastställa dess öppningsposition först.
-För en befintlig USD position, prova "Spela in min juni 2 köp av 10 aktier till $125, med en $1 provision. Visa mig förhandsvisningen först." Agenten använder record_buy med ditt innehavs-ID, kvantitet, pris, avgift och datum. Ett länkat kontantkonto måste finnas på USD.
-Kolla 10-andelsökningen och avgiften. Med stamaktier och kopplad avräkning är kassautflödet $1,251. Godkänn i samtalet. Klientapplikationen upprepar samtalet med bekräftelsekoden. Kontrollera posten med list_transactions.
+Slå på Agentåtkomst i WorthTrail och anslut din klient. Be den lista dina innehav och stäm av ticker, valuta och kontotagg. Gäller det ett nytt innehav skapar du först ingångspositionen.
+För ett befintligt USD-innehav kan du prova: ”Registrera mitt köp den 2 juni av 10 aktier till 125 $, med 1 $ i courtage. Visa förhandsgranskningen först.” Agenten anropar record_buy med innehavs-ID, antal, kurs, avgift och datum. Ett kopplat likvidkonto måste vara i USD.
+Kontrollera ökningen med 10 aktier och avgiften. För vanliga aktier med kopplad likvid blir utflödet 1 251 $. Godkänn i konversationen, så upprepar klienten anropet med bekräftelsekoden. Kontrollera posten med list_transactions.
 
-### Ett köp av fondandelar och inlösen
+### Köp och inlösen av en fond
 
-För en befintlig CNY-fond, "Prenumerera på 800 bekräftade andelar på NAV 1.25, med en ¥2 avgift" mappar till record_buy. "Lös in 300 enheter på NAV 1.30, avgift ¥1" kartor till record_sell. Ange de faktiska utförandedatumen. Granska dessa separat eller be om en gruppförhandsvisning. Försäljning kräver tillräckligt med enheter på handelsdagen.
+För en befintlig CNY-fond motsvarar ”Köp 800 bekräftade andelar till NAV 1,25 med 2 ¥ i avgift” anropet record_buy. ”Lös in 300 andelar till NAV 1,30, avgift 1 ¥” motsvarar record_sell. Ange de faktiska affärsdatumen. Du kan granska dem var för sig eller be om en samlad batchförhandsgranskning. Försäljning kräver tillräckligt antal andelar på affärsdagen.
 
-**Kan min assistent läsa en skärmdump?**
+**Kan min assistent läsa en skärmbild?**
 
-Det beror på klientapplikationen och filformatet. Be den extrahera ett utkast till tabell och flagga oläsbara fält. WorthTrail MCP tar emot strukturerade argument. Appens separata skärmdumpsimportör på enheten skapar innehav.
+Det beror på klienten och filformatet. Be den extrahera en utkasttabell och markera svårlästa fält. WorthTrail MCP tar emot strukturerade parametrar, medan appens egen lokala skärmbildsimport på enheten skapar innehav direkt.
 
-**Gör det en liveorder?**
+**Lägger den en riktig börsorder?**
 
-Nej. Ändringen uppdaterar din personliga reskontra. Citat kan uppdateras oberoende. En mäklarinloggning och orderdirigeringsanslutning ligger utanför detta arbetsflöde.
+Nej. Ändringen uppdaterar enbart din personliga journal. Marknadskurser uppdateras fristående. Mäklare-inloggning och orderläggning ingår inte i detta arbetsflöde.
 
-## [Registrera affärerna från ett kontoutdrag i en omgång](https://worthtrail.app/sv/guides/bulk-investment-transactions/)
+## [Registrera ett kontoutdrag med historiska affärer i en granskad batch](https://worthtrail.app/sv/guides/bulk-investment-transactions/)
 
-En assistent kan läsa ett uttalande som du delar, förbereda rader och anropa WorthTrails inbyggda batchverktyg. Ett godkännande omfattar 1–100 rader. Använd importörerna CSV och skärmdumpar på enheten när du har en lista över aktuella innehav.
+En assistent kan läsa ett kontoutdrag du delar, förbereda raderna och anropa WorthTrails inbyggda batchverktyg. Ett godkännande täcker 1–100 rader. Använd CSV- eller lokal skärmbildsimport när du bara har en lista över nuvarande innehav.
 
 ### Välj rätt utgångspunkt
 
-En innehav CSV eller skärmdump ger dig positioner, kvantiteter och kostnader vid en tidpunkt. Använd Massimport för att kartlägga kolumner eller granska lokalt erkända innehav. En handelsbekräftelse eller mäklaruttalande har utfört affärer med datum och kontantrörelser. Ge den filen till ett klientprogram som kan läsa den och be om en daterad tabell. WorthTrail MCP accepterar transaktionsobjekt. Den har inget argument för uppladdning av en uttalandefil.
+En innehavs-CSV eller skärmbild visar innehav, antal och anskaffningsvärden vid ett visst tillfälle. Använd Massimport för att mappa kolumner eller granska de lokalt identifierade innehaven. En avräkningsnota eller ett mäklarutdrag innehåller däremot daterade avslut och likvidrörelser. Ge filen till en klient som kan läsa den och be om en daterad tabell. WorthTrail MCP tar emot transaktionsobjekt och har ingen direkt filuppladdning för utdrag.
 
-### Bygg om reskontran i datumordning
+### Bygg upp journalen i datumordning
 
-Börja med de öppningsinnehav och kontanter som faktiskt hölls före den första raden. Matcha valutor och kontotaggar. Kontrollera befintlig historik för rader som redan har angetts. En ögonblicksbild av nuvarande innehav plus samma historiska köp skulle dubbelräkna enheter.
-Låt klientapplikationen sortera efter handelstid och visa enheter, utförandepris, avgifter, valuta och avräkningskonto. Håll okända rader åt sidan. Utelämna en separat provisionsrad om samma avgift redan finns på en handel.
-Skicka upp till 100 rader till record_batch_transactions. Den förstår buy, sell, cash_change, cash_fee, cash_interest och cash_transfer. Utdelningar använder separata utdelnings- eller avstämningsverktyg.
-Jämför förhandsgranskningen med uttalandet, godkänn hela partiet och kontrollera innehav och avsluta kontanter. Fler än 100 rader behöver flera godkännanden. Använd mindre på varandra följande partier om en rad beror på en tidigare ändring som ännu inte har registrerats.
+Börja med de faktiska ingångsinnehaven och likvidsaldot före första raden. Stäm av valutor och kontotaggar och kontrollera befintlig historik så att redan införda rader inte dubbleras. En aktuell innehavssnapshot plus samma historiska köp dubbelräknar andelar.
+Låt klienten sortera efter affärstidpunkt och visa antal, avslutskurs, avgifter, valuta och likvidkonto. Lägg oidentifierade rader åt sidan och utelämna en separat courtagerad om samma avgift redan ingår i affären.
+Skicka upp till 100 rader till record_batch_transactions, som stödjer buy, sell, cash_change, cash_fee, cash_interest och cash_transfer. Utdelningar registreras med de särskilda utdelnings- eller avstämningsverktygen.
+Jämför förhandsgranskningen med utdraget, godkänn hela batchen och kontrollera innehav samt utgående likvidsaldo. Fler än 100 rader kräver flera godkännanden. Använd mindre efterföljande batchar om en rad beror på en tidigare ändring som ännu inte sparats.
 
-### Arbetat exempel
+### Räkneexempel
 
-Ett uttalande listar ett köp av fem ETF enheter för $80, en separat $2 depåavgift och $4 kontantränta. På ett befintligt innehav och matchande kontantkonto blir dessa ett köp avräknat för $400, en kontantavgift och kontantränta. Den förväntade kontantväxlingen är −$398. Klientapplikationen skickar in raderna i den ordning du markerat.
+Ett utdrag visar köp av fem ETF-andelar à 80 $, en separat förvaringsavgift på 2 $ och 4 $ i kontoränta. På ett befintligt innehav och tillhörande likvidkonto blir detta ett köp avräknat för 400 $, en kontoavgift och ränteintäkt. Förväntad likvidförändring är −398 $. Klienten skickar in raderna i den ordning du granskat.
 
-### Fel och säkra återförsök
+### Fel och säkra omförsök
 
-En avvisad förhandsgranskning identifierar radindex och returnerar ingen kod. Korrigera raderna och förhandsgranska igen. Vid ett commit-fel återställer batchhanteraren det tidigare portföljtillståndet. En godkänd batch har ett ändrings-ID för ångra. En timeout kan dölja en framgångsrik commit. Kontrollera agentändringar och transaktionshistorik innan du skickar in igen. Det här verktyget har ingen generell dubblettnyckel eller garanti för kraschhållbarhet över separata batcher.
+En avvisad förhandsgranskning anger radindexen och returnerar ingen kod. Rätta raderna och begär en ny förhandsgranskning. Vid fel under lagring återställer batchhanteraren portföljens tidigare tillstånd. En godkänd batch får ett gemensamt ändrings-ID så att den kan ångras som en enhet. Eftersom en timeout kan dölja en lyckad lagring bör du alltid kontrollera agentändringar och transaktionshistorik innan du skickar igen. Verktyget saknar generell dubblettnyckel och kraschgaranti mellan separata batchar.
 
-**Kan jag göra affärer från flera år sedan?**
+**Kan jag lägga in affärer från flera år tillbaka?**
 
-Ja, inom reskontrans datumregler. En handel kan inte föregå investeringspositionens öppningsdatum. Rekonstruera öppningspositionen, kontrollera datum och stämma av varje uttalandeperiod innan du fortsätter.
+Ja, inom journalens datumregler. En affär kan inte ligga före innehavets öppningsdatum. Återskapa ingångspositionen, kontrollera datumen och stäm av varje utdragsperiod innan du går vidare.
 
 **Täcker en bekräftelse hela filen?**
 
-Den täcker exakt en inlämnad batch med samma argument. En fil kan kräva flera batcher eller andra verktyg, var och en med sin egen förhandsvisning.
+Den täcker exakt en inskickad batch med oförändrade parametrar. En större fil kan kräva flera batchar eller andra verktyg, var och en med sin egen förhandsgranskning.
 
-## [Se innehav, likvida medel och skulder på flera konton](https://worthtrail.app/sv/guides/multi-account-portfolio/)
+## [Se innehav hos flera mäklare tillsammans med likvider och skulder](https://worthtrail.app/sv/guides/multi-account-portfolio/)
 
-Du kan spåra flera mäklare, en fondplattform, insättningar och ett bolån tillsammans utan att koppla ihop något av dessa konton. Kontotaggar behåller var varje position hör hemma. Marknadskurser och FX kurser värderar investeringspositionerna du registrerar.
+Du kan följa flera nätmäklare, en fondplattform, fasträntekonton och bolån på ett och samma ställe utan att koppla in något konto. Kontotaggar bevarar var varje innehav hör hemma, medan marknadskurser och växelkurser värderar dina tillgångar automatiskt.
 
-### Konfigurera en kontovy
+### Skapa en kontovy
 
-Skapa en tagggrupp för konton och en tagg för varje mäklarhus, bank eller fondplattform. Anteckna varje innehav och avvecklingssaldo en gång. Lägg till skulder separat.
-Tagga positioner och kontanter med motsvarande konto. Om samma ETF hålls hos två mäklare med olika kostnader, behåll två taggade positioner. I MCP, kontrollera befintliga matchningar innan du väljer att tillåta en dubblettsymbol.
-Välj din rapportvaluta. Granska tillgångar och skulder i översikten och jämför sedan kontogrupper. Överföringar mellan dina spårade kontantkonton kan registreras som en länkad överföring.
+Skapa en taggrupp för konton och en tagg för varje mäklare, bank eller fondplattform. Registrera varje innehav och likvidkonto en gång och lägg till skulder separat.
+Tagga innehav och likvidkonton med motsvarande konto. Har du samma ETF hos två mäklare med olika anskaffningsvärde behåller du två separat taggade innehav. Kontrollera befintliga träffar i MCP innan du tillåter en dubblettticker.
+Välj rapporteringsvaluta. Granska tillgångar och skulder i översikten och jämför sedan kontogrupperna. Överföringar mellan dina följda likvidkonton kan bokföras som en sammanlänkad överföring.
 
 ### Exempel med två mäklare
 
-Placera en USD ETF och dess USD-saldo under Mäklare A. Tagga en CNY-fond och dess kontanter under Mäklare B. Portföljen värderas båda i din basvaluta. Lägg till din insättning och utestående lån för att se hushållets nettoförmögenhet. Använd list_tags och get_allocation med kontotagggruppen för att läsa varje grupps tillgångar, skulder och nettovärde.
+Placera en USD-ETF och dess USD-likvidkonto under Mäklare A, och tagga en CNY-fond med tillhörande likvidsaldo under Mäklare B. Portföljen värderar båda i din basvaluta. Lägg till ditt fasträntekonto och återstående låneskuld för att se hushållets nettoförmögenhet. Använd list_tags och get_allocation med kontotaggruppen för att läsa av tillgångar, skulder och nettovärde per grupp.
 
-**Kommer min mäklares nya affärer att visas automatiskt?**
+**Dyker nya affärer från min mäklare upp automatiskt?**
 
-Du registrerar eller importerar affärerna. Automatiska prisuppdateringar ändrar värderingar. Valfri privat iCloud-synkronisering bär dina WorthTrail-data över dina enheter.
+Du registrerar eller importerar affärerna själv, medan automatiska kursuppdateringar uppdaterar värderingen. Valfri privat iCloud-synkronisering håller dina WorthTrail-data uppdaterade mellan dina egna enheter.
 
-**Finns det ett separat verktyg för anslutning av mäklarkonto?**
+**Finns det ett separat verktyg för att ansluta ett värdepapperskonto?**
 
-Använd kontotaggar och ID:n för innehav och kontantkonton. MCP kan lista dessa och deras tilldelning. Den loggar inte in på mäklare.
+Använd kontotaggar samt ID:n för dina innehav och likvidkonton. MCP kan lista dessa och deras fördelning, men loggar aldrig in hos mäklare.
 
-## [Förstå förändringar i innehav och avkastning](https://worthtrail.app/sv/guides/investment-performance/)
+## [Förstå vad som förändrade dina innehav och din avkastning](https://worthtrail.app/sv/guides/investment-performance/)
 
-WorthTrail visar vad du äger idag och hur det fungerade över tid. Öppningskostnad och prissatta affärer stödjer kostnadsbaserad rapportering. Dagliga rekord och kassaflöden stödjer resultatkalendern och resultatkurvan.
+WorthTrail visar vad du äger i dag och hur det har utvecklats över tid. Ingående anskaffningsvärde och prissatta affärer ligger till grund för kostnadsrapporteringen, medan dagliga värden och kapitalflöden driver Resultatkalendern och avkastningskurvan.
 
-### Läs en försäljning mot det återstående innehavet
+### Läsa en försäljning mot återstående innehav
 
-Börja med 10 aktier till en registrerad kostnad av $100 vardera. Sälj fyra för $110 vardera med en $2 försäljningsavgift. Utan andra justeringar är den realiserade vinsten $38. Sex aktier återstår. Vid en kurs på $110 är deras orealiserade vinst $60. Senare kursändringar påverkar de öppna sex aktierna.
+Börja med 10 aktier till ett registrerat anskaffningsvärde på 100 $ styck. Sälj fyra för 110 $ styck med 2 $ i försäljningsavgift. Utan övriga justeringar är den realiserade vinsten 38 $. Sex aktier återstår; vid kursen 110 $ är deras orealiserade vinst 60 $. Senare kursrörelser påverkar endast de sex öppna aktierna.
 
-### Hitta figurerna
+### Hitta siffrorna
 
-Ange öppningsenheter och kostnad, registrera sedan köp och sälj med de faktiska priserna och avgifterna. En försäljning av enbart kvantitet kan inte fastställa en realiserad vinst.
-Öppna Prestanda för att granska kostnadsuppdelningen, kalendern eller periodkurvan. Kontrollera att datumintervallet och omfattningen matchar frågan.
-Begär genom MCP om get_cost_basis för kostnadsberäkning av innehav och stängda resultat, eller get_daily_earnings för kalender P&L. Använd get_performance med range: 1M för en månadsvy.
+Ange ingående antal och anskaffningsvärde och registrera köp och försäljningar med faktiska kurser och avgifter. En försäljning med enbart antal utan kurs kan inte beräkna realiserad vinst.
+Öppna Utveckling för att granska kostnadsfördelning, Resultatkalender eller periodkurva. Kontrollera att datumintervall och urval stämmer med din fråga.
+Via MCP begär du get_cost_basis för kostnadsförda innehav och stängda resultat, eller get_daily_earnings för kalenderresultat. Använd get_performance med range: 1M för en månadsvy.
 
-### Separat investeringsavkastning från pengar som läggs till
+### Skilj investeringsavkastning från egna insättningar
 
-En insättning höjer kontosaldot. Resultatberäkningen justerar för kapitalflöden. En förändring i nettoförmögenhet kan också innefatta skulder och valutakursförändringar. Kontrollera basvaluta, prishistorik och rapporteringsperiod vid avstämning av siffror.
+En insättning höjer kontosaldot, men resultatberäkningen justerar för kapitalflöden. En förändring i nettoförmögenheten kan även spegla skulder och växelkursrörelser. Kontrollera alltid basvaluta, kurshistorik och rapportperiod vid avstämning.
 
-**Varför saknas en vinst?**
+**Varför saknas en vinstsiffra?**
 
-Innehav utan bokförd kostnad kan fortfarande ha ett marknadsvärde. Kostnadsrapporten identifierar positioner med kostnad. En periodändring kan vara otillgänglig när det inte finns tillräckligt med historik.
+Innehav utan registrerat anskaffningsvärde har ändå ett marknadsvärde, men kostnadsrapporten omfattar bara innehav med anskaffningsvärde. En periodförändring kan också saknas när historiken ännu inte räcker till.
 
-## [Granska portföljen och registrera affärer med Claude Code](https://worthtrail.app/sv/guides/claude-mcp-net-worth-tracker/)
+## [Använd Claude Code för att läsa din portfölj och registrera en affär](https://worthtrail.app/sv/guides/claude-mcp-net-worth-tracker/)
 
-Använd Claude Code på datorn som kan nå WorthTrail. Börja med en läsning som "Vilka är mina totala tillgångar och skulder?" Aktivera inspelning när du vill att Claude ska skriva och tillämpa reskontraposter.
+Kör Claude Code på samma Mac som WorthTrail, eller på en Windows-dator eller Mac på samma betrodda Wi-Fi eller Internetdelning som din iPhone eller iPad. Håll WorthTrail i förgrunden under mobilsessionen. Börja med en läsfråga som ”Vad är mina totala tillgångar och skulder?” och slå på registrering när du vill att Claude Code ska förbereda och spara poster.
 
 ### Anslut från terminalen
 
-På Mac, öppna Agentåtkomst. På iPhone eller iPad, starta sessionen, tillåt åtkomst till lokalt nätverk och stanna kvar på skärmen Agentåtkomst på betrodd Wi-Fi eller personlig hotspot.
-På datorn använd URL:en och token som visas av WorthTrail. För standardporten för Mac registrerar kommandot nedan en server med användaromfattning. Ersätt telefonens visade URL med en LAN-session.
-I Claude Code öppna /mcp för att inspektera anslutningen. Be om get_net_worth och list_positions innan du aktiverar skrivning.
+Öppna Agentåtkomst på Mac. På iPhone eller iPad startar du sessionen, tillåter åtkomst till Lokalt nätverk och stannar kvar på skärmen Agentåtkomst på betrott Wi-Fi eller Internetdelning.
+Använd URL:en och tokenet som WorthTrail visar på datorn. För standardporten på Mac registrerar kommandot nedan en server på användarnivå. Ersätt URL:en med telefonens visade adress för en LAN-session.
+Öppna /mcp i Claude Code för att kontrollera anslutningen. Be först om get_net_worth och list_positions innan du aktiverar skrivning.
 claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/mcp --header "Authorization: Bearer YOUR_TOKEN"
 
-### Från den första läsningen till en bekräftad post
+### Från första läsning till bekräftad post
 
-Prova "Vilka av mina fonder har en registrerad kostnad?" Aktivera sedan Låt agenter registrera ändringar och fråga "Förhandsgranska ett köp av 12 fler enheter i detta innehav till 8.50 i sin egen valuta." Kontrollera investeringsposition, genomförandedatum, pris och kassakonto. Efter godkännande skickar Claude samma argument med koden. Be om investeringspositionens transaktionslista för att kontrollera resultatet.
+Prova först: ”Vilka av mina fonder har ett registrerat anskaffningsvärde?” Slå sedan på ”Tillåt agenter att registrera ändringar” och fråga: ”Förhandsgranska ett köp av 12 ytterligare andelar i detta innehav till 8,50 i dess egen valuta.” Kontrollera innehav, affärsdatum, kurs och likvidkonto. Efter godkännande skickar Claude samma parametrar tillsammans med koden. Be om innehavets transaktionslista för att kontrollera resultatet.
 
-### Claude Desktop- och fjärranslutningar
+### Claude Desktop och fjärranslutningar
 
-Terminalkommandot konfigurerar Claude Code. Anthropics anpassade fjärranslutningar ansluter från dess moln, inklusive när de läggs till i skrivbordschatt. En enhetslokal HTTP slutpunkt kräver en klientkörning med en lokal rutt. Kontrollera vilken Claude-yta som kör serveranslutningen innan du använder ett inställningsrecept. Claude Code MCP dokumentation · Antropiska anslutningskrav.
+Terminalkommandot konfigurerar Claude Code. Anthropics anpassade fjärranslutningar ansluter från molnet, även när de läggs till i Desktop-chatten. En lokal HTTP-slutpunkt på din enhet kräver däremot en klientmiljö med lokal nätverksväg. Kontrollera därför vilken Claude-yta som sköter serveranslutningen innan du följer en installationsguide. Claude Code MCP-dokumentation · Krav för Anthropic-anslutningar.
 
 **Min telefon visar en adress men Claude kan inte ansluta. Vad ska jag kontrollera?**
 
-Använd den visade LAN-adressen och porten, håll skärmen öppen och använd den aktuella token. På en dator pekar 127.0.0.1 på själva datorn.
+Använd exakt den visade LAN-adressen och porten, håll skärmen öppen och använd aktuellt token. På en dator pekar 127.0.0.1 alltid på datorn själv.
 
-## [Registrera aktie- och fondaffärer med Codex](https://worthtrail.app/sv/guides/codex-investment-tracking/)
+## [Registrera aktie- och fondtransaktioner med Codex](https://worthtrail.app/sv/guides/codex-investment-tracking/)
 
-En lokal Codex-klient kan läsa WorthTrail över Streamable HTTP och förbereda transaktionsposter. Använd en dator med åtkomst till Mac loopback-slutpunkt eller till iPhone eller iPad:s aktiva privata nätverkssession.
+En lokal Codex-klient kan läsa WorthTrail över Streamable HTTP och förbereda transaktionsposter. Använd en dator med åtkomst till Macens loopback-slutpunkt eller till den aktiva lokala nätverkssessionen på din iPhone eller iPad.
 
 ### Konfigurera Codex på din dator
 
-Öppna Agentåtkomst i WorthTrail. Kopiera slutpunkten och placera dess token i miljövariabeln WORTHTRAIL_MCP_TOKEN som är tillgänglig för din Codex-process.
-Lägg till följande till din Codex användarkonfiguration (~/.codex/config.toml). För en iPhone eller iPad, använd dess visade adress istället för localhost. Spara referenser på din dator.
-Öppna en lokal Codex-session och kontrollera codex mcp list. Be den att lista positioner och deras valutor innan du registrerar något.
+Öppna Agentåtkomst i WorthTrail. Kopiera slutpunkten och lägg tokenet i miljövariabeln WORTHTRAIL_MCP_TOKEN som är tillgänglig för din Codex-process.
+Lägg till följande i din användarkonfiguration för Codex (~/.codex/config.toml). För iPhone eller iPad använder du adressen som visas på enheten i stället för localhost. Förvara inloggningsuppgifter endast på din egen dator.
+Öppna en lokal Codex-session och kontrollera codex mcp list. Be den lista innehav och deras valutor innan du registrerar något.
 [mcp_servers.worthtrail]
 url = "http://127.0.0.1:47821/mcp"
 bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"
 
 ### Förhandsgranska en fondinlösen
 
-Fråga "Mata detta uttalande till min fond under Mäklare B. Förhandsgranska inlösen av 50 andelar till 1.20, avgift 0.50, i fondens valuta." Codex tillhandahåller det matchade ID:t till record_sell. Kontrollera utförandedatum och återstående enheter. Med inspelning aktiverad, godkänn förhandsgranskningen och be Codex att verifiera den lagrade raden.
-För en lokal uttalandefil, ge klientprogrammet åtkomst endast till den relevanta filen. Be om ett utkast till tvetydiga rader innan du skickar några skrivsamtal. Codex MCP konfiguration.
+Fråga: ”Matcha det här utdraget mot min fond hos Mäklare B. Förhandsgranska inlösen av 50 andelar till 1,20, avgift 0,50, i fondens valuta.” Codex skickar det matchade ID:t till record_sell. Kontrollera affärsdatum och återstående andelar. Med registrering påslagen godkänner du förhandsgranskningen och ber Codex verifiera den sparade raden.
+För en lokal utdragsfil bör du endast ge klienten åtkomst till just den filen och be om ett utkast över oklara rader innan skrivande anrop skickas. Codex MCP-konfiguration.
 
-**Ger anslutning av Codex det handelsbehörighet?**
+**Ger anslutningen Codex rätt att handla?**
 
-Den kan fråga och, med inspelning aktiverad, uppdatera din WorthTrail reskontra. Tjänsten har inga mäklaruppgifter.
+Den kan läsa och, med registrering aktiverad, uppdatera din WorthTrail-journal. Tjänsten lagrar inga inloggningsuppgifter till mäklare.
 
-**Varför upphörde ett bekräftat samtal?**
+**Varför gick ett bekräftat anrop ut?**
 
-Kontrollera den aktuella sessionen och token. Begär en ny förhandsvisning, granska raderna igen och skicka den nya koden med oförändrade argument.
+Kontrollera den aktiva sessionen och aktuellt token. Begär en ny förhandsgranskning, granska raderna igen och skicka den nya koden med oförändrade parametrar.
 
-## [Följ investeringar utan att koppla ett bankkonto](https://worthtrail.app/sv/guides/no-bank-login-net-worth-tracker/)
+## [För en personlig investeringsjournal utan att koppla in din bank](https://worthtrail.app/sv/guides/no-bank-login-net-worth-tracker/)
 
-Du kan använda WorthTrail utan bank- eller mäklaruppgifter. Din portfölj lagras lokalt med SwiftData. Du väljer om du vill synkronisera genom din privata iCloud-databas eller ge en AI-klient åtkomst.
+Du kan använda WorthTrail helt utan bank- eller mäklarinloggning. Din portfölj lagras lokalt med SwiftData. Du väljer själv om du vill synkronisera via din privata iCloud-databas eller ge en AI-klient åtkomst.
 
-### Bygg upp en lokal balansräkning
+### Bygg en lokal förmögenhetsbalans
 
-Lägg till ett kassasaldo, en aktie eller fond och en skuld. Använd en investeringsposition CSV eller importören av skärmdumpar på enheten för en större startportfölj.
-Ställ in rapporteringsvalutan och granska översikten. Symboler och valutor som stöds kan uppdateras från marknadsdataleverantörer. För egendom eller andra manuellt värderade tillgångar, skriv in en värdering själv.
-Använd en lösenordskrypterad lokal säkerhetskopia för en bärbar kopia. Aktivera privat iCloud-synkronisering när du vill att dina egna Apple-enheter ska dela redovisningen.
+Lägg till ett likvidkonto, en aktie eller fond och en skuld. Använd en innehavs-CSV eller den lokala skärmbildsimporten på enheten för en större startportfölj.
+Ange rapporteringsvaluta och granska översikten. Stödda symboler och valutor uppdateras automatiskt via marknadsdataleverantörer. För bostad eller andra manuellt värderade tillgångar anger du värderingen själv.
+Skapa en lösenordskrypterad lokal säkerhetskopia för en flyttbar kopia. Slå på privat iCloud-synkronisering när du vill att dina egna Apple-enheter ska dela journalen.
 
-### Välj vad din AI-klient får
+### Välj vad din AI-klient får ta del av
 
-Agentåtkomst är valfritt. En lokal anslutning levererar efterfrågade verktygsresultat till klientapplikationen du godkänner. En värdmodell kan ta emot dessa resultat eller vilken fil som helst som du ger klientapplikationen under sina egna villkor. För utdrag av uttalande, ta bort irrelevanta personuppgifter innan du delar. Använd läsbehörighet för en saldokontroll och aktivera inspelning endast för ändringar som du tänker granska.
+Agentåtkomst är valfritt. En lokal anslutning levererar enbart begärda verktygsresultat till den klient du auktoriserar. En molnbaserad modell kan ta emot dessa resultat eller filer du ger klienten enligt sina egna villkor. Ta bort onödiga personuppgifter från utdrag innan du delar dem. Använd läsåtkomst för saldokontroller och aktivera skrivning enbart för ändringar du tänker granska.
 
-**Kan jag spåra priser utan bankinloggning?**
+**Kan jag följa kurser utan bankinloggning?**
 
-Ja. Offentliga offerter och FX uppdateringar värdesätter investeringspositionerna du tillhandahåller. Ett prisflöde importerar inte saldon, affärer eller kontantrörelser från en bank.
+Ja. Offentliga kurs- och växelkursuppdateringar värderar de innehav du lägger in. Ett kursflöde importerar aldrig saldon, affärer eller kontorörelser från en bank.
 
 **Vilka enheter och gränser gäller?**
 
-Använd iOS eller iPadOS 17 eller senare, eller macOS 14 eller senare. Alla funktioner är tillgängliga för upp till tio kombinerade tillgångar, kassakonton och skulder. Pro lyfter artikelgränsen.
+Kräver iOS eller iPadOS 17 eller senare, eller macOS 14 eller senare. Alla funktioner ingår för upp till tio sammanlagda tillgångar, likvidkonton och skulder. Pro tar bort gränsen.
 
-## [Referens för MCP-verktyg](https://worthtrail.app/sv/mcp/tools/)
+## [WorthTrail MCP-verktygsreferens](https://worthtrail.app/sv/mcp/tools/)
 
-Referensen bygger på katalogen tools/list i WorthTrail 1.4.69. Välj verktyg efter uppgift och använd ID:n från din egen portfölj i anropet.
+Den här referensen bygger på tools/list-katalogen i WorthTrail 1.4.69. Hitta ett verktyg utifrån uppgift och använd ID:n från din egen portfölj för att bygga anropet.
 
 ### Anslutning, behörigheter och svar
 
-Slå på Agentåtkomst, lås upp WorthTrail och vänta på att huvudboken ska laddas. Skicka autentiserade förfrågningar till Mac loopback-slutpunkten eller den aktiva iPhone eller iPad LAN-ändpunkten. Varje POST till /mcp kräver det aktuella Bearer-tokenet. Skriver kräver också Låt agenter registrera ändringar. Discovery listar alla verktygsdefinitioner även när inspelningen är avstängd. Den kostnadsfria ersättningen omfattar tio sammanlagda tillgångar, kassakonton och skulder. Transaktioner på befintliga positioner förbrukar inte en vara.
-Exempel visar params av en JSON-RPC tools/call. Ersätt illustrativa UUID, datum och belopp med uppslagna ID:n och faktiska kontouppgifter. Lyckade läsningar returnerar JSON i result.structuredContent och en textåtergivning i content. Varje verktygsinmatning beskriver dess resultat. För sidläsning, skicka next_offset som nästa offset till null.
-En skrivförhandsgranskning returnerar status: needs_confirmation, preview, confirmation och expires_in_seconds. Klientapplikationen visar förhandsgranskningen, får ditt godkännande och skickar samma verktyg och argument plus engångskoden. Koder är som standard tio minuter, med 2, 5, 10, 30 och 60 minuter tillgängliga. Servern kontrollerar token, inställningar, argument och kod. Mänskligt godkännande sker i klientansökan. En lyckad förändring returnerar normalt status: recorded, dess förhandsvisning, change_id och can_undo. Ångra i sig skapar inte ett nytt ändrings-ID.
-En ogiltig token returnerar HTTP 401. Ett avvisat ursprung eller värd returnerar 403. Verktygsargument och låsfel returnerar result.isError och ett meddelande. Ett okänt verktygsnamn är JSON-RPC −32602. Inspektera den strukturerade statusen för batchvalideringsfel också. Fixa inmatningen och förhandsgranska igen efter en utgången eller använd kod.
-Begäran HTTP är begränsad till 1 MiB. Större förfrågningar returnerar 413. Transaktionsradgränsen kontrolleras separat.
+Slå på Agentåtkomst, lås upp WorthTrail och vänta tills journalen har laddats. Skicka autentiserade förfrågningar till Macens loopback-slutpunkt eller den aktiva LAN-slutpunkten på iPhone eller iPad. Varje POST till /mcp kräver aktuellt Bearer-token. Skrivanrop kräver dessutom ”Tillåt agenter att registrera ändringar”. Discovery listar alla verktygsdefinitioner även när skrivning är avstängd. Den kostnadsfria gränsen omfattar tio sammanlagda tillgångar, likvidkonton och skulder; transaktioner på befintliga innehav förbrukar inget utrymme.
+Exemplen visar params för ett JSON-RPC-anrop till tools/call. Byt ut exempel-UUID:er, datum och belopp mot uppslagna ID:n och verkliga utdragsuppgifter. Lyckade läsanrop returnerar JSON i result.structuredContent och en textversion i content. Varje verktygspost beskriver sitt resultat. Vid sidindelade läsningar skickar du next_offset som nästa förskjutning tills värdet är null.
+En skrivförhandsgranskning returnerar status: needs_confirmation, preview, confirmation och expires_in_seconds. Klienten visar förhandsgranskningen, inhämtar ditt godkännande och skickar samma verktyg och parametrar igen med engångskoden. Koder gäller som standard i tio minuter (2, 5, 10, 30 eller 60 minuter kan väljas). Servern kontrollerar token, inställningar, parametrar och kod; mänskligt godkännande sker i klienten. En lyckad ändring returnerar normalt status: recorded, förhandsgranskningen, change_id och can_undo. Ångra skapar inget nytt ändrings-ID.
+Ett ogiltigt token ger HTTP 401; en avvisad origin eller värd ger HTTP 403. Parameter- och låsfel returnerar result.isError med ett felmeddelande. Ett okänt verktygsnamn ger JSON-RPC −32602. Kontrollera även den strukturerade statusen vid batchvalideringsfel. Rätta indata och begär en ny förhandsgranskning efter en utgången eller använd kod.
+HTTP-förfrågans innehåll är begränsat till 1 MiB; större förfrågningar får HTTP 413. Gränsen för antal transaktionsrader kontrolleras separat.
 
-### Datum-, valuta- och argumentkonventioner
+### Konventioner för datum, valuta och parametrar
 
-Använd JSON-nummer för belopp, priser, kvantiteter och avgifter. Använd stödda ISO-valutakoder. Rapportering är standard till basvalutan. Affärer använder investeringspositionens valuta och valfri kontantavräkning kräver en matchande kontovaluta. Använd ISO 8601 med en offset för en handelstidsstämpel. Utan förskjutning gäller lokal enhetstid. En blank YYYY-MM-DD på en handel betyder lokal middag. Datumintervallfilter accepterar YYYY-MM-DD. Utdragsavstämning accepterar också en IANA tidszon. Procentandelar är bråk, så 0.05 betyder 5%.
-Tabeller inkluderar obligatoriska och valfria fält, kapslade typer och annonserade begränsningar. Utelämnade värden följer de angivna standardvärdena eller hanterarens villkorliga regler. Nya planer behöver en frekvens, CUSTOM-intervall behöver två datum och en insättning behöver exakt en löptid eller löptidsspecifikation. Kontrollera verktygets syfte för den relevanta tillgången eller posten. På din enhet returnerar initialize serverInfo.version. Ladda ner inmatningsscheman och anteckningar.
-Två hanterare specialiserar den delade valutafältsbeskrivningen i råschemat. På search_assets filtrerar den resultat, utan valutarestriktioner när den utelämnas. En utdelningsutdelning använder investeringspositionens valuta som standard, inklusive i en avstämningsbatch. Tabellerna dokumenterar dessa hanterarregler. De nedladdningsbara schemana bevarar de annonserade definitionerna.
+Använd JSON-tal för belopp, kurser, antal och avgifter samt stödda ISO-valutakoder. Rapporter använder basvalutan som standard. Affärer använder innehavets valuta och valfri likvidavräkning kräver ett likvidkonto i samma valuta. Använd ISO 8601 med tidszonsförskjutning för affärstidpunkter; utan förskjutning gäller enhetens lokala tid. Ett rent YYYY-MM-DD vid en affär betyder kl. 12:00 lokal tid. Datumintervallfilter godtar YYYY-MM-DD och utdragsavstämning godtar även en IANA-tidszon. Procentsatser anges som decimaltal, så 0,05 betyder 5 %.
+Tabellerna visar obligatoriska och valfria fält, nästlade typer och dokumenterade begränsningar. Utelämnade värden följer angivna standarder eller villkorliga regler: nya planer kräver frekvens, CUSTOM-intervall kräver två datum och ett fasträntekonto kräver exakt en löptids- eller förfalloangivelse. Kontrollera verktygets syfte för aktuell tillgångs- eller posttyp. På enheten returnerar initialize versionen i serverInfo.version. Ladda ned indatascheman och annoteringar.
+Två hanterare preciserar den gemensamma beskrivningen av valutafältet i råschemat: på search_assets filtrerar det resultaten (ingen valutabegränsning om det utelämnas). En utdragsutdelning använder som standard innehavets valuta, även i en avstämningsbatch. Tabellerna dokumenterar dessa regler medan de nedladdningsbara schemana behåller de annonserade definitionerna.
 
-### Transaktionsbatcher, misslyckanden och omförsök
+### Transaktionsbatchar, fel och omförsök
 
-record_batch_transactions accepterar 1–100 objekt. Var och en har en type och motsvarande argument för ett enda verktyg. Typer som stöds är buy, sell, cash_change, cash_interest, cash_fee och cash_transfer. Den som ringer tillhandahåller beställningen. Alla ogiltiga rader returnerar validation_failed, nollbaserade radindex och fel utan kod. Bekräftelse befäster raderna i ordning. Ett kastat commit-fel återställer det tidigare portföljtillståndet. En lyckad batch loggas och kan ångras som en enhet. Cross-batch atomicitet och återhämtning från processavslutning ligger utanför denna garanti.
-Vanliga affärer och transaktionsbatcher har inget allmänt externt handels-ID, dubblettfilter eller idempotensnyckel. Bekräftelsekoden förhindrar uppspelning av den koden. En ny förhandsvisning kan spela in samma affärer två gånger. Kontrollera loggen och reskontra efter ett förlorat svar. Utdelningsutdelning och avstämning har en specifik återförsökssemantik för reference och batch_id. Ett matchande nytt försök kan returnera already_recorded med operation_id. Motstridiga argument förkastas. Varje array för avstämningsrad accepterar högst 1,000 poster. add_market_assets öppnar upp till 50 noterade innehav med sina egna duplikat-symbolcheckar.
+record_batch_transactions tar emot 1–100 objekt, vart och ett med en type och motsvarande parametrar från enkelverktyget. Stödda typer är buy, sell, cash_change, cash_interest, cash_fee och cash_transfer. Anroparen styr ordningen. Varje ogiltig rad returnerar validation_failed, nollbaserade radindex och fel utan kod. Bekräftelse bokför raderna i ordning; ett fel vid lagring återställer portföljens tidigare tillstånd. En lyckad batch loggas och kan ångras samlat. Atomicitet mellan separata batchar och återhämtning efter processavbrott ingår inte i garantin.
+Vanliga affärer och transaktionsbatchar saknar generellt externt affärs-ID, dubblettfilter och idempotensnyckel. Bekräftelsekoden hindrar återuppspelning av just den koden, men en ny förhandsgranskning kan registrera samma affärer två gånger. Kontrollera logg och journal efter ett förlorat svar. Utdragsutdelningar och avstämning har däremot särskild omförsökssemantik via reference och batch_id: ett matchande omförsök kan returnera already_recorded med operation_id, medan motstridiga parametrar avvisas. Varje radarray vid avstämning godtar högst 1 000 poster. add_market_assets öppnar upp till 50 börsnoterade innehav med egen dubblettkontroll på symboler.
 
 ### Ett köp, från förhandsgranskning till bekräftelse
 
-Ersätt UUID-exemplet med ett verkligt innehav som öppnades före handelsdatumet. Skicka förhandsgranskningsförfrågan först.
+Ersätt exempel-UUID:n med ett verkligt innehav öppnat före affärsdatumet och skicka förhandsgranskningsanropet först.
 {
 "jsonrpc": "2.0",
 "id": 1,
@@ -315,7 +315,7 @@ Ersätt UUID-exemplet med ett verkligt innehav som öppnades före handelsdatume
 }
 }
 }
-Kontrollera enheter, pris, avgifter, tid och investeringspositionen ändras i structuredContent.preview. Efter godkännande, ersätt CODE_FROM_PREVIEW med den ej utgångna bekräftelsen från det svaret. Håll investeringspositions-ID och alla handelsargument identiska.
+Kontrollera antal, kurs, avgifter, tidpunkt och innehavsförändring i structuredContent.preview. Efter godkännande ersätter du CODE_FROM_PREVIEW med den giltiga bekräftelsekoden från svaret, medan innehavs-ID och alla affärsparametrar förblir oförändrade.
 {
 "jsonrpc": "2.0",
 "id": 2,
@@ -332,7 +332,7 @@ Kontrollera enheter, pris, avgifter, tid och investeringspositionen ändras i st
 }
 }
 }
-Vid framgång, kontrollera status och change_id, ring sedan list_transactions med samma asset_id. För batchinmatning gäller samma två steg för hela artikeluppsättningen, inklusive dess ordning.
+Vid lyckat anrop kontrollerar du status och change_id och anropar sedan list_transactions med samma asset_id. Vid batchinmatning gäller samma två steg för hela items-arrayen, inklusive ordningen.
 
 ### Valutakoder som stöds
 
@@ -340,62 +340,62 @@ AED · AFN · ALL · AMD · AOA · ARS · AUD · AZN · BAM · BBD · BDT · BHD
 
 ## [Versionshistorik](https://worthtrail.app/sv/changelog/)
 
-Här finns de senaste versionerna och viktiga tidigare uppdateringar. Datum och plattformar hämtas från App Store. Apple versionshistorik.
+Bläddra bland de senaste uppdateringarna och tidigare milstolpar. Varje post visar plattformar och datum enligt App Store. Apples versionshistorik.
 
 ### 1.4.69 · 2026-12-10 · iPhone och iPad
 
-Det är enklare att välja analysomfattning på sidan Prestanda.
-Ordna om modulerna längst ned på sidan Prestanda.
-Tyska, koreanska, norska, danska, svenska och nederländska översättningar har förbättrats.
-Exempel för CSV-import använder valutan i din region.
-Förhandsvisningen vid import använder lokala tal- och valutaformat.
-Procenttal och procentenheter visas i lokalt format.
-Dubbla valutakoder i skuldinformationen har åtgärdats.
-Enhetsetiketten för återkommande investeringar har rättats.
+Förenklad urvalsväljare på sidan Utveckling.
+Ändra ordning på moduler på sidan Utveckling längst ned på sidan.
+Finslipade översättningar på tyska, koreanska, norska, danska, svenska och nederländska.
+Exempel på CSV-import använder nu valutan i din region.
+Importförhandsgranskningar följer lokala tal- och valutaformat.
+Procent och procentenheter följer lokala format.
+Åtgärdat duplicerade valutakoder i skulddetaljer.
+Åtgärdat enhetsetiketten i detaljer för regelbundet sparande.
 
 ### 1.4.68 · 2026-12-09 · iPhone och iPad
 
-Se tillgångsfördelningen och dess utveckling per valuta.
-Filtrera tillgångar, avkastning och transaktioner efter valuta.
-Förbättrade översättningar och finansiella termer på flera språk.
-Historiken för tillgångar med manuella priser läses inte längre om kort vid start.
-Läs prestationsguiden.
+Visa tillgångsfördelning och dess historik per valuta.
+Filtrera på valuta i Tillgångar, Utveckling och transaktionshistorik.
+Förbättrade översättningar och finansiell terminologi på flera språk.
+Åtgärdat en kort omladdning vid start för historiken för manuellt värderade tillgångar.
+Läs guiden om utveckling.
 
 ### 1.4.67 · 2026-12-07 · iPhone, iPad och Mac
 
-Registrera avkastning som betalas ut i extra andelar.
-Registrera avgifter när du stänger positioner, även flera samtidigt eller när optioner förfaller.
-AI-agenter kan redigera avslut och registrera avgifter vid optionsförfall.
-Dialogrutorna för krypterad backup är åtgärdade och visar förloppet för export och återställning.
-Historiken byggs inte längre om i onödan vid start.
+Registrera belöningar som erhållits som extra andelar direkt i dina innehav.
+Registrera avgifter vid stängning av positioner, inklusive batchstängningar och optionsförfall.
+AI-agenter kan redigera stängningsposter och registrera avgifter vid optionsförfall.
+Dialoger för krypterade säkerhetskopior fungerar igen och visar förlopp vid export och återställning.
+Tagit bort onödiga ombyggnader av historiken vid start.
 
 ### 1.4.66 · 2026-12-04 · iPhone, iPad och Mac
 
-Appen startar snabbare.
-Mjukare animationer när översikten öppnas.
-Appen svarar snabbare när data läses in och sparas.
+Snabbare uppstart när appen öppnas.
+Mjukare ingångsanimationer på Översikten.
+Appen förblir mer följsam vid inläsning och lagring av data.
 
 ### 1.4.65 · 2026-12-04 · iPhone, iPad och Mac
 
-Lokalt nätverk Agentåtkomst i förgrunden anlände iPhone och iPad. Massimport fick en ingångspunkt för AI Agent. Mac behåller sin loopback-anslutning. Jämför enhetsinställningar och behörigheter.
+Agentåtkomst över lokalt nätverk i förgrunden kom till iPhone och iPad. Massimport fick en ingång för AI-agent, medan Mac behåller sin loopback-anslutning. Jämför enhetsinställningar och behörigheter.
 
 ### 1.4.64 · 2026-12-03 · Mac
 
-Den släppta verktygsuppsättningen innehåller inbyggda blandade transaktionsbatcher med en förhandsgranskning och bekräftelse. Handels- och FX-avgifter och livscykelposter för optioner stöds. Se batchtransaktionsschemat.
+Det släppta verktygssetet omfattar inbyggda blandade transaktionsbatchar med en samlad förhandsgranskning och bekräftelse. Handels- och valutaavgifter samt optionslivscykel stöds. Se schemat för transaktionsbatchar.
 
 ### 1.4.57 · 2026-11-18 · iPhone och iPad
 
-Skärmdumpsigenkänning på enheten och kolumnmappad CSV importera tillagda öppningsinnehav i bulk. Välj arbetsflödet för din fil.
+Lokal skärmbildsigenkänning på enheten och CSV-import med kolumnmappning gjorde det möjligt att lägga till ingångsinnehav i bulk. Välj rätt arbetsflöde för din fil.
 
 ### 1.4.46 · 2026-11-03 · Mac
 
-En kumulativ resultatkurva lades till. Lokala agenter fick tillgång till daglig historik, innehav och transaktionsregister.
+Kumulativ resultatkurva tillagd. Lokala agenter fick åtkomst till daglig historik, innehav och transaktionsposter.
 
 ### 1.4.31 · 2026-10-10 · Mac
 
-Den första Mac-versionen skickade lokala portföljfrågor och auktoriserad reskontra skriver tillsammans. Inspelning krävde en separat switch, förhandsgranskning och bekräftelsekod. Den samtida iPhone-skärmen förklarade Mac-installationen. Den mobila servern följde efter i 1.4.65. Läs om åtkomst och bekräftelse.
-Releasenoterna 6, 2026 iPhone introducerade Mac-funktionen för iPhone-användare. Det datumet identifierar iPhone-släppet.
-Tysk versionshistorik för Mac App Store
+Den första Mac-versionen levererade lokala portföljfrågor och godkända journalposter samlat. Registrering krävde en separat brytare, förhandsgranskning och bekräftelsekod. Dåtidens iPhone-skärm förklarade Mac-inställningen; mobilservern följde i 1.4.65. Läs om åtkomst och bekräftelse.
+Versionsnoterna för iPhone den 6 oktober 2026 presenterade Mac-funktionen för iPhone-användare; det datumet avser iPhone-utgåvan.
+Tysk Mac App Store-versionshistorik
 
 ## [Guider för investeringar och MCP](https://worthtrail.app/sv/guides/)
 
@@ -404,12 +404,12 @@ Läs om hur du registrerar investeringar, följer resultat och ansluter en AI-kl
 ### Guider efter ämne
 
 Registrera aktie- och fondaffärer med en AI-assistent
-Registrera affärerna från ett kontoutdrag i en omgång
-Se innehav, likvida medel och skulder på flera konton
-Förstå förändringar i innehav och avkastning
-Granska portföljen och registrera affärer med Claude Code
-Registrera aktie- och fondaffärer med Codex
-Följ investeringar utan att koppla ett bankkonto
+Registrera ett kontoutdrag med historiska affärer i en granskad batch
+Se innehav hos flera mäklare tillsammans med likvider och skulder
+Förstå vad som förändrade dina innehav och din avkastning
+Använd Claude Code för att läsa din portfölj och registrera en affär
+Registrera aktie- och fondtransaktioner med Codex
+För en personlig investeringsjournal utan att koppla in din bank
 
 ### Vad går vart?
 
@@ -423,113 +423,113 @@ Fondaffärer: "Prenumerera på 800 andelar på NAV 1.25" och "Lös in 300 andela
 Flera affärer eller ett gammalt uttalande: be en kapabel kund att extrahera en daterad tabell över fyllningar och kontantrörelser. Jämför mot befintliga poster, sortera efter handelstid och skicka stödda rader till record_batch_transactions.
 Läs förhandsvisningen. Efter ditt godkännande upprepar klientapplikationen samma samtal med engångskoden. Kontrollera huvudboken med list_history, kostnader och vinster med get_cost_basis och totala tillgångar och nettoförmögenhet med get_net_worth.
 
-## Referens för MCP-verktyg
+## MCP-verktygsreferens
 
 
-### [Portfölj, avkastning och snapshots](https://worthtrail.app/sv/mcp/tools/portfolio/)
+### [Portfölj, utveckling och snapshots](https://worthtrail.app/sv/mcp/tools/portfolio/)
 
-- [create_snapshot](https://worthtrail.app/sv/mcp/tools/portfolio/#create_snapshot) · Skrivning · tillåt registrering och bekräfta förhandsvisningen
-- [delete_snapshots](https://worthtrail.app/sv/mcp/tools/portfolio/#delete_snapshots) · Skrivning · tillåt registrering och bekräfta förhandsvisningen
-- [get_allocation](https://worthtrail.app/sv/mcp/tools/portfolio/#get_allocation) · Läsning · aktivera agentåtkomst och lås upp appen
-- [get_asset_history](https://worthtrail.app/sv/mcp/tools/portfolio/#get_asset_history) · Läsning · aktivera agentåtkomst och lås upp appen
-- [get_cost_basis](https://worthtrail.app/sv/mcp/tools/portfolio/#get_cost_basis) · Läsning · aktivera agentåtkomst och lås upp appen
-- [get_daily_earnings](https://worthtrail.app/sv/mcp/tools/portfolio/#get_daily_earnings) · Läsning · aktivera agentåtkomst och lås upp appen
-- [get_data_status](https://worthtrail.app/sv/mcp/tools/portfolio/#get_data_status) · Läsning · aktivera agentåtkomst och lås upp appen
-- [get_drawdown](https://worthtrail.app/sv/mcp/tools/portfolio/#get_drawdown) · Läsning · aktivera agentåtkomst och lås upp appen
-- [get_exchange_rates](https://worthtrail.app/sv/mcp/tools/portfolio/#get_exchange_rates) · Läsning · aktivera agentåtkomst och lås upp appen
-- [get_fire](https://worthtrail.app/sv/mcp/tools/portfolio/#get_fire) · Läsning · aktivera agentåtkomst och lås upp appen
-- [get_net_worth](https://worthtrail.app/sv/mcp/tools/portfolio/#get_net_worth) · Läsning · aktivera agentåtkomst och lås upp appen
-- [get_performance](https://worthtrail.app/sv/mcp/tools/portfolio/#get_performance) · Läsning · aktivera agentåtkomst och lås upp appen
-- [get_snapshot_detail](https://worthtrail.app/sv/mcp/tools/portfolio/#get_snapshot_detail) · Läsning · aktivera agentåtkomst och lås upp appen
-- [get_snapshots](https://worthtrail.app/sv/mcp/tools/portfolio/#get_snapshots) · Läsning · aktivera agentåtkomst och lås upp appen
-- [list_liabilities](https://worthtrail.app/sv/mcp/tools/portfolio/#list_liabilities) · Läsning · aktivera agentåtkomst och lås upp appen
-- [list_positions](https://worthtrail.app/sv/mcp/tools/portfolio/#list_positions) · Läsning · aktivera agentåtkomst och lås upp appen
-- [list_snapshot_records](https://worthtrail.app/sv/mcp/tools/portfolio/#list_snapshot_records) · Läsning · aktivera agentåtkomst och lås upp appen
-- [set_base_currency](https://worthtrail.app/sv/mcp/tools/portfolio/#set_base_currency) · Skrivning · tillåt registrering och bekräfta förhandsvisningen
-- [update_fire_settings](https://worthtrail.app/sv/mcp/tools/portfolio/#update_fire_settings) · Skrivning · tillåt registrering och bekräfta förhandsvisningen
+- [create_snapshot](https://worthtrail.app/sv/mcp/tools/portfolio/#create_snapshot) · Skrivning · tillåt registrering och bekräfta förhandsgranskningen
+- [delete_snapshots](https://worthtrail.app/sv/mcp/tools/portfolio/#delete_snapshots) · Skrivning · tillåt registrering och bekräfta förhandsgranskningen
+- [get_allocation](https://worthtrail.app/sv/mcp/tools/portfolio/#get_allocation) · Läsning · Agentåtkomst aktiverad och appen upplåst
+- [get_asset_history](https://worthtrail.app/sv/mcp/tools/portfolio/#get_asset_history) · Läsning · Agentåtkomst aktiverad och appen upplåst
+- [get_cost_basis](https://worthtrail.app/sv/mcp/tools/portfolio/#get_cost_basis) · Läsning · Agentåtkomst aktiverad och appen upplåst
+- [get_daily_earnings](https://worthtrail.app/sv/mcp/tools/portfolio/#get_daily_earnings) · Läsning · Agentåtkomst aktiverad och appen upplåst
+- [get_data_status](https://worthtrail.app/sv/mcp/tools/portfolio/#get_data_status) · Läsning · Agentåtkomst aktiverad och appen upplåst
+- [get_drawdown](https://worthtrail.app/sv/mcp/tools/portfolio/#get_drawdown) · Läsning · Agentåtkomst aktiverad och appen upplåst
+- [get_exchange_rates](https://worthtrail.app/sv/mcp/tools/portfolio/#get_exchange_rates) · Läsning · Agentåtkomst aktiverad och appen upplåst
+- [get_fire](https://worthtrail.app/sv/mcp/tools/portfolio/#get_fire) · Läsning · Agentåtkomst aktiverad och appen upplåst
+- [get_net_worth](https://worthtrail.app/sv/mcp/tools/portfolio/#get_net_worth) · Läsning · Agentåtkomst aktiverad och appen upplåst
+- [get_performance](https://worthtrail.app/sv/mcp/tools/portfolio/#get_performance) · Läsning · Agentåtkomst aktiverad och appen upplåst
+- [get_snapshot_detail](https://worthtrail.app/sv/mcp/tools/portfolio/#get_snapshot_detail) · Läsning · Agentåtkomst aktiverad och appen upplåst
+- [get_snapshots](https://worthtrail.app/sv/mcp/tools/portfolio/#get_snapshots) · Läsning · Agentåtkomst aktiverad och appen upplåst
+- [list_liabilities](https://worthtrail.app/sv/mcp/tools/portfolio/#list_liabilities) · Läsning · Agentåtkomst aktiverad och appen upplåst
+- [list_positions](https://worthtrail.app/sv/mcp/tools/portfolio/#list_positions) · Läsning · Agentåtkomst aktiverad och appen upplåst
+- [list_snapshot_records](https://worthtrail.app/sv/mcp/tools/portfolio/#list_snapshot_records) · Läsning · Agentåtkomst aktiverad och appen upplåst
+- [set_base_currency](https://worthtrail.app/sv/mcp/tools/portfolio/#set_base_currency) · Skrivning · tillåt registrering och bekräfta förhandsgranskningen
+- [update_fire_settings](https://worthtrail.app/sv/mcp/tools/portfolio/#update_fire_settings) · Skrivning · tillåt registrering och bekräfta förhandsgranskningen
 
-### [Värdepappersaffärer och kontotransaktioner](https://worthtrail.app/sv/mcp/tools/transactions/)
+### [Investeringstransaktioner och likvidkonton](https://worthtrail.app/sv/mcp/tools/transactions/)
 
-- [correct_holding](https://worthtrail.app/sv/mcp/tools/transactions/#correct_holding) · Skrivning · tillåt registrering och bekräfta förhandsvisningen
-- [delete_transaction](https://worthtrail.app/sv/mcp/tools/transactions/#delete_transaction) · Skrivning · tillåt registrering och bekräfta förhandsvisningen
-- [list_history](https://worthtrail.app/sv/mcp/tools/transactions/#list_history) · Läsning · aktivera agentåtkomst och lås upp appen
-- [list_transactions](https://worthtrail.app/sv/mcp/tools/transactions/#list_transactions) · Läsning · aktivera agentåtkomst och lås upp appen
-- [record_batch_transactions](https://worthtrail.app/sv/mcp/tools/transactions/#record_batch_transactions) · Skrivning · tillåt registrering och bekräfta förhandsvisningen
-- [record_buy](https://worthtrail.app/sv/mcp/tools/transactions/#record_buy) · Skrivning · tillåt registrering och bekräfta förhandsvisningen
-- [record_cash_change](https://worthtrail.app/sv/mcp/tools/transactions/#record_cash_change) · Skrivning · tillåt registrering och bekräfta förhandsvisningen
-- [record_cash_fee](https://worthtrail.app/sv/mcp/tools/transactions/#record_cash_fee) · Skrivning · tillåt registrering och bekräfta förhandsvisningen
-- [record_cash_interest](https://worthtrail.app/sv/mcp/tools/transactions/#record_cash_interest) · Skrivning · tillåt registrering och bekräfta förhandsvisningen
-- [record_cash_transfer](https://worthtrail.app/sv/mcp/tools/transactions/#record_cash_transfer) · Skrivning · tillåt registrering och bekräfta förhandsvisningen
-- [record_corporate_action](https://worthtrail.app/sv/mcp/tools/transactions/#record_corporate_action) · Skrivning · tillåt registrering och bekräfta förhandsvisningen
-- [record_sell](https://worthtrail.app/sv/mcp/tools/transactions/#record_sell) · Skrivning · tillåt registrering och bekräfta förhandsvisningen
-- [record_unit_yield](https://worthtrail.app/sv/mcp/tools/transactions/#record_unit_yield) · Skrivning · tillåt registrering och bekräfta förhandsvisningen
-- [update_cash_transaction](https://worthtrail.app/sv/mcp/tools/transactions/#update_cash_transaction) · Skrivning · tillåt registrering och bekräfta förhandsvisningen
-- [update_transaction](https://worthtrail.app/sv/mcp/tools/transactions/#update_transaction) · Skrivning · tillåt registrering och bekräfta förhandsvisningen
+- [correct_holding](https://worthtrail.app/sv/mcp/tools/transactions/#correct_holding) · Skrivning · tillåt registrering och bekräfta förhandsgranskningen
+- [delete_transaction](https://worthtrail.app/sv/mcp/tools/transactions/#delete_transaction) · Skrivning · tillåt registrering och bekräfta förhandsgranskningen
+- [list_history](https://worthtrail.app/sv/mcp/tools/transactions/#list_history) · Läsning · Agentåtkomst aktiverad och appen upplåst
+- [list_transactions](https://worthtrail.app/sv/mcp/tools/transactions/#list_transactions) · Läsning · Agentåtkomst aktiverad och appen upplåst
+- [record_batch_transactions](https://worthtrail.app/sv/mcp/tools/transactions/#record_batch_transactions) · Skrivning · tillåt registrering och bekräfta förhandsgranskningen
+- [record_buy](https://worthtrail.app/sv/mcp/tools/transactions/#record_buy) · Skrivning · tillåt registrering och bekräfta förhandsgranskningen
+- [record_cash_change](https://worthtrail.app/sv/mcp/tools/transactions/#record_cash_change) · Skrivning · tillåt registrering och bekräfta förhandsgranskningen
+- [record_cash_fee](https://worthtrail.app/sv/mcp/tools/transactions/#record_cash_fee) · Skrivning · tillåt registrering och bekräfta förhandsgranskningen
+- [record_cash_interest](https://worthtrail.app/sv/mcp/tools/transactions/#record_cash_interest) · Skrivning · tillåt registrering och bekräfta förhandsgranskningen
+- [record_cash_transfer](https://worthtrail.app/sv/mcp/tools/transactions/#record_cash_transfer) · Skrivning · tillåt registrering och bekräfta förhandsgranskningen
+- [record_corporate_action](https://worthtrail.app/sv/mcp/tools/transactions/#record_corporate_action) · Skrivning · tillåt registrering och bekräfta förhandsgranskningen
+- [record_sell](https://worthtrail.app/sv/mcp/tools/transactions/#record_sell) · Skrivning · tillåt registrering och bekräfta förhandsgranskningen
+- [record_unit_yield](https://worthtrail.app/sv/mcp/tools/transactions/#record_unit_yield) · Skrivning · tillåt registrering och bekräfta förhandsgranskningen
+- [update_cash_transaction](https://worthtrail.app/sv/mcp/tools/transactions/#update_cash_transaction) · Skrivning · tillåt registrering och bekräfta förhandsgranskningen
+- [update_transaction](https://worthtrail.app/sv/mcp/tools/transactions/#update_transaction) · Skrivning · tillåt registrering och bekräfta förhandsgranskningen
 
 ### [Innehav, konton och taggar](https://worthtrail.app/sv/mcp/tools/assets/)
 
-- [add_cash_account](https://worthtrail.app/sv/mcp/tools/assets/#add_cash_account) · Skrivning · tillåt registrering och bekräfta förhandsvisningen
-- [add_manual_asset](https://worthtrail.app/sv/mcp/tools/assets/#add_manual_asset) · Skrivning · tillåt registrering och bekräfta förhandsvisningen
-- [add_market_asset](https://worthtrail.app/sv/mcp/tools/assets/#add_market_asset) · Skrivning · tillåt registrering och bekräfta förhandsvisningen
-- [add_market_assets](https://worthtrail.app/sv/mcp/tools/assets/#add_market_assets) · Skrivning · tillåt registrering och bekräfta förhandsvisningen
-- [close_position](https://worthtrail.app/sv/mcp/tools/assets/#close_position) · Skrivning · tillåt registrering och bekräfta förhandsvisningen
-- [delete_asset](https://worthtrail.app/sv/mcp/tools/assets/#delete_asset) · Skrivning · tillåt registrering och bekräfta förhandsvisningen
-- [delete_asset_price](https://worthtrail.app/sv/mcp/tools/assets/#delete_asset_price) · Skrivning · tillåt registrering och bekräfta förhandsvisningen
-- [delete_tag_group](https://worthtrail.app/sv/mcp/tools/assets/#delete_tag_group) · Skrivning · tillåt registrering och bekräfta förhandsvisningen
-- [list_asset_prices](https://worthtrail.app/sv/mcp/tools/assets/#list_asset_prices) · Läsning · aktivera agentåtkomst och lås upp appen
-- [list_closed_positions](https://worthtrail.app/sv/mcp/tools/assets/#list_closed_positions) · Läsning · aktivera agentåtkomst och lås upp appen
-- [list_deleted_records](https://worthtrail.app/sv/mcp/tools/assets/#list_deleted_records) · Läsning · aktivera agentåtkomst och lås upp appen
-- [list_tags](https://worthtrail.app/sv/mcp/tools/assets/#list_tags) · Läsning · aktivera agentåtkomst och lås upp appen
-- [record_asset_price](https://worthtrail.app/sv/mcp/tools/assets/#record_asset_price) · Skrivning · tillåt registrering och bekräfta förhandsvisningen
-- [save_tag_group](https://worthtrail.app/sv/mcp/tools/assets/#save_tag_group) · Skrivning · tillåt registrering och bekräfta förhandsvisningen
-- [search_assets](https://worthtrail.app/sv/mcp/tools/assets/#search_assets) · Läsning · aktivera agentåtkomst och lås upp appen
-- [update_asset](https://worthtrail.app/sv/mcp/tools/assets/#update_asset) · Skrivning · tillåt registrering och bekräfta förhandsvisningen
-- [update_closing_record](https://worthtrail.app/sv/mcp/tools/assets/#update_closing_record) · Skrivning · tillåt registrering och bekräfta förhandsvisningen
+- [add_cash_account](https://worthtrail.app/sv/mcp/tools/assets/#add_cash_account) · Skrivning · tillåt registrering och bekräfta förhandsgranskningen
+- [add_manual_asset](https://worthtrail.app/sv/mcp/tools/assets/#add_manual_asset) · Skrivning · tillåt registrering och bekräfta förhandsgranskningen
+- [add_market_asset](https://worthtrail.app/sv/mcp/tools/assets/#add_market_asset) · Skrivning · tillåt registrering och bekräfta förhandsgranskningen
+- [add_market_assets](https://worthtrail.app/sv/mcp/tools/assets/#add_market_assets) · Skrivning · tillåt registrering och bekräfta förhandsgranskningen
+- [close_position](https://worthtrail.app/sv/mcp/tools/assets/#close_position) · Skrivning · tillåt registrering och bekräfta förhandsgranskningen
+- [delete_asset](https://worthtrail.app/sv/mcp/tools/assets/#delete_asset) · Skrivning · tillåt registrering och bekräfta förhandsgranskningen
+- [delete_asset_price](https://worthtrail.app/sv/mcp/tools/assets/#delete_asset_price) · Skrivning · tillåt registrering och bekräfta förhandsgranskningen
+- [delete_tag_group](https://worthtrail.app/sv/mcp/tools/assets/#delete_tag_group) · Skrivning · tillåt registrering och bekräfta förhandsgranskningen
+- [list_asset_prices](https://worthtrail.app/sv/mcp/tools/assets/#list_asset_prices) · Läsning · Agentåtkomst aktiverad och appen upplåst
+- [list_closed_positions](https://worthtrail.app/sv/mcp/tools/assets/#list_closed_positions) · Läsning · Agentåtkomst aktiverad och appen upplåst
+- [list_deleted_records](https://worthtrail.app/sv/mcp/tools/assets/#list_deleted_records) · Läsning · Agentåtkomst aktiverad och appen upplåst
+- [list_tags](https://worthtrail.app/sv/mcp/tools/assets/#list_tags) · Läsning · Agentåtkomst aktiverad och appen upplåst
+- [record_asset_price](https://worthtrail.app/sv/mcp/tools/assets/#record_asset_price) · Skrivning · tillåt registrering och bekräfta förhandsgranskningen
+- [save_tag_group](https://worthtrail.app/sv/mcp/tools/assets/#save_tag_group) · Skrivning · tillåt registrering och bekräfta förhandsgranskningen
+- [search_assets](https://worthtrail.app/sv/mcp/tools/assets/#search_assets) · Läsning · Agentåtkomst aktiverad och appen upplåst
+- [update_asset](https://worthtrail.app/sv/mcp/tools/assets/#update_asset) · Skrivning · tillåt registrering och bekräfta förhandsgranskningen
+- [update_closing_record](https://worthtrail.app/sv/mcp/tools/assets/#update_closing_record) · Skrivning · tillåt registrering och bekräfta förhandsgranskningen
 
-### [Utdelningar och avstämning av kontoutdrag](https://worthtrail.app/sv/mcp/tools/income/)
+### [Utdelningar och utdragsavstämning](https://worthtrail.app/sv/mcp/tools/income/)
 
-- [get_dividend_forecast](https://worthtrail.app/sv/mcp/tools/income/#get_dividend_forecast) · Läsning · aktivera agentåtkomst och lås upp appen
-- [get_dividend_settings](https://worthtrail.app/sv/mcp/tools/income/#get_dividend_settings) · Läsning · aktivera agentåtkomst och lås upp appen
-- [get_reconciliation](https://worthtrail.app/sv/mcp/tools/income/#get_reconciliation) · Läsning · aktivera agentåtkomst och lås upp appen
-- [list_dividend_events](https://worthtrail.app/sv/mcp/tools/income/#list_dividend_events) · Läsning · aktivera agentåtkomst och lås upp appen
-- [list_dividends](https://worthtrail.app/sv/mcp/tools/income/#list_dividends) · Läsning · aktivera agentåtkomst och lås upp appen
-- [record_reconciliation](https://worthtrail.app/sv/mcp/tools/income/#record_reconciliation) · Skrivning · tillåt registrering och bekräfta förhandsvisningen
-- [record_statement_dividend](https://worthtrail.app/sv/mcp/tools/income/#record_statement_dividend) · Skrivning · tillåt registrering och bekräfta förhandsvisningen
-- [set_dividend_basis_tag_group](https://worthtrail.app/sv/mcp/tools/income/#set_dividend_basis_tag_group) · Skrivning · tillåt registrering och bekräfta förhandsvisningen
-- [set_dividend_ignored](https://worthtrail.app/sv/mcp/tools/income/#set_dividend_ignored) · Skrivning · tillåt registrering och bekräfta förhandsvisningen
-- [update_dividend_default](https://worthtrail.app/sv/mcp/tools/income/#update_dividend_default) · Skrivning · tillåt registrering och bekräfta förhandsvisningen
-- [update_dividend_record](https://worthtrail.app/sv/mcp/tools/income/#update_dividend_record) · Skrivning · tillåt registrering och bekräfta förhandsvisningen
-- [update_dividend_setting](https://worthtrail.app/sv/mcp/tools/income/#update_dividend_setting) · Skrivning · tillåt registrering och bekräfta förhandsvisningen
+- [get_dividend_forecast](https://worthtrail.app/sv/mcp/tools/income/#get_dividend_forecast) · Läsning · Agentåtkomst aktiverad och appen upplåst
+- [get_dividend_settings](https://worthtrail.app/sv/mcp/tools/income/#get_dividend_settings) · Läsning · Agentåtkomst aktiverad och appen upplåst
+- [get_reconciliation](https://worthtrail.app/sv/mcp/tools/income/#get_reconciliation) · Läsning · Agentåtkomst aktiverad och appen upplåst
+- [list_dividend_events](https://worthtrail.app/sv/mcp/tools/income/#list_dividend_events) · Läsning · Agentåtkomst aktiverad och appen upplåst
+- [list_dividends](https://worthtrail.app/sv/mcp/tools/income/#list_dividends) · Läsning · Agentåtkomst aktiverad och appen upplåst
+- [record_reconciliation](https://worthtrail.app/sv/mcp/tools/income/#record_reconciliation) · Skrivning · tillåt registrering och bekräfta förhandsgranskningen
+- [record_statement_dividend](https://worthtrail.app/sv/mcp/tools/income/#record_statement_dividend) · Skrivning · tillåt registrering och bekräfta förhandsgranskningen
+- [set_dividend_basis_tag_group](https://worthtrail.app/sv/mcp/tools/income/#set_dividend_basis_tag_group) · Skrivning · tillåt registrering och bekräfta förhandsgranskningen
+- [set_dividend_ignored](https://worthtrail.app/sv/mcp/tools/income/#set_dividend_ignored) · Skrivning · tillåt registrering och bekräfta förhandsgranskningen
+- [update_dividend_default](https://worthtrail.app/sv/mcp/tools/income/#update_dividend_default) · Skrivning · tillåt registrering och bekräfta förhandsgranskningen
+- [update_dividend_record](https://worthtrail.app/sv/mcp/tools/income/#update_dividend_record) · Skrivning · tillåt registrering och bekräfta förhandsgranskningen
+- [update_dividend_setting](https://worthtrail.app/sv/mcp/tools/income/#update_dividend_setting) · Skrivning · tillåt registrering och bekräfta förhandsgranskningen
 
-### [Skulder, fasträntekonton och återkommande planer](https://worthtrail.app/sv/mcp/tools/plans/)
+### [Skulder, fasträntekonton och regelbundna planer](https://worthtrail.app/sv/mcp/tools/plans/)
 
-- [add_liability](https://worthtrail.app/sv/mcp/tools/plans/#add_liability) · Skrivning · tillåt registrering och bekräfta förhandsvisningen
-- [delete_liability](https://worthtrail.app/sv/mcp/tools/plans/#delete_liability) · Skrivning · tillåt registrering och bekräfta förhandsvisningen
-- [list_liability_transactions](https://worthtrail.app/sv/mcp/tools/plans/#list_liability_transactions) · Läsning · aktivera agentåtkomst och lås upp appen
-- [list_plan_occurrences](https://worthtrail.app/sv/mcp/tools/plans/#list_plan_occurrences) · Läsning · aktivera agentåtkomst och lås upp appen
-- [list_recurring_plans](https://worthtrail.app/sv/mcp/tools/plans/#list_recurring_plans) · Läsning · aktivera agentåtkomst och lås upp appen
-- [list_term_deposit_events](https://worthtrail.app/sv/mcp/tools/plans/#list_term_deposit_events) · Läsning · aktivera agentåtkomst och lås upp appen
-- [list_term_deposits](https://worthtrail.app/sv/mcp/tools/plans/#list_term_deposits) · Läsning · aktivera agentåtkomst och lås upp appen
-- [open_term_deposit](https://worthtrail.app/sv/mcp/tools/plans/#open_term_deposit) · Skrivning · tillåt registrering och bekräfta förhandsvisningen
-- [record_liability_increase](https://worthtrail.app/sv/mcp/tools/plans/#record_liability_increase) · Skrivning · tillåt registrering och bekräfta förhandsvisningen
-- [record_liability_repayment](https://worthtrail.app/sv/mcp/tools/plans/#record_liability_repayment) · Skrivning · tillåt registrering och bekräfta förhandsvisningen
-- [save_investment_plan](https://worthtrail.app/sv/mcp/tools/plans/#save_investment_plan) · Skrivning · tillåt registrering och bekräfta förhandsvisningen
-- [save_repayment_plan](https://worthtrail.app/sv/mcp/tools/plans/#save_repayment_plan) · Skrivning · tillåt registrering och bekräfta förhandsvisningen
-- [set_liability_balance](https://worthtrail.app/sv/mcp/tools/plans/#set_liability_balance) · Skrivning · tillåt registrering och bekräfta förhandsvisningen
-- [set_plan_state](https://worthtrail.app/sv/mcp/tools/plans/#set_plan_state) · Skrivning · tillåt registrering och bekräfta förhandsvisningen
-- [settle_term_deposit](https://worthtrail.app/sv/mcp/tools/plans/#settle_term_deposit) · Skrivning · tillåt registrering och bekräfta förhandsvisningen
-- [update_liability](https://worthtrail.app/sv/mcp/tools/plans/#update_liability) · Skrivning · tillåt registrering och bekräfta förhandsvisningen
+- [add_liability](https://worthtrail.app/sv/mcp/tools/plans/#add_liability) · Skrivning · tillåt registrering och bekräfta förhandsgranskningen
+- [delete_liability](https://worthtrail.app/sv/mcp/tools/plans/#delete_liability) · Skrivning · tillåt registrering och bekräfta förhandsgranskningen
+- [list_liability_transactions](https://worthtrail.app/sv/mcp/tools/plans/#list_liability_transactions) · Läsning · Agentåtkomst aktiverad och appen upplåst
+- [list_plan_occurrences](https://worthtrail.app/sv/mcp/tools/plans/#list_plan_occurrences) · Läsning · Agentåtkomst aktiverad och appen upplåst
+- [list_recurring_plans](https://worthtrail.app/sv/mcp/tools/plans/#list_recurring_plans) · Läsning · Agentåtkomst aktiverad och appen upplåst
+- [list_term_deposit_events](https://worthtrail.app/sv/mcp/tools/plans/#list_term_deposit_events) · Läsning · Agentåtkomst aktiverad och appen upplåst
+- [list_term_deposits](https://worthtrail.app/sv/mcp/tools/plans/#list_term_deposits) · Läsning · Agentåtkomst aktiverad och appen upplåst
+- [open_term_deposit](https://worthtrail.app/sv/mcp/tools/plans/#open_term_deposit) · Skrivning · tillåt registrering och bekräfta förhandsgranskningen
+- [record_liability_increase](https://worthtrail.app/sv/mcp/tools/plans/#record_liability_increase) · Skrivning · tillåt registrering och bekräfta förhandsgranskningen
+- [record_liability_repayment](https://worthtrail.app/sv/mcp/tools/plans/#record_liability_repayment) · Skrivning · tillåt registrering och bekräfta förhandsgranskningen
+- [save_investment_plan](https://worthtrail.app/sv/mcp/tools/plans/#save_investment_plan) · Skrivning · tillåt registrering och bekräfta förhandsgranskningen
+- [save_repayment_plan](https://worthtrail.app/sv/mcp/tools/plans/#save_repayment_plan) · Skrivning · tillåt registrering och bekräfta förhandsgranskningen
+- [set_liability_balance](https://worthtrail.app/sv/mcp/tools/plans/#set_liability_balance) · Skrivning · tillåt registrering och bekräfta förhandsgranskningen
+- [set_plan_state](https://worthtrail.app/sv/mcp/tools/plans/#set_plan_state) · Skrivning · tillåt registrering och bekräfta förhandsgranskningen
+- [settle_term_deposit](https://worthtrail.app/sv/mcp/tools/plans/#settle_term_deposit) · Skrivning · tillåt registrering och bekräfta förhandsgranskningen
+- [update_liability](https://worthtrail.app/sv/mcp/tools/plans/#update_liability) · Skrivning · tillåt registrering och bekräfta förhandsgranskningen
 
 ### [Optionskontrakt och avveckling](https://worthtrail.app/sv/mcp/tools/options/)
 
-- [add_option_position](https://worthtrail.app/sv/mcp/tools/options/#add_option_position) · Skrivning · tillåt registrering och bekräfta förhandsvisningen
-- [record_option_assignment](https://worthtrail.app/sv/mcp/tools/options/#record_option_assignment) · Skrivning · tillåt registrering och bekräfta förhandsvisningen
-- [record_option_expiration](https://worthtrail.app/sv/mcp/tools/options/#record_option_expiration) · Skrivning · tillåt registrering och bekräfta förhandsvisningen
-- [search_option_chain](https://worthtrail.app/sv/mcp/tools/options/#search_option_chain) · Läsning · aktivera agentåtkomst och lås upp appen
+- [add_option_position](https://worthtrail.app/sv/mcp/tools/options/#add_option_position) · Skrivning · tillåt registrering och bekräfta förhandsgranskningen
+- [record_option_assignment](https://worthtrail.app/sv/mcp/tools/options/#record_option_assignment) · Skrivning · tillåt registrering och bekräfta förhandsgranskningen
+- [record_option_expiration](https://worthtrail.app/sv/mcp/tools/options/#record_option_expiration) · Skrivning · tillåt registrering och bekräfta förhandsgranskningen
+- [search_option_chain](https://worthtrail.app/sv/mcp/tools/options/#search_option_chain) · Läsning · Agentåtkomst aktiverad och appen upplåst
 
-### [Agentens ändringar och säkerhetskopior](https://worthtrail.app/sv/mcp/tools/access/)
+### [Agentändringar och säkerhetskopior](https://worthtrail.app/sv/mcp/tools/access/)
 
-- [get_backup_status](https://worthtrail.app/sv/mcp/tools/access/#get_backup_status) · Läsning · aktivera agentåtkomst och lås upp appen
-- [list_agent_changes](https://worthtrail.app/sv/mcp/tools/access/#list_agent_changes) · Läsning · aktivera agentåtkomst och lås upp appen
-- [undo_agent_change](https://worthtrail.app/sv/mcp/tools/access/#undo_agent_change) · Skrivning · tillåt registrering och bekräfta förhandsvisningen
-- [upload_backup](https://worthtrail.app/sv/mcp/tools/access/#upload_backup) · Skrivning · tillåt registrering och bekräfta förhandsvisningen
+- [get_backup_status](https://worthtrail.app/sv/mcp/tools/access/#get_backup_status) · Läsning · Agentåtkomst aktiverad och appen upplåst
+- [list_agent_changes](https://worthtrail.app/sv/mcp/tools/access/#list_agent_changes) · Läsning · Agentåtkomst aktiverad och appen upplåst
+- [undo_agent_change](https://worthtrail.app/sv/mcp/tools/access/#undo_agent_change) · Skrivning · tillåt registrering och bekräfta förhandsgranskningen
+- [upload_backup](https://worthtrail.app/sv/mcp/tools/access/#upload_backup) · Skrivning · tillåt registrering och bekräfta förhandsgranskningen

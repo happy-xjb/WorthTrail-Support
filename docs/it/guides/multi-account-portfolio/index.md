@@ -1,37 +1,37 @@
 [HTML](https://worthtrail.app/it/guides/multi-account-portfolio/)
 
-# Seguire posizioni, liquidità e debiti su più conti
+# Tieni d’occhio le posizioni presso più broker insieme a liquidità e debiti
 
-Puoi monitorare insieme diversi broker, una piattaforma di fondi, depositi e un mutuo senza collegare nessuno di questi conti. I tag dell'account preservano l'appartenenza di ciascuna posizione. Le quotazioni di mercato e i tassi FX valutano le posizioni di investimento registrate.
+Puoi monitorare diversi broker, una piattaforma fondi, depositi a termine e un mutuo in un unico posto senza collegare alcun conto. Le etichette conto mantengono la provenienza di ogni posizione, mentre quotazioni di mercato e tassi di cambio valorizzano i tuoi asset.
 
-## Configura una visualizzazione dell'account
+## Imposta una vista per conto
 
-- Crea un gruppo di tag per i conti e un tag per ciascuna piattaforma di intermediazione, banca o fondo. Registrare ogni saldo di partecipazione e regolamento una volta. Aggiungi le passività separatamente.
-- Contrassegna posizioni e contanti con il conto corrispondente. Se lo stesso ETF viene mantenuto presso due broker con costi diversi, mantieni due posizioni contrassegnate. In MCP, controlla le corrispondenze esistenti prima di scegliere di consentire un simbolo duplicato.
-- Scegli la valuta dei tuoi rapporti. Esamina attività e passività nella panoramica, quindi confronta i gruppi di conti. I trasferimenti tra i tuoi conti di cassa monitorati possono essere registrati come un trasferimento collegato.
+- Crea un gruppo di etichette per i conti e un’etichetta per ogni broker, banca o piattaforma fondi. Registra una sola volta ogni posizione e conto in contanti, e aggiungi i debiti separatamente.
+- Etichetta posizioni e liquidità con il relativo conto. Se detieni lo stesso ETF presso due broker con costi di carico diversi, mantieni due posizioni etichettate separatamente. In MCP, verifica prima le corrispondenze esistenti prima di consentire un simbolo duplicato.
+- Scegli la valuta di reportistica. Esamina attività e passività nella panoramica e confronta poi i gruppi di conti. I trasferimenti tra i tuoi conti in contanti tracciati possono essere registrati come un unico trasferimento collegato.
 
 ## Esempio con due broker
 
-Posiziona un fondo USD ETF e il suo saldo USD sotto il Broker A. Tagga un fondo CNY e la sua liquidità sotto il Broker B. Il portafoglio valuta entrambi nella tua valuta di base. Aggiungi il tuo deposito e il prestito in sospeso per visualizzare il patrimonio netto della famiglia. Utilizza `list_tags` e `get_allocation` con il gruppo di tag del conto per leggere le attività, le passività e il valore netto di ciascun gruppo.
+Assegna un ETF in USD e il relativo conto in contanti USD al Broker A, poi etichetta un fondo in CNY e la sua liquidità sotto Broker B. Il portafoglio valorizza entrambi nella tua valuta base. Aggiungi il deposito a termine e il residuo di un finanziamento per vedere il patrimonio netto familiare. Usa `list_tags` e `get_allocation` con il gruppo di etichette conto per leggere attività, passività e valore netto di ciascun gruppo.
 
 ## Domande frequenti
 
-### Le nuove operazioni del mio broker verranno visualizzate automaticamente?
+### Le nuove operazioni del mio broker appariranno automaticamente?
 
-Registra o importa le transazioni. Gli aggiornamenti automatici dei prezzi modificano le valutazioni. La sincronizzazione privata iCloud opzionale trasporta i tuoi dati WorthTrail su tutti i tuoi dispositivi.
+Le operazioni le registri o importi tu; gli aggiornamenti automatici dei prezzi aggiornano le valutazioni. La sincronizzazione privata opzionale via iCloud mantiene allineati i tuoi dati WorthTrail su tutti i tuoi dispositivi.
 
-### Esiste uno strumento separato per la connessione del conto di intermediazione?
+### Esiste uno strumento separato per collegare un conto titoli?
 
-Utilizza i tag dei conti e gli ID delle partecipazioni e dei conti in contanti. MCP può elencarli e la loro assegnazione. Non accede ai broker.
+Usa le etichette conto e gli ID di posizioni e conti in contanti. MCP può elencare questi dati e la loro ripartizione, ma non effettua mai l’accesso ai broker.
 
 Verificato con WorthTrail 1.4.69 per iOS/iPadOS 17+ e macOS 14+.
 
 ## Guide correlate
 
-- [Capire come cambiano le posizioni e il rendimento](https://worthtrail.app/it/guides/investment-performance/)
-- [Tenere un registro degli investimenti senza collegare la banca](https://worthtrail.app/it/guides/no-bank-login-net-worth-tracker/)
-- [Registrare operazioni su azioni e fondi con un assistente IA](https://worthtrail.app/it/guides/ai-investment-tracker/)
-- [Portafoglio, rendimento e istantanee](https://worthtrail.app/it/mcp/tools/portfolio/)
+- [Capisci cosa ha fatto cambiare le tue posizioni e i tuoi rendimenti](https://worthtrail.app/it/guides/investment-performance/)
+- [Tieni un diario personale degli investimenti senza collegare la banca](https://worthtrail.app/it/guides/no-bank-login-net-worth-tracker/)
+- [Registra operazioni su azioni e fondi con un assistente IA](https://worthtrail.app/it/guides/ai-investment-tracker/)
+- [Portafoglio, rendimento e snapshot](https://worthtrail.app/it/mcp/tools/portfolio/)
 
 [Scarica su App Store](https://apps.apple.com/app/id6777620163)
 

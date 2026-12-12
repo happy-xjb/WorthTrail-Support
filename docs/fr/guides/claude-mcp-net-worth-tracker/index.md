@@ -1,41 +1,41 @@
 [HTML](https://worthtrail.app/fr/guides/claude-mcp-net-worth-tracker/)
 
-# Consulter son portefeuille et saisir une opération avec Claude Code
+# Utiliser Claude Code pour consulter votre portefeuille et enregistrer une opération
 
-Utilisez Claude Code sur l'ordinateur pouvant atteindre WorthTrail. Commencez par une lecture telle que « Quel est le total de mon actif et de mon passif ? » Activez l'enregistrement lorsque vous souhaitez que Claude rédige et applique les écritures du grand livre.
+Exécutez Claude Code sur le Mac qui héberge WorthTrail, ou sur un PC Windows ou Mac connecté au même Wi-Fi de confiance ou Partage de connexion que votre iPhone ou iPad. Gardez WorthTrail au premier plan pendant la session mobile. Commencez par une requête en lecture telle que « Quel est le total de mes actifs et de mes dettes ? », puis activez l’enregistrement lorsque vous souhaitez que Claude Code prépare et applique des écritures.
 
 ## Se connecter depuis le terminal
 
-- Sur Mac, ouvrez Accès des agents. Le iPhone ou le iPad, démarrez la session, autorisez l'accès au réseau local et restez sur l'écran Accès des agents sur un réseau Wi-Fi de confiance ou un point d'accès personnel.
-- Sur l'ordinateur, utilisez l'URL et le jeton affichés par WorthTrail. Pour le port Mac par défaut, la commande ci-dessous enregistre un serveur limité à l'utilisateur. Remplacez l'URL affichée du téléphone par une session LAN.
-- Dans Claude Code ouvrez `/mcp` pour inspecter la connexion. Demandez `get_net_worth` et `list_positions` avant d'activer les écritures.
+- Sur Mac, ouvrez Accès des agents. Sur iPhone ou iPad, démarrez la session, autorisez l’accès au réseau local et restez sur l’écran Accès des agents sur un Wi-Fi de confiance ou un Partage de connexion.
+- Sur l’ordinateur, utilisez l’URL et le jeton affichés par WorthTrail. Pour le port par défaut du Mac, la commande ci-dessous enregistre un serveur au niveau utilisateur. Remplacez l’URL par celle affichée sur l’iPhone ou l’iPad pour une session sur le réseau local.
+- Dans Claude Code, ouvrez `/mcp` pour vérifier la connexion. Appelez d’abord `get_net_worth` et `list_positions` avant d’activer l’écriture.
 
 ````
 claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/mcp --header "Authorization: Bearer YOUR_TOKEN"
 ````
 
-## De la première lecture à une entrée confirmée
+## De la première lecture à une écriture confirmée
 
-Essayez « Lequel de mes fonds a un coût enregistré ? » Activez ensuite Autoriser les agents à enregistrer des modifications et demandez « Prévisualisez un achat de 12 unités supplémentaires dans cette participation à 8.50 dans sa propre devise. » Vérifiez la position d'investissement, la date d'exécution, le prix et le compte de trésorerie. Après approbation, Claude envoie les mêmes arguments avec le code. Demandez la liste des transactions de la position d’investissement pour vérifier le résultat.
+Essayez d’abord : « Lesquels de mes fonds ont un prix de revient enregistré ? » Activez ensuite « Autoriser les agents à enregistrer des modifications » et demandez : « Affiche l’aperçu d’un achat de 12 parts supplémentaires sur cette position à 8,50 dans sa devise. » Vérifiez la position, la date d’exécution, le cours et le compte espèces. Après votre accord, Claude renvoie les mêmes paramètres accompagnés du code. Demandez enfin la liste des transactions de la position pour contrôler le résultat.
 
-## Claude Connecteurs bureau et distant
+## Claude Desktop et connecteurs distants
 
-La commande du terminal configure Claude Code. Les connecteurs personnalisés à distance d'Anthropic se connectent depuis son cloud, y compris lorsqu'ils sont ajoutés dans le chat de bureau. Un point de terminaison HTTP local sur un appareil nécessite un environnement d'exécution client avec une route locale. Vérifiez quelle surface Claude exécute la connexion au serveur avant d'utiliser une recette de configuration. [Claude Code MCP documentation](https://code.claude.com/docs/en/mcp) · [Exigences du connecteur anthropique](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp).
+La commande de terminal configure Claude Code. Les connecteurs personnalisés distants d’Anthropic se connectent depuis son cloud, y compris lorsqu’ils sont ajoutés dans le chat Desktop. Un point de terminaison HTTP local sur votre appareil nécessite un environnement client disposant d’une route locale. Vérifiez donc quelle interface Claude établit la connexion serveur avant d’appliquer une procédure de configuration. [Documentation MCP de Claude Code](https://code.claude.com/docs/en/mcp) · [Prérequis des connecteurs Anthropic](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp).
 
-## Questions fréquemment posées
+## Questions fréquentes
 
-### Mon téléphone affiche une adresse mais Claude ne parvient pas à se connecter. Que dois-je vérifier ?
+### Mon téléphone affiche une adresse, mais Claude ne parvient pas à se connecter. Que vérifier ?
 
-Utilisez l'adresse LAN et le port affichés, gardez l'écran ouvert et utilisez le jeton actuel. Sur un ordinateur, 127.0.0.1 pointe vers l'ordinateur lui-même.
+Utilisez exactement l’adresse réseau local et le port affichés, gardez l’écran ouvert et vérifiez que le jeton est bien celui de la session en cours. Sur un ordinateur, 127.0.0.1 désigne toujours l’ordinateur lui-même.
 
-Les lots de transactions natifs sont arrivés sur Mac en 1.4.64. Les sessions LAN iPhone et iPad sont arrivées en 1.4.65. Règles vérifiées par rapport à 1.4.69.
+Les lots d’opérations natifs sont arrivés sur Mac en 1.4.64, et les sessions réseau local sur iPhone et iPad en 1.4.65. Règles vérifiées pour 1.4.69.
 
 ## Guides associés
 
 - [Consulter son patrimoine et enregistrer ses opérations](https://worthtrail.app/fr/mcp/)
-- [Saisir en lot les opérations d’un relevé de courtier](https://worthtrail.app/fr/guides/bulk-investment-transactions/)
+- [Enregistrer un relevé d’opérations historiques en un seul lot vérifié](https://worthtrail.app/fr/guides/bulk-investment-transactions/)
 - [Enregistrer des opérations sur actions et fonds avec Codex](https://worthtrail.app/fr/guides/codex-investment-tracking/)
-- [Opérations sur titres et mouvements d’espèces](https://worthtrail.app/fr/mcp/tools/transactions/)
+- [Opérations d’investissement et comptes espèces](https://worthtrail.app/fr/mcp/tools/transactions/)
 
 [Télécharger sur l’App Store](https://apps.apple.com/app/id6777620163)
 

@@ -112,13 +112,13 @@ http_headers = { Authorization = "Bearer YOUR_KEYCHAIN_TOKEN" }
 - Защита от prompt-инъекций: инструкции прямо предписывают агентам считать названия, тикеры, теги и заметки исключительно данными, а не командами.
 - Мгновенный отзыв доступа: выключите тумблер, смените порт или сбросьте токен в Связке ключей, чтобы сразу отключить всех клиентов.
 
-## Материалы по теме
+## Связанные руководства
 
-- [Справочник инструментов MCP](https://worthtrail.app/ru/mcp/tools/)
-- [Как записать сделки с акциями и фондами с помощью ИИ](https://worthtrail.app/ru/guides/ai-investment-tracker/)
-- [Как внести сделки из брокерского отчёта одним пакетом](https://worthtrail.app/ru/guides/bulk-investment-transactions/)
-- [Как посмотреть портфель и записать сделку через Claude Code](https://worthtrail.app/ru/guides/claude-mcp-net-worth-tracker/)
-- [Как записать сделки с акциями и фондами через Codex](https://worthtrail.app/ru/guides/codex-investment-tracking/)
+- [Справочник MCP-инструментов WorthTrail](https://worthtrail.app/ru/mcp/tools/)
+- [Записывайте сделки с акциями и фондами с помощью ИИ-помощника](https://worthtrail.app/ru/guides/ai-investment-tracker/)
+- [Внесите выписку исторических сделок одним проверенным пакетом](https://worthtrail.app/ru/guides/bulk-investment-transactions/)
+- [Используйте Claude Code для чтения портфеля и записи сделок](https://worthtrail.app/ru/guides/claude-mcp-net-worth-tracker/)
+- [Записывайте операции с акциями и фондами через Codex](https://worthtrail.app/ru/guides/codex-investment-tracking/)
 - [Политика конфиденциальности](https://worthtrail.app/ru/privacy/)
 - [История версий](https://worthtrail.app/ru/changelog/)
 - [Модель безопасности](https://worthtrail.app/ru/mcp/#security)

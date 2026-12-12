@@ -11,7 +11,7 @@ Mit Schreibzugriff kann der Assistent Käufe und Verkäufe von Aktien und Fonds 
 
 Die Client-Anwendung interpretiert Ihre Wörter und extrahiert Zeilen aus Screenshots oder Dateien, sofern sie das Format unterstützt. MCP erhält strukturierte Nummern, Daten und Bestands-IDs. Der Mac akzeptiert Loopback-Verbindungen. Ein Computer in der Nähe kann iPhone oder iPad (1.4.65+) über vertrauenswürdiges WLAN oder einen persönlichen Hotspot erreichen, während der Agent-Zugriff-Bildschirm geöffnet ist. Claude Code und lokale Codex unterstützen HTTP mit einem Bearer-Token. In der Cloud gehostete Claude-Remote-Connectoren können diesen privaten Endpunkt nicht direkt erreichen.
 
-Das Hauptbuch wird auf Ihrem Gerät mit optionaler privater iCloud-Synchronisierung gespeichert. Ihr Kunde kann Ergebnisse an seinen Modellanbieter weitergeben. Der kostenlose Plan beinhaltet MCP für bis zu zehn Vermögenswerte, Geldkonten und Verbindlichkeiten zusammen. Erfordert iOS/iPadOS 17+ oder macOS 14+. [Durchsuchen Sie die Werkzeugreferenz](https://worthtrail.app/de/mcp/tools/).
+Das Hauptbuch wird auf Ihrem Gerät mit optionaler privater iCloud-Synchronisierung gespeichert. Ihr Kunde kann Ergebnisse an seinen Modellanbieter weitergeben. Der kostenlose Plan beinhaltet MCP für bis zu zehn Vermögenswerte, Verrechnungskonten und Verbindlichkeiten zusammen. Erfordert iOS/iPadOS 17+ oder macOS 14+. [Durchsuchen Sie die Werkzeugreferenz](https://worthtrail.app/de/mcp/tools/).
 
 ## Von der Handelsbestätigung bis zum Transaktionsprotokoll
 
@@ -114,11 +114,11 @@ Vier Schutzmechanismen
 
 ## Weiterführende Anleitungen
 
-- [MCP-Werkzeugreferenz](https://worthtrail.app/de/mcp/tools/)
-- [Aktien- und Fondsgeschäfte mit einem KI-Assistenten erfassen](https://worthtrail.app/de/guides/ai-investment-tracker/)
-- [Historische Wertpapiergeschäfte aus einer Abrechnung gesammelt erfassen](https://worthtrail.app/de/guides/bulk-investment-transactions/)
-- [Portfolio mit Claude Code abfragen und Geschäfte erfassen](https://worthtrail.app/de/guides/claude-mcp-net-worth-tracker/)
-- [Aktien- und Fondsgeschäfte mit Codex erfassen](https://worthtrail.app/de/guides/codex-investment-tracking/)
+- [WorthTrail MCP-Tool-Referenz](https://worthtrail.app/de/mcp/tools/)
+- [Aktien- und Fondskäufe mit einem KI-Assistenten erfassen](https://worthtrail.app/de/guides/ai-investment-tracker/)
+- [Historische Abrechnungen in einem geprüften Stapel erfassen](https://worthtrail.app/de/guides/bulk-investment-transactions/)
+- [Mit Claude Code das Portfolio abfragen und Transaktionen erfassen](https://worthtrail.app/de/guides/claude-mcp-net-worth-tracker/)
+- [Aktien- und Fondstransaktionen mit Codex erfassen](https://worthtrail.app/de/guides/codex-investment-tracking/)
 - [Datenschutzrichtlinie](https://worthtrail.app/de/privacy/)
 - [Versionsverlauf](https://worthtrail.app/de/changelog/)
 - [Sicherheitsmodell](https://worthtrail.app/de/mcp/#security)

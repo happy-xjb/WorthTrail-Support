@@ -6,15 +6,15 @@
 
 ## Руководства по темам
 
-- [Как записать сделки с акциями и фондами с помощью ИИ](https://worthtrail.app/ru/guides/ai-investment-tracker/)
-- [Как внести сделки из брокерского отчёта одним пакетом](https://worthtrail.app/ru/guides/bulk-investment-transactions/)
-- [Как учитывать позиции, деньги и долги на разных счетах](https://worthtrail.app/ru/guides/multi-account-portfolio/)
-- [Как оценить изменение позиций и доходности](https://worthtrail.app/ru/guides/investment-performance/)
-- [Как посмотреть портфель и записать сделку через Claude Code](https://worthtrail.app/ru/guides/claude-mcp-net-worth-tracker/)
-- [Как записать сделки с акциями и фондами через Codex](https://worthtrail.app/ru/guides/codex-investment-tracking/)
-- [Как вести учёт инвестиций без подключения к банку](https://worthtrail.app/ru/guides/no-bank-login-net-worth-tracker/)
+- [Записывайте сделки с акциями и фондами с помощью ИИ-помощника](https://worthtrail.app/ru/guides/ai-investment-tracker/)
+- [Внесите выписку исторических сделок одним проверенным пакетом](https://worthtrail.app/ru/guides/bulk-investment-transactions/)
+- [Отслеживайте активы у разных брокеров вместе с деньгами и долгами](https://worthtrail.app/ru/guides/multi-account-portfolio/)
+- [Понимайте, что именно повлияло на ваши позиции и доходность](https://worthtrail.app/ru/guides/investment-performance/)
+- [Используйте Claude Code для чтения портфеля и записи сделок](https://worthtrail.app/ru/guides/claude-mcp-net-worth-tracker/)
+- [Записывайте операции с акциями и фондами через Codex](https://worthtrail.app/ru/guides/codex-investment-tracking/)
+- [Ведите личный инвестиционный журнал без подключения к банку](https://worthtrail.app/ru/guides/no-bank-login-net-worth-tracker/)
 
-## Материалы по теме
+## Связанные руководства
 
 - [Просмотр активов и учёт инвестиционных сделок](https://worthtrail.app/ru/mcp/)
 - [Частые вопросы](https://worthtrail.app/ru/faq/)
@@ -24,4 +24,4 @@
 
 [Скачать в App Store](https://apps.apple.com/app/id6777620163)
 
-Обновлено 2026-12-11
+Обновлено 2026-12-12

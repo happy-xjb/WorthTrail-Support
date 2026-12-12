@@ -1,36 +1,36 @@
 [HTML](https://worthtrail.app/fr/guides/multi-account-portfolio/)
 
-# Suivre ses positions, ses liquidités et ses dettes sur plusieurs comptes
+# Regrouper vos positions chez plusieurs courtiers avec vos liquidités et dettes
 
-Vous pouvez suivre plusieurs courtiers, une plateforme de fonds, des dépôts et une hypothèque ensemble sans connecter aucun de ces comptes. Les balises de compte préservent l’endroit où chaque position appartient. Les cotations du marché et les taux FX valorisent les positions d'investissement que vous enregistrez.
+Suivez plusieurs courtiers, une plateforme de fonds, des dépôts à terme et un prêt immobilier au même endroit sans connecter aucun compte bancaire. Les étiquettes de compte conservent l’appartenance de chaque ligne, tandis que les cours de marché et taux de change valorisent automatiquement vos avoirs.
 
-## Configurer une vue de compte
+## Mettre en place une vue par compte
 
-- Créez un groupe de balises pour les comptes et une balise pour chaque plateforme de courtage, banque ou fonds. Enregistrez chaque solde de détention et de règlement une fois. Ajoutez les passifs séparément.
-- Marquez les positions et les espèces avec le compte correspondant. Si le même ETF est détenu chez deux courtiers avec des coûts différents, conservez deux positions étiquetées. Dans MCP, vérifiez les correspondances existantes avant de choisir d'autoriser un symbole en double.
-- Choisissez votre devise de reporting. Examinez les actifs et les passifs dans l’aperçu, puis comparez les groupes de comptes. Les transferts entre vos comptes de trésorerie suivis peuvent être enregistrés comme un seul transfert lié.
+- Créez un groupe d’étiquettes pour vos comptes et une étiquette par courtier, banque ou plateforme de fonds. Enregistrez chaque position et chaque compte espèces une seule fois, puis ajoutez vos passifs séparément.
+- Attribuez à chaque position et compte espèces l’étiquette correspondante. Si vous détenez le même ETF chez deux courtiers avec des prix de revient différents, conservez deux positions étiquetées distinctes. Avec MCP, vérifiez toujours les correspondances existantes avant d’autoriser un symbole en double.
+- Choisissez votre devise de référence. Consultez actifs et passifs dans la vue d’ensemble, puis comparez chaque groupe de comptes. Les virements entre vos comptes espèces suivis peuvent être enregistrés en un seul transfert lié.
 
 ## Exemple avec deux courtiers
 
-Placez un USD ETF et son solde USD sous le courtier A. Marquez un fonds CNY et ses liquidités sous le courtier B. Le portefeuille valorise les deux dans votre devise de base. Ajoutez votre dépôt et votre prêt impayé pour voir la valeur nette du ménage. Utilisez `list_tags` et `get_allocation` avec le groupe de balises de compte pour lire les actifs, les passifs et la valeur nette de chaque groupe.
+Associez un ETF en USD et son compte espèces USD au Courtier A, puis étiquetez un fonds en CNY et son solde espèces sous Courtier B. Le portefeuille valorise les deux dans votre devise de référence. Ajoutez votre dépôt à terme et le capital restant dû d’un emprunt pour obtenir le patrimoine net du foyer. Utilisez `list_tags` et `get_allocation` avec le groupe d’étiquettes de comptes pour consulter les actifs, passifs et la valeur nette de chaque groupe.
 
-## Questions fréquemment posées
+## Questions fréquentes
 
-### Les nouvelles transactions de mon courtier apparaîtront-elles automatiquement ?
+### Les nouvelles opérations de mon courtier apparaissent-elles automatiquement ?
 
-Vous enregistrez ou importez les transactions. Les mises à jour automatiques des prix modifient les évaluations. La synchronisation privée iCloud facultative transporte vos données WorthTrail sur vos appareils.
+Vous saisissez ou importez vous-même vos opérations ; la mise à jour automatique des cours actualise ensuite les valorisations. La synchronisation iCloud privée (optionnelle) réplique vos données WorthTrail sur tous vos appareils.
 
-### Existe-t-il un outil distinct de connexion au compte de courtage ?
+### Existe-t-il un outil dédié pour connecter un compte-titres ?
 
-Utilisez les balises de compte et les identifiants des avoirs et des comptes de trésorerie. MCP peut les lister et leur attribution. Il ne se connecte pas aux courtiers.
+Appuyez-vous sur les étiquettes de compte et les identifiants de vos positions et comptes espèces. MCP peut lister ces éléments et leur répartition, mais ne se connecte jamais à vos courtiers.
 
 Vérifié avec WorthTrail 1.4.69 pour iOS/iPadOS 17+ et macOS 14+.
 
 ## Guides associés
 
-- [Comprendre l’évolution des positions et du rendement](https://worthtrail.app/fr/guides/investment-performance/)
-- [Tenir un registre de placements sans connecter sa banque](https://worthtrail.app/fr/guides/no-bank-login-net-worth-tracker/)
-- [Enregistrer des opérations sur actions et fonds avec un assistant IA](https://worthtrail.app/fr/guides/ai-investment-tracker/)
+- [Comprendre ce qui a fait évoluer vos positions et vos rendements](https://worthtrail.app/fr/guides/investment-performance/)
+- [Tenir un journal d’investissement personnel sans relier sa banque](https://worthtrail.app/fr/guides/no-bank-login-net-worth-tracker/)
+- [Enregistrer vos achats et ventes d’actions et de fonds avec un assistant IA](https://worthtrail.app/fr/guides/ai-investment-tracker/)
 - [Portefeuille, performances et instantanés](https://worthtrail.app/fr/mcp/tools/portfolio/)
 
 [Télécharger sur l’App Store](https://apps.apple.com/app/id6777620163)

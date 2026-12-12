@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Enregistrer ses placements avec Codex | WorthTrail</title>
-  <meta name="description" content="Configurez une connexion locale Codex MCP, vérifiez votre portefeuille et examinez une transaction de fonds historique avant qu&#x27;elle ne soit enregistrée.">
+  <title>Connecter Codex à un journal d’investissement via MCP | WorthTrail</title>
+  <meta name="description" content="Configurez une connexion MCP locale pour Codex, consultez votre portefeuille et vérifiez un rachat de fonds historique avant son enregistrement.">
   <link rel="canonical" href="https://worthtrail.app/fr/guides/codex-investment-tracking/">
   <link rel="alternate" hreflang="en" href="https://worthtrail.app/guides/codex-investment-tracking/">
   <link rel="alternate" hreflang="zh-Hans" href="https://worthtrail.app/zh/guides/codex-investment-tracking/">
@@ -32,8 +32,8 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="WorthTrail">
   <meta property="og:locale" content="fr_FR">
-  <meta property="og:title" content="Enregistrer ses placements avec Codex | WorthTrail">
-  <meta property="og:description" content="Configurez une connexion locale Codex MCP, vérifiez votre portefeuille et examinez une transaction de fonds historique avant qu&#x27;elle ne soit enregistrée.">
+  <meta property="og:title" content="Connecter Codex à un journal d’investissement via MCP | WorthTrail">
+  <meta property="og:description" content="Configurez une connexion MCP locale pour Codex, consultez votre portefeuille et vérifiez un rachat de fonds historique avant son enregistrement.">
   <meta property="og:url" content="https://worthtrail.app/fr/guides/codex-investment-tracking/">
   <meta property="og:image" content="https://worthtrail.app/assets/share.png">
   <meta property="og:image:type" content="image/png">
@@ -41,8 +41,8 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="WorthTrail">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Enregistrer ses placements avec Codex | WorthTrail">
-  <meta name="twitter:description" content="Configurez une connexion locale Codex MCP, vérifiez votre portefeuille et examinez une transaction de fonds historique avant qu&#x27;elle ne soit enregistrée.">
+  <meta name="twitter:title" content="Connecter Codex à un journal d’investissement via MCP | WorthTrail">
+  <meta name="twitter:description" content="Configurez une connexion MCP locale pour Codex, consultez votre portefeuille et vérifiez un rachat de fonds historique avant son enregistrement.">
   <meta name="twitter:image" content="https://worthtrail.app/assets/share.png">
   <meta name="twitter:image:alt" content="WorthTrail">
   <link rel="stylesheet" href="/assets/style.css">
@@ -52,7 +52,7 @@
     {
       "@type": "TechArticle",
       "headline": "Enregistrer des opérations sur actions et fonds avec Codex",
-      "description": "Configurez une connexion locale Codex MCP, vérifiez votre portefeuille et examinez une transaction de fonds historique avant qu'elle ne soit enregistrée.",
+      "description": "Configurez une connexion MCP locale pour Codex, consultez votre portefeuille et vérifiez un rachat de fonds historique avant son enregistrement.",
       "inLanguage": "fr",
       "@id": "https://worthtrail.app/fr/guides/codex-investment-tracking/#article",
       "mainEntityOfPage": {
@@ -72,25 +72,25 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "La connexion Codex lui donne-t-elle une autorité commerciale ?",
+          "name": "Connecter Codex lui donne-t-il le droit de passer des ordres ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Il peut interroger et, avec l'enregistrement activé, mettre à jour votre grand livre WorthTrail. Le service ne détient aucune information d'identification en matière de courtage."
+            "text": "Il peut consulter votre journal WorthTrail et, si l’enregistrement est activé, le mettre à jour. Le service ne détient aucun identifiant de courtage."
           }
         },
         {
           "@type": "Question",
-          "name": "Pourquoi un appel confirmé a-t-il expiré ?",
+          "name": "Pourquoi un appel de confirmation a-t-il expiré ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Vérifiez la session et le jeton en cours. Demandez un nouvel aperçu, examinez à nouveau les lignes et envoyez le nouveau code avec des arguments inchangés."
+            "text": "Vérifiez la session active et le jeton en cours. Demandez un nouvel aperçu, contrôlez de nouveau les lignes puis renvoyez le nouveau code avec des paramètres identiques."
           }
         }
       ],
       "@id": "https://worthtrail.app/fr/guides/codex-investment-tracking/#page",
       "url": "https://worthtrail.app/fr/guides/codex-investment-tracking/",
-      "name": "Enregistrer ses placements avec Codex | WorthTrail",
-      "description": "Configurez une connexion locale Codex MCP, vérifiez votre portefeuille et examinez une transaction de fonds historique avant qu'elle ne soit enregistrée.",
+      "name": "Connecter Codex à un journal d’investissement via MCP | WorthTrail",
+      "description": "Configurez une connexion MCP locale pour Codex, consultez votre portefeuille et vérifiez un rachat de fonds historique avant son enregistrement.",
       "inLanguage": "fr",
       "isPartOf": {
         "@id": "https://worthtrail.app/#website"
@@ -211,12 +211,12 @@
 <main>
   <header class="hero"><div class="hero-compact">
     <h1>Enregistrer des opérations sur actions et fonds avec Codex</h1>
-    <p class="lead">Un client local Codex peut lire WorthTrail sur Streamable HTTP et préparer les entrées de transaction. Utilisez un ordinateur ayant accès au point de terminaison de bouclage Mac ou à la session de réseau privé active du iPhone ou du iPad.</p>
+    <p class="lead">Un client Codex local peut lire WorthTrail via Streamable HTTP et préparer vos écritures de transactions. Utilisez un ordinateur ayant accès au point de terminaison loopback du Mac ou à la session réseau local active de votre iPhone ou iPad.</p>
   </div></header>
-  <div class="page-sections container-narrow"><section><h2>Configurez Codex sur votre ordinateur</h2><ol><li>Ouvrez Accès des agents dans WorthTrail. Copiez le point de terminaison et placez son jeton dans la variable d'environnement <code>WORTHTRAIL_MCP_TOKEN</code> disponible pour votre processus Codex.</li><li>Ajoutez ce qui suit à votre configuration utilisateur Codex (<code>~/.codex/config.toml</code>). Pour un iPhone ou iPad, utilisez son adresse affichée au lieu de localhost. Conservez les informations d'identification sur votre ordinateur.</li><li>Ouvrez une session Codex locale et cochez <code>codex mcp list</code>. Demandez-lui de lister les positions et leurs devises avant d'enregistrer quoi que ce soit.</li></ol><pre><code>[mcp_servers.worthtrail]
+  <div class="page-sections container-narrow"><section><h2>Configurer Codex sur votre ordinateur</h2><ol><li>Ouvrez Accès des agents dans WorthTrail. Copiez le point de terminaison et placez le jeton dans la variable d’environnement <code>WORTHTRAIL_MCP_TOKEN</code> accessible à votre processus Codex.</li><li>Ajoutez le bloc suivant à votre configuration utilisateur Codex (<code>~/.codex/config.toml</code>). Pour un iPhone ou un iPad, remplacez localhost par l’adresse affichée sur l’appareil. Conservez vos identifiants uniquement sur votre ordinateur.</li><li>Ouvrez une session Codex locale et vérifiez <code>codex mcp list</code>. Demandez-lui de lister vos positions et leurs devises avant d’enregistrer quoi que ce soit.</li></ol><pre><code>[mcp_servers.worthtrail]
 url = "http://127.0.0.1:47821/mcp"
 bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"</code></pre></section>
-<section><h2>Prévisualiser un rachat de fonds</h2><p>Demandez « Faites correspondre ce relevé à mon fonds sous le courtier B. Prévisualisez le rachat de 50 parts à 1.20, frais 0.50, dans la devise du fonds. Codex fournit l'ID correspondant à <code>record_sell</code>. Vérifiez la date d'exécution et les unités restantes. Avec l'enregistrement activé, approuvez l'aperçu et demandez à Codex de vérifier la ligne stockée.</p><p>Pour un fichier de relevé local, accordez à l’application client l’accès uniquement au fichier concerné. Demandez un brouillon de lignes ambiguës avant d'envoyer des appels d'écriture. <a href="https://developers.openai.com/codex/mcp/">Codex MCP configuration</a>.</p></section><section><h2>Questions fréquemment posées</h2><div class="faq-item"><h3>La connexion Codex lui donne-t-elle une autorité commerciale ?</h3><p>Il peut interroger et, avec l&#x27;enregistrement activé, mettre à jour votre grand livre WorthTrail. Le service ne détient aucune information d&#x27;identification en matière de courtage.</p></div><div class="faq-item"><h3>Pourquoi un appel confirmé a-t-il expiré ?</h3><p>Vérifiez la session et le jeton en cours. Demandez un nouvel aperçu, examinez à nouveau les lignes et envoyez le nouveau code avec des arguments inchangés.</p></div></section><p class="availability">Les lots de transactions natifs sont arrivés sur Mac en 1.4.64. Les sessions LAN iPhone et iPad sont arrivées en 1.4.65. Règles vérifiées par rapport à 1.4.69.</p><section><h2>Guides associés</h2><ul><li><a href="/fr/mcp/">Consulter son patrimoine et enregistrer ses opérations</a></li><li><a href="/fr/guides/ai-investment-tracker/">Enregistrer des opérations sur actions et fonds avec un assistant IA</a></li><li><a href="/fr/guides/bulk-investment-transactions/">Saisir en lot les opérations d’un relevé de courtier</a></li><li><a href="/fr/mcp/tools/transactions/">Opérations sur titres et mouvements d’espèces</a></li></ul></section>
+<section><h2>Prévisualiser un rachat de fonds</h2><p>Demandez : « Associe ce relevé à mon fonds chez Courtier B. Prévisualise le rachat de 50 parts à 1,20, frais de 0,50, dans la devise du fonds. » Codex transmet l’identifiant correspondant à <code>record_sell</code>. Vérifiez la date d’exécution et les parts restantes. Si l’enregistrement est activé, approuvez l’aperçu puis demandez à Codex de vérifier la ligne enregistrée.</p><p>Pour un fichier de relevé local, n’accordez au client l’accès qu’au fichier concerné et demandez d’abord un brouillon des lignes ambiguës avant tout appel en écriture. <a href="https://developers.openai.com/codex/mcp/">Configuration MCP de Codex</a>.</p></section><section><h2>Questions fréquentes</h2><div class="faq-item"><h3>Connecter Codex lui donne-t-il le droit de passer des ordres ?</h3><p>Il peut consulter votre journal WorthTrail et, si l’enregistrement est activé, le mettre à jour. Le service ne détient aucun identifiant de courtage.</p></div><div class="faq-item"><h3>Pourquoi un appel de confirmation a-t-il expiré ?</h3><p>Vérifiez la session active et le jeton en cours. Demandez un nouvel aperçu, contrôlez de nouveau les lignes puis renvoyez le nouveau code avec des paramètres identiques.</p></div></section><p class="availability">Les lots d’opérations natifs sont arrivés sur Mac en 1.4.64, et les sessions réseau local sur iPhone et iPad en 1.4.65. Règles vérifiées pour 1.4.69.</p><section><h2>Guides associés</h2><ul><li><a href="/fr/mcp/">Consulter son patrimoine et enregistrer ses opérations</a></li><li><a href="/fr/guides/ai-investment-tracker/">Enregistrer vos achats et ventes d’actions et de fonds avec un assistant IA</a></li><li><a href="/fr/guides/bulk-investment-transactions/">Enregistrer un relevé d’opérations historiques en un seul lot vérifié</a></li><li><a href="/fr/mcp/tools/transactions/">Opérations d’investissement et comptes espèces</a></li></ul></section>
     <p class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/app/id6777620163">Télécharger sur l’App Store</a></p>
   </div>
 <p class="page-updated container-narrow">Mis à jour le <time datetime="2026-12-11">2026-12-11</time></p>

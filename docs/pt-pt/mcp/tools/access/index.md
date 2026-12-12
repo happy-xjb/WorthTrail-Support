@@ -1,10 +1,10 @@
 [HTML](https://worthtrail.app/pt-pt/mcp/tools/access/)
 
-# Alterações do agente e cópias de segurança
+# Alterações de agentes e cópias de segurança
 
-Alterações do agente e cópias de segurança. Permissões, parâmetros, resultados e exemplos de chamadas. Verificado para v1.4.69. Consulte as [regras sobre permissões, respostas, erros e novas tentativas](https://worthtrail.app/pt-pt/mcp/tools/#protocol).
+Alterações de agentes e cópias de segurança: permissões, parâmetros, resultados e exemplos de chamada. Verificado para v1.4.69. Consulte as [regras comuns de permissões, respostas, erros e novas tentativas](https://worthtrail.app/pt-pt/mcp/tools/#protocol).
 
-## Ferramentas desta página
+## Ferramentas nesta página
 
 - [`get_backup_status`](https://worthtrail.app/pt-pt/mcp/tools/access/#get_backup_status)
 - [`list_agent_changes`](https://worthtrail.app/pt-pt/mcp/tools/access/#list_agent_changes)
@@ -13,13 +13,13 @@ Alterações do agente e cópias de segurança. Permissões, parâmetros, result
 
 ## `get_backup_status`
 
-Leitura · requer acesso de agentes e a aplicação desbloqueada
+Leitura · Acesso de agentes ativado e aplicação desbloqueada
 
-A resposta contém a disponibilidade iCloud, os carimbos de data e hora de cópia de segurança e o estado de alteração local para a ação de cópia de segurança explícita.
+Devolve a disponibilidade do iCloud, datas das cópias de segurança e estado das alterações locais para cópia manual.
 
-Campos de resultado (conforme aplicável) · `icloud_account` · `icloud_available` · `changed_since_last_upload`
+Campos devolvidos (quando aplicável) · `icloud_account` · `icloud_available` · `changed_since_last_upload`
 
-Esta ferramenta não aceita parâmetros de entrada.
+Sem parâmetros de entrada.
 
 ### Exemplo de chamada · tools/call
 
@@ -32,13 +32,13 @@ Esta ferramenta não aceita parâmetros de entrada.
 
 ## `list_agent_changes`
 
-Leitura · requer acesso de agentes e a aplicação desbloqueada
+Leitura · Acesso de agentes ativado e aplicação desbloqueada
 
-A resposta contém alterações recentes do agente local e a sua elegibilidade para desfazer.
+Lista as alterações locais recentes de agentes e a respetiva elegibilidade para anulação.
 
-Campos de resultado (conforme aplicável) · `changes`
+Campos devolvidos (quando aplicável) · `changes`
 
-| Parâmetro | Tipo e obrigatoriedade | Significado, padrões e restrições |
+| Parâmetro | Tipo e obrigatoriedade | Significado, predefinições e restrições |
 | --- | --- | --- |
 | `limit` | integer Opcional | O predefinido é 20. maximum = 200 / minimum = 1 |
 
@@ -55,13 +55,13 @@ Campos de resultado (conforme aplicável) · `changes`
 
 ## `undo_agent_change`
 
-Escrita · requer autorização para registar alterações e confirmação da pré-visualização
+Escrita · permissão de registo e pré-visualização confirmada
 
-Esta ferramenta mostra uma pré-visualização antes de registar a seguinte alteração: anular uma alteração qualificada. O desfazer em si não cria uma nova entrada de registo reversível.
+Pré-visualiza a anulação de uma alteração elegível. A anulação não cria uma nova entrada reversível no registo.
 
-Campos de resultado (conforme aplicável) · `status` · `preview`
+Campos devolvidos (quando aplicável) · `status` · `preview`
 
-| Parâmetro | Tipo e obrigatoriedade | Significado, padrões e restrições |
+| Parâmetro | Tipo e obrigatoriedade | Significado, predefinições e restrições |
 | --- | --- | --- |
 | `change_id` | string Obrigatório | De list_agent_changes. |
 | `confirmation` | string Opcional | O código da visualização desta ferramenta. Omita-o para obter a visualização. |
@@ -79,13 +79,13 @@ Campos de resultado (conforme aplicável) · `status` · `preview`
 
 ## `upload_backup`
 
-Escrita · requer autorização para registar alterações e confirmação da pré-visualização
+Escrita · permissão de registo e pré-visualização confirmada
 
-Esta ferramenta mostra uma pré-visualização antes de registar a seguinte alteração: enviar um backup para a base de dados iCloud privada. Um backup na nuvem mais recente pode impedir o carregamento.
+Pré-visualiza o envio de uma cópia de segurança para a base de dados privada do iCloud. Uma cópia mais recente na nuvem pode impedir o envio.
 
-Campos de resultado (conforme aplicável) · `status` · `preview` · `change_id` · `can_undo`
+Campos devolvidos (quando aplicável) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parâmetro | Tipo e obrigatoriedade | Significado, padrões e restrições |
+| Parâmetro | Tipo e obrigatoriedade | Significado, predefinições e restrições |
 | --- | --- | --- |
 | `confirmation` | string Opcional | O código da visualização desta ferramenta. Omita-o para obter a visualização. |
 
@@ -100,7 +100,7 @@ Campos de resultado (conforme aplicável) · `status` · `preview` · `change_id
 
 ## Guias relacionados
 
-- [Referência das ferramentas MCP](https://worthtrail.app/pt-pt/mcp/tools/)
+- [Referência de ferramentas MCP WorthTrail](https://worthtrail.app/pt-pt/mcp/tools/)
 - [Consultar o património e registar operações de investimento](https://worthtrail.app/pt-pt/mcp/)
 - [Histórico de versões](https://worthtrail.app/pt-pt/changelog/)
 

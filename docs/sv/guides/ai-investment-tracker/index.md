@@ -2,40 +2,40 @@
 
 # Registrera aktie- och fondaffärer med en AI-assistent
 
-Berätta för en ansluten assistent vad du köpt eller sålt. WorthTrail hittar effekten på din investeringsjournal och ger en förhandsvisning. Du bestämmer om du vill spela in det. Det resulterande innehavet ligger vid sidan av dina kontanter, insättningar och skulder i nettoförmögenhet.
+Berätta för en ansluten assistent vad du har köpt eller sålt. WorthTrail beräknar effekten i din investeringsjournal och visar en förhandsgranskning. Du bestämmer själv om den ska sparas. Det uppdaterade innehavet syns sida vid sida med dina likvidkonton, fasträntekonton och skulder i nettoförmögenheten.
 
-## Börja med handelsbekräftelsen
+## Börja med avräkningsnotan
 
-För ett aktieköp behöver du investeringsposition, handelsdatum och antal aktier. Inkludera fyllnadspriset och provision för att spåra kostnaden. För en värdepappersfond, använd de bekräftade andelarna och handeln NAV på bekräftelsen. Ett belopp som debiteras enbart från din bank kan inkludera en avgift eller täcka en order som fortfarande väntar på tilldelning.
+För ett aktieköp behöver du innehavet, affärsdatumet och antalet aktier. Ta med avslutskurs och courtage för att följa anskaffningsvärdet (GAV). För en fond använder du bekräftat antal andelar och handelskurs (NAV) från bekräftelsen. Ett rent bankuttag kan redan innehålla avgifter eller avse en order som ännu inte tilldelats.
 
-## Från en mening till en registrerad handel
+## Från en mening till en registrerad affär
 
-- Aktivera Agentåtkomst i WorthTrail och anslut din klient. Be den att lista positioner. Matcha symbolen, valutan och kontotaggen. Om detta är ett nytt innehav, fastställa dess öppningsposition först.
-- För en befintlig USD position, prova "Spela in min juni 2 köp av 10 aktier till $125, med en $1 provision. Visa mig förhandsvisningen först." Agenten använder `record_buy` med ditt innehavs-ID, kvantitet, pris, avgift och datum. Ett länkat kontantkonto måste finnas på USD.
-- Kolla 10-andelsökningen och avgiften. Med stamaktier och kopplad avräkning är kassautflödet $1,251. Godkänn i samtalet. Klientapplikationen upprepar samtalet med bekräftelsekoden. Kontrollera posten med `list_transactions`.
+- Slå på Agentåtkomst i WorthTrail och anslut din klient. Be den lista dina innehav och stäm av ticker, valuta och kontotagg. Gäller det ett nytt innehav skapar du först ingångspositionen.
+- För ett befintligt USD-innehav kan du prova: ”Registrera mitt köp den 2 juni av 10 aktier till 125 $, med 1 $ i courtage. Visa förhandsgranskningen först.” Agenten anropar `record_buy` med innehavs-ID, antal, kurs, avgift och datum. Ett kopplat likvidkonto måste vara i USD.
+- Kontrollera ökningen med 10 aktier och avgiften. För vanliga aktier med kopplad likvid blir utflödet 1 251 $. Godkänn i konversationen, så upprepar klienten anropet med bekräftelsekoden. Kontrollera posten med `list_transactions`.
 
-## Ett köp av fondandelar och inlösen
+## Köp och inlösen av en fond
 
-För en befintlig CNY-fond, "Prenumerera på 800 bekräftade andelar på NAV 1.25, med en ¥2 avgift" mappar till `record_buy`. "Lös in 300 enheter på NAV 1.30, avgift ¥1" kartor till `record_sell`. Ange de faktiska utförandedatumen. Granska dessa separat eller be om en gruppförhandsvisning. Försäljning kräver tillräckligt med enheter på handelsdagen.
+För en befintlig CNY-fond motsvarar ”Köp 800 bekräftade andelar till NAV 1,25 med 2 ¥ i avgift” anropet `record_buy`. ”Lös in 300 andelar till NAV 1,30, avgift 1 ¥” motsvarar `record_sell`. Ange de faktiska affärsdatumen. Du kan granska dem var för sig eller be om en samlad batchförhandsgranskning. Försäljning kräver tillräckligt antal andelar på affärsdagen.
 
 ## Vanliga frågor
 
-### Kan min assistent läsa en skärmdump?
+### Kan min assistent läsa en skärmbild?
 
-Det beror på klientapplikationen och filformatet. Be den extrahera ett utkast till tabell och flagga oläsbara fält. WorthTrail MCP tar emot strukturerade argument. Appens separata skärmdumpsimportör på enheten skapar innehav.
+Det beror på klienten och filformatet. Be den extrahera en utkasttabell och markera svårlästa fält. WorthTrail MCP tar emot strukturerade parametrar, medan appens egen lokala skärmbildsimport på enheten skapar innehav direkt.
 
-### Gör det en liveorder?
+### Lägger den en riktig börsorder?
 
-Nej. Ändringen uppdaterar din personliga reskontra. Citat kan uppdateras oberoende. En mäklarinloggning och orderdirigeringsanslutning ligger utanför detta arbetsflöde.
+Nej. Ändringen uppdaterar enbart din personliga journal. Marknadskurser uppdateras fristående. Mäklare-inloggning och orderläggning ingår inte i detta arbetsflöde.
 
-Inbyggda transaktionsbatcher kom till Mac i 1.4.64. iPhone och iPad LAN-sessioner anlände 1.4.65. Regler kontrollerade mot 1.4.69.
+Inbyggda transaktionsbatchar kom på Mac i 1.4.64 och LAN-sessioner på iPhone och iPad kom i 1.4.65. Regler kontrollerade mot 1.4.69.
 
 ## Relaterade guider
 
 - [Se ditt innehav och registrera affärer](https://worthtrail.app/sv/mcp/)
-- [Registrera affärerna från ett kontoutdrag i en omgång](https://worthtrail.app/sv/guides/bulk-investment-transactions/)
-- [Förstå förändringar i innehav och avkastning](https://worthtrail.app/sv/guides/investment-performance/)
-- [Värdepappersaffärer och kontotransaktioner](https://worthtrail.app/sv/mcp/tools/transactions/)
+- [Registrera ett kontoutdrag med historiska affärer i en granskad batch](https://worthtrail.app/sv/guides/bulk-investment-transactions/)
+- [Förstå vad som förändrade dina innehav och din avkastning](https://worthtrail.app/sv/guides/investment-performance/)
+- [Investeringstransaktioner och likvidkonton](https://worthtrail.app/sv/mcp/tools/transactions/)
 - [Versionshistorik](https://worthtrail.app/sv/changelog/)
 
 [Ladda ner på App Store](https://apps.apple.com/app/id6777620163)

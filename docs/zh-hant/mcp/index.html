@@ -280,8 +280,8 @@ http_headers = { Authorization = &quot;Bearer YOUR_KEYCHAIN_TOKEN&quot; }</code>
             <li>目前淨資產、總資產、負債、持倉成本與今日變動（<code>get_net_worth</code>）</li>
             <li>依分類或幣別列出全部持倉，含股票、ETF、加密貨幣、期權、定存與自訂資產（<code>list_positions</code>、<code>list_liabilities</code>）</li>
             <li>歷史快照與單日持倉明細（<code>get_snapshots</code>、<code>get_snapshot_detail</code>）</li>
-            <li>期間損益表現、資金加權報酬曲線與依標的拆分的每日盈虧（<code>get_performance</code>、<code>get_daily_earnings</code>）</li>
-            <li>股利、定投計劃、交易紀錄與 FIRE 預估</li>
+            <li>期間損益表現、資金加權報酬曲線與依標的拆分的每日損益（<code>get_performance</code>、<code>get_daily_earnings</code>）</li>
+            <li>股息、定期投資計畫、交易紀錄與 FIRE 預估</li>
           </ul>
         </div>
         <div class="fact-block">
@@ -289,7 +289,7 @@ http_headers = { Authorization = &quot;Bearer YOUR_KEYCHAIN_TOKEN&quot; }</code>
           <ul>
             <li>預設關閉——開啟唯讀存取絕不會自動開放寫入權限。</li>
             <li><strong>兩步驟確認：</strong>首次工具呼叫僅回傳可讀預覽與短時效確認碼；唯有你同意並由 AI 攜帶該確認碼發起第二次呼叫才會真正寫入。</li>
-            <li>支援記錄交易、持倉調整、新增資產/負債、定投計劃與復原操作，並於設定保留變更紀錄。</li>
+            <li>支援記錄交易、持倉調整、新增資產/負債、定期投資計畫與復原操作，並於設定保留變更紀錄。</li>
             <li><code>record_batch_transactions</code> · 1–100. <a href="/zh-hant/mcp/tools/transactions/#record_batch_transactions">MCP 工具參考</a>.</li>
           </ul>
         </div>
@@ -301,7 +301,7 @@ http_headers = { Authorization = &quot;Bearer YOUR_KEYCHAIN_TOKEN&quot; }</code>
       <ul>
         <li><em>「我目前的淨資產換算台幣是多少？這個月整體變化了多少？」</em></li>
         <li><em>「過去 90 天裡，哪幾檔持倉對我的損益貢獻最大？」</em></li>
-        <li><em>「今年預計可領取多少稅後股利與定存利息？能覆蓋多少比例的 FIRE 年支出？」</em></li>
+        <li><em>「今年預計可領取多少稅後股息與定存利息？能覆蓋多少比例的 FIRE 年支出？」</em></li>
         <li><em>「先幫我預覽今天以 225 美元買入 10 股 AAPL 的紀錄，等我確認後再寫入。」</em></li>
       </ul>
     </section>

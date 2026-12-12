@@ -1,8 +1,8 @@
 [HTML](https://worthtrail.app/nl/mcp/tools/access/)
 
-# Wijzigingen door de agent en back-ups
+# Agentwijzigingen en back-ups
 
-Wijzigingen door de agent en back-ups. Machtigingen, invoerparameters, resultaten en voorbeeldaanroepen. Gecontroleerd voor v1.4.69. Lees de [regels voor machtigingen, antwoorden, fouten en herhaalde verzoeken](https://worthtrail.app/nl/mcp/tools/#protocol).
+Agentwijzigingen en back-ups – rechten, parameters, resultaten en voorbeeldaanroepen. Gecontroleerd voor v1.4.69. Lees de [gedeelde regels voor rechten, antwoorden, fouten en opnieuw proberen](https://worthtrail.app/nl/mcp/tools/#protocol).
 
 ## Tools op deze pagina
 
@@ -13,13 +13,13 @@ Wijzigingen door de agent en back-ups. Machtigingen, invoerparameters, resultate
 
 ## `get_backup_status`
 
-Lezen · agenttoegang inschakelen en de app ontgrendelen
+Lezen · Agenttoegang inschakelen en app ontgrendelen
 
-Het antwoord bevat iCloud beschikbaarheid, back-uptijdstempels en lokale wijzigingsstatus voor de expliciete back-upactie.
+Geeft iCloud-beschikbaarheid, back-uptijdstempels en lokale wijzigingsstatus voor handmatige back-ups terug.
 
 Resultaatvelden (indien van toepassing) · `icloud_account` · `icloud_available` · `changed_since_last_upload`
 
-Deze tool gebruikt geen invoerparameters.
+Geen invoerparameters.
 
 ### Voorbeeldaanroep · tools/call
 
@@ -32,9 +32,9 @@ Deze tool gebruikt geen invoerparameters.
 
 ## `list_agent_changes`
 
-Lezen · agenttoegang inschakelen en de app ontgrendelen
+Lezen · Agenttoegang inschakelen en app ontgrendelen
 
-Het antwoord bevat recente wijzigingen in de lokale agent en de ongedaanmaking ervan.
+Geeft recente lokale agentwijzigingen en hun mogelijkheid tot ongedaan maken terug.
 
 Resultaatvelden (indien van toepassing) · `changes`
 
@@ -55,16 +55,16 @@ Resultaatvelden (indien van toepassing) · `changes`
 
 ## `undo_agent_change`
 
-Schrijven · registratie toestaan en voorbeeld bevestigen
+Schrijven · vastleggen toestaan en voorvertoning bevestigen
 
-Deze tool toont een voorbeeld voordat de volgende wijziging wordt vastgelegd: een in aanmerking komende wijziging ongedaan maken. Het ongedaan maken zelf creëert geen nieuwe omkeerbare logboekinvoer.
+Toont een voorvertoning voor het ongedaan maken van een geschikte wijziging. Ongedaan maken maakt zelf geen nieuwe logboekvermelding aan.
 
 Resultaatvelden (indien van toepassing) · `status` · `preview`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
 | --- | --- | --- |
-| `change_id` | string Vereist | Vanaf list_agent_changes. |
-| `confirmation` | string Optioneel | De code uit de preview van deze tool. Laat het weg om het voorbeeld te krijgen. |
+| `change_id` | string Verplicht | Vanaf list_agent_changes. |
+| `confirmation` | string Optioneel | De bevestigingscode uit de voorvertoning van deze tool. Laat weg om eerst de voorvertoning op te vragen. |
 
 ### Voorbeeldaanroep · tools/call
 
@@ -79,15 +79,15 @@ Resultaatvelden (indien van toepassing) · `status` · `preview`
 
 ## `upload_backup`
 
-Schrijven · registratie toestaan en voorbeeld bevestigen
+Schrijven · vastleggen toestaan en voorvertoning bevestigen
 
-Deze tool toont een voorbeeld voordat de volgende wijziging wordt vastgelegd: het indienen van een back-up naar de privé iCloud database. Een nieuwere cloudback-up kan het uploaden voorkomen.
+Toont een voorvertoning voor het uploaden van een back-up naar de privé-iCloud-database. Een nieuwere cloudback-up kan het uploaden blokkeren.
 
 Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Type en verplichting | Betekenis, standaardwaarden en beperkingen |
 | --- | --- | --- |
-| `confirmation` | string Optioneel | De code uit de preview van deze tool. Laat het weg om het voorbeeld te krijgen. |
+| `confirmation` | string Optioneel | De bevestigingscode uit de voorvertoning van deze tool. Laat weg om eerst de voorvertoning op te vragen. |
 
 ### Voorbeeldaanroep · tools/call
 
@@ -98,9 +98,9 @@ Resultaatvelden (indien van toepassing) · `status` · `preview` · `change_id` 
 }
 ````
 
-## Gerelateerde handleidingen
+## Gerelateerde gidsen
 
-- [Overzicht van MCP-tools](https://worthtrail.app/nl/mcp/tools/)
+- [WorthTrail MCP-toolreferentie](https://worthtrail.app/nl/mcp/tools/)
 - [Vermogen opvragen en beleggingstransacties vastleggen](https://worthtrail.app/nl/mcp/)
 - [Versiegeschiedenis](https://worthtrail.app/nl/changelog/)
 

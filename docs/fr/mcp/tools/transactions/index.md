@@ -1,10 +1,10 @@
 [HTML](https://worthtrail.app/fr/mcp/tools/transactions/)
 
-# Opérations sur titres et mouvements d’espèces
+# Opérations d’investissement et comptes espèces
 
-Opérations sur titres et mouvements d’espèces – autorisations, paramètres, résultats et exemples d’appel. Vérifié pour la version v1.4.69. Consultez les [règles relatives aux autorisations, aux réponses, aux erreurs et aux nouvelles tentatives](https://worthtrail.app/fr/mcp/tools/#protocol).
+Opérations d’investissement et comptes espèces : autorisations, paramètres, résultats et exemples d’appels. Vérifié pour v1.4.69. Consultez les [règles communes d’autorisation, de réponse, d’erreur et de réessai](https://worthtrail.app/fr/mcp/tools/#protocol).
 
-## Outils de cette page
+## Outils sur cette page
 
 - [`correct_holding`](https://worthtrail.app/fr/mcp/tools/transactions/#correct_holding)
 - [`delete_transaction`](https://worthtrail.app/fr/mcp/tools/transactions/#delete_transaction)
@@ -24,17 +24,17 @@ Opérations sur titres et mouvements d’espèces – autorisations, paramètres
 
 ## `correct_holding`
 
-Écriture · autoriser la saisie et confirmer l’aperçu
+Écriture · autoriser l’enregistrement et confirmer l’aperçu
 
-Cet outil affiche un aperçu avant d'enregistrer le changement suivant : une correction datée de la quantité réelle détenue ou de son coût déclaré par le courtier.
+Prévisualise une correction datée de la quantité réelle détenue ou du prix de revient communiqué par le courtier.
 
-Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
+Champs renvoyés (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
-| Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
+| Paramètre | Type et caractère obligatoire | Signification, valeurs par défaut et contraintes |
 | --- | --- | --- |
 | `asset_id` | string Obligatoire | Une exploitation, à partir de list_positions. |
 | `average_cost` | number Facultatif | Coût moyen par unité dans la devise de l'actif. minimum = 0 |
-| `date` | string Facultatif | Quand cela s'est produit : ISO 8601 (heure locale s'il n'y a pas de décalage), ou YYYY-MM-DD pour midi ce jour-là. La valeur par défaut est maintenant. Cela ne peut pas être dans le futur. |
+| `date` | string Facultatif | Date et heure de l’opération : ISO 8601 (heure locale sans décalage) ou YYYY-MM-DD pour midi ce jour-là. Par défaut maintenant. Ne peut pas être dans le futur. |
 | `diluted_cost` | number Facultatif | Coût unitaire dilué dans la devise du bien, au lieu de average_cost. minimum = 0 |
 | `note` | string Facultatif | Note facultative affichée en WorthTrail. maxLength = 500 |
 | `quantity` | number Facultatif | Nombre total de parts effectivement détenues à la date indiquée. En cas d'omission, la quantité reste inchangée et seul le coût est corrigé. |
@@ -55,13 +55,13 @@ Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` �
 
 ## `delete_transaction`
 
-Écriture · autoriser la saisie et confirmer l’aperçu
+Écriture · autoriser l’enregistrement et confirmer l’aperçu
 
-Cet outil affiche un aperçu avant d'enregistrer le changement suivant : suppression d'un enregistrement de participation, de trésorerie ou de passif éligible et recalcul de son solde. Cette suppression est irréversible.
+Prévisualise la suppression d’une écriture de position, de compte espèces ou de passif avec recalcul du solde. Opération irréversible.
 
-Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
+Champs renvoyés (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
-| Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
+| Paramètre | Type et caractère obligatoire | Signification, valeurs par défaut et contraintes |
 | --- | --- | --- |
 | `transaction_id` | string Obligatoire | À partir du list_transactions ou du list_liability_transactions. |
 | `confirmation` | string Facultatif | Le code de l'aperçu de cet outil. Omettez-le pour obtenir l’aperçu. |
@@ -79,19 +79,19 @@ Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` �
 
 ## `list_history`
 
-Lecture · activer l’accès des agents et déverrouiller l’app
+Lecture · activer Accès des agents et déverrouiller l’app
 
-La réponse contient une chronologie paginée à l’échelle du portefeuille filtrée par date, détention, responsabilité, catégorie ou type.
+Renvoie une chronologie paginée de tout le portefeuille, filtrable par date, position, passif, catégorie ou type.
 
-Champs de résultat (le cas échéant) · `records` · `next_offset`
+Champs renvoyés (le cas échéant) · `records` · `next_offset`
 
-| Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
+| Paramètre | Type et caractère obligatoire | Signification, valeurs par défaut et contraintes |
 | --- | --- | --- |
 | `asset_id` | string Facultatif | Uniquement les enregistrements impliquant cet actif, ouverts ou fermés. |
 | `category` | string Facultatif |  trades · corporateActions · cash · income · liabilities · termDeposits |
 | `end_date` | string Facultatif | Au plus tard ce jour. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `kind` | string Facultatif |  buy · sell · closePosition · setQuantity · cashIn · cashOut · transfer · openingBalance · dividend · interest · unitYield · liabilityRepayment · liabilityIncrease · liabilityAdjustment · liabilityOpening · depositOpening · depositTopUp · depositInterest · depositWithdrawal · depositMaturity · depositSale · depositRenewal · split · reverseSplit · bonusIssue |
-| `liability_id` | string Facultatif | Uniquement les enregistrements impliquant cette responsabilité. |
+| `liability_id` | string Facultatif | Uniquement les écritures concernant ce passif. |
 | `limit` | integer Facultatif | La valeur par défaut est 200. maximum = 5000 / minimum = 1 |
 | `offset` | integer Facultatif | Lignes à sauter, pour la page suivante. La valeur par défaut est 0. minimum = 0 |
 | `start_date` | string Facultatif | À compter de ce jour. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -110,13 +110,13 @@ Champs de résultat (le cas échéant) · `records` · `next_offset`
 
 ## `list_transactions`
 
-Lecture · activer l’accès des agents et déverrouiller l’app
+Lecture · activer Accès des agents et déverrouiller l’app
 
-La réponse contient des transactions et des corrections pour un avoir ou des entrées pour un compte de trésorerie, y compris les identifiants des enregistrements.
+Renvoie les opérations et corrections d’une position ou les écritures d’un compte espèces, avec leurs identifiants.
 
-Champs de résultat (le cas échéant) · `asset` · `cash_account` · `currency` · `trades` · `entries`
+Champs renvoyés (le cas échéant) · `asset` · `cash_account` · `currency` · `trades` · `entries`
 
-| Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
+| Paramètre | Type et caractère obligatoire | Signification, valeurs par défaut et contraintes |
 | --- | --- | --- |
 | `asset_id` | string Obligatoire | Un compte de dépôt ou d'espèces ouvert ou fermé, à partir du list_positions ou du list_closed_positions. |
 | `limit` | integer Facultatif | La valeur par défaut est 50. maximum = 500 / minimum = 1 |
@@ -134,13 +134,13 @@ Champs de résultat (le cas échéant) · `asset` · `cash_account` · `currency
 
 ## `record_batch_transactions`
 
-Écriture · autoriser la saisie et confirmer l’aperçu
+Écriture · autoriser l’enregistrement et confirmer l’aperçu
 
-Vérifie les transactions 1–100 dans l'ordre fourni. Le résultat contient un aperçu pour chaque ligne, soit validation_failed. Le lot entier utilise une seule confirmation et produit une entrée dans le journal des modifications de l'agent.
+Vérifie de 1 à 100 lignes dans l’ordre fourni et renvoie un aperçu par ligne ou validation_failed. Une seule confirmation et une seule entrée de journal couvrent le lot.
 
-Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
+Champs renvoyés (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
-| Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
+| Paramètre | Type et caractère obligatoire | Signification, valeurs par défaut et contraintes |
 | --- | --- | --- |
 | `items` | array[object] Obligatoire | Liste des transactions par ordre d'exécution. Chaque ligne nécessite type (cash_change, cash_interest, cash_fee, cash_transfer, buy ou sell) et les paramètres de l'outil individuel correspondant. Omettez confirmation à l’intérieur de chaque ligne. maxItems = 100 / minItems = 1 |
 | `confirmation` | string Facultatif | Le code de l'aperçu de cet outil. Omettez-le pour obtenir l’aperçu. |
@@ -179,18 +179,18 @@ Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` �
 
 ## `record_buy`
 
-Écriture · autoriser la saisie et confirmer l’aperçu
+Écriture · autoriser l’enregistrement et confirmer l’aperçu
 
-Affiche un aperçu d'un achat d'actions ou d'une souscription confirmée à des parts de fonds dans une position existante. Précisez le prix d'exécution lors de l'enregistrement des frais ou du règlement via un compte espèces dans la même devise.
+Prévisualise un achat ou une souscription confirmée de fonds sur une position existante. Un cours est requis en cas de frais ou de règlement sur un compte espèces dans la même devise.
 
-Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
+Champs renvoyés (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
-| Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
+| Paramètre | Type et caractère obligatoire | Signification, valeurs par défaut et contraintes |
 | --- | --- | --- |
 | `asset_id` | string Obligatoire | La holding, à partir du list_positions. |
 | `quantity` | number Obligatoire | Unités échangées. exclusiveMinimum = 0 |
 | `cash_account_id` | string Facultatif | Compte espèces facultatif dans la même devise qui paie un achat ou reçoit une vente. |
-| `date` | string Facultatif | Quand cela s'est produit : ISO 8601 (heure locale s'il n'y a pas de décalage), ou YYYY-MM-DD pour midi ce jour-là. La valeur par défaut est maintenant. Cela ne peut pas être dans le futur. |
+| `date` | string Facultatif | Date et heure de l’opération : ISO 8601 (heure locale sans décalage) ou YYYY-MM-DD pour midi ce jour-là. Par défaut maintenant. Ne peut pas être dans le futur. |
 | `fee` | number Facultatif | Frais de transaction optionnels (commission/taxe) dans la devise de la position d'investissement. Ajoute au coût d'achat et aux sorties de fonds ; soustrait de la vente le gain réalisé et le produit en espèces. Nécessite un prix. minimum = 0 |
 | `note` | string Facultatif | Note facultative affichée en WorthTrail. maxLength = 500 |
 | `price` | number Facultatif | Prix optionnel par part dans la devise de la position d'investissement. Sans cela, la situation d’investissement change, mais pas son coût moyen, et une vente n’enregistre aucun gain réalisé. Obligatoire avec cash_account_id. minimum = 0 |
@@ -214,17 +214,17 @@ Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` �
 
 ## `record_cash_change`
 
-Écriture · autoriser la saisie et confirmer l’aperçu
+Écriture · autoriser l’enregistrement et confirmer l’aperçu
 
-Cet outil affiche un aperçu avant d'enregistrer le changement suivant : un dépôt ou un retrait en espèces dans la devise du compte. Utilisez un montant signé.
+Prévisualise un dépôt ou un retrait dans la devise du compte espèces. Utilisez un montant signé.
 
-Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
+Champs renvoyés (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
-| Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
+| Paramètre | Type et caractère obligatoire | Signification, valeurs par défaut et contraintes |
 | --- | --- | --- |
 | `amount` | number Obligatoire | Montant signé dans la devise du compte. |
 | `cash_account_id` | string Obligatoire | Identifiant du compte espèces. Utilisez list_positions et sélectionnez un enregistrement avec kind = cash. |
-| `date` | string Facultatif | Quand cela s'est produit : ISO 8601 (heure locale s'il n'y a pas de décalage), ou YYYY-MM-DD pour midi ce jour-là. La valeur par défaut est maintenant. Cela ne peut pas être dans le futur. |
+| `date` | string Facultatif | Date et heure de l’opération : ISO 8601 (heure locale sans décalage) ou YYYY-MM-DD pour midi ce jour-là. Par défaut maintenant. Ne peut pas être dans le futur. |
 | `note` | string Facultatif | Note facultative affichée en WorthTrail. maxLength = 500 |
 | `confirmation` | string Facultatif | Le code de l'aperçu de cet outil. Omettez-le pour obtenir l’aperçu. |
 
@@ -242,18 +242,18 @@ Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` �
 
 ## `record_cash_fee`
 
-Écriture · autoriser la saisie et confirmer l’aperçu
+Écriture · autoriser l’enregistrement et confirmer l’aperçu
 
-Cet outil affiche un aperçu avant d'enregistrer le changement suivant : une dépense d'investissement autonome déduite de la trésorerie. Fournissez un montant de frais positif.
+Prévisualise des frais d’investissement autonomes débités d’un compte espèces. Indiquez un montant positif.
 
-Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
+Champs renvoyés (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
-| Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
+| Paramètre | Type et caractère obligatoire | Signification, valeurs par défaut et contraintes |
 | --- | --- | --- |
 | `amount` | number Obligatoire | Montant des frais positif dans la devise du compte. exclusiveMinimum = 0 |
 | `cash_account_id` | string Obligatoire | ID du compte sur lequel les frais sont déduits. Utilisez list_positions et sélectionnez un enregistrement avec kind = cash. |
 | `asset_id` | string Facultatif | La détention facultative concerne ces frais (par exemple, des frais de garde ADR). |
-| `date` | string Facultatif | Quand cela s'est produit : ISO 8601 (heure locale s'il n'y a pas de décalage), ou YYYY-MM-DD pour midi ce jour-là. La valeur par défaut est maintenant. Cela ne peut pas être dans le futur. |
+| `date` | string Facultatif | Date et heure de l’opération : ISO 8601 (heure locale sans décalage) ou YYYY-MM-DD pour midi ce jour-là. Par défaut maintenant. Ne peut pas être dans le futur. |
 | `note` | string Facultatif | Note facultative affichée en WorthTrail. maxLength = 500 |
 | `confirmation` | string Facultatif | Le code de l'aperçu de cet outil. Omettez-le pour obtenir l’aperçu. |
 
@@ -271,17 +271,17 @@ Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` �
 
 ## `record_cash_interest`
 
-Écriture · autoriser la saisie et confirmer l’aperçu
+Écriture · autoriser l’enregistrement et confirmer l’aperçu
 
-Cet outil affiche un aperçu avant d'enregistrer le changement suivant : des intérêts positifs crédités à la trésorerie et inclus dans les revenus de placement.
+Prévisualise des intérêts positifs crédités sur un compte espèces et comptabilisés en revenus de placement.
 
-Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
+Champs renvoyés (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
-| Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
+| Paramètre | Type et caractère obligatoire | Signification, valeurs par défaut et contraintes |
 | --- | --- | --- |
 | `amount` | number Obligatoire | Montant des intérêts positifs dans la devise du compte. exclusiveMinimum = 0 |
 | `cash_account_id` | string Obligatoire | Identifiant du compte crédité des intérêts. Utilisez list_positions et sélectionnez un enregistrement avec kind = cash. |
-| `date` | string Facultatif | Quand cela s'est produit : ISO 8601 (heure locale s'il n'y a pas de décalage), ou YYYY-MM-DD pour midi ce jour-là. La valeur par défaut est maintenant. Cela ne peut pas être dans le futur. |
+| `date` | string Facultatif | Date et heure de l’opération : ISO 8601 (heure locale sans décalage) ou YYYY-MM-DD pour midi ce jour-là. Par défaut maintenant. Ne peut pas être dans le futur. |
 | `note` | string Facultatif | Note facultative affichée en WorthTrail. maxLength = 500 |
 | `confirmation` | string Facultatif | Le code de l'aperçu de cet outil. Omettez-le pour obtenir l’aperçu. |
 
@@ -299,21 +299,21 @@ Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` �
 
 ## `record_cash_transfer`
 
-Écriture · autoriser la saisie et confirmer l’aperçu
+Écriture · autoriser l’enregistrement et confirmer l’aperçu
 
-Cet outil affiche un aperçu avant d'enregistrer le changement suivant : transfert d'argent lié ou FX jambes et commission. La destination de ravitaillement continue pour FX.
+Prévisualise un virement lié ou une opération de change avec commission. Indiquez le montant reçu en devise de destination pour un change.
 
-Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
+Champs renvoyés (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
-| Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
+| Paramètre | Type et caractère obligatoire | Signification, valeurs par défaut et contraintes |
 | --- | --- | --- |
 | `amount` | number Obligatoire | Montant sortant du compte source dans la devise source. exclusiveMinimum = 0 |
 | `from_cash_account_id` | string Obligatoire | Le compte où l'argent sort. |
 | `to_cash_account_id` | string Obligatoire | Le compte sur lequel l’argent arrive. |
-| `date` | string Facultatif | Quand cela s'est produit : ISO 8601 (heure locale s'il n'y a pas de décalage), ou YYYY-MM-DD pour midi ce jour-là. La valeur par défaut est maintenant. Cela ne peut pas être dans le futur. |
+| `date` | string Facultatif | Date et heure de l’opération : ISO 8601 (heure locale sans décalage) ou YYYY-MM-DD pour midi ce jour-là. Par défaut maintenant. Ne peut pas être dans le futur. |
 | `fee` | number Facultatif | Virement optionnel ou FX commission payée dans la devise du compte à frais. Compte comme une dépense d’investissement et s’annule atomiquement avec le transfert. minimum = 0 |
 | `fee_account` | string Facultatif | Le compte a facturé les frais. Pour la conversion de devises, la valeur par défaut est destination. Pour les virements dans la même devise, la valeur par défaut est source. source · destination |
-| `fee_cash_account_id` | string Facultatif | Compte espèces tiers facultatif payant les frais (par exemple, USD commission sur un échange HKD→CNY). Remplace fee_account. |
+| `fee_cash_account_id` | string Facultatif | Compte espèces facultatif dans une troisième devise pour payer les frais (par ex. frais en USD sur un change HKD→CNY). Prioritaire sur fee_account. |
 | `note` | string Facultatif | Note facultative affichée en WorthTrail. maxLength = 500 |
 | `received_amount` | number Facultatif | Montant arrivant sur le compte de destination dans sa devise. Requis pour les échanges entre devises ; omettre (ou faire correspondre le montant) pour les transferts dans la même devise. exclusiveMinimum = 0 |
 | `confirmation` | string Facultatif | Le code de l'aperçu de cet outil. Omettez-le pour obtenir l’aperçu. |
@@ -334,13 +334,13 @@ Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` �
 
 ## `record_corporate_action`
 
-Écriture · autoriser la saisie et confirmer l’aperçu
+Écriture · autoriser l’enregistrement et confirmer l’aperçu
 
-Cet outil affiche un aperçu avant d'enregistrer l'évolution suivante : un fractionnement, un reverse split ou une émission bonus sur une participation éligible en utilisant la date ex et le ratio.
+Prévisualise un fractionnement, regroupement d’actions ou attribution gratuite sur une position éligible selon la date ex et le ratio.
 
-Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
+Champs renvoyés (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
-| Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
+| Paramètre | Type et caractère obligatoire | Signification, valeurs par défaut et contraintes |
 | --- | --- | --- |
 | `asset_id` | string Obligatoire | Une holding cotée, à partir du list_positions. |
 | `denominator` | integer Obligatoire | Nombre d'actions avant l'OST : 1 pour un fractionnement de 3 pour 1, 5 pour un regroupement de 1 pour 5, ou 10 pour 2 actions gratuites pour 10 détenues. Doit différer de numerator. minimum = 1 |
@@ -366,18 +366,18 @@ Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` �
 
 ## `record_sell`
 
-Écriture · autoriser la saisie et confirmer l’aperçu
+Écriture · autoriser l’enregistrement et confirmer l’aperçu
 
-Affiche un aperçu d'une vente d'actions ou d'un rachat de parts de fonds. La quantité ne peut excéder les unités détenues. Si vous précisez le prix d'exécution et que le coût est connu, l'outil calcule le gain ou la perte réalisé.
+Prévisualise une vente ou un rachat de fonds dans la limite des parts détenues. Un prix de vente permet de calculer la plus-value réalisée si le coût est connu.
 
-Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
+Champs renvoyés (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
-| Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
+| Paramètre | Type et caractère obligatoire | Signification, valeurs par défaut et contraintes |
 | --- | --- | --- |
 | `asset_id` | string Obligatoire | La holding, à partir du list_positions. |
 | `quantity` | number Obligatoire | Unités échangées. exclusiveMinimum = 0 |
 | `cash_account_id` | string Facultatif | Compte espèces facultatif dans la même devise qui paie un achat ou reçoit une vente. |
-| `date` | string Facultatif | Quand cela s'est produit : ISO 8601 (heure locale s'il n'y a pas de décalage), ou YYYY-MM-DD pour midi ce jour-là. La valeur par défaut est maintenant. Cela ne peut pas être dans le futur. |
+| `date` | string Facultatif | Date et heure de l’opération : ISO 8601 (heure locale sans décalage) ou YYYY-MM-DD pour midi ce jour-là. Par défaut maintenant. Ne peut pas être dans le futur. |
 | `fee` | number Facultatif | Frais de transaction optionnels (commission/taxe) dans la devise de la position d'investissement. Ajoute au coût d'achat et aux sorties de fonds ; soustrait de la vente le gain réalisé et le produit en espèces. Nécessite un prix. minimum = 0 |
 | `note` | string Facultatif | Note facultative affichée en WorthTrail. maxLength = 500 |
 | `price` | number Facultatif | Prix optionnel par part dans la devise de la position d'investissement. Sans cela, la situation d’investissement change, mais pas son coût moyen, et une vente n’enregistre aucun gain réalisé. Obligatoire avec cash_account_id. minimum = 0 |
@@ -399,17 +399,17 @@ Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` �
 
 ## `record_unit_yield`
 
-Écriture · autoriser la saisie et confirmer l’aperçu
+Écriture · autoriser l’enregistrement et confirmer l’aperçu
 
-Cet outil affiche un aperçu avant d'enregistrer la modification suivante : les revenus perçus sous forme d'unités de détention supplémentaires.
+Prévisualise un rendement perçu sous forme de parts supplémentaires ajoutées à la position.
 
-Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
+Champs renvoyés (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
-| Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
+| Paramètre | Type et caractère obligatoire | Signification, valeurs par défaut et contraintes |
 | --- | --- | --- |
 | `asset_id` | string Obligatoire | Une exploitation, à partir de list_positions. |
 | `quantity` | number Obligatoire | Unités reçues. exclusiveMinimum = 0 |
-| `date` | string Facultatif | Quand cela s'est produit : ISO 8601 (heure locale s'il n'y a pas de décalage), ou YYYY-MM-DD pour midi ce jour-là. La valeur par défaut est maintenant. Cela ne peut pas être dans le futur. |
+| `date` | string Facultatif | Date et heure de l’opération : ISO 8601 (heure locale sans décalage) ou YYYY-MM-DD pour midi ce jour-là. Par défaut maintenant. Ne peut pas être dans le futur. |
 | `note` | string Facultatif | Note facultative affichée en WorthTrail. maxLength = 500 |
 | `confirmation` | string Facultatif | Le code de l'aperçu de cet outil. Omettez-le pour obtenir l’aperçu. |
 
@@ -427,17 +427,17 @@ Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` �
 
 ## `update_cash_transaction`
 
-Écriture · autoriser la saisie et confirmer l’aperçu
+Écriture · autoriser l’enregistrement et confirmer l’aperçu
 
-Cet outil affiche un aperçu avant d'enregistrer la modification suivante : modification d'une entrée de trésorerie prise en charge ou d'un transfert FX lié. Les champs valides dépendent de leur type.
+Prévisualise la modification d’une écriture espèces prise en charge ou d’un transfert de change lié. Les champs valides dépendent du type.
 
-Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
+Champs renvoyés (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
-| Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
+| Paramètre | Type et caractère obligatoire | Signification, valeurs par défaut et contraintes |
 | --- | --- | --- |
 | `transaction_id` | string Obligatoire | Un identifiant d'entrée de fonds de list_transactions. |
 | `amount` | number Facultatif | Nouveau montant dans la devise de l'entrée. Pour manualAdjustment, utilisez un montant signé. Pour openingBalance, utilisez zéro ou un montant positif. Les virements et échanges de devises nécessitent un montant positif. |
-| `date` | string Facultatif | Quand cela s'est produit : ISO 8601 (heure locale s'il n'y a pas de décalage), ou YYYY-MM-DD pour midi ce jour-là. La valeur par défaut est maintenant. Cela ne peut pas être dans le futur. |
+| `date` | string Facultatif | Date et heure de l’opération : ISO 8601 (heure locale sans décalage) ou YYYY-MM-DD pour midi ce jour-là. Par défaut maintenant. Ne peut pas être dans le futur. |
 | `fee` | number | null Facultatif | Pour les virements ou FX échanges uniquement : nouveau montant des frais dans la devise du compte de frais ; null ou 0 supprime les frais attachés. minimum = 0 |
 | `note` | string Facultatif | Note facultative affichée en WorthTrail. maxLength = 500 |
 | `received_amount` | number Facultatif | Pour les échanges cross-devises FX uniquement : nouveau montant reçu dans la devise de destination. exclusiveMinimum = 0 |
@@ -458,18 +458,18 @@ Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` �
 
 ## `update_transaction`
 
-Écriture · autoriser la saisie et confirmer l’aperçu
+Écriture · autoriser l’enregistrement et confirmer l’aperçu
 
-Cet outil affiche un aperçu avant d'enregistrer le changement suivant : modification d'une transaction, maintien d'une correction ou rendement unitaire. Les champs modifiables dépendent du type d'enregistrement.
+Prévisualise la modification d’une opération, d’une correction de position ou d’un rendement en parts. Les champs modifiables dépendent du type d’écriture.
 
-Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
+Champs renvoyés (le cas échéant) · `status` · `preview` · `change_id` · `can_undo`
 
-| Paramètre | Type et caractère obligatoire | Signification, défauts et contraintes |
+| Paramètre | Type et caractère obligatoire | Signification, valeurs par défaut et contraintes |
 | --- | --- | --- |
 | `transaction_id` | string Obligatoire | Une correction d'achat, de vente ou de détention, à partir du list_transactions. |
 | `action` | string Facultatif | En cas d'omission, la direction commerciale existante est conservée. Omettez ce champ pour une correction de position. buy · sell |
 | `average_cost` | number | null Facultatif | Le coût moyen par unité d'une correction de détention ; null laisse à déterminer au prix du marché. Uniquement pour une correction de position d'investissement. minimum = 0 |
-| `date` | string Facultatif | Quand cela s'est produit : ISO 8601 (heure locale s'il n'y a pas de décalage), ou YYYY-MM-DD pour midi ce jour-là. La valeur par défaut est maintenant. Cela ne peut pas être dans le futur. |
+| `date` | string Facultatif | Date et heure de l’opération : ISO 8601 (heure locale sans décalage) ou YYYY-MM-DD pour midi ce jour-là. Par défaut maintenant. Ne peut pas être dans le futur. |
 | `fee` | number | null Facultatif | Frais de transaction dans la devise de l'actif ; null ou 0 l'efface. Par défaut, les frais actuels. Pas pour une correction de la position d’investissement. minimum = 0 |
 | `note` | string Facultatif | Note facultative affichée en WorthTrail. maxLength = 500 |
 | `price` | number | null Facultatif | Prix unitaire dans la devise de l'actif ; null l'efface. La valeur par défaut est le prix actuel. Pas pour une correction de la position d’investissement. minimum = 0 |
@@ -491,7 +491,7 @@ Champs de résultat (le cas échéant) · `status` · `preview` · `change_id` �
 
 ## Guides associés
 
-- [Référence des outils MCP](https://worthtrail.app/fr/mcp/tools/)
+- [Référence des outils MCP WorthTrail](https://worthtrail.app/fr/mcp/tools/)
 - [Consulter son patrimoine et enregistrer ses opérations](https://worthtrail.app/fr/mcp/)
 - [Historique des versions](https://worthtrail.app/fr/changelog/)
 

@@ -24,7 +24,7 @@ Belegging aanvragen → ](mailto:support@worthtrail.app?subject=%5BMissing%20Ass
 
 ### Functieverzoek
 
-Ideeën voor dividenden, FIRE, herbalanceren, rapporten of lokale MCP? Vertel ons hoe u werkt.
+Ideeën voor dividenden, FIRE, herwegen, rapporten of lokale MCP? Vertel ons hoe u werkt.
 Suggestie sturen → ](mailto:support@worthtrail.app?subject=%5BFeature%20Request%5D%20WorthTrail) [ Privacy & Pro
 
 ### Hulp bij privacy of Pro-aankoop
@@ -70,4 +70,4 @@ Privacyvergrendeling, widgets & Lokale MCP
 - [Handleiding lokale MCP-server](https://worthtrail.app/nl/mcp/)
 - [Privacybeleid](https://worthtrail.app/nl/privacy/)
 
-Bijgewerkt op 2026-12-11
+Bijgewerkt op 2026-12-12

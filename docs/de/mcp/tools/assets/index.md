@@ -2,9 +2,9 @@
 
 # Positionen, Konten und Tags
 
-Positionen, Konten und Tags – Berechtigungen, Parameter, Ergebnisse und Beispielaufrufe. Geprüft für v1.4.69. Beachten Sie die [Regeln zu Berechtigungen, Antworten, Fehlern und erneuten Aufrufen](https://worthtrail.app/de/mcp/tools/#protocol).
+Positionen, Konten und Tags – Berechtigungen, Parameter, Rückgabewerte und Beispielaufrufe. Geprüft für v1.4.69. Beachten Sie die [gemeinsamen Regeln zu Berechtigungen, Antworten, Fehlern und Wiederholungen](https://worthtrail.app/de/mcp/tools/#protocol).
 
-## Werkzeuge auf dieser Seite
+## Tools auf dieser Seite
 
 - [`add_cash_account`](https://worthtrail.app/de/mcp/tools/assets/#add_cash_account)
 - [`add_manual_asset`](https://worthtrail.app/de/mcp/tools/assets/#add_manual_asset)
@@ -26,21 +26,21 @@ Positionen, Konten und Tags – Berechtigungen, Parameter, Ergebnisse und Beispi
 
 ## `add_cash_account`
 
-Schreiben · Erfassung erlauben und Vorschau bestätigen
+Schreiben · Schreibfreigabe und bestätigte Vorschau erforderlich
 
-Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung erfasst: ein Geldkonto mit einem Startsaldo und einer Währung. Ein Commit gibt asset_id zurück.
+Zeigt eine Vorschau zum Anlegen eines Verrechnungskontos mit Anfangssaldo und Währung. Liefert bei Bestätigung asset_id.
 
-Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo` · `asset_id`
+Rückgabefelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo` · `asset_id`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
 | --- | --- | --- |
 | `balance` | number Erforderlich | Guthaben in dieser Währung. |
 | `currency` | string Erforderlich | ISO-Währungscode, z. B. CNY oder USD. |
 | `name` | string Erforderlich | Kontoname. maxLength = 100 / minLength = 1 |
-| `date` | string Optional | Als es passierte: ISO 8601 (Ortszeit, wenn kein Versatz) oder YYYY-MM-DD für Mittag an diesem Tag. Der Standardwert ist „jetzt“. Kann nicht in der Zukunft liegen. |
-| `notes` | string Optional | Optionale Hinweise siehe WorthTrail. maxLength = 500 |
+| `date` | string Optional | Zeitpunkt: ISO 8601 (Ortszeit ohne Zeitzonenversatz) oder YYYY-MM-DD für 12:00 Uhr mittags an diesem Tag. Standardmäßig der aktuelle Zeitpunkt. Darf nicht in der Zukunft liegen. |
+| `notes` | string Optional | Optionale Notizen, die in WorthTrail angezeigt werden. maxLength = 500 |
 | `tags` | object Optional | Optionale Tags wie {"tag group": "tag"}, nach Name oder ID von list_tags; null löscht eine Gruppe und ausgelassene Gruppen behalten ihre Markierung. Mit save_tag_group wird zunächst eine Gruppe oder ein Tag erstellt, die/der noch nicht existiert. additionalProperties = {"type": ["string", "null"]} |
-| `confirmation` | string Optional | Der Code aus der Vorschau dieses Tools. Lassen Sie es weg, um die Vorschau zu erhalten. |
+| `confirmation` | string Optional | Bestätigungscode aus der Vorschau dieses Tools. Weglassen, um zuerst die Vorschau anzufordern. |
 
 ### Beispielaufruf · tools/call
 
@@ -57,24 +57,24 @@ Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `c
 
 ## `add_manual_asset`
 
-Schreiben · Erfassung erlauben und Vorschau bestätigen
+Schreiben · Schreibfreigabe und bestätigte Vorschau erforderlich
 
-Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung aufzeichnet: Erstellen eines manuell bewerteten Vermögenswerts. Die Antwort enthält asset_id beim Festschreiben.
+Zeigt eine Vorschau zum Anlegen eines manuell bewerteten Vermögenswerts. Liefert bei Bestätigung asset_id.
 
-Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo` · `asset_id`
+Rückgabefelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo` · `asset_id`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
 | --- | --- | --- |
 | `currency` | string Erforderlich | ISO-Währungscode. |
 | `name` | string Erforderlich | Asset-Name. maxLength = 100 / minLength = 1 |
 | `price` | number Erforderlich | Aktueller Wert pro Einheit. exclusiveMinimum = 0 |
-| `quantity` | number Erforderlich | gehaltene Einheiten; 1 für einen einzelnen Artikel. exclusiveMinimum = 0 |
+| `quantity` | number Erforderlich | Gehaltene Einheiten; 1 für einen einzelnen Vermögenswert. exclusiveMinimum = 0 |
 | `average_cost` | number Optional | Optionale Kosten pro Einheit. minimum = 0 |
-| `date` | string Optional | Als es passierte: ISO 8601 (Ortszeit, wenn kein Versatz) oder YYYY-MM-DD für Mittag an diesem Tag. Der Standardwert ist „jetzt“. Kann nicht in der Zukunft liegen. |
-| `notes` | string Optional | Optionale Hinweise siehe WorthTrail. maxLength = 500 |
-| `symbol` | string Optional | Optionaler Funktionscode; Standardmäßig wird der Name verwendet. maxLength = 20 |
+| `date` | string Optional | Zeitpunkt: ISO 8601 (Ortszeit ohne Zeitzonenversatz) oder YYYY-MM-DD für 12:00 Uhr mittags an diesem Tag. Standardmäßig der aktuelle Zeitpunkt. Darf nicht in der Zukunft liegen. |
+| `notes` | string Optional | Optionale Notizen, die in WorthTrail angezeigt werden. maxLength = 500 |
+| `symbol` | string Optional | Optionaler Kurzcode; standardmäßig wird der Name verwendet. maxLength = 20 |
 | `tags` | object Optional | Optionale Tags wie {"tag group": "tag"}, nach Name oder ID von list_tags; null löscht eine Gruppe und ausgelassene Gruppen behalten ihre Markierung. Mit save_tag_group wird zunächst eine Gruppe oder ein Tag erstellt, die/der noch nicht existiert. additionalProperties = {"type": ["string", "null"]} |
-| `confirmation` | string Optional | Der Code aus der Vorschau dieses Tools. Lassen Sie es weg, um die Vorschau zu erhalten. |
+| `confirmation` | string Optional | Bestätigungscode aus der Vorschau dieses Tools. Weglassen, um zuerst die Vorschau anzufordern. |
 
 ### Beispielaufruf · tools/call
 
@@ -92,11 +92,11 @@ Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `c
 
 ## `add_market_asset`
 
-Schreiben · Erfassung erlauben und Vorschau bestätigen
+Schreiben · Schreibfreigabe und bestätigte Vorschau erforderlich
 
-Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung aufzeichnet: Öffnen einer zitierten Position aus einem Suchergebnis, einschließlich vorhandener Symbolübereinstimmungen. Die Antwort enthält asset_id beim Festschreiben.
+Zeigt eine Vorschau zum Anlegen einer börsengehandelten Position aus einem Suchergebnis, einschließlich Hinweisen auf bereits vorhandene Symbole. Liefert bei Bestätigung asset_id.
 
-Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo` · `asset_id`
+Rückgabefelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo` · `asset_id`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
 | --- | --- | --- |
@@ -104,13 +104,13 @@ Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `c
 | `result_id` | string Erforderlich | Von search_assets, z. B. yahooFinance-ETN. |
 | `allow_duplicate` | boolean Optional | Der Standardwert ist false, wodurch ein bereits vorhandener Eintrag abgelehnt wird. true fügt eine separate Position desselben Eintrags hinzu, beispielsweise eine in einem anderen Konto. |
 | `average_cost` | number Optional | Optionale durchschnittliche Kosten pro Einheit in der Währung des Vermögenswerts. Ohne sie werden weder Kosten noch Gewinn erfasst. Erforderlich bei cash_account_id, wobei es sich um den Kaufpreis handelt. minimum = 0 |
-| `cash_account_id` | string Optional | Optionales Geldkonto in derselben Währung, in der es bezahlt wurde. |
+| `cash_account_id` | string Optional | Optionales Verrechnungskonto in derselben Währung, über das der Kauf bezahlt wurde. |
 | `date` | string Optional | Als Sie begonnen haben, den Vermögenswert zu halten: ISO 8601 oder YYYY-MM-DD für Mittag Ortszeit. Der Standardwert ist „jetzt“. |
 | `fee` | number Optional | Optionale Eröffnungstransaktionsgebühr in der Währung des Vermögenswerts. Erhöht die anfänglichen Kosten und den Mittelabfluss. Erfordert average_cost. minimum = 0 |
 | `name` | string Optional | Optionaler Name, der anstelle des Marktnamens angezeigt wird. maxLength = 100 |
-| `notes` | string Optional | Optionale Hinweise siehe WorthTrail. maxLength = 500 |
+| `notes` | string Optional | Optionale Notizen, die in WorthTrail angezeigt werden. maxLength = 500 |
 | `tags` | object Optional | Optionale Tags wie {"tag group": "tag"}, nach Name oder ID von list_tags; null löscht eine Gruppe und ausgelassene Gruppen behalten ihre Markierung. Mit save_tag_group wird zunächst eine Gruppe oder ein Tag erstellt, die/der noch nicht existiert. additionalProperties = {"type": ["string", "null"]} |
-| `confirmation` | string Optional | Der Code aus der Vorschau dieses Tools. Lassen Sie es weg, um die Vorschau zu erhalten. |
+| `confirmation` | string Optional | Bestätigungscode aus der Vorschau dieses Tools. Weglassen, um zuerst die Vorschau anzufordern. |
 
 ### Beispielaufruf · tools/call
 
@@ -127,11 +127,11 @@ Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `c
 
 ## `add_market_assets`
 
-Schreiben · Erfassung erlauben und Vorschau bestätigen
+Schreiben · Schreibfreigabe und bestätigte Vorschau erforderlich
 
-Prüfungen vor der Erfassung von bis zu 50 notierten Eröffnungspositionen. Ein erfolgreicher Commit gibt asset_ids zurück. Eine abgelehnte Vorschau gibt den Status „Abgelehnt“ mit Artikeldetails und ohne Code zurück.
+Prüft bis zu 50 börsengehandelte Eröffnungspositionen. Bei Bestätigung werden asset_ids zurückgegeben; eine abgelehnte Vorschau liefert status rejected mit Positionsdetails ohne Code.
 
-Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo` · `asset_ids`
+Rückgabefelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo` · `asset_ids`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
 | --- | --- | --- |
@@ -140,13 +140,13 @@ Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `c
 | `items[].result_id` | string Erforderlich | Von search_assets, z. B. yahooFinance-ETN. |
 | `items[].allow_duplicate` | boolean Optional | Der Standardwert ist false, wodurch ein bereits vorhandener Eintrag abgelehnt wird. true fügt eine separate Position desselben Eintrags hinzu, beispielsweise eine in einem anderen Konto. |
 | `items[].average_cost` | number Optional | Optionale durchschnittliche Kosten pro Einheit in der Währung des Vermögenswerts. Ohne sie werden weder Kosten noch Gewinn erfasst. Erforderlich bei cash_account_id, wobei es sich um den Kaufpreis handelt. minimum = 0 |
-| `items[].cash_account_id` | string Optional | Optionales Geldkonto in derselben Währung, in der es bezahlt wurde. |
+| `items[].cash_account_id` | string Optional | Optionales Verrechnungskonto in derselben Währung, über das der Kauf bezahlt wurde. |
 | `items[].date` | string Optional | Als Sie begonnen haben, den Vermögenswert zu halten: ISO 8601 oder YYYY-MM-DD für Mittag Ortszeit. Der Standardwert ist „jetzt“. |
 | `items[].fee` | number Optional | Optionale Eröffnungstransaktionsgebühr in der Währung des Vermögenswerts. Erhöht die anfänglichen Kosten und den Mittelabfluss. Erfordert average_cost. minimum = 0 |
 | `items[].name` | string Optional | Optionaler Name, der anstelle des Marktnamens angezeigt wird. maxLength = 100 |
-| `items[].notes` | string Optional | Optionale Hinweise siehe WorthTrail. maxLength = 500 |
+| `items[].notes` | string Optional | Optionale Notizen, die in WorthTrail angezeigt werden. maxLength = 500 |
 | `items[].tags` | object Optional | Optionale Tags wie {"tag group": "tag"}, nach Name oder ID von list_tags; null löscht eine Gruppe und ausgelassene Gruppen behalten ihre Markierung. Mit save_tag_group wird zunächst eine Gruppe oder ein Tag erstellt, die/der noch nicht existiert. additionalProperties = {"type": ["string", "null"]} |
-| `confirmation` | string Optional | Der Code aus der Vorschau dieses Tools. Lassen Sie es weg, um die Vorschau zu erhalten. |
+| `confirmation` | string Optional | Bestätigungscode aus der Vorschau dieses Tools. Weglassen, um zuerst die Vorschau anzufordern. |
 
 ### Beispielaufruf · tools/call
 
@@ -167,21 +167,21 @@ Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `c
 
 ## `close_position`
 
-Schreiben · Erfassung erlauben und Vorschau bestätigen
+Schreiben · Schreibfreigabe und bestätigte Vorschau erforderlich
 
-Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung aufzeichnet: Schließung der gesamten Position, optionale Abwicklung in bar. Der Abschlusstermin muss frühere Geschäfte berücksichtigen.
+Zeigt eine Vorschau zum vollständigen Schließen einer Position, optional mit Gutschrift auf einem Verrechnungskonto. Das Schlussdatum muss nach allen bisherigen Transaktionen liegen.
 
-Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
+Rückgabefelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
 | --- | --- | --- |
-| `asset_id` | string Erforderlich | Eine offene Position (kein Bargeld oder Festgeld), ab list_positions. |
-| `cash_account_id` | string Optional | Optionales Geldkonto in der gleichen Währung, auf die der Erlös eingeht. |
-| `date` | string Optional | Als es passierte: ISO 8601 (Ortszeit, wenn kein Versatz) oder YYYY-MM-DD für Mittag an diesem Tag. Der Standardwert ist „jetzt“. Kann nicht in der Zukunft liegen. |
+| `asset_id` | string Erforderlich | Eine offene Position (kein Verrechnungskonto und kein Festgeld), aus list_positions. |
+| `cash_account_id` | string Optional | Optionales Verrechnungskonto in derselben Währung, auf dem der Erlös eingeht. |
+| `date` | string Optional | Zeitpunkt: ISO 8601 (Ortszeit ohne Zeitzonenversatz) oder YYYY-MM-DD für 12:00 Uhr mittags an diesem Tag. Standardmäßig der aktuelle Zeitpunkt. Darf nicht in der Zukunft liegen. |
 | `fee` | number Optional | Optionale Transaktionsgebühr für die Schließung der Position in der Währung dieser Position. minimum = 0 |
-| `note` | string Optional | Optionaler Hinweis in WorthTrail. maxLength = 500 |
+| `note` | string Optional | Optionale Notiz, die in WorthTrail angezeigt wird. maxLength = 500 |
 | `price` | number Optional | Preis pro Einheit; Standardmäßig wird der aktuelle Preis verwendet. minimum = 0 |
-| `confirmation` | string Optional | Der Code aus der Vorschau dieses Tools. Lassen Sie es weg, um die Vorschau zu erhalten. |
+| `confirmation` | string Optional | Bestätigungscode aus der Vorschau dieses Tools. Weglassen, um zuerst die Vorschau anzufordern. |
 
 ### Beispielaufruf · tools/call
 
@@ -197,16 +197,16 @@ Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `c
 
 ## `delete_asset`
 
-Schreiben · Erfassung erlauben und Vorschau bestätigen
+Schreiben · Schreibfreigabe und bestätigte Vorschau erforderlich
 
-Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung aufzeichnet: dauerhafte Löschung einer Anlageposition, eines Geldkontos oder einer Einlage und ihrer Historie.
+Zeigt eine Vorschau zum dauerhaften Löschen einer Position, eines Verrechnungskontos oder eines Festgelds samt gesamter Historie.
 
-Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
+Rückgabefelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
 | --- | --- | --- |
-| `asset_id` | string Erforderlich | Ab list_positions. |
-| `confirmation` | string Optional | Der Code aus der Vorschau dieses Tools. Lassen Sie es weg, um die Vorschau zu erhalten. |
+| `asset_id` | string Erforderlich | Aus list_positions. |
+| `confirmation` | string Optional | Bestätigungscode aus der Vorschau dieses Tools. Weglassen, um zuerst die Vorschau anzufordern. |
 
 ### Beispielaufruf · tools/call
 
@@ -221,17 +221,17 @@ Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `c
 
 ## `delete_asset_price`
 
-Schreiben · Erfassung erlauben und Vorschau bestätigen
+Schreiben · Schreibfreigabe und bestätigte Vorschau erforderlich
 
-Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung aufzeichnet: Löschen eines manuellen Preises, der durch seine Asset- und Datensatz-ID identifiziert wird.
+Zeigt eine Vorschau zum Löschen eines manuellen Kurses anhand von Positions- und Datensatz-ID.
 
-Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
+Rückgabefelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
 | --- | --- | --- |
 | `asset_id` | string Erforderlich | Der manuell bewertete Vermögenswert. |
-| `record_id` | string Erforderlich | Ab list_asset_prices. |
-| `confirmation` | string Optional | Der Code aus der Vorschau dieses Tools. Lassen Sie es weg, um die Vorschau zu erhalten. |
+| `record_id` | string Erforderlich | Aus list_asset_prices. |
+| `confirmation` | string Optional | Bestätigungscode aus der Vorschau dieses Tools. Weglassen, um zuerst die Vorschau anzufordern. |
 
 ### Beispielaufruf · tools/call
 
@@ -247,16 +247,16 @@ Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `c
 
 ## `delete_tag_group`
 
-Schreiben · Erfassung erlauben und Vorschau bestätigen
+Schreiben · Schreibfreigabe und bestätigte Vorschau erforderlich
 
-Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung aufzeichnet: Löschen einer Gruppe und Entfernen ihrer Tags aus Beständen und Verbindlichkeiten. Dies kann nicht rückgängig gemacht werden.
+Zeigt eine Vorschau zum Löschen einer Tag-Gruppe und zum Entfernen ihrer Tags aus allen Positionen und Verbindlichkeiten. Kann nicht rückgängig gemacht werden.
 
-Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
+Rückgabefelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
 | --- | --- | --- |
-| `group_id` | string Erforderlich | Ab list_tags. |
-| `confirmation` | string Optional | Der Code aus der Vorschau dieses Tools. Lassen Sie es weg, um die Vorschau zu erhalten. |
+| `group_id` | string Erforderlich | Aus list_tags. |
+| `confirmation` | string Optional | Bestätigungscode aus der Vorschau dieses Tools. Weglassen, um zuerst die Vorschau anzufordern. |
 
 ### Beispielaufruf · tools/call
 
@@ -273,13 +273,13 @@ Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `c
 
 Lesen · Agent-Zugriff aktivieren und App entsperren
 
-Die Antwort enthält den Preisverlauf und Datensatz-IDs für einen manuell bewerteten Vermögenswert.
+Liefert den Kursverlauf und die Datensatz-IDs eines manuell bewerteten Vermögenswerts.
 
-Ergebnisfelder (sofern zutreffend) · `asset` · `currency` · `current_price` · `prices`
+Rückgabefelder (sofern zutreffend) · `asset` · `currency` · `current_price` · `prices`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
 | --- | --- | --- |
-| `asset_id` | string Erforderlich | Ein manuell bewerteter Vermögenswert, ab list_positions. |
+| `asset_id` | string Erforderlich | Ein manuell bewerteter Vermögenswert aus list_positions. |
 
 ### Beispielaufruf · tools/call
 
@@ -296,9 +296,9 @@ Ergebnisfelder (sofern zutreffend) · `asset` · `currency` · `current_price` �
 
 Lesen · Agent-Zugriff aktivieren und App entsperren
 
-Die Antwort enthält geschlossene Positionen und abgewickelte Einlagen mit Abschlussdaten und verfügbaren realisierten Ergebnissen.
+Listet geschlossene Positionen und abgerechnete Festgelder mit Schlussdatum und verfügbarem realisiertem Ergebnis auf.
 
-Ergebnisfelder (sofern zutreffend) · `positions` · `next_offset`
+Rückgabefelder (sofern zutreffend) · `positions` · `next_offset`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
 | --- | --- | --- |
@@ -322,9 +322,9 @@ Ergebnisfelder (sofern zutreffend) · `positions` · `next_offset`
 
 Lesen · Agent-Zugriff aktivieren und App entsperren
 
-Die Antwort enthält einen Seitenverlauf gelöschter Vermögenswerte und Verbindlichkeiten sowie zugehöriger Datensätze.
+Liefert eine paginierte Übersicht gelöschter Vermögenswerte, Verbindlichkeiten und zugehöriger Einträge.
 
-Ergebnisfelder (sofern zutreffend) · `records` · `next_offset`
+Rückgabefelder (sofern zutreffend) · `records` · `next_offset`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
 | --- | --- | --- |
@@ -346,11 +346,11 @@ Ergebnisfelder (sofern zutreffend) · `records` · `next_offset`
 
 Lesen · Agent-Zugriff aktivieren und App entsperren
 
-Die Antwort enthält Tag-Gruppen, Tag-Namen und IDs für Konten oder andere Gruppierungen.
+Liefert Tag-Gruppen, Tag-Namen und IDs zur Gruppierung nach Depot, Konto oder anderen Kriterien.
 
-Ergebnisfelder (sofern zutreffend) · `groups`
+Rückgabefelder (sofern zutreffend) · `groups`
 
-Dieses Tool benötigt keine Eingabeparameter.
+Keine Eingabeparameter.
 
 ### Beispielaufruf · tools/call
 
@@ -363,18 +363,18 @@ Dieses Tool benötigt keine Eingabeparameter.
 
 ## `record_asset_price`
 
-Schreiben · Erfassung erlauben und Vorschau bestätigen
+Schreiben · Schreibfreigabe und bestätigte Vorschau erforderlich
 
-Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung aufzeichnet: einen manuellen Stückpreis an einem Datum. Die aktuelle Bewertung kann den aktuellen Preis festlegen.
+Zeigt eine Vorschau für einen manuellen Stückpreis an einem bestimmten Datum. Die neueste Bewertung kann als aktueller Kurs übernommen werden.
 
-Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
+Rückgabefelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
 | --- | --- | --- |
-| `asset_id` | string Erforderlich | Ein manuell bewerteter Vermögenswert, ab list_positions. |
+| `asset_id` | string Erforderlich | Ein manuell bewerteter Vermögenswert aus list_positions. |
 | `price` | number Erforderlich | Wert pro Einheit in der Währung des Vermögenswerts. exclusiveMinimum = 0 |
 | `date` | string Optional | Der Tag, YYYY-MM-DD. Standardmäßig ist heute; darf nicht in der Zukunft oder vor dem Hinzufügen des Vermögenswerts liegen. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
-| `confirmation` | string Optional | Der Code aus der Vorschau dieses Tools. Lassen Sie es weg, um die Vorschau zu erhalten. |
+| `confirmation` | string Optional | Bestätigungscode aus der Vorschau dieses Tools. Weglassen, um zuerst die Vorschau anzufordern. |
 
 ### Beispielaufruf · tools/call
 
@@ -390,18 +390,18 @@ Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `c
 
 ## `save_tag_group`
 
-Schreiben · Erfassung erlauben und Vorschau bestätigen
+Schreiben · Schreibfreigabe und bestätigte Vorschau erforderlich
 
-Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung aufzeichnet: Erstellen oder Ändern einer Tag-Gruppe und ihrer geordneten Tags.
+Zeigt eine Vorschau zum Anlegen oder Bearbeiten einer Tag-Gruppe und der Reihenfolge ihrer Tags.
 
-Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
+Rückgabefelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
 | --- | --- | --- |
 | `name` | string Erforderlich | Gruppenname, z. B. Konto oder Risiko. maxLength = 50 / minLength = 1 |
 | `tags` | array[string] Erforderlich | Die Tags der Gruppe in der Reihenfolge. maxItems = 50 / minItems = 1 |
-| `group_id` | string Optional | Optionale Gruppe zum Bearbeiten, ab list_tags. |
-| `confirmation` | string Optional | Der Code aus der Vorschau dieses Tools. Lassen Sie es weg, um die Vorschau zu erhalten. |
+| `group_id` | string Optional | Optionale zu bearbeitende Tag-Gruppe aus list_tags. |
+| `confirmation` | string Optional | Bestätigungscode aus der Vorschau dieses Tools. Weglassen, um zuerst die Vorschau anzufordern. |
 
 ### Beispielaufruf · tools/call
 
@@ -422,9 +422,9 @@ Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `c
 
 Lesen · Agent-Zugriff aktivieren und App entsperren
 
-Die Antwort enthält übereinstimmende Marktinstrumente und Ergebnis-IDs. Quelle und Währung grenzen die Suche ein.
+Liefert passende Marktinstrumente und Ergebnis-IDs. Datenquelle und Währung grenzen die Suche ein.
 
-Ergebnisfelder (sofern zutreffend) · `results`
+Rückgabefelder (sofern zutreffend) · `results`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
 | --- | --- | --- |
@@ -446,20 +446,20 @@ Ergebnisfelder (sofern zutreffend) · `results`
 
 ## `update_asset`
 
-Schreiben · Erfassung erlauben und Vorschau bestätigen
+Schreiben · Schreibfreigabe und bestätigte Vorschau erforderlich
 
-Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung aufzeichnet: Änderung des Namens, der Tags, der Notiz oder des Hinzufügungsdatums einer Anlageposition.
+Zeigt eine Vorschau zum Ändern von Name, Tags, Notiz oder Eröffnungsdatum einer Position.
 
-Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
+Rückgabefelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
 | --- | --- | --- |
-| `asset_id` | string Erforderlich | Ab list_positions. |
-| `added_date` | string Optional | Als Sie begonnen haben, den Vermögenswert zu halten (der Saldobeginn eines Geldkontos), ISO 8601 oder YYYY-MM-DD (Mittag Ortszeit). Es kann sich früher oder später bewegen, nur bis zu seinem ersten Handel oder Geldeintrag. Durch das Verschieben wird nicht der Trade verschoben, der die Position eröffnet hat; ändere das mit update_transaction. |
+| `asset_id` | string Erforderlich | Aus list_positions. |
+| `added_date` | string Optional | Als Sie begonnen haben, den Vermögenswert zu halten (der Saldobeginn eines Verrechnungskontos), ISO 8601 oder YYYY-MM-DD (Mittag Ortszeit). Es kann sich früher oder später bewegen, nur bis zu seinem ersten Handel oder Geldeintrag. Durch das Verschieben wird nicht der Trade verschoben, der die Position eröffnet hat; ändere das mit update_transaction. |
 | `name` | string Optional | Neuer Name. Bei einem Marktwert geht eine leere Zeichenfolge auf den Marktnamen zurück. maxLength = 100 |
-| `notes` | string Optional | Optionale Hinweise siehe WorthTrail. maxLength = 500 |
+| `notes` | string Optional | Optionale Notizen, die in WorthTrail angezeigt werden. maxLength = 500 |
 | `tags` | object Optional | Optionale Tags wie {"tag group": "tag"}, nach Name oder ID von list_tags; null löscht eine Gruppe und ausgelassene Gruppen behalten ihre Markierung. Mit save_tag_group wird zunächst eine Gruppe oder ein Tag erstellt, die/der noch nicht existiert. additionalProperties = {"type": ["string", "null"]} |
-| `confirmation` | string Optional | Der Code aus der Vorschau dieses Tools. Lassen Sie es weg, um die Vorschau zu erhalten. |
+| `confirmation` | string Optional | Bestätigungscode aus der Vorschau dieses Tools. Weglassen, um zuerst die Vorschau anzufordern. |
 
 ### Beispielaufruf · tools/call
 
@@ -475,20 +475,20 @@ Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `c
 
 ## `update_closing_record`
 
-Schreiben · Erfassung erlauben und Vorschau bestätigen
+Schreiben · Schreibfreigabe und bestätigte Vorschau erforderlich
 
-Dieses Tool zeigt eine Vorschau an, bevor es die folgende Änderung aufzeichnet: Bearbeiten einer geschlossenen Position und Neuberechnung des realisierten Gewinns und der damit verbundenen Barmittel.
+Zeigt eine Vorschau zum Bearbeiten einer geschlossenen Position samt Neuberechnung des realisierten Ergebnisses und der verknüpften Kontobuchung.
 
-Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
+Rückgabefelder (sofern zutreffend) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parameter | Typ und Pflichtangabe | Bedeutung, Vorgaben und Einschränkungen |
 | --- | --- | --- |
-| `asset_id` | string Erforderlich | Eine geschlossene Position, ab list_closed_positions. |
-| `date` | string Optional | Als es passierte: ISO 8601 (Ortszeit, wenn kein Versatz) oder YYYY-MM-DD für Mittag an diesem Tag. Der Standardwert ist „jetzt“. Kann nicht in der Zukunft liegen. |
+| `asset_id` | string Erforderlich | Eine geschlossene Position aus list_closed_positions. |
+| `date` | string Optional | Zeitpunkt: ISO 8601 (Ortszeit ohne Zeitzonenversatz) oder YYYY-MM-DD für 12:00 Uhr mittags an diesem Tag. Standardmäßig der aktuelle Zeitpunkt. Darf nicht in der Zukunft liegen. |
 | `fee` | number | null Optional | Aktualisierte Abschlusstransaktionsgebühr in der Währung der Position; Übergeben Sie null zum Löschen. Gilt nur, wenn ein Abschlussgeschäft vorliegt. minimum = 0 |
-| `note` | string Optional | Optionaler Hinweis in WorthTrail. maxLength = 500 |
+| `note` | string Optional | Optionale Notiz, die in WorthTrail angezeigt wird. maxLength = 500 |
 | `price` | number Optional | Aktualisierter Schlusspreis pro Einheit in der Währung der Position. minimum = 0 |
-| `confirmation` | string Optional | Der Code aus der Vorschau dieses Tools. Lassen Sie es weg, um die Vorschau zu erhalten. |
+| `confirmation` | string Optional | Bestätigungscode aus der Vorschau dieses Tools. Weglassen, um zuerst die Vorschau anzufordern. |
 
 ### Beispielaufruf · tools/call
 
@@ -504,7 +504,7 @@ Ergebnisfelder (sofern zutreffend) · `status` · `preview` · `change_id` · `c
 
 ## Weiterführende Anleitungen
 
-- [MCP-Werkzeugreferenz](https://worthtrail.app/de/mcp/tools/)
+- [WorthTrail MCP-Tool-Referenz](https://worthtrail.app/de/mcp/tools/)
 - [Bestände abfragen und Wertpapiergeschäfte erfassen](https://worthtrail.app/de/mcp/)
 - [Versionsverlauf](https://worthtrail.app/de/changelog/)
 

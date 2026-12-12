@@ -2,9 +2,9 @@
 
 # Contratos de opções e liquidação
 
-Contratos de opções e liquidação. Permissões, parâmetros, resultados e exemplos de chamadas. Verificado para v1.4.69. Consulte as [regras sobre permissões, respostas, erros e novas tentativas](https://worthtrail.app/pt-pt/mcp/tools/#protocol).
+Contratos de opções e liquidação: permissões, parâmetros, resultados e exemplos de chamada. Verificado para v1.4.69. Consulte as [regras comuns de permissões, respostas, erros e novas tentativas](https://worthtrail.app/pt-pt/mcp/tools/#protocol).
 
-## Ferramentas desta página
+## Ferramentas nesta página
 
 - [`add_option_position`](https://worthtrail.app/pt-pt/mcp/tools/options/#add_option_position)
 - [`record_option_assignment`](https://worthtrail.app/pt-pt/mcp/tools/options/#record_option_assignment)
@@ -13,20 +13,20 @@ Contratos de opções e liquidação. Permissões, parâmetros, resultados e exe
 
 ## `add_option_position`
 
-Escrita · requer autorização para registar alterações e confirmação da pré-visualização
+Escrita · permissão de registo e pré-visualização confirmada
 
-Esta ferramenta mostra uma pré-visualização antes de registar a seguinte alteração: uma posição longa ou curta de um resultado de pesquisa ou termos de contrato fornecidos. A resposta contém asset_id.
+Pré-visualiza uma posição longa ou curta de opções a partir de um resultado de pesquisa ou dados manuais do contrato. Devolve asset_id.
 
-Campos de resultado (conforme aplicável) · `status` · `preview` · `change_id` · `can_undo` · `asset_id`
+Campos devolvidos (quando aplicável) · `status` · `preview` · `change_id` · `can_undo` · `asset_id`
 
-| Parâmetro | Tipo e obrigatoriedade | Significado, padrões e restrições |
+| Parâmetro | Tipo e obrigatoriedade | Significado, predefinições e restrições |
 | --- | --- | --- |
 | `premium` | number Obrigatório | Prémio de execução por ação na moeda do contrato. minimum = 0 |
 | `quantity` | integer Obrigatório | Número inteiro diferente de zero de contratos. Positivo = comprado (comprar para abrir), negativo = vendido (vender para abrir). |
-| `cash_account_id` | string Opcional | Conta opcional em dinheiro na mesma moeda. Pagamentos longos (quantidade × prémio × multiplicador + taxa); short recebe (|qty| × premium × multiplicador − taxa). |
+| `cash_account_id` | string Opcional | Conta de numerário opcional na mesma moeda. Pagamentos longos (quantidade × prémio × multiplicador + taxa); short recebe (|qty| × premium × multiplicador − taxa). |
 | `currency` | string Opcional | Código ISO da moeda do contrato ao introduzir manualmente. O predefinido é USD. |
 | `current_price` | number Opcional | Prémio de opção atual opcional por ação para contratos celebrados manualmente ou retrospetivamente. Por defeito, a ferramenta utiliza o valor premium. minimum = 0 |
-| `date` | string Opcional | Quando aconteceu: ISO 8601 (hora local se não houver deslocação) ou YYYY-MM-DD para o meio-dia desse dia. O padrão é agora. Não pode estar no futuro. |
+| `date` | string Opcional | Data e hora: ISO 8601 (hora local sem desvio horário) ou YYYY-MM-DD para o meio-dia desse dia. Predefinido: agora. Não pode estar no futuro. |
 | `expiration` | string Opcional | Data de validade YYYY-MM-DD (obrigatória quando result_id é omitido). Datas anteriores são permitidas para preenchimento histórico. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `fee` | number Opcional | Comissão/taxa de abertura opcional na moeda do contrato. minimum = 0 |
 | `multiplier` | number Opcional | Multiplicador de contrato (ações por contrato) ao introduzir manualmente. O predefinido é 100. exclusiveMinimum = 0 |
@@ -58,19 +58,19 @@ Campos de resultado (conforme aplicável) · `status` · `preview` · `change_id
 
 ## `record_option_assignment`
 
-Escrita · requer autorização para registar alterações e confirmação da pré-visualização
+Escrita · permissão de registo e pré-visualização confirmada
 
-Esta ferramenta apresenta uma pré-visualização antes de registar a seguinte alteração: cessão ou exercício, entrega subjacente e liquidação financeira opcional. Combine a direção subjacente e do contrato.
+Pré-visualiza atribuição ou exercício, entrega do subjacente e liquidação opcional em numerário. Alinhe o subjacente e a direção do contrato.
 
-Campos de resultado (conforme aplicável) · `status` · `preview` · `change_id` · `can_undo`
+Campos devolvidos (quando aplicável) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parâmetro | Tipo e obrigatoriedade | Significado, padrões e restrições |
+| Parâmetro | Tipo e obrigatoriedade | Significado, predefinições e restrições |
 | --- | --- | --- |
 | `asset_id` | string Obrigatório | A posição da opção aberta, de list_positions. |
-| `adjust_stock_cost_by_premium` | boolean Opcional | Ao comprar ações, inclua o prémio líquido da opção na base de custo das ações (convenção IBKR) e defina o P&L realizado da opção como 0. O predefinido é true. |
-| `cash_account_id` | string Opcional | Conta opcional em dinheiro na mesma moeda que paga as ações adquiridas ou recebe o produto da venda. |
+| `adjust_stock_cost_by_premium` | boolean Opcional | Ao comprar ações, integrar o prémio líquido da opção no custo de aquisição da ação (convenção IBKR) e definir as mais/menos-valias realizadas da opção como 0. Predefinido: true. |
+| `cash_account_id` | string Opcional | Conta de numerário opcional na mesma moeda que paga as ações adquiridas ou recebe o produto da venda. |
 | `create_manual_underlying` | boolean Opcional | Defina como true para criar uma participação acionista avaliada manualmente (sem fonte de dados de mercado) ao comprar ações sem underlying_asset_id ou underlying_result_id. O predefinido é false. |
-| `date` | string Opcional | Quando aconteceu: ISO 8601 (hora local se não houver deslocação) ou YYYY-MM-DD para o meio-dia desse dia. O padrão é agora. Não pode estar no futuro. |
+| `date` | string Opcional | Data e hora: ISO 8601 (hora local sem desvio horário) ou YYYY-MM-DD para o meio-dia desse dia. Predefinido: agora. Não pode estar no futuro. |
 | `kind` | string Opcional | O predefinido é assignment para posições curtas de opções e exercise para posições longas de opções. assignment · exercise |
 | `note` | string Opcional | Nota opcional apresentada em WorthTrail. maxLength = 500 |
 | `stock_fee` | number Opcional | Comissão opcional no troço de entrega de stock. minimum = 0 |
@@ -93,16 +93,16 @@ Campos de resultado (conforme aplicável) · `status` · `preview` · `change_id
 
 ## `record_option_expiration`
 
-Escrita · requer autorização para registar alterações e confirmação da pré-visualização
+Escrita · permissão de registo e pré-visualização confirmada
 
-Esta ferramenta mostra uma pré-visualização antes de registar a seguinte alteração: fechar uma opção expirada sem valor, opcionalmente com cobrança de taxa.
+Pré-visualiza o encerramento sem valor de uma opção expirada, opcionalmente com comissão.
 
-Campos de resultado (conforme aplicável) · `status` · `preview` · `change_id` · `can_undo`
+Campos devolvidos (quando aplicável) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parâmetro | Tipo e obrigatoriedade | Significado, padrões e restrições |
+| Parâmetro | Tipo e obrigatoriedade | Significado, predefinições e restrições |
 | --- | --- | --- |
 | `asset_id` | string Obrigatório | A posição da opção aberta, de list_positions. |
-| `date` | string Opcional | Quando aconteceu: ISO 8601 (hora local se não houver deslocação) ou YYYY-MM-DD para o meio-dia desse dia. O padrão é agora. Não pode estar no futuro. |
+| `date` | string Opcional | Data e hora: ISO 8601 (hora local sem desvio horário) ou YYYY-MM-DD para o meio-dia desse dia. Predefinido: agora. Não pode estar no futuro. |
 | `fee` | number Opcional | Taxa opcional de vencimento/liquidação na moeda do contrato. minimum = 0 |
 | `note` | string Opcional | Nota opcional apresentada em WorthTrail. maxLength = 500 |
 | `confirmation` | string Opcional | O código da visualização desta ferramenta. Omita-o para obter a visualização. |
@@ -121,13 +121,13 @@ Campos de resultado (conforme aplicável) · `status` · `preview` · `change_id
 
 ## `search_option_chain`
 
-Leitura · requer acesso de agentes e a aplicação desbloqueada
+Leitura · Acesso de agentes ativado e aplicação desbloqueada
 
-A resposta contém maturidades de opções e contratos correspondentes para um subjacente, com IDs de resultados de pesquisa.
+Devolve datas de vencimento e contratos de opções correspondentes para um subjacente, com IDs de resultado.
 
-Campos de resultado (conforme aplicável) · `underlying` · `expirations` · `contracts`
+Campos devolvidos (quando aplicável) · `underlying` · `expirations` · `contracts`
 
-| Parâmetro | Tipo e obrigatoriedade | Significado, padrões e restrições |
+| Parâmetro | Tipo e obrigatoriedade | Significado, predefinições e restrições |
 | --- | --- | --- |
 | `underlying` | string Obrigatório | Símbolo subjacente, como AMD, KO, META ou AAPL. maxLength = 30 / minLength = 1 |
 | `expiration` | string Opcional | Data de validade opcional (YYYY-MM-DD). Omita a lista de expirações disponíveis e a cadeia mais próxima. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -150,7 +150,7 @@ Campos de resultado (conforme aplicável) · `underlying` · `expirations` · `c
 
 ## Guias relacionados
 
-- [Referência das ferramentas MCP](https://worthtrail.app/pt-pt/mcp/tools/)
+- [Referência de ferramentas MCP WorthTrail](https://worthtrail.app/pt-pt/mcp/tools/)
 - [Consultar o património e registar operações de investimento](https://worthtrail.app/pt-pt/mcp/)
 - [Histórico de versões](https://worthtrail.app/pt-pt/changelog/)
 

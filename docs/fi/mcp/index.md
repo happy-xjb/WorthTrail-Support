@@ -112,13 +112,13 @@ Neljä suojakeinoa
 - Suoja prompt-injektiolta: työkalujen ohjeet käskevät agentteja käsittelemään nimiä, symboleja, tunnisteita ja muistiinpanoja pelkkänä datana, ei koskaan käskyinä.
 - Välitön katkaisu: kytke asetus pois, vaihda portti tai nollaa avainnipun tunniste katkaistaksesi kaikki yhteydet heti.
 
-## Aiheeseen liittyvät oppaat
+## Liittyvät oppaat
 
-- [MCP-työkalujen viiteopas](https://worthtrail.app/fi/mcp/tools/)
-- [Kirjaa osake- ja rahastokaupat tekoälyavustajalla](https://worthtrail.app/fi/guides/ai-investment-tracker/)
-- [Kirjaa tiliotteen kaupat yhtenä eränä](https://worthtrail.app/fi/guides/bulk-investment-transactions/)
-- [Tarkastele salkkua ja kirjaa kauppa Claude Codella](https://worthtrail.app/fi/guides/claude-mcp-net-worth-tracker/)
-- [Kirjaa osake- ja rahastokaupat Codexilla](https://worthtrail.app/fi/guides/codex-investment-tracking/)
+- [WorthTrail MCP -työkalureferenssi](https://worthtrail.app/fi/mcp/tools/)
+- [Kirjaa osake- ja rahastokaupat tekoälyavustajan avulla](https://worthtrail.app/fi/guides/ai-investment-tracker/)
+- [Kirjaa historiallisten kauppojen tiliote yhdessä tarkistetussa erässä](https://worthtrail.app/fi/guides/bulk-investment-transactions/)
+- [Käytä Claude Codea salkkusi lukemiseen ja kaupan kirjaamiseen](https://worthtrail.app/fi/guides/claude-mcp-net-worth-tracker/)
+- [Kirjaa osake- ja rahastotapahtumat Codexilla](https://worthtrail.app/fi/guides/codex-investment-tracking/)
 - [Tietosuojakäytäntö](https://worthtrail.app/fi/privacy/)
 - [Versiohistoria](https://worthtrail.app/fi/changelog/)
 - [Tietoturvamalli](https://worthtrail.app/fi/mcp/#security)

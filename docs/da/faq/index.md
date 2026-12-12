@@ -40,7 +40,7 @@ Tjenesten er indbygget på Mac. På iPhone og iPad kan du bruge en session på l
 
 ## Kræver WorthTrail tilslutning af en bank- eller mæglerkonto?
 
-Nej. WorthTrail er bevidst bygget uden banklogin og uden Plaid. Du registrerer beholdninger, kontanter, tidsindskud og forpligtelser direkte, mens offentlige markeds- og valutakurser opdateres automatisk.
+Nej. WorthTrail er bevidst bygget uden banklogin og uden Plaid. Du registrerer beholdninger, kontanter, tidsindskud og gæld direkte, mens offentlige markeds- og valutakurser opdateres automatisk.
 
 ## Hvor gemmes mine porteføljedata?
 
@@ -48,11 +48,11 @@ Dine data gemmes lokalt på din enhed via Apple SwiftData. Valgfri synkroniserin
 
 ## Hvordan fungerer priserne? Findes der et engangskøb?
 
-Ja. Gratisversionen indeholder alle funktioner op til 10 poster (aktiver, kontanter og forpligtelser samlet). WorthTrail Pro fjerner kun 10-postersgrænsen: US$2.99/md., US$19.99/år eller US$49.99 engangskøb. Amerikanske referencepriser. Priserne i App Store kan variere efter region, valutakurs og skatter. Prisen i App Store er gældende.
+Ja. Gratisversionen indeholder alle funktioner op til 10 poster (aktiver, kontanter og gæld samlet). WorthTrail Pro fjerner kun 10-postersgrænsen: US$2.99/md., US$19.99/år eller US$49.99 engangskøb. Amerikanske referencepriser. Priserne i App Store kan variere efter region, valutakurs og skatter. Prisen i App Store er gældende.
 
 ## Hvilke aktivtyper og markeder understøttes?
 
-WorthTrail dækker globale aktier (USA, Norden, Europa, HK, CN, TW m.fl.), ETF'er, fonde, kryptovaluta, optioner, tidsindskud, kontanter, manuelt værdisatte aktiver (ejendom, guld, obligationer) og forpligtelser (realkredit, lån). Alle valutaer omregnes automatisk til din basisvaluta.
+WorthTrail dækker globale aktier (USA, Norden, Europa, HK, CN, TW m.fl.), ETF'er, fonde, kryptovaluta, optioner, tidsindskud, kontanter, manuelt værdisatte aktiver (ejendom, guld, obligationer) og gæld (realkredit, lån). Alle valutaer omregnes automatisk til din basisvaluta.
 
 ## Hvilke markedsdatakilder bruger WorthTrail?
 

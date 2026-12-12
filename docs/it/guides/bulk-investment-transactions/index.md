@@ -1,48 +1,48 @@
 [HTML](https://worthtrail.app/it/guides/bulk-investment-transactions/)
 
-# Registrare insieme le operazioni di un estratto conto
+# Registra un estratto di operazioni storiche in un unico lotto verificato
 
-Un assistente può leggere una dichiarazione che condividi, preparare righe e chiamare lo strumento batch nativo di WorthTrail. Un'approvazione copre 1–100 righe. Utilizza CSV e gli importatori di screenshot sul dispositivo quando hai un elenco delle partecipazioni attuali.
+Un assistente può leggere un estratto conto che condividi, preparare le righe e chiamare lo strumento nativo di inserimento in blocco di WorthTrail. Una sola approvazione copre da 1 a 100 righe. Usa l’importazione CSV o da screenshot su dispositivo quando parti semplicemente da un elenco delle posizioni attuali.
 
-## Scegli il giusto punto di partenza
+## Scegli il punto di partenza giusto
 
-Una partecipazione CSV o uno screenshot ti fornisce posizioni, quantità e costi in un determinato momento. Utilizzare Importazione multipla per mappare le colonne o rivedere le partecipazioni riconosciute a livello locale. Una conferma dell'operazione o un estratto conto del broker ha eseguito operazioni con date e movimenti di cassa. Fornisci quel file a un'applicazione client in grado di leggerlo e chiedi una tabella datata. WorthTrail MCP accetta oggetti di transazione. Non ha argomenti di caricamento del file di istruzioni.
+Un CSV o uno screenshot del portafoglio mostra posizioni, quantità e costi a una data precisa. Usa Importazione in blocco per associare le colonne o verificare le posizioni riconosciute in locale. Una contabile o un estratto conto del broker contiene invece eseguiti datati e movimenti di liquidità. Consegna quel file a un client in grado di leggerlo e chiedi una tabella ordinata per data. WorthTrail MCP accetta oggetti transazione e non prevede l’upload diretto di file di estratto conto.
 
-## Ricostruisci il registro in ordine di data
+## Ricostruisci il registro in ordine cronologico
 
-- Inizia con le partecipazioni iniziali e il contante effettivamente detenuto prima della prima riga. Abbina valute e tag dell'account. Controlla la cronologia esistente per le righe già inserite. Un’istantanea delle partecipazioni attuali più gli stessi acquisti storici conterebbero due volte le unità.
-- Ordina l'applicazione del cliente in base all'orario di negoziazione e mostra unità, prezzo di esecuzione, commissioni, valuta e conto di regolamento. Tieni da parte le linee non riconosciute. Ometti una riga separata della commissione se la stessa commissione è già presente su un'operazione.
-- Invia fino a 100 righe a `record_batch_transactions`. Comprende `buy`, `sell`, `cash_change`, `cash_fee`, `cash_interest` e `cash_transfer`. I dividendi utilizzano dividendi separati o strumenti di riconciliazione.
-- Confronta l'anteprima con l'estratto conto, approva l'intero lotto e verifica le giacenze e le chiusure di cassa. Più di 100 righe necessitano di più approvazioni. Utilizzare batch successivi più piccoli se una riga dipende da una modifica precedente che deve ancora essere registrata.
+- Parti dalle posizioni iniziali e dalla liquidità effettivamente detenuta prima della prima riga. Allinea valute ed etichette conto e controlla lo storico esistente per evitare di registrare righe già presenti. Uno snapshot attuale sommato agli stessi acquisti storici duplicherebbe le quote.
+- Fai ordinare al client per data e ora dell’operazione mostrando quantità, prezzo eseguito, commissioni, valuta e conto in contanti di regolamento. Metti da parte le righe non riconosciute ed evita una riga di commissione separata se la stessa spesa è già inclusa nell’operazione.
+- Invia fino a 100 righe a `record_batch_transactions`, che supporta `buy`, `sell`, `cash_change`, `cash_fee`, `cash_interest` e `cash_transfer`. I dividendi usano gli strumenti dedicati ai dividendi o alla riconciliazione.
+- Confronta l’anteprima con l’estratto conto, approva l’intero lotto e verifica posizioni e saldo finale di cassa. Oltre 100 righe richiedono più approvazioni. Usa lotti successivi più piccoli se una riga dipende da una modifica precedente non ancora registrata.
 
-## Esempio lavorato
+## Esempio pratico
 
-Una dichiarazione elenca un acquisto di cinque unità ETF a $ 80, una commissione di custodia separata di $ 2 e $ 4 di interessi in contanti. Su un conto di deposito esistente e corrispondente in contanti, questi diventano un acquisto regolato per $ 400, una commissione in contanti e interessi in contanti. La variazione monetaria prevista è −$398. L'applicazione client invia le righe nell'ordine selezionato.
+Un estratto riporta l’acquisto di cinque quote ETF a 80 $, una commissione di custodia separata di 2 $ e 4 $ di interessi attivi. Su una posizione esistente e il relativo conto in contanti diventano un acquisto regolato per 400 $, una commissione in contanti e interessi attivi. La variazione attesa di liquidità è −398 $. Il client invia le righe nell’ordine che hai verificato.
 
-## Errori e tentativi sicuri
+## Errori e nuovi tentativi in sicurezza
 
-Un'anteprima rifiutata identifica gli indici di riga e non restituisce alcun codice. Correggere le righe e visualizzare di nuovo l'anteprima. In caso di errore di commit, il gestore batch ripristina lo stato precedente del portfolio. Un batch accettato ha un ID di modifica per l'annullamento. Un timeout può nascondere un commit riuscito. Controlla le modifiche dell'agente e la cronologia delle transazioni prima di inviare nuovamente. Questo strumento non offre chiavi duplicate generali o garanzie di durata in caso di arresto anomalo tra lotti separati.
+Un’anteprima respinta indica gli indici delle righe non valide e non restituisce alcun codice. Correggi le righe e richiedi una nuova anteprima. In caso di errore durante il salvataggio, il gestore del lotto ripristina lo stato precedente del portafoglio. Un lotto accettato ottiene un unico ID di modifica per l’annullamento completo. Poiché un timeout può nascondere un salvataggio riuscito, controlla sempre le modifiche degli agenti e lo storico delle transazioni prima di inviare di nuovo. Questo strumento non offre una chiave generale anti-duplicato né garanzie di persistenza in caso di arresto anomalo tra lotti separati.
 
 ## Domande frequenti
 
 ### Posso inserire operazioni di diversi anni fa?
 
-Sì, entro le regole sulla data del registro. Una transazione non può precedere la data di apertura della posizione di investimento. Ricostruire la posizione di apertura, controllare le date e riconciliare ciascun periodo dell'estratto conto prima di procedere.
+Sì, nel rispetto delle regole sulle date del registro. Un’operazione non può precedere la data di apertura della posizione. Ricostruisci la posizione iniziale, verifica le date e riconcilia ogni periodo dell’estratto prima di proseguire.
 
-### Una conferma copre l'intero file?
+### Una sola conferma copre l’intero file?
 
-Copre esattamente un batch inviato con gli stessi argomenti. Un file può richiedere diversi batch o altri strumenti, ciascuno con la propria anteprima.
+Copre esattamente un lotto inviato con parametri identici. Un file esteso può richiedere più lotti o altri strumenti, ciascuno con la propria anteprima.
 
-I batch di transazioni native sono arrivati su Mac in 1.4.64. Le sessioni LAN iPhone e iPad sono arrivate in 1.4.65. Regole controllate rispetto a 1.4.69.
+I lotti nativi di transazioni sono arrivati su Mac nella versione 1.4.64; le sessioni LAN su iPhone e iPad nella 1.4.65. Regole verificate con 1.4.69.
 
 ## Guide correlate
 
-- [Registrare operazioni su azioni e fondi con un assistente IA](https://worthtrail.app/it/guides/ai-investment-tracker/)
-- [Operazioni di investimento e movimenti di liquidità](https://worthtrail.app/it/mcp/tools/transactions/)
-- [Dividendi e riconciliazione degli estratti conto](https://worthtrail.app/it/mcp/tools/income/)
-- [Consultare il portafoglio e registrare operazioni con Claude Code](https://worthtrail.app/it/guides/claude-mcp-net-worth-tracker/)
-- [Registrare operazioni su azioni e fondi con Codex](https://worthtrail.app/it/guides/codex-investment-tracking/)
-- [Cronologia delle versioni](https://worthtrail.app/it/changelog/)
+- [Registra operazioni su azioni e fondi con un assistente IA](https://worthtrail.app/it/guides/ai-investment-tracker/)
+- [Operazioni di investimento e conti in contanti](https://worthtrail.app/it/mcp/tools/transactions/)
+- [Dividendi e riconciliazione estratti conto](https://worthtrail.app/it/mcp/tools/income/)
+- [Usa Claude Code per leggere il portafoglio e registrare un’operazione](https://worthtrail.app/it/guides/claude-mcp-net-worth-tracker/)
+- [Registra operazioni su azioni e fondi con Codex](https://worthtrail.app/it/guides/codex-investment-tracking/)
+- [Cronologia versioni](https://worthtrail.app/it/changelog/)
 
 [Scarica su App Store](https://apps.apple.com/app/id6777620163)
 

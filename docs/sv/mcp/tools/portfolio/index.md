@@ -1,8 +1,8 @@
 [HTML](https://worthtrail.app/sv/mcp/tools/portfolio/)
 
-# Portfölj, avkastning och snapshots
+# Portfölj, utveckling och snapshots
 
-Portfölj, avkastning och snapshots. Behörigheter, parametrar, resultat och exempel på anrop. Kontrollerat för v1.4.69. Läs om [behörigheter, svar, fel och nya försök](https://worthtrail.app/sv/mcp/tools/#protocol).
+Portfölj, utveckling och snapshots: behörigheter, parametrar, resultat och exempelanrop. Verifierad mot v1.4.69. Läs de [gemensamma reglerna för behörigheter, svar, fel och omförsök](https://worthtrail.app/sv/mcp/tools/#protocol).
 
 ## Verktyg på den här sidan
 
@@ -28,17 +28,17 @@ Portfölj, avkastning och snapshots. Behörigheter, parametrar, resultat och exe
 
 ## `create_snapshot`
 
-Skrivning · tillåt registrering och bekräfta förhandsvisningen
+Skrivning · tillåt registrering och bekräfta förhandsgranskningen
 
-Det här verktyget visar en förhandsgranskning innan det registrerar följande ändring: sparar dagens manuella ögonblicksbild, ersätter en tidigare manuell post för idag.
+Förhandsgranskar att spara dagens manuella snapshot och ersätta en eventuell tidigare manuell snapshot från i dag.
 
-Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfält (i förekommande fall) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `confirmation` | string Valfritt | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
+| `confirmation` | string Valfri | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -49,18 +49,18 @@ Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `
 
 ## `delete_snapshots`
 
-Skrivning · tillåt registrering och bekräfta förhandsvisningen
+Skrivning · tillåt registrering och bekräfta förhandsgranskningen
 
-Det här verktyget visar en förhandsgranskning innan det registrerar följande ändring: radering av ögonblicksbild-ID:n. Det går inte att ångra. Automatisk historik kan fyllas på.
+Förhandsgranskar radering av snapshots via ID. Kan inte ångras; automatisk historik kan byggas upp på nytt.
 
-Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfält (i förekommande fall) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `snapshot_ids` | array[string] Obligatoriskt | Id från list_snapshot_records. maxItems = 500 / minItems = 1 |
-| `confirmation` | string Valfritt | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
+| `snapshot_ids` | array[string] Obligatorisk | Id från list_snapshot_records. maxItems = 500 / minItems = 1 |
+| `confirmation` | string Valfri | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -75,18 +75,18 @@ Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `
 
 ## `get_allocation`
 
-Läsning · aktivera agentåtkomst och lås upp appen
+Läsning · Agentåtkomst aktiverad och appen upplåst
 
-Svaret innehåller medlemmarnas tillgångar och skulder, nettovärde och vikter för varje tagg i en grupp, inklusive omärkta poster.
+Returnerar tillgångar, skulder, nettovärde och vikter för varje tagg i en grupp, inklusive omärkta poster.
 
-Resultatfält (i tillämpliga fall) · `tag_group` · `total_assets` · `groups`
+Resultatfält (i förekommande fall) · `tag_group` · `total_assets` · `groups`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `tag_group_id` | string Obligatoriskt | Från list_tags. |
-| `currency` | string Valfritt | ISO-valutakod att rapportera belopp i. Standardinställning till användarens basvaluta. |
+| `tag_group_id` | string Obligatorisk | Från list_tags. |
+| `currency` | string Valfri | ISO-valutakod att rapportera belopp i. Standardinställning till användarens basvaluta. |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -99,22 +99,22 @@ Resultatfält (i tillämpliga fall) · `tag_group` · `total_assets` · `groups`
 
 ## `get_asset_history`
 
-Läsning · aktivera agentåtkomst och lås upp appen
+Läsning · Agentåtkomst aktiverad och appen upplåst
 
-Svaret innehåller daterade kvantiteter, priser, kostnad, värde och väntande utdelningar för en öppen, stängd eller raderad tillgång.
+Returnerar daterade antal, kurser, anskaffningsvärde, värde och kommande utdelningar för en öppen, stängd eller raderad tillgång.
 
-Resultatfält (i tillämpliga fall) · `asset_id` · `days` · `next_offset`
+Resultatfält (i förekommande fall) · `asset_id` · `days` · `next_offset`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `asset_id` | string Obligatoriskt | Från list_positions, list_closed_positions eller en ögonblicksbild. |
-| `currency` | string Valfritt | ISO-valutakod att rapportera belopp i. Standardinställning till användarens basvaluta. |
-| `end_date` | string Valfritt | Sista dagen, inklusive. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
-| `limit` | integer Valfritt | Standard är 500. maximum = 5000 / minimum = 1 |
-| `offset` | integer Valfritt | Rader att hoppa över, för nästa sida. Standard är 0. minimum = 0 |
-| `start_date` | string Valfritt | Första dagen, inklusive. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `asset_id` | string Obligatorisk | Från list_positions, list_closed_positions eller en snapshot. |
+| `currency` | string Valfri | ISO-valutakod att rapportera belopp i. Standardinställning till användarens basvaluta. |
+| `end_date` | string Valfri | Sista dagen, inklusive. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `limit` | integer Valfri | Standard är 500. maximum = 5000 / minimum = 1 |
+| `offset` | integer Valfri | Rader att hoppa över, för nästa sida. Standard är 0. minimum = 0 |
+| `start_date` | string Valfri | Första dagen, inklusive. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -128,17 +128,17 @@ Resultatfält (i tillämpliga fall) · `asset_id` · `days` · `next_offset`
 
 ## `get_cost_basis`
 
-Läsning · aktivera agentåtkomst och lås upp appen
+Läsning · Agentåtkomst aktiverad och appen upplåst
 
-Listar kostnaden och marknadsvärdet för positioner med en registrerad inköpskostnad, deras realiserade och orealiserade vinster eller förluster samt vinster eller förluster från stängda positioner.
+Listar innehav med registrerat anskaffningsvärde, anskaffningskostnad, marknadsvärde, realiserat och orealiserat resultat samt vinster från stängda positioner.
 
-Resultatfält (i tillämpliga fall) · `holdings` · `cost_basis` · `unrealized_gain` · `closed_positions_realized_gain`
+Resultatfält (i förekommande fall) · `holdings` · `cost_basis` · `unrealized_gain` · `closed_positions_realized_gain`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `currency` | string Valfritt | ISO-valutakod att rapportera belopp i. Standardinställning till användarens basvaluta. |
+| `currency` | string Valfri | ISO-valutakod att rapportera belopp i. Standardinställning till användarens basvaluta. |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -149,27 +149,27 @@ Resultatfält (i tillämpliga fall) · `holdings` · `cost_basis` · `unrealized
 
 ## `get_daily_earnings`
 
-Läsning · aktivera agentåtkomst och lås upp appen
+Läsning · Agentåtkomst aktiverad och appen upplåst
 
-Svaret innehåller kalenderperioder med resultat, avkastning och slutvärde, eventuellt inklusive bidrag.
+Returnerar kalenderperioder med resultat, avkastning och slutvärde, valfritt med bidrag från varje tillgång och skuld.
 
-Resultatfält (i tillämpliga fall) · `period` · `scope` · `periods` · `next_offset`
+Resultatfält (i förekommande fall) · `period` · `scope` · `periods` · `next_offset`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `asset_id` | string Valfritt | Används när scope = asset. |
-| `currency` | string Valfritt | ISO-valutakod att rapportera belopp i. Standardinställning till användarens basvaluta. |
-| `end_date` | string Valfritt | Endast mens som börjar på eller före denna dag. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
-| `include_contributions` | boolean Valfritt | Ange också vad varje tillgång och skuld bidragit med. Upp till 400 perioder per samtal. |
-| `limit` | integer Valfritt | Standard är 400. maximum = 5000 / minimum = 1 |
-| `offset` | integer Valfritt | Rader att hoppa över, för nästa sida. Standard är 0. minimum = 0 |
-| `period` | string Valfritt | Standardvärde: day. day · week · month · year |
-| `scope` | string Valfritt | Standard är net_worth. För asset, ange asset_id för ett öppet eller stängt läge. För tag, ange tag_group_id. För att välja en enskild tagg i den gruppen, ange också tag_id. net_worth · total_assets · asset · tag |
-| `start_date` | string Valfritt | Endast mens som börjar på eller efter denna dag. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
-| `tag_group_id` | string Valfritt | Används när scope = tag. Hämta ID:t med list_tags. |
-| `tag_id` | string Valfritt | När scope = tag, ange ID för en tagg i gruppen eller utelämna detta fält för att välja hela gruppen. |
+| `asset_id` | string Valfri | Används när scope = asset. |
+| `currency` | string Valfri | ISO-valutakod att rapportera belopp i. Standardinställning till användarens basvaluta. |
+| `end_date` | string Valfri | Endast mens som börjar på eller före denna dag. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `include_contributions` | boolean Valfri | Ange också vad varje tillgång och skuld bidragit med. Upp till 400 perioder per samtal. |
+| `limit` | integer Valfri | Standard är 400. maximum = 5000 / minimum = 1 |
+| `offset` | integer Valfri | Rader att hoppa över, för nästa sida. Standard är 0. minimum = 0 |
+| `period` | string Valfri | Standardvärde: day. day · week · month · year |
+| `scope` | string Valfri | Standard är net_worth. För asset, ange asset_id för ett öppet eller stängt läge. För tag, ange tag_group_id. För att välja en enskild tagg i den gruppen, ange också tag_id. net_worth · total_assets · asset · tag |
+| `start_date` | string Valfri | Endast mens som börjar på eller efter denna dag. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `tag_group_id` | string Valfri | Används när scope = tag. Hämta ID:t med list_tags. |
+| `tag_id` | string Valfri | När scope = tag, ange ID för en tagg i gruppen eller utelämna detta fält för att välja hela gruppen. |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -184,15 +184,15 @@ Resultatfält (i tillämpliga fall) · `period` · `scope` · `periods` · `next
 
 ## `get_data_status`
 
-Läsning · aktivera agentåtkomst och lås upp appen
+Läsning · Agentåtkomst aktiverad och appen upplåst
 
-Visar status för marknadspriser, de aktiverade marknadsdatakällorna, luckor i historiska data och framstegen med att fylla dessa luckor.
+Returnerar kursstatus, aktiverade datakällor, historikluckor och förlopp för efterfyllnad.
 
-Resultatfält (i tillämpliga fall) · `quotes` · `incomplete_history_days` · `price_history_gaps`
+Resultatfält (i förekommande fall) · `quotes` · `incomplete_history_days` · `price_history_gaps`
 
-Detta verktyg tar inga indataparametrar.
+Inga indataparametrar.
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -203,25 +203,25 @@ Detta verktyg tar inga indataparametrar.
 
 ## `get_drawdown`
 
-Läsning · aktivera agentåtkomst och lås upp appen
+Läsning · Agentåtkomst aktiverad och appen upplåst
 
-Visar den aktuella och maximala nedgången och datumen för topp, dal och återhämtning för varje nedgång.
+Returnerar aktuell och maximal drawdown samt nedgångsperioder med topp-, dal- och återhämtningsdatum.
 
-Resultatfält (i tillämpliga fall) · `current_drawdown` · `maximum_drawdown` · `declines`
+Resultatfält (i förekommande fall) · `current_drawdown` · `maximum_drawdown` · `declines`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `range` | string Obligatoriskt | 1W, 1M, 3M, 6M och 1Y slutar nu; MTD och YTD börjar på månaden eller året; ALL täcker hela historien; CUSTOM behöver start_date och end_date. 1W · 1M · MTD · 3M · YTD · 6M · 1Y · ALL · CUSTOM |
-| `asset_id` | string Valfritt | Används när scope = asset. |
-| `currency` | string Valfritt | ISO-valutakod att rapportera belopp i. Standardinställning till användarens basvaluta. |
-| `end_date` | string Valfritt | Sista dagen i ett CUSTOM-intervall. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
-| `include_points` | boolean Valfritt | Lämna också tillbaka utdraget för varje dag. Standard är false. |
-| `scope` | string Valfritt | Standard är net_worth. För asset, ange asset_id för ett öppet eller stängt läge. För tag, ange tag_group_id. För att välja en enskild tagg i den gruppen, ange också tag_id. net_worth · total_assets · asset · tag |
-| `start_date` | string Valfritt | Första dagen i ett CUSTOM-intervall. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
-| `tag_group_id` | string Valfritt | Används när scope = tag. Hämta ID:t med list_tags. |
-| `tag_id` | string Valfritt | När scope = tag, ange ID för en tagg i gruppen eller utelämna detta fält för att välja hela gruppen. |
+| `range` | string Obligatorisk | 1W, 1M, 3M, 6M och 1Y slutar nu; MTD och YTD börjar på månaden eller året; ALL täcker hela historien; CUSTOM behöver start_date och end_date. 1W · 1M · MTD · 3M · YTD · 6M · 1Y · ALL · CUSTOM |
+| `asset_id` | string Valfri | Används när scope = asset. |
+| `currency` | string Valfri | ISO-valutakod att rapportera belopp i. Standardinställning till användarens basvaluta. |
+| `end_date` | string Valfri | Sista dagen i ett CUSTOM-intervall. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `include_points` | boolean Valfri | Returnera även daglig drawdown. Standard är false. |
+| `scope` | string Valfri | Standard är net_worth. För asset, ange asset_id för ett öppet eller stängt läge. För tag, ange tag_group_id. För att välja en enskild tagg i den gruppen, ange också tag_id. net_worth · total_assets · asset · tag |
+| `start_date` | string Valfri | Första dagen i ett CUSTOM-intervall. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `tag_group_id` | string Valfri | Används när scope = tag. Hämta ID:t med list_tags. |
+| `tag_id` | string Valfri | När scope = tag, ange ID för en tagg i gruppen eller utelämna detta fält för att välja hela gruppen. |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -234,17 +234,17 @@ Resultatfält (i tillämpliga fall) · `current_drawdown` · `maximum_drawdown` 
 
 ## `get_exchange_rates`
 
-Läsning · aktivera agentåtkomst och lås upp appen
+Läsning · Agentåtkomst aktiverad och appen upplåst
 
-Visar växelkurser mot den amerikanska dollarn och basvalutan och identifierar deras källa. Ange ett datum för att hämta lagrade historiska växelkurser.
+Returnerar växelkurser per USD och i basvalutan med källinformation. Ange ett datum för lagrade historiska kurser.
 
-Resultatfält (i tillämpliga fall) · `units_per_usd` · `value_in_base_currency` · `base_currency`
+Resultatfält (i förekommande fall) · `units_per_usd` · `value_in_base_currency` · `base_currency`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `date` | string Valfritt | En förfluten dag; sina dagliga rekordkurser. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `date` | string Valfri | Ett tidigare datum; använder valutakurserna från den dagliga posten för den dagen. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -255,15 +255,15 @@ Resultatfält (i tillämpliga fall) · `units_per_usd` · `value_in_base_currenc
 
 ## `get_fire`
 
-Läsning · aktivera agentåtkomst och lås upp appen
+Läsning · Agentåtkomst aktiverad och appen upplåst
 
-Svaret innehåller FIRE antaganden, omfattning, mål, passiv inkomst och framstegsuppskattningar.
+Returnerar FIRE-antaganden, urval, målbelopp, passiv inkomst och framstegsuppskattningar.
 
-Resultatfält (i tillämpliga fall) · `settings` · `counted_scope` · `counted` · `passive_income`
+Resultatfält (i förekommande fall) · `settings` · `counted_scope` · `counted` · `passive_income`
 
-Detta verktyg tar inga indataparametrar.
+Inga indataparametrar.
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -274,17 +274,17 @@ Detta verktyg tar inga indataparametrar.
 
 ## `get_net_worth`
 
-Läsning · aktivera agentåtkomst och lås upp appen
+Läsning · Agentåtkomst aktiverad och appen upplåst
 
-Visar nettoförmögenhet, tillgångar, skulder, antal innehav och resultat för innehav med registrerat anskaffningsvärde.
+Returnerar nettoförmögenhet, tillgångar, skulder, antal poster och resultat för innehav med registrerat anskaffningsvärde.
 
-Resultatfält (i tillämpliga fall) · `net_worth` · `total_assets` · `total_liabilities` · `positions_with_cost` · `unrealized_gain` · `today_change`
+Resultatfält (i förekommande fall) · `net_worth` · `total_assets` · `total_liabilities` · `positions_with_cost` · `unrealized_gain` · `today_change`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `currency` | string Valfritt | ISO-valutakod att rapportera belopp i. Standardinställning till användarens basvaluta. |
+| `currency` | string Valfri | ISO-valutakod att rapportera belopp i. Standardinställning till användarens basvaluta. |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -297,26 +297,26 @@ Resultatfält (i tillämpliga fall) · `net_worth` · `total_assets` · `total_l
 
 ## `get_performance`
 
-Läsning · aktivera agentåtkomst och lås upp appen
+Läsning · Agentåtkomst aktiverad och appen upplåst
 
-Visar start- och slutvärderingarna, värdeförändringen och investeringsavkastningen. Om historisk data är otillräcklig kan vissa fält vara null. För CUSTOM, ange båda datumen.
+Returnerar start- och slutvärde, värdeförändring och investeringsavkastning. Vid otillräcklig historik kan fält vara null. CUSTOM kräver båda datumen.
 
-Resultatfält (i tillämpliga fall) · `scope` · `range` · `current_value` · `start_value` · `end_value` · `change`
+Resultatfält (i förekommande fall) · `scope` · `range` · `current_value` · `start_value` · `end_value` · `change`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `range` | string Obligatoriskt | 1W, 1M, 3M, 6M och 1Y slutar nu; MTD och YTD börjar på månaden eller året; ALL täcker hela historien; CUSTOM behöver start_date och end_date. 1W · 1M · MTD · 3M · YTD · 6M · 1Y · ALL · CUSTOM |
-| `asset_id` | string Valfritt | Används när scope = asset. |
-| `currency` | string Valfritt | ISO-valutakod att rapportera belopp i. Standardinställning till användarens basvaluta. |
-| `curve` | string Valfritt | Använd value (standard) för att plotta det totala värdet för de valda positionerna. Använd earnings för att rita ackumulerad vinst eller förlust sedan den första dagen. value · earnings |
-| `end_date` | string Valfritt | Sista dagen i ett CUSTOM-intervall. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
-| `include_points` | boolean Valfritt | Returnera också varje diagrampunkt. Standard är false. |
-| `scope` | string Valfritt | Standard är net_worth. För asset, ange asset_id för ett öppet eller stängt läge. För tag, ange tag_group_id. För att välja en enskild tagg i den gruppen, ange också tag_id. net_worth · total_assets · asset · tag |
-| `start_date` | string Valfritt | Första dagen i ett CUSTOM-intervall. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
-| `tag_group_id` | string Valfritt | Används när scope = tag. Hämta ID:t med list_tags. |
-| `tag_id` | string Valfritt | När scope = tag, ange ID för en tagg i gruppen eller utelämna detta fält för att välja hela gruppen. |
+| `range` | string Obligatorisk | 1W, 1M, 3M, 6M och 1Y slutar nu; MTD och YTD börjar på månaden eller året; ALL täcker hela historien; CUSTOM behöver start_date och end_date. 1W · 1M · MTD · 3M · YTD · 6M · 1Y · ALL · CUSTOM |
+| `asset_id` | string Valfri | Används när scope = asset. |
+| `currency` | string Valfri | ISO-valutakod att rapportera belopp i. Standardinställning till användarens basvaluta. |
+| `curve` | string Valfri | value (standard) visar värdet för urvalet; earnings visar ackumulerad vinst och förlust från första dagen, precis som i Resultatgrafen. value · earnings |
+| `end_date` | string Valfri | Sista dagen i ett CUSTOM-intervall. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `include_points` | boolean Valfri | Returnera också varje diagrampunkt. Standard är false. |
+| `scope` | string Valfri | Standard är net_worth. För asset, ange asset_id för ett öppet eller stängt läge. För tag, ange tag_group_id. För att välja en enskild tagg i den gruppen, ange också tag_id. net_worth · total_assets · asset · tag |
+| `start_date` | string Valfri | Första dagen i ett CUSTOM-intervall. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `tag_group_id` | string Valfri | Används när scope = tag. Hämta ID:t med list_tags. |
+| `tag_id` | string Valfri | När scope = tag, ange ID för en tagg i gruppen eller utelämna detta fält för att välja hela gruppen. |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -330,19 +330,19 @@ Resultatfält (i tillämpliga fall) · `scope` · `range` · `current_value` · 
 
 ## `get_snapshot_detail`
 
-Läsning · aktivera agentåtkomst och lås upp appen
+Läsning · Agentåtkomst aktiverad och appen upplåst
 
-Visar positioner, utestående skulder och växelkurser i den valda ögonblicksbilden, källorna till dess priser och om dess data är fullständiga.
+Returnerar innehav, skulder, växelkurser, priskällor och fullständighet för en enskild snapshot.
 
-Resultatfält (i tillämpliga fall) · `date` · `assets` · `liabilities` · `exchange_rates_to_usd` · `completeness`
+Resultatfält (i förekommande fall) · `date` · `assets` · `liabilities` · `exchange_rates_to_usd` · `completeness`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `currency` | string Valfritt | ISO-valutakod att rapportera belopp i. Standardinställning till användarens basvaluta. |
-| `date` | string Valfritt | En dag; dess dagliga rekord används. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
-| `snapshot_id` | string Valfritt | Ett rekord från list_snapshot_records. |
+| `currency` | string Valfri | ISO-valutakod att rapportera belopp i. Standardinställning till användarens basvaluta. |
+| `date` | string Valfri | Ett datum; den dagliga posten för den dagen används. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `snapshot_id` | string Valfri | Ett rekord från list_snapshot_records. |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -355,20 +355,20 @@ Resultatfält (i tillämpliga fall) · `date` · `assets` · `liabilities` · `e
 
 ## `get_snapshots`
 
-Läsning · aktivera agentåtkomst och lås upp appen
+Läsning · Agentåtkomst aktiverad och appen upplåst
 
-Svaret innehåller daterade nettoförmögenhet, tillgångar och skuldvärden och antalet källdagar. max_points kontrollerar provtagning.
+Returnerar daterade värden för nettoförmögenhet, tillgångar och skulder samt antal källdagar. max_points begränsar antalet returnerade datapunkter.
 
-Resultatfält (i tillämpliga fall) · `currency` · `day_count` · `points`
+Resultatfält (i förekommande fall) · `currency` · `day_count` · `points`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `currency` | string Valfritt | ISO-valutakod att rapportera belopp i. Standardinställning till användarens basvaluta. |
-| `end_date` | string Valfritt | Sista dagen, inklusive. Standard till idag. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
-| `max_points` | integer Valfritt | Standard är 120. maximum = 20000 / minimum = 2 |
-| `start_date` | string Valfritt | Första dagen, inklusive. Förinställer den tidigaste posten. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `currency` | string Valfri | ISO-valutakod att rapportera belopp i. Standardinställning till användarens basvaluta. |
+| `end_date` | string Valfri | Sista dagen, inklusive. Standard till idag. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `max_points` | integer Valfri | Standard är 120. maximum = 20000 / minimum = 2 |
+| `start_date` | string Valfri | Första dagen, inklusive. Förinställer den tidigaste posten. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -381,17 +381,17 @@ Resultatfält (i tillämpliga fall) · `currency` · `day_count` · `points`
 
 ## `list_liabilities`
 
-Läsning · aktivera agentåtkomst och lås upp appen
+Läsning · Agentåtkomst aktiverad och appen upplåst
 
-Svaret innehåller det totala skuldsaldot i rapporteringsvalutan och individuella skuldposter.
+Returnerar totalt skuldsaldo i rapportvalutan samt varje enskild skuldpost.
 
-Resultatfält (i tillämpliga fall) · `currency` · `total` · `liabilities`
+Resultatfält (i förekommande fall) · `currency` · `total` · `liabilities`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `currency` | string Valfritt | ISO-valutakod att rapportera belopp i. Standardinställning till användarens basvaluta. |
+| `currency` | string Valfri | ISO-valutakod att rapportera belopp i. Standardinställning till användarens basvaluta. |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -402,18 +402,18 @@ Resultatfält (i tillämpliga fall) · `currency` · `total` · `liabilities`
 
 ## `list_positions`
 
-Läsning · aktivera agentåtkomst och lås upp appen
+Läsning · Agentåtkomst aktiverad och appen upplåst
 
-Listar öppna investeringspositioner och kontantkonton med deras ID, ursprungliga valutor, kvantiteter, värderingar, kostnader, portföljvikter och taggar. Använd currency för att välja valuta för rapportering av belopp.
+Listar öppna innehav och likvidkonton med ID:n, ursprungsvaluta, antal, värden, anskaffningsvärde, vikter och taggar. Parametern currency styr rapportvalutan.
 
-Resultatfält (i tillämpliga fall) · `currency` · `as_of` · `positions`
+Resultatfält (i förekommande fall) · `currency` · `as_of` · `positions`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `category` | string Valfritt | Endast positioner i denna kategori. `custom` täcker kontanter, inlåning och manuellt värderade tillgångar. stock · bond · option · future · fund · crypto · custom |
-| `currency` | string Valfritt | ISO-valutakod att rapportera belopp i. Standardinställning till användarens basvaluta. |
+| `category` | string Valfri | Endast positioner i denna kategori. `custom` täcker kontanter, inlåning och manuellt värderade tillgångar. stock · bond · option · future · fund · crypto · custom |
+| `currency` | string Valfri | ISO-valutakod att rapportera belopp i. Standardinställning till användarens basvaluta. |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -426,19 +426,19 @@ Resultatfält (i tillämpliga fall) · `currency` · `as_of` · `positions`
 
 ## `list_snapshot_records`
 
-Läsning · aktivera agentåtkomst och lås upp appen
+Läsning · Agentåtkomst aktiverad och appen upplåst
 
-Svaret innehåller daterade postidentifierare och källor för ögonblicksbildsdetaljer eller radering.
+Listar daterade snapshot-ID:n och källor för detaljvisning eller radering.
 
-Resultatfält (i tillämpliga fall) · `currency` · `records`
+Resultatfält (i förekommande fall) · `currency` · `records`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `end_date` | string Valfritt | Sista dagen, YYYY-MM-DD. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
-| `limit` | integer Valfritt | Standard är 100. maximum = 500 / minimum = 1 |
-| `start_date` | string Valfritt | Första dagen, YYYY-MM-DD. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `end_date` | string Valfri | Sista dagen, YYYY-MM-DD. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `limit` | integer Valfri | Standard är 100. maximum = 500 / minimum = 1 |
+| `start_date` | string Valfri | Första dagen, YYYY-MM-DD. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -451,18 +451,18 @@ Resultatfält (i tillämpliga fall) · `currency` · `records`
 
 ## `set_base_currency`
 
-Skrivning · tillåt registrering och bekräfta förhandsvisningen
+Skrivning · tillåt registrering och bekräfta förhandsgranskningen
 
-Det här verktyget visar en förhandsgranskning innan det registrerar följande förändring: byta portföljens rapporteringsvaluta.
+Förhandsgranskar byte av portföljens rapportvaluta.
 
-Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfält (i förekommande fall) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `currency` | string Obligatoriskt | ISO 4217 valutakod, till exempel USD eller CNY. |
-| `confirmation` | string Valfritt | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
+| `currency` | string Obligatorisk | ISO 4217 valutakod, till exempel USD eller CNY. |
+| `confirmation` | string Valfri | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -475,25 +475,25 @@ Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `
 
 ## `update_fire_settings`
 
-Skrivning · tillåt registrering och bekräfta förhandsvisningen
+Skrivning · tillåt registrering och bekräfta förhandsgranskningen
 
-Det här verktyget visar en förhandsgranskning innan det registrerar följande ändring: en ändring av FIRE antaganden. Använd årliga utgifter i basvaluta och kurser som bråkdelar.
+Förhandsgranskar ändringar i FIRE-antagandena. Ange årliga utgifter i basvalutan och procentsatser som decimaltal.
 
-Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfält (i förekommande fall) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `annual_contribution` | number | null Valfritt | Läggs till varje år, i basvalutan; null är automatiskt (det som har kommit in utifrån under de senaste tolv månaderna). minimum = 0 |
-| `annual_spending` | number Valfritt | Årliga utgifter i basvalutan. exclusiveMinimum = 0 |
-| `birth_year` | integer | null Valfritt | Med plan_to_age, planera till den åldern; både null att planera utifrån enbart uttagsfrekvensen. |
-| `expected_return` | number Valfritt | Årlig avkastning som en bråkdel, endast för prognosen. exclusiveMinimum = -1 / maximum = 1 |
-| `include_dividends` | boolean Valfritt | Räkna de kommande tolv månadernas utdelningar som passiv inkomst. |
-| `include_interest` | boolean Valfritt | Räkna de kommande tolv månadernas löptidsränta som passiv inkomst. |
-| `plan_to_age` | integer | null Valfritt | Målålder för den ekonomiska prognosen. Den måste överstiga den nuvarande åldern. |
-| `withdrawal_rate` | number Valfritt | Uttagsandel som decimaltal. Fyrprocentsregeln motsvarar 0.04. Välj 0.03, 0.035, 0.04 eller en egen andel. exclusiveMaximum = 1 / exclusiveMinimum = 0 |
-| `confirmation` | string Valfritt | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
+| `annual_contribution` | number | null Valfri | Läggs till varje år, i basvalutan; null är automatiskt (det som har kommit in utifrån under de senaste tolv månaderna). minimum = 0 |
+| `annual_spending` | number Valfri | Årliga utgifter i basvalutan. exclusiveMinimum = 0 |
+| `birth_year` | integer | null Valfri | Med plan_to_age, planera till den åldern; både null att planera utifrån enbart uttagsfrekvensen. |
+| `expected_return` | number Valfri | Årlig avkastning som en bråkdel, endast för prognosen. exclusiveMinimum = -1 / maximum = 1 |
+| `include_dividends` | boolean Valfri | Räkna de kommande tolv månadernas utdelningar som passiv inkomst. |
+| `include_interest` | boolean Valfri | Räkna de kommande tolv månadernas löptidsränta som passiv inkomst. |
+| `plan_to_age` | integer | null Valfri | Målålder för den ekonomiska prognosen. Den måste överstiga den nuvarande åldern. |
+| `withdrawal_rate` | number Valfri | Uttagsandel som decimaltal. Fyrprocentsregeln motsvarar 0.04. Välj 0.03, 0.035, 0.04 eller en egen andel. exclusiveMaximum = 1 / exclusiveMinimum = 0 |
+| `confirmation` | string Valfri | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -507,7 +507,7 @@ Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `
 
 ## Relaterade guider
 
-- [Referens för MCP-verktyg](https://worthtrail.app/sv/mcp/tools/)
+- [WorthTrail MCP-verktygsreferens](https://worthtrail.app/sv/mcp/tools/)
 - [Se ditt innehav och registrera affärer](https://worthtrail.app/sv/mcp/)
 - [Versionshistorik](https://worthtrail.app/sv/changelog/)
 

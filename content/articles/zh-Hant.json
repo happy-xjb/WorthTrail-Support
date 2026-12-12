@@ -11,7 +11,7 @@
       },
       {
         "heading": "用一句話記錄股票買入",
-        "body": "<ol><li>開啟「設定 → Agent 存取」並連線用戶端。先讓它列出持倉，按證券程式碼、幣別和券商標籤確認是哪一筆。新持倉需先建倉。</li><li>例如對已有美元持倉說「6 月 2 日每股 125 美元買入 10 股，佣金 1 美元，從美元現金帳戶結算，先給我看預覽」。用戶端用持倉 ID、日期、數量、單價、費用和現金帳戶 ID 呼叫 <code>record_buy</code>。</li><li>核對持倉增加 10 股，普通股票這筆支出合計 1,251 美元。你在對話裡同意後，用戶端帶上確認碼提交，再用 <code>list_transactions</code> 核對實際記錄。</li></ol>"
+        "body": "<ol><li>開啟「設定 → Agent 存取」並連線用戶端。先讓它列出持倉，按證券代碼、幣別和券商標籤確認是哪一筆。新持倉需先建倉。</li><li>例如對已有美元持倉說「6 月 2 日每股 125 美元買入 10 股，佣金 1 美元，從美元現金帳戶結算，先給我看預覽」。用戶端用持倉 ID、日期、數量、單價、費用和現金帳戶 ID 呼叫 <code>record_buy</code>。</li><li>核對持倉增加 10 股，普通股票這筆支出合計 1,251 美元。你在對話裡同意後，用戶端帶上確認碼提交，再用 <code>list_transactions</code> 核對實際記錄。</li></ol>"
       },
       {
         "heading": "申購與贖回怎樣記",
@@ -88,7 +88,7 @@
     "sections": [
       {
         "heading": "按帳戶建立檢視",
-        "body": "<ol><li>建立一個帳戶標籤組，為每個券商、銀行或基金平台設定標籤。每筆持倉和結算現金只錄一次，貸款單獨記在負債裡。</li><li>同一只 ETF 在兩個券商持有且成本不同，可以分成兩筆持倉，各自加標籤。透過 MCP 建倉時，先核對已有同程式碼持倉，再決定是否允許重複程式碼。</li><li>選擇主幣別，在總覽看資產和負債，再按帳戶標籤檢視各組。自己兩個現金帳戶之間的劃轉可以記作一筆關聯轉帳。</li></ol>"
+        "body": "<ol><li>建立一個帳戶標籤組，為每個券商、銀行或基金平台設定標籤。每筆持倉和結算現金只錄一次，貸款單獨記在負債裡。</li><li>同一只 ETF 在兩個券商持有且成本不同，可以分成兩筆持倉，各自加標籤。透過 MCP 建倉時，先核對已有同代碼持倉，再決定是否允許重複代碼。</li><li>選擇主幣別，在總覽看資產和負債，再按帳戶標籤檢視各組。自己兩個現金帳戶之間的劃轉可以記作一筆關聯轉帳。</li></ol>"
       },
       {
         "heading": "兩個帳戶怎麼核對",
@@ -258,11 +258,11 @@
       },
       {
         "heading": "日期、幣別與條件參數",
-        "body": "<p>交易金額、單價、數量和費用用 JSON 數字，不附幣別符號。幣別使用支援的 ISO 程式碼；讀取彙總預設用主幣別。買賣使用持倉原幣，現金結算須為同幣別。交易日期可用帶偏移的 ISO 8601；省略偏移按裝置本機時間解釋；僅給 YYYY-MM-DD 按當天當地中午。查詢的起止日用 YYYY-MM-DD。帳單對帳支援 IANA 時區。百分比按小數填寫，0.05 表示 5%。</p><p>表格標出頂層必填項、巢狀物件和 Schema 宣告的限制。省略欄位時，表格說明的預設值或該工具的業務規則生效。例如新建計劃須指定頻率，CUSTOM 區間須同時提供兩端，定存期限三選一。各工具適用資產見用途與參數說明。裝置實際版本可在 <code>initialize</code> 的 <code>serverInfo.version</code> 中核對。<a href=\"/mcp/tools/schema.json\">機器可讀的全部輸入 Schema 與權限標記</a>。</p><p>原始 Schema 的 currency 通用說明有兩處需按工具理解。search_assets 的 currency 是可選的搜尋篩選，省略時不限定幣別。帳單股息省略 currency 時使用該持倉的幣別，包含對帳批次內的股息。參數列按處理器行為說明，下載的 Schema 保留服務實際傳回的欄位定義。</p>"
+        "body": "<p>交易金額、單價、數量和費用用 JSON 數字，不附幣別符號。幣別使用支援的 ISO 代碼；讀取彙總預設用主幣別。買賣使用持倉原幣，現金結算須為同幣別。交易日期可用帶偏移的 ISO 8601；省略偏移按裝置本機時間解釋；僅給 YYYY-MM-DD 按當天當地中午。查詢的起止日用 YYYY-MM-DD。帳單對帳支援 IANA 時區。百分比按小數填寫，0.05 表示 5%。</p><p>表格標出頂層必填項、巢狀物件和 Schema 宣告的限制。省略欄位時，表格說明的預設值或該工具的業務規則生效。例如新建計劃須指定頻率，CUSTOM 區間須同時提供兩端，定存期限三選一。各工具適用資產見用途與參數說明。裝置實際版本可在 <code>initialize</code> 的 <code>serverInfo.version</code> 中核對。<a href=\"/mcp/tools/schema.json\">機器可讀的全部輸入 Schema 與權限標記</a>。</p><p>原始 Schema 的 currency 通用說明有兩處需按工具理解。search_assets 的 currency 是可選的搜尋篩選，省略時不限定幣別。帳單股息省略 currency 時使用該持倉的幣別，包含對帳批次內的股息。參數列按處理器行為說明，下載的 Schema 保留服務實際傳回的欄位定義。</p>"
       },
       {
         "heading": "批次交易失敗與重試",
-        "body": "<p><code>record_batch_transactions</code> 接收 1–100 個物件，每行有 <code>type</code> 及對應單筆工具的參數。支援 <code>buy</code>、<code>sell</code>、<code>cash_change</code>、<code>cash_interest</code>、<code>cash_fee</code>、<code>cash_transfer</code>。順序由呼叫者提供，不自動按日期排序。一行失敗會傳回 <code>validation_failed</code>、從 0 起的行號、明細與錯誤，無確認碼。整批確認後順序提交；處理中拋錯會恢復之前的組合狀態。一個成功批次對應一個可整體撤銷的變更。不能據此推斷跨檔案、跨批次或程序崩潰時的資料庫原子性。</p><p>普通買賣和批次流水沒有通用的外部交易 ID、去重或冪等鍵。確認碼防止同碼重放；重新預覽同一流水仍可能重複入帳。響應丟失時先查紀錄與流水。股息帳單的 <code>reference</code> 和對帳工具的 <code>batch_id</code> 有專用重試語義：相同內容可傳回 <code>already_recorded</code> 和 <code>operation_id</code>，內容不同會拒絕。對帳的每個明細陣列最多 1,000 行。批次建倉 <code>add_market_assets</code> 每次最多 50 筆，使用獨立的同程式碼檢查。</p>"
+        "body": "<p><code>record_batch_transactions</code> 接收 1–100 個物件，每行有 <code>type</code> 及對應單筆工具的參數。支援 <code>buy</code>、<code>sell</code>、<code>cash_change</code>、<code>cash_interest</code>、<code>cash_fee</code>、<code>cash_transfer</code>。順序由呼叫者提供，不自動按日期排序。一行失敗會傳回 <code>validation_failed</code>、從 0 起的行號、明細與錯誤，無確認碼。整批確認後順序提交；處理中拋錯會恢復之前的組合狀態。一個成功批次對應一個可整體撤銷的變更。不能據此推斷跨檔案、跨批次或程序崩潰時的資料庫原子性。</p><p>普通買賣和批次流水沒有通用的外部交易 ID、去重或冪等鍵。確認碼防止同碼重放；重新預覽同一流水仍可能重複入帳。響應丟失時先查紀錄與流水。股息帳單的 <code>reference</code> 和對帳工具的 <code>batch_id</code> 有專用重試語義：相同內容可傳回 <code>already_recorded</code> 和 <code>operation_id</code>，內容不同會拒絕。對帳的每個明細陣列最多 1,000 行。批次建倉 <code>add_market_assets</code> 每次最多 50 筆，使用獨立的同代碼檢查。</p>"
       },
       {
         "heading": "一筆買入的完整確認流程",

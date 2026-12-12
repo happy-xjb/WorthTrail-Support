@@ -1,37 +1,37 @@
 [HTML](https://worthtrail.app/it/guides/investment-performance/)
 
-# Capire come cambiano le posizioni e il rendimento
+# Capisci cosa ha fatto cambiare le tue posizioni e i tuoi rendimenti
 
-WorthTrail mostra ciò che possiedi oggi e come si è comportato nel tempo. I costi di apertura e le operazioni prezzate supportano il reporting basato sui costi. Le registrazioni giornaliere e i flussi di cassa supportano il calendario degli utili e la curva delle prestazioni.
+WorthTrail mostra cosa possiedi oggi e come ha reso nel tempo. Costo iniziale e operazioni con prezzo alimentano l’analisi del costo di carico; dati giornalieri e flussi di capitale sostengono il Calendario P&L e la curva di rendimento.
 
-## Leggi una vendita rispetto alla partecipazione rimanente
+## Leggere una vendita rispetto alla posizione residua
 
-Inizia con 10 azioni al costo registrato di $100 ciascuna. Vendine quattro per $110 ciascuno con una commissione di vendita di $2. Senza altri aggiustamenti, il guadagno realizzato è $ 38. Rimangono sei azioni. Ad una quotazione di $110 il loro guadagno non realizzato è $60. Le successive modifiche alle quotazioni influiscono sulle sei azioni aperte.
+Parti da 10 azioni con un costo registrato di 100 $ ciascuna. Vendine quattro a 110 $ l’una con 2 $ di commissione di vendita. Senza altri aggiustamenti, la plusvalenza realizzata è di 38 $. Restano sei azioni: a una quotazione di 110 $, il loro guadagno non realizzato è di 60 $. Le variazioni di prezzo successive incideranno solo sulle sei azioni ancora aperte.
 
-## Trova le cifre
+## Dove trovare i numeri
 
-- Inserisci le unità di apertura e il costo, quindi registra gli acquisti e le vendite con i prezzi e le commissioni effettivi. Una vendita di sola quantità non può stabilire un guadagno realizzato.
-- Apri Prestazioni per rivedere la ripartizione dei costi, il calendario o la curva del periodo. Verifica che l'intervallo di date e l'ambito corrispondano alla domanda.
-- Attraverso MCP chiedi `get_cost_basis` per partecipazioni costate e risultati chiusi, o `get_daily_earnings` per calendario P&L. Utilizza `get_performance` con `range: 1M` per una visualizzazione mensile.
+- Inserisci quantità e costo iniziali, poi registra acquisti e vendite con prezzi e commissioni reali. Una vendita con la sola quantità non consente di calcolare una plusvalenza realizzata.
+- Apri Rendimento per consultare dettaglio dei costi, Calendario P&L o curva di periodo. Verifica che intervallo temporale e ambito coincidano con la tua domanda.
+- Tramite MCP richiedi `get_cost_basis` per le posizioni con costo di carico e i risultati chiusi, oppure `get_daily_earnings` per il P&L giornaliero. Usa `get_performance` con `range: 1M` per la vista mensile.
 
-## Separare il rendimento dell'investimento dal denaro aggiunto
+## Distinguere il rendimento dai nuovi versamenti
 
-Un deposito aumenta il saldo del conto. Il calcolo degli utili si adegua ai flussi di capitale. Una variazione del patrimonio netto può includere anche passività e movimenti dei tassi di cambio. Controlla la valuta di base, la cronologia dei prezzi e il periodo di riferimento durante la riconciliazione delle cifre.
+Un versamento fa salire il saldo del conto, ma il calcolo del rendimento depura i flussi di capitale. Una variazione del patrimonio netto può includere anche debiti e oscillazioni dei cambi. Controlla sempre valuta base, storico dei prezzi e periodo di riferimento quando riconcili i dati.
 
 ## Domande frequenti
 
-### Perché manca un guadagno?
+### Perché manca un dato di guadagno?
 
-Le partecipazioni senza costo registrato possono comunque avere un valore di mercato. Il report sui costi identifica le posizioni con costo. Una modifica del periodo può non essere disponibile quando la cronologia non è sufficiente.
+Le posizioni senza costo di carico registrato hanno comunque un valore di mercato, ma il report dei costi include solo le posizioni con costo. Inoltre, una variazione di periodo può non essere disponibile se lo storico è insufficiente.
 
 Verificato con WorthTrail 1.4.69 per iOS/iPadOS 17+ e macOS 14+.
 
 ## Guide correlate
 
-- [Seguire posizioni, liquidità e debiti su più conti](https://worthtrail.app/it/guides/multi-account-portfolio/)
-- [Registrare operazioni su azioni e fondi con un assistente IA](https://worthtrail.app/it/guides/ai-investment-tracker/)
-- [Portafoglio, rendimento e istantanee](https://worthtrail.app/it/mcp/tools/portfolio/)
-- [Cronologia delle versioni](https://worthtrail.app/it/changelog/)
+- [Tieni d’occhio le posizioni presso più broker insieme a liquidità e debiti](https://worthtrail.app/it/guides/multi-account-portfolio/)
+- [Registra operazioni su azioni e fondi con un assistente IA](https://worthtrail.app/it/guides/ai-investment-tracker/)
+- [Portafoglio, rendimento e snapshot](https://worthtrail.app/it/mcp/tools/portfolio/)
+- [Cronologia versioni](https://worthtrail.app/it/changelog/)
 
 [Scarica su App Store](https://apps.apple.com/app/id6777620163)
 

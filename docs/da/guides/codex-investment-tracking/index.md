@@ -1,14 +1,14 @@
 [HTML](https://worthtrail.app/da/guides/codex-investment-tracking/)
 
-# Registrer aktie- og fondshandler med Codex
+# Registrer aktie- og fondstransaktioner med Codex
 
-En lokal Codex-klient kan læse WorthTrail over Streamable HTTP og forberede transaktionsposter. Brug en computer med adgang til Mac loopback-slutpunktet eller til iPhone eller iPads aktive private netværkssession.
+En lokal Codex-klient kan læse WorthTrail over Streamable HTTP og klargøre transaktionsposteringer. Brug en computer med adgang til Mac’ens loopback-endepunkt eller til den aktive lokale netværkssession på din iPhone eller iPad.
 
 ## Konfigurer Codex på din computer
 
-- Åbn Agentadgang i WorthTrail. Kopier slutpunktet og placer dets token i miljøvariablen `WORTHTRAIL_MCP_TOKEN`, der er tilgængelig for din Codex-proces.
-- Tilføj følgende til din Codex brugerkonfiguration (`~/.codex/config.toml`). For en iPhone eller iPad skal du bruge dens viste adresse i stedet for localhost. Gem legitimationsoplysninger på din computer.
-- Åbn en lokal Codex-session, og tjek `codex mcp list`. Bed den om at liste positioner og deres valutaer, før du registrerer noget.
+- Åbn Agentadgang i WorthTrail. Kopiér endepunktet, og læg tokenet i miljøvariablen `WORTHTRAIL_MCP_TOKEN`, så din Codex-proces har adgang til det.
+- Tilføj følgende til din brugerkonfiguration for Codex (`~/.codex/config.toml`). På iPhone eller iPad bruger du den viste adresse i stedet for localhost. Opbevar kun legitimationsoplysninger på din egen computer.
+- Åbn en lokal Codex-session, og tjek `codex mcp list`. Bed den liste positioner og valutaer, før du registrerer noget.
 
 ````
 [mcp_servers.worthtrail]
@@ -16,30 +16,30 @@ url = "http://127.0.0.1:47821/mcp"
 bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"
 ````
 
-## Forhåndsvisning af en fondindløsning
+## Forhåndsvis en fondsindløsning
 
-Spørg "Match denne erklæring til min fond under Broker B. Forhåndsvis indløsning af 50 enheder til 1.20, gebyr 0.50, i fondens valuta." Codex leverer det matchede ID til `record_sell`. Tjek udførelsesdatoen og resterende enheder. Med optagelse aktiveret, godkend forhåndsvisningen og bed Codex om at bekræfte den gemte række.
+Spørg: »Match denne opgørelse med min fond hos Mægler B. Vis forhåndsvisning af indløsning af 50 andele til 1,20, gebyr 0,50, i fondens valuta.« Codex sender det matchede ID til `record_sell`. Tjek handelsdatoen og de resterende andele. Når registrering er aktiveret, godkender du forhåndsvisningen og beder Codex verificere den gemte række.
 
-For en lokal erklæringsfil skal du kun give klientapplikationen adgang til den relevante fil. Bed om et udkast til tvetydige rækker, før du sender nogen skriveopkald. [Codex MCP konfiguration](https://developers.openai.com/codex/mcp/).
+Ved en lokal opgørelsesfil bør du kun give klienten adgang til den relevante fil og bede om en kladde over tvivlsomme rækker, før der sendes skrivekald. [Codex MCP-konfiguration](https://developers.openai.com/codex/mcp/).
 
 ## Ofte stillede spørgsmål
 
-### Giver tilslutning af Codex det handelsautoritet?
+### Giver tilslutning af Codex adgang til at handle for mig?
 
-Den kan forespørge og, med registrering aktiveret, opdatere din WorthTrail hovedbog. Tjenesten har ingen mæglerhandelsoplysninger.
+Den kan forespørge og, hvis registrering er aktiveret, opdatere din WorthTrail-journal. Tjenesten opbevarer ingen mægleroplysninger.
 
-### Hvorfor udløb et bekræftet opkald?
+### Hvorfor udløb et bekræftet kald?
 
-Tjek den aktuelle session og token. Anmod om en ny forhåndsvisning, gennemgå rækkerne igen og send den nye kode med uændrede argumenter.
+Tjek den aktive session og det aktuelle token. Bed om en ny forhåndsvisning, gennemgå rækkerne igen, og send den nye kode med uændrede parametre.
 
-Native transaktionspartier ankom til Mac i 1.4.64. iPhone og iPad LAN-sessioner ankom i 1.4.65. Regler kontrolleret mod 1.4.69.
+Indbyggede transaktionsbatches kom på Mac i 1.4.64, og LAN-sessioner på iPhone og iPad kom i 1.4.65. Regler kontrolleret mod 1.4.69.
 
-## Relaterede vejledninger
+## Relaterede guides
 
 - [Se din formue og registrer handler](https://worthtrail.app/da/mcp/)
 - [Registrer aktie- og fondshandler med en AI-assistent](https://worthtrail.app/da/guides/ai-investment-tracker/)
-- [Registrer handlerne fra et kontoudtog samlet](https://worthtrail.app/da/guides/bulk-investment-transactions/)
-- [Værdipapirhandler og kontobevægelser](https://worthtrail.app/da/mcp/tools/transactions/)
+- [Indtast et kontoudtog med historiske handler i én gennemgået batch](https://worthtrail.app/da/guides/bulk-investment-transactions/)
+- [Investeringstransaktioner og kontantkonti](https://worthtrail.app/da/mcp/tools/transactions/)
 
 [Hent i App Store](https://apps.apple.com/app/id6777620163)
 

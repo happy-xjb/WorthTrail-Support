@@ -1,10 +1,10 @@
 [HTML](https://worthtrail.app/es/mcp/tools/transactions/)
 
-# Operaciones de inversión y movimientos de efectivo
+# Operaciones de inversión y efectivo
 
-Operaciones de inversión y movimientos de efectivo. Permisos, parámetros, resultados y ejemplos de llamadas. Verificado para v1.4.69. Consulta las [reglas de permisos, respuestas, errores y reintentos](https://worthtrail.app/es/mcp/tools/#protocol).
+Operaciones de inversión y efectivo: permisos, parámetros, resultados y ejemplos de llamada. Verificado para v1.4.69. Consulta las [reglas compartidas sobre permisos, respuestas, errores y reintentos](https://worthtrail.app/es/mcp/tools/#protocol).
 
-## Herramientas de esta página
+## Herramientas en esta página
 
 - [`correct_holding`](https://worthtrail.app/es/mcp/tools/transactions/#correct_holding)
 - [`delete_transaction`](https://worthtrail.app/es/mcp/tools/transactions/#delete_transaction)
@@ -24,21 +24,21 @@ Operaciones de inversión y movimientos de efectivo. Permisos, parámetros, resu
 
 ## `correct_holding`
 
-Escritura · requiere permiso de registro y confirmación de la vista previa
+Escritura · activar registro y confirmar la vista previa
 
-Esta herramienta muestra una vista previa antes de registrar el siguiente cambio: una corrección fechada de la cantidad de tenencia real o su costo informado por el corredor.
+Previsualiza una corrección fechada de la cantidad real en cartera o del coste comunicado por el bróker.
 
-Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
+Campos devueltos (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
 | --- | --- | --- |
-| `asset_id` | string Requerido | Una participación, de list_positions. |
-| `average_cost` | number Opcional | Costo promedio por unidad en la moneda del activo. minimum = 0 |
-| `date` | string Opcional | Cuándo sucedió: ISO 8601 (hora local si no hay compensación), o YYYY-MM-DD para el mediodía de ese día. El valor predeterminado es ahora. No puede ser en el futuro. |
-| `diluted_cost` | number Opcional | Costo diluido por unidad en la moneda del activo, en lugar de average_cost. minimum = 0 |
+| `asset_id` | string Obligatorio | Una participación, de list_positions. |
+| `average_cost` | number Opcional | Coste promedio por unidad en la moneda del activo. minimum = 0 |
+| `date` | string Opcional | Fecha y hora: ISO 8601 (hora local sin desplazamiento horario) o YYYY-MM-DD para las 12:00 de ese día. Por defecto ahora. No puede ser futura. |
+| `diluted_cost` | number Opcional | Coste diluido por unidad en la moneda del activo, en lugar de average_cost. minimum = 0 |
 | `note` | string Opcional | Nota opcional que se muestra en WorthTrail. maxLength = 500 |
-| `quantity` | number Opcional | Número total de unidades realmente retenidas en la fecha especificada. Si se omite, la cantidad permanece sin cambios y solo se corrige el costo. |
-| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener la vista previa. |
+| `quantity` | number Opcional | Número total de unidades realmente retenidas en la fecha especificada. Si se omite, la cantidad permanece sin cambios y solo se corrige el coste. |
+| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener primero la vista previa. |
 
 ### Ejemplo de llamada · tools/call
 
@@ -55,16 +55,16 @@ Campos de resultados (según corresponda) · `status` · `preview` · `change_id
 
 ## `delete_transaction`
 
-Escritura · requiere permiso de registro y confirmación de la vista previa
+Escritura · activar registro y confirmar la vista previa
 
-Esta herramienta muestra una vista previa antes de registrar el siguiente cambio: eliminación de un registro de tenencia, efectivo o pasivo elegible y nuevo cálculo de su saldo. Esta eliminación no se puede deshacer.
+Previsualiza la eliminación de un registro de posición, efectivo o pasivo y el recálculo de su saldo. No se puede deshacer.
 
-Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
+Campos devueltos (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
 | --- | --- | --- |
-| `transaction_id` | string Requerido | Desde list_transactions o list_liability_transactions. |
-| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener la vista previa. |
+| `transaction_id` | string Obligatorio | Desde list_transactions o list_liability_transactions. |
+| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener primero la vista previa. |
 
 ### Ejemplo de llamada · tools/call
 
@@ -79,11 +79,11 @@ Campos de resultados (según corresponda) · `status` · `preview` · `change_id
 
 ## `list_history`
 
-Lectura · requiere acceso de agentes y la app desbloqueada
+Lectura · activar Acceso de agentes y desbloquear la app
 
-La respuesta contiene una cronología paginada de toda la cartera filtrada por fecha, participación, pasivo, categoría o tipo.
+Devuelve una línea temporal paginada de toda la cartera, filtrable por fecha, posición, pasivo, categoría o tipo.
 
-Campos de resultados (según corresponda) · `records` · `next_offset`
+Campos devueltos (según corresponda) · `records` · `next_offset`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
 | --- | --- | --- |
@@ -110,15 +110,15 @@ Campos de resultados (según corresponda) · `records` · `next_offset`
 
 ## `list_transactions`
 
-Lectura · requiere acceso de agentes y la app desbloqueada
+Lectura · activar Acceso de agentes y desbloquear la app
 
-La respuesta contiene transacciones y correcciones para una tenencia o entradas para una cuenta de efectivo, incluidos los ID de registro.
+Devuelve operaciones y correcciones de una posición o movimientos de una cuenta de efectivo, con sus ID de registro.
 
-Campos de resultados (según corresponda) · `asset` · `cash_account` · `currency` · `trades` · `entries`
+Campos devueltos (según corresponda) · `asset` · `cash_account` · `currency` · `trades` · `entries`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
 | --- | --- | --- |
-| `asset_id` | string Requerido | Una cuenta de haberes o de efectivo abierta o cerrada, desde list_positions o list_closed_positions. |
+| `asset_id` | string Obligatorio | Una cuenta de haberes o de efectivo abierta o cerrada, desde list_positions o list_closed_positions. |
 | `limit` | integer Opcional | El valor predeterminado es 50. maximum = 500 / minimum = 1 |
 
 ### Ejemplo de llamada · tools/call
@@ -134,16 +134,16 @@ Campos de resultados (según corresponda) · `asset` · `cash_account` · `curre
 
 ## `record_batch_transactions`
 
-Escritura · requiere permiso de registro y confirmación de la vista previa
+Escritura · activar registro y confirmar la vista previa
 
-Comprueba las transacciones 1–100 en el orden proporcionado. El resultado contiene una vista previa de cada fila, o validation_failed. Todo el lote utiliza una confirmación y genera una entrada en el registro de cambios del agente.
+Valida de 1 a 100 filas en el orden indicado y devuelve vistas previas por fila o validation_failed. Una confirmación y una entrada de registro cubren todo el lote.
 
-Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
+Campos devueltos (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
 | --- | --- | --- |
-| `items` | array[object] Requerido | Listado de transacciones en orden de ejecución. Cada fila requiere type (cash_change, cash_interest, cash_fee, cash_transfer, buy o sell) y los parámetros de la herramienta individual correspondiente. Omite confirmation dentro de cada fila. maxItems = 100 / minItems = 1 |
-| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener la vista previa. |
+| `items` | array[object] Obligatorio | Listado de transacciones en orden de ejecución. Cada fila requiere type (cash_change, cash_interest, cash_fee, cash_transfer, buy o sell) y los parámetros de la herramienta individual correspondiente. Omite confirmation dentro de cada fila. maxItems = 100 / minItems = 1 |
+| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener primero la vista previa. |
 
 ### Ejemplo de llamada · tools/call
 
@@ -179,22 +179,22 @@ Campos de resultados (según corresponda) · `status` · `preview` · `change_id
 
 ## `record_buy`
 
-Escritura · requiere permiso de registro y confirmación de la vista previa
+Escritura · activar registro y confirmar la vista previa
 
-Muestra una vista previa de una compra de acciones o una suscripción confirmada para unidades de fondos en una posición existente. Especifique el precio de ejecución al registrar tarifas o liquidar a través de una cuenta de efectivo en la misma moneda.
+Previsualiza una compra o suscripción confirmada de fondo en una posición existente. El precio es obligatorio si hay comisiones o liquidación en una cuenta de efectivo de la misma divisa.
 
-Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
+Campos devueltos (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
 | --- | --- | --- |
-| `asset_id` | string Requerido | La explotación, desde list_positions. |
-| `quantity` | number Requerido | Unidades negociadas. exclusiveMinimum = 0 |
+| `asset_id` | string Obligatorio | La explotación, desde list_positions. |
+| `quantity` | number Obligatorio | Unidades negociadas. exclusiveMinimum = 0 |
 | `cash_account_id` | string Opcional | Cuenta de efectivo opcional en la misma moneda que paga una compra o recibe una venta. |
-| `date` | string Opcional | Cuándo sucedió: ISO 8601 (hora local si no hay compensación), o YYYY-MM-DD para el mediodía de ese día. El valor predeterminado es ahora. No puede ser en el futuro. |
-| `fee` | number Opcional | Tarifa de transacción opcional (comisión/impuesto) en la moneda de la posición de inversión. Se suma a la base de costos de compra y a la salida de efectivo; resta de la ganancia realizada por la venta y de los ingresos en efectivo. Requiere precio. minimum = 0 |
+| `date` | string Opcional | Fecha y hora: ISO 8601 (hora local sin desplazamiento horario) o YYYY-MM-DD para las 12:00 de ese día. Por defecto ahora. No puede ser futura. |
+| `fee` | number Opcional | Comisión de transacción opcional (comisión/impuesto) en la moneda de la posición de inversión. Se suma a la base de costes de compra y a la salida de efectivo; resta de la ganancia realizada por la venta y de los ingresos en efectivo. Requiere precio. minimum = 0 |
 | `note` | string Opcional | Nota opcional que se muestra en WorthTrail. maxLength = 500 |
-| `price` | number Opcional | Precio opcional por unidad en la moneda de la posición de inversión. Sin él, la posición de inversión cambia, pero su costo promedio no, y una venta no registra ninguna ganancia realizada. Requerido con cash_account_id. minimum = 0 |
-| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener la vista previa. |
+| `price` | number Opcional | Precio opcional por unidad en la moneda de la posición de inversión. Sin él, la posición de inversión cambia, pero su coste promedio no, y una venta no registra ninguna ganancia realizada. Requerido con cash_account_id. minimum = 0 |
+| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener primero la vista previa. |
 
 ### Ejemplo de llamada · tools/call
 
@@ -214,19 +214,19 @@ Campos de resultados (según corresponda) · `status` · `preview` · `change_id
 
 ## `record_cash_change`
 
-Escritura · requiere permiso de registro y confirmación de la vista previa
+Escritura · activar registro y confirmar la vista previa
 
-Esta herramienta muestra una vista previa antes de registrar el siguiente cambio: un depósito o retiro en efectivo en la moneda de la cuenta. Utilice una cantidad firmada.
+Previsualiza un ingreso o retirada en la divisa de la cuenta de efectivo. Usa un importe con signo.
 
-Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
+Campos devueltos (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
 | --- | --- | --- |
-| `amount` | number Requerido | Monto firmado en la moneda de la cuenta. |
-| `cash_account_id` | string Requerido | ID de la cuenta de efectivo. Utilice list_positions y seleccione un registro con kind = cash. |
-| `date` | string Opcional | Cuándo sucedió: ISO 8601 (hora local si no hay compensación), o YYYY-MM-DD para el mediodía de ese día. El valor predeterminado es ahora. No puede ser en el futuro. |
+| `amount` | number Obligatorio | Monto firmado en la moneda de la cuenta. |
+| `cash_account_id` | string Obligatorio | ID de la cuenta de efectivo. Usa list_positions y seleccione un registro con kind = cash. |
+| `date` | string Opcional | Fecha y hora: ISO 8601 (hora local sin desplazamiento horario) o YYYY-MM-DD para las 12:00 de ese día. Por defecto ahora. No puede ser futura. |
 | `note` | string Opcional | Nota opcional que se muestra en WorthTrail. maxLength = 500 |
-| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener la vista previa. |
+| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener primero la vista previa. |
 
 ### Ejemplo de llamada · tools/call
 
@@ -242,20 +242,20 @@ Campos de resultados (según corresponda) · `status` · `preview` · `change_id
 
 ## `record_cash_fee`
 
-Escritura · requiere permiso de registro y confirmación de la vista previa
+Escritura · activar registro y confirmar la vista previa
 
-Esta herramienta muestra una vista previa antes de registrar el siguiente cambio: un gasto de inversión independiente deducido del efectivo. Proporcione un monto de tarifa positivo.
+Previsualiza un gasto de inversión independiente descontado de la cuenta de efectivo. Indica un importe positivo.
 
-Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
+Campos devueltos (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
 | --- | --- | --- |
-| `amount` | number Requerido | Monto de la tarifa positiva en la moneda de la cuenta. exclusiveMinimum = 0 |
-| `cash_account_id` | string Requerido | ID de la cuenta de la que se deduce la tarifa. Utilice list_positions y seleccione un registro con kind = cash. |
+| `amount` | number Obligatorio | Monto de la comisión positiva en la moneda de la cuenta. exclusiveMinimum = 0 |
+| `cash_account_id` | string Obligatorio | ID de la cuenta de la que se deduce la comisión. Usa list_positions y seleccione un registro con kind = cash. |
 | `asset_id` | string Opcional | Esta comisión se refiere a la tenencia opcional (por ejemplo, una comisión de custodia de ADR). |
-| `date` | string Opcional | Cuándo sucedió: ISO 8601 (hora local si no hay compensación), o YYYY-MM-DD para el mediodía de ese día. El valor predeterminado es ahora. No puede ser en el futuro. |
+| `date` | string Opcional | Fecha y hora: ISO 8601 (hora local sin desplazamiento horario) o YYYY-MM-DD para las 12:00 de ese día. Por defecto ahora. No puede ser futura. |
 | `note` | string Opcional | Nota opcional que se muestra en WorthTrail. maxLength = 500 |
-| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener la vista previa. |
+| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener primero la vista previa. |
 
 ### Ejemplo de llamada · tools/call
 
@@ -271,19 +271,19 @@ Campos de resultados (según corresponda) · `status` · `preview` · `change_id
 
 ## `record_cash_interest`
 
-Escritura · requiere permiso de registro y confirmación de la vista previa
+Escritura · activar registro y confirmar la vista previa
 
-Esta herramienta muestra una vista previa antes de registrar el siguiente cambio: interés positivo acreditado en efectivo e incluido en los ingresos por inversiones.
+Previsualiza intereses positivos abonados en efectivo e incluidos en los ingresos por inversión.
 
-Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
+Campos devueltos (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
 | --- | --- | --- |
-| `amount` | number Requerido | Monto de interés positivo en la moneda de la cuenta. exclusiveMinimum = 0 |
-| `cash_account_id` | string Requerido | ID de la cuenta a la que se le acreditan los intereses. Utilice list_positions y seleccione un registro con kind = cash. |
-| `date` | string Opcional | Cuándo sucedió: ISO 8601 (hora local si no hay compensación), o YYYY-MM-DD para el mediodía de ese día. El valor predeterminado es ahora. No puede ser en el futuro. |
+| `amount` | number Obligatorio | Monto de interés positivo en la moneda de la cuenta. exclusiveMinimum = 0 |
+| `cash_account_id` | string Obligatorio | ID de la cuenta a la que se le acreditan los intereses. Usa list_positions y seleccione un registro con kind = cash. |
+| `date` | string Opcional | Fecha y hora: ISO 8601 (hora local sin desplazamiento horario) o YYYY-MM-DD para las 12:00 de ese día. Por defecto ahora. No puede ser futura. |
 | `note` | string Opcional | Nota opcional que se muestra en WorthTrail. maxLength = 500 |
-| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener la vista previa. |
+| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener primero la vista previa. |
 
 ### Ejemplo de llamada · tools/call
 
@@ -299,24 +299,24 @@ Campos de resultados (según corresponda) · `status` · `preview` · `change_id
 
 ## `record_cash_transfer`
 
-Escritura · requiere permiso de registro y confirmación de la vista previa
+Escritura · activar registro y confirmar la vista previa
 
-Esta herramienta muestra una vista previa antes de registrar el siguiente cambio: transferencia de efectivo vinculada o FX tramos y comisión. Ingresos del destino del suministro por FX.
+Previsualiza una transferencia vinculada o cambio de divisa con su comisión. Indica el importe recibido en destino en cambios de divisa.
 
-Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
+Campos devueltos (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
 | --- | --- | --- |
-| `amount` | number Requerido | Monto que sale de la cuenta de origen en la moneda de origen. exclusiveMinimum = 0 |
-| `from_cash_account_id` | string Requerido | La cuenta que sale el dinero. |
-| `to_cash_account_id` | string Requerido | La cuenta a la que llega el dinero. |
-| `date` | string Opcional | Cuándo sucedió: ISO 8601 (hora local si no hay compensación), o YYYY-MM-DD para el mediodía de ese día. El valor predeterminado es ahora. No puede ser en el futuro. |
-| `fee` | number Opcional | Transferencia opcional o comisión FX pagada en la moneda de la cuenta de la tarifa. Cuenta como un gasto de inversión y se deshace atómicamente con la transferencia. minimum = 0 |
-| `fee_account` | string Opcional | La cuenta cobró la tarifa. Para la conversión de moneda, el valor predeterminado es destination. Para transferencias en la misma moneda, el valor predeterminado es source. source · destination |
-| `fee_cash_account_id` | string Opcional | Cuenta de efectivo de terceros opcional que paga la tarifa (por ejemplo, USD comisión en un intercambio de HKD→CNY). Anula fee_account. |
+| `amount` | number Obligatorio | Monto que sale de la cuenta de origen en la moneda de origen. exclusiveMinimum = 0 |
+| `from_cash_account_id` | string Obligatorio | La cuenta que sale el dinero. |
+| `to_cash_account_id` | string Obligatorio | La cuenta a la que llega el dinero. |
+| `date` | string Opcional | Fecha y hora: ISO 8601 (hora local sin desplazamiento horario) o YYYY-MM-DD para las 12:00 de ese día. Por defecto ahora. No puede ser futura. |
+| `fee` | number Opcional | Transferencia opcional o comisión FX pagada en la moneda de la cuenta de la comisión. Cuenta como un gasto de inversión y se deshace atómicamente con la transferencia. minimum = 0 |
+| `fee_account` | string Opcional | La cuenta cobró la comisión. Para la conversión de moneda, el valor predeterminado es destination. Para transferencias en la misma moneda, el valor predeterminado es source. source · destination |
+| `fee_cash_account_id` | string Opcional | Cuenta de efectivo opcional en una tercera divisa para pagar la comisión (p. ej., comisión en USD en un cambio HKD→CNY). Tiene prioridad sobre fee_account. |
 | `note` | string Opcional | Nota opcional que se muestra en WorthTrail. maxLength = 500 |
 | `received_amount` | number Opcional | Importe que llega a la cuenta de destino en su moneda. Requerido para intercambios de divisas; omitir (o igualar el monto) para transferencias en la misma moneda. exclusiveMinimum = 0 |
-| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener la vista previa. |
+| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener primero la vista previa. |
 
 ### Ejemplo de llamada · tools/call
 
@@ -334,21 +334,21 @@ Campos de resultados (según corresponda) · `status` · `preview` · `change_id
 
 ## `record_corporate_action`
 
-Escritura · requiere permiso de registro y confirmación de la vista previa
+Escritura · activar registro y confirmar la vista previa
 
-Esta herramienta muestra una vista previa antes de registrar el siguiente cambio: una división, una división inversa o una emisión de bonificación en una participación elegible utilizando la fecha ex y el índice.
+Previsualiza un split, contrasplit o emisión de acciones liberadas en una posición apta usando fecha ex y proporción.
 
-Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
+Campos devueltos (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
 | --- | --- | --- |
-| `asset_id` | string Requerido | Una participación cotizada, desde list_positions. |
-| `denominator` | integer Requerido | Número de acciones antes de la acción corporativa: 1 para una división inversa de 3 por 1, 5 para una división inversa de 1 por 5, o 10 para 2 acciones de bonificación por 10 poseídas. Debe diferir de numerator. minimum = 1 |
-| `ex_date` | string Requerido | La fecha ex (YYYY-MM-DD) en la que entra en vigor la emisión dividida o de bonificación. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
-| `numerator` | integer Requerido | Acciones posteriores a la acción (por ejemplo, 3 para una división inversa de 3 por 1, 1 para una división inversa de 1 por 5, 12 para una bonificación de 10 por 2). minimum = 1 |
+| `asset_id` | string Obligatorio | Una participación cotizada, desde list_positions. |
+| `denominator` | integer Obligatorio | Número de acciones antes de la acción corporativa: 1 para una división inversa de 3 por 1, 5 para una división inversa de 1 por 5, o 10 para 2 acciones de bonificación por 10 poseídas. Debe diferir de numerator. minimum = 1 |
+| `ex_date` | string Obligatorio | La fecha ex (YYYY-MM-DD) en la que entra en vigor la emisión dividida o de bonificación. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `numerator` | integer Obligatorio | Acciones posteriores a la acción (por ejemplo, 3 para una división inversa de 3 por 1, 1 para una división inversa de 1 por 5, 12 para una bonificación de 10 por 2). minimum = 1 |
 | `kind` | string Opcional | Tipo de acción corporativa opcional. El valor predeterminado es split si numerator > denominator; en caso contrario, reverse_split. split · reverse_split · bonus_issue |
 | `note` | string Opcional | Nota opcional que se muestra en WorthTrail. maxLength = 500 |
-| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener la vista previa. |
+| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener primero la vista previa. |
 
 ### Ejemplo de llamada · tools/call
 
@@ -366,22 +366,22 @@ Campos de resultados (según corresponda) · `status` · `preview` · `change_id
 
 ## `record_sell`
 
-Escritura · requiere permiso de registro y confirmación de la vista previa
+Escritura · activar registro y confirmar la vista previa
 
-Muestra una vista previa de una venta de acciones o reembolso de participaciones del fondo. La cantidad no puede exceder las unidades retenidas. Si especifica el precio de ejecución y se conoce el costo, la herramienta calcula la ganancia o pérdida realizada.
+Previsualiza una venta o reembolso de fondo dentro de las unidades disponibles. Una venta con precio calcula la plusvalía realizada si se conoce el coste.
 
-Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
+Campos devueltos (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
 | --- | --- | --- |
-| `asset_id` | string Requerido | La explotación, desde list_positions. |
-| `quantity` | number Requerido | Unidades negociadas. exclusiveMinimum = 0 |
+| `asset_id` | string Obligatorio | La explotación, desde list_positions. |
+| `quantity` | number Obligatorio | Unidades negociadas. exclusiveMinimum = 0 |
 | `cash_account_id` | string Opcional | Cuenta de efectivo opcional en la misma moneda que paga una compra o recibe una venta. |
-| `date` | string Opcional | Cuándo sucedió: ISO 8601 (hora local si no hay compensación), o YYYY-MM-DD para el mediodía de ese día. El valor predeterminado es ahora. No puede ser en el futuro. |
-| `fee` | number Opcional | Tarifa de transacción opcional (comisión/impuesto) en la moneda de la posición de inversión. Se suma a la base de costos de compra y a la salida de efectivo; resta de la ganancia realizada por la venta y de los ingresos en efectivo. Requiere precio. minimum = 0 |
+| `date` | string Opcional | Fecha y hora: ISO 8601 (hora local sin desplazamiento horario) o YYYY-MM-DD para las 12:00 de ese día. Por defecto ahora. No puede ser futura. |
+| `fee` | number Opcional | Comisión de transacción opcional (comisión/impuesto) en la moneda de la posición de inversión. Se suma a la base de costes de compra y a la salida de efectivo; resta de la ganancia realizada por la venta y de los ingresos en efectivo. Requiere precio. minimum = 0 |
 | `note` | string Opcional | Nota opcional que se muestra en WorthTrail. maxLength = 500 |
-| `price` | number Opcional | Precio opcional por unidad en la moneda de la posición de inversión. Sin él, la posición de inversión cambia, pero su costo promedio no, y una venta no registra ninguna ganancia realizada. Requerido con cash_account_id. minimum = 0 |
-| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener la vista previa. |
+| `price` | number Opcional | Precio opcional por unidad en la moneda de la posición de inversión. Sin él, la posición de inversión cambia, pero su coste promedio no, y una venta no registra ninguna ganancia realizada. Requerido con cash_account_id. minimum = 0 |
+| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener primero la vista previa. |
 
 ### Ejemplo de llamada · tools/call
 
@@ -399,19 +399,19 @@ Campos de resultados (según corresponda) · `status` · `preview` · `change_id
 
 ## `record_unit_yield`
 
-Escritura · requiere permiso de registro y confirmación de la vista previa
+Escritura · activar registro y confirmar la vista previa
 
-Esta herramienta muestra una vista previa antes de registrar el siguiente cambio: ingresos recibidos como unidades de tenencia adicionales.
+Previsualiza rendimientos recibidos como unidades adicionales en la posición.
 
-Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
+Campos devueltos (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
 | --- | --- | --- |
-| `asset_id` | string Requerido | Una participación, de list_positions. |
-| `quantity` | number Requerido | Unidades recibidas. exclusiveMinimum = 0 |
-| `date` | string Opcional | Cuándo sucedió: ISO 8601 (hora local si no hay compensación), o YYYY-MM-DD para el mediodía de ese día. El valor predeterminado es ahora. No puede ser en el futuro. |
+| `asset_id` | string Obligatorio | Una participación, de list_positions. |
+| `quantity` | number Obligatorio | Unidades recibidas. exclusiveMinimum = 0 |
+| `date` | string Opcional | Fecha y hora: ISO 8601 (hora local sin desplazamiento horario) o YYYY-MM-DD para las 12:00 de ese día. Por defecto ahora. No puede ser futura. |
 | `note` | string Opcional | Nota opcional que se muestra en WorthTrail. maxLength = 500 |
-| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener la vista previa. |
+| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener primero la vista previa. |
 
 ### Ejemplo de llamada · tools/call
 
@@ -427,22 +427,22 @@ Campos de resultados (según corresponda) · `status` · `preview` · `change_id
 
 ## `update_cash_transaction`
 
-Escritura · requiere permiso de registro y confirmación de la vista previa
+Escritura · activar registro y confirmar la vista previa
 
-Esta herramienta muestra una vista previa antes de registrar el siguiente cambio: editar una entrada de efectivo admitida o una transferencia FX vinculada. Los campos válidos dependen de su tipo.
+Previsualiza la edición de un movimiento de efectivo admitido o transferencia con cambio de divisa vinculada. Los campos válidos dependen del tipo.
 
-Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
+Campos devueltos (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
 | --- | --- | --- |
-| `transaction_id` | string Requerido | Una identificación de entrada de efectivo de list_transactions. |
+| `transaction_id` | string Obligatorio | Una identificación de entrada de efectivo de list_transactions. |
 | `amount` | number Opcional | Nuevo importe en la moneda de la entrada. Para manualAdjustment, use una cantidad firmada. Para openingBalance, use cero o una cantidad positiva. Las transferencias y cambios de moneda requieren un importe positivo. |
-| `date` | string Opcional | Cuándo sucedió: ISO 8601 (hora local si no hay compensación), o YYYY-MM-DD para el mediodía de ese día. El valor predeterminado es ahora. No puede ser en el futuro. |
-| `fee` | number | null Opcional | Para transferencias o cambios FX únicamente: nuevo monto de la tarifa en la moneda de la cuenta de la tarifa; null o 0 elimina la tarifa adjunta. minimum = 0 |
+| `date` | string Opcional | Fecha y hora: ISO 8601 (hora local sin desplazamiento horario) o YYYY-MM-DD para las 12:00 de ese día. Por defecto ahora. No puede ser futura. |
+| `fee` | number | null Opcional | Para transferencias o cambios FX únicamente: nuevo monto de la comisión en la moneda de la cuenta de la comisión; null o 0 elimina la comisión adjunta. minimum = 0 |
 | `note` | string Opcional | Nota opcional que se muestra en WorthTrail. maxLength = 500 |
 | `received_amount` | number Opcional | Solo para cambios entre divisas FX: nuevo monto recibido en la moneda de destino. exclusiveMinimum = 0 |
 | `sent_amount` | number Opcional | Solo para cambios entre divisas FX: nueva cantidad enviada en la moneda de origen. exclusiveMinimum = 0 |
-| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener la vista previa. |
+| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener primero la vista previa. |
 
 ### Ejemplo de llamada · tools/call
 
@@ -458,23 +458,23 @@ Campos de resultados (según corresponda) · `status` · `preview` · `change_id
 
 ## `update_transaction`
 
-Escritura · requiere permiso de registro y confirmación de la vista previa
+Escritura · activar registro y confirmar la vista previa
 
-Esta herramienta muestra una vista previa antes de registrar el siguiente cambio: editar una operación, mantener la corrección o el rendimiento unitario. Los campos editables dependen del tipo de registro.
+Previsualiza la edición de una operación, corrección de posición o rendimiento en unidades. Los campos editables dependen del tipo de registro.
 
-Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
+Campos devueltos (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
 | --- | --- | --- |
-| `transaction_id` | string Requerido | Una corrección de compra, venta o retención, desde list_transactions. |
+| `transaction_id` | string Obligatorio | Una corrección de compra, venta o retención, desde list_transactions. |
 | `action` | string Opcional | Si se omite, se mantiene la dirección comercial existente. Omita este campo para una corrección de posición. buy · sell |
-| `average_cost` | number | null Opcional | El costo promedio por unidad de una corrección de tenencia; null deja que se resuelva al precio de mercado. Sólo para una corrección de la posición de inversión. minimum = 0 |
-| `date` | string Opcional | Cuándo sucedió: ISO 8601 (hora local si no hay compensación), o YYYY-MM-DD para el mediodía de ese día. El valor predeterminado es ahora. No puede ser en el futuro. |
-| `fee` | number | null Opcional | Tarifa de transacción en la moneda del activo; null o 0 lo borra. Por defecto se aplica la tarifa actual. No para una corrección de la posición de inversión. minimum = 0 |
+| `average_cost` | number | null Opcional | El coste promedio por unidad de una corrección de tenencia; null deja que se resuelva al precio de mercado. Sólo para una corrección de la posición de inversión. minimum = 0 |
+| `date` | string Opcional | Fecha y hora: ISO 8601 (hora local sin desplazamiento horario) o YYYY-MM-DD para las 12:00 de ese día. Por defecto ahora. No puede ser futura. |
+| `fee` | number | null Opcional | Comisión de transacción en la moneda del activo; null o 0 lo borra. Por defecto se aplica la comisión actual. No para una corrección de la posición de inversión. minimum = 0 |
 | `note` | string Opcional | Nota opcional que se muestra en WorthTrail. maxLength = 500 |
 | `price` | number | null Opcional | Precio por unidad en la moneda del activo; null lo borra. Por defecto el precio actual. No para una corrección de la posición de inversión. minimum = 0 |
 | `quantity` | number Opcional | Las unidades de una operación (por encima de cero), o la posición de inversión que establece una corrección. El valor predeterminado es el actual. |
-| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener la vista previa. |
+| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener primero la vista previa. |
 
 ### Ejemplo de llamada · tools/call
 
@@ -491,7 +491,7 @@ Campos de resultados (según corresponda) · `status` · `preview` · `change_id
 
 ## Guías relacionadas
 
-- [Referencia de herramientas MCP](https://worthtrail.app/es/mcp/tools/)
+- [Referencia de herramientas MCP de WorthTrail](https://worthtrail.app/es/mcp/tools/)
 - [Consultar el patrimonio y registrar operaciones de inversión](https://worthtrail.app/es/mcp/)
 - [Historial de versiones](https://worthtrail.app/es/changelog/)
 

@@ -58,9 +58,9 @@ WorthTrail volgt wereldwijde aandelen (VS, Europa, HK, CN, TW en internationale 
 
 In Instellingen > Gegevensbronnen schakelt u bronnen vrij in, uit en op volgorde, waaronder Yahoo Finance, Webull, Binance, OKX, Sina Finance, TWSE en ExchangeRate-API. Alleen benodigde symbolen en valuta's worden naar ingeschakelde bronnen gestuurd.
 
-## Ondersteunt WorthTrail dividenden, FIRE en herbalanceren?
+## Ondersteunt WorthTrail dividenden, FIRE en herwegen?
 
-Ja. WorthTrail biedt een dividendkalender met ex-data en netto passief inkomen, groei- en concentratieanalyses, een aanpasbaar FIRE-dashboard, periodieke beleggingsplannen, aandelensplitsingen en een rekenhulp voor herbalanceren.
+Ja. WorthTrail biedt een dividendkalender met ex-data en netto passief inkomen, groei- en concentratieanalyses, een aanpasbaar FIRE-dashboard, periodieke beleggingsplannen, aandelensplitsingen en een rekenhulp voor herwegen.
 
 ## Hoe werkt de lokale MCP-server op Mac, iPhone en iPad?
 

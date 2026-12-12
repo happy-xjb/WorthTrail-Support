@@ -20,7 +20,7 @@ Referentieprijzen voor de VS. App Store-prijzen kunnen per regio verschillen doo
 | Gegevensopslag | Lokaal SwiftData + optioneel privé iCloud | Cloud van aanbieder | Cloud van aanbieder | Cloud van aanbieder | Lokaal of cloudopslag |
 | Meerdere valuta's & beurzen | Ingebouwd multivaluta; wereldwijde aandelen, ETF's, crypto, deposito's | Vooral VS / Canada | Vooral VS | Sterk globaal & multivaluta | Handmatig / eigen formules |
 | Budgetteren & bankuitgaven | Geen huishoudboekje | Sterk | Sterk | Geen huishoudboekje | Handmatig |
-| Dividenden, FIRE & herbalanceren | Ingebouwd | Basisdoelen | Basisbeleggingen | Focus vermogen & IRR | Eigen formules |
+| Dividenden, FIRE & herwegen | Ingebouwd | Basisdoelen | Basisbeleggingen | Focus vermogen & IRR | Eigen formules |
 | MCP-verbinding | Lokale MCP op het apparaat (loopback op Mac of privénetwerk op iPhone en iPad) | MCP op afstand via de cloud (lezen en goedgekeurde wijzigingen) | MCP op afstand via de cloud (alleen lezen) | MCP op afstand via de cloud | Zelf opzetten |
 | Prijsmodel | Gratis (10 items, alles); US$2.99/m, US$19.99/j of US$49.99 eenmalig | Core: US$99.99 / jaar · Plus: US$199.99 / jaar | Alleen abonnement (~$95/jr) | Essentials: US$250 / jaar · Black: US$2,500 / jaar | Gratis / Office-pakket |
 | Platformen | iPhone, iPad, Mac | Web, iOS, Android | iOS, Mac, Web | Web (PWA · iPhone / Android) | Platformonafhankelijk |
@@ -45,7 +45,7 @@ Hoe WorthTrail zich verhoudt tot populaire Europese en internationale beleggings
 ## WorthTrail vs Copilot Money
 
 - Kies Copilot Money als u een Apple-app zoekt voor dagelijks budgetteren met automatische Amerikaanse bankfeeds.
-- Kies WorthTrail als uw focus ligt op nettovermogen, prestaties, dividenden, spaardeposito's, herbalanceren en FIRE — zonder bankkoppeling, multivaluta en met lokale MCP-server.
+- Kies WorthTrail als uw focus ligt op nettovermogen, prestaties, dividenden, spaardeposito's, herwegen en FIRE — zonder bankkoppeling, multivaluta en met lokale MCP-server.
 
 ## WorthTrail vs Kubera
 
@@ -75,11 +75,11 @@ Hoe WorthTrail zich verhoudt tot populaire Europese en internationale beleggings
 ## WorthTrail vs Sharesight & Snowball Analytics
 
 - Kies Sharesight of Snowball Analytics als u landspecifieke belastingrapporten in de browser of diepgaande web-dividendanalyses nodig hebt.
-- Kies WorthTrail als u één private Apple-app wilt voor beleggingen, dividendkalender, spaardeposito's, contanten, vastgoed en schulden met FIRE en herbalanceren voor een fractie van de prijs.
+- Kies WorthTrail als u één private Apple-app wilt voor beleggingen, dividendkalender, spaardeposito's, contanten, vastgoed en schulden met FIRE en herwegen voor een fractie van de prijs.
 
 ## Klaar om WorthTrail te proberen?
 
 Begin gratis met alle functies tot 10 items — zonder account en zonder bankkoppeling.
 [Download in de App Store](https://apps.apple.com/app/id6777620163) [Lees de FAQ](https://worthtrail.app/nl/faq/)
 
-Bijgewerkt op 2026-12-11
+Bijgewerkt op 2026-12-12

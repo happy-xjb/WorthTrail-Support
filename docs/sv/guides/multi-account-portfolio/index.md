@@ -1,37 +1,37 @@
 [HTML](https://worthtrail.app/sv/guides/multi-account-portfolio/)
 
-# Se innehav, likvida medel och skulder på flera konton
+# Se innehav hos flera mäklare tillsammans med likvider och skulder
 
-Du kan spåra flera mäklare, en fondplattform, insättningar och ett bolån tillsammans utan att koppla ihop något av dessa konton. Kontotaggar behåller var varje position hör hemma. Marknadskurser och FX kurser värderar investeringspositionerna du registrerar.
+Du kan följa flera nätmäklare, en fondplattform, fasträntekonton och bolån på ett och samma ställe utan att koppla in något konto. Kontotaggar bevarar var varje innehav hör hemma, medan marknadskurser och växelkurser värderar dina tillgångar automatiskt.
 
-## Konfigurera en kontovy
+## Skapa en kontovy
 
-- Skapa en tagggrupp för konton och en tagg för varje mäklarhus, bank eller fondplattform. Anteckna varje innehav och avvecklingssaldo en gång. Lägg till skulder separat.
-- Tagga positioner och kontanter med motsvarande konto. Om samma ETF hålls hos två mäklare med olika kostnader, behåll två taggade positioner. I MCP, kontrollera befintliga matchningar innan du väljer att tillåta en dubblettsymbol.
-- Välj din rapportvaluta. Granska tillgångar och skulder i översikten och jämför sedan kontogrupper. Överföringar mellan dina spårade kontantkonton kan registreras som en länkad överföring.
+- Skapa en taggrupp för konton och en tagg för varje mäklare, bank eller fondplattform. Registrera varje innehav och likvidkonto en gång och lägg till skulder separat.
+- Tagga innehav och likvidkonton med motsvarande konto. Har du samma ETF hos två mäklare med olika anskaffningsvärde behåller du två separat taggade innehav. Kontrollera befintliga träffar i MCP innan du tillåter en dubblettticker.
+- Välj rapporteringsvaluta. Granska tillgångar och skulder i översikten och jämför sedan kontogrupperna. Överföringar mellan dina följda likvidkonton kan bokföras som en sammanlänkad överföring.
 
 ## Exempel med två mäklare
 
-Placera en USD ETF och dess USD-saldo under Mäklare A. Tagga en CNY-fond och dess kontanter under Mäklare B. Portföljen värderas båda i din basvaluta. Lägg till din insättning och utestående lån för att se hushållets nettoförmögenhet. Använd `list_tags` och `get_allocation` med kontotagggruppen för att läsa varje grupps tillgångar, skulder och nettovärde.
+Placera en USD-ETF och dess USD-likvidkonto under Mäklare A, och tagga en CNY-fond med tillhörande likvidsaldo under Mäklare B. Portföljen värderar båda i din basvaluta. Lägg till ditt fasträntekonto och återstående låneskuld för att se hushållets nettoförmögenhet. Använd `list_tags` och `get_allocation` med kontotaggruppen för att läsa av tillgångar, skulder och nettovärde per grupp.
 
 ## Vanliga frågor
 
-### Kommer min mäklares nya affärer att visas automatiskt?
+### Dyker nya affärer från min mäklare upp automatiskt?
 
-Du registrerar eller importerar affärerna. Automatiska prisuppdateringar ändrar värderingar. Valfri privat iCloud-synkronisering bär dina WorthTrail-data över dina enheter.
+Du registrerar eller importerar affärerna själv, medan automatiska kursuppdateringar uppdaterar värderingen. Valfri privat iCloud-synkronisering håller dina WorthTrail-data uppdaterade mellan dina egna enheter.
 
-### Finns det ett separat verktyg för anslutning av mäklarkonto?
+### Finns det ett separat verktyg för att ansluta ett värdepapperskonto?
 
-Använd kontotaggar och ID:n för innehav och kontantkonton. MCP kan lista dessa och deras tilldelning. Den loggar inte in på mäklare.
+Använd kontotaggar samt ID:n för dina innehav och likvidkonton. MCP kan lista dessa och deras fördelning, men loggar aldrig in hos mäklare.
 
 Verifierad med WorthTrail 1.4.69 för iOS/iPadOS 17+ och macOS 14+.
 
 ## Relaterade guider
 
-- [Förstå förändringar i innehav och avkastning](https://worthtrail.app/sv/guides/investment-performance/)
-- [Följ investeringar utan att koppla ett bankkonto](https://worthtrail.app/sv/guides/no-bank-login-net-worth-tracker/)
+- [Förstå vad som förändrade dina innehav och din avkastning](https://worthtrail.app/sv/guides/investment-performance/)
+- [För en personlig investeringsjournal utan att koppla in din bank](https://worthtrail.app/sv/guides/no-bank-login-net-worth-tracker/)
 - [Registrera aktie- och fondaffärer med en AI-assistent](https://worthtrail.app/sv/guides/ai-investment-tracker/)
-- [Portfölj, avkastning och snapshots](https://worthtrail.app/sv/mcp/tools/portfolio/)
+- [Portfölj, utveckling och snapshots](https://worthtrail.app/sv/mcp/tools/portfolio/)
 
 [Ladda ner på App Store](https://apps.apple.com/app/id6777620163)
 

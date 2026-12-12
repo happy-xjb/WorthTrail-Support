@@ -1,8 +1,8 @@
 [HTML](https://worthtrail.app/no/mcp/tools/income/)
 
-# Utbytte og avstemming av kontoutskrifter
+# Utbytter og avstemming av utskrifter
 
-Utbytte og avstemming av kontoutskrifter. Tillatelser, parametere, resultater og eksempler på kall. Kontrollert for v1.4.69. Les [reglene for tillatelser, svar, feil og nye forsøk](https://worthtrail.app/no/mcp/tools/#protocol).
+Utbytter og avstemming av utskrifter: tillatelser, parametere, resultater og eksempelkall. Verifisert mot v1.4.69. Les de [felles reglene for tillatelser, svar, feil og nye forsøk](https://worthtrail.app/no/mcp/tools/#protocol).
 
 ## Verktøy på denne siden
 
@@ -21,15 +21,15 @@ Utbytte og avstemming av kontoutskrifter. Tillatelser, parametere, resultater og
 
 ## `get_dividend_forecast`
 
-Lesing · aktiver agenttilgang og lås opp appen
+Lesing · Agenttilgang aktivert og appen låst opp
 
-Svaret inneholder annonsert og estimert utbytte over de neste tolv månedene for måned, betaling og beholdning.
+Returnerer annonserte og estimerte utbytter de neste tolv månedene per måned, utbetaling og beholdning.
 
-Resultatfelt (som aktuelt) · `currency` · `next_twelve_months` · `months` · `payments` · `holdings`
+Resultatfelt (der det er aktuelt) · `currency` · `next_twelve_months` · `months` · `payments` · `holdings`
 
-Dette verktøyet tar ingen inndataparametere.
+Ingen inndataparametere.
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -40,15 +40,15 @@ Dette verktøyet tar ingen inndataparametere.
 
 ## `get_dividend_settings`
 
-Lesing · aktiver agenttilgang og lås opp appen
+Lesing · Agenttilgang aktivert og appen låst opp
 
-Svaret inneholder beholdningsnivå og tag-standard for utbyttebestillingsinnstillinger.
+Returnerer utbytteinnstillinger på beholdningsnivå og som standard for tagger.
 
-Resultatfelt (som aktuelt) · `basis_tag_group` · `defaults` · `holdings`
+Resultatfelt (der det er aktuelt) · `basis_tag_group` · `defaults` · `holdings`
 
-Dette verktøyet tar ingen inndataparametere.
+Ingen inndataparametere.
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -59,15 +59,15 @@ Dette verktøyet tar ingen inndataparametere.
 
 ## `get_reconciliation`
 
-Lesing · aktiver agenttilgang og lås opp appen
+Lesing · Agenttilgang aktivert og appen låst opp
 
-Svaret inneholder mengder og kontanter ved erklæringsavskjæring og forskjeller mot oppgitte forventninger.
+Returnerer antall og kontantsaldo ved utskriftens skjæringsdato samt avvik mot oppgitte forventninger.
 
-Resultatfelt (som aktuelt) · `time_zone` · `cutoff_exclusive` · `positions` · `cash_accounts`
+Resultatfelt (der det er aktuelt) · `time_zone` · `cutoff_exclusive` · `positions` · `cash_accounts`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
-| `date` | string Obligatorisk | Uttalelsens lukkedag, inklusive. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `date` | string Påkrevd | Uttalelsens lukkedag, inklusive. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `cash_account_id` | string Valgfritt | Begrens kontanter til denne kontoen; uten en kode, inkluderer verdipapirer som gjøres opp gjennom den. |
 | `expected_cash` | object Valgfritt | Konto-ID til forventet sluttsaldo. additionalProperties = {"type": "number"} |
 | `expected_quantities` | object Valgfritt | Eiendel-ID til forventede sluttenheter. Utelatte posisjoner blir ikke sammenlignet. additionalProperties = {"type": "number"} |
@@ -77,7 +77,7 @@ Resultatfelt (som aktuelt) · `time_zone` · `cutoff_exclusive` · `positions` �
 | `tag_id` | string Valgfritt | Tag fra list_tags. |
 | `time_zone` | string Valgfritt | IANA tidssone, for eksempel America/New_York. Standard til porteføljerapporteringstidssonen. |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -94,17 +94,17 @@ Resultatfelt (som aktuelt) · `time_zone` · `cutoff_exclusive` · `positions` �
 
 ## `list_dividend_events`
 
-Lesing · aktiver agenttilgang og lås opp appen
+Lesing · Agenttilgang aktivert og appen låst opp
 
-Svaret inneholder leverandørutbyttehendelser og beløp per enhet for beholdninger.
+Returnerer utbyttehendelser fra dataleverandører og beløp per andel.
 
-Resultatfelt (som aktuelt) · `holdings`
+Resultatfelt (der det er aktuelt) · `holdings`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
 | `asset_id` | string Valgfritt | Bare denne ressursens hendelser. |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -117,13 +117,13 @@ Resultatfelt (som aktuelt) · `holdings`
 
 ## `list_dividends`
 
-Lesing · aktiver agenttilgang og lås opp appen
+Lesing · Agenttilgang aktivert og appen låst opp
 
-Svaret inneholder sideførte utbytteposter etter ex-dato, inkludert beløp og bestillingsstatus.
+Returnerer sideinndelte utbytteposter etter ex-dato, inkludert beløp og bokføringsstatus.
 
-Resultatfelt (som aktuelt) · `records` · `next_offset`
+Resultatfelt (der det er aktuelt) · `records` · `next_offset`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
 | `asset_id` | string Valgfritt | Bare denne eiendelens utbytte. |
 | `end_date` | string Valgfritt | Eks-utbytte på eller før denne dagen. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -132,7 +132,7 @@ Resultatfelt (som aktuelt) · `records` · `next_offset`
 | `start_date` | string Valgfritt | Eks-utbytte på eller etter denne dagen. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `state` | string Valgfritt |  pending · paid · ignored |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -148,16 +148,16 @@ Resultatfelt (som aktuelt) · `records` · `next_offset`
 
 Skriving · tillat registrering og bekreft forhåndsvisningen
 
-Dette verktøyet viser en forhåndsvisning før det registrerer følgende endring: setningskorrigeringer sammen. En stabil batch_id tillater et matchende nytt forsøk. Gjenbruk av det med forskjellige argumenter mislykkes.
+Viser en samlet forhåndsvisning av korrigeringer fra en utskrift. En fast batch_id tillater identisk nytt forsøk; gjenbruk med andre parametere feiler.
 
-Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfelt (der det er aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
-| `batch_id` | string Obligatorisk | Unik, stabil uttalelse eller korrigerings-ID. |
+| `batch_id` | string Påkrevd | Unik, stabil uttalelse eller korrigerings-ID. |
 | `cash_entries` | array[object] Valgfritt | — |
-| `cash_entries[].amount` | number Obligatorisk | — |
-| `cash_entries[].date` | string Obligatorisk | Når det skjedde: ISO 8601 (lokal tid hvis ingen forskyvning), eller YYYY-MM-DD for middag den dagen. Standard til nå. Kan ikke være i fremtiden. |
+| `cash_entries[].amount` | number Påkrevd | — |
+| `cash_entries[].date` | string Påkrevd | Tidspunkt: ISO 8601 (lokal tid uten tidssoneforskyvning) eller YYYY-MM-DD for kl. 12:00 den dagen. Standard er nå. Kan ikke være i fremtiden. |
 | `cash_entries[].cash_account_id` | string Valgfritt | Kontantkonto for ny justering. |
 | `cash_entries[].cash_entry_id` | string Valgfritt | Eksisterende manuell kontantjustering for å redigere. |
 | `cash_entries[].note` | string Valgfritt | Valgfri merknad vist i WorthTrail. maxLength = 500 |
@@ -165,16 +165,16 @@ Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 | `date` | string Valgfritt | Utdragsskjæringsdagen for forhåndsvisningen av kontanter. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `dividend_edits` | array[object] Valgfritt |  Argumenter for kontantutbytte fra update_dividend_record, uten bekreftelse eller accept_provider_revision. |
 | `dividends` | array[object] Valgfritt | — |
-| `dividends[].asset_id` | string Obligatorisk | Åpen eller lukket beholdning. |
-| `dividends[].ex_dividend_date` | string Obligatorisk | Eks-utbyttedato som vist på oppgaven. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
-| `dividends[].gross_amount` | number Obligatorisk |  exclusiveMinimum = 0 |
-| `dividends[].payment_date` | string Obligatorisk | Betalingsdato som vist på kontoutskriften. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
-| `dividends[].reference` | string Obligatorisk | Unik, stabil utbytte-ID. |
-| `dividends[].withholding_amount` | number Obligatorisk |  minimum = 0 |
+| `dividends[].asset_id` | string Påkrevd | Åpen eller lukket beholdning. |
+| `dividends[].ex_dividend_date` | string Påkrevd | Eks-utbyttedato som vist på oppgaven. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `dividends[].gross_amount` | number Påkrevd |  exclusiveMinimum = 0 |
+| `dividends[].payment_date` | string Påkrevd | Betalingsdato som vist på kontoutskriften. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `dividends[].reference` | string Påkrevd | Unik, stabil utbytte-ID. |
+| `dividends[].withholding_amount` | number Påkrevd |  minimum = 0 |
 | `dividends[].cash_account_id` | string Valgfritt | Kontantkvitteringskonto. Utelat kun for inntekt. |
-| `dividends[].currency` | string Valgfritt | Utbyttets valuta. Som standard brukes posisjonens valuta. |
+| `dividends[].currency` | string Valgfritt | Utbyttevaluta. Standard er beholdningens valuta. |
 | `dividends[].eligible_quantity` | number Valgfritt |  exclusiveMinimum = 0 |
-| `dividends[].existing_cash_entry_ids` | array[string] Valgfritt | Eksisterende manuelle justeringer for brutto, forskuddstrekk og gebyrer, i den rekkefølgen. Utelat null ben. |
+| `dividends[].existing_cash_entry_ids` | array[string] Valgfritt | Eksisterende manuelle justeringer for bruttobeløp, kildeskatt og gebyrer i denne rekkefølgen. Utelat poster som er null. |
 | `dividends[].fees` | number Valgfritt |  minimum = 0 |
 | `dividends[].kind` | string Valgfritt |  regular · special |
 | `dividends[].record_id` | string Valgfritt | Eksisterende leverandøroppføring for å erstatte om nødvendig. |
@@ -184,7 +184,7 @@ Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 | `time_zone` | string Valgfritt | Utsagn IANA tidssone, for eksempel America/New_York. |
 | `confirmation` | string Valgfritt | Koden fra dette verktøyets forhåndsvisning. Utelat det for å få forhåndsvisningen. |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -207,28 +207,28 @@ Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
 Skriving · tillat registrering og bekreft forhåndsvisningen
 
-Dette verktøyet viser en forhåndsvisning før det registrerer følgende endring: et eksakt regnskapsutbytte med bruttobeløp, forskuddstrekk og gebyrer, som eventuelt erstatter en matchet leverandørpost.
+Viser en forhåndsvisning av et nøyaktig utskriftsutbytte med bruttobeløp, kildeskatt og gebyrer, som valgfritt erstatter en leverandørpost.
 
-Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfelt (der det er aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
-| `asset_id` | string Obligatorisk | Åpen eller lukket beholdning. |
-| `ex_dividend_date` | string Obligatorisk | Eks-utbyttedato som vist på oppgaven. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
-| `gross_amount` | number Obligatorisk |  exclusiveMinimum = 0 |
-| `payment_date` | string Obligatorisk | Betalingsdato som vist på kontoutskriften. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
-| `reference` | string Obligatorisk | Unik, stabil utbytte-ID. |
-| `withholding_amount` | number Obligatorisk |  minimum = 0 |
+| `asset_id` | string Påkrevd | Åpen eller lukket beholdning. |
+| `ex_dividend_date` | string Påkrevd | Eks-utbyttedato som vist på oppgaven. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `gross_amount` | number Påkrevd |  exclusiveMinimum = 0 |
+| `payment_date` | string Påkrevd | Betalingsdato som vist på kontoutskriften. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `reference` | string Påkrevd | Unik, stabil utbytte-ID. |
+| `withholding_amount` | number Påkrevd |  minimum = 0 |
 | `cash_account_id` | string Valgfritt | Kontantkvitteringskonto. Utelat kun for inntekt. |
-| `currency` | string Valgfritt | Utbyttets valuta. Som standard brukes posisjonens valuta. |
+| `currency` | string Valgfritt | Utbyttevaluta. Standard er beholdningens valuta. |
 | `eligible_quantity` | number Valgfritt |  exclusiveMinimum = 0 |
-| `existing_cash_entry_ids` | array[string] Valgfritt | Eksisterende manuelle justeringer for brutto, forskuddstrekk og gebyrer, i den rekkefølgen. Utelat null ben. |
+| `existing_cash_entry_ids` | array[string] Valgfritt | Eksisterende manuelle justeringer for bruttobeløp, kildeskatt og gebyrer i denne rekkefølgen. Utelat poster som er null. |
 | `fees` | number Valgfritt |  minimum = 0 |
 | `kind` | string Valgfritt |  regular · special |
 | `record_id` | string Valgfritt | Eksisterende leverandøroppføring for å erstatte om nødvendig. |
 | `confirmation` | string Valgfritt | Koden fra dette verktøyets forhåndsvisning. Utelat det for å få forhåndsvisningen. |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -249,16 +249,16 @@ Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
 Skriving · tillat registrering og bekreft forhåndsvisningen
 
-Dette verktøyet viser en forhåndsvisning før det registrerer følgende endring: velge taggruppen som bestemmer utbyttestandarder.
+Viser en forhåndsvisning av valg av tagg-gruppen som styrer standardinnstillinger for utbytte.
 
-Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfelt (der det er aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
-| `tag_group_id` | string | null Obligatorisk | Fra list_tags; null for ingen. |
+| `tag_group_id` | string | null Påkrevd | Fra list_tags; null for ingen. |
 | `confirmation` | string Valgfritt | Koden fra dette verktøyets forhåndsvisning. Utelat det for å få forhåndsvisningen. |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -273,17 +273,17 @@ Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
 Skriving · tillat registrering og bekreft forhåndsvisningen
 
-Dette verktøyet viser en forhåndsvisning før det registrerer følgende endring: ignorere eller gjenopprette en utbyttepost.
+Viser en forhåndsvisning av å ignorere eller gjenopprette en utbyttepost.
 
-Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfelt (der det er aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
-| `ignored` | boolean Obligatorisk | — |
-| `record_id` | string Obligatorisk | Fra list_dividends. |
+| `ignored` | boolean Påkrevd | — |
+| `record_id` | string Påkrevd | Fra list_dividends. |
 | `confirmation` | string Valgfritt | Koden fra dette verktøyets forhåndsvisning. Utelat det for å få forhåndsvisningen. |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -299,20 +299,20 @@ Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
 Skriving · tillat registrering og bekreft forhåndsvisningen
 
-Dette verktøyet viser en forhåndsvisning før det registrerer følgende endring: endring av standard utbytteinnstillinger for en tag eller umerkede beholdninger.
+Viser en forhåndsvisning av endring av standardinnstillinger for utbytte for en tagg eller utaggede beholdninger.
 
-Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfelt (der det er aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
-| `default_id` | string Obligatorisk | Bruk en tag-ID fra gruppen som bestemmer utbytteinnstillingene, eller den bokstavelige untagged. Se get_dividend_settings. |
+| `default_id` | string Påkrevd | Bruk en tag-ID fra gruppen som bestemmer utbytteinnstillingene, eller den bokstavelige untagged. Se get_dividend_settings. |
 | `cash_accounts` | object Valgfritt | Valutakode → kontantkonto-ID i den valutaen, eller null for å slette den. Valutaer som er utelatt, beholder deres. additionalProperties = {"type": ["string", "null"]} |
 | `receipt_method` | string Valgfritt |  cash · reinvested |
 | `update_existing_records` | boolean Valgfritt | Beregn også eksisterende poster på nytt etter forrige sats. Standard er false. |
 | `withholding_rate` | number | null Valgfritt | Kildeskattesats som desimal. Bruk null for ingen kildeskatt. maximum = 1 / minimum = 0 |
 | `confirmation` | string Valgfritt | Koden fra dette verktøyets forhåndsvisning. Utelat det for å få forhåndsvisningen. |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -328,13 +328,13 @@ Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
 Skriving · tillat registrering og bekreft forhåndsvisningen
 
-Dette verktøyet viser en forhåndsvisning før det registrerer følgende endring: redigering av utbyttedatoer, bestilling eller beløp. Utdragsposter aksepterer også nøyaktig brutto, forskuddstrekk og gebyrer.
+Viser en forhåndsvisning av redigering av datoer, bokføring eller beløp for et utbytte. Utskriftsposter godtar også eksakt brutto, skatt og gebyr.
 
-Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfelt (der det er aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
-| `record_id` | string Obligatorisk | Fra list_dividends. |
+| `record_id` | string Påkrevd | Fra list_dividends. |
 | `accept_provider_revision` | boolean Valgfritt | Ta datakildens nyere verdier i stedet; ikke passere noe annet. |
 | `amount_per_unit` | number Valgfritt | Utbytte per enhet før skatt, i postens valuta. minimum = 0 |
 | `cash_account_id` | string | null Valgfritt | Med kontanter: kontantkontoen det er betalt til, i postens valuta; null registrerer det bare som inntekt. En kvittering som avviker fra investeringsposisjonens innstilling gjelder for denne posten alene. |
@@ -348,7 +348,7 @@ Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 | `withholding_rate` | number Valgfritt | Forskuddstrekksats som desimal, f.eks. 0.1 for 10%. maximum = 1 / minimum = 0 |
 | `confirmation` | string Valgfritt | Koden fra dette verktøyets forhåndsvisning. Utelat det for å få forhåndsvisningen. |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -364,20 +364,20 @@ Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
 Skriving · tillat registrering og bekreft forhåndsvisningen
 
-Dette verktøyet viser en forhåndsvisning før det registrerer følgende endring: endring av utbyttebehandling eller tilbakeholdelse for en investeringsposisjon.
+Viser en forhåndsvisning av endring av utbyttebehandling eller kildeskatt for en beholdning.
 
-Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfelt (der det er aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
-| `asset_id` | string Obligatorisk | En beholdning med utbytte, fra get_dividend_settings. |
+| `asset_id` | string Påkrevd | En beholdning med utbytte, fra get_dividend_settings. |
 | `cash_account_id` | string | null Valgfritt | Med kontanter: kontoen i investeringsposisjonens valuta; null registrerer bare utbytte som inntekt. |
 | `receipt_method` | string Valgfritt |  cash · reinvested |
 | `update_existing_records` | boolean Valgfritt | Beregn også eksisterende poster på nytt med forrige sats. Standard er false (kun fremtidig utbytte). |
 | `withholding_rate` | number | null Valgfritt | Kildeskattesats som desimal. Bruk null for ingen kildeskatt. maximum = 1 / minimum = 0 |
 | `confirmation` | string Valgfritt | Koden fra dette verktøyets forhåndsvisning. Utelat det for å få forhåndsvisningen. |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -389,9 +389,9 @@ Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 }
 ````
 
-## Relaterte veiledninger
+## Relaterte guider
 
-- [Oversikt over MCP-verktøy](https://worthtrail.app/no/mcp/tools/)
+- [WorthTrail MCP-verktøyreferanse](https://worthtrail.app/no/mcp/tools/)
 - [Se formuen og registrer handler](https://worthtrail.app/no/mcp/)
 - [Versjonshistorikk](https://worthtrail.app/no/changelog/)
 

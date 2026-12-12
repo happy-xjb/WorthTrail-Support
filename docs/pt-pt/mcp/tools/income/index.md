@@ -2,9 +2,9 @@
 
 # Dividendos e reconciliação de extratos
 
-Dividendos e reconciliação de extratos. Permissões, parâmetros, resultados e exemplos de chamadas. Verificado para v1.4.69. Consulte as [regras sobre permissões, respostas, erros e novas tentativas](https://worthtrail.app/pt-pt/mcp/tools/#protocol).
+Dividendos e reconciliação de extratos: permissões, parâmetros, resultados e exemplos de chamada. Verificado para v1.4.69. Consulte as [regras comuns de permissões, respostas, erros e novas tentativas](https://worthtrail.app/pt-pt/mcp/tools/#protocol).
 
-## Ferramentas desta página
+## Ferramentas nesta página
 
 - [`get_dividend_forecast`](https://worthtrail.app/pt-pt/mcp/tools/income/#get_dividend_forecast)
 - [`get_dividend_settings`](https://worthtrail.app/pt-pt/mcp/tools/income/#get_dividend_settings)
@@ -21,13 +21,13 @@ Dividendos e reconciliação de extratos. Permissões, parâmetros, resultados e
 
 ## `get_dividend_forecast`
 
-Leitura · requer acesso de agentes e a aplicação desbloqueada
+Leitura · Acesso de agentes ativado e aplicação desbloqueada
 
-A resposta contém dividendos anunciados e estimados para os próximos doze meses, por mês, pagamento e participação.
+Devolve dividendos anunciados e estimados para os próximos doze meses por mês, pagamento e posição.
 
-Campos de resultado (conforme aplicável) · `currency` · `next_twelve_months` · `months` · `payments` · `holdings`
+Campos devolvidos (quando aplicável) · `currency` · `next_twelve_months` · `months` · `payments` · `holdings`
 
-Esta ferramenta não aceita parâmetros de entrada.
+Sem parâmetros de entrada.
 
 ### Exemplo de chamada · tools/call
 
@@ -40,13 +40,13 @@ Esta ferramenta não aceita parâmetros de entrada.
 
 ## `get_dividend_settings`
 
-Leitura · requer acesso de agentes e a aplicação desbloqueada
+Leitura · Acesso de agentes ativado e aplicação desbloqueada
 
-A resposta contém as definições de reserva de dividendos ao nível da participação e padrão de tag.
+Devolve as definições de registo de dividendos por posição e predefinidas por etiqueta.
 
-Campos de resultado (conforme aplicável) · `basis_tag_group` · `defaults` · `holdings`
+Campos devolvidos (quando aplicável) · `basis_tag_group` · `defaults` · `holdings`
 
-Esta ferramenta não aceita parâmetros de entrada.
+Sem parâmetros de entrada.
 
 ### Exemplo de chamada · tools/call
 
@@ -59,13 +59,13 @@ Esta ferramenta não aceita parâmetros de entrada.
 
 ## `get_reconciliation`
 
-Leitura · requer acesso de agentes e a aplicação desbloqueada
+Leitura · Acesso de agentes ativado e aplicação desbloqueada
 
-A resposta contém quantidades e dinheiro no limite do extrato e diferenças em relação às expectativas fornecidas.
+Devolve quantidades e numerário na data de fecho do extrato e diferenças face aos valores esperados.
 
-Campos de resultado (conforme aplicável) · `time_zone` · `cutoff_exclusive` · `positions` · `cash_accounts`
+Campos devolvidos (quando aplicável) · `time_zone` · `cutoff_exclusive` · `positions` · `cash_accounts`
 
-| Parâmetro | Tipo e obrigatoriedade | Significado, padrões e restrições |
+| Parâmetro | Tipo e obrigatoriedade | Significado, predefinições e restrições |
 | --- | --- | --- |
 | `date` | string Obrigatório | Dia de fecho do extrato, inclusive. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `cash_account_id` | string Opcional | Limite o dinheiro nesta conta; sem etiqueta, incluem os títulos liquidados através da mesma. |
@@ -94,13 +94,13 @@ Campos de resultado (conforme aplicável) · `time_zone` · `cutoff_exclusive` �
 
 ## `list_dividend_events`
 
-Leitura · requer acesso de agentes e a aplicação desbloqueada
+Leitura · Acesso de agentes ativado e aplicação desbloqueada
 
-A resposta contém eventos de dividendos do fornecedor e valores por unidade de participações.
+Devolve eventos de dividendos de fornecedores e montantes por unidade.
 
-Campos de resultado (conforme aplicável) · `holdings`
+Campos devolvidos (quando aplicável) · `holdings`
 
-| Parâmetro | Tipo e obrigatoriedade | Significado, padrões e restrições |
+| Parâmetro | Tipo e obrigatoriedade | Significado, predefinições e restrições |
 | --- | --- | --- |
 | `asset_id` | string Opcional | Apenas os eventos deste ativo. |
 
@@ -117,13 +117,13 @@ Campos de resultado (conforme aplicável) · `holdings`
 
 ## `list_dividends`
 
-Leitura · requer acesso de agentes e a aplicação desbloqueada
+Leitura · Acesso de agentes ativado e aplicação desbloqueada
 
-A resposta contém registos de dividendos paginados por data ex-data, incluindo valores e estado de reserva.
+Devolve registos paginados de dividendos por data ex, incluindo montantes e estado de contabilização.
 
-Campos de resultado (conforme aplicável) · `records` · `next_offset`
+Campos devolvidos (quando aplicável) · `records` · `next_offset`
 
-| Parâmetro | Tipo e obrigatoriedade | Significado, padrões e restrições |
+| Parâmetro | Tipo e obrigatoriedade | Significado, predefinições e restrições |
 | --- | --- | --- |
 | `asset_id` | string Opcional | Apenas os dividendos deste ativo. |
 | `end_date` | string Opcional | Ex-dividendo em ou antes deste dia. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -146,18 +146,18 @@ Campos de resultado (conforme aplicável) · `records` · `next_offset`
 
 ## `record_reconciliation`
 
-Escrita · requer autorização para registar alterações e confirmação da pré-visualização
+Escrita · permissão de registo e pré-visualização confirmada
 
-Esta ferramenta mostra uma pré-visualização antes de registar a seguinte alteração: correções de demonstrativos em conjunto. Um batch_id estável permite uma nova tentativa de correspondência. Reutilizá-lo com argumentos diferentes falha.
+Pré-visualiza em conjunto as correções de um extrato. Um batch_id estável permite repetir com os mesmos parâmetros; reutilizá-lo com parâmetros distintos falha.
 
-Campos de resultado (conforme aplicável) · `status` · `preview` · `change_id` · `can_undo`
+Campos devolvidos (quando aplicável) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parâmetro | Tipo e obrigatoriedade | Significado, padrões e restrições |
+| Parâmetro | Tipo e obrigatoriedade | Significado, predefinições e restrições |
 | --- | --- | --- |
 | `batch_id` | string Obrigatório | Extrato único e estável ou ID de correção. |
 | `cash_entries` | array[object] Opcional | — |
 | `cash_entries[].amount` | number Obrigatório | — |
-| `cash_entries[].date` | string Obrigatório | Quando aconteceu: ISO 8601 (hora local se não houver deslocação) ou YYYY-MM-DD para o meio-dia desse dia. O padrão é agora. Não pode estar no futuro. |
+| `cash_entries[].date` | string Obrigatório | Data e hora: ISO 8601 (hora local sem desvio horário) ou YYYY-MM-DD para o meio-dia desse dia. Predefinido: agora. Não pode estar no futuro. |
 | `cash_entries[].cash_account_id` | string Opcional | Conta à vista para um novo ajuste. |
 | `cash_entries[].cash_entry_id` | string Opcional | Ajuste de caixa manual existente para editar. |
 | `cash_entries[].note` | string Opcional | Nota opcional apresentada em WorthTrail. maxLength = 500 |
@@ -172,13 +172,13 @@ Campos de resultado (conforme aplicável) · `status` · `preview` · `change_id
 | `dividends[].reference` | string Obrigatório | ID de dividendo único e estável. |
 | `dividends[].withholding_amount` | number Obrigatório |  minimum = 0 |
 | `dividends[].cash_account_id` | string Opcional | Conta de recebimento de dinheiro. Omitir apenas para rendimento. |
-| `dividends[].currency` | string Opcional | Moeda do dividendo. Por predefinição, é utilizada a moeda da posição. |
+| `dividends[].currency` | string Opcional | Moeda do dividendo. Por predefinição, a moeda da posição. |
 | `dividends[].eligible_quantity` | number Opcional |  exclusiveMinimum = 0 |
-| `dividends[].existing_cash_entry_ids` | array[string] Opcional | Ajustes manuais existentes para valores brutos, retenções e taxas, por esta ordem. Omita zero pernas. |
+| `dividends[].existing_cash_entry_ids` | array[string] Opcional | Ajustes manuais existentes para montante bruto, retenção e comissões, por esta ordem. Omitir as parcelas iguais a zero. |
 | `dividends[].fees` | number Opcional |  minimum = 0 |
 | `dividends[].kind` | string Opcional |  regular · special |
 | `dividends[].record_id` | string Opcional | Registo de fornecedor existente para substituir, se necessário. |
-| `expected_cash` | object Opcional | ID da conta em dinheiro até ao saldo final esperado. additionalProperties = {"type": "number"} |
+| `expected_cash` | object Opcional | ID da conta de numerário até ao saldo final esperado. additionalProperties = {"type": "number"} |
 | `repair_closed_dividends` | boolean Opcional | Ignore registos de fornecedores não editados cujo ex-dia seja posterior ao encerramento. Aplica-se a todas as participações, a menos que seja fornecido tag_id. |
 | `tag_id` | string Opcional | Restrinja os ativos e contas afetados a esta etiqueta de list_tags. |
 | `time_zone` | string Opcional | Instrução IANA fuso horário, como por exemplo America/New_York. |
@@ -205,13 +205,13 @@ Campos de resultado (conforme aplicável) · `status` · `preview` · `change_id
 
 ## `record_statement_dividend`
 
-Escrita · requer autorização para registar alterações e confirmação da pré-visualização
+Escrita · permissão de registo e pré-visualização confirmada
 
-Esta ferramenta mostra uma pré-visualização antes de registar a seguinte alteração: um dividendo exato com o valor bruto, retenção na fonte e taxas, substituindo opcionalmente um registo de fornecedor correspondente.
+Pré-visualiza um dividendo exato de extrato com montante bruto, retenção e comissões, substituindo opcionalmente um registo do fornecedor.
 
-Campos de resultado (conforme aplicável) · `status` · `preview` · `change_id` · `can_undo`
+Campos devolvidos (quando aplicável) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parâmetro | Tipo e obrigatoriedade | Significado, padrões e restrições |
+| Parâmetro | Tipo e obrigatoriedade | Significado, predefinições e restrições |
 | --- | --- | --- |
 | `asset_id` | string Obrigatório | Exploração aberta ou fechada. |
 | `ex_dividend_date` | string Obrigatório | Data ex-dividendo conforme consta do extrato. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
@@ -220,9 +220,9 @@ Campos de resultado (conforme aplicável) · `status` · `preview` · `change_id
 | `reference` | string Obrigatório | ID de dividendo único e estável. |
 | `withholding_amount` | number Obrigatório |  minimum = 0 |
 | `cash_account_id` | string Opcional | Conta de recebimento de dinheiro. Omitir apenas para rendimento. |
-| `currency` | string Opcional | Moeda do dividendo. Por predefinição, é utilizada a moeda da posição. |
+| `currency` | string Opcional | Moeda do dividendo. Por predefinição, a moeda da posição. |
 | `eligible_quantity` | number Opcional |  exclusiveMinimum = 0 |
-| `existing_cash_entry_ids` | array[string] Opcional | Ajustes manuais existentes para valores brutos, retenções e taxas, por esta ordem. Omita zero pernas. |
+| `existing_cash_entry_ids` | array[string] Opcional | Ajustes manuais existentes para montante bruto, retenção e comissões, por esta ordem. Omitir as parcelas iguais a zero. |
 | `fees` | number Opcional |  minimum = 0 |
 | `kind` | string Opcional |  regular · special |
 | `record_id` | string Opcional | Registo de fornecedor existente para substituir, se necessário. |
@@ -247,13 +247,13 @@ Campos de resultado (conforme aplicável) · `status` · `preview` · `change_id
 
 ## `set_dividend_basis_tag_group`
 
-Escrita · requer autorização para registar alterações e confirmação da pré-visualização
+Escrita · permissão de registo e pré-visualização confirmada
 
-Esta ferramenta mostra uma pré-visualização antes de registar a seguinte alteração: selecionar o grupo de etiquetas que determina os padrões de dividendos.
+Pré-visualiza a seleção do grupo de etiquetas que determina as definições predefinidas de dividendos.
 
-Campos de resultado (conforme aplicável) · `status` · `preview` · `change_id` · `can_undo`
+Campos devolvidos (quando aplicável) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parâmetro | Tipo e obrigatoriedade | Significado, padrões e restrições |
+| Parâmetro | Tipo e obrigatoriedade | Significado, predefinições e restrições |
 | --- | --- | --- |
 | `tag_group_id` | string | null Obrigatório | De list_tags; null para nenhum. |
 | `confirmation` | string Opcional | O código da visualização desta ferramenta. Omita-o para obter a visualização. |
@@ -271,13 +271,13 @@ Campos de resultado (conforme aplicável) · `status` · `preview` · `change_id
 
 ## `set_dividend_ignored`
 
-Escrita · requer autorização para registar alterações e confirmação da pré-visualização
+Escrita · permissão de registo e pré-visualização confirmada
 
-Esta ferramenta mostra uma pré-visualização antes de registar a seguinte alteração: ignorar ou restaurar um registo de dividendos.
+Pré-visualiza ignorar ou restaurar um registo de dividendo.
 
-Campos de resultado (conforme aplicável) · `status` · `preview` · `change_id` · `can_undo`
+Campos devolvidos (quando aplicável) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parâmetro | Tipo e obrigatoriedade | Significado, padrões e restrições |
+| Parâmetro | Tipo e obrigatoriedade | Significado, predefinições e restrições |
 | --- | --- | --- |
 | `ignored` | boolean Obrigatório | — |
 | `record_id` | string Obrigatório | De list_dividends. |
@@ -297,16 +297,16 @@ Campos de resultado (conforme aplicável) · `status` · `preview` · `change_id
 
 ## `update_dividend_default`
 
-Escrita · requer autorização para registar alterações e confirmação da pré-visualização
+Escrita · permissão de registo e pré-visualização confirmada
 
-Esta ferramenta mostra uma vista antes de registar a seguinte alteração: alteração das definições de dividendos padrão para uma etiqueta ou participações não marcadas.
+Pré-visualiza a alteração das definições predefinidas de dividendos para uma etiqueta ou posições sem etiqueta.
 
-Campos de resultado (conforme aplicável) · `status` · `preview` · `change_id` · `can_undo`
+Campos devolvidos (quando aplicável) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parâmetro | Tipo e obrigatoriedade | Significado, padrões e restrições |
+| Parâmetro | Tipo e obrigatoriedade | Significado, predefinições e restrições |
 | --- | --- | --- |
 | `default_id` | string Obrigatório | Utilize um ID de etiqueta do grupo que determina as definições de dividendos ou o literal untagged. Consulte get_dividend_settings. |
-| `cash_accounts` | object Opcional | Código da moeda → ID da conta em dinheiro nessa moeda ou null para a libertar. As moedas deixadas de fora ficam com as deles. additionalProperties = {"type": ["string", "null"]} |
+| `cash_accounts` | object Opcional | Código da moeda → ID da conta de numerário nessa moeda ou null para a libertar. As moedas deixadas de fora ficam com as deles. additionalProperties = {"type": ["string", "null"]} |
 | `receipt_method` | string Opcional |  cash · reinvested |
 | `update_existing_records` | boolean Opcional | Recalcule também os registos existentes na taxa anterior. O predefinido é false. |
 | `withholding_rate` | number | null Opcional | Taxa de imposto retido na fonte como decimal. Utilize null para nenhum imposto retido na fonte. maximum = 1 / minimum = 0 |
@@ -326,18 +326,18 @@ Campos de resultado (conforme aplicável) · `status` · `preview` · `change_id
 
 ## `update_dividend_record`
 
-Escrita · requer autorização para registar alterações e confirmação da pré-visualização
+Escrita · permissão de registo e pré-visualização confirmada
 
-Esta ferramenta mostra uma pré-visualização antes de registar a seguinte alteração: edição das datas, contabilização ou valores de um dividendo. Os registos de extrato também aceitam valores brutos, retenções e taxas exatas.
+Pré-visualiza a edição de datas, contabilização ou montantes de um dividendo. Registos de extrato aceitam ainda bruto, retenção e comissões exatos.
 
-Campos de resultado (conforme aplicável) · `status` · `preview` · `change_id` · `can_undo`
+Campos devolvidos (quando aplicável) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parâmetro | Tipo e obrigatoriedade | Significado, padrões e restrições |
+| Parâmetro | Tipo e obrigatoriedade | Significado, predefinições e restrições |
 | --- | --- | --- |
 | `record_id` | string Obrigatório | De list_dividends. |
 | `accept_provider_revision` | boolean Opcional | Em vez disso, obtenha os valores mais recentes da fonte de dados; não passe mais nada. |
 | `amount_per_unit` | number Opcional | Dividendo por unidade antes de impostos, na moeda do registo. minimum = 0 |
-| `cash_account_id` | string | null Opcional | Com dinheiro: conta em dinheiro em que é depositado, na moeda do registo; null regista apenas como receita. Um recibo diferente da definição da posição de investimento aplica-se apenas a este registo. |
+| `cash_account_id` | string | null Opcional | Com dinheiro: conta de numerário em que é depositado, na moeda do registo; null regista apenas como receita. Um recibo diferente da definição da posição de investimento aplica-se apenas a este registo. |
 | `eligible_quantity` | number Opcional | Unidades qualificadas no dia ex-dividendo. minimum = 0 |
 | `fees` | number Opcional | Taxas exatas sobre um dividendo demonstrativo. minimum = 0 |
 | `gross_amount` | number Opcional | Dividendo bruto total antes das deduções, exatamente como consta no extrato da corretora. exclusiveMinimum = 0 |
@@ -362,18 +362,18 @@ Campos de resultado (conforme aplicável) · `status` · `preview` · `change_id
 
 ## `update_dividend_setting`
 
-Escrita · requer autorização para registar alterações e confirmação da pré-visualização
+Escrita · permissão de registo e pré-visualização confirmada
 
-Esta ferramenta mostra uma pré-visualização antes de registar a seguinte alteração: alteração do tratamento dos dividendos ou retenção na fonte para uma posição de investimento.
+Pré-visualiza a alteração do tratamento de dividendos ou da retenção de uma posição.
 
-Campos de resultado (conforme aplicável) · `status` · `preview` · `change_id` · `can_undo`
+Campos devolvidos (quando aplicável) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parâmetro | Tipo e obrigatoriedade | Significado, padrões e restrições |
+| Parâmetro | Tipo e obrigatoriedade | Significado, predefinições e restrições |
 | --- | --- | --- |
 | `asset_id` | string Obrigatório | Participação com dividendos, a partir de get_dividend_settings. |
 | `cash_account_id` | string | null Opcional | À vista: a conta na moeda da posição de investimento; null regista dividendos apenas como rendimento. |
 | `receipt_method` | string Opcional |  cash · reinvested |
-| `update_existing_records` | boolean Opcional | Recalcule também os registos existentes na taxa anterior. O padrão é false (apenas dividendos futuros). |
+| `update_existing_records` | boolean Opcional | Recalcule também os registos existentes na taxa anterior. Por predefinição, é false (apenas dividendos futuros). |
 | `withholding_rate` | number | null Opcional | Taxa de imposto retido na fonte como decimal. Utilize null para nenhum imposto retido na fonte. maximum = 1 / minimum = 0 |
 | `confirmation` | string Opcional | O código da visualização desta ferramenta. Omita-o para obter a visualização. |
 
@@ -391,7 +391,7 @@ Campos de resultado (conforme aplicável) · `status` · `preview` · `change_id
 
 ## Guias relacionados
 
-- [Referência das ferramentas MCP](https://worthtrail.app/pt-pt/mcp/tools/)
+- [Referência de ferramentas MCP WorthTrail](https://worthtrail.app/pt-pt/mcp/tools/)
 - [Consultar o património e registar operações de investimento](https://worthtrail.app/pt-pt/mcp/)
 - [Histórico de versões](https://worthtrail.app/pt-pt/changelog/)
 

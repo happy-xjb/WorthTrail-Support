@@ -1,47 +1,47 @@
 [HTML](https://worthtrail.app/es/guides/bulk-investment-transactions/)
 
-# Registrar por lotes las operaciones de un extracto del bróker
+# Registra un extracto de operaciones históricas en un solo lote revisado
 
-Un asistente puede leer una declaración que usted comparte, preparar filas y llamar a la herramienta por lotes nativa de WorthTrail. Una aprobación cubre 1–100 filas. Utilice el CSV y los importadores de capturas de pantalla en el dispositivo cuando tenga una lista de las existencias actuales.
+Un asistente puede leer un extracto que le compartas, preparar las filas y llamar a la herramienta nativa por lotes de WorthTrail. Una única aprobación cubre de 1 a 100 filas. Utiliza la importación CSV o la captura de pantalla en el dispositivo cuando solo tengas un listado de posiciones actuales.
 
-## Elija el punto de partida correcto
+## Elige el punto de partida adecuado
 
-Una existencia CSV o una captura de pantalla le brinda posiciones, cantidades y costos en un momento dado. Utilice Importación por lotes para asignar columnas o revisar las existencias reconocidas localmente. Una confirmación comercial o una declaración del corredor ha ejecutado operaciones con fechas y movimientos de efectivo. Entregue ese archivo a una aplicación cliente que pueda leerlo y solicite una tabla con fecha. WorthTrail MCP acepta objetos de transacción. No tiene ningún argumento de carga del archivo de declaración.
+Un CSV o una captura de pantalla de cartera recoge posiciones, cantidades y costes en una fecha concreta. Usa la Importación por lotes para asignar columnas o revisar las posiciones detectadas en local. En cambio, un justificante o extracto de bróker contiene ejecuciones fechadas y movimientos de efectivo. Entrega ese archivo a un cliente que pueda leerlo y pídele una tabla ordenada por fecha. WorthTrail MCP recibe objetos de transacción y no admite la subida directa de archivos de extracto.
 
-## Reconstruir el libro mayor en orden de fecha
+## Reconstruye el historial en orden cronológico
 
-- Comience con las tenencias iniciales y el efectivo que realmente se tenía antes de la primera fila. Haga coincidir monedas y etiquetas de cuenta. Verifique el historial existente para ver las filas ya ingresadas. Una instantánea de las tenencias actuales más las mismas compras históricas contarían dos veces las unidades.
-- Haga que la aplicación del cliente ordene por tiempo de operación y muestre unidades, precio de ejecución, tarifas, moneda y cuenta de liquidación. Mantenga a un lado las líneas no reconocidas. Omita una fila de comisión separada si ya existe la misma tarifa en una operación.
-- Envíe hasta 100 filas a `record_batch_transactions`. Entiende `buy`, `sell`, `cash_change`, `cash_fee`, `cash_interest` y `cash_transfer`. Los dividendos utilizan herramientas separadas de conciliación o dividendos.
-- Compare la vista previa con el estado de cuenta, apruebe todo el lote y verifique las tenencias y el efectivo de cierre. Más de 100 filas necesitan múltiples aprobaciones. Utilice lotes sucesivos más pequeños si una fila depende de un cambio anterior que aún no se ha registrado.
+- Empieza con las posiciones iniciales y el efectivo real que tenías antes de la primera fila. Comprueba divisas y etiquetas de cuenta, y revisa el historial existente para no duplicar asientos ya registrados. Sumar una foto actual de posiciones más esas mismas compras históricas duplicaría los títulos.
+- Pide al cliente que ordene por fecha y hora de operación y muestre títulos, precio de ejecución, comisiones, divisa y cuenta de efectivo de liquidación. Aparta las líneas no reconocidas y omite una fila independiente de comisión si ese mismo coste ya figura en la operación.
+- Envía hasta 100 filas a `record_batch_transactions`, que admite `buy`, `sell`, `cash_change`, `cash_fee`, `cash_interest` y `cash_transfer`. Los dividendos se registran con las herramientas específicas de dividendos o conciliación.
+- Compara la vista previa con el extracto, aprueba el lote completo y comprueba posiciones y saldo final de efectivo. Más de 100 filas requieren varias aprobaciones. Usa lotes sucesivos más pequeños si una fila depende de un cambio anterior aún no guardado.
 
-## Ejemplo resuelto
+## Ejemplo práctico
 
-Un estado de cuenta enumera una compra de cinco ETF unidades a $80, un cargo de custodia separado de $2 y $4 de intereses en efectivo. En una cuenta de efectivo existente y de contrapartida, estas se convierten en una compra liquidada por $400, una tarifa en efectivo e intereses en efectivo. El cambio de efectivo esperado es −$398. La aplicación cliente envía las filas en el orden que usted marcó.
+Un extracto incluye la compra de cinco participaciones de un ETF a 80 $, una comisión de custodia aparte de 2 $ y 4 $ de intereses en efectivo. Sobre una posición existente y su cuenta de efectivo correspondiente, se convierten en una compra liquidada por 400 $, una comisión en efectivo y un ingreso por intereses. La variación esperada del efectivo es de −398 $. El cliente envía las filas en el orden que has verificado.
 
 ## Errores y reintentos seguros
 
-Una vista previa rechazada identifica los índices de filas y no devuelve ningún código. Corrija las filas y obtenga una vista previa nuevamente. En caso de error de confirmación, el controlador de lotes restaura el estado anterior de la cartera. Un lote aceptado tiene un ID de cambio para deshacer. Un tiempo de espera puede ocultar una confirmación exitosa. Verifique los cambios del agente y el historial de transacciones antes de volver a enviar. Esta herramienta no tiene una clave duplicada general ni una garantía de durabilidad contra fallas en lotes separados.
+Una vista previa rechazada señala los índices de las filas con error y no devuelve código de confirmación. Corrige esas filas y vuelve a solicitar la vista previa. Si se produce un error al confirmar, el gestor de lotes restaura el estado previo de la cartera. Un lote aceptado recibe un único ID de cambio para deshacerlo en bloque. Como un tiempo de espera agotado puede ocultar un registro completado, revisa siempre los cambios del agente y el historial de transacciones antes de reenviar. Esta herramienta no ofrece una clave general de deduplicación ni garantía de durabilidad ante cierres inesperados entre lotes distintos.
 
 ## Preguntas frecuentes
 
-### ¿Puedo ingresar operaciones de hace varios años?
+### ¿Puedo introducir operaciones de hace varios años?
 
-Sí, dentro de las reglas de fechas del libro mayor. Una operación no puede preceder a la fecha de apertura de la posición de inversión. Reconstruya la posición de apertura, verifique las fechas y concilie cada período del estado de cuenta antes de continuar.
+Sí, dentro de las reglas de fechas del diario. Una operación no puede ser anterior a la fecha de apertura de la posición. Reconstruye la posición inicial, comprueba las fechas y concilia cada periodo del extracto antes de continuar.
 
-### ¿Una confirmación cubre todo el expediente?
+### ¿Una sola confirmación cubre todo el archivo?
 
-Cubre exactamente un lote presentado con los mismos argumentos. Un archivo puede requerir varios lotes u otras herramientas, cada uno con su propia vista previa.
+Cubre exactamente un lote enviado con los mismos parámetros. Un archivo largo puede requerir varios lotes u otras herramientas, cada uno con su propia vista previa.
 
-Los lotes de transacciones nativas llegaron a Mac en 1.4.64. Las sesiones LAN iPhone y iPad llegaron en 1.4.65. Reglas comparadas con 1.4.69.
+Los lotes nativos de transacciones llegaron a Mac en 1.4.64 y las sesiones en red local en iPhone y iPad en 1.4.65. Reglas verificadas con 1.4.69.
 
 ## Guías relacionadas
 
-- [Registrar operaciones con acciones y fondos con un asistente de IA](https://worthtrail.app/es/guides/ai-investment-tracker/)
-- [Operaciones de inversión y movimientos de efectivo](https://worthtrail.app/es/mcp/tools/transactions/)
+- [Registra operaciones de acciones y fondos con un asistente de IA](https://worthtrail.app/es/guides/ai-investment-tracker/)
+- [Operaciones de inversión y efectivo](https://worthtrail.app/es/mcp/tools/transactions/)
 - [Dividendos y conciliación de extractos](https://worthtrail.app/es/mcp/tools/income/)
-- [Consultar la cartera y registrar operaciones con Claude Code](https://worthtrail.app/es/guides/claude-mcp-net-worth-tracker/)
-- [Registrar operaciones con acciones y fondos con Codex](https://worthtrail.app/es/guides/codex-investment-tracking/)
+- [Usa Claude Code para consultar tu cartera y registrar una operación](https://worthtrail.app/es/guides/claude-mcp-net-worth-tracker/)
+- [Registra operaciones de acciones y fondos con Codex](https://worthtrail.app/es/guides/codex-investment-tracking/)
 - [Historial de versiones](https://worthtrail.app/es/changelog/)
 
 [Descargar en el App Store](https://apps.apple.com/app/id6777620163)

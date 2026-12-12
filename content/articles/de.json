@@ -1,31 +1,31 @@
 {
   "guides/ai-investment-tracker": {
-    "title": "Anlagen mit KI erfassen | WorthTrail",
-    "h1": "Aktien- und Fondsgeschäfte mit einem KI-Assistenten erfassen",
-    "description": "Verwandeln Sie einen Trade in Ihren eigenen Worten in einen Portfolioeintrag.",
-    "lead": "Teilen Sie einem vernetzten Assistenten mit, was Sie gekauft oder verkauft haben. WorthTrail findet den Effekt in Ihrem Investitionsjournal und gibt eine Vorschau zurück. Sie entscheiden, ob Sie es aufnehmen möchten. Der daraus resultierende Bestand befindet sich neben Ihrem Bargeld, Ihren Einlagen und Schulden im Nettovermögen.",
+    "title": "KI-Anlagejournal für Aktien, ETFs und Fonds | WorthTrail",
+    "h1": "Aktien- und Fondskäufe mit einem KI-Assistenten erfassen",
+    "description": "Wandeln Sie eine in eigenen Worten beschriebene Order in eine Buchung um. Position, Stückzahl, Gebühren und Geldbewegung im MCP-Client prüfen.",
+    "lead": "Sagen Sie einem verbundenen Assistenten, was Sie gekauft oder verkauft haben. WorthTrail berechnet die Auswirkung auf Ihr Anlagejournal und liefert eine Vorschau. Sie entscheiden, ob die Buchung übernommen wird. Die aktualisierte Position erscheint neben Ihren Verrechnungskonten, Festgeldern und Verbindlichkeiten im Nettovermögen.",
     "sections": [
       {
-        "heading": "Beginnen Sie mit der Handelsbestätigung",
-        "body": "<p>Für einen Aktienkauf benötigen Sie den Anlagebestand, das Handelsdatum und die Anzahl der Aktien. Geben Sie den Ausführungspreis und die Provision an, um die Kosten zu verfolgen. Verwenden Sie für einen Investmentfonds die bestätigten Einheiten und den Handel NAV auf der Bestätigung. Ein allein von Ihrer Bank abgebuchter Betrag kann eine Gebühr enthalten oder eine Bestellung abdecken, die noch auf die Zuteilung wartet.</p>"
+        "heading": "Mit der Abrechnung beginnen",
+        "body": "<p>Für einen Aktienkauf benötigen Sie die Position, das Handelsdatum und die Stückzahl. Geben Sie Ausführungskurs und Ordergebühr an, um den Einstandskurs nachzuverfolgen. Bei einem Investmentfonds verwenden Sie die bestätigten Anteile und den Rücknahme- bzw. Ausgabekurs (NAV) laut Abrechnung. Ein reiner Bankabbuchungsbetrag kann bereits Gebühren enthalten oder zu einer noch offenen Order gehören.</p>"
       },
       {
-        "heading": "Von einem Satz bis zu einem aufgezeichneten Handel",
-        "body": "<ol><li>Aktivieren Sie Agent-Zugriff in WorthTrail und verbinden Sie Ihren Client. Bitten Sie es, Positionen aufzulisten. Passen Sie das Symbol, die Währung und das Konto-Tag an. Wenn es sich um einen neuen Bestand handelt, legen Sie zunächst dessen Eröffnungsposition fest.</li><li>Versuchen Sie für eine bestehende USD-Position: „Zeichnen Sie meinen Kauf von 10 Aktien zu 125 $ mit einer Provision von 1 $ im Juni 2 auf. Zeigen Sie mir zuerst die Vorschau.“ Der Agent verwendet <code>record_buy</code> mit Ihrer Bestands-ID, Menge, Preis, Gebühr und Datum. Ein verknüpftes Geldkonto muss in USD sein.</li><li>Überprüfen Sie die 10-Aktienerhöhung und die Gebühr. Bei Stammaktien und verbundener Abwicklung beträgt der Mittelabfluss 1,251. Stimmen Sie dem Gespräch zu. Die Clientanwendung wiederholt den Anruf mit dem Bestätigungscode. Überprüfen Sie den Eintrag mit <code>list_transactions</code>.</li></ol>"
+        "heading": "Von einem Satz zur gebuchten Transaktion",
+        "body": "<ol><li>Aktivieren Sie den Agent-Zugriff in WorthTrail und verbinden Sie Ihren Client. Lassen Sie sich zunächst die Positionen auflisten und gleichen Sie Symbol, Währung und Kontotag ab. Handelt es sich um eine neue Position, legen Sie zuerst den Anfangsbestand an.</li><li>Für eine bestehende USD-Position können Sie beispielsweise schreiben: „Erfasse meinen Kauf vom 2. Juni über 10 Aktien zu 125 $ mit 1 $ Gebühr. Zeig mir zuerst die Vorschau.“ Der Agent ruft <code>record_buy</code> mit Positions-ID, Stückzahl, Kurs, Gebühr und Datum auf. Ein verknüpftes Verrechnungskonto muss in USD geführt werden.</li><li>Prüfen Sie den Zugang von 10 Aktien und die Gebühr. Bei Stammaktien mit verknüpfter Abrechnung beträgt der Mittelabfluss 1.251 $. Bestätigen Sie den Vorgang im Chat – der Client sendet den Aufruf anschließend mit dem Bestätigungscode erneut. Kontrollieren Sie die Buchung mit <code>list_transactions</code>.</li></ol>"
       },
       {
-        "heading": "Ein Kauf von Fondsanteilen und eine Rücknahme",
-        "body": "<p>Für einen bestehenden CNY-Fonds entspricht „Abonnieren von 800 bestätigten Einheiten zu NAV 1.25, mit einer Gebühr von ¥2“ <code>record_buy</code>. „Einlösen von 300 Einheiten zu NAV 1.30, Gebühr ¥1“ entspricht <code>record_sell</code>. Geben Sie die tatsächlichen Ausführungstermine an. Sehen Sie sich diese separat an oder fordern Sie eine Chargenvorschau an. Für den Verkauf sind ausreichende Einheiten am Handelstag erforderlich.</p>"
+        "heading": "Fondskauf und Fondsrückgabe",
+        "body": "<p>Bei einem bestehenden CNY-Fonds entspricht „Kaufe 800 bestätigte Anteile zum NAV von 1,25 mit 2 ¥ Gebühr“ dem Tool <code>record_buy</code>. „Verkaufe 300 Anteile zum NAV von 1,30 mit 1 ¥ Gebühr“ entspricht <code>record_sell</code>. Geben Sie jeweils das tatsächliche Ausführungsdatum an. Sie können beide Buchungen einzeln prüfen oder eine gemeinsame Sammelvorschau anfordern. Für einen Verkauf müssen am Handelstag ausreichend Anteile vorhanden sein.</p>"
       }
     ],
     "faq": [
       [
-        "Kann mein Assistent einen Screenshot lesen?",
-        "Das hängt von der Client-Anwendung und dem Dateiformat ab. Bitten Sie es, eine Entwurfstabelle zu extrahieren und nicht lesbare Felder zu kennzeichnen. WorthTrail MCP empfängt strukturierte Argumente. Der separate Screenshot-Importer der App auf dem Gerät erstellt Bestände."
+        "Kann mein Assistent einen Screenshot auslesen?",
+        "Das hängt vom verwendeten Client und Dateiformat ab. Lassen Sie ihn eine Entwurfstabelle extrahieren und unleserliche Felder markieren. WorthTrail MCP verarbeitet strukturierte Parameter. Für das direkte Anlegen von Beständen aus Screenshots bietet die App einen eigenen lokalen Screenshot-Import direkt auf dem Gerät."
       ],
       [
-        "Gibt es eine Live-Bestellung auf?",
-        "Nein. Die Änderung aktualisiert Ihr persönliches Hauptbuch. Angebote können unabhängig aktualisiert werden. Ein Broker-Login und eine Order-Routing-Verbindung liegen außerhalb dieses Workflows."
+        "Wird dadurch eine echte Börsenorder ausgelöst?",
+        "Nein. Die Änderung aktualisiert ausschließlich Ihr persönliches Anlagejournal. Marktpreise aktualisieren sich unabhängig davon. Broker-Logins und Orderweiterleitung sind nicht Teil dieses Ablaufs."
       ]
     ],
     "related": [
@@ -35,39 +35,39 @@
       "mcp/tools/transactions",
       "changelog"
     ],
-    "availability": "Native Transaktionsstapel kamen im Jahr 1.4.64 auf dem Mac an. iPhone und iPad LAN-Sitzungen kamen in 1.4.65 an. Regeln gegen {version} geprüft."
+    "availability": "Native Transaktions-Batches wurden auf dem Mac mit 1.4.64 eingeführt, LAN-Sitzungen auf iPhone und iPad mit 1.4.65. Regeln geprüft für {version}."
   },
   "guides/bulk-investment-transactions": {
-    "title": "Wertpapiertransaktionen gesammelt erfassen | WorthTrail",
-    "h1": "Historische Wertpapiergeschäfte aus einer Abrechnung gesammelt erfassen",
-    "description": "Importieren Sie den Aktien- und Fondstransaktionsverlauf über einen KI-Client.",
-    "lead": "Ein Assistent kann eine von Ihnen geteilte Anweisung lesen, Zeilen vorbereiten und das native Batch-Tool von WorthTrail aufrufen. Eine Genehmigung umfasst 1–100 Zeilen. Verwenden Sie die CSV- und Screenshot-Importprogramme auf dem Gerät, wenn Sie eine Liste der aktuellen Bestände haben.",
+    "title": "Sammelerfassung historischer Wertpapiergeschäfte | WorthTrail",
+    "h1": "Historische Abrechnungen in einem geprüften Stapel erfassen",
+    "description": "Importieren Sie historische Aktien- und Fondsbuchungen per KI-Client. Sechs Zeilentypen, 100-Zeilen-Limit, Fehlerbehandlung und Dublettenprüfung.",
+    "lead": "Ein Assistent kann eine von Ihnen bereitgestellte Abrechnung auslesen, Buchungszeilen vorbereiten und das native Sammeltool von WorthTrail aufrufen. Eine Bestätigung deckt 1 bis 100 Zeilen ab. Wenn Sie lediglich eine Liste Ihrer aktuellen Bestände importieren möchten, nutzen Sie den CSV- oder lokalen Screenshot-Import.",
     "sections": [
       {
-        "heading": "Wählen Sie den richtigen Ausgangspunkt",
-        "body": "<p>Ein Bestand CSV oder Screenshot zeigt Ihnen Positionen, Mengen und Kosten zu einem bestimmten Zeitpunkt. Verwenden Sie Sammelimport, um Spalten zuzuordnen oder die lokal anerkannten Bestände zu überprüfen. Eine Handelsbestätigung oder ein Broker-Statement enthält ausgeführte Geschäfte mit Daten und Geldbewegungen. Geben Sie diese Datei an eine Clientanwendung weiter, die sie lesen kann, und fordern Sie eine datierte Tabelle an. WorthTrail MCP akzeptiert Transaktionsobjekte. Es gibt kein Argument zum Hochladen der Anweisungsdatei.</p>"
+        "heading": "Den richtigen Einstieg wählen",
+        "body": "<p>Eine Bestands-CSV oder ein Screenshot bildet Positionen, Stückzahlen und Einstandskosten zu einem bestimmten Stichtag ab. Nutzen Sie dafür den Sammelimport, um Spalten zuzuordnen oder die lokal erkannten Positionen zu prüfen. Eine Wertpapierabrechnung oder ein Depotauszug enthält dagegen datierte Ausführungen und Kontobewegungen. Übergeben Sie diese Datei an einen Client, der sie lesen kann, und lassen Sie eine datierte Tabelle erstellen. WorthTrail MCP nimmt strukturierte Transaktionsobjekte entgegen und verfügt über keinen direkten Datei-Upload für Abrechnungen.</p>"
       },
       {
-        "heading": "Erstellen Sie das Hauptbuch in der Reihenfolge des Datums neu",
-        "body": "<ol><li>Beginnen Sie mit den Anfangsbeständen und Bargeldbeständen, die tatsächlich vor der ersten Reihe gehalten wurden. Ordnen Sie Währungen und Konto-Tags zu. Überprüfen Sie den vorhandenen Verlauf auf bereits eingegebene Zeilen. Eine Momentaufnahme der aktuellen Bestände plus die gleichen historischen Käufe würden die Einheiten doppelt zählen.</li><li>Lassen Sie die Kundenanwendung nach Handelszeit sortieren und Einheiten, Ausführungspreis, Gebühren, Währung und Abrechnungskonto anzeigen. Halten Sie unerkannte Zeilen beiseite. Lassen Sie eine separate Provisionszeile weg, wenn die gleiche Gebühr bereits für einen Trade gilt.</li><li>Senden Sie bis zu 100 Zeilen an <code>record_batch_transactions</code>. Es versteht <code>buy</code>, <code>sell</code>, <code>cash_change</code>, <code>cash_fee</code>, <code>cash_interest</code> und <code>cash_transfer</code>. Für Dividenden werden separate Dividenden- oder Abstimmungstools verwendet.</li><li>Vergleichen Sie die Vorschau mit dem Kontoauszug, genehmigen Sie den gesamten Stapel und überprüfen Sie die Bestände und den Abschlussbarbetrag. Für mehr als 100 Zeilen sind mehrere Genehmigungen erforderlich. Verwenden Sie kleinere aufeinanderfolgende Chargen, wenn eine Zeile von einer früheren Änderung abhängt, die noch aufgezeichnet werden muss.</li></ol>"
+        "heading": "Das Journal chronologisch aufbauen",
+        "body": "<ol><li>Beginnen Sie mit den tatsächlichen Anfangsbeständen und Kontoguthaben vor der ersten Buchungszeile. Gleichen Sie Währungen und Kontotags ab und prüfen Sie, ob Einträge bereits im Verlauf vorhanden sind. Ein aktueller Bestandssnapshot plus dieselben historischen Käufe würde Stückzahlen doppelt zählen.</li><li>Lassen Sie den Client die Zeilen nach Handelszeit sortieren und Stückzahl, Ausführungskurs, Gebühren, Währung sowie Verrechnungskonto ausweisen. Stellen Sie nicht eindeutig erkannte Zeilen zurück und verzichten Sie auf eine separate Gebührenzeile, wenn die Ordergebühr bereits Teil des Kaufs oder Verkaufs ist.</li><li>Übergeben Sie bis zu 100 Zeilen an <code>record_batch_transactions</code>. Unterstützt werden <code>buy</code>, <code>sell</code>, <code>cash_change</code>, <code>cash_fee</code>, <code>cash_interest</code> und <code>cash_transfer</code>. Dividenden werden über die eigenen Dividenden- oder Abgleich-Tools erfasst.</li><li>Vergleichen Sie die Vorschau mit der Abrechnung, bestätigen Sie den gesamten Stapel und prüfen Sie anschließend Bestände und Endguthaben. Mehr als 100 Zeilen erfordern mehrere Bestätigungen. Teilen Sie die Buchungen in kleinere aufeinanderfolgende Stapel auf, wenn eine Zeile auf einer noch nicht gespeicherten vorherigen Änderung aufbaut.</li></ol>"
       },
       {
-        "heading": "Ausgearbeitetes Beispiel",
-        "body": "<p>In einer Abrechnung wird ein Kauf von fünf ETF Einheiten zu 80 USD, eine separate Depotgebühr von 2 USD und Barzinsen von 4 USD aufgeführt. Auf einem bestehenden Bestands- und Matching-Geldkonto werden diese zu einem Kaufpreis von 400, einer Bargebühr und Barzinsen abgerechnet. Der erwartete Bargeldwechsel beträgt −$398. Die Clientanwendung übermittelt die Zeilen in der von Ihnen überprüften Reihenfolge.</p>"
+        "heading": "Praxisbeispiel",
+        "body": "<p>Ein Auszug weist den Kauf von fünf ETF-Anteilen zu je 80 $, eine separate Depotgebühr von 2 $ sowie 4 $ Kontozinsen aus. Auf einer bestehenden Position und dem passenden Verrechnungskonto entstehen daraus ein Kauf über 400 $, eine Kontogebühr und eine Zinsgutschrift. Die erwartete Kontoveränderung beträgt −398 $. Der Client übermittelt die Zeilen in der von Ihnen geprüften Reihenfolge.</p>"
       },
       {
-        "heading": "Fehler und sichere Wiederholungsversuche",
-        "body": "<p>Eine abgelehnte Vorschau identifiziert Zeilenindizes und gibt keinen Code zurück. Korrigieren Sie die Zeilen und zeigen Sie die Vorschau erneut an. Bei einem Commit-Fehler stellt der Batch-Handler den vorherigen Portfolio-Status wieder her. Ein akzeptierter Stapel verfügt über eine Änderungs-ID zum Rückgängigmachen. Ein Timeout kann einen erfolgreichen Commit verbergen. Überprüfen Sie die Agentenänderungen und den Transaktionsverlauf, bevor Sie sie erneut übermitteln. Für dieses Tool gibt es keine allgemeine Garantie für den Duplikatschlüssel oder die Haltbarkeit bei Abstürzen über mehrere Chargen hinweg.</p>"
+        "heading": "Fehler und sichere Wiederholungen",
+        "body": "<p>Eine abgelehnte Vorschau nennt die betroffenen Zeilenindizes und gibt keinen Bestätigungscode zurück. Korrigieren Sie die Angaben und fordern Sie eine neue Vorschau an. Tritt beim Speichern ein Fehler auf, stellt der Batch-Handler den vorherigen Portfoliozustand wieder her. Ein bestätigter Stapel erhält eine einzelne Änderungs-ID, über die er geschlossen rückgängig gemacht werden kann. Da ein Timeout eine erfolgreiche Buchung verdecken kann, prüfen Sie vor einem erneuten Senden immer das Änderungsprotokoll und den Transaktionsverlauf. Das Tool bietet keinen generellen Dublettenschutz und keine Transaktionsgarantie über mehrere getrennte Stapel hinweg.</p>"
       }
     ],
     "faq": [
       [
-        "Kann ich Trades eingeben, die mehrere Jahre zurückliegen?",
-        "Ja, innerhalb der Datumsregeln des Hauptbuchs. Ein Handel kann nicht vor dem Eröffnungsdatum der Anlageposition erfolgen. Rekonstruieren Sie die Eröffnungsposition, überprüfen Sie die Daten und gleichen Sie jeden Abrechnungszeitraum ab, bevor Sie fortfahren."
+        "Kann ich auch Transaktionen erfassen, die mehrere Jahre zurückliegen?",
+        "Ja, im Rahmen der Datumsregeln des Journals. Eine Transaktion darf nicht vor dem Eröffnungsdatum der jeweiligen Position liegen. Erfassen Sie zuerst den Anfangsbestand, prüfen Sie alle Daten und gleichen Sie jeden Abrechnungszeitraum ab, bevor Sie fortfahren."
       ],
       [
-        "Deckt eine Bestätigung die gesamte Datei ab?",
-        "Es deckt genau einen eingereichten Stapel mit denselben Argumenten ab. Für eine Datei können mehrere Stapel oder andere Tools erforderlich sein, jeweils mit einer eigenen Vorschau."
+        "Gilt eine einzige Bestätigung für die gesamte Datei?",
+        "Sie gilt genau für einen übermittelten Stapel mit identischen Parametern. Eine umfangreiche Datei kann mehrere Stapel oder weitere Tools erfordern – jeweils mit eigener Vorschau."
       ]
     ],
     "related": [
@@ -78,31 +78,31 @@
       "guides/codex-investment-tracking",
       "changelog"
     ],
-    "availability": "Native Transaktionsstapel kamen im Jahr 1.4.64 auf dem Mac an. iPhone und iPad LAN-Sitzungen kamen in 1.4.65 an. Regeln gegen {version} geprüft."
+    "availability": "Native Transaktions-Batches wurden auf dem Mac mit 1.4.64 eingeführt, LAN-Sitzungen auf iPhone und iPad mit 1.4.65. Regeln geprüft für {version}."
   },
   "guides/multi-account-portfolio": {
-    "title": "Depots und Konten zusammenführen | WorthTrail",
-    "h1": "Positionen, Guthaben und Schulden über mehrere Konten hinweg verfolgen",
-    "description": "Führen Sie mehrere Depots, Geldkonten und Verbindlichkeiten zusammen. Vergleichen Sie Positionen und berechnen Sie Ihr Nettovermögen.",
-    "lead": "Sie können mehrere Broker, eine Fondsplattform, Einlagen und eine Hypothek gemeinsam verfolgen, ohne eines dieser Konten zu verbinden. Konto-Tags bewahren, wo jede Position hingehört. Marktnotierungen und FX-Kurse bewerten die von Ihnen erfassten Anlagepositionen.",
+    "title": "Multi-Depot-Portfolio und Nettovermögen im Blick | WorthTrail",
+    "h1": "Depots, Verrechnungskonten und Verbindlichkeiten gebündelt überblicken",
+    "description": "Ordnen Sie Aktien, Fonds und Geld kontenweise zu, vergleichen Sie Depots und rechnen Sie alles in eine Basiswährung für Ihr Nettovermögen um.",
+    "lead": "Sie können mehrere Depots, eine Fondsplattform, Festgelder und eine Baufinanzierung gemeinsam verwalten – ganz ohne Kontoverknüpfung. Kontotags halten fest, wohin jede Position gehört. Marktpreise und Wechselkurse bewerten Ihre erfassten Bestände automatisch.",
     "sections": [
       {
-        "heading": "Richten Sie eine Kontoansicht ein",
-        "body": "<ol><li>Erstellen Sie eine Tag-Gruppe für Konten und ein Tag für jede Brokerage-, Bank- oder Fondsplattform. Erfassen Sie jeden Bestands- und Abrechnungssaldo einmal. Verbindlichkeiten separat hinzufügen.</li><li>Markieren Sie Positionen und Bargeld mit dem entsprechenden Konto. Wenn das gleiche ETF bei zwei Brokern mit unterschiedlichen Kosten gehalten wird, behalten Sie zwei markierte Positionen. Überprüfen Sie in MCP vorhandene Übereinstimmungen, bevor Sie ein doppeltes Symbol zulassen.</li><li>Wählen Sie Ihre Berichtswährung. Überprüfen Sie Vermögenswerte und Verbindlichkeiten in der Übersicht und vergleichen Sie dann Kontogruppen. Überweisungen zwischen Ihren verfolgten Geldkonten können als eine verknüpfte Überweisung erfasst werden.</li></ol>"
+        "heading": "Eine Kontoansicht einrichten",
+        "body": "<ol><li>Legen Sie eine Tag-Gruppe für Konten an und erstellen Sie jeweils einen Tag pro Broker, Bank oder Fondsplattform. Erfassen Sie jede Position und jedes Verrechnungskonto einmalig; Verbindlichkeiten legen Sie separat an.</li><li>Weisen Sie Positionen und Kontoguthaben den jeweiligen Konto-Tag zu. Halten Sie denselben ETF bei zwei Brokern mit unterschiedlichen Einstandskursen, führen Sie zwei getrennt getaggte Positionen. Prüfen Sie in MCP zuerst vorhandene Treffer, bevor Sie ein doppeltes Symbol zulassen.</li><li>Wählen Sie Ihre Berichtswährung. Prüfen Sie Vermögenswerte und Verbindlichkeiten in der Übersicht und vergleichen Sie anschließend die Kontogruppen. Überweisungen zwischen Ihren geführten Verrechnungskonten lassen sich als verknüpfter Transfer buchen.</li></ol>"
       },
       {
-        "heading": "Beispiel mit zwei Maklern",
-        "body": "<p>Platzieren Sie einen USD ETF und seinen USD-Saldo unter Broker A. Taggen Sie einen CNY-Fonds und seine Barmittel unter Broker B. Die Portfoliowerte sind beide in Ihrer Basiswährung. Fügen Sie Ihre Anzahlung und den ausstehenden Kredit hinzu, um das Nettovermögen des Haushalts zu sehen. Verwenden Sie <code>list_tags</code> und <code>get_allocation</code> mit der Konto-Tag-Gruppe, um die Vermögenswerte, Verbindlichkeiten und den Nettowert jeder Gruppe abzulesen.</p>"
+        "heading": "Beispiel mit zwei Brokern",
+        "body": "<p>Ordnen Sie einen USD-ETF samt USD-Verrechnungskonto Broker A zu und kennzeichnen Sie einen CNY-Fonds samt Guthaben mit Broker B. Das Portfolio bewertet beide in Ihrer Basiswährung. Ergänzen Sie Ihr Festgeld und offene Darlehen, um das gesamte Haushalts-Nettovermögen zu sehen. Über <code>list_tags</code> und <code>get_allocation</code> lassen sich Vermögenswerte, Verbindlichkeiten und Nettowert je Kontogruppe abfragen.</p>"
       }
     ],
     "faq": [
       [
-        "Werden die neuen Trades meines Brokers automatisch angezeigt?",
-        "Sie erfassen oder importieren die Trades. Automatische Preisaktualisierungen ändern die Bewertungen. Durch die optionale private iCloud-Synchronisierung werden Ihre WorthTrail-Daten auf Ihren Geräten übertragen."
+        "Erscheinen neue Käufe und Verkäufe meines Brokers automatisch?",
+        "Transaktionen erfassen oder importieren Sie selbst; automatische Kursaktualisierungen passen die Bewertungen laufend an. Die optionale private iCloud-Synchronisierung hält Ihre WorthTrail-Daten auf allen eigenen Geräten synchron."
       ],
       [
-        "Gibt es ein separates Tool zur Verbindung zwischen Brokerage und Konto?",
-        "Verwenden Sie Konto-Tags und die IDs von Beständen und Geldkonten. MCP kann diese und deren Zuordnung auflisten. Es erfolgt keine Anmeldung bei Brokern."
+        "Gibt es ein eigenes Tool zur Verbindung mit Depotkonten?",
+        "Nutzen Sie Kontotags sowie die IDs Ihrer Positionen und Verrechnungskonten. MCP kann diese Bestände samt Aufteilung auslesen, meldet sich jedoch niemals bei Brokern an."
       ]
     ],
     "related": [
@@ -111,31 +111,31 @@
       "guides/ai-investment-tracker",
       "mcp/tools/portfolio"
     ],
-    "availability": "Verifiziert mit WorthTrail {version} für iOS/iPadOS 17+ und macOS 14+."
+    "availability": "Geprüft mit WorthTrail {version} für iOS/iPadOS 17+ und macOS 14+."
   },
   "guides/investment-performance": {
-    "title": "Depotentwicklung nachvollziehen | WorthTrail",
-    "h1": "Wertentwicklung und Ergebnis einer Position nachvollziehen",
-    "description": "Verfolgen Sie die Kostenbasis, Verkaufsgewinne und nicht realisierte Gewinne aus offenen Aktien- und Fondspositionen.",
-    "lead": "WorthTrail zeigt, was Sie heute besitzen und wie es sich im Laufe der Zeit entwickelt hat. Eröffnungskosten- und Preisgeschäfte unterstützen die kostenbasierte Berichterstattung. Tägliche Aufzeichnungen und Cashflows unterstützen den Ertragskalender und die Leistungskurve.",
+    "title": "Einstandskosten, realisierte Gewinne & Buchgewinne | WorthTrail",
+    "h1": "Verstehen, wie sich Ihre Bestände und Renditen entwickelt haben",
+    "description": "Verfolgen Sie Einstandskosten, realisierte Verkaufsgewinne und Buchgewinne offener Aktien und Fonds – im Vergleich zu Nettovermögen und Zuflüssen.",
+    "lead": "WorthTrail zeigt, was Sie heute besitzen und wie sich Ihr Portfolio über die Zeit entwickelt hat. Erfasste Einstandskosten und bepreiste Transaktionen bilden die Grundlage für die Kostenbasis-Auswertung; tägliche Verläufe und Cashflows speisen GuV-Kalender und Performancekurve.",
     "sections": [
       {
-        "heading": "Lesen Sie einen Verkauf gegen den verbleibenden Bestand",
-        "body": "<p>Beginnen Sie mit 10 Aktien zu einem aufgezeichneten Preis von 100 USD pro Stück. Verkaufen Sie vier Stück für jeweils 110 mit einer Verkaufsgebühr von 2. Ohne weitere Anpassungen beträgt der realisierte Gewinn 38. Es verbleiben sechs Aktien. Bei einem Kurs von 110 beträgt ihr nicht realisierter Gewinn 60. Spätere Kursänderungen wirken sich auf die offenen sechs Aktien aus.</p>"
+        "heading": "Einen Teilverkauf gegenüber dem Restbestand nachvollziehen",
+        "body": "<p>Angenommen, Sie starten mit 10 Aktien zu einem erfassten Einstandskurs von je 100 $ und verkaufen vier Stück zu je 110 $ bei 2 $ Verkaufsgebühr. Ohne weitere Anpassungen beträgt der realisierte Gewinn 38 $. Es verbleiben sechs Aktien; bei einem Kurs von 110 $ liegt deren nicht realisierter Buchgewinn bei 60 $. Künftige Kursbewegungen wirken sich nur noch auf die sechs offenen Aktien aus.</p>"
       },
       {
-        "heading": "Finden Sie die Figuren",
-        "body": "<ol><li>Geben Sie die Eröffnungseinheiten und Kosten ein und erfassen Sie dann Käufe und Verkäufe mit den tatsächlichen Preisen und Gebühren. Ein reiner Mengenverkauf kann keinen realisierten Gewinn begründen.</li><li>Öffnen Sie „Leistung“, um die Kostenaufschlüsselung, den Kalender oder die Periodenkurve zu überprüfen. Überprüfen Sie, ob der Datumsbereich und der Umfang mit der Frage übereinstimmen.</li><li>Über MCP fragen Sie nach <code>get_cost_basis</code> für kalkulierte Bestände und geschlossene Ergebnisse oder <code>get_daily_earnings</code> für Kalender P&amp;L. Verwenden Sie <code>get_performance</code> mit <code>range: 1M</code> für eine Monatsansicht.</li></ol>"
+        "heading": "Die Kennzahlen abrufen",
+        "body": "<ol><li>Erfassen Sie Anfangsbestand und Einstandskosten und buchen Sie anschließende Käufe und Verkäufe mit den tatsächlichen Kursen und Gebühren. Ein reiner Stückzahlverkauf ohne Preis kann keinen realisierten Gewinn ermitteln.</li><li>Öffnen Sie den Bereich Wertentwicklung, um Kostenaufschlüsselung, GuV-Kalender oder Renditekurve zu prüfen. Achten Sie darauf, dass Zeitraum und Auswahl zu Ihrer Fragestellung passen.</li><li>Über MCP rufen Sie mit <code>get_cost_basis</code> alle Positionen mit Kostenbasis sowie geschlossene Ergebnisse ab, oder mit <code>get_daily_earnings</code> die kalendarische GuV. Mit <code>get_performance</code> und <code>range: 1M</code> erhalten Sie die Monatsansicht.</li></ol>"
       },
       {
-        "heading": "Getrennte Anlagerendite vom hinzugefügten Geld",
-        "body": "<p>Durch eine Einzahlung erhöht sich der Kontostand. Die Ertragsberechnung berücksichtigt Kapitalströme. Eine Veränderung des Nettovermögens kann auch Verbindlichkeiten und Wechselkursschwankungen umfassen. Überprüfen Sie beim Abgleich der Zahlen die Basiswährung, den Preisverlauf und den Berichtszeitraum.</p>"
+        "heading": "Anlagerendite von Einzahlungen trennen",
+        "body": "<p>Eine Einzahlung erhöht zwar den Kontostand, die Ertragsberechnung bereinigt jedoch um Kapitalflüsse. Veränderungen des Nettovermögens können zudem Verbindlichkeiten und Wechselkurseffekte enthalten. Prüfen Sie beim Abgleich stets Basiswährung, Kurshistorie und Berichtszeitraum.</p>"
       }
     ],
     "faq": [
       [
-        "Warum fehlt ein Gewinn?",
-        "Bestände ohne erfasste Anschaffungskosten können dennoch einen Marktwert haben. Der Kostenbericht identifiziert Positionen mit Kosten. Eine Periodenänderung kann nicht verfügbar sein, wenn nicht genügend Verlauf vorhanden ist."
+        "Warum wird für eine Position kein Gewinn angezeigt?",
+        "Positionen ohne hinterlegte Einstandskosten haben zwar einen Marktwert, erscheinen im Kostenbericht jedoch nur mit erfasster Kostenbasis. Zudem kann eine Periodenveränderung fehlen, wenn noch nicht genügend historische Daten vorliegen."
       ]
     ],
     "related": [
@@ -144,31 +144,31 @@
       "mcp/tools/portfolio",
       "changelog"
     ],
-    "availability": "Verifiziert mit WorthTrail {version} für iOS/iPadOS 17+ und macOS 14+."
+    "availability": "Geprüft mit WorthTrail {version} für iOS/iPadOS 17+ und macOS 14+."
   },
   "guides/claude-mcp-net-worth-tracker": {
-    "title": "Claude Code mit MCP verbinden | WorthTrail",
-    "h1": "Portfolio mit Claude Code abfragen und Geschäfte erfassen",
-    "description": "Verbinden Sie Claude Code mit WorthTrail auf dem Mac oder mit einem Vordergrund-iPhone oder iPad.",
-    "lead": "Verwenden Sie Claude Code auf dem Computer, der WorthTrail erreichen kann. Beginnen Sie mit einer Lektüre wie „Wie hoch sind meine Gesamtaktiva und -verbindlichkeiten?“ Aktivieren Sie die Aufzeichnung, wenn Sie möchten, dass Claude Hauptbucheinträge erstellt und angewendet werden.",
+    "title": "Investments mit Claude Code und lokalem MCP verfolgen | WorthTrail",
+    "h1": "Mit Claude Code das Portfolio abfragen und Transaktionen erfassen",
+    "description": "Verbinden Sie Claude Code mit WorthTrail auf dem Mac oder einem geöffneten iPhone/iPad. Nettovermögen prüfen und Aktien- oder Fondsbuchungen testen.",
+    "lead": "Starten Sie Claude Code direkt auf dem Mac, auf dem WorthTrail läuft, oder auf einem Windows-PC bzw. Mac im selben vertrauenswürdigen WLAN oder Persönlichen Hotspot wie Ihr iPhone oder iPad. Lassen Sie WorthTrail während der mobilen Sitzung im Vordergrund geöffnet. Beginnen Sie mit einer Leseabfrage wie „Wie hoch sind meine gesamten Vermögenswerte und Verbindlichkeiten?“ und aktivieren Sie die Schreibfreigabe erst, wenn Claude Code Buchungen vorbereiten und übernehmen soll.",
     "sections": [
       {
-        "heading": "Vom Terminal aus verbinden",
-        "body": "<ol><li>Öffnen Sie auf dem Mac Agent-Zugriff. Starten Sie bei iPhone oder iPad die Sitzung, erlauben Sie den Zugriff auf das lokale Netzwerk und bleiben Sie auf dem Agent-Zugriff-Bildschirm bei vertrauenswürdigem WLAN oder persönlichem Hotspot.</li><li>Verwenden Sie auf dem Computer die von WorthTrail angezeigte URL und das Token. Für den Standard-Mac-Port registriert der folgende Befehl einen benutzerbezogenen Server. Ersetzen Sie die auf dem Telefon angezeigte URL durch eine LAN-Sitzung.</li><li>Öffnen Sie in Claude Code <code>/mcp</code>, um die Verbindung zu überprüfen. Fragen Sie nach <code>get_net_worth</code> und <code>list_positions</code>, bevor Sie Schreibvorgänge aktivieren.</li></ol><pre><code>claude mcp add --transport http --scope user worthtrail __FACT_MAC_ENDPOINT__ --header \"Authorization: Bearer YOUR_TOKEN\"</code></pre>"
+        "heading": "Über das Terminal verbinden",
+        "body": "<ol><li>Öffnen Sie auf dem Mac den Bereich Agent-Zugriff. Auf iPhone oder iPad starten Sie die Sitzung, erlauben den Zugriff auf das lokale Netzwerk und bleiben im vertrauenswürdigen WLAN oder Persönlichen Hotspot auf dem Bildschirm „Agent-Zugriff“.</li><li>Verwenden Sie auf dem Computer die von WorthTrail angezeigte URL samt Token. Für den Standardport auf dem Mac registriert der folgende Befehl den Server benutzerweit. Für eine LAN-Sitzung ersetzen Sie die Adresse durch die auf dem iPhone oder iPad angezeigte URL.</li><li>Prüfen Sie die Verbindung in Claude Code über <code>/mcp</code>. Fragen Sie zuerst <code>get_net_worth</code> und <code>list_positions</code> ab, bevor Sie Schreibvorgänge aktivieren.</li></ol><pre><code>claude mcp add --transport http --scope user worthtrail __FACT_MAC_ENDPOINT__ --header \"Authorization: Bearer YOUR_TOKEN\"</code></pre>"
       },
       {
-        "heading": "Von der ersten Lektüre bis zum bestätigten Eintrag",
-        "body": "<p>Versuchen Sie es mit „Für welchen meiner Fonds sind Kosten erfasst?“ Aktivieren Sie dann Agents Änderungen erfassen lassen und fragen Sie „Vorschau eines Kaufs von 12 weiteren Einheiten in diesem Bestand zu 8.50 in seiner eigenen Währung“. Überprüfen Sie die Anlageposition, das Ausführungsdatum, den Preis und das Geldkonto. Nach der Genehmigung sendet Claude dieselben Argumente mit dem Code. Fordern Sie die Transaktionsliste der Anlageposition an, um das Ergebnis zu überprüfen.</p>"
+        "heading": "Von der ersten Abfrage zur bestätigten Buchung",
+        "body": "<p>Testen Sie zunächst: „Für welche meiner Fonds sind Einstandskosten hinterlegt?“ Aktivieren Sie anschließend „Änderungen durch Agenten zulassen“ und bitten Sie Claude: „Zeig mir eine Vorschau für den Kauf von 12 weiteren Anteilen dieser Position zu 8,50 in der Positionswährung.“ Prüfen Sie Position, Ausführungsdatum, Kurs und Verrechnungskonto. Nach Ihrer Freigabe sendet Claude dieselben Parameter zusammen mit dem Bestätigungscode. Lassen Sie sich anschließend den Transaktionsverlauf der Position anzeigen, um das Ergebnis zu prüfen.</p>"
       },
       {
-        "heading": "Claude Desktop- und Remote-Anschlüsse",
-        "body": "<p>Der Terminalbefehl konfiguriert Claude Code. Die benutzerdefinierten Remote-Konnektoren von Anthropic stellen eine Verbindung über die Cloud her, auch wenn sie im Desktop-Chat hinzugefügt werden. Ein gerätelokaler HTTP-Endpunkt erfordert eine Client-Laufzeit mit einer lokalen Route. Überprüfen Sie, auf welcher Claude Oberfläche die Serververbindung ausgeführt wird, bevor Sie ein Setup-Rezept verwenden. <a href=\"https://code.claude.com/docs/en/mcp\">Claude Code MCP Dokumentation</a> · <a href=\"https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp\">Anthropic-Anschlussanforderungen</a>.</p>"
+        "heading": "Claude Desktop und Remote-Konnektoren",
+        "body": "<p>Der Terminalbefehl konfiguriert Claude Code. Anthropics Remote-Konnektoren verbinden sich hingegen aus der Cloud – auch dann, wenn sie im Desktop-Chat eingerichtet werden. Ein lokaler HTTP-Endpunkt auf Ihrem Gerät erfordert jedoch eine Client-Laufzeitumgebung mit lokaler Netzwerkroute. Prüfen Sie daher vor der Einrichtung, welche Claude-Oberfläche die Serververbindung herstellt. <a href=\"https://code.claude.com/docs/en/mcp\">Claude Code MCP-Dokumentation</a> · <a href=\"https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp\">Anforderungen für Anthropic-Konnektoren</a>.</p>"
       }
     ],
     "faq": [
       [
-        "Mein Telefon zeigt eine Adresse an, aber Claude kann keine Verbindung herstellen. Was soll ich prüfen?",
-        "Verwenden Sie die angezeigte LAN-Adresse und den Port, lassen Sie den Bildschirm geöffnet und verwenden Sie den aktuellen Token. Auf einem Computer zeigt __FACT_MAC_HOST__ auf den Computer selbst."
+        "Mein iPhone zeigt eine Adresse an, aber Claude kann keine Verbindung herstellen. Was soll ich prüfen?",
+        "Verwenden Sie exakt die angezeigte LAN-Adresse samt Port, lassen Sie den Bildschirm geöffnet und nutzen Sie das aktuelle Token. Auf einem Computer verweist __FACT_MAC_HOST__ immer auf den Computer selbst."
       ]
     ],
     "related": [
@@ -177,31 +177,31 @@
       "guides/codex-investment-tracking",
       "mcp/tools/transactions"
     ],
-    "availability": "Native Transaktionsstapel kamen im Jahr 1.4.64 auf dem Mac an. iPhone und iPad LAN-Sitzungen kamen in 1.4.65 an. Regeln gegen {version} geprüft."
+    "availability": "Native Transaktions-Batches wurden auf dem Mac mit 1.4.64 eingeführt, LAN-Sitzungen auf iPhone und iPad mit 1.4.65. Regeln geprüft für {version}."
   },
   "guides/codex-investment-tracking": {
-    "title": "Aktien- und Fondsgeschäfte mit Codex erfassen | WorthTrail",
-    "h1": "Aktien- und Fondsgeschäfte mit Codex erfassen",
-    "description": "Konfigurieren Sie eine lokale Codex MCP-Verbindung, überprüfen Sie Ihr Portfolio und überprüfen Sie eine historische Fondstransaktion, bevor sie aufgezeichnet wird.",
-    "lead": "Ein lokaler Codex-Client kann WorthTrail über __FACT_MCP_TRANSPORT__ lesen und Transaktionseinträge vorbereiten. Verwenden Sie einen Computer mit Zugriff auf den Mac-Loopback-Endpunkt oder auf die aktive private Netzwerksitzung des iPhone oder iPad.",
+    "title": "Codex über MCP mit dem Anlagejournal verbinden | WorthTrail",
+    "h1": "Aktien- und Fondstransaktionen mit Codex erfassen",
+    "description": "Richten Sie eine lokale MCP-Verbindung für Codex ein, prüfen Sie Ihr Portfolio und kontrollieren Sie eine historische Fondstransaktion vor dem Speichern.",
+    "lead": "Ein lokaler Codex-Client kann WorthTrail über __FACT_MCP_TRANSPORT__ auslesen und Buchungsvorschläge erstellen. Nutzen Sie dafür einen Computer mit Zugriff auf den Mac-Loopback-Endpunkt oder auf die aktive lokale Netzwerksitzung Ihres iPhones oder iPads.",
     "sections": [
       {
-        "heading": "Konfigurieren Sie Codex auf Ihrem Computer",
-        "body": "<ol><li>Öffnen Sie Agent-Zugriff in WorthTrail. Kopieren Sie den Endpunkt und platzieren Sie sein Token in der Umgebungsvariablen <code>WORTHTRAIL_MCP_TOKEN</code>, die für Ihren Codex-Prozess verfügbar ist.</li><li>Fügen Sie Folgendes zu Ihrer Codex Benutzerkonfiguration (<code>~/.codex/config.toml</code>) hinzu. Verwenden Sie für ein iPhone oder iPad die angezeigte Adresse anstelle von localhost. Behalten Sie die Anmeldeinformationen auf Ihrem Computer.</li><li>Öffnen Sie eine lokale Codex-Sitzung und aktivieren Sie <code>codex mcp list</code>. Bitten Sie es, Positionen und deren Währungen aufzulisten, bevor Sie etwas aufzeichnen.</li></ol><pre><code>[mcp_servers.worthtrail]\nurl = \"__FACT_MAC_ENDPOINT__\"\nbearer_token_env_var = \"WORTHTRAIL_MCP_TOKEN\"</code></pre>"
+        "heading": "Codex auf Ihrem Computer einrichten",
+        "body": "<ol><li>Öffnen Sie in WorthTrail den Bereich Agent-Zugriff. Kopieren Sie den Endpunkt und hinterlegen Sie das Token in der Umgebungsvariable <code>WORTHTRAIL_MCP_TOKEN</code> für Ihren Codex-Prozess.</li><li>Fügen Sie folgenden Abschnitt in Ihre Codex-Benutzerkonfiguration (<code>~/.codex/config.toml</code>) ein. Für iPhone oder iPad verwenden Sie die dort angezeigte Adresse statt localhost. Bewahren Sie Zugangsdaten ausschließlich lokal auf Ihrem Computer auf.</li><li>Starten Sie eine lokale Codex-Sitzung und prüfen Sie die Verbindung mit <code>codex mcp list</code>. Lassen Sie sich zunächst alle Positionen samt Währungen auflisten, bevor Sie Änderungen erfassen.</li></ol><pre><code>[mcp_servers.worthtrail]\nurl = \"__FACT_MAC_ENDPOINT__\"\nbearer_token_env_var = \"WORTHTRAIL_MCP_TOKEN\"</code></pre>"
       },
       {
-        "heading": "Sehen Sie sich eine Vorschau einer Fondsrücknahme an",
-        "body": "<p>Fragen Sie: „Ordnen Sie diese Abrechnung meinem Fonds unter Broker B zu. Vorschau der Rücknahme von 50 Anteilen zu 1.20, Gebühr 0.50, in der Währung des Fonds.“ Codex liefert die passende ID an <code>record_sell</code>. Überprüfen Sie das Ausführungsdatum und die verbleibenden Einheiten. Genehmigen Sie bei aktivierter Aufzeichnung die Vorschau und bitten Sie Codex, die gespeicherte Zeile zu überprüfen.</p><p>Gewähren Sie der Clientanwendung bei einer lokalen Kontoauszugsdatei nur Zugriff auf die relevante Datei. Bitten Sie um einen Entwurf mehrdeutiger Zeilen, bevor Sie Schreibaufrufe senden. <a href=\"https://developers.openai.com/codex/mcp/\">Codex MCP Konfiguration</a>.</p>"
+        "heading": "Eine Fondsrückgabe in der Vorschau prüfen",
+        "body": "<p>Fragen Sie beispielsweise: „Ordne diese Abrechnung meinem Fonds bei Broker B zu. Zeige eine Vorschau für die Rückgabe von 50 Anteilen zu 1,20 mit 0,50 Gebühr in der Fondswährung.“ Codex übergibt die zugeordnete ID an <code>record_sell</code>. Prüfen Sie Ausführungsdatum und verbleibende Anteile. Bei aktivierter Schreibfreigabe bestätigen Sie die Vorschau und lassen Codex den gespeicherten Eintrag kontrollieren.</p><p>Bei einer lokalen Abrechnungsdatei sollten Sie dem Client nur Zugriff auf genau diese Datei gewähren und mehrdeutige Zeilen zuerst als Entwurf prüfen lassen, bevor Schreibaufrufe erfolgen. <a href=\"https://developers.openai.com/codex/mcp/\">Codex MCP-Konfiguration</a>.</p>"
       }
     ],
     "faq": [
       [
-        "Verleiht die Verbindung mit Codex ihm Handelsberechtigung?",
-        "Es kann Ihr WorthTrail-Hauptbuch abfragen und bei aktivierter Aufzeichnung aktualisieren. Der Dienst verfügt über keine Broker-Handelsberechtigungen."
+        "Erhält Codex durch die Verbindung Handelsbefugnis?",
+        "Codex kann Ihr WorthTrail-Journal abfragen und – bei aktivierter Schreibfreigabe – aktualisieren. Der Dienst speichert keinerlei Broker-Zugangsdaten."
       ],
       [
-        "Warum ist ein bestätigter Anruf abgelaufen?",
-        "Überprüfen Sie die aktuelle Sitzung und das aktuelle Token. Fordern Sie eine neue Vorschau an, überprüfen Sie die Zeilen erneut und senden Sie den neuen Code mit unveränderten Argumenten."
+        "Warum ist ein Bestätigungsaufruf abgelaufen?",
+        "Prüfen Sie die laufende Sitzung und das aktuelle Token. Fordern Sie eine neue Vorschau an, kontrollieren Sie die Zeilen erneut und senden Sie den neuen Code mit unveränderten Parametern."
       ]
     ],
     "related": [
@@ -210,31 +210,31 @@
       "guides/bulk-investment-transactions",
       "mcp/tools/transactions"
     ],
-    "availability": "Native Transaktionsstapel kamen im Jahr 1.4.64 auf dem Mac an. iPhone und iPad LAN-Sitzungen kamen in 1.4.65 an. Regeln gegen {version} geprüft."
+    "availability": "Native Transaktions-Batches wurden auf dem Mac mit 1.4.64 eingeführt, LAN-Sitzungen auf iPhone und iPad mit 1.4.65. Regeln geprüft für {version}."
   },
   "guides/no-bank-login-net-worth-tracker": {
-    "title": "Ein Anlagebuch ohne Bankzugang führen | WorthTrail",
-    "h1": "Ein Anlagebuch ohne Bankzugang führen",
-    "description": "Erfassen Sie Anlagen ohne Bank-Login. Erfahren Sie, welche Daten auf Ihrem Gerät bleiben und wie iCloud-Sync und KI-Zugriff funktionieren.",
-    "lead": "Sie können WorthTrail ohne Bank- oder Broker-Zugangsdaten verwenden. Ihr Portfolio wird lokal bei SwiftData gespeichert. Sie entscheiden, ob Sie die Synchronisierung über Ihre private iCloud-Datenbank durchführen oder einem AI-Client Zugriff gewähren möchten.",
+    "title": "Lokale Vermögensübersicht ohne Bank-Login | WorthTrail",
+    "h1": "Persönliches Anlagejournal führen – ganz ohne Bankverknüpfung",
+    "description": "Verfolgen Sie Anlagen, Festgelder und Verbindlichkeiten direkt auf dem Gerät: was lokal bleibt, was iCloud synchronisiert und was KI-Clients sehen.",
+    "lead": "Sie können WorthTrail ganz ohne Bank- oder Broker-Zugangsdaten nutzen. Ihr Portfolio wird lokal mit SwiftData gespeichert. Sie entscheiden selbst, ob Sie Daten über Ihre private iCloud-Datenbank synchronisieren oder einem KI-Client Zugriff gewähren.",
     "sections": [
       {
-        "heading": "Erstellen Sie eine lokale Bilanz",
-        "body": "<ol><li>Fügen Sie einen Barbestand, eine Aktie oder einen Fonds und eine Verbindlichkeit hinzu. Verwenden Sie eine Anlageposition CSV oder den Screenshot-Importer auf dem Gerät für ein größeres Startportfolio.</li><li>Legen Sie die Berichtswährung fest und überprüfen Sie die Übersicht. Unterstützte Symbole und Währungen können von Marktdatenanbietern aktualisiert werden. Geben Sie für Immobilien oder andere manuell bewertete Vermögenswerte selbst eine Bewertung ein.</li><li>Verwenden Sie ein passwortverschlüsseltes lokales Backup für eine tragbare Kopie. Aktivieren Sie die private iCloud-Synchronisierung, wenn Sie möchten, dass Ihre eigenen Apple-Geräte das Hauptbuch gemeinsam nutzen.</li></ol>"
+        "heading": "Eine lokale Vermögensbilanz aufbauen",
+        "body": "<ol><li>Legen Sie ein Verrechnungskonto, eine Aktie oder einen Fonds sowie eine Verbindlichkeit an. Für ein größeres Startportfolio nutzen Sie eine Bestands-CSV oder den lokalen Screenshot-Import direkt auf dem Gerät.</li><li>Stellen Sie Ihre Berichtswährung ein und prüfen Sie die Übersicht. Unterstützte Wertpapiere und Währungen aktualisieren ihre Kurse über Marktdatenanbieter. Für Immobilien oder andere manuell bewertete Vermögenswerte tragen Sie die Bewertung selbst ein.</li><li>Für eine übertragbare Sicherungskopie erstellen Sie ein passwortgeschütztes lokales Backup. Aktivieren Sie die private iCloud-Synchronisierung, wenn Ihre eigenen Apple-Geräte das Journal gemeinsam nutzen sollen.</li></ol>"
       },
       {
-        "heading": "Wählen Sie, was Ihr KI-Client erhält",
-        "body": "<p>Agent-Zugriff ist optional. Eine lokale Verbindung liefert angeforderte Tool-Ergebnisse an die von Ihnen autorisierte Client-Anwendung. Ein gehostetes Modell kann diese Ergebnisse oder jede beliebige Datei, die Sie der Clientanwendung übergeben, zu seinen eigenen Bedingungen empfangen. Entfernen Sie zum Extrahieren von Aussagen irrelevante persönliche Daten, bevor Sie sie weitergeben. Verwenden Sie den Lesezugriff für eine Kontostandprüfung und aktivieren Sie die Aufzeichnung nur für Änderungen, die Sie überprüfen möchten.</p>"
+        "heading": "Steuern, welche Daten Ihr KI-Client erhält",
+        "body": "<p>Der Agent-Zugriff ist optional. Eine lokale Verbindung liefert angeforderte Tool-Ergebnisse ausschließlich an den von Ihnen autorisierten Client. Ein gehostetes Modell kann diese Ergebnisse oder von Ihnen bereitgestellte Dateien gemäß seinen eigenen Nutzungsbedingungen verarbeiten. Entfernen Sie vor dem Auslesen von Abrechnungen nicht benötigte persönliche Daten. Nutzen Sie den Lesezugriff für reine Bestandsabfragen und aktivieren Sie Schreibrechte nur für Änderungen, die Sie gezielt prüfen möchten.</p>"
       }
     ],
     "faq": [
       [
-        "Kann ich Preise ohne Bank-Login verfolgen?",
-        "Ja. Öffentliche Kurse und FX Aktualisierungen bewerten die von Ihnen bereitgestellten Anlagepositionen. Ein Preis-Feed importiert keine Salden, Geschäfte oder Bargeldbewegungen einer Bank."
+        "Kann ich Kurse auch ohne Bank-Login aktualisieren?",
+        "Ja. Öffentliche Kurs- und Wechselkursdaten bewerten die von Ihnen gepflegten Bestände. Ein Kurs-Feed importiert jedoch keine Kontostände, Transaktionen oder Buchungen von Ihrer Bank."
       ],
       [
-        "Welche Geräte und Grenzwerte gelten?",
-        "Verwenden Sie iOS oder iPadOS 17 oder höher oder macOS 14 oder höher. Alle Funktionen sind für bis zu zehn kombinierte Vermögenswerte, Geldkonten und Verbindlichkeiten verfügbar. Pro hebt das Artikellimit auf."
+        "Welche Geräte und Nutzungsgrenzen gelten?",
+        "Erforderlich sind iOS oder iPadOS 17 oder neuer bzw. macOS 14 oder neuer. Alle Funktionen stehen für bis zu zehn kombinierte Vermögenswerte, Verrechnungskonten und Verbindlichkeiten kostenlos zur Verfügung; Pro hebt dieses Limit auf."
       ]
     ],
     "related": [
@@ -243,31 +243,31 @@
       "mcp",
       "guides/claude-mcp-net-worth-tracker"
     ],
-    "availability": "Verifiziert mit WorthTrail {version} für iOS/iPadOS 17+ und macOS 14+."
+    "availability": "Geprüft mit WorthTrail {version} für iOS/iPadOS 17+ und macOS 14+."
   },
   "mcp/tools": {
-    "title": "MCP-Werkzeugreferenz | WorthTrail",
-    "h1": "MCP-Werkzeugreferenz",
-    "description": "Suchen Sie nach den veröffentlichten Tool-Schemata, Berechtigungen, Ergebnissen und Beispielen.",
-    "lead": "Grundlage ist der Katalog <code>tools/list</code> aus WorthTrail {version}. Wählen Sie ein Werkzeug und verwenden Sie für den Aufruf die IDs aus Ihrem eigenen Portfolio.",
+    "title": "WorthTrail MCP-Tool-Referenz | Schemas, Berechtigungen und Ergebnisse",
+    "h1": "WorthTrail MCP-Tool-Referenz",
+    "description": "Referenz für Tool-Schemas, Berechtigungen, Rückgabewerte und Beispiele – inkl. Stapelgrößen, Bestätigungsgültigkeit, Rollback und Wiederholungen.",
+    "lead": "Diese Referenz basiert auf dem <code>tools/list</code>-Katalog von WorthTrail {version}. Wählen Sie ein Tool nach Aufgabe und nutzen Sie die IDs aus Ihrem eigenen Portfolio für den Aufruf.",
     "sections": [
       {
         "heading": "Verbindung, Berechtigungen und Antworten",
-        "body": "<p>Schalten Sie Agent-Zugriff ein, entsperren Sie WorthTrail und warten Sie, bis das Hauptbuch geladen ist. Senden Sie authentifizierte Anfragen an den Mac-Loopback-Endpunkt oder den aktiven iPhone oder iPad LAN-Endpunkt. Jeder POST an <code>/mcp</code> erfordert den aktuellen Bearer-Token. Für Schreibvorgänge ist außerdem Agents Änderungen erfassen lassen erforderlich. Discovery listet alle Werkzeugdefinitionen auf, auch wenn die Aufzeichnung ausgeschaltet ist. Der Freibetrag umfasst zehn kombinierte Vermögenswerte, Geldkonten und Verbindlichkeiten. Transaktionen auf bestehende Positionen verbrauchen keinen Artikel.</p><p>Beispiele zeigen das <code>params</code> eines JSON-RPC <code>tools/call</code>. Ersetzen Sie beispielhafte UUIDs, Daten und Beträge durch nachgeschlagene IDs und tatsächliche Kontoauszugsdetails. Erfolgreiche Lesevorgänge geben JSON in <code>result.structuredContent</code> und eine Textwiedergabe in <code>content</code> zurück. Jeder Werkzeugeintrag beschreibt sein Ergebnis. Übergeben Sie für ausgelagerte Lesevorgänge <code>next_offset</code> als nächsten Offset bis null.</p><p>Eine Schreibvorschau gibt <code>status: needs_confirmation</code>, <code>preview</code>, <code>confirmation</code> und <code>expires_in_seconds</code> zurück. Die Client-Anwendung zeigt die Vorschau an, holt Ihre Genehmigung ein und sendet das gleiche Tool und die gleichen Argumente sowie den Einmalcode. Die Codes sind standardmäßig auf zehn Minuten eingestellt, wobei 2, 5, 10, 30 und 60 Minuten verfügbar sind. Der Server überprüft das Token, die Einstellungen, die Argumente und den Code. Die menschliche Genehmigung erfolgt in der Kundenanwendung. Eine erfolgreiche Änderung gibt normalerweise <code>status: recorded</code>, seine Vorschau, <code>change_id</code> und <code>can_undo</code> zurück. Durch das Rückgängigmachen selbst wird keine neue Änderungs-ID erstellt.</p><p>Ein ungültiges Token gibt HTTP 401 zurück. Ein abgelehnter Ursprung oder Host gibt 403 zurück. Tool-Argument- und Sperrfehler geben <code>result.isError</code> und eine Meldung zurück. Ein unbekannter Werkzeugname ist JSON-RPC −32602. Überprüfen Sie auch den strukturierten Status auf Batch-Validierungsfehler. Korrigieren Sie die Eingabe und zeigen Sie nach einem abgelaufenen oder verwendeten Code erneut eine Vorschau an.</p><p>Der HTTP-Anfragetext ist auf 1 MiB beschränkt. Größere Anfragen geben 413 zurück. Das Transaktionszeilenlimit wird separat geprüft.</p>",
+        "body": "<p>Aktivieren Sie den Agent-Zugriff, entsperren Sie WorthTrail und warten Sie, bis das Journal vollständig geladen ist. Senden Sie authentifizierte Anfragen an den Mac-Loopback-Endpunkt oder den aktiven LAN-Endpunkt von iPhone oder iPad. Jedes POST an <code>/mcp</code> erfordert das aktuelle Bearer-Token. Schreibvorgänge setzen zusätzlich „Änderungen durch Agenten zulassen“ voraus. Die Tool-Erkennung listet alle Definitionen auch bei deaktivierter Schreibfreigabe auf. Die kostenlose Nutzung umfasst bis zu zehn kombinierte Vermögenswerte, Verrechnungskonten und Verbindlichkeiten; Transaktionen auf bestehenden Positionen zählen nicht als zusätzlicher Eintrag.</p><p>Die Beispiele zeigen das <code>params</code>-Objekt eines JSON-RPC-Aufrufs von <code>tools/call</code>. Ersetzen Sie Beispiel-UUIDs, Daten und Beträge durch abgefragte IDs und reale Abrechnungsdaten. Erfolgreiche Leseaufrufe liefern JSON in <code>result.structuredContent</code> sowie eine Textdarstellung in <code>content</code>. Jeder Tool-Eintrag beschreibt seine Rückgabefelder. Bei paginierten Abfragen übergeben Sie <code>next_offset</code> als nächsten Offset, bis der Wert null ist.</p><p>Eine Schreibvorschau liefert <code>status: needs_confirmation</code>, <code>preview</code>, <code>confirmation</code> und <code>expires_in_seconds</code>. Der Client zeigt die Vorschau an, holt Ihre Freigabe ein und sendet dasselbe Tool mit unveränderten Parametern plus Einmalcode erneut. Codes sind standardmäßig zehn Minuten gültig (wählbar: 2, 5, 10, 30 oder 60 Minuten). Der Server prüft Token, Einstellungen, Parameter und Code; die menschliche Freigabe erfolgt im Client. Eine erfolgreiche Änderung liefert in der Regel <code>status: recorded</code>, die Vorschau, <code>change_id</code> und <code>can_undo</code>. Ein Rückgängigmachen erzeugt keine neue Änderungs-ID.</p><p>Ein ungültiges Token liefert HTTP 401, eine abgelehnte Herkunft oder ein abgelehnter Host HTTP 403. Fehlerhafte Parameter oder Sperrkonflikte liefern <code>result.isError</code> samt Fehlermeldung. Ein unbekannter Tool-Name entspricht JSON-RPC −32602. Prüfen Sie bei Batch-Validierungsfehlern zusätzlich den strukturierten Status. Nach einem abgelaufenen oder bereits verwendeten Code korrigieren Sie die Eingabe und fordern eine neue Vorschau an.</p><p>Der HTTP-Anfragetext ist auf 1 MiB begrenzt; größere Anfragen werden mit HTTP 413 abgelehnt. Das Zeilenlimit für Transaktionen wird gesondert geprüft.</p>",
         "id": "protocol"
       },
       {
-        "heading": "Datums-, Währungs- und Argumentkonventionen",
-        "body": "<p>Verwenden Sie JSON-Zahlen für Beträge, Preise, Mengen und Gebühren. Verwenden Sie unterstützte ISO-Währungscodes. Bei der Berichterstellung wird standardmäßig die Basiswährung verwendet. Für den Handel wird die Währung der Anlageposition verwendet und für die optionale Barabwicklung ist eine entsprechende Kontowährung erforderlich. Verwenden Sie ISO 8601 mit einem Offset für einen Handelszeitstempel. Ohne Offset gilt die lokale Gerätezeit. Eine bloße YYYY-MM-DD bei einem Trade bedeutet lokale Mittagszeit. Datumsbereichsfilter akzeptieren YYYY-MM-DD. Der Kontoauszugsabgleich akzeptiert auch eine Zeitzone von IANA. Prozentsätze sind Brüche, daher bedeutet 0.05 5%.</p><p>Tabellen umfassen erforderliche und optionale Felder, verschachtelte Typen und angekündigte Einschränkungen. Ausgelassene Werte folgen den angegebenen Standardwerten oder den bedingten Regeln des Handlers. Neue Pläne benötigen eine Häufigkeit, CUSTOM Bereiche benötigen zwei Termine und eine Einzahlung benötigt genau eine Laufzeit- oder Laufzeitangabe. Überprüfen Sie den Werkzeugzweck für die entsprechende Asset- oder Datensatzart. Auf Ihrem Gerät gibt <code>initialize</code> <code>serverInfo.version</code> zurück. <a href=\"/mcp/tools/schema.json\">Laden Sie die Eingabeschemata und Anmerkungen herunter</a>.</p><p>Zwei Handler spezialisieren die Beschreibung des gemeinsamen Währungsfelds im Rohschema. Bei search_assets werden Ergebnisse gefiltert, ohne Währungseinschränkung, wenn sie weggelassen wird. Bei einem Dividendenauszug wird standardmäßig die Währung der Anlageposition verwendet, auch innerhalb eines Abgleichsstapels. Die Tabellen dokumentieren diese Handlerregeln. Die herunterladbaren Schemata behalten die angekündigten Definitionen bei.</p>"
+        "heading": "Konventionen für Datum, Währung und Parameter",
+        "body": "<p>Verwenden Sie JSON-Zahlen für Beträge, Kurse, Stückzahlen und Gebühren sowie unterstützte ISO-Währungscodes. Berichte nutzen standardmäßig die Basiswährung. Wertpapiergeschäfte laufen in der Positionswährung; eine optionale Kontoverrechnung erfordert ein Konto in derselben Währung. Nutzen Sie ISO 8601 mit Zeitzonenversatz für Zeitstempel; ohne Versatz gilt die lokale Gerätezeit. Ein reines YYYY-MM-DD bei einer Transaktion entspricht 12:00 Uhr Ortszeit. Datumsfilter akzeptieren YYYY-MM-DD, der Abrechnungsabgleich zusätzlich eine IANA-Zeitzone. Prozentangaben werden als Dezimalbrüche übergeben, 0,05 entspricht also 5 %.</p><p>Die Tabellen dokumentieren Pflicht- und Wahlfelder, verschachtelte Typen sowie Vorgaben. Weggelassene Werte folgen den genannten Standardwerten oder bedingten Handler-Regeln: Neue Sparpläne benötigen eine Häufigkeit, CUSTOM-Zeiträume zwei Daten und ein Festgeld genau eine Laufzeit- oder Fälligkeitsangabe. Prüfen Sie den Tool-Zweck für die jeweilige Anlage- oder Buchungsart. Auf Ihrem Gerät liefert <code>initialize</code> die Version in <code>serverInfo.version</code>. <a href=\"/mcp/tools/schema.json\">Eingabeschemas und Annotationen herunterladen</a>.</p><p>Zwei Handler konkretisieren die allgemeine Beschreibung des Währungsfelds im Rohschema: Bei search_assets filtert es die Suchergebnisse (ohne Angabe erfolgt keine Währungseinschränkung). Eine Abrechnungsdividende verwendet standardmäßig die Positionswährung – auch innerhalb eines Abgleich-Batches. Die Tabellen dokumentieren diese Handler-Regeln; die herunterladbaren Schemas behalten die veröffentlichten Basisdefinitionen bei.</p>"
       },
       {
-        "heading": "Transaktionsstapel, Fehler und Wiederholungsversuche",
-        "body": "<p><code>record_batch_transactions</code> akzeptiert 1–100 Objekte. Jedes hat ein <code>type</code> und die entsprechenden Einzeltool-Argumente. Unterstützte Typen sind <code>buy</code>, <code>sell</code>, <code>cash_change</code>, <code>cash_interest</code>, <code>cash_fee</code> und <code>cash_transfer</code>. Der Anrufer liefert die Bestellung. Jede ungültige Zeile gibt <code>validation_failed</code>, nullbasierte Zeilenindizes und Fehler ohne Code zurück. Durch die Bestätigung werden die Zeilen der Reihe nach festgeschrieben. Ein ausgelöster Commit-Fehler stellt den vorherigen Portfoliostatus wieder her. Eine erfolgreiche Charge wird protokolliert und kann als Einheit rückgängig gemacht werden. Chargenübergreifende Atomizität und Wiederherstellung nach Prozessbeendigung fallen nicht unter diese Garantie.</p><p>Gewöhnliche Trades und Transaktionsstapel haben keine allgemeine externe Trade-ID, keinen Duplikatfilter oder Idempotenzschlüssel. Der Bestätigungscode verhindert die Wiedergabe dieses Codes. Eine neue Vorschau kann dieselben Trades zweimal erfassen. Überprüfen Sie das Protokoll und das Hauptbuch nach einer verlorenen Antwort. Abrechnungsdividenden und -abgleich haben eine spezifische Wiederholungssemantik für <code>reference</code> und <code>batch_id</code>. Ein passender Wiederholungsversuch kann <code>already_recorded</code> mit <code>operation_id</code> zurückgeben. Widersprüchliche Argumente werden zurückgewiesen. Jedes Abgleichszeilen-Array akzeptiert höchstens 1,000 Einträge. <code>add_market_assets</code> öffnet sich für 50 börsennotierte Bestände mit eigenen Duplikat-Symbol-Prüfungen.</p>"
+        "heading": "Transaktions-Batches, Fehler und Wiederholungen",
+        "body": "<p><code>record_batch_transactions</code> akzeptiert 1 bis 100 Objekte, jeweils mit einem <code>type</code> und den zugehörigen Parametern des Einzeltools. Unterstützt werden <code>buy</code>, <code>sell</code>, <code>cash_change</code>, <code>cash_interest</code>, <code>cash_fee</code> und <code>cash_transfer</code>. Die Reihenfolge bestimmt der Aufrufer. Jede ungültige Zeile liefert <code>validation_failed</code>, nullbasierte Zeilenindizes und Fehlermeldungen ohne Bestätigungscode. Bei Bestätigung werden die Zeilen der Reihe nach gebucht; ein Fehler beim Speichern stellt den vorherigen Portfoliozustand wieder her. Ein erfolgreicher Stapel wird protokolliert und lässt sich geschlossen rückgängig machen. Stapelübergreifende Atomizität und Wiederherstellung nach einem Prozessabbruch sind nicht garantiert.</p><p>Reguläre Transaktionen und Transaktions-Batches besitzen keine allgemeine externe Transaktions-ID, keinen Dublettenfilter und keinen Idempotenzschlüssel. Der Bestätigungscode verhindert lediglich die Wiederholung genau dieses Codes; eine neue Vorschau kann dieselben Transaktionen doppelt buchen. Prüfen Sie nach einer verlorenen Antwort stets Protokoll und Journal. Abrechnungsdividenden und der Abrechnungsabgleich bieten hingegen gezielte Wiederholungssemantik über <code>reference</code> und <code>batch_id</code>: Ein passender erneuter Versuch kann <code>already_recorded</code> mit <code>operation_id</code> zurückgeben, widersprüchliche Parameter werden abgelehnt. Jedes Zeilen-Array beim Abgleich fasst höchstens 1.000 Einträge. <code>add_market_assets</code> legt bis zu 50 börsengehandelte Positionen mit eigener Symbol-Dublettenprüfung an.</p>"
       },
       {
-        "heading": "Ein Kauf, von der Vorschau bis zur Bestätigung",
+        "heading": "Ein Kauf von der Vorschau bis zur Bestätigung",
         "id": "confirm-a-trade",
-        "body": "<p>Ersetzen Sie die Beispiel-UUID durch einen tatsächlichen Bestand, der vor dem Handelsdatum eröffnet wurde. Senden Sie zuerst die Vorschauanfrage.</p><pre><code>{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"record_buy\",\n    \"arguments\": {\n      \"asset_id\": \"00000000-0000-4000-8000-000000000001\",\n      \"quantity\": 10,\n      \"price\": 125,\n      \"fee\": 1,\n      \"date\": \"2026-06-02T10:30:00-04:00\"\n    }\n  }\n}</code></pre><p>Überprüfen Sie Einheiten, Preis, Gebühren, Zeit und die Änderung der Anlageposition in structuredContent.preview. Ersetzen Sie nach der Genehmigung CODE_FROM_PREVIEW durch die nicht abgelaufene Bestätigung aus dieser Antwort. Halten Sie die Anlagepositions-ID und alle Handelsargumente identisch.</p><pre><code>{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 2,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"record_buy\",\n    \"arguments\": {\n      \"asset_id\": \"00000000-0000-4000-8000-000000000001\",\n      \"quantity\": 10,\n      \"price\": 125,\n      \"fee\": 1,\n      \"date\": \"2026-06-02T10:30:00-04:00\",\n      \"confirmation\": \"CODE_FROM_PREVIEW\"\n    }\n  }\n}</code></pre><p>Überprüfen Sie bei Erfolg den Status und change_id und rufen Sie dann list_transactions mit demselben asset_id auf. Für die Stapeleingabe gelten dieselben zwei Schritte für das gesamte Artikelarray, einschließlich seiner Bestellung.</p>"
+        "body": "<p>Ersetzen Sie die Beispiel-UUID durch eine echte Position, die vor dem Handelsdatum eröffnet wurde, und senden Sie zuerst die Vorschauanfrage.</p><pre><code>{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"record_buy\",\n    \"arguments\": {\n      \"asset_id\": \"00000000-0000-4000-8000-000000000001\",\n      \"quantity\": 10,\n      \"price\": 125,\n      \"fee\": 1,\n      \"date\": \"2026-06-02T10:30:00-04:00\"\n    }\n  }\n}</code></pre><p>Prüfen Sie Stückzahl, Kurs, Gebühren, Zeitpunkt und Bestandsänderung in structuredContent.preview. Ersetzen Sie nach Ihrer Freigabe CODE_FROM_PREVIEW durch den noch gültigen Bestätigungscode aus dieser Antwort und behalten Sie Positions-ID sowie sämtliche Handelsparameter unverändert bei.</p><pre><code>{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 2,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"record_buy\",\n    \"arguments\": {\n      \"asset_id\": \"00000000-0000-4000-8000-000000000001\",\n      \"quantity\": 10,\n      \"price\": 125,\n      \"fee\": 1,\n      \"date\": \"2026-06-02T10:30:00-04:00\",\n      \"confirmation\": \"CODE_FROM_PREVIEW\"\n    }\n  }\n}</code></pre><p>Prüfen Sie bei Erfolg status und change_id und rufen Sie anschließend list_transactions mit derselben asset_id auf. Bei der Sammelerfassung gelten dieselben beiden Schritte für das gesamte items-Array einschließlich seiner Reihenfolge.</p>"
       }
     ],
     "faq": [],
@@ -280,44 +280,44 @@
   "changelog": {
     "title": "Versionsverlauf | WorthTrail",
     "h1": "Versionsverlauf",
-    "description": "Erfahren Sie, was sich in den veröffentlichten WorthTrail-Versionen für iPhone, iPad und Mac geändert hat.",
-    "lead": "Hier finden Sie aktuelle Versionen und frühere Meilensteine mit Datum und Plattformen laut App Store. <a href=\"https://apps.apple.com/app/id6777620163\">Apple-Versionsverlauf</a>.",
+    "description": "Alle Neuerungen und Verbesserungen der veröffentlichten WorthTrail-Versionen für iPhone, iPad und Mac.",
+    "lead": "Entdecken Sie aktuelle Updates und frühere Meilensteine. Jeder Eintrag nennt die im App Store aufgeführten Plattformen und Erscheinungsdaten. <a href=\"https://apps.apple.com/app/id6777620163\">Versionsverlauf im App Store</a>.",
     "sections": [
       {
         "id": "v1-4-69",
-        "body": "<ul><li>Die Auswahl des Auswertungsbereichs ist einfacher.</li><li>Module der Wertentwicklung lassen sich jetzt unten auf der Seite anordnen.</li><li>Deutsche, koreanische, norwegische, dänische, schwedische und niederländische Übersetzungen überarbeitet.</li><li>CSV-Importbeispiele verwenden die Landeswährung.</li><li>Die Importvorschau nutzt lokale Zahlen- und Währungsformate.</li><li>Prozentwerte und Prozentpunkte folgen dem lokalen Format.</li><li>Doppelte Währungscodes in den Verbindlichkeitsdetails korrigiert.</li><li>Einheitenbezeichnung in den Sparplandetails korrigiert.</li></ul>"
+        "body": "<ul><li>Vereinfachte Bereichsauswahl auf der Seite „Wertentwicklung“.</li><li>Module auf der Seite „Wertentwicklung“ lassen sich direkt am Seitenende neu anordnen.</li><li>Überarbeitete Übersetzungen auf Deutsch, Koreanisch, Norwegisch, Dänisch, Schwedisch und Niederländisch.</li><li>CSV-Importbeispiele verwenden nun die Währung Ihrer Region.</li><li>Importvorschauen orientieren sich an lokalen Zahlen- und Währungsformaten.</li><li>Prozentangaben und Prozentpunkte folgen lokalen Formatierungen.</li><li>Doppelte Währungscodes in den Details von Verbindlichkeiten behoben.</li><li>Bezeichnung für Anteile in den Details von Sparplänen korrigiert.</li></ul>"
       },
       {
         "id": "v1-4-68",
-        "body": "<ul><li>Zeige die Vermögensaufteilung und ihre Entwicklung nach Währung an.</li><li>Filtere Vermögen, Wertentwicklung und Transaktionen nach Währung.</li><li>Übersetzungen und Finanzbegriffe in mehreren Sprachen verbessert.</li><li>Kurzes Neuladen der Historie von Anlagen mit manuell erfassten Kursen beim Start behoben.</li></ul><p><a href=\"/de/guides/investment-performance/\">Lesen Sie den Leistungsleitfaden</a>.</p>"
+        "body": "<ul><li>Vermögensaufteilung und deren Verlauf jetzt nach Währung auswertbar.</li><li>Währungsfilter in den Bereichen Vermögen, Wertentwicklung und Transaktionsverlauf.</li><li>Verbesserte Übersetzungen und Finanzterminologie in mehreren Sprachen.</li><li>Kurzes Neuladen der Historie manuell bewerteter Vermögenswerte beim App-Start behoben.</li></ul><p><a href=\"/de/guides/investment-performance/\">Anleitung zur Wertentwicklung lesen</a>.</p>"
       },
       {
         "id": "v1-4-67",
-        "body": "<ul><li>Erfasse Erträge, die du in zusätzlichen Anteilen erhältst.</li><li>Erfasse Gebühren beim Schließen von Positionen, bei Sammelschließungen und bei Optionsverfall.</li><li>KI-Agenten können erfasste Positionsschließungen ändern und Gebühren bei Optionsverfall erfassen.</li><li>Dialoge für verschlüsselte Backups funktionieren wieder und zeigen den Fortschritt beim Exportieren und Wiederherstellen.</li><li>Der Verlauf wird beim Start nicht mehr unnötig neu aufgebaut.</li></ul>"
+        "body": "<ul><li>Erträge, die als zusätzliche Anteile gutgeschrieben werden, direkt in Ihren Positionen erfassen.</li><li>Gebühren beim Schließen von Positionen erfassen – einschließlich Sammelabschlüssen und Optionsverfällen.</li><li>KI-Agenten können Abschlussbuchungen bearbeiten und Gebühren bei Optionsverfall erfassen.</li><li>Dialoge für verschlüsselte Backups funktionieren wieder zuverlässig und zeigen Export- und Wiederherstellungsfortschritt an.</li><li>Unnötige Neuberechnungen der Historie beim Start behoben.</li></ul>"
       },
       {
         "id": "v1-4-66",
-        "body": "<ul><li>Die App startet schneller.</li><li>Flüssigere Animationen beim Öffnen der Übersicht.</li><li>Die App reagiert beim Laden und Speichern von Daten flüssiger.</li></ul>"
+        "body": "<ul><li>Schnellerer Start beim Öffnen der App.</li><li>Flüssigere Eingangsanimationen auf dem Dashboard.</li><li>Reaktionsschnelleres Verhalten beim Laden und Speichern von Daten.</li></ul>"
       },
       {
         "id": "v1-4-65",
-        "body": "<p>Das lokale Vordergrundnetzwerk Agent-Zugriff ist am iPhone und iPad angekommen. Sammelimport hat einen KI-Agenten-Einstiegspunkt erhalten. Der Mac behält seine Loopback-Verbindung. <a href=\"/de/mcp/\">Geräte-Setup und Berechtigungen vergleichen</a>.</p>"
+        "body": "<p>Lokaler Netzwerk-Agent-Zugriff im Vordergrund für iPhone und iPad eingeführt. Der Sammelimport erhielt einen direkten Einstieg für KI-Agenten; der Mac behält seine Loopback-Verbindung bei. <a href=\"/de/mcp/\">Geräteeinrichtung und Berechtigungen vergleichen</a>.</p>"
       },
       {
         "id": "v1-4-64",
-        "body": "<p>Das veröffentlichte Toolset umfasst native gemischte Transaktionsstapel mit einer Vorschau und Bestätigung. Handels- und FX-Gebühren sowie Optionslebenszyklusaufzeichnungen werden unterstützt. <a href=\"/de/mcp/tools/transactions/#record_batch_transactions\">Sehen Sie sich das Batch-Transaktionsschema an</a>.</p>"
+        "body": "<p>Der veröffentlichte Funktionsumfang enthält native gemischte Transaktions-Batches mit einer gemeinsamen Vorschau und Bestätigung. Handels- und Wechselkursgebühren sowie der Lebenszyklus von Optionen werden unterstützt. <a href=\"/de/mcp/tools/transactions/#record_batch_transactions\">Schema für Transaktions-Batches ansehen</a>.</p>"
       },
       {
         "id": "v1-4-57",
-        "body": "<p>Screenshot-Erkennung auf dem Gerät und spaltenbezogener CSV-Import hinzugefügter Eröffnungsbestände in großen Mengen. <a href=\"/de/guides/bulk-investment-transactions/\">Wählen Sie den Workflow für Ihre Datei</a>.</p>"
+        "body": "<p>Lokale Screenshot-Erkennung auf dem Gerät und CSV-Import mit Spaltenzuordnung ermöglichen das schnelle Anlegen von Anfangsbeständen im Stapel. <a href=\"/de/guides/bulk-investment-transactions/\">Den passenden Ablauf für Ihre Datei wählen</a>.</p>"
       },
       {
         "id": "v1-4-46",
-        "body": "<p>Eine kumulative Ertragskurve wurde hinzugefügt. Lokale Agenten erhielten Zugriff auf den Tagesverlauf, die Bestände und die Transaktionsaufzeichnungen.</p>"
+        "body": "<p>Kumulative Ertragskurve hinzugefügt. Lokale Agenten erhielten Zugriff auf Tagesverläufe, Positionen und Transaktionsdaten.</p>"
       },
       {
         "id": "v1-4-31",
-        "body": "<p>Die erste Mac-Version lieferte lokale Portfolioabfragen und autorisierte Ledger-Schreibvorgänge zusammen. Für die Aufnahme war ein separater Umschalt-, Vorschau- und Bestätigungscode erforderlich. Der aktuelle iPhone-Bildschirm erläutert die Mac-Einrichtung. Der mobile Server folgte in 1.4.65. <a href=\"/de/mcp/#security\">Lesen Sie mehr über Zugriff und Bestätigung</a>.</p><p>In den Versionshinweisen vom 6, 2026 iPhone Oktober wurde die Mac-Funktion iPhone Benutzern vorgestellt. Dieses Datum identifiziert die iPhone-Veröffentlichung.</p><p><a href=\"https://apps.apple.com/de/app/worthtrail-verm%C3%B6gen-schulden/id6777620163?platform=mac\">Deutscher Mac App Store Versionsverlauf</a></p>"
+        "body": "<p>Die erste Mac-Version lieferte lokale Portfolioabfragen und autorisierte Journalbuchungen aus einer Hand. Schreibvorgänge erforderten einen separaten Schalter, eine Vorschau und einen Bestätigungscode. Der damalige iPhone-Bildschirm erläuterte die Mac-Einrichtung; der mobile Server folgte in Version 1.4.65. <a href=\"/de/mcp/#security\">Mehr zu Zugriff und Bestätigung</a>.</p><p>In den iPhone-Versionshinweisen vom 6. Oktober 2026 wurde die Mac-Funktion für iPhone-Nutzer vorgestellt. Dieses Datum bezeichnet die iPhone-Veröffentlichung.</p><p><a href=\"https://apps.apple.com/de/app/worthtrail-verm%C3%B6gen-schulden/id6777620163?platform=mac\">Versionsverlauf im deutschen Mac App Store</a></p>"
       }
     ],
     "faq": [],

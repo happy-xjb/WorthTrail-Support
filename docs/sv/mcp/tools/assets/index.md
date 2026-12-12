@@ -2,7 +2,7 @@
 
 # Innehav, konton och taggar
 
-Innehav, konton och taggar. Behörigheter, parametrar, resultat och exempel på anrop. Kontrollerat för v1.4.69. Läs om [behörigheter, svar, fel och nya försök](https://worthtrail.app/sv/mcp/tools/#protocol).
+Innehav, konton och taggar: behörigheter, parametrar, resultat och exempelanrop. Verifierad mot v1.4.69. Läs de [gemensamma reglerna för behörigheter, svar, fel och omförsök](https://worthtrail.app/sv/mcp/tools/#protocol).
 
 ## Verktyg på den här sidan
 
@@ -26,23 +26,23 @@ Innehav, konton och taggar. Behörigheter, parametrar, resultat och exempel på 
 
 ## `add_cash_account`
 
-Skrivning · tillåt registrering och bekräfta förhandsvisningen
+Skrivning · tillåt registrering och bekräfta förhandsgranskningen
 
-Det här verktyget visar en förhandsgranskning innan det registrerar följande förändring: ett kontantkonto med ett startsaldo och valuta. En commit returnerar asset_id.
+Förhandsgranskar skapande av ett likvidkonto med ingående saldo och valuta. Returnerar asset_id vid sparande.
 
-Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo` · `asset_id`
+Resultatfält (i förekommande fall) · `status` · `preview` · `change_id` · `can_undo` · `asset_id`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `balance` | number Obligatoriskt | Saldo i den valutan. |
-| `currency` | string Obligatoriskt | ISO-valutakod, som CNY eller USD. |
-| `name` | string Obligatoriskt | Kontonamn. maxLength = 100 / minLength = 1 |
-| `date` | string Valfritt | När det hände: ISO 8601 (lokal tid om ingen offset), eller YYYY-MM-DD för middag den dagen. Standard till nu. Kan inte vara i framtiden. |
-| `notes` | string Valfritt | Valfria anteckningar visas i WorthTrail. maxLength = 500 |
-| `tags` | object Valfritt | Valfria taggar som {"tag group": "tag"}, efter namn eller id från list_tags; null rensar en grupp och utelämnade grupper behåller sin tagg. En grupp eller tagg som inte finns ännu skapas först med save_tag_group. additionalProperties = {"type": ["string", "null"]} |
-| `confirmation` | string Valfritt | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
+| `balance` | number Obligatorisk | Saldo i den valutan. |
+| `currency` | string Obligatorisk | ISO-valutakod, som CNY eller USD. |
+| `name` | string Obligatorisk | Kontonamn. maxLength = 100 / minLength = 1 |
+| `date` | string Valfri | Tidpunkt: ISO 8601 (lokal tid utan tidszonsförskjutning) eller YYYY-MM-DD för kl. 12:00 den dagen. Standard är nu. Får inte ligga i framtiden. |
+| `notes` | string Valfri | Valfria anteckningar visas i WorthTrail. maxLength = 500 |
+| `tags` | object Valfri | Valfria taggar som {"tag group": "tag"}, efter namn eller id från list_tags; null rensar en grupp och utelämnade grupper behåller sin tagg. En grupp eller tagg som inte finns ännu skapas först med save_tag_group. additionalProperties = {"type": ["string", "null"]} |
+| `confirmation` | string Valfri | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -57,26 +57,26 @@ Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `
 
 ## `add_manual_asset`
 
-Skrivning · tillåt registrering och bekräfta förhandsvisningen
+Skrivning · tillåt registrering och bekräfta förhandsgranskningen
 
-Det här verktyget visar en förhandsgranskning innan det registrerar följande förändring: skapa en manuellt värderad tillgång. Svaret innehåller asset_id på commit.
+Förhandsgranskar skapande av en manuellt värderad tillgång. Returnerar asset_id vid sparande.
 
-Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo` · `asset_id`
+Resultatfält (i förekommande fall) · `status` · `preview` · `change_id` · `can_undo` · `asset_id`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `currency` | string Obligatoriskt | ISO valutakod. |
-| `name` | string Obligatoriskt | Tillgångens namn. maxLength = 100 / minLength = 1 |
-| `price` | number Obligatoriskt | Aktuellt värde per enhet. exclusiveMinimum = 0 |
-| `quantity` | number Obligatoriskt | Innehavda enheter; 1 för ett enda föremål. exclusiveMinimum = 0 |
-| `average_cost` | number Valfritt | Valfri kostnad per enhet. minimum = 0 |
-| `date` | string Valfritt | När det hände: ISO 8601 (lokal tid om ingen offset), eller YYYY-MM-DD för middag den dagen. Standard till nu. Kan inte vara i framtiden. |
-| `notes` | string Valfritt | Valfria anteckningar visas i WorthTrail. maxLength = 500 |
-| `symbol` | string Valfritt | Valfri kortkod; standard till namnet. maxLength = 20 |
-| `tags` | object Valfritt | Valfria taggar som {"tag group": "tag"}, efter namn eller id från list_tags; null rensar en grupp och utelämnade grupper behåller sin tagg. En grupp eller tagg som inte finns ännu skapas först med save_tag_group. additionalProperties = {"type": ["string", "null"]} |
-| `confirmation` | string Valfritt | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
+| `currency` | string Obligatorisk | ISO valutakod. |
+| `name` | string Obligatorisk | Tillgångens namn. maxLength = 100 / minLength = 1 |
+| `price` | number Obligatorisk | Aktuellt värde per enhet. exclusiveMinimum = 0 |
+| `quantity` | number Obligatorisk | Innehavda enheter; 1 för ett enda föremål. exclusiveMinimum = 0 |
+| `average_cost` | number Valfri | Valfri kostnad per enhet. minimum = 0 |
+| `date` | string Valfri | Tidpunkt: ISO 8601 (lokal tid utan tidszonsförskjutning) eller YYYY-MM-DD för kl. 12:00 den dagen. Standard är nu. Får inte ligga i framtiden. |
+| `notes` | string Valfri | Valfria anteckningar visas i WorthTrail. maxLength = 500 |
+| `symbol` | string Valfri | Valfri kortkod; standard till namnet. maxLength = 20 |
+| `tags` | object Valfri | Valfria taggar som {"tag group": "tag"}, efter namn eller id från list_tags; null rensar en grupp och utelämnade grupper behåller sin tagg. En grupp eller tagg som inte finns ännu skapas först med save_tag_group. additionalProperties = {"type": ["string", "null"]} |
+| `confirmation` | string Valfri | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -92,27 +92,27 @@ Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `
 
 ## `add_market_asset`
 
-Skrivning · tillåt registrering och bekräfta förhandsvisningen
+Skrivning · tillåt registrering och bekräfta förhandsgranskningen
 
-Det här verktyget visar en förhandsgranskning innan det registrerar följande förändring: öppna en citerad position från ett sökresultat, inklusive befintliga symbolmatchningar. Svaret innehåller asset_id på commit.
+Förhandsgranskar öppning av ett börsnoterat innehav från ett sökresultat, inklusive befintliga tickerträffar. Returnerar asset_id vid sparande.
 
-Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo` · `asset_id`
+Resultatfält (i förekommande fall) · `status` · `preview` · `change_id` · `can_undo` · `asset_id`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `quantity` | number Obligatoriskt | Enheter som hålls. exclusiveMinimum = 0 |
-| `result_id` | string Obligatoriskt | Från search_assets, till exempel yahooFinance-ETN. |
-| `allow_duplicate` | boolean Valfritt | Standardinställningen är false, vilket vägrar en notering som redan finns. true lägger till en separat position för samma lista, till exempel en i ett annat konto. |
-| `average_cost` | number Valfritt | Valfri genomsnittlig kostnad per enhet i tillgångens valuta. Utan det spåras inga kostnader eller vinster. Krävs med cash_account_id, där det är inköpspriset. minimum = 0 |
-| `cash_account_id` | string Valfritt | Valfritt kontantkonto i samma valuta som betalade för det. |
-| `date` | string Valfritt | När du började hålla tillgången: ISO 8601, eller YYYY-MM-DD för middag lokal tid. Standard till nu. |
-| `fee` | number Valfritt | Valfri öppningstransaktionsavgift i tillgångens valuta. Lägger till initial kostnadsbas och kassautflöde. Kräver average_cost. minimum = 0 |
-| `name` | string Valfritt | Valfritt namn att visa istället för marknadsnamnet. maxLength = 100 |
-| `notes` | string Valfritt | Valfria anteckningar visas i WorthTrail. maxLength = 500 |
-| `tags` | object Valfritt | Valfria taggar som {"tag group": "tag"}, efter namn eller id från list_tags; null rensar en grupp och utelämnade grupper behåller sin tagg. En grupp eller tagg som inte finns ännu skapas först med save_tag_group. additionalProperties = {"type": ["string", "null"]} |
-| `confirmation` | string Valfritt | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
+| `quantity` | number Obligatorisk | Enheter som hålls. exclusiveMinimum = 0 |
+| `result_id` | string Obligatorisk | Från search_assets, till exempel yahooFinance-ETN. |
+| `allow_duplicate` | boolean Valfri | Standardinställningen är false, vilket vägrar en notering som redan finns. true lägger till en separat position för samma lista, till exempel en i ett annat konto. |
+| `average_cost` | number Valfri | Valfri genomsnittlig kostnad per enhet i tillgångens valuta. Utan det spåras inga kostnader eller vinster. Krävs med cash_account_id, där det är inköpspriset. minimum = 0 |
+| `cash_account_id` | string Valfri | Valfritt likvidkonto i samma valuta som betalade för det. |
+| `date` | string Valfri | När du började hålla tillgången: ISO 8601, eller YYYY-MM-DD för middag lokal tid. Standard till nu. |
+| `fee` | number Valfri | Valfri öppningstransaktionsavgift i tillgångens valuta. Lägger till initial kostnadsbas och kassautflöde. Kräver average_cost. minimum = 0 |
+| `name` | string Valfri | Valfritt namn att visa istället för marknadsnamnet. maxLength = 100 |
+| `notes` | string Valfri | Valfria anteckningar visas i WorthTrail. maxLength = 500 |
+| `tags` | object Valfri | Valfria taggar som {"tag group": "tag"}, efter namn eller id från list_tags; null rensar en grupp och utelämnade grupper behåller sin tagg. En grupp eller tagg som inte finns ännu skapas först med save_tag_group. additionalProperties = {"type": ["string", "null"]} |
+| `confirmation` | string Valfri | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -127,28 +127,28 @@ Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `
 
 ## `add_market_assets`
 
-Skrivning · tillåt registrering och bekräfta förhandsvisningen
+Skrivning · tillåt registrering och bekräfta förhandsgranskningen
 
-Kontrollerar före inspelning av upp till 50 noterade öppningspositioner. En framgångsrik commit returnerar asset_ids. En avvisad förhandsgranskning returnerar status avvisad med artikeldetaljer och ingen kod.
+Validerar upp till 50 börsnoterade ingångspositioner. Vid sparande returneras asset_ids; en avvisad förhandsgranskning returnerar status rejected med detaljer utan kod.
 
-Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo` · `asset_ids`
+Resultatfält (i förekommande fall) · `status` · `preview` · `change_id` · `can_undo` · `asset_ids`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `items` | array[object] Obligatoriskt |  maxItems = 50 / minItems = 1 |
-| `items[].quantity` | number Obligatoriskt | Enheter som hålls. exclusiveMinimum = 0 |
-| `items[].result_id` | string Obligatoriskt | Från search_assets, till exempel yahooFinance-ETN. |
-| `items[].allow_duplicate` | boolean Valfritt | Standardinställningen är false, vilket vägrar en notering som redan finns. true lägger till en separat position för samma lista, till exempel en i ett annat konto. |
-| `items[].average_cost` | number Valfritt | Valfri genomsnittlig kostnad per enhet i tillgångens valuta. Utan det spåras inga kostnader eller vinster. Krävs med cash_account_id, där det är inköpspriset. minimum = 0 |
-| `items[].cash_account_id` | string Valfritt | Valfritt kontantkonto i samma valuta som betalade för det. |
-| `items[].date` | string Valfritt | När du började hålla tillgången: ISO 8601, eller YYYY-MM-DD för middag lokal tid. Standard till nu. |
-| `items[].fee` | number Valfritt | Valfri öppningstransaktionsavgift i tillgångens valuta. Lägger till initial kostnadsbas och kassautflöde. Kräver average_cost. minimum = 0 |
-| `items[].name` | string Valfritt | Valfritt namn att visa istället för marknadsnamnet. maxLength = 100 |
-| `items[].notes` | string Valfritt | Valfria anteckningar visas i WorthTrail. maxLength = 500 |
-| `items[].tags` | object Valfritt | Valfria taggar som {"tag group": "tag"}, efter namn eller id från list_tags; null rensar en grupp och utelämnade grupper behåller sin tagg. En grupp eller tagg som inte finns ännu skapas först med save_tag_group. additionalProperties = {"type": ["string", "null"]} |
-| `confirmation` | string Valfritt | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
+| `items` | array[object] Obligatorisk |  maxItems = 50 / minItems = 1 |
+| `items[].quantity` | number Obligatorisk | Enheter som hålls. exclusiveMinimum = 0 |
+| `items[].result_id` | string Obligatorisk | Från search_assets, till exempel yahooFinance-ETN. |
+| `items[].allow_duplicate` | boolean Valfri | Standardinställningen är false, vilket vägrar en notering som redan finns. true lägger till en separat position för samma lista, till exempel en i ett annat konto. |
+| `items[].average_cost` | number Valfri | Valfri genomsnittlig kostnad per enhet i tillgångens valuta. Utan det spåras inga kostnader eller vinster. Krävs med cash_account_id, där det är inköpspriset. minimum = 0 |
+| `items[].cash_account_id` | string Valfri | Valfritt likvidkonto i samma valuta som betalade för det. |
+| `items[].date` | string Valfri | När du började hålla tillgången: ISO 8601, eller YYYY-MM-DD för middag lokal tid. Standard till nu. |
+| `items[].fee` | number Valfri | Valfri öppningstransaktionsavgift i tillgångens valuta. Lägger till initial kostnadsbas och kassautflöde. Kräver average_cost. minimum = 0 |
+| `items[].name` | string Valfri | Valfritt namn att visa istället för marknadsnamnet. maxLength = 100 |
+| `items[].notes` | string Valfri | Valfria anteckningar visas i WorthTrail. maxLength = 500 |
+| `items[].tags` | object Valfri | Valfria taggar som {"tag group": "tag"}, efter namn eller id från list_tags; null rensar en grupp och utelämnade grupper behåller sin tagg. En grupp eller tagg som inte finns ännu skapas först med save_tag_group. additionalProperties = {"type": ["string", "null"]} |
+| `confirmation` | string Valfri | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -167,23 +167,23 @@ Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `
 
 ## `close_position`
 
-Skrivning · tillåt registrering och bekräfta förhandsvisningen
+Skrivning · tillåt registrering och bekräfta förhandsgranskningen
 
-Det här verktyget visar en förhandsgranskning innan det registrerar följande förändring: stängning av hela positionen, valfritt betalning av kontanter. Dess slutdatum måste anpassas till tidigare affärer.
+Förhandsgranskar full stängning av en position, valfritt med likvidavräkning. Stängningsdatumet måste fungera med tidigare affärer.
 
-Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfält (i förekommande fall) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `asset_id` | string Obligatoriskt | En öppen position (inte kontanter eller en tidsinsättning), från list_positions. |
-| `cash_account_id` | string Valfritt | Valfritt kontantkonto i samma valuta som tar emot intäkterna. |
-| `date` | string Valfritt | När det hände: ISO 8601 (lokal tid om ingen offset), eller YYYY-MM-DD för middag den dagen. Standard till nu. Kan inte vara i framtiden. |
-| `fee` | number Valfritt | Valfri transaktionsavgift för att stänga positionen, i positionens valuta. minimum = 0 |
-| `note` | string Valfritt | Valfri anteckning visas i WorthTrail. maxLength = 500 |
-| `price` | number Valfritt | Pris per enhet; standard till det aktuella priset. minimum = 0 |
-| `confirmation` | string Valfritt | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
+| `asset_id` | string Obligatorisk | En öppen position (inte kontanter eller en tidsinsättning), från list_positions. |
+| `cash_account_id` | string Valfri | Valfritt likvidkonto i samma valuta som tar emot intäkterna. |
+| `date` | string Valfri | Tidpunkt: ISO 8601 (lokal tid utan tidszonsförskjutning) eller YYYY-MM-DD för kl. 12:00 den dagen. Standard är nu. Får inte ligga i framtiden. |
+| `fee` | number Valfri | Valfri transaktionsavgift för att stänga positionen, i positionens valuta. minimum = 0 |
+| `note` | string Valfri | Valfri anteckning visas i WorthTrail. maxLength = 500 |
+| `price` | number Valfri | Pris per enhet; standard till det aktuella priset. minimum = 0 |
+| `confirmation` | string Valfri | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -197,18 +197,18 @@ Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `
 
 ## `delete_asset`
 
-Skrivning · tillåt registrering och bekräfta förhandsvisningen
+Skrivning · tillåt registrering och bekräfta förhandsgranskningen
 
-Det här verktyget visar en förhandsgranskning innan det registrerar följande förändring: permanent radering av en investeringsposition, kassakonto eller insättning och dess historik.
+Förhandsgranskar permanent radering av ett innehav, likvidkonto eller fasträntekonto samt all dess historik.
 
-Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfält (i förekommande fall) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `asset_id` | string Obligatoriskt | Från list_positions. |
-| `confirmation` | string Valfritt | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
+| `asset_id` | string Obligatorisk | Från list_positions. |
+| `confirmation` | string Valfri | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -221,19 +221,19 @@ Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `
 
 ## `delete_asset_price`
 
-Skrivning · tillåt registrering och bekräfta förhandsvisningen
+Skrivning · tillåt registrering och bekräfta förhandsgranskningen
 
-Det här verktyget visar en förhandsgranskning innan det registrerar följande ändring: ta bort ett manuellt pris som identifieras av dess tillgång och post-ID.
+Förhandsgranskar radering av ett manuellt pris identifierat av tillgångs- och post-ID.
 
-Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfält (i förekommande fall) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `asset_id` | string Obligatoriskt | Den manuellt värderade tillgången. |
-| `record_id` | string Obligatoriskt | Från list_asset_prices. |
-| `confirmation` | string Valfritt | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
+| `asset_id` | string Obligatorisk | Den manuellt värderade tillgången. |
+| `record_id` | string Obligatorisk | Från list_asset_prices. |
+| `confirmation` | string Valfri | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -247,18 +247,18 @@ Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `
 
 ## `delete_tag_group`
 
-Skrivning · tillåt registrering och bekräfta förhandsvisningen
+Skrivning · tillåt registrering och bekräfta förhandsgranskningen
 
-Det här verktyget visar en förhandsgranskning innan det registrerar följande förändring: ta bort en grupp och ta bort dess taggar från innehav och skulder. Detta kan inte ångras.
+Förhandsgranskar borttagning av en taggrupp och dess taggar från innehav och skulder. Kan inte ångras.
 
-Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfält (i förekommande fall) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `group_id` | string Obligatoriskt | Från list_tags. |
-| `confirmation` | string Valfritt | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
+| `group_id` | string Obligatorisk | Från list_tags. |
+| `confirmation` | string Valfri | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -271,17 +271,17 @@ Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `
 
 ## `list_asset_prices`
 
-Läsning · aktivera agentåtkomst och lås upp appen
+Läsning · Agentåtkomst aktiverad och appen upplåst
 
-Svaret innehåller prishistorik och post-ID:n för en manuellt värderad tillgång.
+Returnerar prishistorik och post-ID:n för en manuellt värderad tillgång.
 
-Resultatfält (i tillämpliga fall) · `asset` · `currency` · `current_price` · `prices`
+Resultatfält (i förekommande fall) · `asset` · `currency` · `current_price` · `prices`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `asset_id` | string Obligatoriskt | En manuellt värderad tillgång, från list_positions. |
+| `asset_id` | string Obligatorisk | En manuellt värderad tillgång, från list_positions. |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -294,20 +294,20 @@ Resultatfält (i tillämpliga fall) · `asset` · `currency` · `current_price` 
 
 ## `list_closed_positions`
 
-Läsning · aktivera agentåtkomst och lås upp appen
+Läsning · Agentåtkomst aktiverad och appen upplåst
 
-Svaret innehåller stängda positioner och avvecklade inlåning med slutdatum och tillgängliga realiserade resultat.
+Listar stängda positioner och avslutade fasträntekonton med stängningsdatum och tillgängligt realiserat resultat.
 
-Resultatfält (i tillämpliga fall) · `positions` · `next_offset`
+Resultatfält (i förekommande fall) · `positions` · `next_offset`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `end_date` | string Valfritt | Stängt på eller före denna dag. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
-| `limit` | integer Valfritt | Standard är 200. maximum = 2000 / minimum = 1 |
-| `offset` | integer Valfritt | Rader att hoppa över, för nästa sida. Standard är 0. minimum = 0 |
-| `start_date` | string Valfritt | Stängt på eller efter denna dag. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `end_date` | string Valfri | Stängt på eller före denna dag. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `limit` | integer Valfri | Standard är 200. maximum = 2000 / minimum = 1 |
+| `offset` | integer Valfri | Rader att hoppa över, för nästa sida. Standard är 0. minimum = 0 |
+| `start_date` | string Valfri | Stängt på eller efter denna dag. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -320,18 +320,18 @@ Resultatfält (i tillämpliga fall) · `positions` · `next_offset`
 
 ## `list_deleted_records`
 
-Läsning · aktivera agentåtkomst och lås upp appen
+Läsning · Agentåtkomst aktiverad och appen upplåst
 
-Svaret innehåller en sidaad historik över raderade tillgångar och skulder och tillhörande poster.
+Returnerar en sidindelad historik över raderade tillgångar, skulder och tillhörande poster.
 
-Resultatfält (i tillämpliga fall) · `records` · `next_offset`
+Resultatfält (i förekommande fall) · `records` · `next_offset`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `limit` | integer Valfritt | Standard är 200. maximum = 2000 / minimum = 1 |
-| `offset` | integer Valfritt | Rader att hoppa över, för nästa sida. Standard är 0. minimum = 0 |
+| `limit` | integer Valfri | Standard är 200. maximum = 2000 / minimum = 1 |
+| `offset` | integer Valfri | Rader att hoppa över, för nästa sida. Standard är 0. minimum = 0 |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -344,15 +344,15 @@ Resultatfält (i tillämpliga fall) · `records` · `next_offset`
 
 ## `list_tags`
 
-Läsning · aktivera agentåtkomst och lås upp appen
+Läsning · Agentåtkomst aktiverad och appen upplåst
 
-Svaret innehåller tagggrupper, taggnamn och ID:n för konto eller annan gruppering.
+Returnerar taggrupper, taggnamn och ID:n för gruppering per konto eller annat kriterium.
 
-Resultatfält (i tillämpliga fall) · `groups`
+Resultatfält (i förekommande fall) · `groups`
 
-Detta verktyg tar inga indataparametrar.
+Inga indataparametrar.
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -363,20 +363,20 @@ Detta verktyg tar inga indataparametrar.
 
 ## `record_asset_price`
 
-Skrivning · tillåt registrering och bekräfta förhandsvisningen
+Skrivning · tillåt registrering och bekräfta förhandsgranskningen
 
-Det här verktyget visar en förhandsgranskning innan det registrerar följande ändring: ett manuellt enhetspris på ett datum. Den senaste värderingen kan ställa in det aktuella priset.
+Förhandsgranskar ett manuellt enhetspris på ett datum. Den senaste värderingen kan sätta aktuellt pris.
 
-Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfält (i förekommande fall) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `asset_id` | string Obligatoriskt | En manuellt värderad tillgång, från list_positions. |
-| `price` | number Obligatoriskt | Värde per enhet i tillgångens valuta. exclusiveMinimum = 0 |
-| `date` | string Valfritt | Dagen, YYYY-MM-DD. Standard till idag; kan inte vara i framtiden eller innan tillgången lades till. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
-| `confirmation` | string Valfritt | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
+| `asset_id` | string Obligatorisk | En manuellt värderad tillgång, från list_positions. |
+| `price` | number Obligatorisk | Värde per enhet i tillgångens valuta. exclusiveMinimum = 0 |
+| `date` | string Valfri | Dagen, YYYY-MM-DD. Standard till idag; kan inte vara i framtiden eller innan tillgången lades till. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `confirmation` | string Valfri | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -390,20 +390,20 @@ Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `
 
 ## `save_tag_group`
 
-Skrivning · tillåt registrering och bekräfta förhandsvisningen
+Skrivning · tillåt registrering och bekräfta förhandsgranskningen
 
-Det här verktyget visar en förhandsgranskning innan det registrerar följande ändring: skapa eller ändra en tagggrupp och dess ordnade taggar.
+Förhandsgranskar skapande eller ändring av en taggrupp och ordningen på dess taggar.
 
-Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfält (i förekommande fall) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `name` | string Obligatoriskt | Gruppnamn, som konto eller risk. maxLength = 50 / minLength = 1 |
-| `tags` | array[string] Obligatoriskt | Gruppens taggar, i ordning. maxItems = 50 / minItems = 1 |
-| `group_id` | string Valfritt | Valfri grupp att redigera, från list_tags. |
-| `confirmation` | string Valfritt | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
+| `name` | string Obligatorisk | Gruppnamn, som konto eller risk. maxLength = 50 / minLength = 1 |
+| `tags` | array[string] Obligatorisk | Gruppens taggar, i ordning. maxItems = 50 / minItems = 1 |
+| `group_id` | string Valfri | Valfri grupp att redigera, från list_tags. |
+| `confirmation` | string Valfri | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -420,19 +420,19 @@ Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `
 
 ## `search_assets`
 
-Läsning · aktivera agentåtkomst och lås upp appen
+Läsning · Agentåtkomst aktiverad och appen upplåst
 
-Svaret innehåller matchade marknadsinstrument och resultat-ID. Källa och valuta begränsar sökningen.
+Returnerar matchande marknadsinstrument och resultat-ID:n. Källa och valuta snävar in sökningen.
 
-Resultatfält (i tillämpliga fall) · `results`
+Resultatfält (i förekommande fall) · `results`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `query` | string Obligatoriskt | En symbol eller ett namn, som AAPL, D eller 贵州茅台. maxLength = 100 / minLength = 1 |
-| `currency` | string Valfritt | Valfritt valutafilter på sökresultat. |
-| `source` | string Valfritt | Valfritt datakällfilter för att endast söka efter den källan. yahooFinance · webull · binance · okx · twse · sinaFinance · bankWealth |
+| `query` | string Obligatorisk | En symbol eller ett namn, som AAPL, D eller 贵州茅台. maxLength = 100 / minLength = 1 |
+| `currency` | string Valfri | Valfritt valutafilter för sökresultat. |
+| `source` | string Valfri | Valfritt datakällfilter för att endast söka efter den källan. yahooFinance · webull · binance · okx · twse · sinaFinance · bankWealth |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -446,22 +446,22 @@ Resultatfält (i tillämpliga fall) · `results`
 
 ## `update_asset`
 
-Skrivning · tillåt registrering och bekräfta förhandsvisningen
+Skrivning · tillåt registrering och bekräfta förhandsgranskningen
 
-Det här verktyget visar en förhandsgranskning innan det registrerar följande förändring: ändring av en investeringspositions namn, taggar, anteckning eller tillagda datum.
+Förhandsgranskar ändring av namn, taggar, anteckning eller tilläggsdatum för ett innehav.
 
-Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfält (i förekommande fall) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `asset_id` | string Obligatoriskt | Från list_positions. |
-| `added_date` | string Valfritt | När du började hålla tillgången (ett kontantkontos saldo startar), ISO 8601 eller YYYY-MM-DD (middag lokal tid). Den kan flyttas tidigare, eller senare endast fram till dess första handel eller kontantinträde. Att flytta den flyttar inte handeln som öppnade positionen; ändra det med update_transaction. |
-| `name` | string Valfritt | Nytt namn. För en marknadstillgång går en tom sträng tillbaka till marknadsnamnet. maxLength = 100 |
-| `notes` | string Valfritt | Valfria anteckningar visas i WorthTrail. maxLength = 500 |
-| `tags` | object Valfritt | Valfria taggar som {"tag group": "tag"}, efter namn eller id från list_tags; null rensar en grupp och utelämnade grupper behåller sin tagg. En grupp eller tagg som inte finns ännu skapas först med save_tag_group. additionalProperties = {"type": ["string", "null"]} |
-| `confirmation` | string Valfritt | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
+| `asset_id` | string Obligatorisk | Från list_positions. |
+| `added_date` | string Valfri | När du började hålla tillgången (ett kontantkontos saldo startar), ISO 8601 eller YYYY-MM-DD (middag lokal tid). Den kan flyttas tidigare, eller senare endast fram till dess första handel eller kontantinträde. Att flytta den flyttar inte handeln som öppnade positionen; ändra det med update_transaction. |
+| `name` | string Valfri | Nytt namn. För en marknadstillgång går en tom sträng tillbaka till marknadsnamnet. maxLength = 100 |
+| `notes` | string Valfri | Valfria anteckningar visas i WorthTrail. maxLength = 500 |
+| `tags` | object Valfri | Valfria taggar som {"tag group": "tag"}, efter namn eller id från list_tags; null rensar en grupp och utelämnade grupper behåller sin tagg. En grupp eller tagg som inte finns ännu skapas först med save_tag_group. additionalProperties = {"type": ["string", "null"]} |
+| `confirmation` | string Valfri | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -475,22 +475,22 @@ Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `
 
 ## `update_closing_record`
 
-Skrivning · tillåt registrering och bekräfta förhandsvisningen
+Skrivning · tillåt registrering och bekräfta förhandsgranskningen
 
-Det här verktyget visar en förhandsgranskning innan det registrerar följande förändring: redigera en stängd position och omräkning av realiserad vinst och länkade kontanter.
+Förhandsgranskar redigering av en stängd position med omräkning av realiserad vinst och kopplad likvidpost.
 
-Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfält (i förekommande fall) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `asset_id` | string Obligatoriskt | Ett stängt läge, från list_closed_positions. |
-| `date` | string Valfritt | När det hände: ISO 8601 (lokal tid om ingen offset), eller YYYY-MM-DD för middag den dagen. Standard till nu. Kan inte vara i framtiden. |
-| `fee` | number | null Valfritt | Uppdaterad stängningstransaktionsavgift i positionens valuta; passera null för att rensa. Gäller endast när en avslutande handel finns. minimum = 0 |
-| `note` | string Valfritt | Valfri anteckning visas i WorthTrail. maxLength = 500 |
-| `price` | number Valfritt | Uppdaterat slutkurs per enhet i positionens valuta. minimum = 0 |
-| `confirmation` | string Valfritt | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
+| `asset_id` | string Obligatorisk | Ett stängt läge, från list_closed_positions. |
+| `date` | string Valfri | Tidpunkt: ISO 8601 (lokal tid utan tidszonsförskjutning) eller YYYY-MM-DD för kl. 12:00 den dagen. Standard är nu. Får inte ligga i framtiden. |
+| `fee` | number | null Valfri | Uppdaterad stängningstransaktionsavgift i positionens valuta; passera null för att rensa. Gäller endast när en avslutande handel finns. minimum = 0 |
+| `note` | string Valfri | Valfri anteckning visas i WorthTrail. maxLength = 500 |
+| `price` | number Valfri | Uppdaterat slutkurs per enhet i positionens valuta. minimum = 0 |
+| `confirmation` | string Valfri | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -504,7 +504,7 @@ Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `
 
 ## Relaterade guider
 
-- [Referens för MCP-verktyg](https://worthtrail.app/sv/mcp/tools/)
+- [WorthTrail MCP-verktygsreferens](https://worthtrail.app/sv/mcp/tools/)
 - [Se ditt innehav och registrera affärer](https://worthtrail.app/sv/mcp/)
 - [Versionshistorik](https://worthtrail.app/sv/changelog/)
 

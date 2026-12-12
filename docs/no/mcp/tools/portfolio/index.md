@@ -1,8 +1,8 @@
 [HTML](https://worthtrail.app/no/mcp/tools/portfolio/)
 
-# Portefølje, avkastning og øyeblikksbilder
+# Portefølje, avkastning og snapshots
 
-Portefølje, avkastning og øyeblikksbilder. Tillatelser, parametere, resultater og eksempler på kall. Kontrollert for v1.4.69. Les [reglene for tillatelser, svar, feil og nye forsøk](https://worthtrail.app/no/mcp/tools/#protocol).
+Portefølje, avkastning og snapshots: tillatelser, parametere, resultater og eksempelkall. Verifisert mot v1.4.69. Les de [felles reglene for tillatelser, svar, feil og nye forsøk](https://worthtrail.app/no/mcp/tools/#protocol).
 
 ## Verktøy på denne siden
 
@@ -30,15 +30,15 @@ Portefølje, avkastning og øyeblikksbilder. Tillatelser, parametere, resultater
 
 Skriving · tillat registrering og bekreft forhåndsvisningen
 
-Dette verktøyet viser en forhåndsvisning før det registrerer følgende endring: lagrer dagens manuelle øyeblikksbilde, erstatter en tidligere manuell registrering for i dag.
+Viser en forhåndsvisning av å lagre dagens manuelle snapshot, og erstatter et eventuelt tidligere manuelt snapshot fra i dag.
 
-Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfelt (der det er aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
 | `confirmation` | string Valgfritt | Koden fra dette verktøyets forhåndsvisning. Utelat det for å få forhåndsvisningen. |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -51,16 +51,16 @@ Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
 Skriving · tillat registrering og bekreft forhåndsvisningen
 
-Dette verktøyet viser en forhåndsvisning før det registrerer følgende endring: sletting av øyeblikksbilde-IDer. Det kan ikke angres. Automatisk historikk kan fylles på.
+Viser en forhåndsvisning av sletting av snapshots etter ID. Kan ikke angres; automatisk historikk kan fylles inn på nytt.
 
-Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfelt (der det er aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
-| `snapshot_ids` | array[string] Obligatorisk | IDer fra list_snapshot_records. maxItems = 500 / minItems = 1 |
+| `snapshot_ids` | array[string] Påkrevd | IDer fra list_snapshot_records. maxItems = 500 / minItems = 1 |
 | `confirmation` | string Valgfritt | Koden fra dette verktøyets forhåndsvisning. Utelat det for å få forhåndsvisningen. |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -75,18 +75,18 @@ Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
 ## `get_allocation`
 
-Lesing · aktiver agenttilgang og lås opp appen
+Lesing · Agenttilgang aktivert og appen låst opp
 
-Svaret inneholder medlemmers eiendeler og gjeld, nettoverdi og vekter for hver tagg i en gruppe, inkludert umerkede varer.
+Returnerer eiendeler, gjeld, nettoverdi og vekter for hver tagg i en gruppe, inkludert poster uten tagg.
 
-Resultatfelt (som aktuelt) · `tag_group` · `total_assets` · `groups`
+Resultatfelt (der det er aktuelt) · `tag_group` · `total_assets` · `groups`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
-| `tag_group_id` | string Obligatorisk | Fra list_tags. |
+| `tag_group_id` | string Påkrevd | Fra list_tags. |
 | `currency` | string Valgfritt | ISO valutakode for å rapportere beløp i. Standard til brukerens basisvaluta. |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -99,22 +99,22 @@ Resultatfelt (som aktuelt) · `tag_group` · `total_assets` · `groups`
 
 ## `get_asset_history`
 
-Lesing · aktiver agenttilgang og lås opp appen
+Lesing · Agenttilgang aktivert og appen låst opp
 
-Svaret inneholder daterte mengder, priser, kostnad, verdi og ventende utbytte for en åpen, lukket eller slettet eiendel.
+Returnerer daterte antall, kurser, kostpris, verdi og ventende utbytter for en åpen, lukket eller slettet eiendel.
 
-Resultatfelt (som aktuelt) · `asset_id` · `days` · `next_offset`
+Resultatfelt (der det er aktuelt) · `asset_id` · `days` · `next_offset`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
-| `asset_id` | string Obligatorisk | Fra list_positions, list_closed_positions eller et øyeblikksbilde. |
+| `asset_id` | string Påkrevd | Fra list_positions, list_closed_positions eller et øyeblikksbilde. |
 | `currency` | string Valgfritt | ISO valutakode for å rapportere beløp i. Standard til brukerens basisvaluta. |
 | `end_date` | string Valgfritt | Siste dag, inkludert. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `limit` | integer Valgfritt | Standard er 500. maximum = 5000 / minimum = 1 |
 | `offset` | integer Valgfritt | Rader å hoppe over, for neste side. Standard er 0. minimum = 0 |
 | `start_date` | string Valgfritt | Første dag inkludert. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -128,17 +128,17 @@ Resultatfelt (som aktuelt) · `asset_id` · `days` · `next_offset`
 
 ## `get_cost_basis`
 
-Lesing · aktiver agenttilgang og lås opp appen
+Lesing · Agenttilgang aktivert og appen låst opp
 
-Viser kostnaden og markedsverdien for posisjoner med en registrert kjøpskostnad, deres realiserte og urealiserte gevinster eller tap, og gevinster eller tap fra lukkede posisjoner.
+Lister posisjoner med registrert kostpris, kostpris, markedsverdi, realisert og urealisert resultat samt gevinster fra lukkede posisjoner.
 
-Resultatfelt (som aktuelt) · `holdings` · `cost_basis` · `unrealized_gain` · `closed_positions_realized_gain`
+Resultatfelt (der det er aktuelt) · `holdings` · `cost_basis` · `unrealized_gain` · `closed_positions_realized_gain`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
 | `currency` | string Valgfritt | ISO valutakode for å rapportere beløp i. Standard til brukerens basisvaluta. |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -149,13 +149,13 @@ Resultatfelt (som aktuelt) · `holdings` · `cost_basis` · `unrealized_gain` ·
 
 ## `get_daily_earnings`
 
-Lesing · aktiver agenttilgang og lås opp appen
+Lesing · Agenttilgang aktivert og appen låst opp
 
-Svaret inneholder kalenderperioder med inntjening, avkastning og sluttverdi, eventuelt inkludert bidrag.
+Returnerer kalenderperioder med avkastning, prosentvis avkastning og sluttverdi, valgfritt med bidrag fra hver eiendel og gjeldspost.
 
-Resultatfelt (som aktuelt) · `period` · `scope` · `periods` · `next_offset`
+Resultatfelt (der det er aktuelt) · `period` · `scope` · `periods` · `next_offset`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
 | `asset_id` | string Valgfritt | Brukes når scope = asset. |
 | `currency` | string Valgfritt | ISO valutakode for å rapportere beløp i. Standard til brukerens basisvaluta. |
@@ -169,7 +169,7 @@ Resultatfelt (som aktuelt) · `period` · `scope` · `periods` · `next_offset`
 | `tag_group_id` | string Valgfritt | Brukes når scope = tag. Hent ID-en med list_tags. |
 | `tag_id` | string Valgfritt | Når scope = tag, spesifiser IDen til én tag i gruppen eller utelat dette feltet for å velge hele gruppen. |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -184,15 +184,15 @@ Resultatfelt (som aktuelt) · `period` · `scope` · `periods` · `next_offset`
 
 ## `get_data_status`
 
-Lesing · aktiver agenttilgang og lås opp appen
+Lesing · Agenttilgang aktivert og appen låst opp
 
-Viser statusen til markedspriser, de aktiverte markedsdatakildene, hull i historiske data og fremgang i å fylle disse hullene.
+Returnerer kursstatus, aktiverte kilder, historikkhull og fremdrift for etterfylling.
 
-Resultatfelt (som aktuelt) · `quotes` · `incomplete_history_days` · `price_history_gaps`
+Resultatfelt (der det er aktuelt) · `quotes` · `incomplete_history_days` · `price_history_gaps`
 
-Dette verktøyet tar ingen inndataparametere.
+Ingen inndataparametere.
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -203,25 +203,25 @@ Dette verktøyet tar ingen inndataparametere.
 
 ## `get_drawdown`
 
-Lesing · aktiver agenttilgang og lås opp appen
+Lesing · Agenttilgang aktivert og appen låst opp
 
-Viser gjeldende og maksimal nedgang og datoene for topp, bunn og utvinning for hver nedgang.
+Returnerer gjeldende og maksimal drawdown samt enkelte fallperioder med dato for topp, bunn og innhenting.
 
-Resultatfelt (som aktuelt) · `current_drawdown` · `maximum_drawdown` · `declines`
+Resultatfelt (der det er aktuelt) · `current_drawdown` · `maximum_drawdown` · `declines`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
-| `range` | string Obligatorisk | 1W, 1M, 3M, 6M og 1Y slutter nå; MTD og YTD starter på måneden eller året; ALL dekker hele historien; CUSTOM trenger start_date og end_date. 1W · 1M · MTD · 3M · YTD · 6M · 1Y · ALL · CUSTOM |
+| `range` | string Påkrevd | 1W, 1M, 3M, 6M og 1Y slutter nå; MTD og YTD starter på måneden eller året; ALL dekker hele historien; CUSTOM trenger start_date og end_date. 1W · 1M · MTD · 3M · YTD · 6M · 1Y · ALL · CUSTOM |
 | `asset_id` | string Valgfritt | Brukes når scope = asset. |
 | `currency` | string Valgfritt | ISO valutakode for å rapportere beløp i. Standard til brukerens basisvaluta. |
 | `end_date` | string Valgfritt | Siste dag i et CUSTOM-område. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
-| `include_points` | boolean Valgfritt | Returner også nedtrekket for hver dag. Standard er false. |
+| `include_points` | boolean Valgfritt | Returner også daglig drawdown. Standard er false. |
 | `scope` | string Valgfritt | Standard er net_worth. For asset, angi asset_id for en åpen eller lukket posisjon. For tag, oppgi tag_group_id. For å velge en enkelt kode i den gruppen, oppgi også tag_id. net_worth · total_assets · asset · tag |
 | `start_date` | string Valgfritt | Første dag i et CUSTOM-område. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `tag_group_id` | string Valgfritt | Brukes når scope = tag. Hent ID-en med list_tags. |
 | `tag_id` | string Valgfritt | Når scope = tag, spesifiser IDen til én tag i gruppen eller utelat dette feltet for å velge hele gruppen. |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -234,17 +234,17 @@ Resultatfelt (som aktuelt) · `current_drawdown` · `maximum_drawdown` · `decli
 
 ## `get_exchange_rates`
 
-Lesing · aktiver agenttilgang og lås opp appen
+Lesing · Agenttilgang aktivert og appen låst opp
 
-Viser valutakurser mot amerikanske dollar og basisvalutaen og identifiserer deres kilde. Angi en dato for å hente lagrede historiske valutakurser.
+Returnerer valutakurser per USD og i basisvalutaen med kildeinformasjon. Oppgi en dato for lagrede historiske kurser.
 
-Resultatfelt (som aktuelt) · `units_per_usd` · `value_in_base_currency` · `base_currency`
+Resultatfelt (der det er aktuelt) · `units_per_usd` · `value_in_base_currency` · `base_currency`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
-| `date` | string Valgfritt | En siste dag; dens daglige rekordpriser. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `date` | string Valgfritt | En tidligere dato; bruker valutakursene fra den daglige registreringen for denne dagen. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -255,15 +255,15 @@ Resultatfelt (som aktuelt) · `units_per_usd` · `value_in_base_currency` · `ba
 
 ## `get_fire`
 
-Lesing · aktiver agenttilgang og lås opp appen
+Lesing · Agenttilgang aktivert og appen låst opp
 
-Svaret inneholder FIRE forutsetninger, omfang, mål, passiv inntekt og fremdriftsestimater.
+Returnerer FIRE-forutsetninger, utvalg, målbeløp, passiv inntekt og fremdriftsestimater.
 
-Resultatfelt (som aktuelt) · `settings` · `counted_scope` · `counted` · `passive_income`
+Resultatfelt (der det er aktuelt) · `settings` · `counted_scope` · `counted` · `passive_income`
 
-Dette verktøyet tar ingen inndataparametere.
+Ingen inndataparametere.
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -274,17 +274,17 @@ Dette verktøyet tar ingen inndataparametere.
 
 ## `get_net_worth`
 
-Lesing · aktiver agenttilgang og lås opp appen
+Lesing · Agenttilgang aktivert og appen låst opp
 
-Viser nettoformue, eiendeler, gjeld, antall posisjoner og resultatet for posisjoner med registrert anskaffelseskost.
+Returnerer nettoformue, eiendeler, gjeld, antall poster og gevinst eller tap på posisjoner med registrert kostpris.
 
-Resultatfelt (som aktuelt) · `net_worth` · `total_assets` · `total_liabilities` · `positions_with_cost` · `unrealized_gain` · `today_change`
+Resultatfelt (der det er aktuelt) · `net_worth` · `total_assets` · `total_liabilities` · `positions_with_cost` · `unrealized_gain` · `today_change`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
 | `currency` | string Valgfritt | ISO valutakode for å rapportere beløp i. Standard til brukerens basisvaluta. |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -297,18 +297,18 @@ Resultatfelt (som aktuelt) · `net_worth` · `total_assets` · `total_liabilitie
 
 ## `get_performance`
 
-Lesing · aktiver agenttilgang og lås opp appen
+Lesing · Agenttilgang aktivert og appen låst opp
 
-Viser start- og sluttvurderingene, verdiendringen og investeringsavkastningen. Hvis historiske data er utilstrekkelige, kan noen felt være null. For CUSTOM, spesifiser begge datoene.
+Returnerer start- og sluttverdi, verdiendring og investeringsavkastning. Ved manglende historikk kan felt være null. CUSTOM krever begge datoene.
 
-Resultatfelt (som aktuelt) · `scope` · `range` · `current_value` · `start_value` · `end_value` · `change`
+Resultatfelt (der det er aktuelt) · `scope` · `range` · `current_value` · `start_value` · `end_value` · `change`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
-| `range` | string Obligatorisk | 1W, 1M, 3M, 6M og 1Y slutter nå; MTD og YTD starter på måneden eller året; ALL dekker hele historien; CUSTOM trenger start_date og end_date. 1W · 1M · MTD · 3M · YTD · 6M · 1Y · ALL · CUSTOM |
+| `range` | string Påkrevd | 1W, 1M, 3M, 6M og 1Y slutter nå; MTD og YTD starter på måneden eller året; ALL dekker hele historien; CUSTOM trenger start_date og end_date. 1W · 1M · MTD · 3M · YTD · 6M · 1Y · ALL · CUSTOM |
 | `asset_id` | string Valgfritt | Brukes når scope = asset. |
 | `currency` | string Valgfritt | ISO valutakode for å rapportere beløp i. Standard til brukerens basisvaluta. |
-| `curve` | string Valgfritt | Bruk value (standard) for å plotte den totale verdien av de valgte posisjonene. Bruk earnings for å plotte akkumulert fortjeneste eller tap siden den første dagen. value · earnings |
+| `curve` | string Valgfritt | value (standard) viser verdien av utvalget; earnings viser akkumulert gevinst og tap fra første dag, som i P&L-grafen. value · earnings |
 | `end_date` | string Valgfritt | Siste dag i et CUSTOM-område. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `include_points` | boolean Valgfritt | Returner også hvert diagrampunkt. Standard er false. |
 | `scope` | string Valgfritt | Standard er net_worth. For asset, angi asset_id for en åpen eller lukket posisjon. For tag, oppgi tag_group_id. For å velge en enkelt kode i den gruppen, oppgi også tag_id. net_worth · total_assets · asset · tag |
@@ -316,7 +316,7 @@ Resultatfelt (som aktuelt) · `scope` · `range` · `current_value` · `start_va
 | `tag_group_id` | string Valgfritt | Brukes når scope = tag. Hent ID-en med list_tags. |
 | `tag_id` | string Valgfritt | Når scope = tag, spesifiser IDen til én tag i gruppen eller utelat dette feltet for å velge hele gruppen. |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -330,19 +330,19 @@ Resultatfelt (som aktuelt) · `scope` · `range` · `current_value` · `start_va
 
 ## `get_snapshot_detail`
 
-Lesing · aktiver agenttilgang og lås opp appen
+Lesing · Agenttilgang aktivert og appen låst opp
 
-Viser posisjonene, utestående gjeld og valutakurser i det valgte øyeblikksbildet, kildene til prisene og om dataene er fullstendige.
+Returnerer beholdninger, gjeld, valutakurser, kurskilder og fullstendighet for ett enkelt snapshot.
 
-Resultatfelt (som aktuelt) · `date` · `assets` · `liabilities` · `exchange_rates_to_usd` · `completeness`
+Resultatfelt (der det er aktuelt) · `date` · `assets` · `liabilities` · `exchange_rates_to_usd` · `completeness`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
 | `currency` | string Valgfritt | ISO valutakode for å rapportere beløp i. Standard til brukerens basisvaluta. |
-| `date` | string Valgfritt | En dag; dens daglige rekord brukes. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `date` | string Valgfritt | En dato; den daglige registreringen for denne dagen brukes. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `snapshot_id` | string Valgfritt | En rekord fra list_snapshot_records. |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -355,20 +355,20 @@ Resultatfelt (som aktuelt) · `date` · `assets` · `liabilities` · `exchange_r
 
 ## `get_snapshots`
 
-Lesing · aktiver agenttilgang og lås opp appen
+Lesing · Agenttilgang aktivert og appen låst opp
 
-Svaret inneholder datert nettoverdi, aktiva- og forpliktelsesverdier og antall kildedager. max_points kontrollerer prøvetaking.
+Returnerer daterte verdier for nettoformue, eiendeler og gjeld samt antall kildedager. max_points begrenser antall returnerte datapunkter.
 
-Resultatfelt (som aktuelt) · `currency` · `day_count` · `points`
+Resultatfelt (der det er aktuelt) · `currency` · `day_count` · `points`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
 | `currency` | string Valgfritt | ISO valutakode for å rapportere beløp i. Standard til brukerens basisvaluta. |
 | `end_date` | string Valgfritt | Siste dag, inkludert. Standard til i dag. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `max_points` | integer Valgfritt | Standard er 120. maximum = 20000 / minimum = 2 |
 | `start_date` | string Valgfritt | Første dag inkludert. Standard til den tidligste posten. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -381,17 +381,17 @@ Resultatfelt (som aktuelt) · `currency` · `day_count` · `points`
 
 ## `list_liabilities`
 
-Lesing · aktiver agenttilgang og lås opp appen
+Lesing · Agenttilgang aktivert og appen låst opp
 
-Svaret inneholder den totale forpliktelsesbalansen i rapporteringsvalutaen og individuelle forpliktelsesposter.
+Returnerer samlet gjeldssaldo i rapporteringsvalutaen samt hver enkelt gjeldspost.
 
-Resultatfelt (som aktuelt) · `currency` · `total` · `liabilities`
+Resultatfelt (der det er aktuelt) · `currency` · `total` · `liabilities`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
 | `currency` | string Valgfritt | ISO valutakode for å rapportere beløp i. Standard til brukerens basisvaluta. |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -402,18 +402,18 @@ Resultatfelt (som aktuelt) · `currency` · `total` · `liabilities`
 
 ## `list_positions`
 
-Lesing · aktiver agenttilgang og lås opp appen
+Lesing · Agenttilgang aktivert og appen låst opp
 
-Viser åpne investeringsposisjoner og kontantkontoer med deres IDer, originale valutaer, mengder, verdivurderinger, kostnader, porteføljevekter og tagger. Bruk currency for å velge valuta for rapportering av beløp.
+Lister åpne posisjoner og kontantkontoer med ID-er, opprinnelig valuta, antall, verdier, kostpris, vekter og tagger. Parameteren currency styrer rapporteringsvalutaen.
 
-Resultatfelt (som aktuelt) · `currency` · `as_of` · `positions`
+Resultatfelt (der det er aktuelt) · `currency` · `as_of` · `positions`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
 | `category` | string Valgfritt | Kun stillinger i denne kategorien. `custom` dekker kontanter, innskudd og manuelt verdsatte eiendeler. stock · bond · option · future · fund · crypto · custom |
 | `currency` | string Valgfritt | ISO valutakode for å rapportere beløp i. Standard til brukerens basisvaluta. |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -426,19 +426,19 @@ Resultatfelt (som aktuelt) · `currency` · `as_of` · `positions`
 
 ## `list_snapshot_records`
 
-Lesing · aktiver agenttilgang og lås opp appen
+Lesing · Agenttilgang aktivert og appen låst opp
 
-Svaret inneholder daterte postidentifikatorer og kilder for øyeblikksbildedetaljer eller sletting.
+Lister daterte snapshot-ID-er og kilder for detaljoppslag eller sletting.
 
-Resultatfelt (som aktuelt) · `currency` · `records`
+Resultatfelt (der det er aktuelt) · `currency` · `records`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
 | `end_date` | string Valgfritt | Siste dag, YYYY-MM-DD. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 | `limit` | integer Valgfritt | Standard er 100. maximum = 500 / minimum = 1 |
 | `start_date` | string Valgfritt | Første dag, YYYY-MM-DD. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -453,16 +453,16 @@ Resultatfelt (som aktuelt) · `currency` · `records`
 
 Skriving · tillat registrering og bekreft forhåndsvisningen
 
-Dette verktøyet viser en forhåndsvisning før det registrerer følgende endring: bytte porteføljens rapporteringsvaluta.
+Viser en forhåndsvisning av å endre porteføljens rapporteringsvaluta.
 
-Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfelt (der det er aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
-| `currency` | string Obligatorisk | ISO 4217 valutakode, for eksempel USD eller CNY. |
+| `currency` | string Påkrevd | ISO 4217 valutakode, for eksempel USD eller CNY. |
 | `confirmation` | string Valgfritt | Koden fra dette verktøyets forhåndsvisning. Utelat det for å få forhåndsvisningen. |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -477,11 +477,11 @@ Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
 Skriving · tillat registrering og bekreft forhåndsvisningen
 
-Dette verktøyet viser en forhåndsvisning før det registrerer følgende endring: en endring til FIRE forutsetninger. Bruk årlige utgifter i basisvaluta og priser som brøker.
+Viser en forhåndsvisning av endringer i FIRE-forutsetningene. Oppgi årlig forbruk i basisvalutaen og satser som desimaltall.
 
-Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfelt (der det er aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Type og krav | Betydning, standarder og begrensninger |
+| Parameter | Type og krav | Betydning, standardverdier og begrensninger |
 | --- | --- | --- |
 | `annual_contribution` | number | null Valgfritt | Lagt til hvert år, i basisvalutaen; null er automatisk (det som har kommet inn utenfra i løpet av de siste tolv månedene). minimum = 0 |
 | `annual_spending` | number Valgfritt | Årlige utgifter i basisvalutaen. exclusiveMinimum = 0 |
@@ -493,7 +493,7 @@ Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 | `withdrawal_rate` | number Valgfritt | Uttaksrate som desimaltall. Fireprosentregelen tilsvarer 0.04. Velg 0.03, 0.035, 0.04 eller en annen rate. exclusiveMaximum = 1 / exclusiveMinimum = 0 |
 | `confirmation` | string Valgfritt | Koden fra dette verktøyets forhåndsvisning. Utelat det for å få forhåndsvisningen. |
 
-### Eksempel på kall · tools/call
+### Eksempelkall · tools/call
 
 ````
 {
@@ -505,9 +505,9 @@ Resultatfelt (som aktuelt) · `status` · `preview` · `change_id` · `can_undo`
 }
 ````
 
-## Relaterte veiledninger
+## Relaterte guider
 
-- [Oversikt over MCP-verktøy](https://worthtrail.app/no/mcp/tools/)
+- [WorthTrail MCP-verktøyreferanse](https://worthtrail.app/no/mcp/tools/)
 - [Se formuen og registrer handler](https://worthtrail.app/no/mcp/)
 - [Versjonshistorikk](https://worthtrail.app/no/changelog/)
 

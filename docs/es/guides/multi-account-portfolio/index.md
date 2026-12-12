@@ -1,37 +1,37 @@
 [HTML](https://worthtrail.app/es/guides/multi-account-portfolio/)
 
-# Consultar posiciones, efectivo y deudas de varias cuentas
+# Consulta tus posiciones en distintos brókeres junto al efectivo y las deudas
 
-Puede realizar un seguimiento de varios corredores, una plataforma de fondos, depósitos y una hipoteca juntos sin conectar ninguna de esas cuentas. Las etiquetas de cuenta conservan el lugar al que pertenece cada posición. Las cotizaciones de mercado y las tasas FX valoran las posiciones de inversión que registre.
+Puedes seguir varios brókeres, una plataforma de fondos, depósitos a plazo fijo y una hipoteca desde un mismo lugar sin vincular ninguna cuenta. Las etiquetas de cuenta conservan a qué entidad pertenece cada posición, mientras las cotizaciones y tipos de cambio valoran tus activos registrados.
 
-## Configurar una vista de cuenta
+## Configura una vista por cuentas
 
-- Cree un grupo de etiquetas para cuentas y una etiqueta para cada corretaje, banco o plataforma de fondos. Registre cada saldo de tenencia y liquidación una vez. Agregue los pasivos por separado.
-- Etiquetar posiciones y efectivo con la cuenta correspondiente. Si el mismo ETF se mantiene en dos corredores con costos diferentes, mantenga dos posiciones etiquetadas. En MCP, verifique las coincidencias existentes antes de elegir permitir un símbolo duplicado.
-- Elija la moneda de sus informes. Revise los activos y pasivos en la descripción general y luego compare los grupos de cuentas. Las transferencias entre sus cuentas de efectivo rastreadas se pueden registrar como una transferencia vinculada.
+- Crea un grupo de etiquetas para cuentas y una etiqueta para cada bróker, banco o plataforma de fondos. Registra una sola vez cada posición y cada cuenta de efectivo, y añade las deudas por separado.
+- Etiqueta cada posición y saldo de efectivo con su cuenta correspondiente. Si mantienes el mismo ETF en dos brókeres con costes distintos, conserva dos posiciones etiquetadas por separado. En MCP, revisa las coincidencias existentes antes de permitir un símbolo duplicado.
+- Elige tu divisa de referencia. Revisa activos y pasivos en el resumen y compara después los grupos de cuentas. Las transferencias entre tus cuentas de efectivo registradas pueden anotarse como una única transferencia vinculada.
 
-## Ejemplo con dos corredores
+## Ejemplo con dos brókeres
 
-Coloque un USD ETF y su saldo USD en el Agente A. Etiquete un fondo CNY y su efectivo en el Agente B. La cartera valora ambos en su moneda base. Agregue su depósito y préstamo pendiente para ver el patrimonio neto del hogar. Utilice `list_tags` y `get_allocation` con el grupo de etiquetas de cuenta para leer los activos, pasivos y valor neto de cada grupo.
+Etiqueta un ETF en USD y su cuenta de efectivo en USD bajo Bróker A, y un fondo en CNY junto con su efectivo bajo Bróker B. La cartera valora ambos en tu divisa base. Añade tu depósito a plazo fijo y el capital pendiente de tu préstamo para ver el patrimonio neto familiar. Usa `list_tags` y `get_allocation` con el grupo de etiquetas de cuenta para consultar activos, pasivos y valor neto de cada entidad.
 
 ## Preguntas frecuentes
 
-### ¿Las nuevas operaciones de mi corredor aparecerán automáticamente?
+### ¿Aparecerán automáticamente las nuevas operaciones de mi bróker?
 
-Usted registra o importa las operaciones. Las actualizaciones automáticas de precios cambian las valoraciones. La sincronización privada iCloud opcional transporta sus datos WorthTrail a través de sus dispositivos.
+Las operaciones las registras o importas tú; las actualizaciones automáticas de precios actualizan las valoraciones. La sincronización privada opcional mediante iCloud mantiene tus datos de WorthTrail al día en todos tus dispositivos.
 
-### ¿Existe una herramienta de conexión de cuenta de corretaje independiente?
+### ¿Existe una herramienta específica para conectar cuentas de bróker?
 
-Utilice etiquetas de cuenta y los ID de tenencias y cuentas de efectivo. MCP puede enumerarlos y su asignación. No inicia sesión en los corredores.
+Utiliza las etiquetas de cuenta y los ID de tus posiciones y cuentas de efectivo. MCP puede listar esos datos y su distribución, pero nunca inicia sesión en brókeres.
 
 Verificado con WorthTrail 1.4.69 para iOS/iPadOS 17+ y macOS 14+.
 
 ## Guías relacionadas
 
-- [Entender la evolución de las posiciones y su rentabilidad](https://worthtrail.app/es/guides/investment-performance/)
-- [Llevar un registro de inversiones sin conectar el banco](https://worthtrail.app/es/guides/no-bank-login-net-worth-tracker/)
-- [Registrar operaciones con acciones y fondos con un asistente de IA](https://worthtrail.app/es/guides/ai-investment-tracker/)
-- [Cartera, rendimiento y capturas](https://worthtrail.app/es/mcp/tools/portfolio/)
+- [Entiende qué ha cambiado en tus posiciones y en tu rentabilidad](https://worthtrail.app/es/guides/investment-performance/)
+- [Lleva un diario personal de inversiones sin vincular tu banco](https://worthtrail.app/es/guides/no-bank-login-net-worth-tracker/)
+- [Registra operaciones de acciones y fondos con un asistente de IA](https://worthtrail.app/es/guides/ai-investment-tracker/)
+- [Cartera, rendimiento e instantáneas](https://worthtrail.app/es/mcp/tools/portfolio/)
 
 [Descargar en el App Store](https://apps.apple.com/app/id6777620163)
 

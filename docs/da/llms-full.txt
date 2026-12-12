@@ -52,7 +52,7 @@ Tjenesten er indbygget på Mac. På iPhone og iPad kan du bruge en session på l
 
 ### Kræver WorthTrail tilslutning af en bank- eller mæglerkonto?
 
-Nej. WorthTrail er bevidst bygget uden banklogin og uden Plaid. Du registrerer beholdninger, kontanter, tidsindskud og forpligtelser direkte, mens offentlige markeds- og valutakurser opdateres automatisk.
+Nej. WorthTrail er bevidst bygget uden banklogin og uden Plaid. Du registrerer beholdninger, kontanter, tidsindskud og gæld direkte, mens offentlige markeds- og valutakurser opdateres automatisk.
 
 ### Hvor gemmes mine porteføljedata?
 
@@ -60,11 +60,11 @@ Dine data gemmes lokalt på din enhed via Apple SwiftData. Valgfri synkroniserin
 
 ### Hvordan fungerer priserne? Findes der et engangskøb?
 
-Ja. Gratisversionen indeholder alle funktioner op til 10 poster (aktiver, kontanter og forpligtelser samlet). WorthTrail Pro fjerner kun 10-postersgrænsen: US$2.99/md., US$19.99/år eller US$49.99 engangskøb. Amerikanske referencepriser. Priserne i App Store kan variere efter region, valutakurs og skatter. Prisen i App Store er gældende.
+Ja. Gratisversionen indeholder alle funktioner op til 10 poster (aktiver, kontanter og gæld samlet). WorthTrail Pro fjerner kun 10-postersgrænsen: US$2.99/md., US$19.99/år eller US$49.99 engangskøb. Amerikanske referencepriser. Priserne i App Store kan variere efter region, valutakurs og skatter. Prisen i App Store er gældende.
 
 ### Hvilke aktivtyper og markeder understøttes?
 
-WorthTrail dækker globale aktier (USA, Norden, Europa, HK, CN, TW m.fl.), ETF'er, fonde, kryptovaluta, optioner, tidsindskud, kontanter, manuelt værdisatte aktiver (ejendom, guld, obligationer) og forpligtelser (realkredit, lån). Alle valutaer omregnes automatisk til din basisvaluta.
+WorthTrail dækker globale aktier (USA, Norden, Europa, HK, CN, TW m.fl.), ETF'er, fonde, kryptovaluta, optioner, tidsindskud, kontanter, manuelt værdisatte aktiver (ejendom, guld, obligationer) og gæld (realkredit, lån). Alle valutaer omregnes automatisk til din basisvaluta.
 
 ### Hvilke markedsdatakilder bruger WorthTrail?
 
@@ -104,202 +104,202 @@ WorthTrail fås til iPhone, iPad og Mac via Apple App Store på 44 sprog. Androi
 
 ## [Registrer aktie- og fondshandler med en AI-assistent](https://worthtrail.app/da/guides/ai-investment-tracker/)
 
-Fortæl en tilsluttet assistent, hvad du har købt eller solgt. WorthTrail finder effekten på din investeringsjournal og returnerer en forhåndsvisning. Du bestemmer selv, om du vil optage det. Den resulterende beholdning sidder sammen med dine kontanter, indskud og gæld i nettoformue.
+Fortæl en forbundet assistent, hvad du har købt eller solgt. WorthTrail beregner effekten på din investeringsjournal og viser en forhåndsvisning. Du bestemmer selv, om den skal gemmes. Den opdaterede beholdning indgår side om side med dine kontantkonti, tidsindskud og din gæld i nettoformuen.
 
-### Start med handelsbekræftelsen
+### Start med handelsnotaen
 
-For et aktiekøb skal du bruge investeringspositionen, handelsdatoen og antallet af aktier. Inkluder påfyldningsprisen og kommission for at spore omkostningerne. For en investeringsforening skal du bruge de bekræftede andele og handel NAV på bekræftelsen. Et beløb, der debiteres fra din bank alene, kan inkludere et gebyr eller dække en ordre, der stadig afventer tildeling.
+Til et aktiekøb skal du bruge beholdningen, handelsdatoen og antallet af aktier. Medtag handelskurs og kurtage for at følge anskaffelsesprisen (GAK). Til en investeringsfond bruger du det bekræftede antal andele og handelskursen (NAV) fra bekræftelsen. Et rent kontotræk fra banken kan allerede indeholde gebyrer eller dække en ordre, der endnu ikke er afviklet.
 
-### Fra en sætning til en registreret handel
+### Fra én sætning til en registreret handel
 
-Aktiver Agentadgang i WorthTrail og tilslut din klient. Bed den om at liste stillinger. Match symbolet, valutaen og kontomærket. Hvis dette er en ny bedrift, skal du først etablere dens åbningsposition.
-For en eksisterende USD-position, prøv "Optag mit køb på 2 i juni af 10-aktier til $125, med en $1-kommission. Vis mig forhåndsvisningen først." Agenten bruger record_buy med dit beholdnings-id, mængde, pris, gebyr og dato. En tilknyttet kontantkonto skal være i USD.
-Tjek stigningen på 10-andelen og gebyret. Med ordinære aktier og tilknyttet afvikling er pengeudstrømningen $1,251. Godkend i samtalen. Klientapplikationen gentager opkaldet med bekræftelseskoden. Tjek posten med list_transactions.
+Slå Agentadgang til i WorthTrail, og forbind din klient. Bed den liste dine positioner, og afstem symbol, valuta og kontotag. Er der tale om en ny beholdning, opretter du først åbningspositionen.
+For en eksisterende USD-position kan du skrive: »Registrer mit køb den 2. juni af 10 aktier til 125 $ med 1 $ i kurtage. Vis mig forhåndsvisningen først.« Agenten kalder record_buy med beholdnings-ID, antal, kurs, gebyr og dato. En tilknyttet kontantkonto skal være i USD.
+Tjek stigningen på 10 aktier og gebyret. Ved almindelige aktier med tilknyttet afregning er trækbeløbet 1.251 $. Godkend i samtalen, hvorefter klienten gentager kaldet med bekræftelseskoden. Kontroller posteringen med list_transactions.
 
-### Et køb af fondsandele og indløsning
+### Tegning og indløsning af en fond
 
-For en eksisterende CNY fond, "Abonner på 800 bekræftede enheder på NAV 1.25, med et ¥2 gebyr" kort til record_buy. "Indløs 300 enheder på NAV 1.30, gebyr ¥1" kort til record_sell. Angiv de faktiske udførelsesdatoer. Gennemgå disse separat, eller bed om en batch-forhåndsvisning. Salg kræver tilstrækkelige enheder på handelsdatoen.
+For en eksisterende CNY-fond svarer »Tegn 800 bekræftede andele til NAV 1,25 med 2 ¥ i gebyr« til record_buy. »Indløs 300 andele til NAV 1,30, gebyr 1 ¥« svarer til record_sell. Angiv de faktiske handelsdatoer. Du kan gennemgå dem enkeltvis eller bede om én samlet batch-forhåndsvisning. Salg kræver tilstrækkeligt med andele på handelsdatoen.
 
-**Kan min assistent læse et skærmbillede?**
+**Kan min assistent aflæse et skærmbillede?**
 
-Det afhænger af klientapplikationen og filformatet. Bed den om at udtrække et udkast til tabel og markere ulæselige felter. WorthTrail MCP modtager strukturerede argumenter. Appens separate skærmbilledeimportør på enheden opretter beholdninger.
+Det afhænger af klienten og filformatet. Bed den udtrække en kladdetabel og markere utydelige felter. WorthTrail MCP modtager strukturerede parametre, mens appens egen lokale skærmbillede-import på enheden opretter beholdninger direkte.
 
-**Afgiver den en live ordre?**
+**Lægger den en rigtig ordre på børsen?**
 
-Nej. Ændringen opdaterer din personlige hovedbog. Citater kan opdateres uafhængigt. Et mægler-login og ordre-routing-forbindelse er uden for denne arbejdsgang.
+Nej. Ændringen opdaterer udelukkende din personlige journal. Markedskurser opdateres uafhængigt. Mæglerlogin og ordreafgivelse er ikke en del af dette flow.
 
-## [Registrer handlerne fra et kontoudtog samlet](https://worthtrail.app/da/guides/bulk-investment-transactions/)
+## [Indtast et kontoudtog med historiske handler i én gennemgået batch](https://worthtrail.app/da/guides/bulk-investment-transactions/)
 
-En assistent kan læse en erklæring, du deler, forberede rækker og ringe til WorthTrails oprindelige batchværktøj. Én godkendelse dækker 1–100 rækker. Brug CSV og skærmbilleder på enheden, når du har en liste over aktuelle beholdninger.
+En assistent kan læse en opgørelse, du deler, klargøre rækkerne og kalde WorthTrails indbyggede batchværktøj. Én godkendelse dækker 1–100 rækker. Brug CSV- eller lokal skærmbillede-import, når du blot har en liste over dine nuværende beholdninger.
 
 ### Vælg det rigtige udgangspunkt
 
-Et holding CSV eller skærmbillede giver dig positioner, mængder og omkostninger på et tidspunkt. Brug Masseimport til at kortlægge kolonner eller gennemgå de lokalt anerkendte bedrifter. En handelsbekræftelse eller mæglererklæring har udført handler med datoer og kontantbevægelser. Giv filen til et klientprogram, der kan læse den, og bed om en dateret tabel. WorthTrail MCP accepterer transaktionsobjekter. Den har ikke noget argument for upload af erklæringsfil.
+En beholdnings-CSV eller et skærmbillede viser positioner, antal og anskaffelsespris på ét bestemt tidspunkt. Brug Masseimport til at tilknytte kolonner eller gennemgå de lokalt genkendte positioner. En handelsnota eller mægleropgørelse indeholder derimod daterede handler og kontobevægelser. Giv filen til en klient, der kan læse den, og bed om en dateret tabel. WorthTrail MCP modtager transaktionsobjekter og har ingen direkte filupload til opgørelser.
 
-### Genopbyg hovedbogen i datorækkefølge
+### Genopbyg journalen i kronologisk rækkefølge
 
-Start med de åbningsbeholdninger og kontanter, der faktisk ligger før den første række. Match valutaer og konto-tags. Tjek eksisterende historik for allerede indtastede rækker. Et øjebliksbillede af aktuelle beholdninger plus de samme historiske køb ville dobbelttælle enheder.
-Få klientapplikationen til at sortere efter handelstid og vise enheder, udførelsespris, gebyrer, valuta og afviklingskonto. Hold ugenkendte linjer til side. Udelad en separat kommissionsrække, hvis det samme gebyr allerede er på en handel.
-Send op til 100 rækker til record_batch_transactions. Den forstår buy, sell, cash_change, cash_fee, cash_interest og cash_transfer. Udbytte bruger separate udbytte- eller afstemningsværktøjer.
-Sammenlign forhåndsvisningen med opgørelsen, godkend hele partiet og check beholdninger og luk kontanter. Mere end 100 rækker kræver flere godkendelser. Brug mindre successive batches, hvis en række afhænger af en tidligere ændring, der endnu ikke er registreret.
+Start med de faktiske åbningsbeholdninger og kontantsaldi før første række. Afstem valutaer og kontotags, og tjek eksisterende historik for allerede indtastede rækker. Et aktuelt beholdningssnapshot kombineret med de samme historiske køb vil tælle andele dobbelt.
+Lad klienten sortere efter handelstidspunkt og vise antal, handelskurs, gebyrer, valuta og afregningskonto. Sæt ugenkendte linjer til side, og udelad en separat kurtagerække, hvis gebyret allerede indgår i selve handlen.
+Send op til 100 rækker til record_batch_transactions, som håndterer buy, sell, cash_change, cash_fee, cash_interest og cash_transfer. Udbytter registreres via de særlige udbytte- eller afstemningsværktøjer.
+Sammenlign forhåndsvisningen med opgørelsen, godkend hele batchen, og tjek beholdninger samt slutsaldo. Mere end 100 rækker kræver flere godkendelser. Brug mindre på hinanden følgende batches, hvis en række afhænger af en tidligere ændring, der endnu ikke er gemt.
 
-### Bearbejdet eksempel
+### Konkret eksempel
 
-En erklæring viser et køb af fem ETF enheder til $80, et separat $2 depotgebyr og $4 kontante renter. På en eksisterende holding og matchende kontantkonto bliver disse et køb afregnet for $400, et kontantgebyr og kontante renter. Den forventede kontantændring er -$398. Klientapplikationen indsender rækkerne i den rækkefølge, du har markeret.
+En opgørelse viser køb af fem ETF-andele til 80 $, et separat depotgebyr på 2 $ og 4 $ i kontantrente. På en eksisterende beholdning og matchende kontantkonto bliver det til et køb afregnet for 400 $, et kontantgebyr og renteindtægt. Den forventede ændring i kontantsaldoen er −398 $. Klienten indsender rækkerne i den rækkefølge, du har kontrolleret.
 
 ### Fejl og sikre genforsøg
 
-En afvist forhåndsvisning identificerer rækkeindekser og returnerer ingen kode. Ret rækkerne og se forhåndsvisningen igen. Ved en commit-fejl gendanner batchhandleren den tidligere porteføljetilstand. En accepteret batch har ét ændrings-id, der skal fortrydes. En timeout kan skjule en vellykket commit. Tjek agentændringer og transaktionshistorik, før du indsender igen. Dette værktøj har ingen generel duplikatnøgle eller garanti for holdbarhed ved nedbrud på tværs af separate batches.
+En afvist forhåndsvisning angiver rækkeindeksene og returnerer ingen kode. Ret rækkerne og bed om en ny forhåndsvisning. Ved fejl under lagring gendanner batchhåndteringen porteføljens tidligere tilstand. En godkendt batch får ét ændrings-ID, så hele batchen kan fortrydes samlet. Da en timeout kan skjule en gennemført lagring, bør du altid tjekke agentændringer og transaktionshistorik, før du sender igen. Værktøjet har ingen generel dubletnøgle eller crash-garanti på tværs af adskilte batches.
 
-**Kan jeg indgå handler fra flere år siden?**
+**Kan jeg indtaste handler flere år tilbage i tiden?**
 
-Ja, inden for hovedbogens datoregler. En handel kan ikke gå forud for investeringspositionens åbningsdato. Rekonstruer åbningspositionen, tjek datoer og afstem hver erklæringsperiode, før du fortsætter.
+Ja, inden for journalens datoregler. En handel kan ikke ligge før beholdningens åbningsdato. Rekonstruer åbningspositionen, tjek datoer og afstem hver opgørelsesperiode, før du går videre.
 
 **Dækker én bekræftelse hele filen?**
 
-Det dækker præcis én indsendt batch med de samme argumenter. En fil kan kræve flere batches eller andre værktøjer, hver med sit eget preview.
+Den dækker præcis én indsendt batch med uændrede parametre. En stor fil kan kræve flere batches eller andre værktøjer, hver med sin egen forhåndsvisning.
 
-## [Få overblik over beholdninger, kontosaldi og gæld på tværs af konti](https://worthtrail.app/da/guides/multi-account-portfolio/)
+## [Se beholdninger hos flere mæglere samlet med kontanter og gæld](https://worthtrail.app/da/guides/multi-account-portfolio/)
 
-Du kan spore flere mæglere, en fondsplatform, indskud og et realkreditlån sammen uden at forbinde nogen af disse konti. Kontotags bevarer, hvor hver position hører hjemme. Markedskurser og FX kurser værdsætter de investeringspositioner, du registrerer.
+Du kan følge flere mæglere, en fondsplatform, tidsindskud og et boliglån samlet uden at koble nogen af kontiene op. Kontotags holder styr på, hvor hver position hører hjemme, mens markedskurser og valutakurser værdiansætter dine registrerede aktiver.
 
-### Konfigurer en kontovisning
+### Opsæt en kontovisning
 
-Opret en taggruppe til konti og et tag for hver mægler-, bank- eller fondsplatform. Registrer hver beholdning og afregningssaldo én gang. Tilføj forpligtelser separat.
-Tag positioner og kontanter med den tilsvarende konto. Hvis den samme ETF holdes hos to mæglere med forskellige omkostninger, behold to mærkede positioner. I MCP skal du kontrollere eksisterende matches, før du vælger at tillade et dubletsymbol.
-Vælg din rapporteringsvaluta. Gennemgå aktiver og passiver i oversigten, og sammenlign derefter kontogrupper. Overførsler mellem dine sporede kontantkonti kan registreres som én forbundet overførsel.
+Opret en taggruppe til konti og ét tag til hver mægler, bank eller fondsplatform. Registrer hver beholdning og kontantkonto én gang, og tilføj gæld separat.
+Tag positioner og kontantkonti med den tilhørende konto. Har du den samme ETF hos to mæglere med forskellig GAK, beholder du to separat taggede positioner. I MCP bør du tjekke eksisterende matches, før du tillader et duplikeret symbol.
+Vælg din rapporteringsvaluta. Gennemgå aktiver og gæld i overblikket, og sammenlign derefter kontogrupperne. Overførsler mellem dine registrerede kontantkonti kan bogføres som én samlet overførsel.
 
 ### Eksempel med to mæglere
 
-Placer en USD ETF og dens USD-saldo under Broker A. Tag en CNY-fond og dens kontanter under Broker B. Porteføljen værdier begge i din basisvaluta. Tilføj dit indskud og udestående lån for at se husstandens nettoformue. Brug list_tags og get_allocation med kontomærkegruppen til at læse hver gruppes aktiver, passiver og nettoværdi.
+Placér en USD-ETF og dens USD-kontantkonto under Mægler A, og tag en CNY-fond med tilhørende kontantsaldo under Mægler B. Porteføljen værdiansætter begge i din basisvaluta. Tilføj dit tidsindskud og din restgæld for at se husstandens samlede nettoformue. Brug list_tags og get_allocation med kontotaggruppen for at aflæse aktiver, gæld og nettoværdi pr. gruppe.
 
-**Vil min mæglers nye handler vises automatisk?**
+**Vises nye handler fra min mægler automatisk?**
 
-Du registrerer eller importerer handlerne. Automatiske prisopdateringer ændrer værdiansættelser. Valgfri privat iCloud-synkronisering bærer dine WorthTrail-data på tværs af dine enheder.
+Du registrerer eller importerer selv handlerne, mens automatiske kursopdateringer opdaterer værdiansættelsen. Valgfri privat iCloud-synkronisering holder dine WorthTrail-data synkroniseret på tværs af dine egne enheder.
 
-**Er der et separat mæglerkontotilslutningsværktøj?**
+**Findes der et særskilt værktøj til at forbinde en mæglerkonto?**
 
-Brug kontomærker og ID'er for beholdninger og kontantkonti. MCP kan liste disse og deres tildeling. Den logger ikke på mæglere.
+Brug kontotags samt ID’erne på dine beholdninger og kontantkonti. MCP kan liste disse og deres fordeling, men logger aldrig ind hos mæglere.
 
-## [Forstå ændringer i beholdninger og afkast](https://worthtrail.app/da/guides/investment-performance/)
+## [Forstå, hvad der ændrede dine beholdninger og dit afkast](https://worthtrail.app/da/guides/investment-performance/)
 
-WorthTrail viser, hvad du ejer i dag, og hvordan det klarede sig over tid. Åbningsomkostninger og prissatte handler understøtter omkostningsbaseret rapportering. Daglige rekorder og pengestrømme understøtter indtjeningskalenderen og præstationskurven.
+WorthTrail viser, hvad du ejer i dag, og hvordan det har udviklet sig over tid. Åbningskostpris og prissatte handler danner grundlag for kostprisrapportering, mens daglige opgørelser og kapitalstrømme driver Afkastkalenderen og afkastkurven.
 
-### Læs et salg mod den resterende beholdning
+### Forstå et delsalg i forhold til restbeholdningen
 
-Start med 10 aktier til en registreret pris på $100 hver. Sælg fire for $110 hver med et $2 salgsgebyr. Uden andre justeringer er den realiserede gevinst $38. Seks aktier er tilbage. Ved en kurs på $110 er deres urealiserede gevinst $60. Senere kursændringer påvirker de åbne seks aktier.
+Start med 10 aktier til en registreret anskaffelsespris på 100 $ pr. stk. Sælg fire til 110 $ pr. stk. med 2 $ i salgsgebyr. Uden andre reguleringer er den realiserede gevinst 38 $. Der er seks aktier tilbage; ved en kurs på 110 $ er deres urealiserede gevinst 60 $. Efterfølgende kursudsving påvirker kun de seks åbne aktier.
 
-### Find figurerne
+### Find tallene
 
-Indtast åbningsenhederne og omkostningerne, og notér derefter køb og salg med de faktiske priser og gebyrer. Et kvantumssalg kan ikke etablere en realiseret gevinst.
-Åbn Performance for at gennemgå omkostningsopdelingen, kalenderen eller periodekurven. Tjek, at datointervallet og omfanget matcher spørgsmålet.
-Gennem MCP spørg om get_cost_basis for omkostningsberegnet beholdninger og lukkede resultater, eller get_daily_earnings for kalender P&L. Brug get_performance med range: 1M for en månedlig visning.
+Indtast åbningsantal og anskaffelsespris, og registrer køb og salg med de faktiske kurser og gebyrer. Et salg uden pris (kun antal) kan ikke beregne en realiseret gevinst.
+Åbn Afkast for at gennemgå kostprisoversigt, Afkastkalender eller periodekurve. Tjek, at datointerval og afgrænsning passer til dit spørgsmål.
+Via MCP kan du hente get_cost_basis for positioner med kostpris og lukkede resultater, eller get_daily_earnings for kalenderafkast. Brug get_performance med range: 1M for en månedsvisning.
 
-### Adskil investeringsafkast fra tilføjede penge
+### Adskil investeringsafkast fra nye indbetalinger
 
-Et indskud hæver saldoen på kontoen. Indtjeningsberegningen justerer for kapitalstrømme. En ændring i nettoformuen kan også omfatte forpligtelser og valutakursbevægelser. Tjek basisvaluta, prishistorik og rapporteringsperiode ved afstemning af tal.
+En indbetaling øger kontosaldoen, men afkastberegningen korrigerer for kapitalstrømme. En ændring i nettoformuen kan også afspejle gæld og valutakursudsving. Kontroller altid basisvaluta, kurshistorik og rapporteringsperiode ved afstemning.
 
-**Hvorfor mangler der en gevinst?**
+**Hvorfor mangler et gevinsttal?**
 
-Beholdninger uden en bogført omkostning kan stadig have en markedsværdi. Omkostningsrapporten identificerer positioner med omkostninger. En periodeændring kan være utilgængelig, når der ikke er tilstrækkelig historie.
+Beholdninger uden registreret anskaffelsespris kan stadig have en markedsværdi, men kostprisrapporten medtager kun positioner med kostpris. En periodeændring kan også mangle, hvis der endnu ikke er tilstrækkelig historik.
 
-## [Se porteføljen og registrer handler med Claude Code](https://worthtrail.app/da/guides/claude-mcp-net-worth-tracker/)
+## [Brug Claude Code til at læse din portefølje og registrere en handel](https://worthtrail.app/da/guides/claude-mcp-net-worth-tracker/)
 
-Brug Claude Code på den computer, der kan nå WorthTrail. Start med en læsning som "Hvad er mine samlede aktiver og passiver?" Aktiver registrering, når du vil have Claude til at udarbejde og anvende finansposteringer.
+Kør Claude Code på den Mac, der kører WorthTrail, eller på en Windows-pc eller Mac på samme betroede Wi-Fi eller Internetdeling som din iPhone eller iPad. Hold WorthTrail i forgrunden under mobilsessionen. Start med en læseforespørgsel som »Hvad er mine samlede aktiver og min samlede gæld?«, og slå registrering til, når Claude Code må forberede og bogføre posteringer.
 
-### Tilslut fra terminalen
+### Forbind fra terminalen
 
-På Mac skal du åbne Agentadgang. På iPhone eller iPad, start sessionen, tillad adgang til lokalt netværk og forbliv på skærmen Agentadgang på betroet Wi-Fi eller personligt hotspot.
-På computeren skal du bruge URL'en og tokenet vist med WorthTrail. For standard Mac-porten registrerer kommandoen nedenfor en brugerdefineret server. Erstat telefonens viste URL med en LAN-session.
-I Claude Code åbnes /mcp for at inspicere forbindelsen. Bed om get_net_worth og list_positions, før du aktiverer skrivning.
+Åbn Agentadgang på Mac. På iPhone eller iPad starter du sessionen, tillader adgang til Lokalt netværk og bliver på skærmen Agentadgang på et betroet Wi-Fi eller Internetdeling.
+Brug den URL og det token, WorthTrail viser, på computeren. Til standardporten på Mac registrerer kommandoen nedenfor en server på brugerniveau. Erstat URL’en med den viste adresse fra telefonen ved en LAN-session.
+Åbn /mcp i Claude Code for at tjekke forbindelsen. Bed først om get_net_worth og list_positions, før du aktiverer skrivning.
 claude mcp add --transport http --scope user worthtrail http://127.0.0.1:47821/mcp --header "Authorization: Bearer YOUR_TOKEN"
 
-### Fra første læsning til en bekræftet indtastning
+### Fra første opslag til bekræftet registrering
 
-Prøv "Hvilke af mine midler har en registreret pris?" Aktiver derefter Lad agenter registrere ændringer og spørg "Se forhåndsvisning af et køb af 12 flere enheder i denne beholdning til 8.50 i sin egen valuta." Tjek investeringsposition, udførelsesdato, pris og kassekonto. Efter godkendelse sender Claude de samme argumenter med koden. Bed om investeringspositionens transaktionsliste for at kontrollere resultatet.
+Prøv først: »Hvilke af mine fonde har en registreret anskaffelsespris?« Slå derefter »Tillad agenter at registrere ændringer« til, og spørg: »Vis en forhåndsvisning af køb af 12 ekstra andele i denne beholdning til 8,50 i dens egen valuta.« Tjek beholdning, handelsdato, kurs og kontantkonto. Efter godkendelse sender Claude de samme parametre med koden. Bed om beholdningens transaktionsliste for at kontrollere resultatet.
 
-### Claude Desktop og fjernbetjeningsstik
+### Claude Desktop og fjerntilslutninger
 
-Terminalkommandoen konfigurerer Claude Code. Anthropics brugerdefinerede fjernforbindelser forbinder fra sin sky, også når de tilføjes i Desktop-chat. Et enhedslokalt HTTP-slutpunkt kræver en klientkørselstid med en lokal rute. Tjek hvilken Claude overflade der kører serverforbindelsen, før du bruger en opsætningsopskrift. Claude Code MCP dokumentation · Antropiske konnektorkrav.
+Terminalkommandoen konfigurerer Claude Code. Anthropics brugerdefinerede fjernforbindelser forbinder fra skyen – også når de tilføjes i Desktop-chatten. Et lokalt HTTP-endepunkt på din enhed kræver en klient-runtime med lokal netværksrute. Tjek derfor, hvilken Claude-flade der opretter serverforbindelsen, før du følger en opsætningsguide. Claude Code MCP-dokumentation · Krav til Anthropic-forbindelser.
 
-**Min telefon viser en adresse, men Claude kan ikke oprette forbindelse. Hvad skal jeg tjekke?**
+**Min telefon viser en adresse, men Claude kan ikke forbinde. Hvad skal jeg tjekke?**
 
-Brug den viste LAN-adresse og port, hold skærmen åben og brug den aktuelle token. På en computer peger 127.0.0.1 på selve computeren.
+Brug nøjagtig den viste LAN-adresse og port, hold skærmen åben, og brug det aktuelle token. På en computer peger 127.0.0.1 altid på computeren selv.
 
-## [Registrer aktie- og fondshandler med Codex](https://worthtrail.app/da/guides/codex-investment-tracking/)
+## [Registrer aktie- og fondstransaktioner med Codex](https://worthtrail.app/da/guides/codex-investment-tracking/)
 
-En lokal Codex-klient kan læse WorthTrail over Streamable HTTP og forberede transaktionsposter. Brug en computer med adgang til Mac loopback-slutpunktet eller til iPhone eller iPads aktive private netværkssession.
+En lokal Codex-klient kan læse WorthTrail over Streamable HTTP og klargøre transaktionsposteringer. Brug en computer med adgang til Mac’ens loopback-endepunkt eller til den aktive lokale netværkssession på din iPhone eller iPad.
 
 ### Konfigurer Codex på din computer
 
-Åbn Agentadgang i WorthTrail. Kopier slutpunktet og placer dets token i miljøvariablen WORTHTRAIL_MCP_TOKEN, der er tilgængelig for din Codex-proces.
-Tilføj følgende til din Codex brugerkonfiguration (~/.codex/config.toml). For en iPhone eller iPad skal du bruge dens viste adresse i stedet for localhost. Gem legitimationsoplysninger på din computer.
-Åbn en lokal Codex-session, og tjek codex mcp list. Bed den om at liste positioner og deres valutaer, før du registrerer noget.
+Åbn Agentadgang i WorthTrail. Kopiér endepunktet, og læg tokenet i miljøvariablen WORTHTRAIL_MCP_TOKEN, så din Codex-proces har adgang til det.
+Tilføj følgende til din brugerkonfiguration for Codex (~/.codex/config.toml). På iPhone eller iPad bruger du den viste adresse i stedet for localhost. Opbevar kun legitimationsoplysninger på din egen computer.
+Åbn en lokal Codex-session, og tjek codex mcp list. Bed den liste positioner og valutaer, før du registrerer noget.
 [mcp_servers.worthtrail]
 url = "http://127.0.0.1:47821/mcp"
 bearer_token_env_var = "WORTHTRAIL_MCP_TOKEN"
 
-### Forhåndsvisning af en fondindløsning
+### Forhåndsvis en fondsindløsning
 
-Spørg "Match denne erklæring til min fond under Broker B. Forhåndsvis indløsning af 50 enheder til 1.20, gebyr 0.50, i fondens valuta." Codex leverer det matchede ID til record_sell. Tjek udførelsesdatoen og resterende enheder. Med optagelse aktiveret, godkend forhåndsvisningen og bed Codex om at bekræfte den gemte række.
-For en lokal erklæringsfil skal du kun give klientapplikationen adgang til den relevante fil. Bed om et udkast til tvetydige rækker, før du sender nogen skriveopkald. Codex MCP konfiguration.
+Spørg: »Match denne opgørelse med min fond hos Mægler B. Vis forhåndsvisning af indløsning af 50 andele til 1,20, gebyr 0,50, i fondens valuta.« Codex sender det matchede ID til record_sell. Tjek handelsdatoen og de resterende andele. Når registrering er aktiveret, godkender du forhåndsvisningen og beder Codex verificere den gemte række.
+Ved en lokal opgørelsesfil bør du kun give klienten adgang til den relevante fil og bede om en kladde over tvivlsomme rækker, før der sendes skrivekald. Codex MCP-konfiguration.
 
-**Giver tilslutning af Codex det handelsautoritet?**
+**Giver tilslutning af Codex adgang til at handle for mig?**
 
-Den kan forespørge og, med registrering aktiveret, opdatere din WorthTrail hovedbog. Tjenesten har ingen mæglerhandelsoplysninger.
+Den kan forespørge og, hvis registrering er aktiveret, opdatere din WorthTrail-journal. Tjenesten opbevarer ingen mægleroplysninger.
 
-**Hvorfor udløb et bekræftet opkald?**
+**Hvorfor udløb et bekræftet kald?**
 
-Tjek den aktuelle session og token. Anmod om en ny forhåndsvisning, gennemgå rækkerne igen og send den nye kode med uændrede argumenter.
+Tjek den aktive session og det aktuelle token. Bed om en ny forhåndsvisning, gennemgå rækkerne igen, og send den nye kode med uændrede parametre.
 
-## [Før regnskab med investeringer uden at forbinde banken](https://worthtrail.app/da/guides/no-bank-login-net-worth-tracker/)
+## [Før en personlig investeringsjournal uden at forbinde din bank](https://worthtrail.app/da/guides/no-bank-login-net-worth-tracker/)
 
-Du kan bruge WorthTrail uden bank- eller mægleroplysninger. Din portefølje gemmes lokalt med SwiftData. Du vælger, om du vil synkronisere gennem din private iCloud-database eller give en AI-klient adgang.
+Du kan bruge WorthTrail helt uden bank- eller mæglerlogin. Din portefølje gemmes lokalt med SwiftData. Du vælger selv, om du vil synkronisere via din private iCloud-database eller give en AI-klient adgang.
 
-### Opbyg en lokal balance
+### Opbyg en lokal formuebalance
 
-Tilføj en kassebeholdning, en aktie eller fond og en forpligtelse. Brug en investeringsposition CSV eller skærmbilledeimportøren på enheden til en større startportefølje.
-Indstil rapporteringsvalutaen og gennemgå oversigten. Understøttede symboler og valutaer kan opdateres fra udbydere af markedsdata. For ejendom eller andre manuelt værdisatte aktiver skal du selv indtaste en værdiansættelse.
-Brug en adgangskodekrypteret lokal sikkerhedskopi til en bærbar kopi. Aktiver privat iCloud-synkronisering, når du vil have dine egne Apple-enheder til at dele hovedbogen.
+Tilføj en kontantkonto, en aktie eller fond og en gældspost. Brug en beholdnings-CSV eller den lokale skærmbillede-import på enheden, hvis du starter med en større portefølje.
+Vælg rapporteringsvaluta, og gennemgå overblikket. Understøttede symboler og valutaer opdateres automatisk fra markedsdataudbydere. For bolig eller andre manuelt vurderede aktiver indtaster du selv værdien.
+Opret en adgangskodebeskyttet lokal sikkerhedskopi, når du vil have en bærbar kopi. Slå privat iCloud-synkronisering til, hvis dine egne Apple-enheder skal dele journalen.
 
-### Vælg, hvad din AI-klient modtager
+### Bestem selv, hvad din AI-klient modtager
 
-Agentadgang er valgfrit. En lokal forbindelse leverer ønskede værktøjsresultater til den klientapplikation, du godkender. En hostet model kan modtage disse resultater eller en hvilken som helst fil, du giver klientapplikationen under sine egne betingelser. Fjern irrelevante personlige oplysninger før deling for at udtrække erklæringen. Brug læseadgang til en saldokontrol, og aktivér kun registrering for ændringer, du har til hensigt at gennemgå.
+Agentadgang er valgfrit. En lokal forbindelse leverer kun de forespurgte værktøjsresultater til den klient, du godkender. En cloud-hostet model kan modtage disse resultater eller filer, du giver klienten, under sine egne vilkår. Fjern overflødige personoplysninger fra opgørelser, før du deler dem. Brug læseadgang til saldotjek, og aktiver kun skrivning til ændringer, du vil gennemgå.
 
-**Kan jeg spore priser uden banklogin?**
+**Kan jeg følge kurser uden banklogin?**
 
-Ja. Offentlige tilbud og FX-opdateringer værdsætter de investeringspositioner, du leverer. Et prisfeed importerer ikke saldi, handler eller kontantbevægelser fra en bank.
+Ja. Offentlige kurs- og valutadata værdiansætter de beholdninger, du indtaster. Et kursfeed importerer aldrig saldi, handler eller kontobevægelser fra en bank.
 
-**Hvilke enheder og begrænsninger gælder?**
+**Hvilke enheder og grænser gælder?**
 
-Brug iOS eller iPadOS 17 eller nyere, eller macOS 14 eller nyere. Alle funktioner er tilgængelige for op til ti kombinerede aktiver, kontantkonti og passiver. Pro løfter varegrænsen.
+Kræver iOS eller iPadOS 17 eller nyere, eller macOS 14 eller nyere. Alle funktioner er tilgængelige for op til ti samlede aktiver, kontantkonti og gældsposter. Pro fjerner grænsen.
 
-## [Oversigt over MCP-værktøjer](https://worthtrail.app/da/mcp/tools/)
+## [WorthTrail MCP-værktøjsreference](https://worthtrail.app/da/mcp/tools/)
 
-Oversigten bygger på kataloget tools/list i WorthTrail 1.4.69. Vælg værktøj efter opgave, og brug id’er fra din egen portefølje i kaldet.
+Denne reference bygger på tools/list-kataloget i WorthTrail 1.4.69. Find et værktøj efter opgave, og brug ID’er fra din egen portefølje til at sammensætte kaldet.
 
 ### Forbindelse, tilladelser og svar
 
-Tænd for Agentadgang, lås WorthTrail op og vent på, at hovedbogen er indlæst. Send autentificerede anmodninger til Mac loopback-slutpunktet eller det aktive iPhone eller iPad LAN-slutpunkt. Hver POST til /mcp kræver det aktuelle Bearer-token. Skriver kræver også Lad agenter registrere ændringer. Discovery viser alle værktøjsdefinitioner, selv når optagelse er slået fra. Den gratis godtgørelse dækker ti samlede aktiver, kassekonti og passiver. Transaktioner på eksisterende positioner forbruger ikke en vare.
-Eksempler viser params af en JSON-RPC tools/call. Erstat illustrative UUID'er, datoer og beløb med opsøgte ID'er og faktiske kontooplysninger. Vellykkede læsninger returnerer JSON i result.structuredContent og en tekstgengivelse i content. Hver værktøjsindgang beskriver dets resultat. For sidelæser skal du videregive next_offset som næste offset indtil null.
-Et skriveeksempel returnerer status: needs_confirmation, preview, confirmation og expires_in_seconds. Klientapplikationen viser forhåndsvisningen, opnår din godkendelse og sender det samme værktøj og argumenter plus engangskoden. Koderne er som standard ti minutter med 2, 5, 10, 30 og 60 minutter tilgængelige. Serveren kontrollerer token, indstillinger, argumenter og kode. Menneskelig godkendelse sker i klientansøgningen. En vellykket ændring returnerer normalt status: recorded, dens forhåndsvisning, change_id og can_undo. Fortryd i sig selv opretter ikke et nyt ændrings-id.
-Et ugyldigt token returnerer HTTP 401. En afvist oprindelse eller vært returnerer 403. Værktøjsargument og låsefejl returnerer result.isError og en besked. Et ukendt værktøjsnavn er JSON-RPC −32602. Undersøg også den strukturerede status for batchvalideringsfejl. Ret input og forhåndsvisning igen efter en udløbet eller brugt kode.
-Anmodningsteksten HTTP er begrænset til 1 MiB. Større anmodninger returnerer 413. Transaktionsrækkegrænsen kontrolleres separat.
+Slå Agentadgang til, lås WorthTrail op, og vent til journalen er indlæst. Send autentificerede forespørgsler til Mac’ens loopback-endepunkt eller det aktive LAN-endepunkt på iPhone eller iPad. Hver POST til /mcp kræver det aktuelle Bearer-token. Skrivekald kræver desuden »Tillad agenter at registrere ændringer«. Discovery viser alle værktøjsdefinitioner, også når skrivning er slået fra. Den gratis grænse dækker ti samlede aktiver, kontantkonti og gældsposter; transaktioner på eksisterende positioner tæller ikke med.
+Eksemplerne viser params i et JSON-RPC-kald til tools/call. Erstat eksempel-UUID’er, datoer og beløb med opslåede ID’er og reelle data fra opgørelsen. Vellykkede læsekald returnerer JSON i result.structuredContent samt en tekstvisning i content. Hvert opslag beskriver sit resultat. Ved sideopdelte læsninger sender du next_offset som næste offset, indtil værdien er null.
+En skriveforhåndsvisning returnerer status: needs_confirmation, preview, confirmation og expires_in_seconds. Klienten viser forhåndsvisningen, indhenter din godkendelse og sender samme værktøj og parametre igen med engangskoden. Koder udløber som standard efter ti minutter (mulige valg: 2, 5, 10, 30 og 60 minutter). Serveren tjekker token, indstillinger, parametre og kode; den menneskelige godkendelse sker i klienten. En gennemført ændring returnerer normalt status: recorded, forhåndsvisningen, change_id og can_undo. Fortryd opretter ikke et nyt ændrings-ID.
+Et ugyldigt token giver HTTP 401; en afvist origin eller vært giver HTTP 403. Parameter- og låsefejl returnerer result.isError med en fejlbesked. Et ukendt værktøjsnavn giver JSON-RPC −32602. Tjek også den strukturerede status ved batchvalideringsfejl. Ret input og bed om en ny forhåndsvisning efter en udløbet eller brugt kode.
+HTTP-forespørgslens indhold er begrænset til 1 MiB; større forespørgsler får HTTP 413. Grænsen for antal transaktionsrækker kontrolleres separat.
 
-### Dato-, valuta- og argumentkonventioner
+### Konventioner for datoer, valutaer og parametre
 
-Brug JSON tal for beløb, priser, mængder og gebyrer. Brug understøttede ISO-valutakoder. Rapportering er standard til basisvalutaen. Handler bruger investeringspositionens valuta, og valgfri kontantafregning kræver en matchende kontovaluta. Brug ISO 8601 med en offset for et handelstidsstempel. Uden forskydning gælder lokal enhedstid. En bar YYYY-MM-DD på en handel betyder lokal middag. Datointervalfiltre accepterer YYYY-MM-DD. Udtalelsesafstemning accepterer også en IANA tidszone. Procentdele er brøker, så 0.05 betyder 5%.
-Tabeller inkluderer obligatoriske og valgfrie felter, indlejrede typer og annoncerede begrænsninger. Udeladte værdier følger de angivne standarder eller handlerens betingede regler. Nye planer har brug for en frekvens, CUSTOM-intervaller har brug for to datoer, og et indskud kræver præcis én løbetid eller løbetidsspecifikation. Tjek værktøjets formål for det relevante aktiv eller posttype. På din enhed returnerer initialize serverInfo.version. Download inputskemaerne og annoteringerne.
-To handlere specialiserer den delte valutafeltbeskrivelse i råskemaet. På search_assets filtrerer den resultater, uden valutarestriktioner, når den udelades. Et opgørelsesudbytte bruger som standard investeringspositionens valuta, herunder i en afstemningsbatch. Tabellerne dokumenterer disse handlerregler. De downloadbare skemaer bevarer de annoncerede definitioner.
+Brug JSON-tal til beløb, kurser, antal og gebyrer samt understøttede ISO-valutakoder. Rapporter bruger som standard basisvalutaen. Handler bruger beholdningens valuta, og valgfri kontantafregning kræver en kontantkonto i samme valuta. Brug ISO 8601 med tidszoneforskydning til handelstidspunkter; uden forskydning bruges enhedens lokale tid. En ren YYYY-MM-DD ved en handel betyder kl. 12:00 lokal tid. Datointervalfiltre accepterer YYYY-MM-DD, og afstemning af opgørelser accepterer også en IANA-tidszone. Procenter angives som decimaltal, så 0,05 svarer til 5 %.
+Tabellerne viser påkrævede og valgfrie felter, indlejrede typer og dokumenterede begrænsninger. Udeladte værdier følger angivne standarder eller betingede regler: nye planer kræver en frekvens, CUSTOM-intervaller kræver to datoer, og et tidsindskud kræver præcis én løbetids- eller udløbsangivelse. Tjek værktøjets formål for den relevante aktiv- eller posteringstype. På enheden returnerer initialize versionen i serverInfo.version. Download inputskemaer og annoteringer.
+To håndteringer præciserer den delte beskrivelse af valutafeltet i råskemaet: I search_assets filtrerer det resultaterne (ingen begrænsning når det udelades). Et opgørelsesudbytte bruger som standard beholdningens valuta, også i en afstemningsbatch. Tabellerne dokumenterer disse regler, mens de downloadbare skemaer bevarer de annoncerede definitioner.
 
-### Transaktionsbatcher, fejl og genforsøg
+### Transaktionsbatches, fejl og genforsøg
 
-record_batch_transactions accepterer 1–100 objekter. Hver har en type og de tilsvarende enkeltværktøjsargumenter. Understøttede typer er buy, sell, cash_change, cash_interest, cash_fee og cash_transfer. Den, der ringer, leverer ordren. Enhver ugyldig række returnerer validation_failed, nul-baserede rækkeindekser og fejl uden kode. Bekræftelse begår rækkerne i rækkefølge. En kastet commit-fejl gendanner den tidligere porteføljetilstand. En vellykket batch logges og kan fortrydes som en enhed. Cross-batch atomicitet og genvinding fra procesafslutning er uden for denne garanti.
-Almindelige handler og transaktionsbatcher har ikke noget generelt eksternt handels-id, duplikatfilter eller idempotensnøgle. Bekræftelseskoden forhindrer genafspilning af denne kode. En ny forhåndsvisning kan registrere de samme handler to gange. Tjek loggen og hovedbogen efter et tabt svar. Opgørelsesudbytte og afstemning har specifik genforsøgs-semantik for reference og batch_id. Et matchende genforsøg kan returnere already_recorded med operation_id. Modstridende argumenter afvises. Hver afstemningsrækkearray accepterer højst 1,000 poster. add_market_assets åbner op til 50 noterede bedrifter med sine egne duplikat-symbolchecks.
+record_batch_transactions accepterer 1–100 objekter, hver med en type og de tilsvarende parametre fra enkeltværktøjet. Understøttede typer er buy, sell, cash_change, cash_interest, cash_fee og cash_transfer. Kalderen bestemmer rækkefølgen. Enhver ugyldig række returnerer validation_failed, nulbaserede rækkeindeks og fejl uden kode. Bekræftelse bogfører rækkerne i rækkefølge; en fejl under lagring gendanner porteføljens tidligere tilstand. En gennemført batch logføres og kan fortrydes samlet. Atomicitet på tværs af batches og gendannelse efter procesnedbrud indgår ikke i garantien.
+Almindelige handler og transaktionsbatches har intet generelt eksternt handels-ID, dubletfilter eller idempotensnøgle. Bekræftelseskoden forhindrer genafspilning af netop den kode, men en ny forhåndsvisning kan bogføre de samme handler to gange. Tjek log og journal efter et tabt svar. Opgørelsesudbytter og afstemning har derimod specifik genforsøgssemantik via reference og batch_id: Et matchende genforsøg kan returnere already_recorded med operation_id, mens modstridende parametre afvises. Hvert rækkearray i afstemning tager højst 1.000 poster. add_market_assets åbner op til 50 børsnoterede beholdninger med egen dubletkontrol på symboler.
 
-### Et køb, fra forhåndsvisning til bekræftelse
+### Ét køb, fra forhåndsvisning til bekræftelse
 
-Erstat prøve-UUID med en faktisk beholdning, der blev åbnet før handelsdatoen. Send forhåndsvisningsanmodningen først.
+Erstat eksempel-UUID’en med en reel beholdning, der er åbnet før handelsdatoen, og send forhåndsvisningskaldet først.
 {
 "jsonrpc": "2.0",
 "id": 1,
@@ -315,7 +315,7 @@ Erstat prøve-UUID med en faktisk beholdning, der blev åbnet før handelsdatoen
 }
 }
 }
-Tjek enheder, pris, gebyrer, tidspunkt og investeringspositionen ændres i structuredContent.preview. Efter godkendelse skal du erstatte CODE_FROM_PREVIEW med den uudløbne bekræftelse fra dette svar. Hold investeringspositions-id'et og alle handelsargumenter identiske.
+Kontroller antal, kurs, gebyrer, tidspunkt og beholdningsændring i structuredContent.preview. Efter godkendelse erstatter du CODE_FROM_PREVIEW med den gyldige bekræftelseskode fra svaret, mens beholdnings-ID og alle handelsparametre forbliver uændrede.
 {
 "jsonrpc": "2.0",
 "id": 2,
@@ -332,70 +332,70 @@ Tjek enheder, pris, gebyrer, tidspunkt og investeringspositionen ændres i struc
 }
 }
 }
-Ved succes, tjek status og change_id, og ring derefter list_transactions med samme asset_id. For batchindtastning gælder de samme to trin for hele varearrayet, inklusive dets rækkefølge.
+Ved succes tjekker du status og change_id og kalder derefter list_transactions med samme asset_id. Ved batchindtastning gælder de samme to trin for hele items-arrayet inkl. rækkefølgen.
 
 ### Understøttede valutakoder
 
 AED · AFN · ALL · AMD · AOA · ARS · AUD · AZN · BAM · BBD · BDT · BHD · BMD · BND · BOB · BRL · BSD · BTN · BWP · BYN · BZD · CAD · CDF · CHF · CLP · CNY · COP · CRC · CVE · CZK · DKK · DOP · DZD · EGP · EUR · FJD · GBP · GEL · GHS · GMD · GTQ · GYD · HKD · HNL · HUF · IDR · ILS · INR · IQD · ISK · JMD · JOD · JPY · KES · KGS · KHR · KRW · KWD · KYD · KZT · LAK · LBP · LKR · LRD · LYD · MAD · MDL · MGA · MKD · MMK · MNT · MOP · MRU · MUR · MVR · MWK · MXN · MYR · MZN · NAD · NGN · NIO · NOK · NPR · NZD · OMR · PAB · PEN · PGK · PHP · PKR · PLN · PYG · QAR · RON · RSD · RUB · RWF · SAR · SBD · SCR · SEK · SGD · SLE · SRD · STN · SZL · THB · TJS · TMT · TND · TOP · TRY · TTD · TWD · TZS · UAH · UGX · USD · UYU · UZS · VES · VND · VUV · XAF · XCD · XOF · YER · ZAR · ZMW · ZWG
 
-## [Udgivelseshistorik](https://worthtrail.app/da/changelog/)
+## [Versionshistorik](https://worthtrail.app/da/changelog/)
 
-Se nyere versioner og tidligere milepæle. Datoer og platforme er angivet som i App Store. Apple versionshistorik.
+Gennemse seneste opdateringer og tidligere milepæle. Hvert opslag viser platforme og dato som angivet i App Store. Apples versionshistorik.
 
 ### 1.4.69 · 2026-12-10 · iPhone og iPad
 
-Det er nemmere at vælge analyseomfang på siden Ydeevne.
-Skift modulernes rækkefølge nederst på siden Ydeevne.
-Tyske, koreanske, norske, danske, svenske og nederlandske oversættelser er forbedret.
-Eksempler på CSV-import bruger valutaen i dit område.
-Importvisningen bruger lokale tal- og valutaformater.
-Procenter og procentpoint vises i lokalt format.
-Dobbelte valutakoder i gældsoplysninger er rettet.
-Enhedsmærkaten for tilbagevendende investeringer er rettet.
+Forenklet område- og datovælger på siden Afkast.
+Omarrangér moduler på siden Afkast direkte nederst på siden.
+Finslebne oversættelser på tysk, koreansk, norsk, dansk, svensk og nederlandsk.
+Eksempler på CSV-import bruger nu valutaen i din region.
+Importforhåndsvisninger følger lokale tal- og valutaformater.
+Procenter og procentpoint følger lokale formater.
+Rettet dublerede valutakoder i gældsdetaljer.
+Rettet enhedsetiketten i detaljer for faste investeringsplaner.
 
 ### 1.4.68 · 2026-12-09 · iPhone og iPad
 
-Se fordelingen af aktiver og dens udvikling efter valuta.
-Filtrér aktiver, afkast og transaktioner efter valuta.
-Forbedrede oversættelser og finansielle termer på flere sprog.
-Rettede kort genindlæsning ved start af historikken for aktiver med manuelle priser.
-Læs præstationsvejledningen.
+Se aktivfordeling og tilhørende historik opdelt efter valuta.
+Filtrer efter valuta i Aktiver, Afkast og transaktionshistorik.
+Forbedrede oversættelser og finansiel terminologi på flere sprog.
+Rettet kort genindlæsning ved opstart for historik over manuelt vurderede aktiver.
+Læs afkastguiden.
 
 ### 1.4.67 · 2026-12-07 · iPhone, iPad og Mac
 
-Registrer afkast, du modtager som ekstra enheder i dine beholdninger.
-Registrer gebyrer ved lukning af positioner, også ved samlet lukning og udløb af optioner.
-AI-agenter kan redigere registrerede lukninger og registrere gebyrer ved optionsudløb.
-Dialogerne til krypteret backup er rettet og viser status for eksport og gendannelse.
-Unødig genopbygning af historikken ved opstart er rettet.
+Registrer belønninger modtaget som ekstra andele direkte i dine beholdninger.
+Registrer gebyrer ved lukning af positioner, herunder masselukninger og optionsudløb.
+AI-agenter kan redigere lukningsposteringer og registrere gebyrer ved optionsudløb.
+Dialoger til krypterede sikkerhedskopier virker igen og viser fremskridt ved eksport og gendannelse.
+Fjernet unødvendig genopbygning af historik ved opstart.
 
 ### 1.4.66 · 2026-12-04 · iPhone, iPad og Mac
 
-Appen starter hurtigere.
-Mere flydende animationer, når oversigten åbnes.
-Appen reagerer bedre, når data indlæses og gemmes.
+Hurtigere opstart, når appen åbnes.
+Mere glidende indgangsanimationer på Oversigten.
+Appen reagerer hurtigere under indlæsning og lagring af data.
 
 ### 1.4.65 · 2026-12-04 · iPhone, iPad og Mac
 
-Forgrunds lokalnetværk Agentadgang ankom iPhone og iPad. Masseimport fik et AI Agent-indgangspunkt. Mac bevarer sin loopback-forbindelse. Sammenlign enhedsopsætning og tilladelser.
+Agentadgang over lokalt netværk i forgrunden kom til iPhone og iPad. Masseimport fik en indgang til AI-agent, mens Mac beholder sin loopback-forbindelse. Sammenlign enhedsopsætning og tilladelser.
 
 ### 1.4.64 · 2026-12-03 · Mac
 
-Det frigivne værktøjssæt inkluderer native blandede transaktionsbatches med én forhåndsvisning og bekræftelse. Handels- og FX gebyrer og livscyklusregistreringer for optioner understøttes. Se batchtransaktionsskemaet.
+Det udgivne værktøjssæt omfatter indbyggede blandede transaktionsbatches med én samlet forhåndsvisning og bekræftelse. Handels- og valutagebyrer samt optionslivscyklus understøttes. Se skemaet for transaktionsbatches.
 
 ### 1.4.57 · 2026-11-18 · iPhone og iPad
 
-Screenshotgenkendelse på enheden og kolonnekortlagt CSV importer tilføjede åbningsbeholdninger i bulk. Vælg arbejdsgangen for din fil.
+Lokal skærmbillede-genkendelse på enheden og CSV-import med kolonnematch gjorde det muligt at tilføje åbningsbeholdninger samlet. Vælg den rigtige metode til din fil.
 
 ### 1.4.46 · 2026-11-03 · Mac
 
-En kumulativ indtjeningskurve blev tilføjet. Lokale agenter fik adgang til daglig historie, beholdninger og transaktionsregistre.
+Tilføjet kumulativ afkastkurve. Lokale agenter fik adgang til daglig historik, beholdninger og transaktionsposteringer.
 
 ### 1.4.31 · 2026-10-10 · Mac
 
-Den første Mac-udgivelse sendte lokale porteføljeforespørgsler og autoriseret hovedbog skriver sammen. Optagelse krævede en separat switch, forhåndsvisning og bekræftelseskode. Den moderne iPhone-skærm forklarede Mac-opsætningen. Den mobile server fulgte efter i 1.4.65. Læs om adgang og bekræftelse.
-Udgivelsesbemærkningerne fra oktober 6, 2026 iPhone introducerede Mac-funktionen til iPhone-brugere. Den dato identificerer iPhone-udgivelsen.
-Tysk Mac App Store versionshistorik
+Den første Mac-udgivelse leverede lokale porteføljeopslag og godkendte journalposteringer samlet. Registrering krævede en separat kontakt, forhåndsvisning og bekræftelseskode. Datidens iPhone-skærm forklarede Mac-opsætningen; mobilserveren fulgte i 1.4.65. Læs om adgang og bekræftelse.
+Udgivelsesnoterne til iPhone fra 6. oktober 2026 præsenterede Mac-funktionen for iPhone-brugere; denne dato angiver iPhone-udgivelsen.
+Tysk Mac App Store-versionshistorik
 
 ## [Vejledninger til investeringer og MCP](https://worthtrail.app/da/guides/)
 
@@ -404,12 +404,12 @@ Se, hvordan du registrerer investeringer, gennemgår afkast og forbinder en AI-k
 ### Vejledninger efter emne
 
 Registrer aktie- og fondshandler med en AI-assistent
-Registrer handlerne fra et kontoudtog samlet
-Få overblik over beholdninger, kontosaldi og gæld på tværs af konti
-Forstå ændringer i beholdninger og afkast
-Se porteføljen og registrer handler med Claude Code
-Registrer aktie- og fondshandler med Codex
-Før regnskab med investeringer uden at forbinde banken
+Indtast et kontoudtog med historiske handler i én gennemgået batch
+Se beholdninger hos flere mæglere samlet med kontanter og gæld
+Forstå, hvad der ændrede dine beholdninger og dit afkast
+Brug Claude Code til at læse din portefølje og registrere en handel
+Registrer aktie- og fondstransaktioner med Codex
+Før en personlig investeringsjournal uden at forbinde din bank
 
 ### Hvad løber hvor?
 
@@ -423,37 +423,37 @@ Fondshandel: "Tilmeld dig for 800 enheder på NAV 1.25" og "Indløs 300 enheder 
 Flere handler eller en gammel erklæring: Bed en dygtig klient om at udtrække en dateret tabel over fyldninger og kontantbevægelser. Sammenlign med eksisterende poster, sorter efter handelstid og send understøttede rækker til record_batch_transactions.
 Læs forhåndsvisningen. Efter din godkendelse gentager klientapplikationen det samme opkald med engangskoden. Tjek hovedbogen med list_history, omkostninger og gevinster med get_cost_basis og samlede aktiver og nettoværdi med get_net_worth.
 
-## Oversigt over MCP-værktøjer
+## MCP-værktøjsreference
 
 
 ### [Portefølje, afkast og snapshots](https://worthtrail.app/da/mcp/tools/portfolio/)
 
 - [create_snapshot](https://worthtrail.app/da/mcp/tools/portfolio/#create_snapshot) · Skrivning · tillad registrering, og bekræft forhåndsvisningen
 - [delete_snapshots](https://worthtrail.app/da/mcp/tools/portfolio/#delete_snapshots) · Skrivning · tillad registrering, og bekræft forhåndsvisningen
-- [get_allocation](https://worthtrail.app/da/mcp/tools/portfolio/#get_allocation) · Læsning · aktivér agentadgang, og lås appen op
-- [get_asset_history](https://worthtrail.app/da/mcp/tools/portfolio/#get_asset_history) · Læsning · aktivér agentadgang, og lås appen op
-- [get_cost_basis](https://worthtrail.app/da/mcp/tools/portfolio/#get_cost_basis) · Læsning · aktivér agentadgang, og lås appen op
-- [get_daily_earnings](https://worthtrail.app/da/mcp/tools/portfolio/#get_daily_earnings) · Læsning · aktivér agentadgang, og lås appen op
-- [get_data_status](https://worthtrail.app/da/mcp/tools/portfolio/#get_data_status) · Læsning · aktivér agentadgang, og lås appen op
-- [get_drawdown](https://worthtrail.app/da/mcp/tools/portfolio/#get_drawdown) · Læsning · aktivér agentadgang, og lås appen op
-- [get_exchange_rates](https://worthtrail.app/da/mcp/tools/portfolio/#get_exchange_rates) · Læsning · aktivér agentadgang, og lås appen op
-- [get_fire](https://worthtrail.app/da/mcp/tools/portfolio/#get_fire) · Læsning · aktivér agentadgang, og lås appen op
-- [get_net_worth](https://worthtrail.app/da/mcp/tools/portfolio/#get_net_worth) · Læsning · aktivér agentadgang, og lås appen op
-- [get_performance](https://worthtrail.app/da/mcp/tools/portfolio/#get_performance) · Læsning · aktivér agentadgang, og lås appen op
-- [get_snapshot_detail](https://worthtrail.app/da/mcp/tools/portfolio/#get_snapshot_detail) · Læsning · aktivér agentadgang, og lås appen op
-- [get_snapshots](https://worthtrail.app/da/mcp/tools/portfolio/#get_snapshots) · Læsning · aktivér agentadgang, og lås appen op
-- [list_liabilities](https://worthtrail.app/da/mcp/tools/portfolio/#list_liabilities) · Læsning · aktivér agentadgang, og lås appen op
-- [list_positions](https://worthtrail.app/da/mcp/tools/portfolio/#list_positions) · Læsning · aktivér agentadgang, og lås appen op
-- [list_snapshot_records](https://worthtrail.app/da/mcp/tools/portfolio/#list_snapshot_records) · Læsning · aktivér agentadgang, og lås appen op
+- [get_allocation](https://worthtrail.app/da/mcp/tools/portfolio/#get_allocation) · Læsning · Agentadgang aktiveret, og appen låst op
+- [get_asset_history](https://worthtrail.app/da/mcp/tools/portfolio/#get_asset_history) · Læsning · Agentadgang aktiveret, og appen låst op
+- [get_cost_basis](https://worthtrail.app/da/mcp/tools/portfolio/#get_cost_basis) · Læsning · Agentadgang aktiveret, og appen låst op
+- [get_daily_earnings](https://worthtrail.app/da/mcp/tools/portfolio/#get_daily_earnings) · Læsning · Agentadgang aktiveret, og appen låst op
+- [get_data_status](https://worthtrail.app/da/mcp/tools/portfolio/#get_data_status) · Læsning · Agentadgang aktiveret, og appen låst op
+- [get_drawdown](https://worthtrail.app/da/mcp/tools/portfolio/#get_drawdown) · Læsning · Agentadgang aktiveret, og appen låst op
+- [get_exchange_rates](https://worthtrail.app/da/mcp/tools/portfolio/#get_exchange_rates) · Læsning · Agentadgang aktiveret, og appen låst op
+- [get_fire](https://worthtrail.app/da/mcp/tools/portfolio/#get_fire) · Læsning · Agentadgang aktiveret, og appen låst op
+- [get_net_worth](https://worthtrail.app/da/mcp/tools/portfolio/#get_net_worth) · Læsning · Agentadgang aktiveret, og appen låst op
+- [get_performance](https://worthtrail.app/da/mcp/tools/portfolio/#get_performance) · Læsning · Agentadgang aktiveret, og appen låst op
+- [get_snapshot_detail](https://worthtrail.app/da/mcp/tools/portfolio/#get_snapshot_detail) · Læsning · Agentadgang aktiveret, og appen låst op
+- [get_snapshots](https://worthtrail.app/da/mcp/tools/portfolio/#get_snapshots) · Læsning · Agentadgang aktiveret, og appen låst op
+- [list_liabilities](https://worthtrail.app/da/mcp/tools/portfolio/#list_liabilities) · Læsning · Agentadgang aktiveret, og appen låst op
+- [list_positions](https://worthtrail.app/da/mcp/tools/portfolio/#list_positions) · Læsning · Agentadgang aktiveret, og appen låst op
+- [list_snapshot_records](https://worthtrail.app/da/mcp/tools/portfolio/#list_snapshot_records) · Læsning · Agentadgang aktiveret, og appen låst op
 - [set_base_currency](https://worthtrail.app/da/mcp/tools/portfolio/#set_base_currency) · Skrivning · tillad registrering, og bekræft forhåndsvisningen
 - [update_fire_settings](https://worthtrail.app/da/mcp/tools/portfolio/#update_fire_settings) · Skrivning · tillad registrering, og bekræft forhåndsvisningen
 
-### [Værdipapirhandler og kontobevægelser](https://worthtrail.app/da/mcp/tools/transactions/)
+### [Investeringstransaktioner og kontantkonti](https://worthtrail.app/da/mcp/tools/transactions/)
 
 - [correct_holding](https://worthtrail.app/da/mcp/tools/transactions/#correct_holding) · Skrivning · tillad registrering, og bekræft forhåndsvisningen
 - [delete_transaction](https://worthtrail.app/da/mcp/tools/transactions/#delete_transaction) · Skrivning · tillad registrering, og bekræft forhåndsvisningen
-- [list_history](https://worthtrail.app/da/mcp/tools/transactions/#list_history) · Læsning · aktivér agentadgang, og lås appen op
-- [list_transactions](https://worthtrail.app/da/mcp/tools/transactions/#list_transactions) · Læsning · aktivér agentadgang, og lås appen op
+- [list_history](https://worthtrail.app/da/mcp/tools/transactions/#list_history) · Læsning · Agentadgang aktiveret, og appen låst op
+- [list_transactions](https://worthtrail.app/da/mcp/tools/transactions/#list_transactions) · Læsning · Agentadgang aktiveret, og appen låst op
 - [record_batch_transactions](https://worthtrail.app/da/mcp/tools/transactions/#record_batch_transactions) · Skrivning · tillad registrering, og bekræft forhåndsvisningen
 - [record_buy](https://worthtrail.app/da/mcp/tools/transactions/#record_buy) · Skrivning · tillad registrering, og bekræft forhåndsvisningen
 - [record_cash_change](https://worthtrail.app/da/mcp/tools/transactions/#record_cash_change) · Skrivning · tillad registrering, og bekræft forhåndsvisningen
@@ -466,7 +466,7 @@ Læs forhåndsvisningen. Efter din godkendelse gentager klientapplikationen det 
 - [update_cash_transaction](https://worthtrail.app/da/mcp/tools/transactions/#update_cash_transaction) · Skrivning · tillad registrering, og bekræft forhåndsvisningen
 - [update_transaction](https://worthtrail.app/da/mcp/tools/transactions/#update_transaction) · Skrivning · tillad registrering, og bekræft forhåndsvisningen
 
-### [Beholdning, konti og tags](https://worthtrail.app/da/mcp/tools/assets/)
+### [Beholdninger, konti og tags](https://worthtrail.app/da/mcp/tools/assets/)
 
 - [add_cash_account](https://worthtrail.app/da/mcp/tools/assets/#add_cash_account) · Skrivning · tillad registrering, og bekræft forhåndsvisningen
 - [add_manual_asset](https://worthtrail.app/da/mcp/tools/assets/#add_manual_asset) · Skrivning · tillad registrering, og bekræft forhåndsvisningen
@@ -476,23 +476,23 @@ Læs forhåndsvisningen. Efter din godkendelse gentager klientapplikationen det 
 - [delete_asset](https://worthtrail.app/da/mcp/tools/assets/#delete_asset) · Skrivning · tillad registrering, og bekræft forhåndsvisningen
 - [delete_asset_price](https://worthtrail.app/da/mcp/tools/assets/#delete_asset_price) · Skrivning · tillad registrering, og bekræft forhåndsvisningen
 - [delete_tag_group](https://worthtrail.app/da/mcp/tools/assets/#delete_tag_group) · Skrivning · tillad registrering, og bekræft forhåndsvisningen
-- [list_asset_prices](https://worthtrail.app/da/mcp/tools/assets/#list_asset_prices) · Læsning · aktivér agentadgang, og lås appen op
-- [list_closed_positions](https://worthtrail.app/da/mcp/tools/assets/#list_closed_positions) · Læsning · aktivér agentadgang, og lås appen op
-- [list_deleted_records](https://worthtrail.app/da/mcp/tools/assets/#list_deleted_records) · Læsning · aktivér agentadgang, og lås appen op
-- [list_tags](https://worthtrail.app/da/mcp/tools/assets/#list_tags) · Læsning · aktivér agentadgang, og lås appen op
+- [list_asset_prices](https://worthtrail.app/da/mcp/tools/assets/#list_asset_prices) · Læsning · Agentadgang aktiveret, og appen låst op
+- [list_closed_positions](https://worthtrail.app/da/mcp/tools/assets/#list_closed_positions) · Læsning · Agentadgang aktiveret, og appen låst op
+- [list_deleted_records](https://worthtrail.app/da/mcp/tools/assets/#list_deleted_records) · Læsning · Agentadgang aktiveret, og appen låst op
+- [list_tags](https://worthtrail.app/da/mcp/tools/assets/#list_tags) · Læsning · Agentadgang aktiveret, og appen låst op
 - [record_asset_price](https://worthtrail.app/da/mcp/tools/assets/#record_asset_price) · Skrivning · tillad registrering, og bekræft forhåndsvisningen
 - [save_tag_group](https://worthtrail.app/da/mcp/tools/assets/#save_tag_group) · Skrivning · tillad registrering, og bekræft forhåndsvisningen
-- [search_assets](https://worthtrail.app/da/mcp/tools/assets/#search_assets) · Læsning · aktivér agentadgang, og lås appen op
+- [search_assets](https://worthtrail.app/da/mcp/tools/assets/#search_assets) · Læsning · Agentadgang aktiveret, og appen låst op
 - [update_asset](https://worthtrail.app/da/mcp/tools/assets/#update_asset) · Skrivning · tillad registrering, og bekræft forhåndsvisningen
 - [update_closing_record](https://worthtrail.app/da/mcp/tools/assets/#update_closing_record) · Skrivning · tillad registrering, og bekræft forhåndsvisningen
 
-### [Udbytte og afstemning af kontoudtog](https://worthtrail.app/da/mcp/tools/income/)
+### [Udbytter og afstemning af opgørelser](https://worthtrail.app/da/mcp/tools/income/)
 
-- [get_dividend_forecast](https://worthtrail.app/da/mcp/tools/income/#get_dividend_forecast) · Læsning · aktivér agentadgang, og lås appen op
-- [get_dividend_settings](https://worthtrail.app/da/mcp/tools/income/#get_dividend_settings) · Læsning · aktivér agentadgang, og lås appen op
-- [get_reconciliation](https://worthtrail.app/da/mcp/tools/income/#get_reconciliation) · Læsning · aktivér agentadgang, og lås appen op
-- [list_dividend_events](https://worthtrail.app/da/mcp/tools/income/#list_dividend_events) · Læsning · aktivér agentadgang, og lås appen op
-- [list_dividends](https://worthtrail.app/da/mcp/tools/income/#list_dividends) · Læsning · aktivér agentadgang, og lås appen op
+- [get_dividend_forecast](https://worthtrail.app/da/mcp/tools/income/#get_dividend_forecast) · Læsning · Agentadgang aktiveret, og appen låst op
+- [get_dividend_settings](https://worthtrail.app/da/mcp/tools/income/#get_dividend_settings) · Læsning · Agentadgang aktiveret, og appen låst op
+- [get_reconciliation](https://worthtrail.app/da/mcp/tools/income/#get_reconciliation) · Læsning · Agentadgang aktiveret, og appen låst op
+- [list_dividend_events](https://worthtrail.app/da/mcp/tools/income/#list_dividend_events) · Læsning · Agentadgang aktiveret, og appen låst op
+- [list_dividends](https://worthtrail.app/da/mcp/tools/income/#list_dividends) · Læsning · Agentadgang aktiveret, og appen låst op
 - [record_reconciliation](https://worthtrail.app/da/mcp/tools/income/#record_reconciliation) · Skrivning · tillad registrering, og bekræft forhåndsvisningen
 - [record_statement_dividend](https://worthtrail.app/da/mcp/tools/income/#record_statement_dividend) · Skrivning · tillad registrering, og bekræft forhåndsvisningen
 - [set_dividend_basis_tag_group](https://worthtrail.app/da/mcp/tools/income/#set_dividend_basis_tag_group) · Skrivning · tillad registrering, og bekræft forhåndsvisningen
@@ -505,11 +505,11 @@ Læs forhåndsvisningen. Efter din godkendelse gentager klientapplikationen det 
 
 - [add_liability](https://worthtrail.app/da/mcp/tools/plans/#add_liability) · Skrivning · tillad registrering, og bekræft forhåndsvisningen
 - [delete_liability](https://worthtrail.app/da/mcp/tools/plans/#delete_liability) · Skrivning · tillad registrering, og bekræft forhåndsvisningen
-- [list_liability_transactions](https://worthtrail.app/da/mcp/tools/plans/#list_liability_transactions) · Læsning · aktivér agentadgang, og lås appen op
-- [list_plan_occurrences](https://worthtrail.app/da/mcp/tools/plans/#list_plan_occurrences) · Læsning · aktivér agentadgang, og lås appen op
-- [list_recurring_plans](https://worthtrail.app/da/mcp/tools/plans/#list_recurring_plans) · Læsning · aktivér agentadgang, og lås appen op
-- [list_term_deposit_events](https://worthtrail.app/da/mcp/tools/plans/#list_term_deposit_events) · Læsning · aktivér agentadgang, og lås appen op
-- [list_term_deposits](https://worthtrail.app/da/mcp/tools/plans/#list_term_deposits) · Læsning · aktivér agentadgang, og lås appen op
+- [list_liability_transactions](https://worthtrail.app/da/mcp/tools/plans/#list_liability_transactions) · Læsning · Agentadgang aktiveret, og appen låst op
+- [list_plan_occurrences](https://worthtrail.app/da/mcp/tools/plans/#list_plan_occurrences) · Læsning · Agentadgang aktiveret, og appen låst op
+- [list_recurring_plans](https://worthtrail.app/da/mcp/tools/plans/#list_recurring_plans) · Læsning · Agentadgang aktiveret, og appen låst op
+- [list_term_deposit_events](https://worthtrail.app/da/mcp/tools/plans/#list_term_deposit_events) · Læsning · Agentadgang aktiveret, og appen låst op
+- [list_term_deposits](https://worthtrail.app/da/mcp/tools/plans/#list_term_deposits) · Læsning · Agentadgang aktiveret, og appen låst op
 - [open_term_deposit](https://worthtrail.app/da/mcp/tools/plans/#open_term_deposit) · Skrivning · tillad registrering, og bekræft forhåndsvisningen
 - [record_liability_increase](https://worthtrail.app/da/mcp/tools/plans/#record_liability_increase) · Skrivning · tillad registrering, og bekræft forhåndsvisningen
 - [record_liability_repayment](https://worthtrail.app/da/mcp/tools/plans/#record_liability_repayment) · Skrivning · tillad registrering, og bekræft forhåndsvisningen
@@ -525,11 +525,11 @@ Læs forhåndsvisningen. Efter din godkendelse gentager klientapplikationen det 
 - [add_option_position](https://worthtrail.app/da/mcp/tools/options/#add_option_position) · Skrivning · tillad registrering, og bekræft forhåndsvisningen
 - [record_option_assignment](https://worthtrail.app/da/mcp/tools/options/#record_option_assignment) · Skrivning · tillad registrering, og bekræft forhåndsvisningen
 - [record_option_expiration](https://worthtrail.app/da/mcp/tools/options/#record_option_expiration) · Skrivning · tillad registrering, og bekræft forhåndsvisningen
-- [search_option_chain](https://worthtrail.app/da/mcp/tools/options/#search_option_chain) · Læsning · aktivér agentadgang, og lås appen op
+- [search_option_chain](https://worthtrail.app/da/mcp/tools/options/#search_option_chain) · Læsning · Agentadgang aktiveret, og appen låst op
 
-### [Agentens ændringer og sikkerhedskopier](https://worthtrail.app/da/mcp/tools/access/)
+### [Agentændringer og sikkerhedskopier](https://worthtrail.app/da/mcp/tools/access/)
 
-- [get_backup_status](https://worthtrail.app/da/mcp/tools/access/#get_backup_status) · Læsning · aktivér agentadgang, og lås appen op
-- [list_agent_changes](https://worthtrail.app/da/mcp/tools/access/#list_agent_changes) · Læsning · aktivér agentadgang, og lås appen op
+- [get_backup_status](https://worthtrail.app/da/mcp/tools/access/#get_backup_status) · Læsning · Agentadgang aktiveret, og appen låst op
+- [list_agent_changes](https://worthtrail.app/da/mcp/tools/access/#list_agent_changes) · Læsning · Agentadgang aktiveret, og appen låst op
 - [undo_agent_change](https://worthtrail.app/da/mcp/tools/access/#undo_agent_change) · Skrivning · tillad registrering, og bekræft forhåndsvisningen
 - [upload_backup](https://worthtrail.app/da/mcp/tools/access/#upload_backup) · Skrivning · tillad registrering, og bekræft forhåndsvisningen

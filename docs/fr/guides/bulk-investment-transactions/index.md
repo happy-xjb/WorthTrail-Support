@@ -1,46 +1,46 @@
 [HTML](https://worthtrail.app/fr/guides/bulk-investment-transactions/)
 
-# Saisir en lot les opérations d’un relevé de courtier
+# Enregistrer un relevé d’opérations historiques en un seul lot vérifié
 
-Un assistant peut lire une déclaration que vous partagez, préparer des lignes et appeler l'outil de traitement par lots natif de WorthTrail. Une approbation couvre 1–100 lignes. Utilisez les importateurs de captures d'écran CSV et sur l'appareil lorsque vous disposez d'une liste des fonds actuels.
+Un assistant peut lire un relevé que vous lui partagez, préparer les lignes et appeler l’outil natif d’enregistrement par lots de WorthTrail. Une seule validation couvre de 1 à 100 lignes. Utilisez l’import CSV ou l’import par capture d’écran sur l’appareil lorsque vous partez simplement d’une liste de positions actuelles.
 
-## Choisissez le bon point de départ
+## Choisir le bon point de départ
 
-Un avoir CSV ou une capture d'écran vous donne les positions, les quantités et les coûts à un moment donné. Utilisez Importation groupée pour mapper les colonnes ou examiner les fonds reconnus localement. Une confirmation de transaction ou un relevé de courtier indique que des transactions ont été exécutées avec des dates et des mouvements de trésorerie. Donnez ce fichier à une application client qui peut le lire et demandez un tableau daté. WorthTrail MCP accepte les objets de transaction. Il n'a pas d'argument de téléchargement de fichier de déclaration.
+Un fichier CSV ou une capture d’écran de portefeuille reflète vos positions, quantités et prix de revient à une date donnée. Utilisez l’Importation par lots pour associer les colonnes ou vérifier les positions reconnues localement. À l’inverse, un avis d’opéré ou un relevé de courtier contient des exécutions datées et des mouvements de trésorerie. Confiez ce fichier à un client capable de le lire et demandez-lui un tableau chronologique. WorthTrail MCP accepte des objets de transaction structurés et ne propose pas d’envoi direct de fichier de relevé.
 
-## Reconstruire le grand livre par ordre de date
+## Reconstruire le journal dans l’ordre chronologique
 
-- Commencez par les avoirs d’ouverture et les liquidités réellement détenues avant la première rangée. Faites correspondre les devises et les balises de compte. Vérifiez l'historique existant pour les lignes déjà saisies. Un aperçu des avoirs actuels et les mêmes achats historiques comptabiliseraient deux fois les unités.
-- Demandez à l'application client de trier par heure de négociation et d'afficher les unités, le prix d'exécution, les frais, la devise et le compte de règlement. Gardez les lignes non reconnues de côté. Omettez une ligne de commission distincte si les mêmes frais sont déjà appliqués à une transaction.
-- Envoyez jusqu'à 100 lignes à `record_batch_transactions`. Il comprend `buy`, `sell`, `cash_change`, `cash_fee`, `cash_interest` et `cash_transfer`. Les dividendes utilisent des outils de dividendes ou de rapprochement distincts.
-- Comparez l'aperçu au relevé, approuvez l'ensemble du lot et vérifiez les avoirs et la trésorerie de clôture. Plus de 100 lignes nécessitent plusieurs approbations. Utilisez des lots successifs plus petits si une ligne dépend d'une modification antérieure qui n'a pas encore été enregistrée.
+- Partez des positions d’ouverture et des soldes espèces réellement détenus avant la première ligne. Vérifiez la concordance des devises et des étiquettes de compte, puis contrôlez l’historique existant pour éviter les doublons. Combiner un instantané actuel avec les mêmes achats historiques compterait les titres deux fois.
+- Demandez au client de trier par date et heure d’exécution et d’afficher quantités, cours d’exécution, frais, devise et compte espèces de règlement. Mettez de côté les lignes non reconnues et n’ajoutez pas de ligne de commission séparée si les frais figurent déjà sur l’opération.
+- Transmettez jusqu’à 100 lignes à `record_batch_transactions`, qui prend en charge `buy`, `sell`, `cash_change`, `cash_fee`, `cash_interest` et `cash_transfer`. Les dividendes passent par les outils dédiés aux dividendes ou au rapprochement.
+- Comparez l’aperçu au relevé, approuvez l’ensemble du lot puis vérifiez les positions et le solde espèces final. Au-delà de 100 lignes, plusieurs validations sont nécessaires. Découpez en lots successifs plus petits si une ligne dépend d’une modification antérieure non encore enregistrée.
 
-## Exemple travaillé
+## Exemple concret
 
-Un relevé répertorie un achat de cinq unités ETF à 80 $, des frais de garde distincts de 2 $ et 4 $ d'intérêts en espèces. Sur un compte de dépôt et de trésorerie existant, ceux-ci deviennent un achat réglé pour 400 $, des frais en espèces et des intérêts en espèces. La variation de trésorerie attendue est de −$398. L'application client soumet les lignes dans l'ordre que vous avez coché.
+Un relevé mentionne l’achat de cinq parts d’ETF à 80 $, des droits de garde distincts de 2 $ et 4 $ d’intérêts créditeurs. Sur une position existante et son compte espèces associé, cela devient un achat réglé pour 400 $, des frais de compte espèces et des intérêts perçus. La variation attendue du compte espèces est de −398 $. Le client soumet les lignes dans l’ordre que vous avez vérifié.
 
-## Erreurs et tentatives sécurisées
+## Erreurs et nouvelles tentatives en toute sécurité
 
-Un aperçu rejeté identifie les index de lignes et ne renvoie aucun code. Corrigez les lignes et prévisualisez à nouveau. En cas d'erreur de validation, le gestionnaire de lots restaure l'état précédent du portefeuille. Un lot accepté possède un ID de modification à annuler. Un délai d'attente peut masquer une validation réussie. Vérifiez les modifications apportées aux agents et l'historique des transactions avant de soumettre à nouveau. Cet outil n'a pas de clé générale en double ni de garantie de durabilité en cas de crash sur des lots distincts.
+Un aperçu rejeté indique les indices des lignes en erreur et ne renvoie aucun code de confirmation. Corrigez les lignes puis demandez un nouvel aperçu. En cas d’erreur lors de la validation, le gestionnaire de lot restaure l’état antérieur du portefeuille. Un lot accepté reçoit un identifiant de modification unique permettant de tout annuler d’un bloc. Comme un délai d’attente dépassé peut masquer un enregistrement réussi, vérifiez toujours le journal des modifications de l’agent et l’historique des opérations avant de renvoyer la requête. Cet outil n’offre ni clé d’idempotence générale ni garantie de reprise après incident entre plusieurs lots distincts.
 
-## Questions fréquemment posées
+## Questions fréquentes
 
-### Puis-je accéder à des transactions datant de plusieurs années ?
+### Puis-je saisir des opérations remontant à plusieurs années ?
 
-Oui, dans le respect des règles de date du grand livre. Une transaction ne peut pas précéder la date d’ouverture de la position d’investissement. Reconstituez la position d'ouverture, vérifiez les dates et rapprochez chaque période de relevé avant de continuer.
+Oui, dans le respect des règles de dates du journal. Une opération ne peut pas être antérieure à la date d’ouverture de la position. Reconstituez la position d’ouverture, vérifiez les dates et rapprochez chaque période de relevé avant de poursuivre.
 
-### Une confirmation couvre-t-elle l’intégralité du dossier ?
+### Une seule confirmation couvre-t-elle tout le fichier ?
 
-Il couvre exactement un lot soumis avec les mêmes arguments. Un fichier peut nécessiter plusieurs lots ou autres outils, chacun avec son propre aperçu.
+Elle couvre exactement un lot soumis avec des paramètres identiques. Un fichier complet peut nécessiter plusieurs lots ou d’autres outils, chacun avec son propre aperçu.
 
-Les lots de transactions natifs sont arrivés sur Mac en 1.4.64. Les sessions LAN iPhone et iPad sont arrivées en 1.4.65. Règles vérifiées par rapport à 1.4.69.
+Les lots d’opérations natifs sont arrivés sur Mac en 1.4.64, et les sessions réseau local sur iPhone et iPad en 1.4.65. Règles vérifiées pour 1.4.69.
 
 ## Guides associés
 
-- [Enregistrer des opérations sur actions et fonds avec un assistant IA](https://worthtrail.app/fr/guides/ai-investment-tracker/)
-- [Opérations sur titres et mouvements d’espèces](https://worthtrail.app/fr/mcp/tools/transactions/)
-- [Dividendes et rapprochement des relevés](https://worthtrail.app/fr/mcp/tools/income/)
-- [Consulter son portefeuille et saisir une opération avec Claude Code](https://worthtrail.app/fr/guides/claude-mcp-net-worth-tracker/)
+- [Enregistrer vos achats et ventes d’actions et de fonds avec un assistant IA](https://worthtrail.app/fr/guides/ai-investment-tracker/)
+- [Opérations d’investissement et comptes espèces](https://worthtrail.app/fr/mcp/tools/transactions/)
+- [Dividendes et rapprochement de relevés](https://worthtrail.app/fr/mcp/tools/income/)
+- [Utiliser Claude Code pour consulter votre portefeuille et enregistrer une opération](https://worthtrail.app/fr/guides/claude-mcp-net-worth-tracker/)
 - [Enregistrer des opérations sur actions et fonds avec Codex](https://worthtrail.app/fr/guides/codex-investment-tracking/)
 - [Historique des versions](https://worthtrail.app/fr/changelog/)
 

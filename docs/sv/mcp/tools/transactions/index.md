@@ -1,8 +1,8 @@
 [HTML](https://worthtrail.app/sv/mcp/tools/transactions/)
 
-# Värdepappersaffärer och kontotransaktioner
+# Investeringstransaktioner och likvidkonton
 
-Värdepappersaffärer och kontotransaktioner. Behörigheter, parametrar, resultat och exempel på anrop. Kontrollerat för v1.4.69. Läs om [behörigheter, svar, fel och nya försök](https://worthtrail.app/sv/mcp/tools/#protocol).
+Investeringstransaktioner och likvidkonton: behörigheter, parametrar, resultat och exempelanrop. Verifierad mot v1.4.69. Läs de [gemensamma reglerna för behörigheter, svar, fel och omförsök](https://worthtrail.app/sv/mcp/tools/#protocol).
 
 ## Verktyg på den här sidan
 
@@ -24,23 +24,23 @@ Värdepappersaffärer och kontotransaktioner. Behörigheter, parametrar, resulta
 
 ## `correct_holding`
 
-Skrivning · tillåt registrering och bekräfta förhandsvisningen
+Skrivning · tillåt registrering och bekräfta förhandsgranskningen
 
-Det här verktyget visar en förhandsgranskning innan det registrerar följande förändring: en daterad korrigering av den faktiska innehavskvantiteten eller dess mäklarrapporterade kostnad.
+Förhandsgranskar en daterad korrigering av det faktiska antalet eller det anskaffningsvärde som mäklaren redovisar.
 
-Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfält (i förekommande fall) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `asset_id` | string Obligatoriskt | Ett innehav, från list_positions. |
-| `average_cost` | number Valfritt | Genomsnittlig kostnad per enhet i tillgångens valuta. minimum = 0 |
-| `date` | string Valfritt | När det hände: ISO 8601 (lokal tid om ingen offset), eller YYYY-MM-DD för middag den dagen. Standard till nu. Kan inte vara i framtiden. |
-| `diluted_cost` | number Valfritt | Utspädd kostnad per enhet i tillgångens valuta istället för average_cost. minimum = 0 |
-| `note` | string Valfritt | Valfri anteckning visas i WorthTrail. maxLength = 500 |
-| `quantity` | number Valfritt | Totalt antal enheter som faktiskt innehas på det angivna datumet. Om den utelämnas förblir kvantiteten oförändrad och endast kostnaden korrigeras. |
-| `confirmation` | string Valfritt | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
+| `asset_id` | string Obligatorisk | Ett innehav, från list_positions. |
+| `average_cost` | number Valfri | Genomsnittlig kostnad per enhet i tillgångens valuta. minimum = 0 |
+| `date` | string Valfri | Tidpunkt: ISO 8601 (lokal tid utan tidszonsförskjutning) eller YYYY-MM-DD för kl. 12:00 den dagen. Standard är nu. Får inte ligga i framtiden. |
+| `diluted_cost` | number Valfri | Utspädd kostnad per enhet i tillgångens valuta istället för average_cost. minimum = 0 |
+| `note` | string Valfri | Valfri anteckning visas i WorthTrail. maxLength = 500 |
+| `quantity` | number Valfri | Totalt antal enheter som faktiskt innehas på det angivna datumet. Om den utelämnas förblir kvantiteten oförändrad och endast kostnaden korrigeras. |
+| `confirmation` | string Valfri | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -55,18 +55,18 @@ Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `
 
 ## `delete_transaction`
 
-Skrivning · tillåt registrering och bekräfta förhandsvisningen
+Skrivning · tillåt registrering och bekräfta förhandsgranskningen
 
-Det här verktyget visar en förhandsgranskning innan det registrerar följande förändring: borttagning av ett berättigat innehav, kassa- eller skuldpost och omräkning av dess saldo. Denna borttagning kan inte ångras.
+Förhandsgranskar borttagning av en innehavs-, likvid- eller skuldpost med omräkning av saldot. Kan inte ångras.
 
-Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfält (i förekommande fall) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `transaction_id` | string Obligatoriskt | Från list_transactions eller list_liability_transactions. |
-| `confirmation` | string Valfritt | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
+| `transaction_id` | string Obligatorisk | Från list_transactions eller list_liability_transactions. |
+| `confirmation` | string Valfri | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -79,24 +79,24 @@ Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `
 
 ## `list_history`
 
-Läsning · aktivera agentåtkomst och lås upp appen
+Läsning · Agentåtkomst aktiverad och appen upplåst
 
-Svaret innehåller en portföljövergripande tidslinje filtrerad efter datum, innehav, ansvar, kategori eller typ.
+Returnerar en sidindelad tidslinje för hela portföljen filtrerad på datum, innehav, skuld, kategori eller typ.
 
-Resultatfält (i tillämpliga fall) · `records` · `next_offset`
+Resultatfält (i förekommande fall) · `records` · `next_offset`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `asset_id` | string Valfritt | Endast poster som involverar denna tillgång, öppna eller stängda. |
-| `category` | string Valfritt |  trades · corporateActions · cash · income · liabilities · termDeposits |
-| `end_date` | string Valfritt | På eller före denna dag. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
-| `kind` | string Valfritt |  buy · sell · closePosition · setQuantity · cashIn · cashOut · transfer · openingBalance · dividend · interest · unitYield · liabilityRepayment · liabilityIncrease · liabilityAdjustment · liabilityOpening · depositOpening · depositTopUp · depositInterest · depositWithdrawal · depositMaturity · depositSale · depositRenewal · split · reverseSplit · bonusIssue |
-| `liability_id` | string Valfritt | Endast register som involverar detta ansvar. |
-| `limit` | integer Valfritt | Standard är 200. maximum = 5000 / minimum = 1 |
-| `offset` | integer Valfritt | Rader att hoppa över, för nästa sida. Standard är 0. minimum = 0 |
-| `start_date` | string Valfritt | På eller efter denna dag. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `asset_id` | string Valfri | Endast poster som involverar denna tillgång, öppna eller stängda. |
+| `category` | string Valfri |  trades · corporateActions · cash · income · liabilities · termDeposits |
+| `end_date` | string Valfri | På eller före denna dag. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `kind` | string Valfri |  buy · sell · closePosition · setQuantity · cashIn · cashOut · transfer · openingBalance · dividend · interest · unitYield · liabilityRepayment · liabilityIncrease · liabilityAdjustment · liabilityOpening · depositOpening · depositTopUp · depositInterest · depositWithdrawal · depositMaturity · depositSale · depositRenewal · split · reverseSplit · bonusIssue |
+| `liability_id` | string Valfri | Endast poster som berör denna skuld. |
+| `limit` | integer Valfri | Standard är 200. maximum = 5000 / minimum = 1 |
+| `offset` | integer Valfri | Rader att hoppa över, för nästa sida. Standard är 0. minimum = 0 |
+| `start_date` | string Valfri | På eller efter denna dag. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -110,18 +110,18 @@ Resultatfält (i tillämpliga fall) · `records` · `next_offset`
 
 ## `list_transactions`
 
-Läsning · aktivera agentåtkomst och lås upp appen
+Läsning · Agentåtkomst aktiverad och appen upplåst
 
-Svaret innehåller affärer och korrigeringar för ett innehav eller poster för ett kontantkonto, inklusive post-ID.
+Returnerar affärer och korrigeringar för ett innehav eller poster för ett likvidkonto inklusive post-ID:n.
 
-Resultatfält (i tillämpliga fall) · `asset` · `cash_account` · `currency` · `trades` · `entries`
+Resultatfält (i förekommande fall) · `asset` · `cash_account` · `currency` · `trades` · `entries`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `asset_id` | string Obligatoriskt | Ett öppet eller stängt depå eller kontantkonto, från list_positions eller list_closed_positions. |
-| `limit` | integer Valfritt | Standard är 50. maximum = 500 / minimum = 1 |
+| `asset_id` | string Obligatorisk | Ett öppet eller stängt depå eller likvidkonto, från list_positions eller list_closed_positions. |
+| `limit` | integer Valfri | Standard är 50. maximum = 500 / minimum = 1 |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -134,18 +134,18 @@ Resultatfält (i tillämpliga fall) · `asset` · `cash_account` · `currency` �
 
 ## `record_batch_transactions`
 
-Skrivning · tillåt registrering och bekräfta förhandsvisningen
+Skrivning · tillåt registrering och bekräfta förhandsgranskningen
 
-Kontrollerar 1–100 transaktioner i den angivna beställningen. Resultatet innehåller en förhandsvisning för varje rad, eller validation_failed. Hela batchen använder en bekräftelse och producerar en post i agentändringsloggen.
+Validerar 1–100 rader i angiven ordning och returnerar radvisa förhandsgranskningar eller validation_failed. En bekräftelse och en loggpost omfattar hela batchen.
 
-Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfält (i förekommande fall) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `items` | array[object] Obligatoriskt | Lista över transaktioner i exekutionsorder. Varje rad kräver type (cash_change, cash_interest, cash_fee, cash_transfer, buy eller sell) och parametrarna för motsvarande individuella verktyg. Utelämna confirmation inuti varje rad. maxItems = 100 / minItems = 1 |
-| `confirmation` | string Valfritt | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
+| `items` | array[object] Obligatorisk | Lista över transaktioner i exekutionsorder. Varje rad kräver type (cash_change, cash_interest, cash_fee, cash_transfer, buy eller sell) och parametrarna för motsvarande individuella verktyg. Utelämna confirmation inuti varje rad. maxItems = 100 / minItems = 1 |
+| `confirmation` | string Valfri | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -179,24 +179,24 @@ Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `
 
 ## `record_buy`
 
-Skrivning · tillåt registrering och bekräfta förhandsvisningen
+Skrivning · tillåt registrering och bekräfta förhandsgranskningen
 
-Visar en förhandsvisning av ett aktieköp eller en bekräftad teckning av fondandelar i en befintlig position. Ange exekveringspriset vid registrering av avgifter eller avräkning via ett kontantkonto i samma valuta.
+Förhandsgranskar ett köp eller en bekräftad fondteckning i ett befintligt innehav. Kurs krävs vid avgifter eller avräkning mot ett likvidkonto i samma valuta.
 
-Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfält (i förekommande fall) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `asset_id` | string Obligatoriskt | Innehavet, från list_positions. |
-| `quantity` | number Obligatoriskt | Handlade andelar. exclusiveMinimum = 0 |
-| `cash_account_id` | string Valfritt | Valfritt kontantkonto i samma valuta som betalar för ett köp eller tar emot en försäljning. |
-| `date` | string Valfritt | När det hände: ISO 8601 (lokal tid om ingen offset), eller YYYY-MM-DD för middag den dagen. Standard till nu. Kan inte vara i framtiden. |
-| `fee` | number Valfritt | Valfri transaktionsavgift (provision/skatt) i placeringspositionens valuta. Lägger till köpkostnadsbas och kassautflöde; subtraherar från realiserad försäljningsvinst och kontanta intäkter. Kräver pris. minimum = 0 |
-| `note` | string Valfritt | Valfri anteckning visas i WorthTrail. maxLength = 500 |
-| `price` | number Valfritt | Valfritt pris per enhet i placeringspositionens valuta. Utan den förändras investeringspositionen men dess genomsnittliga kostnad inte, och en försäljning noterar ingen realiserad vinst. Krävs med cash_account_id. minimum = 0 |
-| `confirmation` | string Valfritt | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
+| `asset_id` | string Obligatorisk | Innehavet, från list_positions. |
+| `quantity` | number Obligatorisk | Handlade andelar. exclusiveMinimum = 0 |
+| `cash_account_id` | string Valfri | Valfritt likvidkonto i samma valuta som betalar för ett köp eller tar emot en försäljning. |
+| `date` | string Valfri | Tidpunkt: ISO 8601 (lokal tid utan tidszonsförskjutning) eller YYYY-MM-DD för kl. 12:00 den dagen. Standard är nu. Får inte ligga i framtiden. |
+| `fee` | number Valfri | Valfri transaktionsavgift (provision/skatt) i placeringspositionens valuta. Lägger till köpkostnadsbas och kassautflöde; subtraherar från realiserad försäljningsvinst och kontanta intäkter. Kräver pris. minimum = 0 |
+| `note` | string Valfri | Valfri anteckning visas i WorthTrail. maxLength = 500 |
+| `price` | number Valfri | Valfritt pris per enhet i placeringspositionens valuta. Utan den förändras investeringspositionen men dess genomsnittliga kostnad inte, och en försäljning noterar ingen realiserad vinst. Krävs med cash_account_id. minimum = 0 |
+| `confirmation` | string Valfri | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -214,21 +214,21 @@ Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `
 
 ## `record_cash_change`
 
-Skrivning · tillåt registrering och bekräfta förhandsvisningen
+Skrivning · tillåt registrering och bekräfta förhandsgranskningen
 
-Det här verktyget visar en förhandsgranskning innan det registrerar följande förändring: en kontantinsättning eller ett uttag i kontovalutan. Använd ett signerat belopp.
+Förhandsgranskar en insättning eller ett uttag i likvidkontots valuta. Ange ett belopp med tecken.
 
-Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfält (i förekommande fall) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `amount` | number Obligatoriskt | Signerat belopp i kontots valuta. |
-| `cash_account_id` | string Obligatoriskt | ID för kontantkontot. Använd list_positions och välj en post med kind = cash. |
-| `date` | string Valfritt | När det hände: ISO 8601 (lokal tid om ingen offset), eller YYYY-MM-DD för middag den dagen. Standard till nu. Kan inte vara i framtiden. |
-| `note` | string Valfritt | Valfri anteckning visas i WorthTrail. maxLength = 500 |
-| `confirmation` | string Valfritt | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
+| `amount` | number Obligatorisk | Signerat belopp i kontots valuta. |
+| `cash_account_id` | string Obligatorisk | ID för likvidkontot. Använd list_positions och välj en post med kind = cash. |
+| `date` | string Valfri | Tidpunkt: ISO 8601 (lokal tid utan tidszonsförskjutning) eller YYYY-MM-DD för kl. 12:00 den dagen. Standard är nu. Får inte ligga i framtiden. |
+| `note` | string Valfri | Valfri anteckning visas i WorthTrail. maxLength = 500 |
+| `confirmation` | string Valfri | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -242,22 +242,22 @@ Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `
 
 ## `record_cash_fee`
 
-Skrivning · tillåt registrering och bekräfta förhandsvisningen
+Skrivning · tillåt registrering och bekräfta förhandsgranskningen
 
-Det här verktyget visar en förhandsgranskning innan det registrerar följande förändring: en fristående investeringskostnad som dras av från kontanter. Ange ett positivt avgiftsbelopp.
+Förhandsgranskar en fristående investeringsavgift som dras från ett likvidkonto. Ange ett positivt avgiftsbelopp.
 
-Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfält (i förekommande fall) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `amount` | number Obligatoriskt | Positivt avgiftsbelopp i kontots valuta. exclusiveMinimum = 0 |
-| `cash_account_id` | string Obligatoriskt | ID för kontot från vilket avgiften dras. Använd list_positions och välj en post med kind = cash. |
-| `asset_id` | string Valfritt | Valfri innehav av denna avgift avser (till exempel en ADR-vårdnadsavgift). |
-| `date` | string Valfritt | När det hände: ISO 8601 (lokal tid om ingen offset), eller YYYY-MM-DD för middag den dagen. Standard till nu. Kan inte vara i framtiden. |
-| `note` | string Valfritt | Valfri anteckning visas i WorthTrail. maxLength = 500 |
-| `confirmation` | string Valfritt | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
+| `amount` | number Obligatorisk | Positivt avgiftsbelopp i kontots valuta. exclusiveMinimum = 0 |
+| `cash_account_id` | string Obligatorisk | ID för kontot från vilket avgiften dras. Använd list_positions och välj en post med kind = cash. |
+| `asset_id` | string Valfri | Valfri innehav av denna avgift avser (till exempel en ADR-vårdnadsavgift). |
+| `date` | string Valfri | Tidpunkt: ISO 8601 (lokal tid utan tidszonsförskjutning) eller YYYY-MM-DD för kl. 12:00 den dagen. Standard är nu. Får inte ligga i framtiden. |
+| `note` | string Valfri | Valfri anteckning visas i WorthTrail. maxLength = 500 |
+| `confirmation` | string Valfri | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -271,21 +271,21 @@ Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `
 
 ## `record_cash_interest`
 
-Skrivning · tillåt registrering och bekräfta förhandsvisningen
+Skrivning · tillåt registrering och bekräfta förhandsgranskningen
 
-Det här verktyget visar en förhandsgranskning innan det registrerar följande förändring: positiv ränta krediteras kontant och ingår i investeringsintäkter.
+Förhandsgranskar positiv ränta som krediteras ett likvidkonto och ingår i investeringsintäkter.
 
-Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfält (i förekommande fall) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `amount` | number Obligatoriskt | Positivt räntebelopp i kontots valuta. exclusiveMinimum = 0 |
-| `cash_account_id` | string Obligatoriskt | ID för kontot krediterat med ränta. Använd list_positions och välj en post med kind = cash. |
-| `date` | string Valfritt | När det hände: ISO 8601 (lokal tid om ingen offset), eller YYYY-MM-DD för middag den dagen. Standard till nu. Kan inte vara i framtiden. |
-| `note` | string Valfritt | Valfri anteckning visas i WorthTrail. maxLength = 500 |
-| `confirmation` | string Valfritt | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
+| `amount` | number Obligatorisk | Positivt räntebelopp i kontots valuta. exclusiveMinimum = 0 |
+| `cash_account_id` | string Obligatorisk | ID för kontot krediterat med ränta. Använd list_positions och välj en post med kind = cash. |
+| `date` | string Valfri | Tidpunkt: ISO 8601 (lokal tid utan tidszonsförskjutning) eller YYYY-MM-DD för kl. 12:00 den dagen. Standard är nu. Får inte ligga i framtiden. |
+| `note` | string Valfri | Valfri anteckning visas i WorthTrail. maxLength = 500 |
+| `confirmation` | string Valfri | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -299,26 +299,26 @@ Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `
 
 ## `record_cash_transfer`
 
-Skrivning · tillåt registrering och bekräfta förhandsvisningen
+Skrivning · tillåt registrering och bekräfta förhandsgranskningen
 
-Det här verktyget visar en förhandsgranskning innan det registrerar följande ändring: länkad kontantöverföring eller FX ben och provision. Leveransdestinationen fortsätter för FX.
+Förhandsgranskar en länkad överföring eller valutaväxling inklusive courtage. Ange mottaget belopp i målvalutan vid växling.
 
-Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfält (i förekommande fall) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `amount` | number Obligatoriskt | Belopp som lämnar källkontot i källvalutan. exclusiveMinimum = 0 |
-| `from_cash_account_id` | string Obligatoriskt | Kontot pengarna lämnar. |
-| `to_cash_account_id` | string Obligatoriskt | Kontot pengarna kommer in på. |
-| `date` | string Valfritt | När det hände: ISO 8601 (lokal tid om ingen offset), eller YYYY-MM-DD för middag den dagen. Standard till nu. Kan inte vara i framtiden. |
-| `fee` | number Valfritt | Valfri överföring eller FX provision betalad i avgiftskontots valuta. Räknas som en investeringskostnad och ångras atomärt i och med överföringen. minimum = 0 |
-| `fee_account` | string Valfritt | Kontot tog ut avgiften. För valutaomvandling är standardvärdet destination. För överföringar i samma valuta är standardvärdet source. source · destination |
-| `fee_cash_account_id` | string Valfritt | Valfritt tredje parts kontantkonto som betalar avgiften (t.ex. USD provision på en HKD→CNY-börs). Åsidosätter fee_account. |
-| `note` | string Valfritt | Valfri anteckning visas i WorthTrail. maxLength = 500 |
-| `received_amount` | number Valfritt | Belopp som kommer till destinationskontot i dess valuta. Krävs för utbyte över valutor; utelämna (eller matcha summan) för överföringar i samma valuta. exclusiveMinimum = 0 |
-| `confirmation` | string Valfritt | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
+| `amount` | number Obligatorisk | Belopp som lämnar källkontot i källvalutan. exclusiveMinimum = 0 |
+| `from_cash_account_id` | string Obligatorisk | Kontot pengarna lämnar. |
+| `to_cash_account_id` | string Obligatorisk | Kontot pengarna kommer in på. |
+| `date` | string Valfri | Tidpunkt: ISO 8601 (lokal tid utan tidszonsförskjutning) eller YYYY-MM-DD för kl. 12:00 den dagen. Standard är nu. Får inte ligga i framtiden. |
+| `fee` | number Valfri | Valfri överföring eller FX provision betalad i avgiftskontots valuta. Räknas som en investeringskostnad och ångras atomärt i och med överföringen. minimum = 0 |
+| `fee_account` | string Valfri | Kontot tog ut avgiften. För valutaomvandling är standardvärdet destination. För överföringar i samma valuta är standardvärdet source. source · destination |
+| `fee_cash_account_id` | string Valfri | Valfritt likvidkonto i en tredje valuta som betalar avgiften (t.ex. USD-avgift vid en HKD→CNY-valutaväxling). Åsidosätter fee_account. |
+| `note` | string Valfri | Valfri anteckning visas i WorthTrail. maxLength = 500 |
+| `received_amount` | number Valfri | Belopp som kommer till destinationskontot i dess valuta. Krävs för utbyte över valutor; utelämna (eller matcha summan) för överföringar i samma valuta. exclusiveMinimum = 0 |
+| `confirmation` | string Valfri | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -334,23 +334,23 @@ Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `
 
 ## `record_corporate_action`
 
-Skrivning · tillåt registrering och bekräfta förhandsvisningen
+Skrivning · tillåt registrering och bekräfta förhandsgranskningen
 
-Det här verktyget visar en förhandsgranskning innan det registrerar följande förändring: en split, omvänd split eller bonusemission på ett kvalificerat innehav med användning av ex-datum och ratio.
+Förhandsgranskar en split, omvänd split eller fondemission på ett behörigt innehav utifrån ex-datum och kvot.
 
-Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfält (i förekommande fall) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `asset_id` | string Obligatoriskt | Ett börsnoterat innehav, från list_positions. |
-| `denominator` | integer Obligatoriskt | Antal aktier före bolagsåtgärden: 1 för en 3-för-1 dela, 5 för en 1-för-5 omvänd split, eller 10 för 2 bonusaktier per 10 hölls. Måste skilja sig från numerator. minimum = 1 |
-| `ex_date` | string Obligatoriskt | Ex-datumet (YYYY-MM-DD) när spliten eller bonusemissionen träder i kraft. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
-| `numerator` | integer Obligatoriskt | Delar efter åtgärd (t.ex. 3 för en 3-för-1 dela, 1 för en 1-för-5 omvänd split, 12 för 10-för-2 bonus). minimum = 1 |
-| `kind` | string Valfritt | Valfri företagsåtgärdstyp. Standard är split om numerator > denominator, annars reverse_split. split · reverse_split · bonus_issue |
-| `note` | string Valfritt | Valfri anteckning visas i WorthTrail. maxLength = 500 |
-| `confirmation` | string Valfritt | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
+| `asset_id` | string Obligatorisk | Ett börsnoterat innehav, från list_positions. |
+| `denominator` | integer Obligatorisk | Antal aktier före bolagsåtgärden: 1 för en 3-för-1 dela, 5 för en 1-för-5 omvänd split, eller 10 för 2 bonusaktier per 10 hölls. Måste skilja sig från numerator. minimum = 1 |
+| `ex_date` | string Obligatorisk | Ex-datumet (YYYY-MM-DD) när spliten eller bonusemissionen träder i kraft. pattern = "^\\d{4}-\\d{2}-\\d{2}$" |
+| `numerator` | integer Obligatorisk | Delar efter åtgärd (t.ex. 3 för en 3-för-1 dela, 1 för en 1-för-5 omvänd split, 12 för 10-för-2 bonus). minimum = 1 |
+| `kind` | string Valfri | Valfri företagsåtgärdstyp. Standard är split om numerator > denominator, annars reverse_split. split · reverse_split · bonus_issue |
+| `note` | string Valfri | Valfri anteckning visas i WorthTrail. maxLength = 500 |
+| `confirmation` | string Valfri | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -366,24 +366,24 @@ Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `
 
 ## `record_sell`
 
-Skrivning · tillåt registrering och bekräfta förhandsvisningen
+Skrivning · tillåt registrering och bekräfta förhandsgranskningen
 
-Visar en förhandsvisning av en försäljning av aktier eller inlösen av fondandelar. Kvantiteten får inte överstiga de innehavda enheterna. Om du anger utförandepriset och kostnaden är känd, beräknar verktyget den realiserade vinsten eller förlusten.
+Förhandsgranskar en försäljning eller fondinlösen inom tillgängligt antal. En prissatt försäljning beräknar realiserad vinst när anskaffningsvärdet är känt.
 
-Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfält (i förekommande fall) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `asset_id` | string Obligatoriskt | Innehavet, från list_positions. |
-| `quantity` | number Obligatoriskt | Handlade andelar. exclusiveMinimum = 0 |
-| `cash_account_id` | string Valfritt | Valfritt kontantkonto i samma valuta som betalar för ett köp eller tar emot en försäljning. |
-| `date` | string Valfritt | När det hände: ISO 8601 (lokal tid om ingen offset), eller YYYY-MM-DD för middag den dagen. Standard till nu. Kan inte vara i framtiden. |
-| `fee` | number Valfritt | Valfri transaktionsavgift (provision/skatt) i placeringspositionens valuta. Lägger till köpkostnadsbas och kassautflöde; subtraherar från realiserad försäljningsvinst och kontanta intäkter. Kräver pris. minimum = 0 |
-| `note` | string Valfritt | Valfri anteckning visas i WorthTrail. maxLength = 500 |
-| `price` | number Valfritt | Valfritt pris per enhet i placeringspositionens valuta. Utan den förändras investeringspositionen men dess genomsnittliga kostnad inte, och en försäljning noterar ingen realiserad vinst. Krävs med cash_account_id. minimum = 0 |
-| `confirmation` | string Valfritt | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
+| `asset_id` | string Obligatorisk | Innehavet, från list_positions. |
+| `quantity` | number Obligatorisk | Handlade andelar. exclusiveMinimum = 0 |
+| `cash_account_id` | string Valfri | Valfritt likvidkonto i samma valuta som betalar för ett köp eller tar emot en försäljning. |
+| `date` | string Valfri | Tidpunkt: ISO 8601 (lokal tid utan tidszonsförskjutning) eller YYYY-MM-DD för kl. 12:00 den dagen. Standard är nu. Får inte ligga i framtiden. |
+| `fee` | number Valfri | Valfri transaktionsavgift (provision/skatt) i placeringspositionens valuta. Lägger till köpkostnadsbas och kassautflöde; subtraherar från realiserad försäljningsvinst och kontanta intäkter. Kräver pris. minimum = 0 |
+| `note` | string Valfri | Valfri anteckning visas i WorthTrail. maxLength = 500 |
+| `price` | number Valfri | Valfritt pris per enhet i placeringspositionens valuta. Utan den förändras investeringspositionen men dess genomsnittliga kostnad inte, och en försäljning noterar ingen realiserad vinst. Krävs med cash_account_id. minimum = 0 |
+| `confirmation` | string Valfri | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -399,21 +399,21 @@ Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `
 
 ## `record_unit_yield`
 
-Skrivning · tillåt registrering och bekräfta förhandsvisningen
+Skrivning · tillåt registrering och bekräfta förhandsgranskningen
 
-Det här verktyget visar en förhandsgranskning innan det registrerar följande förändring: inkomst mottagen som ytterligare innehavsenheter.
+Förhandsgranskar avkastning som erhållits som extra andelar i innehavet.
 
-Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfält (i förekommande fall) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `asset_id` | string Obligatoriskt | Ett innehav, från list_positions. |
-| `quantity` | number Obligatoriskt | Mottagna enheter. exclusiveMinimum = 0 |
-| `date` | string Valfritt | När det hände: ISO 8601 (lokal tid om ingen offset), eller YYYY-MM-DD för middag den dagen. Standard till nu. Kan inte vara i framtiden. |
-| `note` | string Valfritt | Valfri anteckning visas i WorthTrail. maxLength = 500 |
-| `confirmation` | string Valfritt | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
+| `asset_id` | string Obligatorisk | Ett innehav, från list_positions. |
+| `quantity` | number Obligatorisk | Mottagna enheter. exclusiveMinimum = 0 |
+| `date` | string Valfri | Tidpunkt: ISO 8601 (lokal tid utan tidszonsförskjutning) eller YYYY-MM-DD för kl. 12:00 den dagen. Standard är nu. Får inte ligga i framtiden. |
+| `note` | string Valfri | Valfri anteckning visas i WorthTrail. maxLength = 500 |
+| `confirmation` | string Valfri | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -427,24 +427,24 @@ Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `
 
 ## `update_cash_transaction`
 
-Skrivning · tillåt registrering och bekräfta förhandsvisningen
+Skrivning · tillåt registrering och bekräfta förhandsgranskningen
 
-Det här verktyget visar en förhandsgranskning innan det registrerar följande ändring: redigera en stödd kontantpost eller länkad FX-överföring. Giltiga fält beror på dess typ.
+Förhandsgranskar redigering av en likvidpost eller länkad valutaväxling. Giltiga fält beror på posttypen.
 
-Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfält (i förekommande fall) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `transaction_id` | string Obligatoriskt | Ett kontantinmatnings-id från list_transactions. |
-| `amount` | number Valfritt | Nytt belopp i postens valuta. För manualAdjustment, använd ett signerat belopp. För openingBalance, använd noll eller ett positivt belopp. Överföringar och valutaväxling kräver ett positivt belopp. |
-| `date` | string Valfritt | När det hände: ISO 8601 (lokal tid om ingen offset), eller YYYY-MM-DD för middag den dagen. Standard till nu. Kan inte vara i framtiden. |
-| `fee` | number | null Valfritt | Endast för överföringar eller FX byten: nytt avgiftsbelopp i avgiftskontots valuta; null eller 0 tar bort den bifogade avgiften. minimum = 0 |
-| `note` | string Valfritt | Valfri anteckning visas i WorthTrail. maxLength = 500 |
-| `received_amount` | number Valfritt | Endast för valutaväxlingar FX: nytt belopp som tas emot i destinationsvalutan. exclusiveMinimum = 0 |
-| `sent_amount` | number Valfritt | Endast för växlingar mellan FX: nytt belopp skickat i källvalutan. exclusiveMinimum = 0 |
-| `confirmation` | string Valfritt | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
+| `transaction_id` | string Obligatorisk | Ett kontantinmatnings-id från list_transactions. |
+| `amount` | number Valfri | Nytt belopp i postens valuta. För manualAdjustment, använd ett signerat belopp. För openingBalance, använd noll eller ett positivt belopp. Överföringar och valutaväxling kräver ett positivt belopp. |
+| `date` | string Valfri | Tidpunkt: ISO 8601 (lokal tid utan tidszonsförskjutning) eller YYYY-MM-DD för kl. 12:00 den dagen. Standard är nu. Får inte ligga i framtiden. |
+| `fee` | number | null Valfri | Endast för överföringar eller FX byten: nytt avgiftsbelopp i avgiftskontots valuta; null eller 0 tar bort den bifogade avgiften. minimum = 0 |
+| `note` | string Valfri | Valfri anteckning visas i WorthTrail. maxLength = 500 |
+| `received_amount` | number Valfri | Endast för valutaväxlingar FX: nytt belopp som tas emot i destinationsvalutan. exclusiveMinimum = 0 |
+| `sent_amount` | number Valfri | Endast för växlingar mellan FX: nytt belopp skickat i källvalutan. exclusiveMinimum = 0 |
+| `confirmation` | string Valfri | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -458,25 +458,25 @@ Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `
 
 ## `update_transaction`
 
-Skrivning · tillåt registrering och bekräfta förhandsvisningen
+Skrivning · tillåt registrering och bekräfta förhandsgranskningen
 
-Det här verktyget visar en förhandsgranskning innan det registrerar följande förändring: redigera en handel, hålla korrigering eller enhetsavkastning. Redigerbara fält beror på posttyp.
+Förhandsgranskar redigering av en affär, innehavskorrigering eller andelsavkastning. Redigerbara fält beror på posttypen.
 
-Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `can_undo`
+Resultatfält (i förekommande fall) · `status` · `preview` · `change_id` · `can_undo`
 
-| Parameter | Typ och krav | Mening, standardvärden och begränsningar |
+| Parameter | Typ och krav | Betydelse, standardvärden och begränsningar |
 | --- | --- | --- |
-| `transaction_id` | string Obligatoriskt | En köp-, sälj- eller innehavskorrigering, från list_transactions. |
-| `action` | string Valfritt | Om den utelämnas behålls den befintliga handelsriktningen. Utelämna detta fält för en positionskorrigering. buy · sell |
-| `average_cost` | number | null Valfritt | En innehavskorrektions genomsnittliga kostnad per enhet; null låter det utarbetas till marknadspriset. Endast för en placeringspositionskorrigering. minimum = 0 |
-| `date` | string Valfritt | När det hände: ISO 8601 (lokal tid om ingen offset), eller YYYY-MM-DD för middag den dagen. Standard till nu. Kan inte vara i framtiden. |
-| `fee` | number | null Valfritt | Transaktionsavgift i tillgångens valuta; null eller 0 rensar det. Förinställer den aktuella avgiften. Inte för en placeringspositionskorrigering. minimum = 0 |
-| `note` | string Valfritt | Valfri anteckning visas i WorthTrail. maxLength = 500 |
-| `price` | number | null Valfritt | Pris per enhet i tillgångens valuta; null rensar det. Förinställer det aktuella priset. Inte för en placeringspositionskorrigering. minimum = 0 |
-| `quantity` | number Valfritt | En handels enheter (över noll), eller investeringspositionen en korrigering sätter. Standard till den nuvarande. |
-| `confirmation` | string Valfritt | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
+| `transaction_id` | string Obligatorisk | En köp-, sälj- eller innehavskorrigering, från list_transactions. |
+| `action` | string Valfri | Om den utelämnas behålls den befintliga handelsriktningen. Utelämna detta fält för en positionskorrigering. buy · sell |
+| `average_cost` | number | null Valfri | En innehavskorrektions genomsnittliga kostnad per enhet; null låter det utarbetas till marknadspriset. Endast för en placeringspositionskorrigering. minimum = 0 |
+| `date` | string Valfri | Tidpunkt: ISO 8601 (lokal tid utan tidszonsförskjutning) eller YYYY-MM-DD för kl. 12:00 den dagen. Standard är nu. Får inte ligga i framtiden. |
+| `fee` | number | null Valfri | Transaktionsavgift i tillgångens valuta; null eller 0 rensar det. Förinställer den aktuella avgiften. Inte för en placeringspositionskorrigering. minimum = 0 |
+| `note` | string Valfri | Valfri anteckning visas i WorthTrail. maxLength = 500 |
+| `price` | number | null Valfri | Pris per enhet i tillgångens valuta; null rensar det. Förinställer det aktuella priset. Inte för en placeringspositionskorrigering. minimum = 0 |
+| `quantity` | number Valfri | En handels enheter (över noll), eller investeringspositionen en korrigering sätter. Standard till den nuvarande. |
+| `confirmation` | string Valfri | Koden från detta verktygs förhandsgranskning. Uteslut det för att få förhandsvisningen. |
 
-### Anropsexempel · tools/call
+### Exempelanrop · tools/call
 
 ````
 {
@@ -491,7 +491,7 @@ Resultatfält (i tillämpliga fall) · `status` · `preview` · `change_id` · `
 
 ## Relaterade guider
 
-- [Referens för MCP-verktyg](https://worthtrail.app/sv/mcp/tools/)
+- [WorthTrail MCP-verktygsreferens](https://worthtrail.app/sv/mcp/tools/)
 - [Se ditt innehav och registrera affärer](https://worthtrail.app/sv/mcp/)
 - [Versionshistorik](https://worthtrail.app/sv/changelog/)
 

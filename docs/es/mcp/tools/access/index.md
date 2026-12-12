@@ -1,10 +1,10 @@
 [HTML](https://worthtrail.app/es/mcp/tools/access/)
 
-# Cambios del agente y copias de seguridad
+# Cambios de agentes y copias de seguridad
 
-Cambios del agente y copias de seguridad. Permisos, parámetros, resultados y ejemplos de llamadas. Verificado para v1.4.69. Consulta las [reglas de permisos, respuestas, errores y reintentos](https://worthtrail.app/es/mcp/tools/#protocol).
+Cambios de agentes y copias de seguridad: permisos, parámetros, resultados y ejemplos de llamada. Verificado para v1.4.69. Consulta las [reglas compartidas sobre permisos, respuestas, errores y reintentos](https://worthtrail.app/es/mcp/tools/#protocol).
 
-## Herramientas de esta página
+## Herramientas en esta página
 
 - [`get_backup_status`](https://worthtrail.app/es/mcp/tools/access/#get_backup_status)
 - [`list_agent_changes`](https://worthtrail.app/es/mcp/tools/access/#list_agent_changes)
@@ -13,13 +13,13 @@ Cambios del agente y copias de seguridad. Permisos, parámetros, resultados y ej
 
 ## `get_backup_status`
 
-Lectura · requiere acceso de agentes y la app desbloqueada
+Lectura · activar Acceso de agentes y desbloquear la app
 
-La respuesta contiene iCloud disponibilidad, marcas de tiempo de respaldo y estado de cambio local para la acción de respaldo explícita.
+Devuelve la disponibilidad de iCloud, fechas de copias de seguridad y cambios locales pendientes para la copia manual.
 
-Campos de resultados (según corresponda) · `icloud_account` · `icloud_available` · `changed_since_last_upload`
+Campos devueltos (según corresponda) · `icloud_account` · `icloud_available` · `changed_since_last_upload`
 
-Esta herramienta no acepta parámetros de entrada.
+Sin parámetros de entrada.
 
 ### Ejemplo de llamada · tools/call
 
@@ -32,11 +32,11 @@ Esta herramienta no acepta parámetros de entrada.
 
 ## `list_agent_changes`
 
-Lectura · requiere acceso de agentes y la app desbloqueada
+Lectura · activar Acceso de agentes y desbloquear la app
 
-La respuesta contiene cambios recientes de agentes locales y su elegibilidad para deshacer.
+Lista los cambios locales recientes de agentes y si pueden deshacerse.
 
-Campos de resultados (según corresponda) · `changes`
+Campos devueltos (según corresponda) · `changes`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
 | --- | --- | --- |
@@ -55,16 +55,16 @@ Campos de resultados (según corresponda) · `changes`
 
 ## `undo_agent_change`
 
-Escritura · requiere permiso de registro y confirmación de la vista previa
+Escritura · activar registro y confirmar la vista previa
 
-Esta herramienta muestra una vista previa antes de registrar el siguiente cambio: deshacer un cambio elegible. La operación de deshacer en sí no crea una nueva entrada de registro reversible.
+Previsualiza deshacer un cambio elegible. Deshacer no crea una nueva entrada reversible en el registro.
 
-Campos de resultados (según corresponda) · `status` · `preview`
+Campos devueltos (según corresponda) · `status` · `preview`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
 | --- | --- | --- |
-| `change_id` | string Requerido | Desde list_agent_changes. |
-| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener la vista previa. |
+| `change_id` | string Obligatorio | Desde list_agent_changes. |
+| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener primero la vista previa. |
 
 ### Ejemplo de llamada · tools/call
 
@@ -79,15 +79,15 @@ Campos de resultados (según corresponda) · `status` · `preview`
 
 ## `upload_backup`
 
-Escritura · requiere permiso de registro y confirmación de la vista previa
+Escritura · activar registro y confirmar la vista previa
 
-Esta herramienta muestra una vista previa antes de registrar el siguiente cambio: enviar una copia de seguridad a la base de datos privada iCloud. Una copia de seguridad en la nube más nueva puede impedir la carga.
+Previsualiza el envío de una copia de seguridad a tu base privada de iCloud. Una copia más reciente en la nube puede impedir la subida.
 
-Campos de resultados (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
+Campos devueltos (según corresponda) · `status` · `preview` · `change_id` · `can_undo`
 
 | Parámetro | Tipo y obligatoriedad | Significado, valores predeterminados y restricciones |
 | --- | --- | --- |
-| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener la vista previa. |
+| `confirmation` | string Opcional | El código de la vista previa de esta herramienta. Omítelo para obtener primero la vista previa. |
 
 ### Ejemplo de llamada · tools/call
 
@@ -100,7 +100,7 @@ Campos de resultados (según corresponda) · `status` · `preview` · `change_id
 
 ## Guías relacionadas
 
-- [Referencia de herramientas MCP](https://worthtrail.app/es/mcp/tools/)
+- [Referencia de herramientas MCP de WorthTrail](https://worthtrail.app/es/mcp/tools/)
 - [Consultar el patrimonio y registrar operaciones de inversión](https://worthtrail.app/es/mcp/)
 - [Historial de versiones](https://worthtrail.app/es/changelog/)
 
